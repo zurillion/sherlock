@@ -1,6 +1,6 @@
 # Stato del gameplay e ordine di completamento
 
-Aggiornamento 24 novembre 2026.
+Aggiornamento 17 dicembre 2026.
 
 Con grafica nativa, il motore JavaScript e lo Spectrum coincidono
 dall’accensione alla vittoria **$6AF3** a Victoria per i seed 0, 1 e 137.
@@ -14,15 +14,19 @@ La vendita tardiva $6ABD termina giovedì alle 10:00 in entrambi
 i motori, con le due deduzioni sugli omicidi accettate.
 [Rapporto della vendita tardiva](results/final-solution/late-sale-verification.json).
 
+La variante con LOOK aggiuntivo coincide su **tutti i 3.312 passi del
+corpus**, fino a E nella stanza 30, mercoledì alle 20:13, con otto
+Salva/Carica. L’ultimo limite, $CB29 alle 19:41, è il record del fatto
+$9997 lasciato in IX dal test di Lestrade $EB19 e ripubblicato dalle
+attese $E5AA. [Produttore di $CB29](PRODUTTORE-CB29-FATTI-EB19.md).
+
 ## Lavoro ancora aperto
 
-1. **Variante LOOK aggiuntivo.** Ricostruire il risultato IX del
-   callback $E5AA dell’attore 104: CB37 salva IX=$9997; il giardiniere
-   legge il byte alto in $CB29 durante SW alle 19:41.
-   Coincidono 3.281 checkpoint fino alle 19:39, con sette Salva/Carica.
-   Superati $5D23 e $5D29 nella stessa estrazione delle 18:55: font A
-   e descrittore D, indipendenti, dalla prosa della campagna sul treno.
-   [Treno, campagna e registri salvati](TRENO-CAMPAGNA-E-REGISTRI-SALVATI.md).
+1. **Prolungare la variante LOOK aggiuntivo.** Il corpus termina alle
+   20:13 di mercoledì senza finale. Registrare nell’originale un
+   prolungamento con comandi naturali e confrontare il JS dal SAVE del
+   passo 3311. IY dopo $EB19 resta ignoto nel motore: il predicato
+   $DDB8/$CBA7 dei treni non è ancora proiettato.
 2. **Altre interazioni e seed.** Ampliare le storie delle deduzioni
    e dei finali. Il comportamento di NEW, Riavvia e LOAD è
    [documentato](COMANDI-E-CALENDARIO.md#riavvio-e-caricamento-sullo-spectrum).
@@ -35,7 +39,7 @@ Con grafica nativa, i sei punti Salva/Carica sono verificati anche
 per i seed 0 e 1, con 3.207 checkpoint di prosecuzione per seed.
 [Perimetro e risultati](SALVATAGGI-GRAFICA-NATIVA.md).
 
-La mappa riporta 40.029 byte documentati, 305 parziali e 1.266
+La mappa riporta 40.035 byte documentati, 305 parziali e 1.260
 ancora sconosciuti, su 41.600 byte di memoria del gioco.
 
 

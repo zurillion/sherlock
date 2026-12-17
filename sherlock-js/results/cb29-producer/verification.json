@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-17",
+ "profile": "seed1, extra LOOK, native graphics, 24 actors, free initial LOOK, uppercase input, immediate MORE, no teleport",
+ "original_producer": {
+  "tick": 3581,
+  "actor": 2,
+  "rule": "EB19",
+  "body": "EB1B",
+  "ix": "9997",
+  "iy": "DDBE",
+  "republished_by": [
+   {
+    "actor": 6,
+    "handler": "E5AA"
+   },
+   {
+    "actor": 104,
+    "handler": "E5AA"
+   }
+  ],
+  "reader": {
+   "actor": 8,
+   "address": "CB29",
+   "value": 153
+  },
+  "bridge_calls": 2844,
+  "unclassified_transitions": 0
+ },
+ "controlled_cases": 144,
+ "natural_fact_calls": 83,
+ "comparison": {
+  "corpus_steps": 3312,
+  "last": {
+   "index": 3311,
+   "command": "E",
+   "room": 30,
+   "clock": "Wed 08:13pm",
+   "ending": null
+  },
+  "save_load_points": [
+   1488,
+   2005,
+   2780,
+   2911,
+   3015,
+   3112,
+   3203,
+   3281
+  ],
+  "fields": "clock, room, running, outcome, ending, counter, window mode, SHA-256 of 144x32 pixels + 18x32 attributes before each draw and after each step, every draw with inputs/reads/results (purpose excluded), reloaded replies and world"
+ },
+ "tests": {
+  "targeted": "40/40 (rule-results, rule-result-lifetime, train-countryside-font, memory-map, cb29-fact-rule)",
+  "native_picture_window": "10/10 including seed 0/1/137 victories, early platform, 693A endings",
+  "full_suite": "1998/1998 pass (node --test --test-concurrency=2 test/*.test.mjs)"
+ },
+ "atlas": {
+  "new_ranges": [
+   "DDB8-DDBD"
+  ],
+  "refined": [
+   "CB28-CB40",
+   "DDBE-DDCA",
+   "E5A8-E5AC",
+   "EB11-EB27"
+  ],
+  "documented": 40035,
+  "partial": 305,
+  "unknown": 1260
+ },
+ "limits": [
+  "IY after EB19 stays unknown in JS: DDB8/CBA7 predicate of trains 38-40 not projected",
+  "No claim of full RAM equality",
+  "Corpus ends without an ending; prolongation needed"
+ ],
+ "sha256": {
+  "results/victory-route/victoria-extra-look-native-seed1.json.gz": "ebad1c1b49217c97acc42dbdde4a8fd383b0b349a5e50385402267752cd84639",
+  "results/train-countryside-font/pre-wait-prompt.json.gz": "4621ae4d125765ccec2f652cf8888c34fbcb8e067380256761a1f8048dfaa9f7",
+  "results/train-countryside-font/pre-wait-js-save.json.gz": "46d490bcc2b4f272ac9147aff45971d5f68ef634283a14365d779a7ffd1537bb",
+  "results/cb29-producer/chain.json": "648a89770ba40cfeeaf20b30bf4f8235a0f12f57048692412cfca13473b3ed57",
+  "results/cb29-producer/bridge-chronology.json.gz": "be6477a5925f53059cffa84b05e6fc459018230a0cce61f4d3f908e70fdc7889",
+  "results/cb29-producer/fact-rule-controls.json": "9da399736bcc2d59387d89e54906b93ba425e55dbf79c8ac3950beb5546a1a48",
+  "results/cb29-producer/cb29-producer.asm": "9753a58d87fb725365b8a4fdf486a1e2810254c9c09949279440a04bf19b42a0",
+  "src/rule-results.mjs": "f1e58f8ac6f4550b8a53d77448e1849b80999a4e5e9f48fff584eb652cbe68bf"
+ }
+}

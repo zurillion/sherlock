@@ -1,0 +1,84 @@
+{
+  "instructions": 23,
+  "bytes_roundtripped": 72,
+  "roundtrip_equal": true,
+  "regions": [
+    {
+      "start": "CB28",
+      "end_exclusive": "CB2C",
+      "kind": "data",
+      "label": "IX e IY temporanei delle regole",
+      "atlas_priority": 98
+    },
+    {
+      "start": "CB2C",
+      "end_exclusive": "CB41",
+      "kind": "code",
+      "label": "Chiamata del predicato/corpo e salvataggio degli indici",
+      "atlas_priority": 98
+    },
+    {
+      "start": "DDB8",
+      "end_exclusive": "DDBE",
+      "kind": "code",
+      "label": "Predicato DDB8 via CBA7 (non analizzato): IX osservato sul record della stanza dell argomento",
+      "atlas_priority": 98
+    },
+    {
+      "start": "DDBE",
+      "end_exclusive": "DDC2",
+      "kind": "data",
+      "label": "Intestazione della regola DDBE: bit6 predicato, costo0, predicato DDB8",
+      "atlas_priority": 98
+    },
+    {
+      "start": "DDC2",
+      "end_exclusive": "DDCB",
+      "kind": "code",
+      "label": "Corpo DDC2: argomento in A01F, indici invariati",
+      "atlas_priority": 98
+    },
+    {
+      "start": "E5A8",
+      "end_exclusive": "E5AA",
+      "kind": "data",
+      "label": "Intestazione dell\u2019attesa di un tick",
+      "atlas_priority": 98
+    },
+    {
+      "start": "E5AA",
+      "end_exclusive": "E5AD",
+      "kind": "code",
+      "label": "Attesa di un tick: OR1 e ritorno, indici invariati",
+      "atlas_priority": 98
+    },
+    {
+      "start": "EB11",
+      "end_exclusive": "EB13",
+      "kind": "data",
+      "label": "Intestazione del test sul luogo della vendita",
+      "atlas_priority": 98
+    },
+    {
+      "start": "EB13",
+      "end_exclusive": "EB19",
+      "kind": "code",
+      "label": "EB11: fatto99A9 in IX, poi test comune",
+      "atlas_priority": 98
+    },
+    {
+      "start": "EB19",
+      "end_exclusive": "EB1B",
+      "kind": "data",
+      "label": "Intestazione del test sul possesso dei piani",
+      "atlas_priority": 98
+    },
+    {
+      "start": "EB1B",
+      "end_exclusive": "EB28",
+      "kind": "code",
+      "label": "EB19: fatto9997 in IX e test del bit1 dei flag",
+      "atlas_priority": 98
+    }
+  ]
+}

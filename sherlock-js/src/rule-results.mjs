@@ -1,6 +1,9 @@
 // Functional result pointers retained by the source rule bridge CB34/CB37.
 // These are domain record identities, not a processor or an instruction runner.
 const word=n=>Number.isInteger(n)&&n>=0&&n<=65535;
+// EB1B/EB13 load the tested fact record into IX before EB1F reads bit1 of
+// its flags; the bodies never touch IY. True or false, CB37 publishes it.
+export const FACT_RULE_RECORDS={'unimplemented.EB19':0x9997,'unimplemented.EB11':0x99A9};
 export class RuleResults {
  constructor(host){this.host=host;}
  get state(){return this.host.state;}
@@ -46,6 +49,7 @@ export class RuleResults {
   if(['wait.tick','clock.hour','unimplemented.F198','entity.samePlace','entity.sameContainer','parent.save','location.exitDirection'].includes(name))return {kind:'preserve',prior};
   if(name==='location.save'||name==='entity.at')return {kind:'argument',prior,pointer:this.state.argumentPointers?.[0]??null};
   if(name==='counter.create')return {kind:'create',prior};
+  if(Object.hasOwn(FACT_RULE_RECORDS,name))return {kind:'fact',prior,pointer:FACT_RULE_RECORDS[name]};
   if(['counter.delete','counter.decrement'].includes(name)){
    const all=r.records('counters'),index=all.findIndex(p=>r.arena.byte(p)===actor),p=all[index];
    if(p===undefined){this.invalidate();return null;}

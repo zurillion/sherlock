@@ -1,0 +1,159 @@
+{
+ "protocol": "Natural seed1 extra-LOOK route from original checkpoint 3203; all 24 actors, native graphics, free initial LOOK, immediate MORE. Every CB34 call recorded, CB2C entries identified by the CB2C->CB30->CB34 sequence at the same SP; stores include unchanged values. CB28..CB2B are mutable data.",
+ "source_sha256": "ebad1c1b49217c97acc42dbdde4a8fd383b0b349a5e50385402267752cd84639",
+ "source_cache_sha256": "4621ae4d125765ccec2f652cf8888c34fbcb8e067380256761a1f8048dfaa9f7",
+ "read": {
+  "tick": 3581,
+  "actor": 8,
+  "address": "CB29",
+  "value": 153,
+  "command": "SW"
+ },
+ "bridge_calls": 2845,
+ "completed_calls": 2844,
+ "returns_without_recorded_entry": 1,
+ "unclassified_transitions": [],
+ "provenance_chain": [
+  {
+   "index": 2841,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "EB19",
+   "tick": 3581,
+   "actor": 2,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "command": "SW",
+   "before": {
+    "ix": "8E3F",
+    "iy": "EB19"
+   },
+   "loaded": {
+    "ix": "84FF",
+    "iy": "DDBE"
+   },
+   "stored_before": "ff84bedd",
+   "depth": 0,
+   "handler": "EB1B",
+   "at_handler": {
+    "ix": "84FF",
+    "iy": "DDBE"
+   },
+   "returned": {
+    "ix": "9997",
+    "iy": "DDBE",
+    "z": true
+   },
+   "stored": "9799bedd"
+  },
+  {
+   "index": 2842,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "E5A8",
+   "tick": 3581,
+   "actor": 6,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "command": "SW",
+   "before": {
+    "ix": "8D0F",
+    "iy": "E5A8"
+   },
+   "loaded": {
+    "ix": "9997",
+    "iy": "DDBE"
+   },
+   "stored_before": "9799bedd",
+   "depth": 0,
+   "handler": "E5AA",
+   "at_handler": {
+    "ix": "9997",
+    "iy": "DDBE"
+   },
+   "returned": {
+    "ix": "9997",
+    "iy": "DDBE",
+    "z": false
+   },
+   "stored": "9799bedd"
+  },
+  {
+   "index": 2843,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "E5A8",
+   "tick": 3581,
+   "actor": 104,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "command": "SW",
+   "before": {
+    "ix": "8D0F",
+    "iy": "E5A8"
+   },
+   "loaded": {
+    "ix": "9997",
+    "iy": "DDBE"
+   },
+   "stored_before": "9799bedd",
+   "depth": 0,
+   "handler": "E5AA",
+   "at_handler": {
+    "ix": "9997",
+    "iy": "DDBE"
+   },
+   "returned": {
+    "ix": "9997",
+    "iy": "DDBE",
+    "z": false
+   },
+   "stored": "9799bedd"
+  }
+ ],
+ "by_handler": {
+  "?": 0,
+  "D6C1": 6,
+  "D6CE": 7,
+  "D719": 7,
+  "D76D": 7,
+  "D770": 13,
+  "D780": 7,
+  "D7DD": 7,
+  "D7E1": 13,
+  "D7FC": 7,
+  "DC4E": 16,
+  "DC5B": 16,
+  "DCD2": 50,
+  "DD07": 45,
+  "DD65": 5,
+  "DD6E": 360,
+  "DDB8": 178,
+  "DDC2": 175,
+  "DDD4": 1,
+  "DEA4": 16,
+  "DEB6": 15,
+  "E420": 5,
+  "E43B": 2,
+  "E48A": 360,
+  "E4CB": 139,
+  "E5AA": 412,
+  "E601": 355,
+  "E604": 356,
+  "EB1B": 83,
+  "F19A": 97,
+  "F1D8": 83
+ }
+}

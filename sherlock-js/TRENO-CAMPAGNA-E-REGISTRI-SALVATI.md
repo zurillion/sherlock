@@ -143,3 +143,8 @@ confronto della variante dall’avvio e ai tre percorsi completi fino alla
 vittoria con seed 0, 1 e 137. I sei test del nuovo produttore sono stati
 ripetuti dopo il completamento dell’attribuzione del callback.
 [Output dei test](results/train-countryside-font/test-output.txt).
+
+
+**Seguito (17 dicembre 2026):** il limite $CB29 è risolto in
+[Produttore di $CB29](PRODUTTORE-CB29-FATTI-EB19.md): IX=$9997 viene dal
+test $EB19 di Lestrade, non dall’attesa $E5AA, che lo ripubblica.
