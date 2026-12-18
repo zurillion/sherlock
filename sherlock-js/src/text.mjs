@@ -243,8 +243,9 @@ export class Text {
     if(trace&&conjunction>=0)trace.push({kind:'contents-list-conjunction',start:start+name.length+13+conjunction+1,end:start+name.length+13+conjunction+4,frame:listFrame(depth)+2});
     if(trace)for(const [i,item] of names.entries()){offset=inventory.indexOf(item,offset);const prefix=item.lastIndexOf(' ');if(prefix>0)trace.push({start:start+name.length+13+offset,end:start+name.length+13+offset+prefix,kind:'carried-object-prefix',parent:children[i].id,frame:listFrame(depth)+4,spaceClearFrame:listFrame(depth)+8,spaceAfter:true});this.traceNameBuffer(trace,children[i].id,item,start+name.length+13+offset,{indefinite:true});offset+=item.length;}
     text.push(name+' is carrying '+joinList(names)+'.');
-    if(trace&&w.display?.pictureWindow&&source==='look'&&this.data.pictures[room]&&children.at(-1).id===25)
-     trace.push({kind:'last-carried-dictionary-reference',end:text.join(' ').length,value:0x5000|(children.at(-1).noun&4095)});
+    // A97C/A990 decode the final carried noun; 105 controlled rooms, pictured or not, keep the same frame.
+    if(trace&&w.display?.pictureWindow&&source==='look'&&children.at(-1).id===25)
+     trace.push({kind:'last-carried-dictionary-reference',end:text.join(' ').length,value:0x5000|(children.at(-1).noun&4095),word:names.at(-1).split(' ').at(-1)});
    }else{const relation=({1:'In',2:'On',3:'Behind',4:'Under',5:'Tied to'})[container.properties&7]||'In',name=w.name(parent),start=text.join(' ').length+(text.length?1:0);
     prefix=`${relation} ${name} there ${children.length===1?'is':'are'} `;
     if(trace){const nameEnd=start+relation.length+1+name.length;trace.push({kind:'container-relation',start,end:start+relation.length+1,frame:listFrame(depth)-2});trace.push({kind:'container-name',parent,start:start+relation.length+1,end:nameEnd,frame:listFrame(depth)});
@@ -471,8 +472,8 @@ export class Text {
   const listedNoun=trace?.findLast(part=>part.kind==='last-carried-dictionary-reference'&&part.end===output.length);
   if(listedNoun){
    trace.push({kind:'final-dictionary-reference',value:listedNoun.value});
-   if(parent===null&&r.description==='7F57')
-    trace.push({kind:'station-carried-noun-decode',record:0x5DBF+(listedNoun.value&0xFFF)});
+   if(parent===null)
+    trace.push({kind:'station-carried-noun-decode',record:0x5DBF+(listedNoun.value&0xFFF),word:listedNoun.word});
   }
   if(lastExitReference?.end===output.length)trace.push({kind:'final-dictionary-reference',value:lastExitReference.value});
   // The initial alternate-identity phrase goes through D187/68DD,

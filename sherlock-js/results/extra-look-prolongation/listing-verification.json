@@ -1,0 +1,28 @@
+{
+  "instructions": 128,
+  "bytes_roundtripped": 209,
+  "roundtrip_equal": true,
+  "regions": [
+    {
+      "start": "A8E0",
+      "end_exclusive": "A92F",
+      "kind": "code",
+      "label": "Prima lettera, ricerca del record e stampa della coda decodificata",
+      "atlas_priority": 98
+    },
+    {
+      "start": "A95B",
+      "end_exclusive": "A9B5",
+      "kind": "code",
+      "label": "Decodifica del record del dizionario in 5C42",
+      "atlas_priority": 98
+    },
+    {
+      "start": "A9B7",
+      "end_exclusive": "A9DF",
+      "kind": "code",
+      "label": "Accodamento del carattere nel buffer della parola",
+      "atlas_priority": 98
+    }
+  ]
+}

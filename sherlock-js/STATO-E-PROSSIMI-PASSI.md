@@ -1,6 +1,6 @@
 # Stato del gameplay e ordine di completamento
 
-Aggiornamento 17 dicembre 2026.
+Aggiornamento 18 dicembre 2026.
 
 Con grafica nativa, il motore JavaScript e lo Spectrum coincidono
 dall’accensione alla vittoria **$6AF3** a Victoria per i seed 0, 1 e 137.
@@ -22,11 +22,13 @@ attese $E5AA. [Produttore di $CB29](PRODUTTORE-CB29-FATTI-EB19.md).
 
 ## Lavoro ancora aperto
 
-1. **Prolungare la variante LOOK aggiuntivo.** Il corpus termina alle
-   20:13 di mercoledì senza finale. Registrare nell’originale un
-   prolungamento con comandi naturali e confrontare il JS dal SAVE del
-   passo 3311. IY dopo $EB19 resta ignoto nel motore: il predicato
-   $DDB8/$CBA7 dei treni non è ancora proiettato.
+1. **Variante LOOK aggiuntivo prolungata.** Nell’originale, restando a
+   Victoria, la partita termina giovedì alle 10:00 con il finale $6A33
+   (piani venduti). Il JS coincide fino a giovedì 01:38. Il prossimo
+   limite è $5D26 alle 01:39: flag F della «m» di «steam»
+   nell’annuncio del treno delle 01:29, a ridosso del MORE.
+   [Prolungamento](PROLUNGAMENTO-LOOK-AGGIUNTIVO.md). IY dopo $EB19
+   resta ignoto: il predicato $DDB8/$CBA7 non è proiettato.
 2. **Altre interazioni e seed.** Ampliare le storie delle deduzioni
    e dei finali. Il comportamento di NEW, Riavvia e LOAD è
    [documentato](COMANDI-E-CALENDARIO.md#riavvio-e-caricamento-sullo-spectrum).

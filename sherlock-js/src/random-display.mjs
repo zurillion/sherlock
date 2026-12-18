@@ -108,12 +108,22 @@ export class RandomDisplay {
   if(arrivalScanCount!==null)s.scratch[0x5D23]=arrivalScanCount;
   const stationNoun=sceneTrace.find(role=>role.kind==='station-carried-noun-decode');
   if(stationNoun&&s.pending.length&&s.pending.length<s.remaining&&s.counter<15){
-   // In the pictured platform LOOK, A97C calls A990. The call link
-   // and the noun record pushed by A990 survive the final glyph flush.
+   // A LOOK ending with the carried chronicle: A8FB calls A95B, which
+   // pushes the dictionary base BC; A97C calls A990, which pushes the
+   // noun record. A91C then prints the decoded tail from 5C42 (the
+   // initial letter went out at A8EA) and A9C0 saves HL on the last
+   // letter. The whole frame survives the final glyph flush.
+   const tail=0x5C42+stationNoun.word.length-2;
    s.scratch[0x5D22]=stationNoun.record&255;
    s.scratch[0x5D23]=stationNoun.record>>>8;
    s.scratch[0x5D24]=0x7F;
    s.scratch[0x5D25]=0xA9;
+   s.scratch[0x5D26]=0xBF;
+   s.scratch[0x5D27]=0x5D;
+   s.scratch[0x5D28]=0xFE;
+   s.scratch[0x5D29]=0xA8;
+   s.scratch[0x5D2A]=tail&255;
+   s.scratch[0x5D2B]=tail>>>8;
   }
   return policeLookScan;
  }

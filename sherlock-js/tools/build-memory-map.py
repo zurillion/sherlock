@@ -542,6 +542,17 @@ for candidate in candidates:
    note=fact_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Extra-LOOK prolongation: the carried-chronicle decode frame of a final LOOK noun.
+decode_controls=source(ROOT/'results/extra-look-prolongation/carried-noun-decode-controls.json.gz','210 LOOK controllati in105 stanze:33 terminano con il chronicle e lasciano lo stesso frame A8FB..A9C0')
+decode_writers=source(ROOT/'results/extra-look-prolongation/next-writers.json','LOOK naturale delle20:31 a Victoria:A97C scrive5D24,A9C0 scrive5D2A;lettura del giardiniere alle20:34')
+decode_notes={0xA8FB:'Ritorno A8FE in5D28/29 alla fine di un LOOK che termina con il chronicle portato,in qualunque stanza.',0xA95B:'BC=5DBF salvato in5D26/27.',0xA97C:'Ritorno A97F in5D24/25.',0xA9C0:'HL=5C42+lunghezza-2 sull ultima lettera,in5D2A/2B.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in decode_notes):
+  candidate['sources'].extend([decode_controls,decode_writers])
+  for rr in candidate['rows']:
+   note=decode_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END
