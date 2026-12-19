@@ -1,0 +1,666 @@
+{
+ "seed": 137,
+ "native_corpus_sha256": "084512962002020dee6b28348b2a60d77a066e83a99215bae83334b70977ea5c",
+ "checkpoints": 567,
+ "agreed_checkpoints": 528,
+ "last_agreed_clock": {
+  "tick": 3361,
+  "due": 3481,
+  "minute": 0,
+  "hour": 4,
+  "day": 2,
+  "period": "pm",
+  "label": "Wed 04:00pm"
+ },
+ "compared_post_boot_draws": 8177,
+ "compared_post_boot_reads": 17700,
+ "next_limit": {
+  "index": 528,
+  "clock": "Wed 04:10pm",
+  "message": "528 Ingresso casuale originale non ancora ricostruito: $A022. Il comando non è stato applicato.",
+  "js_clock": "Wed 04:03pm"
+ },
+ "evidence": {
+  "route_sha256": "2e73c30da8f99939e96ad0702aa9ed597c5b853bada7489b74b8ae1133e25b08",
+  "frame24": {
+   "checked": 319,
+   "mismatches": 0
+  },
+  "brief": [
+   {
+    "tick": 190,
+    "counter": 6,
+    "sentence": "You are in the sitting room.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 192,
+    "counter": 4,
+    "sentence": "You are in Jones Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 212,
+    "counter": 5,
+    "sentence": "You are in Jones Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 214,
+    "counter": 4,
+    "sentence": "You are in the sitting room.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 223,
+    "counter": 6,
+    "sentence": "You are in the sitting room.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 225,
+    "counter": 4,
+    "sentence": "You are in Jones Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 1475,
+    "counter": 4,
+    "sentence": "You are in Tricias Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 1477,
+    "counter": 4,
+    "sentence": "You are in Portman Street.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 1649,
+    "counter": 0,
+    "sentence": "You are in Tricias Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 1660,
+    "counter": 0,
+    "sentence": "You are in Tricias Entrance Hall.",
+    "lowest": "5D2A"
+   },
+   {
+    "tick": 1662,
+    "counter": 0,
+    "sentence": "You are in Portman Street.",
+    "lowest": "5D2A"
+   }
+  ],
+  "controls": [
+   {
+    "prompt": "lounge",
+    "counter": 0,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 1,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 2,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 3,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 4,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 5,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 6,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 7,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 8,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 9,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 10,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 11,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 12,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 13,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "lounge",
+    "counter": 14,
+    "lowest": "5D10",
+    "low_cells_unchanged": false,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 0,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 1,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 2,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 3,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 4,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 5,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 6,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 7,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 8,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 9,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 10,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 11,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 12,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 13,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "entrance-hall",
+    "counter": 14,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 0,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 1,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 2,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 3,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 4,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 5,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 6,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 7,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 8,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 9,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 10,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 11,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 12,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 13,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   },
+   {
+    "prompt": "portman-street",
+    "counter": 14,
+    "lowest": "5D2A",
+    "low_cells_unchanged": true,
+    "after_1A_1D": [
+     2,
+     1,
+     46,
+     80
+    ]
+   }
+  ],
+  "first_5d1a_read": {
+   "tick": 1964,
+   "actor": 9,
+   "reads": [
+    {
+     "at": "5D14",
+     "value": 7,
+     "writer": {
+      "tick": 1658,
+      "value": 7,
+      "pc": "C3B7",
+      "sp": "5D16"
+     }
+    },
+    {
+     "at": "5D1A",
+     "value": 2,
+     "writer": {
+      "tick": 1658,
+      "value": 2,
+      "pc": "C3B7",
+      "sp": "5D1C"
+     }
+    }
+   ]
+  }
+ }
+}

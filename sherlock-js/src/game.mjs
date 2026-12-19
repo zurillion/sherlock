@@ -54,7 +54,7 @@ export class Game {
   // The train announcement's C388 frames are proved on a fresh wide picture row.
   const arrivalVehicle=m.rule_arrival_vehicle&&display.pictureWindow&&display.windowMode===0&&display.cursor===0&&!pending&&!m.paragraph_before?m.rule_arrival_vehicle:null;
   if(m.paragraph_before&&pending.startsWith('\0'))m.screen_prefix=pending;
-  this.sourceDisplay.write(m.raw_text??m.text,{leading:Boolean(m.paragraph_before),sceneTrace:m.scene_trace,pictureRoom:m.image_room,pictureBounded:m.picture_bounded,cabAction:m.cab_action===true,moneyEnds:m.money_ends,preserveLow:m.preserve_renderer_low===true,preserve1F:m.preserve_renderer_1f===true,preserve23:m.preserve_renderer_23===true,preserve22:m.preserve_renderer_22===true,preserve1E:m.preserve_renderer_1e===true,preserve24:m.preserve_renderer_24===true,preserve25:m.preserve_renderer_25===true,preserve20:m.preserve_renderer_20===true,preserve26:m.preserve_renderer_26===true,preserve21:m.preserve_renderer_21===true,preserve27:m.preserve_renderer_27===true,preserve28:m.preserve_renderer_28===true,preserve29:m.preserve_renderer_29===true,preserve2A:m.preserve_renderer_2a===true,preserve2B:m.preserve_renderer_2b===true});if(m.scene_trace?.some(e=>e.kind==='train-platform-look'))this.sourceDisplay.invalidateScratch(0x5CF0,0x5D0F);if(this.world.npcs&&/[A-Za-z]/.test(m.raw_text??m.text))this.world.npcs.dictionaryReference=m.scene_trace?.findLast(e=>e.kind==='final-dictionary-reference')?.value??null;
+  this.sourceDisplay.write(m.raw_text??m.text,{leading:Boolean(m.paragraph_before),sceneTrace:m.scene_trace,pictureRoom:m.image_room,pictureBounded:m.picture_bounded,cabAction:m.cab_action===true,moneyEnds:m.money_ends,preserveLow:m.preserve_renderer_low===true,preserve1F:m.preserve_renderer_1f===true,preserve23:m.preserve_renderer_23===true,preserve22:m.preserve_renderer_22===true,preserve1E:m.preserve_renderer_1e===true,preserve24:m.preserve_renderer_24===true,preserve25:m.preserve_renderer_25===true,preserve20:m.preserve_renderer_20===true,preserve26:m.preserve_renderer_26===true,preserve21:m.preserve_renderer_21===true,preserve27:m.preserve_renderer_27===true,preserve28:m.preserve_renderer_28===true,preserve29:m.preserve_renderer_29===true,preserve2A:m.preserve_renderer_2a===true,preserve2B:m.preserve_renderer_2b===true,sceneFloor:m.brief_room_floor??null});if(m.scene_trace?.some(e=>e.kind==='train-platform-look'))this.sourceDisplay.invalidateScratch(0x5CF0,0x5D0F);if(this.world.npcs&&/[A-Za-z]/.test(m.raw_text??m.text))this.world.npcs.dictionaryReference=m.scene_trace?.findLast(e=>e.kind==='final-dictionary-reference')?.value??null;
   // CBC2/CC07 emits the ordinary visible arrival through compressed text.
   // Its dictionary suffix remains in the word buffer after the screen's CR.
   if(m.arrival_entity!==undefined&&this.world.display.pictureWindow)this.text.render('68ED',{
@@ -379,7 +379,16 @@ export class Game {
    const movement=action===28?say('go',' through '+w.name(gate.id)+'.'):say('go',' '+DIRECTION_NAMES[direction]+'.');
    const display=this.sourceDisplay.state;
    const preserveExitAf=actor===0&&this.actingActor===undefined&&action>=1&&action<=10&&!node.groups.length&&display?.pictureWindow&&display.windowMode===0&&display.cursor===0&&display.remaining===36&&!display.pending&&display.spacingFlag===0&&display.counter+3<15&&movement.length<36;
-   return ok([{kind:'narrative',text:movement,...(preserveExitAf?{preserve_renderer_20:true,preserve_renderer_21:true}:{})},{...this.sceneMessage({full:first}),image_room:first?room:null,...(w.display?.pictureWindow&&this.actingActor===undefined?{picture_bounded:true}:{})}],2,action===28?[gate.id]:[]);
+   const scene=this.sceneMessage({full:first});
+   // Without a picture window, a revisit whose brief scene is the bare
+   // "You are in/at/on ROOM." sentence keeps both prints and the D1B2 name
+   // decoding (A97C/A990) at or above 5D2A. Exits, passages, lists,
+   // descriptions and first visits reach lower cells and keep revoking them.
+   const briefRoom=actor===0&&this.actingActor===undefined&&action>=1&&action<=10&&!node.groups.length&&!first&&
+    display&&!display.pictureWindow&&display.windowMode===0&&display.counter<15&&!w.rooms[room].description&&
+    /^You (are|is) (in|at|on) [^.]+\.$/.test(scene.text)&&(scene.scene_trace||[]).every(part=>part.kind==='raw-text-buffer');
+   const keepLow=briefRoom?{preserve_renderer_low:true,preserve_renderer_1e:true,preserve_renderer_1f:true,preserve_renderer_20:true,preserve_renderer_21:true,preserve_renderer_22:true,preserve_renderer_23:true,preserve_renderer_24:true,preserve_renderer_25:true,preserve_renderer_26:true,preserve_renderer_27:true,preserve_renderer_28:true,preserve_renderer_29:true}:{};
+   return ok([{kind:'narrative',text:movement,...keepLow,...(preserveExitAf?{preserve_renderer_20:true,preserve_renderer_21:true}:{})},{...scene,...(briefRoom?{brief_room_floor:0x5D2A}:{}),image_room:first?room:null,...(w.display?.pictureWindow&&this.actingActor===undefined?{picture_bounded:true}:{})}],2,action===28?[gate.id]:[]);
   }
   if(node.groups.some(g=>g.noun&32768))throw new UnsupportedFeature('argomenti letterali per questa azione');
   const result=this.resolve(node,action);if(result.message)return {messages:[result.message],cost:0,action,args:[],semanticFailed:true};const e=result.entity;

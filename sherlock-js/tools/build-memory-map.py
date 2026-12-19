@@ -564,6 +564,17 @@ for candidate in candidates:
    note=train_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Portman Street, seed 137 without graphics: SP5D24 room-list qualifier and brief room sentences.
+portman_evidence=source(ROOT/'results/portman-low-stack/evidence.json.gz','Seed137 senza grafica fino a mercoledì22:00:glifi a SP5D24,frasi brevi «You are in…» e N rieseguito con A019=0..14')
+portman_listing=source(ROOT/'results/portman-low-stack/portman-low-stack.asm','Estratti verificati di C2BA e A969/A990')
+portman_notes={0xC2EE:'Qualificatore nella lista della stanza(«Mrs» di «and Mrs Jones»):C388 entra con SP5D24,lasciando shift e1 in5D1A/1B e l indirizzo video in5D1C/1D.',0xA990:'Senza grafica,«You go X.» seguito dalla sola frase «You are in/at/on Y.» non scrive sotto5D2A(PUSH DE con SP5D2C).',0xC3B7:'Seed137 senza grafica:lo shift della «s» di «Mrs» resta in5D1A dalle11:37 alla lettura dell attore9 alle16:50.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in portman_notes):
+  candidate['sources'].extend([portman_evidence,portman_listing])
+  for rr in candidate['rows']:
+   note=portman_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

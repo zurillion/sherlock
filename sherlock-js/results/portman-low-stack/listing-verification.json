@@ -1,0 +1,19 @@
+{
+ "instructions": 53,
+ "bytes_roundtripped": 102,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "C2BA",
+   "end_exclusive": "C2F8",
+   "kind": "code",
+   "label": "Canale superiore:ritorno a capo con scorrimento oppure glifo tramite C388"
+  },
+  {
+   "start": "A969",
+   "end_exclusive": "A991",
+   "kind": "code",
+   "label": "Decodifica di una parola del dizionario nel buffer 5C0B"
+  }
+ ]
+}

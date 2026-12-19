@@ -793,6 +793,14 @@ export class NpcRuntime {
     // CBC2's qualified proper name has frame2C, with minimum20 before
     // a wrap. This independent low-byte contract does not own later cells.
     if(freshWide&&display.counter+2<15&&properPair(actor))for(const m of shown)if(m.arrival_entity===actor&&m.text.length<36)m.preserve_renderer_low=true;
+    // With graphics off there is no picture window and the same CA76/CBC2
+    // frames print on a fresh full-width row: "Tricia Fender opens tricias
+    // front door.", "Mrs Jones enters." and "Mrs Jones closes tricias front
+    // door." all stay at or above5D20 (seed 137, Tue 08:02 and 14:04-14:06).
+    // Only these two low-byte contracts carry over.
+    const freshText=!w.display?.pictureWindow&&display.windowMode===0&&display.cursor===0&&display.remaining===36&&!display.pending&&display.spacingFlag===0;
+    if(freshText&&display.counter+3<15&&door&&(door.noun&32768)&&rawMatches(door.id)&&w.name(door.id).split(' ').length===3&&(anonymous||properPair(actor)))for(const m of shown)if(m.text.length<=72)m.preserve_renderer_low=true;
+    if(freshText&&display.counter+2<15&&properPair(actor))for(const m of shown)if(m.arrival_entity===actor&&m.text.length<36)m.preserve_renderer_low=true;
     // CBC2 in the ordinary action caller keeps1A–1D for an unqualified
     // proper person name, and the independent1F contract is also verified.
     // Qualified names can wrap at a deeper frame;

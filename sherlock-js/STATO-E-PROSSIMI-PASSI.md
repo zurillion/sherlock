@@ -27,13 +27,25 @@ decodifica del chronicle portato e gli annunci notturni del treno.
 [Prolungamento](PROLUNGAMENTO-LOOK-AGGIUNTIVO.md),
 [Annunci dei treni](ANNUNCI-TRENI-NOTTURNI.md).
 
+Con il seed 137 e la grafica spenta, la partita degli indizi dei Brown
+prosegue a Portman Street fino a mercoledì alle 22:00. Coincidono
+**528 checkpoint su 567**, fino a mercoledì alle 16:00, con 8.177
+estrazioni e 17.700 letture. Il limite delle 16:50 di martedì era lo
+shift della «s» di «Mrs», salvato in $5D1A alle 11:37: ora sono
+dimostrati il produttore e i tre messaggi che lo conservano.
+[Stack basso a Portman Street](STACK-BASSO-PORTMAN-STREET.md).
+
 ## Lavoro ancora aperto
 
-1. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
+1. **Riferimento $A022 a Portman Street.** Mercoledì alle 16:10
+   Watson legge $A022=26, il riferimento all’ultima parola del
+   dizionario, che il motore JS non conosce. Cercare il messaggio
+   che lo pubblica.
+2. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
    $CBEA è dimostrato per i treni su riga larga fresca con immagine. Cab,
    finestre strette e righe già iniziate restano esclusi. IY dopo $EB19
    resta ignoto: il predicato $DDB8/$CBA7 non è proiettato.
-2. **Altre interazioni e seed.** Ampliare le storie delle deduzioni
+3. **Altre interazioni e seed.** Ampliare le storie delle deduzioni
    e dei finali. Il comportamento di NEW, Riavvia e LOAD è
    [documentato](COMANDI-E-CALENDARIO.md#riavvio-e-caricamento-sullo-spectrum).
 

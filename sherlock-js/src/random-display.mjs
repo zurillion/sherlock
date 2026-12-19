@@ -55,11 +55,12 @@ export class RandomDisplay {
   this.invalidateScratch(bounded?0x5D20:0x5CEC);
  }
  setChannel(value){if(this.world.npcs)this.world.npcs.outputChannel=value;}
- scene(text,sceneTrace=[],moneyEnds=[]){const s=this.state;
+ scene(text,sceneTrace=[],moneyEnds=[],floor=null){const s=this.state;
   let projectedMargin=false,policeLookScan=null,arrivalScanCount=null;
   const shallow=sceneTrace.some(r=>['relocation-person-prefix','wear-action-verb','container-exit-prefix'].includes(r.kind));
   const preserveScan=shallow&&s.cursor===0&&!s.pending&&s.counter+2<15&&text.length<36;
-  this.invalidateGlyphExtras({preserveScan});const previousFlags=this.glyphFlagsKnown;const previousUpper=this.upperGlyphKnown,previousVideoHigh=this.glyphVideoHighKnown,previousVideoLow=this.glyphVideoLowKnown,previousCallerB=this.glyphCallerBKnown,previousCallerC=this.glyphCallerCKnown,previousCallerFlags=this.glyphCallerFlagsKnown,previousCallerA=this.glyphCallerAKnown,previousDescriptorLow=this.glyphDescriptorLowKnown,previousSpaceScan=this.glyphSpaceScanKnown,previousDescriptorHigh=this.glyphDescriptorHighKnown,previousSpaceByte=this.glyphSpaceByteKnown,previousSpaceShift=this.glyphSpaceShiftKnown,previousSpaceCount=this.glyphSpaceCountKnown,previousSpaceVideoLow=this.glyphSpaceVideoLowKnown,previousSpaceVideoHigh=this.glyphSpaceVideoHighKnown;this.upperGlyphKnown=false;try{for(let i=0;i<=text.length;i++){
+  // A verified brief room sentence never writes below its floor.
+  if(floor)this.invalidateScratch(floor,0x5D5D);else this.invalidateGlyphExtras({preserveScan});const previousFlags=this.glyphFlagsKnown;const previousUpper=this.upperGlyphKnown,previousVideoHigh=this.glyphVideoHighKnown,previousVideoLow=this.glyphVideoLowKnown,previousCallerB=this.glyphCallerBKnown,previousCallerC=this.glyphCallerCKnown,previousCallerFlags=this.glyphCallerFlagsKnown,previousCallerA=this.glyphCallerAKnown,previousDescriptorLow=this.glyphDescriptorLowKnown,previousSpaceScan=this.glyphSpaceScanKnown,previousDescriptorHigh=this.glyphDescriptorHighKnown,previousSpaceByte=this.glyphSpaceByteKnown,previousSpaceShift=this.glyphSpaceShiftKnown,previousSpaceCount=this.glyphSpaceCountKnown,previousSpaceVideoLow=this.glyphSpaceVideoLowKnown,previousSpaceVideoHigh=this.glyphSpaceVideoHighKnown;this.upperGlyphKnown=false;try{for(let i=0;i<=text.length;i++){
    // D5C4 renders the last word of the carrying person's name and the
    // copula via the actor-is text argument. Its glyph frame differs from
    // the literal name in the preceding contents list. A wrapped word also
@@ -219,6 +220,12 @@ export class RandomDisplay {
    const rootNameSeparator=frame===0x5D28&&c===' '&&at===0x5D22&&
     this.cabWordRole==='root-object-prefix'&&this.glyphDescriptorLowKnown===true&&
     this.state.pictureWindow&&this.state.windowMode===1&&column<17&&this.state.counter+3<15;
+   // A room-list qualifier ("Mrs" in "and Mrs Jones") flushes through
+   // C2F1 with C388 at SP5D24. Without a picture window C3B7 leaves the
+   // final glyph's scan BC (shift,1) at 1A/1B and C38B/C398 its video HL
+   // at 1C/1D: both follow only the glyph column.
+   const rootObjectScan=this.cabWordRole==='root-object-prefix'&&frame===0x5D24&&c!==' '&&
+    descriptor===0x5C0B&&!this.state.pictureWindow&&at>=0x5D1A&&at<=0x5D1D;
    const carriedSeparator=frame===0x5D26&&c===' '&&this.state.pictureWindow&&
     this.state.windowMode===0&&column<35&&this.state.counter+2<15&&(
      at===0x5D1A&&this.glyphSpaceScanKnown===true||
@@ -292,7 +299,7 @@ export class RandomDisplay {
    // Preserve the final scan's A at 5D27 and pixel shift at 5D28.
    if([0x5D27,0x5D28].includes(at)&&frame===0x5D32&&this.cabWordRole==='police-cab-prose-tail')return;
    if((at===0x5D2B&&!passageSpace&&!greetingClear&&!relocationSpace)||
-    (at>=0x5D1A&&at<=0x5D1D&&this.glyphFlagsKnown!==true&&!briefIdentity&&!ruleArrival&&!carriedSeparator)||
+    (at>=0x5D1A&&at<=0x5D1D&&this.glyphFlagsKnown!==true&&!briefIdentity&&!ruleArrival&&!carriedSeparator&&!rootObjectScan)||
     (usesUpperContext&&this.upperGlyphKnown!==true&&!passagePrefix&&!passageSpace&&!briefIdentity&&!cabClear&&!trainScan&&!policeScan&&!arrivalName&&!refusalScan&&!cabProse&&!cabBoardName&&!carriedDescriptorHigh&&!relocationPrefix&&!ruleArrival&&!greetingClear&&!relocationVerb&&!exitListScan&&!hailClearScan&&!playerHailName&&!talkArticle&&!trainBoardName&&!wearArgumentScan&&!containerExitScan&&!fullExitClear&&!rootNameSeparator&&!trainFont&&!trainDescriptor)||
     (at===0x5D1E&&this.upperGlyphKnown!==true&&!fullExitScan&&!cabBoardScan&&!actionVerbScan&&!briefIdentityCallerBC&&!relocationPrefix&&!ruleArrival&&!(this.glyphVideoLowKnown===true&&[0x5D24,0x5D26].includes(frame)))||
     (at===0x5D1F&&this.upperGlyphKnown===false&&!briefIdentityCallerBC&&!actionVerbScan&&!carriedClearCount&&!trainScan&&!relocationPrefix&&!ruleArrival&&!(this.glyphVideoHighKnown===true&&frame===0x5D26))){
@@ -597,8 +604,8 @@ export class RandomDisplay {
  }
  // Fresh-row cab payment and exit announcements leave the saved C at 5D1A.
  // A longer announcement or a pending MORE can reach a deeper clear.
- write(text,{cabAction=false,leading=false,sceneTrace=null,pictureRoom=null,pictureBounded=false,moneyEnds=[],preserveLow=false,preserve1F=false,preserve23=false,preserve22=false,preserve1E=false,preserve24=false,preserve25=false,preserve20=false,preserve26=false,preserve21=false,preserve27=false,preserve28=false,preserve29=false,preserve2A=false,preserve2B=false,preserveLowerClear=false}={}){if(!this.state)return;const retainExitAf=sceneTrace?.some(e=>e.kind==='brief-root-preserves-exit-af')&&!leading&&pictureRoom===null&&this.state.pictureWindow&&this.state.windowMode===0&&this.state.cursor===0&&this.state.remaining===36&&!this.state.pending&&this.state.spacingFlag===0&&this.state.counter+8<15?[this.state.scratch[0x5D20],this.state.scratch[0x5D21]]:null;if(/[A-Za-z]/.test(text))this.invalidateCandidateWorkspace();if(!sceneTrace)this.invalidateGlyphExtras({preserve1A:cabAction&&this.state.cursor===0&&!this.state.pending&&this.state.counter+2<15&&text.length<=36,preserveLow,preserve1F,preserve23,preserve22,preserve1E,preserve24,preserve25,preserve20,preserve26,preserve21,preserve27,preserve28,preserve29,preserve2A,preserve2B});if(leading)this.feed('\n');if(pictureRoom!==null&&this.state.pictureWindow)this.picture(pictureRoom,pictureBounded);if(sceneTrace){
-  const carriedScan=this.scene(text,sceneTrace,moneyEnds);
+ write(text,{cabAction=false,leading=false,sceneTrace=null,pictureRoom=null,pictureBounded=false,moneyEnds=[],preserveLow=false,preserve1F=false,preserve23=false,preserve22=false,preserve1E=false,preserve24=false,preserve25=false,preserve20=false,preserve26=false,preserve21=false,preserve27=false,preserve28=false,preserve29=false,preserve2A=false,preserve2B=false,preserveLowerClear=false,sceneFloor=null}={}){if(!this.state)return;const retainExitAf=sceneTrace?.some(e=>e.kind==='brief-root-preserves-exit-af')&&!leading&&pictureRoom===null&&this.state.pictureWindow&&this.state.windowMode===0&&this.state.cursor===0&&this.state.remaining===36&&!this.state.pending&&this.state.spacingFlag===0&&this.state.counter+8<15?[this.state.scratch[0x5D20],this.state.scratch[0x5D21]]:null;if(/[A-Za-z]/.test(text))this.invalidateCandidateWorkspace();if(!sceneTrace)this.invalidateGlyphExtras({preserve1A:cabAction&&this.state.cursor===0&&!this.state.pending&&this.state.counter+2<15&&text.length<=36,preserveLow,preserve1F,preserve23,preserve22,preserve1E,preserve24,preserve25,preserve20,preserve26,preserve21,preserve27,preserve28,preserve29,preserve2A,preserve2B});if(leading)this.feed('\n');if(pictureRoom!==null&&this.state.pictureWindow)this.picture(pictureRoom,pictureBounded);if(sceneTrace){
+  const carriedScan=this.scene(text,sceneTrace,moneyEnds,sceneFloor);
   if(sceneTrace.some(e=>e.kind==='police-cab-look')){
    this.invalidateScratch(0x5D00,0x5D0F);
    for(const [i,value] of (carriedScan??[]).entries())
