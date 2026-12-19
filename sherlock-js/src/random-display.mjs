@@ -8,6 +8,12 @@ function incrementFlags(before,carry=0){
  const after=(before+1)&255;
  return (after&0xA8)|(after===0?64:0)|((before&15)===15?16:0)|(before===127?4:0)|carry;
 }
+// C388 is reached after CP 0D on the upper text path: Z80 CP takes the
+// undocumented X/Y bits from the operand, and C388 saves that AF.
+function upperCallerFlags(code){
+ const difference=(code-13)&255;
+ return 2|8|(difference&128)|(difference===0?64:0)|((code&15)<13?16:0)|(((code^13)&(code^difference)&128)?4:0)|(code<13?1:0);
+}
 // Canonical text-screen projection for random input, independent of the DOM,
 // display speed and SVG preference. It is rebuilt from output operations; no
 // original screen image or machine snapshot is installed here.
@@ -136,6 +142,36 @@ export class RandomDisplay {
   const {flags,font}=this.finalGlyphScan(s.pending.at(-1),column);
   s.scratch[0x5D1C]=flags;
   s.scratch[0x5D1D]=font;
+ }
+ // The twelve bytes C388 leaves below its entry frame, from frame-12:
+ // final scan AF (C3B8/C39D), scan BC (C3B7/C39C), video HL (C398),
+ // descriptor DE (C38A), caller BC (C389) and caller AF (C388). A word glyph
+ // is the last of A9DF's buffer (DE5C0B, B1); a C316/C374 row clear passes
+ // the5A20 descriptor and wide flags54. Only cells in [from,to] are owned.
+ savedGlyphFrame(c,column,frame,{from=frame-12,to=frame-1,clear=false}={}){
+  const code=c.charCodeAt(0),x=2+column*7,shift=x&7,video=0x5020+(x>>>3),{flags,font}=this.finalGlyphScan(c,column),descriptor=clear?0x5A20:0x5C0B;
+  const fields=[flags,font,shift,1,video&255,video>>>8,descriptor&255,descriptor>>>8,shift,1,clear?0x54:upperCallerFlags(code),code];
+  for(let at=Math.max(from,frame-12);at<=Math.min(to,frame-1);at++)this.state.scratch[at]=fields[at-frame+12];
+ }
+ // CBC2/CBEA/CC07 announce a self-moving train through 68ED at a fresh
+ // wide row. A887 flushes the article and the qualifier at C388/SP5D28;
+ // the qualifier's delimiter enters at5D34, A5ED's noun at5D36, the final
+ // "enters." at5D3C and C316/C374 clear the following row at5D40.
+ ruleArrivalVehicle(text,{qualifierEnd,nounEnd}){
+  this.savedGlyphFrame(text[qualifierEnd-1],qualifierEnd-1,0x5D28);
+  this.savedGlyphFrame(' ',qualifierEnd,0x5D34,{to:0x5D29});
+  this.savedGlyphFrame(text[nounEnd-1],nounEnd-1,0x5D36,{to:0x5D2F});
+  this.savedGlyphFrame(text.at(-1),text.length-1,0x5D3C,{to:0x5D33});
+  this.savedGlyphFrame(' ',35,0x5D40,{clear:true});
+ }
+ // 7611's departure on a fresh wide row: its penultimate word ("the")
+ // flushes at5D3A, the final word at5D40 and the row clear at5D44.
+ // Nothing below5D2E is saved; the caller keeps those cells.
+ trainDeparture(text){
+  const last=text.lastIndexOf(' ');
+  this.savedGlyphFrame(text[last-1],last-1,0x5D3A,{to:0x5D33});
+  this.savedGlyphFrame(text.at(-1),text.length-1,0x5D40,{to:0x5D37});
+  this.savedGlyphFrame(' ',35,0x5D44,{to:0x5D3F,clear:true});
  }
  finalGlyphScan(character,column){
   const shift=(2+column*7)&7,lastRowFlags=incrementFlags(0x56);
@@ -321,7 +357,7 @@ export class RandomDisplay {
   // Z80 CP takes undocumented X/Y from the operand. A row-clear reaches it
   // after AND 0. A9F5 supplies the remaining word length as the caller's B.
   for(let at=frame-4;at<frame;at++)if(at>=0x5CEC&&(at<=0x5D2B||at===0x5D30))delete s[at];
-  const code=c.charCodeAt(0),difference=(code-13)&255,flags=2|8|(difference&128)|(difference===0?64:0)|((code&15)<13?16:0)|(((code^13)&(code^difference)&128)?4:0)|(code<13?1:0);
+  const code=c.charCodeAt(0),flags=upperCallerFlags(code);
   const narrowClear=descriptor===0x5A20&&this.state.windowMode===1&&this.state.counter!==15;
   put(frame-2,descriptor===0x5A20?(narrowClear?0x10:0x54):flags);put(frame-1,code);
   if(callerCount!==null||descriptor===0x5A20){put(frame-4,shift);put(frame-3,descriptor===0x5A20?1:callerCount);}

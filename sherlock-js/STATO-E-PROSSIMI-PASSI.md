@@ -1,6 +1,6 @@
 # Stato del gameplay e ordine di completamento
 
-Aggiornamento 18 dicembre 2026.
+Aggiornamento 19 dicembre 2026.
 
 Con grafica nativa, il motore JavaScript e lo Spectrum coincidono
 dall’accensione alla vittoria **$6AF3** a Victoria per i seed 0, 1 e 137.
@@ -20,14 +20,18 @@ Salva/Carica. L’ultimo limite, $CB29 alle 19:41, è il record del fatto
 $9997 lasciato in IX dal test di Lestrade $EB19 e ripubblicato dalle
 attese $E5AA. [Produttore di $CB29](PRODUTTORE-CB29-FATTI-EB19.md).
 
+Restando a Victoria, la stessa variante coincide ora **fino al finale
+$6A33** di giovedì alle 10:00 (piani venduti): 4.143 passi dal SAVE 3203,
+2.161 estrazioni, due Salva/Carica. Gli ultimi limiti erano il frame di
+decodifica del chronicle portato e gli annunci notturni del treno.
+[Prolungamento](PROLUNGAMENTO-LOOK-AGGIUNTIVO.md),
+[Annunci dei treni](ANNUNCI-TRENI-NOTTURNI.md).
+
 ## Lavoro ancora aperto
 
-1. **Variante LOOK aggiuntivo prolungata.** Nell’originale, restando a
-   Victoria, la partita termina giovedì alle 10:00 con il finale $6A33
-   (piani venduti). Il JS coincide fino a giovedì 01:38. Il prossimo
-   limite è $5D26 alle 01:39: flag F della «m» di «steam»
-   nell’annuncio del treno delle 01:29, a ridosso del MORE.
-   [Prolungamento](PROLUNGAMENTO-LOOK-AGGIUNTIVO.md). IY dopo $EB19
+1. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
+   $CBEA è dimostrato per i treni su riga larga fresca con immagine. Cab,
+   finestre strette e righe già iniziate restano esclusi. IY dopo $EB19
    resta ignoto: il predicato $DDB8/$CBA7 non è proiettato.
 2. **Altre interazioni e seed.** Ampliare le storie delle deduzioni
    e dei finali. Il comportamento di NEW, Riavvia e LOAD è

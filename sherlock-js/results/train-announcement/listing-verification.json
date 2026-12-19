@@ -1,0 +1,19 @@
+{
+ "instructions": 78,
+ "bytes_roundtripped": 122,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "CBC2",
+   "end_exclusive": "CC0B",
+   "kind": "code",
+   "label": "Notifica di arrivo:entit\u00e0 pi\u00f9 esterna,attore corrente e testo compresso 68ED"
+  },
+  {
+   "start": "C388",
+   "end_exclusive": "C3B9",
+   "kind": "code",
+   "label": "Glifo:registri salvati sotto il frame di ingresso"
+  }
+ ]
+}

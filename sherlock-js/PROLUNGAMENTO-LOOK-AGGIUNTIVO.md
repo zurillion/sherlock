@@ -109,3 +109,8 @@ $A9B7–$A9DE.
 `test/extra-look-prolongation.test.mjs`: integrità del prolungamento e
 finale $6A33, i 210 casi controllati sul motore e il confronto rigoroso dal
 SAVE 3203 fino al nuovo limite, compreso il rifiuto atteso su $5D26.
+
+## Seguito
+
+Il limite $5D26 è risolto: [Annunci notturni dei treni](ANNUNCI-TRENI-NOTTURNI.md).
+Il JS coincide ora fino al finale $6A33.

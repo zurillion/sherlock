@@ -1,0 +1,274 @@
+{
+ "protocol": "JS twin of the night train announcements: controlled CBC2 re-executions, natural night frames and the replay to the 6A33 ending.",
+ "arrival_cells": 36,
+ "departure_cells": 18,
+ "arrival": {
+  "5D1C": 0,
+  "5D1D": 0,
+  "5D1E": 4,
+  "5D1F": 1,
+  "5D20": 37,
+  "5D21": 80,
+  "5D22": 11,
+  "5D23": 92,
+  "5D24": 4,
+  "5D25": 1,
+  "5D26": 10,
+  "5D27": 109,
+  "5D28": 0,
+  "5D29": 0,
+  "5D2A": 0,
+  "5D2B": 0,
+  "5D2C": 6,
+  "5D2D": 1,
+  "5D2E": 42,
+  "5D2F": 80,
+  "5D30": 0,
+  "5D31": 0,
+  "5D32": 6,
+  "5D33": 1,
+  "5D34": 0,
+  "5D35": 0,
+  "5D36": 7,
+  "5D37": 1,
+  "5D38": 62,
+  "5D39": 80,
+  "5D3A": 32,
+  "5D3B": 90,
+  "5D3C": 7,
+  "5D3D": 1,
+  "5D3E": 84,
+  "5D3F": 32
+ },
+ "departure": {
+  "5D2E": 0,
+  "5D2F": 0,
+  "5D30": 1,
+  "5D31": 1,
+  "5D32": 54,
+  "5D33": 80,
+  "5D34": 0,
+  "5D35": 0,
+  "5D36": 0,
+  "5D37": 1,
+  "5D38": 0,
+  "5D39": 0,
+  "5D3A": 7,
+  "5D3B": 1,
+  "5D3C": 62,
+  "5D3D": 80,
+  "5D3E": 32,
+  "5D3F": 90
+ },
+ "controlled": [
+  {
+   "counter": 0,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 1,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 2,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 3,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 4,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 5,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 6,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 7,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 8,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 9,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 10,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 11,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 12,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 13,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 14,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  },
+  {
+   "counter": 15,
+   "frames": [
+    "5D28",
+    "5D34",
+    "5D36",
+    "5D42",
+    "5D3C"
+   ],
+   "clear_calls": 36,
+   "mismatches": []
+  }
+ ],
+ "natural": {
+  "arrivals": 83,
+  "departures": 82,
+  "mismatches": [],
+  "departure_below_5D2E": 0
+ },
+ "replay": {
+  "steps_compared": 828,
+  "owned_cell_values": 29310,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "ended": {
+   "entry": "9E74",
+   "reason": "story",
+   "text_pointer": "6A33"
+  }
+ }
+}

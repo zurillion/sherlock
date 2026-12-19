@@ -553,6 +553,17 @@ for candidate in candidates:
    note=decode_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Night trains at Victoria: CBC2/CBEA/CC07 arrival and 7611 departure frames.
+train_controls=source(ROOT/'results/train-announcement/announcement-controls.json.gz','Arrivo del treno delle20:19 rieseguito da CBC2 con il contatore A019=0..15:stessi frame C388 e stessi byte5D1C..5D3F')
+train_night=source(ROOT/'results/train-announcement/night-frames.json.gz','Notte naturale a Victoria:83 arrivi e82 partenze,scritture dello stack5D10..5D3F classificate per tick')
+train_notes={0xCBEA:'Treno che si muove da solo:articolo e qualificatore a C388/SP5D28,nome a5D36,«enters.» a5D3C,pulizia della riga a5D40,su riga larga fresca con immagine.',0xCC07:'68ED stampa «A steam train enters.»:dal qualificatore restano5D1C..5D27,dal nome5D2A..5D2F.',0xC388:'Annunci notturni del treno:AF del chiamante salvato in5D26/27 sull ultima lettera di «steam».',0xC3B7:'Annunci notturni:lo shift della «n» di «train» resta in5D2C finché arriva il treno successivo.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in train_notes):
+  candidate['sources'].extend([train_controls,train_night])
+  for rr in candidate['rows']:
+   note=train_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

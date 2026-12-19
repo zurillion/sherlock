@@ -156,6 +156,12 @@ export class NpcRuntime {
   const narrowTrain=screen?.pictureWindow&&text==='7611'&&screen.windowMode===1&&
    screen.cursor===0&&!screen.pending&&screen.counter<=12;
   if(narrowTrain)extra.push(0x5D23);
+  // On a fresh wide picture row 7611 flushes "the" at5D3A, "station." at
+  // 5D40 and clears at5D44: its deepest save is5D2E, so the arrival's lower
+  // frame stays. Only counters below the MORE pause were observed.
+  const wideTrain=visible&&screen?.pictureWindow&&text==='7611'&&screen.windowMode===0&&
+   screen.cursor===0&&!screen.pending&&screen.counter<15;
+  if(wideTrain)for(let at=0x5D1C;at<0x5D2E;at++)extra.push(at);
   const c=visible?g.npcTextContext(actor,{preserveFlags:context.preserveGlyphFlags===true,preserveScan,preserveArrivalName,extra}):{};if(visible&&context.actorNameFrame)c.actorNamePrefix=write=>{const display=g.sourceDisplay,{glyphFrame,upperGlyphKnown,glyphFlagsKnown}=display;
    display.glyphFrame=context.actorNameFrame;display.upperGlyphKnown=context.actorNameUpper===true;
    if(context.preserveTriciaPrefix)display.glyphFlagsKnown=true;
@@ -216,7 +222,9 @@ export class NpcRuntime {
     };
    }
   }
-  const value=g.text.render(text,{...context,...c,actor});if(visible)messages.push(g.textMessage(value,c));return value;
+  const value=g.text.render(text,{...context,...c,actor});if(visible)messages.push(g.textMessage(value,c));
+  if(wideTrain&&value.length<36)g.sourceDisplay.trainDeparture(value);
+  return value;
  }
  inspect(id,actor,messages){
   const start=messages.length,g=this.game,e=this.w.entity(id);e.status|=64;
@@ -849,6 +857,11 @@ export class NpcRuntime {
     // CBEA enters the notification with one extra saved register pair.
     message.scene_trace=[{kind:'rule-arrival-person-prefix',start:0,end:name.indexOf(' '),frame:0x5D28}];
     message.rule_arrival_tick=w.tick;
+   }else if(id===outer&&id===notification.actor&&!w.entity(id).person&&g.word(w.entity(id).noun)==='train'){
+    // The same CBEA notification announces a train that moves itself.
+    // Its qualifier and noun frames are traced; other vehicles are not.
+    const words=name.split(' ');
+    if(words.length===3)message.rule_arrival_vehicle={qualifierEnd:words[0].length+1+words[1].length,nounEnd:name.length};
    }
    messages.push(message);g.projectMessages([message]);
   } // An internal, non-directional departure is silent in CAAF/CBC2.
