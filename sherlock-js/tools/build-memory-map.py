@@ -586,6 +586,17 @@ for candidate in candidates:
    note=departure_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Portman Street, seed 137 without graphics: the OPEN body keeps the entering IY published by E5DF.
+cb2a_evidence=source(ROOT/'results/cb2a-portman/bridge-chronology.json.gz','Seed137 senza grafica da mercoledì15:00 alla lettura di CB2A:tutte le chiamate al ponte CB2C/CB34')
+cb2a_listing=source(ROOT/'results/cb2a-portman/cb2a-portman.asm','Estratti verificati di CB2C e DEA4/DEB6')
+cb2a_notes={0xCB3B:'Portman Street,mercoledì19:21:E5DF(attore4)pubblica IY=E5D8;attese E5AA,F198 e l OPEN DEA4 del giardiniere lo ripubblicano;la cuoca legge CB2A=D8.',0xDEA4:'116 corpi OPEN/CLOSE su116 da mercoledì15:00 restituiscono l IY ricaricato da CB2C.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in cb2a_notes):
+  candidate['sources'].extend([cb2a_evidence,cb2a_listing])
+  for rr in candidate['rows']:
+   note=cb2a_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

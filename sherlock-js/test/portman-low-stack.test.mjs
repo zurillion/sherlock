@@ -22,14 +22,14 @@ test('Original evidence: SP5D24 glyph scan and video, brief room sentences, cont
   assert.deepEqual(e, report.evidence);
 });
 
-test('Seed 137 graphics off: Portman Street until Wednesday 19:20, then the $CB2A limit', async () => {
+test('Seed 137 graphics off: Portman Street through the end of the corpus at Wednesday 22:00', async () => {
   const result = await run();
   assert.equal(result.native_corpus_sha256, report.native_corpus_sha256);
   assert.equal(result.checkpoints, 567);
-  assert.equal(result.agreed_checkpoints, 550);
-  assert.equal(result.last_agreed_clock.label, 'Wed 07:20pm');
+  assert.equal(result.agreed_checkpoints, 567);
+  assert.equal(result.last_agreed_clock.label, 'Wed 10:00pm');
   assert.equal(result.compared_post_boot_draws, report.compared_post_boot_draws);
   assert.equal(result.compared_post_boot_reads, report.compared_post_boot_reads);
-  assert.match(result.next_limit.message, /^550 .*\$CB2A/);
+  assert.equal(result.next_limit, null);
   assert.deepEqual(result, report);
 });

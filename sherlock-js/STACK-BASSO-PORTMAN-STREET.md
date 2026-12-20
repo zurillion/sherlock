@@ -149,8 +149,10 @@ Il [rapporto](results/portman-low-stack/verification.json) e il
 
 - **528 checkpoint su 567** coincidevano con questo lavoro, fino a
   mercoledì alle 16:00 (8.177 estrazioni e 17.700 letture); dopo la
-  regola delle partenze il rapporto rigenerato ne conta **550**, fino
-  alle 19:20 (8.694 estrazioni e 18.826 letture);
+  regola delle partenze ne coincidevano 550, fino alle 19:20; dopo
+  quella dell'IY entrante ([OPEN/CLOSE](IY-ENTRANTE-OPEN-CLOSE.md)) il
+  rapporto rigenerato li conta **tutti e 567**, fino alle 22:00
+  (9.039 estrazioni e 19.568 letture);
 - con le altre prove già presenti: arena dei record, bitmap, pacchetti
   della pagina, e ripresa dopo Salva/Carica a ogni comando.
 

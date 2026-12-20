@@ -1,0 +1,25 @@
+{
+ "instructions": 14,
+ "bytes_roundtripped": 42,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "CB2C",
+   "end_exclusive": "CB40",
+   "kind": "code",
+   "label": "Ponte delle regole: ricarica IX/IY da CB28..CB2B, chiama il corpo, salva IX/IY"
+  },
+  {
+   "start": "DEA4",
+   "end_exclusive": "DEAF",
+   "kind": "code",
+   "label": "Corpo OPEN ordinario"
+  },
+  {
+   "start": "DEB6",
+   "end_exclusive": "DEC1",
+   "kind": "code",
+   "label": "Corpo CLOSE ordinario"
+  }
+ ]
+}

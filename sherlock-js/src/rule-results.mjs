@@ -8,8 +8,8 @@ export class RuleResults {
  constructor(host){this.host=host;}
  get state(){return this.host.state;}
  get values(){return this.state.ruleResultPointers??[null,null];}
- invalidate(){this.state.ruleResultPointers=[null,null];}
- write(first,second){this.state.ruleResultPointers=[first??null,second??null];}
+ invalidate(){this.changes=(this.changes??0)+1;this.state.ruleResultPointers=[null,null];}
+ write(first,second){this.changes=(this.changes??0)+1;this.state.ruleResultPointers=[first??null,second??null];}
  read(address){const n=this.values[Math.floor((address-0xCB28)/2)];return word(n)?(address&1?n>>>8:n&255):null;}
  ordinaryAction(out,previous){
   if(out.cost>0&&(out.action>=1&&out.action<=10||out.action===28)){

@@ -1,0 +1,241 @@
+{
+ "protocol": "Offline original Sherlock1984: ordered CB2C/CB34/CB37 chronology up to the CB2A read at Portman Street.\n\nNatural history results/seed-and-saves/brown-prolonged-route.txt (seed 137, free initial LOOK, all 24\nactors, native graphics off after boot, A011=0). The observer is attached from the first prompt or\ncontinuation at or after tick 3300 (Wed 15:00) until the first random-draw read of CB2A at or after\ntick 3560 (Wed 19:19). It records every rule-bridge call: entry kind, rule header (IY before the\nbridge loads anything), IX/IY before the reload, at the handler, after both stores, the stored words,\nactor, arguments, tick, caller and handler. Calls are paired by SP so nested bridges keep their own\nframe. Every change of CB28..CB2B outside CB37/CB3B is flagged as unclassified. No RAM, register or\nPC patch; nothing is imported into JS.\nWrites results/cb2a-portman/bridge-chronology.json.gz and chain.json.",
+ "route_sha256": "2e73c30da8f99939e96ad0702aa9ed597c5b853bada7489b74b8ae1133e25b08",
+ "start_clock": {
+  "tick": 3300,
+  "due": 3481,
+  "minute": 59,
+  "hour": 2,
+  "day": 2,
+  "period": "pm",
+  "label": "Wed 02:59pm"
+ },
+ "read": {
+  "tick": 3562,
+  "actor": 9,
+  "address": "CB2A",
+  "value": 216,
+  "command": "WAIT UNTIL 10PM"
+ },
+ "bridge_calls": 9452,
+ "completed_calls": 9451,
+ "returns_without_recorded_entry": 0,
+ "unclassified_transitions": [],
+ "provenance_chain": [
+  {
+   "index": 9446,
+   "entry": "CB34",
+   "sp": 23914,
+   "caller": "C9EE",
+   "header": "E5D8",
+   "tick": 3562,
+   "actor": 4,
+   "action": 129,
+   "arguments": [
+    4,
+    2
+   ],
+   "command": "WAIT UNTIL 10PM",
+   "before": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "stored_before": "6f8761dd",
+   "depth": 0,
+   "handler": "E5DF",
+   "at_handler": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": true
+   },
+   "stored": "dc8cd8e5"
+  },
+  {
+   "index": 9447,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "E5A8",
+   "tick": 3562,
+   "actor": 6,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "command": "WAIT UNTIL 10PM",
+   "before": {
+    "ix": "8D0F",
+    "iy": "E5A8"
+   },
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "stored_before": "dc8cd8e5",
+   "depth": 0,
+   "handler": "E5AA",
+   "at_handler": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored": "dc8cd8e5"
+  },
+  {
+   "index": 9448,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "E5A8",
+   "tick": 3562,
+   "actor": 104,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "command": "WAIT UNTIL 10PM",
+   "before": {
+    "ix": "8D0F",
+    "iy": "E5A8"
+   },
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "stored_before": "dc8cd8e5",
+   "depth": 0,
+   "handler": "E5AA",
+   "at_handler": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored": "dc8cd8e5"
+  },
+  {
+   "index": 9449,
+   "entry": "CB2C",
+   "sp": 23916,
+   "caller": "CA67",
+   "header": "F198",
+   "tick": 3562,
+   "actor": 8,
+   "action": 255,
+   "arguments": [
+    30,
+    255
+   ],
+   "command": "WAIT UNTIL 10PM",
+   "before": {
+    "ix": "8EF6",
+    "iy": "F198"
+   },
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "stored_before": "dc8cd8e5",
+   "depth": 0,
+   "handler": "F19A",
+   "at_handler": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored": "dc8cd8e5"
+  },
+  {
+   "index": 9450,
+   "entry": "CB2C",
+   "sp": 23920,
+   "caller": "CA67",
+   "header": "DE9D",
+   "tick": 3562,
+   "actor": 8,
+   "action": 36,
+   "arguments": [
+    48,
+    255
+   ],
+   "command": "WAIT UNTIL 10PM",
+   "before": {
+    "ix": "9098",
+    "iy": "DE9D"
+   },
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "stored_before": "dc8cd8e5",
+   "depth": 0,
+   "handler": "DEA4",
+   "at_handler": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "9098",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored": "9890d8e5"
+  }
+ ],
+ "by_handler": {
+  "D6C1": 1,
+  "D6CE": 1,
+  "D719": 1,
+  "D76D": 1,
+  "D770": 2,
+  "D780": 1,
+  "D7DD": 1,
+  "D7E1": 2,
+  "D7FC": 1,
+  "DC4E": 62,
+  "DC5B": 60,
+  "DCD2": 89,
+  "DD07": 89,
+  "DD6E": 1315,
+  "DDB8": 554,
+  "DDC2": 551,
+  "DDD4": 1,
+  "DEA4": 58,
+  "DEB6": 58,
+  "E48A": 1315,
+  "E49B": 2,
+  "E4B0": 2,
+  "E4CB": 441,
+  "E531": 2,
+  "E573": 32,
+  "E57E": 32,
+  "E5AA": 1274,
+  "E5B1": 295,
+  "E5DF": 263,
+  "E601": 1315,
+  "E604": 1315,
+  "F19A": 311,
+  "F1D8": 4
+ }
+}

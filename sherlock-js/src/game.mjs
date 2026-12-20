@@ -180,10 +180,13 @@ export class Game {
   if([11,23,41,42,44].includes(action)&&slot===0&&nominal.length===1&&w.perceived(nominal[0].id)&&w.entities.some(p=>p.person&&p.id!==w.player&&w.owns(p.id,nominal[0].id)))return {message:this.error(`YOU CANNOT TAKE ${w.name(nominal[0].id).toUpperCase()}.`)};
   return {message:this.error(`YOU CANNOT ${verb} THE ${query}`)};
  }
- executeAs(node,actor,{textContext=null,requestRestriction=false}={}){const previous=this.actingActor,pending=this.pending,priorText=this.actingTextContext,priorRestriction=this.actingRequestRestriction;this.actingActor=actor;this.actingTextContext=textContext;this.actingRequestRestriction=requestRestriction;try{return this.execute(node);}finally{this.actingActor=previous;this.actingTextContext=priorText;this.actingRequestRestriction=priorRestriction;this.pending=pending;}}
- execute(node){
-  const prior=this.world.npcs?[...this.npcRuntime.ruleResults.values]:null;
-  if(this.world.npcs)this.npcRuntime.ruleResults.invalidate();
+ executeAs(node,actor,{textContext=null,requestRestriction=false,enteringResults=null}={}){const previous=this.actingActor,pending=this.pending,priorText=this.actingTextContext,priorRestriction=this.actingRequestRestriction;this.actingActor=actor;this.actingTextContext=textContext;this.actingRequestRestriction=requestRestriction;try{return this.execute(node,{enteringResults});}finally{this.actingActor=previous;this.actingTextContext=priorText;this.actingRequestRestriction=priorRestriction;this.pending=pending;}}
+ execute(node,{enteringResults=null}={}){
+  const results=this.world.npcs?this.npcRuntime.ruleResults:null,current=results?[...results.values]:null;
+  // An NPC action already revoked the results before its preflight; it
+  // passes the words CB2C will reload when nothing changed them since.
+  const prior=enteringResults&&current.every(v=>v===null)?enteringResults:current;
+  if(results)results.invalidate();
   const out=this.executeNode(node);
   if(this.world.npcs)this.npcRuntime.ruleResults.ordinaryAction(out,prior);
   return out;

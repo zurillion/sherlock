@@ -29,8 +29,8 @@ decodifica del chronicle portato e gli annunci notturni del treno.
 
 Con il seed 137 e la grafica spenta, la partita degli indizi dei Brown
 prosegue a Portman Street fino a mercoledì alle 22:00. Coincidono
-**550 checkpoint su 567**, fino a mercoledì alle 19:20, con 8.694
-estrazioni e 18.826 letture. Il limite delle 16:50 di martedì era lo
+**tutti i 567 checkpoint**, fino a mercoledì alle 22:00, con 9.039
+estrazioni e 19.568 letture. Il limite delle 16:50 di martedì era lo
 shift della «s» di «Mrs», salvato in $5D1A alle 11:37: ora sono
 dimostrati il produttore e i tre messaggi che lo conservano.
 [Stack basso a Portman Street](STACK-BASSO-PORTMAN-STREET.md).
@@ -38,12 +38,16 @@ Il limite delle 16:10 di mercoledì era $A022: lo pubblica «Mrs Jones
 goes south.» alle 14:07 di martedì, con la parola SOUTH del modello
 della direzione. Le partenze fuori scena non lo toccano.
 [Riferimento delle partenze](RIFERIMENTO-PARTENZE-A022.md).
+L'ultimo limite, alle 19:21, era $CB2A: l'OPEN del giardiniere
+ripubblica l'IY entrante $E5D8.
+[IY entrante nei corpi OPEN/CLOSE](IY-ENTRANTE-OPEN-CLOSE.md).
 
 ## Lavoro ancora aperto
 
-1. **Ingresso $CB2A a Portman Street.** Mercoledì alle 19:30
-   (checkpoint 550) il generatore legge $CB2A, che il motore JS
-   non conosce. Trovarne produttore e durata.
+1. **Oltre le 22:00 di mercoledì a Portman Street.** Il corpus del
+   seed 137 senza grafica coincide fino alla fine. Prolungare il
+   percorso (o farne uno nuovo verso un finale) per trovare il
+   prossimo ingresso non ricostruito.
 2. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
    $CBEA è dimostrato per i treni su riga larga fresca con immagine. Cab,
    finestre strette e righe già iniziate restano esclusi. IY dopo $EB19

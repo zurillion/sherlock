@@ -685,13 +685,18 @@ export class NpcRuntime {
   // Action lookup: a resolved entity without an OPEN/CLOSE rule is a
   // failed operation, not an untranslated special body (e.g. Daphne ED2A).
   if([14,36].includes(action)&&!w.entity(args[0]).rules.some(r=>r.action===action))return no();
+  // CB2C reloads CB28..CB2B into IX/IY before the selected body. Keep the
+  // entering words for that body only if no modelled bridge call changes
+  // them first; the body still decides what it publishes.
+  const entering=[...this.ruleResults.values];
   this.ruleResults.invalidate(); // Selected ordinary callbacks remain unknown until projected.
+  const untouched=this.ruleResults.changes;
   if(action===31){const vehicle=w.entity(args[0]);if(!g.cab.available(vehicle,actor))return no();g.text.setQualifierMode(0);g.cab.arrive(vehicle,actor,{domainAction:!context.request});const out={messages:[{kind:'narrative',text:w.name(actor)+' hails '+w.name(vehicle.id)+'.'}],cost:1,action,args};this.showAction(out,actor,messages,actions,{argumentFlags:!context.request&&!context.isolated});this.bind(context,args);return yes(1,{args});}
   if(input[0]===255||classByAction[action]===undefined)preflightRejected=this.checkAction(action,args,actor,{ordinaryDomain:!context.request&&!context.isolated})===false;
   const headerCost=g.data.entities[args[0]]?.rules.find(r=>r.action===action)?.headerCost??g.data.actions.find(a=>a.id===action)?.headerCost;if(headerCost!==null&&headerCost!==undefined)this.temporaryCost(headerCost);
   this.state.executionPhase=1;this.state.announcementMode=1; // C53C / CA37: execute the selected action.
   if(action>=1&&action<=10&&!preflightRejected&&!context.request&&!context.isolated)g.sourceDisplay.directionalSearchReturn();
-  const out=g.executeAs(this.node(action,args),actor,{textContext:context.prefab&&[47,48].includes(action)?{actorNameFrame:0x5D1A}:null});if(actor===w.player&&!out.projected&&out.messages.some(m=>m.kind==='narrative')){g.sourceDisplay.feed('\n');messages.push({kind:'narrative',text:'',raw_text:'\n'});}
+  const out=g.executeAs(this.node(action,args),actor,{textContext:context.prefab&&[47,48].includes(action)?{actorNameFrame:0x5D1A}:null,enteringResults:this.ruleResults.changes===untouched?entering:null});if(actor===w.player&&!out.projected&&out.messages.some(m=>m.kind==='narrative')){g.sourceDisplay.feed('\n');messages.push({kind:'narrative',text:'',raw_text:'\n'});}
   // Only a rejected global header with no local override proves no callback ran.
   if(preflightRejected&&!g.data.argumentChecks.entities[args[0]]?.[action]&&!out.cost&&!out.objectRule)this.ruleResults.write(...priorResults);
   this.showAction(out,actor,messages,actions,{argumentFlags:!context.request&&!context.isolated});

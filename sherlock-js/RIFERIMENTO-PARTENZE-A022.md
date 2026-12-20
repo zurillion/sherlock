@@ -90,6 +90,10 @@ comprese le letture di `$A022` alle 16:10 e di `$A023` alle 17:40.
 **Prossimo limite.** Al checkpoint 550 (mercoledì 19:30) il generatore legge
 `$CB2A`, un byte che il motore non conosce ancora.
 
+**Superato.** `$CB2A` è l'IY entrante ripubblicato dall'OPEN del giardiniere:
+vedi [IY entrante nei corpi OPEN/CLOSE](IY-ENTRANTE-OPEN-CLOSE.md). Il corpus
+ora coincide su tutti i 567 checkpoint.
+
 ## File
 
 - Sonda: `tools/probe-departure-reference.py` → `results/departure-reference/evidence.json.gz`

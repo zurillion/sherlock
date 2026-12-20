@@ -2,24 +2,19 @@
  "seed": 137,
  "native_corpus_sha256": "084512962002020dee6b28348b2a60d77a066e83a99215bae83334b70977ea5c",
  "checkpoints": 567,
- "agreed_checkpoints": 550,
+ "agreed_checkpoints": 567,
  "last_agreed_clock": {
-  "tick": 3561,
+  "tick": 3721,
   "due": 3721,
-  "minute": 20,
-  "hour": 7,
+  "minute": 0,
+  "hour": 10,
   "day": 2,
   "period": "pm",
-  "label": "Wed 07:20pm"
+  "label": "Wed 10:00pm"
  },
- "compared_post_boot_draws": 8694,
- "compared_post_boot_reads": 18826,
- "next_limit": {
-  "index": 550,
-  "clock": "Wed 07:30pm",
-  "message": "550 Ingresso casuale originale non ancora ricostruito: $CB2A. Il comando non è stato applicato.",
-  "js_clock": "Wed 07:21pm"
- },
+ "compared_post_boot_draws": 9039,
+ "compared_post_boot_reads": 19568,
+ "next_limit": null,
  "evidence": {
   "route_sha256": "2e73c30da8f99939e96ad0702aa9ed597c5b853bada7489b74b8ae1133e25b08",
   "frame24": {

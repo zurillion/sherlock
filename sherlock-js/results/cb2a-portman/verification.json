@@ -1,0 +1,134 @@
+{
+ "route_sha256": "2e73c30da8f99939e96ad0702aa9ed597c5b853bada7489b74b8ae1133e25b08",
+ "chronology_sha256": "d849a6a9139195449d9fa8233a035c07dde31ff6e9b47348223c8f8befadbd90",
+ "start_clock": "Wed 02:59pm",
+ "read": {
+  "tick": 3562,
+  "actor": 9,
+  "address": "CB2A",
+  "value": 216,
+  "command": "WAIT UNTIL 10PM"
+ },
+ "bridge_calls": 9452,
+ "unclassified_transitions": 0,
+ "returns_without_recorded_entry": 0,
+ "chain": [
+  {
+   "tick": 3562,
+   "actor": 4,
+   "action": 129,
+   "arguments": [
+    4,
+    2
+   ],
+   "entry": "CB34",
+   "header": "E5D8",
+   "handler": "E5DF",
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": true
+   },
+   "stored_before": "6f8761dd",
+   "stored": "dc8cd8e5"
+  },
+  {
+   "tick": 3562,
+   "actor": 6,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "entry": "CB2C",
+   "header": "E5A8",
+   "handler": "E5AA",
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored_before": "dc8cd8e5",
+   "stored": "dc8cd8e5"
+  },
+  {
+   "tick": 3562,
+   "actor": 104,
+   "action": 255,
+   "arguments": [
+    255,
+    255
+   ],
+   "entry": "CB2C",
+   "header": "E5A8",
+   "handler": "E5AA",
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored_before": "dc8cd8e5",
+   "stored": "dc8cd8e5"
+  },
+  {
+   "tick": 3562,
+   "actor": 8,
+   "action": 255,
+   "arguments": [
+    30,
+    255
+   ],
+   "entry": "CB2C",
+   "header": "F198",
+   "handler": "F19A",
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "8CDC",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored_before": "dc8cd8e5",
+   "stored": "dc8cd8e5"
+  },
+  {
+   "tick": 3562,
+   "actor": 8,
+   "action": 36,
+   "arguments": [
+    48,
+    255
+   ],
+   "entry": "CB2C",
+   "header": "DE9D",
+   "handler": "DEA4",
+   "loaded": {
+    "ix": "8CDC",
+    "iy": "E5D8"
+   },
+   "returned": {
+    "ix": "9098",
+    "iy": "E5D8",
+    "z": false
+   },
+   "stored_before": "dc8cd8e5",
+   "stored": "9890d8e5"
+  }
+ ],
+ "open_close_bodies": 116,
+ "open_close_keep_entering_iy": 116
+}
