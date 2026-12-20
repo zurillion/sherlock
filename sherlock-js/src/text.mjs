@@ -57,6 +57,11 @@ export class Text {
   // CA76/A323 buffers the dictionary direction before printing the period.
   const scene_trace=[{kind:'raw-text-buffer',start:prefix.length,end:text.length,affectsStack:false,
    events:Array.from(' '+word+'.',c=>({c,known:true}))}];
+  // A3A5 passes the direction's model word last: A88C stores it, then
+  // A8B5 stores the same descriptor while the word is flushed. Nothing
+  // later in the sentence (the period) is a dictionary word.
+  const reference=this.directionRejectionReference(direction);
+  if(reference!==null)scene_trace.push({kind:'final-dictionary-reference',value:reference});
   // In the relocation announcement, CA76 formats the qualified subject
   // before the verb. C388's frame for the first word is 5D2A.
   const mover=relocatingActor===null?null:this.world.entity(relocatingActor);

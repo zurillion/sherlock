@@ -1,0 +1,80 @@
+{
+ "route_sha256": "2e73c30da8f99939e96ad0702aa9ed597c5b853bada7489b74b8ae1133e25b08",
+ "evidence_sha256": "4920571e46217047a3bf2bbcdc5979cc6a963fac3e8119ddccbeb189e70a73b6",
+ "final_clock": "Wed 10:00pm",
+ "stores": 6710,
+ "last_store_tick": 1807,
+ "unclassified_transitions": 0,
+ "departures": [
+  {
+   "tick": 152,
+   "actor": 2,
+   "tail": "Inspector Lestrade goes south.",
+   "a88c": "081A",
+   "a8b5": "081A",
+   "model": "081A",
+   "js": "081A",
+   "next_store_tick": 153
+  },
+  {
+   "tick": 157,
+   "actor": 4,
+   "tail": "Constable Straker goes west.",
+   "a88c": "0992",
+   "a8b5": "0992",
+   "model": "0992",
+   "js": "0992",
+   "next_store_tick": 158
+  },
+  {
+   "tick": 376,
+   "actor": 1,
+   "tail": "china man goes north.",
+   "a88c": "05C3",
+   "a8b5": "05C3",
+   "model": "05C3",
+   "js": "05C3",
+   "next_store_tick": 376
+  },
+  {
+   "tick": 960,
+   "actor": 7,
+   "tail": "Percival Ffoulkes goes north.",
+   "a88c": "05C3",
+   "a8b5": "05C3",
+   "model": "05C3",
+   "js": "05C3",
+   "next_store_tick": 960
+  },
+  {
+   "tick": 1807,
+   "actor": 95,
+   "tail": "Mrs Jones goes south.",
+   "a88c": "081A",
+   "a8b5": "081A",
+   "model": "081A",
+   "js": "081A",
+   "next_store_tick": null
+  }
+ ],
+ "reads": [
+  {
+   "address": "A022",
+   "tick": 3364,
+   "actor": 3,
+   "value": 26,
+   "last_store_tick": 1807,
+   "last_store": "081A",
+   "agrees": true
+  },
+  {
+   "address": "A023",
+   "tick": 3456,
+   "actor": 8,
+   "value": 8,
+   "last_store_tick": 1807,
+   "last_store": "081A",
+   "agrees": true
+  }
+ ]
+}

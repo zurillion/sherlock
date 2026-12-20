@@ -575,6 +575,17 @@ for candidate in candidates:
    note=portman_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Visible NPC departures, seed 137 without graphics: the direction is the last dictionary reference.
+departure_evidence=source(ROOT/'results/departure-reference/evidence.json.gz','Seed137 senza grafica fino a mercoledì22:00:tutti gli store A88C/A8B5 di A022 e le letture del generatore')
+departure_listing=source(ROOT/'results/departure-reference/departure-reference.asm','Estratti verificati di A37D e A880/A8B5')
+departure_notes={0xA3A2:'Partenze visibili «X goes DIR.»:ultima word la direzione(5 casi naturali);Mrs Jones goes south lascia081A dalle14:07 di martedì,letto da Watson(A022=1A)mercoledì16:10.',0xA887:'Partenze fuori scena:5C3C zero,nessuno store;dopo il tick1807 nessuno store fino a mercoledì22:00.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in departure_notes):
+  candidate['sources'].extend([departure_evidence,departure_listing])
+  for rr in candidate['rows']:
+   note=departure_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

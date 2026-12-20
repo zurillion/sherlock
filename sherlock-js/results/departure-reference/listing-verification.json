@@ -1,0 +1,19 @@
+{
+ "instructions": 61,
+ "bytes_roundtripped": 109,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "A37D",
+   "end_exclusive": "A3B1",
+   "kind": "code",
+   "label": "Formatter del modello di azione (annuncio CA76/A323 di una partenza)"
+  },
+  {
+   "start": "A880",
+   "end_exclusive": "A8B9",
+   "kind": "code",
+   "label": "Parola del modello: descrittore in DE, store in A022/A023 e stampa"
+  }
+ ]
+}

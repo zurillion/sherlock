@@ -147,8 +147,10 @@ Il gemello JS è [verify-portman-low-stack.mjs](tools/verify-portman-low-stack.m
 Il [rapporto](results/portman-low-stack/verification.json) e il
 [test](test/portman-low-stack.test.mjs) confermano:
 
-- **528 checkpoint su 567** coincidono, fino a mercoledì alle 16:00;
-- 8.177 estrazioni e 17.700 letture dopo l’avvio coincidono;
+- **528 checkpoint su 567** coincidevano con questo lavoro, fino a
+  mercoledì alle 16:00 (8.177 estrazioni e 17.700 letture); dopo la
+  regola delle partenze il rapporto rigenerato ne conta **550**, fino
+  alle 19:20 (8.694 estrazioni e 18.826 letture);
 - con le altre prove già presenti: arena dei record, bitmap, pacchetti
   della pagina, e ripresa dopo Salva/Carica a ogni comando.
 
@@ -160,6 +162,12 @@ JS non lo conosce, quindi il comando viene annullato con
 `not_translated`. Il motore JS non conosce il messaggio che lo ha
 pubblicato. Il prossimo passo è cercarne il produttore con lo stesso
 metodo.
+
+**Superato.** Il produttore è «Mrs Jones goes south.» alle 14:07 di
+martedì: la parola SOUTH del modello, `$081A`. Con questa regola il
+confronto arriva a 550 checkpoint, fino a mercoledì alle 19:20, e il
+rapporto qui sopra è stato rigenerato. Vedi
+[Riferimento delle partenze](RIFERIMENTO-PARTENZE-A022.md).
 
 Dopo il limite, l’originale legge anche $5D24/$5D25 e $5D2B, scritti
 da «Mrs Jones goes south.» alle 14:07, e $5D12, scritto dallo spazio
