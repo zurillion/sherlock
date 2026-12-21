@@ -6,7 +6,7 @@ export class CommandHistory {
  finish(entry,world,{outcome='ok',errors=[]}={}){entry.after={clock:world.clock().label,room:world.roomOf()};entry.outcome=outcome;entry.errors=[...errors];}
  recover(commands){if(this.complete||this.entries.length||!commands?.length)return;this.origin='recovered-tab';for(const text of commands)this.entries.push({number:this.entries.length+1,kind:'command',text,before:null,after:null,outcome:'recovered',errors:[]});}
  format({clock=null,running=false}={}){
-  const m=this.meta,lines=['# Sherlock · cronologia comandi',`# Motore: JavaScript · ${m.profile??'profilo precedente'} · cronologia v1`,`# Seed iniziale: ${m.seed??'non registrato'}`,`# Avvio: ${m.startMode==='original'?'08:01 (LOOK iniziale a pagamento)':'08:00 (descrizione iniziale gratuita)'}`,`# ${this.complete?'Cronologia completa dall’avvio.':'Cronologia parziale: partita precedente; possono mancare comandi e teletrasporti iniziali.'}`];
+  const m=this.meta,lines=['# Sherlock · cronologia comandi',`# Motore: ${m.engine??'JavaScript'} · ${m.profile??'profilo precedente'} · cronologia v1`,`# Seed iniziale: ${m.seed??'non registrato'}`,`# Avvio: ${m.startMode==='original'?'08:01 (LOOK iniziale a pagamento)':'08:00 (descrizione iniziale gratuita)'}`,`# ${this.complete?'Cronologia completa dall’avvio.':'Cronologia parziale: partita precedente; possono mancare comandi e teletrasporti iniziali.'}`];
   if(clock)lines.push(`# Orologio visualizzato: ${clock}${running?' · comando/stampa in corso':''}`);
   lines.push('');
   for(const e of this.entries){

@@ -17,7 +17,7 @@ test('Version-one JS saves migrate to a logical scheduler without losing a clari
  const restored=Game.load(data,saved);assert.deepEqual(restored.submit('ALL'),game.submit('ALL'));assert.equal(restored.dump().version,4);
 });
 test('The engine selector describes both implementations without an automatic fallback',async()=>{
- const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(html.includes('id="engine-select"'));assert(html.includes('Originale · Z80'));assert(html.includes('JavaScript autonomo'));assert(html.includes("'8766':'8768'"));assert(html.includes('Partite separate.'));
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert(html.includes('id="engine-select"'));assert(html.includes('Originale · Z80'));assert(html.includes('JavaScript autonomo'));assert(html.includes("searchParams.set('engine','original')"));assert(html.includes('Partite separate.'));
 });
 for(const phase of ['startup','more','printing','clock-animation'])test('Switching engines during '+phase+' preserves the game without requiring a complete terminal snapshot',()=>{
  const game=new Game(data);game.submit('OPEN DOOR');game.submit('ALL');const before=game.dump(),tab=storage();

@@ -1,0 +1,49 @@
+{
+ "rows": 48,
+ "bytes_roundtripped": 163,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "9FD4",
+   "end_exclusive": "9FD6",
+   "kind": "data",
+   "label": "IY del ciclo principale conservato da SAVE (B0E4) e ripreso dopo LOAD (B0DF). Sta dentro il blocco 840B-A01E, quindi viaggia sul nastro"
+  },
+  {
+   "start": "C040",
+   "end_exclusive": "C089",
+   "kind": "code",
+   "label": "SAVE su cassetta: messaggio, intestazione di 17 byte, pausa, blocco dati, poi verifica dell intestazione"
+  },
+  {
+   "start": "C098",
+   "end_exclusive": "C0A5",
+   "kind": "code",
+   "label": "Errore di nastro: messaggio e attesa di un tasto, ritorno senza carry"
+  },
+  {
+   "start": "C0A5",
+   "end_exclusive": "C0B1",
+   "kind": "data",
+   "label": "Testo «REWIND TAPE», ultimo carattere con bit 7"
+  },
+  {
+   "start": "C0B1",
+   "end_exclusive": "C0BC",
+   "kind": "data",
+   "label": "Testo «TAPE ERROR», ultimo carattere con bit 7"
+  },
+  {
+   "start": "C0BC",
+   "end_exclusive": "C0DF",
+   "kind": "data",
+   "label": "Testo «PLAY SAVED GAME TAPE TO BE LOADED», CR e punto finale con bit 7"
+  },
+  {
+   "start": "C0FE",
+   "end_exclusive": "C10F",
+   "kind": "data",
+   "label": "Intestazione standard di 17 byte del blocco su nastro"
+  }
+ ]
+}

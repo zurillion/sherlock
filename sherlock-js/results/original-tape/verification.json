@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "image_sha256": "45c474365e624a10b24d3298723ece7eade8bd6c986c7af361fd3b39427ec34f",
+ "save": {
+  "clock_before": "Mon 08:05am",
+  "clock_after": "Mon 08:06am",
+  "messages": "START TAPE, THEN PRESS ANY KEY. REWIND TAPE., THEN PRESS ANY KEY.",
+  "rom_calls": [
+   {
+    "rom": "04C2",
+    "flag": 0,
+    "carry": 0,
+    "ix": "C0FE",
+    "de": "0011"
+   },
+   {
+    "rom": "04C2",
+    "flag": 255,
+    "carry": 1,
+    "ix": "840B",
+    "de": "1C14"
+   },
+   {
+    "rom": "0556",
+    "flag": 0,
+    "carry": 0,
+    "ix": "C0FE",
+    "de": "0011"
+   },
+   {
+    "rom": "0556",
+    "flag": 255,
+    "carry": 0,
+    "ix": "840B",
+    "de": "1C14"
+   }
+  ],
+  "executed": [
+   "A0E7",
+   "A0E9",
+   "A0F1",
+   "A0F4",
+   "B0E4",
+   "B0E8",
+   "B0EB",
+   "B0EE",
+   "B0F2",
+   "B0F5",
+   "B0F8",
+   "B0F9",
+   "B0FB",
+   "B0FC",
+   "C040",
+   "C043",
+   "C046",
+   "C04A",
+   "C04E",
+   "C052",
+   "C055",
+   "C056",
+   "C059",
+   "C05B",
+   "C05C",
+   "C05E",
+   "C05F",
+   "C063",
+   "C067",
+   "C069",
+   "C06C",
+   "C06D",
+   "C070",
+   "C073",
+   "C076",
+   "C079",
+   "C07D",
+   "C080",
+   "C082",
+   "C083",
+   "C086",
+   "C088",
+   "C089",
+   "C08D",
+   "C091",
+   "C093",
+   "C096",
+   "C097"
+  ],
+  "header": "03 53 48 44 20 56 32 2e 30 20 20 14 1c 0b 84 00 80",
+  "data_bytes": 7188,
+  "saved_iy": "9920",
+  "tap_bytes": 7213,
+  "tap_sha256": "80d4111a90a8792d4ff318dce50d82bb580adb01d7141a3f642f80577688f2b1"
+ },
+ "tape_error": {
+  "messages": "START TAPE, THEN PRESS ANY KEY. REWIND TAPE., THEN PRESS ANY KEY. TAPE ERROR. PRESS ANY KEY.",
+  "executed_error_path": [
+   "C098",
+   "C099",
+   "C09C",
+   "C09F",
+   "C0A2"
+  ],
+  "rom_calls": [
+   {
+    "rom": "04C2",
+    "flag": 0,
+    "carry": 0,
+    "ix": "C0FE",
+    "de": "0011"
+   },
+   {
+    "rom": "04C2",
+    "flag": 255,
+    "carry": 1,
+    "ix": "840B",
+    "de": "1C14"
+   },
+   {
+    "rom": "0556",
+    "flag": 0,
+    "carry": 0,
+    "ix": "C0FE",
+    "de": "0011"
+   }
+  ],
+  "game_continues": "ok"
+ },
+ "load": {
+  "messages": "PLAY SAVED GAME TAPE TO BE LOADED .",
+  "rom_calls": [
+   {
+    "rom": "0556",
+    "flag": 0,
+    "carry": 0,
+    "ix": "C0FE",
+    "de": "0011"
+   },
+   {
+    "rom": "0556",
+    "flag": 255,
+    "carry": 1,
+    "ix": "840B",
+    "de": "1C14"
+   }
+  ],
+  "executed": [
+   "A0E7",
+   "A0E9",
+   "A0EB",
+   "A0EE",
+   "B0D7",
+   "B0DA",
+   "B0DD",
+   "B0DF",
+   "B0E3",
+   "B0EE",
+   "B0F2",
+   "B0F5",
+   "B0F8",
+   "B0F9",
+   "B0FB",
+   "B0FC",
+   "C089",
+   "C08D",
+   "C091",
+   "C093",
+   "C096",
+   "C097",
+   "C0DF",
+   "C0E3",
+   "C0E7",
+   "C0EA",
+   "C0ED",
+   "C0F1",
+   "C0F4",
+   "C0F6",
+   "C0F7",
+   "C0FA",
+   "C0FC"
+  ],
+  "clock": "Mon 08:06am",
+  "room": 6,
+  "seed_after": 9,
+  "cursor_after": "3300",
+  "fresh_machine_block_identical": true,
+  "fresh_machine_whole_memory_identical": false,
+  "next_commands_identical": true
+ },
+ "after_quit": {
+  "ended": {
+   "entry": "B0A6",
+   "reason": "quit"
+  },
+  "resumed_clock": "Mon 08:06am",
+  "ended_after_load": null
+ },
+ "tap_roundtrip": true
+}

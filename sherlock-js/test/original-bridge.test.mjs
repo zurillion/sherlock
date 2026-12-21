@@ -45,6 +45,7 @@ test('The autonomous engine never imports the emulator', async () => {
   for (const file of await readdir(new URL('src/', root))) {
     if (!file.endsWith('.mjs')) continue;
     assert.doesNotMatch(await readFile(new URL('src/' + file, root), 'utf8'), /original\/(z80|bridge)/, file);
+    assert.doesNotMatch(await readFile(new URL('src/' + file, root), 'utf8'), /original\//, file);
   }
 });
 
@@ -57,3 +58,56 @@ for (const [name, corpus] of [
     assert.deepEqual(result, report.replays.find(r => r.native_corpus_sha256 === result.native_corpus_sha256));
   });
 }
+
+test('SAVE and LOAD go through the original tape routines and a standard TAP file', async () => {
+  const { OriginalGame, tapBlocks, tapBytes } = await import('../original/bridge.mjs');
+  const image = await readFile(new URL('original/game-entry.bin', root)), entry = JSON.parse(await readFile(new URL('original/game-entry.json', root)));
+  const game = new OriginalGame(image, entry, { seed: 7 });
+  for (const line of ['OPEN DOOR', 'YOUR', 'W']) game.command(line);
+  const saved = game.saveTape(), blocks = tapBlocks(saved.tap), at = game.clock();
+  // The header the game writes: CODE "SHD V2.0  ", 7188 bytes from 840B (B0EE), then the data block.
+  assert.deepEqual(blocks.map(b => [b.flag, b.data.length]), [[0, 17], [255, 7188]]);
+  assert.deepEqual([...blocks[0].data], [3, ...Buffer.from('SHD V2.0  '), 0x14, 0x1C, 0x0B, 0x84, 0x00, 0x80]);
+  assert.match(saved.messages.map(m => m.text).join(' '), /START TAPE, THEN PRESS ANY KEY/);
+  assert.deepEqual(tapBytes(blocks), saved.tap);
+  game.command('D'); game.command('WAIT');
+  assert.notEqual(game.clock().label, at.label);
+  const loaded = game.loadTape(saved.tap, { seed: 9 });
+  assert.match(loaded.messages.map(m => m.text).join(' '), /PLAY SAVED GAME TAPE TO BE LOADED/);
+  assert.equal(game.clock().label, at.label); assert.equal(game.room, 7); assert.equal(game.seed, 9);
+  // The block replaces 840B-A01E; a second machine that loads it plays on identically.
+  const other = new OriginalGame(image, entry, { seed: 200 }); other.loadTape(saved.tap, { seed: 9 });
+  assert.deepEqual(other.m.slice(0x840B, 0xA01F), game.m.slice(0x840B, 0xA01F));
+  for (const line of ['LOOK', 'D', 'WAIT']) assert.deepEqual(other.command(line), game.command(line));
+  // QUIT ends at B0AC, where the cassette version asks for a tape: the same file resumes the game.
+  assert.equal(game.command('QUIT').gameOver.reason, 'quit');
+  game.loadTape(saved.tap, { seed: 9 }); assert.equal(game.ended, null); assert.equal(game.clock().label, at.label);
+  const broken = saved.tap.slice(); broken[100] ^= 1;
+  assert.throws(() => game.loadTape(broken), /checksum/);
+  assert.throws(() => game.loadTape(tapBytes([{ flag: 0, data: new Uint8Array(17) }])), /non contiene/);
+  assert.equal(game.clock().label, at.label);
+});
+
+test('The page session of the original engine: commands, TAP controls and tab checkpoint', async () => {
+  const { OriginalSession } = await import('../original/session.mjs');
+  const image = new Uint8Array(await readFile(new URL('original/game-entry.bin', root))), entry = JSON.parse(await readFile(new URL('original/game-entry.json', root)));
+  const data = JSON.parse(await readFile(new URL('data/game.json', root))), session = new OriginalSession(data, image, entry, { seed: 7 });
+  const first = session.request('state');
+  assert.equal(first.room, 8); assert.equal(first.clock.label, 'Mon 08:00am'); assert.match(first.opening, /Good morning Holmes/);
+  assert.deepEqual(first.exits.map(e => e.status), ['chiusa / ostacolo', 'chiusa / ostacolo']); assert(first.visible.some(e => e.name === 'watson'));
+  assert.equal(session.request('command', { command: 'OPEN DOOR' }).state.analysis.outcome, 'clarification');
+  session.request('command', { command: 'YOUR' });
+  let reply = session.request('start-command', { command: 'WAIT UNTIL 8:10' }), minutes = 0;
+  while (reply.running) { assert.equal(reply.can_interrupt, true); minutes++; reply = session.request('continue-command', { job: reply.job }); }
+  assert.equal(reply.state.clock.label, 'Mon 08:10am'); assert(minutes >= 8);
+  const typed = session.request('command', { command: 'SAVE' }); assert.deepEqual(typed.state.analysis.controls, ['save']);
+  const file = session.request('save').file; assert.match(file.name, /\.tap$/); assert.equal(file.bytes.length, 7213);
+  assert.deepEqual(session.request('command', { command: 'LOAD' }).state.analysis.controls, ['load']);
+  const tab = new Map(), storage = { setItem: (k, v) => tab.set(k, v), getItem: k => tab.get(k) ?? null, removeItem: k => tab.delete(k) };
+  session.remember(storage, null);
+  const copy = new OriginalSession(data, image, entry, { seed: 1 }); copy.recall(storage, () => {});
+  assert.deepEqual(copy.game.m, session.game.m);
+  assert.deepEqual(copy.request('command', { command: 'W' }).messages, session.request('command', { command: 'W' }).messages);
+  const back = session.request('load', { tape: file.bytes, seed: 3 });
+  assert.equal(back.state.clock.label, 'Mon 08:11am'); assert.equal(back.state.seed, 3); assert.equal(back.state.room, 8);
+});

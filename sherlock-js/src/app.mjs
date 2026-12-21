@@ -3,10 +3,23 @@ import {Transcript} from './transcript.mjs';
 import {SpectrumTerminal} from './spectrum.mjs';
 import {ClientSession,engineStatus,gameStatus} from './session.mjs';
 import {rememberTab,recallTab,TAB_SESSION_KEY,capturePresentation,lastResponse} from './tab-session.mjs';
-const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)throw Error('Dati del gioco non disponibili');return response.json();});
-const SPECTRUM_ASSETS=bundle.spectrum,session=new ClientSession(bundle,{npc_profile:'world-v5',seed:1});
-'use strict';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)throw Error('Dati del gioco non disponibili');return response.json();});
+// The page can be handed another engine before this module loads (the
+// original program in its own emulator, from outside src/). The two engines
+// never share or convert a game; this bundle itself holds no CPU or binary.
+const EXTERNAL=globalThis.sherlockEngine??null,ORIGINAL=Boolean(EXTERNAL),originalStatus=EXTERNAL?.status??null;
+const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1});
+const ENGINE_NAME=ORIGINAL?'originale Z80':'JavaScript';
+const gameHistory=()=>ORIGINAL?session.history:session.game.history;
+if(ORIGINAL){
+ document.title='Sherlock · originale Z80';$('load-file').accept='.tap';$('save-game').textContent='Salva partita (TAP)';$('load-game').textContent='Carica partita (TAP)';
+ document.querySelector('.engine-contract').innerHTML='<strong>Programma originale · emulatore Z80 nel browser.</strong> Il gioco del 1984 gira byte per byte in un emulatore Z80 scritto in JavaScript, senza server: ogni risposta è quella del programma di Philip Mitchell. I tasti arrivano al gioco tramite un ponte: MORE viene confermato subito e il tempo passa solo con i comandi. SAVE e LOAD (o i pulsanti) usano le routine di nastro del gioco e producono file TAP che si possono caricare nel gioco su uno ZX Spectrum o in un altro emulatore. Stampante e PAUSE non sono collegati.';
+ document.querySelector('footer span').textContent='Programma originale · emulatore Z80 in JavaScript';$('seed-hint').textContent='Seed imposto ad A037 per la prossima partita';
+ document.querySelector('#help h2').textContent='Sherlock · originale Z80';
+ const helpIntro=document.querySelector('#help p');if(helpIntro)helpIntro.textContent='Stai giocando il programma originale in un emulatore Z80. Riavvia comincia una nuova partita con il seed indicato. SAVE e LOAD, o i pulsanti Salva e Carica, scrivono e leggono un file TAP con le routine di nastro del gioco: SAVE costa un turno e, dopo LOAD, il gioco sceglie un nuovo seed, come sullo Spectrum. I suggerimenti che seguono valgono anche qui.';
+}
+'use strict';
 let operationEpoch=0,restarting=false,persisting=false;
 let activeJob=null,canInterrupt=false,interruptRequested=false;
 const pendingRequests=new Set();
@@ -19,7 +32,7 @@ function preference(key,fallback){try{return localStorage.getItem(key)??fallback
 function savePreference(key,value){try{localStorage.setItem(key,String(value));}catch{}}
 function focusCommand(){if(document.querySelector('dialog[open]'))return;if(spectrum.active)spectrum.focus();else $('command').focus({preventScroll:true});}
 function presentation(options={}){return capturePresentation(spectrum,{transcript:transcriptRows,history,view,textTranscript:textTranscript.dump(),...options});}
-function checkpointTab(){if(state)rememberTab(sessionStorage,session.game,presentation({allowIncomplete:true,inProgress:busy||persisting}));}
+function checkpointTab(){if(!state)return;const saved=presentation({allowIncomplete:true,inProgress:busy||persisting});if(ORIGINAL){if(!activeJob)session.remember(sessionStorage,saved);}else rememberTab(sessionStorage,session.game,saved);}
 window.addEventListener('sherlock:engine-change',event=>{
  try{checkpointTab();}catch(error){event.preventDefault();notice('Non posso conservare la partita in questa scheda: '+error.message);}
 });
@@ -63,7 +76,7 @@ let picturesEnabled=true;try{picturesEnabled=localStorage.getItem('sherlock-pict
 setPictures(picturesEnabled);$('pictures').onchange=()=>setPictures($('pictures').checked);
 async function engineRequest(operation,body){const request=Promise.resolve().then(()=>session.request(operation,body));pendingRequests.add(request);try{return await request;}finally{pendingRequests.delete(request);renderHistory();}}
 
-function renderHistory(){if(!$('command-history').open)return;const area=$('history-text'),value=session.game.history.format({clock:state?.clock.label,running:busy});if(area.value!==value){const end=area.selectionEnd,start=area.selectionStart,scroll=area.scrollTop;area.value=value;area.setSelectionRange(start,end);area.scrollTop=scroll;}}
+function renderHistory(){if(!$('command-history').open)return;const area=$('history-text'),value=gameHistory().format({clock:state?.clock.label,running:busy});if(area.value!==value){const end=area.selectionEnd,start=area.selectionStart,scroll=area.scrollTop;area.value=value;area.setSelectionRange(start,end);area.scrollTop=scroll;}}
 $('show-history').onclick=()=>{$('history-status').textContent='';$('command-history').showModal();renderHistory();};
 $('close-history').onclick=()=>$('command-history').close();
 $('copy-history').onclick=async()=>{renderHistory();const area=$('history-text');try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(area.value);$('history-status').textContent='Cronologia copiata.';}catch{area.focus();area.select();$('history-status').textContent=document.execCommand('copy')?'Cronologia copiata.':'Testo selezionato: premi ⌘C o Ctrl+C per copiarlo.';}};
@@ -74,7 +87,7 @@ function updateGameStatus(s){
  const text=gameStatus(s);
  $('game-status').textContent=text;$('game-status').hidden=!text;
 }
-function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
+function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
  for(const [id,node] of nodes){node.classList.toggle('current',id===s.room);node.classList.toggle('visited',s.visited.includes(id));node.setAttribute('aria-pressed',String(id===s.room));}
  for(const [edge,node] of edgeEls)node.classList.toggle('near',edge.source===s.room||edge.reverse?.source===s.room);
  updateCharacters(s);updateTrains(s);
@@ -132,9 +145,11 @@ async function saveGame(){
  try{
   const savedPresentation=presentation();
   persisting=true;setBusy(true);const result=await engineRequest('save',{presentation:savedPresentation});
-  const blob=new Blob([JSON.stringify(result.save,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=el('a');
-  link.href=url;link.download=`sherlock-js-${state.clock.day}-${state.clock.hour}-${state.clock.minute}${state.clock.period}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  notice('Partita salvata nel file scaricato.');
+  // The original engine saves through the game's own SAVE: a cassette block in a TAP file.
+  if(result.file){update(result.state);await showMessages(result.messages);}
+  const blob=result.file?new Blob([result.file.bytes],{type:result.file.type}):new Blob([JSON.stringify(result.save,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=el('a');
+  link.href=url;link.download=result.file?.name??`sherlock-js-${state.clock.day}-${state.clock.hour}-${state.clock.minute}${state.clock.period}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notice(result.file?'Partita salvata dal gioco nel file TAP scaricato: è un nastro che l’originale può caricare.':'Partita salvata nel file scaricato.');
  }catch(error){notice(error.message);}finally{persisting=false;setBusy(false);focusCommand();}
 }
 function chooseLoad(){if(!busy&&state){$('load-file').value='';$('load-file').click();}}
@@ -146,7 +161,7 @@ function validatePresentation(p){
  else SpectrumTerminal.validateSnapshot(p.spectrum);
 }
 async function restorePresentation(p,current){
- session.game.history.recover(p.history);
+ gameHistory().recover(p.history);
  displayCompatibility(p.compatibility);
  if(p.redraw){spectrum.reset();spectrum.resumeSession();setPictures(p.pictures);await spectrum.setPictureMode(p.pictureMode);}
  else{await spectrum.restore(p.spectrum);setPictures(p.spectrum.pictures);}
@@ -173,17 +188,21 @@ $('load-file').onchange=async()=>{
  const file=$('load-file').files[0];if(!file||busy)return;persisting=true;setBusy(true);
  try{
   if(file.size>20000000)throw new Error('File di salvataggio troppo grande.');
-  const document=JSON.parse(await file.text());validatePresentation(document.presentation);setBusy(true);
-  const result=await engineRequest('load',{save:document});const epoch=++operationEpoch;
+  let result;
+  if(ORIGINAL)result=await engineRequest('load',{tape:new Uint8Array(await file.arrayBuffer())});
+  else{const document=JSON.parse(await file.text());validatePresentation(document.presentation);setBusy(true);result=await engineRequest('load',{save:document});}
+  const epoch=++operationEpoch;
   $('native-graphics').checked=Boolean(result.state.native_graphics);
   spectrum.reset();$('transcript').replaceChildren();$('analysis').textContent='';$('command').value='';transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;
   const p=result.presentation;
   if(p){
    await restorePresentation(p,result.state);
+  }else if(ORIGINAL){
+   history=[];historyAt=0;update(result.state);centerRoom(state.room);spectrum.resumeSession();await showMessages(result.messages);
   }else{
    history=[];historyAt=0;update(result.state);if(state.game_over){spectrum.resumeSession();await showMessages(state.ending_messages||[]);}else{if(!state.opening)spectrum.resumeSession();await showMessages([{kind:'narrative',text:state.opening||state.initial,screen_events:state.opening_screen||state.initial_screen}]);}
   }
-  if(epoch===operationEpoch)notice('Partita JavaScript ripristinata.');
+  if(epoch===operationEpoch)notice(ORIGINAL?`Nastro caricato dal gioco. Come sullo Spectrum, il generatore casuale riparte da un nuovo seed (${result.seed}).`:'Partita JavaScript ripristinata.');
  }catch(error){notice(error.message);}finally{persisting=false;setBusy(false);focusCommand();}
 };
 async function teleport(id){if(busy||state?.game_over)return;$('search-results').hidden=true;$('search').value='';await perform('teleport',{room:id},false);}
@@ -253,7 +272,7 @@ $('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='Arrow
 for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>command(b.dataset.command);
 $('reset').onclick=async()=>{
  if(restarting||persisting||!data)return;const epoch=++operationEpoch;restarting=true;notice('');
- try{sessionStorage.removeItem(TAB_SESSION_KEY);}catch{}
+ try{if(ORIGINAL)session.forget(sessionStorage);else sessionStorage.removeItem(TAB_SESSION_KEY);}catch{}
  waitControls(null,false);interruptRequested=false;
  spectrum.reset();$('transcript').replaceChildren();transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;$('command').value='';$('analysis').textContent='';history=[];historyAt=0;
  $('search').value='';$('search-results').hidden=true;setBusy(true);
@@ -279,15 +298,15 @@ $('search').addEventListener('input',()=>{const q=$('search').value.trim().toLow
  const epoch=++operationEpoch;setBusy(true);
  try{
   data=await engineRequest('data');spectrum.configure(SPECTRUM_ASSETS,data.pictures,SPECTRUM_ASSETS.pixels);buildGraph();
-  let restored=null;try{restored=recallTab(sessionStorage,bundle,validatePresentation);}catch(error){notice('Sessione della scheda non ripristinata: '+error.message);}
-  if(restored)session.game=restored.game;
+  let restored=null;try{restored=ORIGINAL?session.recall(sessionStorage,validatePresentation):recallTab(sessionStorage,bundle,validatePresentation);}catch(error){notice('Sessione della scheda non ripristinata: '+error.message);}
+  if(restored&&!ORIGINAL)session.game=restored.game;
   const initialState=await engineRequest('state');if(epoch!==operationEpoch)return;
   $('native-graphics').checked=Boolean(initialState.native_graphics);
   update(initialState);centerRoom(state.room);setBusy(true);
   if(restored?.presentation){
-   await restorePresentation(restored.presentation,initialState);notice('Ripresa la partita JavaScript di questa scheda.');
+   await restorePresentation(restored.presentation,initialState);notice(`Ripresa la partita (${ENGINE_NAME}) di questa scheda.`);
   }else if(initialState.game_over){spectrum.resumeSession();await showMessages(initialState.ending_messages||[]);}
   else{if(!initialState.opening)spectrum.resumeSession();await showMessages([{kind:'narrative',text:initialState.opening||initialState.initial,screen_events:initialState.opening_screen||initialState.initial_screen,image_room:initialState.room}]);}
- }catch(error){if(epoch===operationEpoch)append('error','Impossibile avviare il motore JavaScript. '+error.message);}
+ }catch(error){if(epoch===operationEpoch)append('error',`Impossibile avviare il motore ${ENGINE_NAME}. `+error.message);}
  finally{if(epoch===operationEpoch){setBusy(false);focusCommand();}}
 })();
