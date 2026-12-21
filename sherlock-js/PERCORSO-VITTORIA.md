@@ -519,6 +519,13 @@ Il successivo scarto è una lettura di $5D1C alle 20:18.
 [Traccia con seed 137](results/victory-route/victoria-native-graphics-seed137.json.gz) ·
 [Riempimenti verificati](results/seed-and-saves/native-picture-fill-residue.json).
 
+Lo stesso percorso con seed 137 e **grafica spenta** coincide su tutti
+i 3.218 checkpoint fino a $6AF3, mercoledì alle 20:12. Per ogni limite
+incontrato senza grafica la sonda ritrova un produttore descritto qui per
+la grafica nativa, o una delle tre regole nuove, con gli stessi frame e
+valori.
+[Vittoria senza grafica](VITTORIA-SENZA-GRAFICA.md).
+
 Per ripetere la prova sullo Spectrum dalla cartella del motore:
 
 ```sh

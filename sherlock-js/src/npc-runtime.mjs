@@ -143,8 +143,10 @@ export class NpcRuntime {
   const screen=g.sourceDisplay.state;
   // On a fresh wide row, the cabbie's question retains the deeper
   // 5D1A/5D1B pair. The speaker's article can reach 5D1C/5D1D.
-  const waitingCabbie=screen?.pictureWindow&&text==='6830'&&[31,34].includes(actor)&&
-   context.object===0&&context.textArguments?.[0]==='6C1B'&&context.argumentContexts?.[0]===0x5D7A&&
+  // The reply to HAIL CAB (argument 6BAC) flushes the same article
+  // at 5D28 before its random speech verb.
+  const waitingCabbie=screen&&text==='6830'&&[31,34].includes(actor)&&
+   context.object===0&&['6C1B','6BAC'].includes(context.textArguments?.[0])&&context.argumentContexts?.[0]===0x5D7A&&
    screen.cursor===0&&screen.remaining===36&&!screen.pending&&screen.counter<=10;
   const preserveScan=waitingCabbie||context.preserveTriciaPrefix===true||text==='6BF6'&&screen?.cursor===0&&!screen.pending&&screen.counter+4<15;
   const preserveArrivalName=context.preserveArrivalName===true&&screen?.cursor===0&&!screen.pending&&screen.counter+3<15;
@@ -450,7 +452,11 @@ export class NpcRuntime {
     if(node){args=this.resolveRequest(node,action,actor);if(!args){cancel(true);return {handled:true,cost:0};}}
     result=this.action(action,args,ctx,messages,actions);
    }
-   if(node&&job.record&&(collectiveNode||node.groups.length||[21,22,29,30].includes(action)||objectSemantic)){
+   // B969 (JR Z after CALL B191): a failed single request jumps to B9B4,
+   // finds A01C=0 and returns through B9AC/B9B1 without B973/B976, so the
+   // record keeps its previous iterator bytes. A collective request (ALL,
+   // A01C set) resumes at B93E and keeps the cursor model below.
+   if(node&&job.record&&(collectiveNode||result.success!==false)&&(collectiveNode||node.groups.length||[21,22,29,30].includes(action)||objectSemantic)){
     // B973/B976 preserve the first-argument iterator. The B190 flag
     // stops a single-selection search at its first successful entity.
     // Other entity searches end at the terminator. A room search keeps
@@ -738,7 +744,7 @@ export class NpcRuntime {
     // flush at frame5D2C. A word wrap clears the row at frame5D26;
     // only that proven caller may own scan AF and the saved shift C at5D1A–5D1C.
     if(!(e.noun&32768)&&e.qualifiers.some(v=>v&&!(v&32768))&&prefix>0)for(const m of messages)if(!m.scene_trace){const at=m.text.toLowerCase().lastIndexOf(name.toLowerCase());if(at>=0){
-     const trainBoarding=w.display?.pictureWindow&&out.action===12&&e.name==='steam train';
+     const trainBoarding=Boolean(w.display)&&out.action===12&&e.name==='steam train';
      m.scene_trace=[{kind:trainBoarding?'train-board-name':'action-entity-prefix',
                      start:at,end:at+prefix,frame:0x5D2C,flagsKnown:true}];
     }}
@@ -949,7 +955,7 @@ export class NpcRuntime {
   const text=w.name(actor)+' pays '+amount+(amount.endsWith('.')?' To ':' to ')+recipientName+'.';
   const message={kind:'narrative',text:text[0].toUpperCase()+text.slice(1),cab_action:[31,34].includes(actor)&&recipient===w.player,money_ends:[{end:text.indexOf(amount)+amount.length,pence}]};
   const titleEnd=recipientName.indexOf(' '),recipientEntity=w.entity(recipient);
-  if(w.display?.pictureWindow&&[31,34].includes(actor)&&recipientEntity.person&&
+  if(w.display&&[31,34].includes(actor)&&recipientEntity.person&&
      recipientEntity.noun&0x8000&&titleEnd>0&&titleEnd===recipientName.lastIndexOf(' ')){
    // The change announcement emits the recipient's title at SP5D2A.
    // If its last glyph fills the row, C374 reaches SP5D22.

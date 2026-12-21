@@ -1,0 +1,13 @@
+{
+ "instructions": 47,
+ "bytes_roundtripped": 126,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "B95C",
+   "end_exclusive": "B9DA",
+   "kind": "code",
+   "label": "Esecuzione di un nodo richiesto da un altro attore: iteratore della ricerca, esito e liberazione del record"
+  }
+ ]
+}

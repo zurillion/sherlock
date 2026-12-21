@@ -1,0 +1,457 @@
+{
+ "ending": {
+  "entry": "9E74",
+  "reason": "story",
+  "text_pointer": "6AF3"
+ },
+ "final_clock": "Wed 08:12pm",
+ "reads": 82,
+ "limits": [
+  {
+   "checkpoint": 755,
+   "clock": "Mon 11:58pm",
+   "label": "lexical NUL over the residual \"arounD.\" before the inventory",
+   "zero_glyphs": [
+    {
+     "tick": 958,
+     "step": 119,
+     "actor": 0,
+     "sp": "5D54",
+     "hl": "5020"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "checkpoint": 941,
+   "clock": "Tue 04:02am",
+   "label": "Watson enters: 68ED leaves \"enterS.\" in the word buffer",
+   "cells": {
+    "5C0B": {
+     "value": 101,
+     "writer": {
+      "tick": 1201,
+      "actor": 3,
+      "pc": "A9D7",
+      "sp": "5D48",
+      "value": 101,
+      "step": 166,
+      "frame": null,
+      "glyph": null,
+      "context": "     Watson "
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 1056,
+   "clock": "Tue 05:57am",
+   "label": "The gardener goes west: the subject's raw bytes",
+   "cells": {
+    "5C0C": {
+     "value": 101,
+     "writer": {
+      "tick": 1292,
+      "actor": 8,
+      "pc": "A9D7",
+      "sp": "5D4E",
+      "value": 101,
+      "step": 167,
+      "frame": null,
+      "glyph": null,
+      "context": "rdener goes "
+     },
+     "ok": true
+    },
+    "5C12": {
+     "value": 114,
+     "writer": {
+      "tick": 1288,
+      "actor": 8,
+      "pc": "A9D7",
+      "sp": "5D3C",
+      "value": 114,
+      "step": 167,
+      "frame": null,
+      "glyph": null,
+      "context": "05:27am The "
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 1440,
+   "clock": "Tue 12:39pm",
+   "label": "cab change to Lestrade: C374 clears the row after \"Inspector\"",
+   "cells": {
+    "5D17": {
+     "value": 0,
+     "writer": {
+      "tick": 1708,
+      "actor": 31,
+      "pc": "C3B8",
+      "sp": "5D18",
+      "value": 0,
+      "step": 192,
+      "frame": "5D22",
+      "glyph": " ",
+      "context": "            ",
+      "same": true
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 1469,
+   "clock": "Tue 01:36pm",
+   "label": "failed CLIMB INTO CAB of Mrs Jones keeps the request iterator",
+   "requests": [
+    {
+     "tick": 1776,
+     "step": 219,
+     "actor": 95,
+     "a": 0,
+     "zero": true,
+     "collective": 0,
+     "ix": "8CB9",
+     "stored": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "checkpoint": 1801,
+   "clock": "Tue 07:33pm",
+   "label": "the cabbie's question: article \"The\" at 5D28",
+   "cells": {
+    "5D1C": {
+     "value": 0,
+     "writer": {
+      "tick": 1820,
+      "actor": 31,
+      "pc": "C39D",
+      "sp": "5D1E",
+      "value": 0,
+      "step": 238,
+      "frame": "5D28",
+      "glyph": "e",
+      "context": "        +The"
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2169,
+   "clock": "Wed 01:55am",
+   "label": "The china man is in: qualifier at 5D22, caller BC",
+   "cells": {
+    "5D1F": {
+     "value": 1,
+     "writer": {
+      "tick": 2321,
+      "actor": 1,
+      "pc": "C389",
+      "sp": "5D20",
+      "value": 1,
+      "step": 260,
+      "frame": "5D22",
+      "glyph": "a",
+      "context": "   The china"
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2627,
+   "clock": "Wed 09:33am",
+   "label": "Visible exits are: \"exits\" at 5D30",
+   "cells": {
+    "5D24": {
+     "value": 0,
+     "writer": {
+      "tick": 2321,
+      "actor": 1,
+      "pc": "C39D",
+      "sp": "5D26",
+      "value": 0,
+      "step": 260,
+      "frame": "5D30",
+      "glyph": "s",
+      "context": "isible exits"
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2688,
+   "clock": "Wed 10:51am",
+   "label": "Inspector qualifier bytes and the HAIL reply article",
+   "cells": {
+    "5C13": {
+     "value": 114,
+     "writer": {
+      "tick": 3050,
+      "actor": 0,
+      "pc": "A9D7",
+      "sp": "5D2A",
+      "value": 114,
+      "step": 287,
+      "frame": null,
+      "glyph": null,
+      "context": "b there are "
+     },
+     "ok": true
+    },
+    "5D1F": {
+     "value": 1,
+     "writer": {
+      "tick": 3051,
+      "actor": 34,
+      "pc": "C39C",
+      "sp": "5D20",
+      "value": 1,
+      "step": 288,
+      "frame": "5D28",
+      "glyph": "e",
+      "context": "         The"
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2755,
+   "clock": "Wed 12:22pm",
+   "label": "Watson climbs into the steam train: \"steam\" at 5D2C",
+   "cells": {
+    "5D20": {
+     "value": 0,
+     "writer": {
+      "tick": 3137,
+      "actor": 3,
+      "pc": "C3B8",
+      "sp": "5D22",
+      "value": 0,
+      "step": 307,
+      "frame": "5D2C",
+      "glyph": "m",
+      "context": "to the steam",
+      "same": true
+     },
+     "ok": true
+    },
+    "5D26": {
+     "value": 11,
+     "writer": {
+      "tick": 3137,
+      "actor": 3,
+      "pc": "C38A",
+      "sp": "5D28",
+      "value": 11,
+      "step": 307,
+      "frame": "5D2C",
+      "glyph": "t",
+      "context": "limbs into t"
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2840,
+   "clock": "Wed 01:50pm",
+   "label": "police cab prose: row clear at 5D2C, \"country\" at 5D32",
+   "cells": {
+    "5D21": {
+     "value": 0,
+     "writer": {
+      "tick": 3218,
+      "actor": 0,
+      "pc": "C3B8",
+      "sp": "5D22",
+      "value": 0,
+      "step": 313,
+      "frame": "5D2C",
+      "glyph": " ",
+      "context": "            ",
+      "same": true
+     },
+     "ok": true
+    },
+    "5D27": {
+     "value": 56,
+     "writer": {
+      "tick": 3218,
+      "actor": 0,
+      "pc": "C3B8",
+      "sp": "5D28",
+      "value": 56,
+      "step": 313,
+      "frame": "5D32",
+      "glyph": "y",
+      "context": "ough country",
+      "same": true
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2927,
+   "clock": "Wed 03:16pm",
+   "label": "police cab LOOK: space after \"chronicle.\" at 5D2E, clear at 5D30",
+   "cells": {
+    "5D22": {
+     "value": 0,
+     "writer": {
+      "tick": 3315,
+      "actor": 0,
+      "pc": "C3B8",
+      "sp": "5D24",
+      "value": 0,
+      "step": 314,
+      "frame": "5D2E",
+      "glyph": " ",
+      "context": " chronicle. ",
+      "same": true
+     },
+     "ok": true
+    },
+    "5D28": {
+     "value": 62,
+     "writer": {
+      "tick": 3315,
+      "actor": 0,
+      "pc": "C398",
+      "sp": "5D2A",
+      "value": 62,
+      "step": 314,
+      "frame": "5D30",
+      "glyph": " ",
+      "context": "            ",
+      "same": true
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2950,
+   "clock": "Wed 03:39pm",
+   "label": "police cab description: final dictionary reference",
+   "cells": {
+    "A022": {
+     "value": 63,
+     "writer": {
+      "tick": 3315,
+      "actor": 0,
+      "pc": "A88C",
+      "sp": "5D54",
+      "value": 63,
+      "step": 314,
+      "frame": null,
+      "glyph": null,
+      "context": "      rough "
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 2962,
+   "clock": "Wed 03:51pm",
+   "label": "police cab LOOK: \"carrying\" at 5D1A",
+   "cells": {
+    "5D0F": {
+     "value": 56,
+     "writer": {
+      "tick": 3315,
+      "actor": 0,
+      "pc": "C3B8",
+      "sp": "5D10",
+      "value": 56,
+      "step": 314,
+      "frame": "5D1A",
+      "glyph": "g",
+      "context": "    carrying",
+      "same": true
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "checkpoint": 3094,
+   "clock": "Wed 06:03pm",
+   "label": "LOOK ending with the carried chronicle: A97C/A9C0 decode frame",
+   "cells": {
+    "5D24": {
+     "value": 127,
+     "writer": {
+      "tick": 3482,
+      "actor": 0,
+      "pc": "A97C",
+      "sp": "5D26",
+      "value": 127,
+      "step": 327,
+      "frame": null,
+      "glyph": null,
+      "context": "g the daily "
+     },
+     "ok": true
+    },
+    "5D2A": {
+     "value": 73,
+     "writer": {
+      "tick": 3482,
+      "actor": 0,
+      "pc": "A9C0",
+      "sp": "5D2C",
+      "value": 73,
+      "step": 327,
+      "frame": null,
+      "glyph": null,
+      "context": "g the daily "
+     },
+     "ok": true
+    }
+   },
+   "ok": true
+  }
+ ],
+ "request_rule": {
+  "single_failures": 5,
+  "single_failures_storing": 0,
+  "single_successes": 20,
+  "single_successes_not_storing": 0,
+  "collective": 0
+ },
+ "corpus": {
+  "checkpoints": 3218,
+  "draws": 9099,
+  "reads": 19398,
+  "terminal": {
+   "entry": "9E74",
+   "reason": "story",
+   "text_pointer": "6AF3"
+  }
+ }
+}

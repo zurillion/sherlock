@@ -74,6 +74,13 @@ export class Text {
    scene_trace.push({kind:'relocation-person-prefix',parent:relocatingActor,start:0,end:split,frame:0x5D2A,spaceAfter:true});
    scene_trace.push({kind:'relocation-person-noun',start:split+1,end:name.length,frame:0x5D38});
    scene_trace.push({kind:'relocation-person-verb',start:name.length+1,end:name.length+5,frame:0x5D3A});
+  }else if(mover){
+   // D3D5 still writes the subject's raw dictionary bytes through A9D7.
+   // Only the buffer is projected here: these subjects' C388 frames are
+   // not reconstructed.
+   this.traceNameBuffer(scene_trace,relocatingActor,name,0,{indefinite:Boolean(mover.person)});
+   const raw=scene_trace.find(e=>e.kind==='raw-text-buffer'&&e.start===0);
+   if(raw)raw.affectsStack=false;
   }
   return {kind:'narrative',text,scene_trace};
  }
@@ -114,11 +121,16 @@ export class Text {
     // conversion. Leave unresolved qualifiers on the conservative path.
     const emitNoun=()=>{const last=parts.at(-1),stem=this.dictionary.word(e.noun)?.stem;
      feed(last,{rawNameKnown:stem===last.toLowerCase()});};
+    // The qualifiers (Inspector, Mrs, Major Percival) are dictionary stems
+    // too: A9D7 stores them lowercase, with no suffix, before AA14.
+    const qualifierWords=e.qualifiers.filter((ref,i)=>ref&&!(ref&32768)&&!(i===0&&(e.status&32)));
+    const emitQualifier=(part,i)=>{const word=qualifierWords.length===parts.length-1?this.dictionary.word(qualifierWords[i]):null;
+     feed(part,{rawNameKnown:Boolean(word)&&!['S','ES','IES','\bIES','D','ING','ED','\bING','LY'][word.suffix]&&word.stem===part.toLowerCase()});};
     // In the prefab TELL path, the actor-name prefix flushes while the
     // nested name call is active. Its last noun is flushed after return.
-    if(actorToken&&context.actorNamePrefix&&parts.length>1){context.actorNamePrefix(()=>{for(const[i,part]of parts.slice(0,-1).entries()){if(i)feed(' ');capitalize=true;feed(part);properCapital(Boolean(e.attributes&64));}feed(' ');});capitalize=true;emitNoun();properCapital(Boolean(e.attributes&64));}
+    if(actorToken&&context.actorNamePrefix&&parts.length>1){context.actorNamePrefix(()=>{for(const[i,part]of parts.slice(0,-1).entries()){if(i)feed(' ');capitalize=true;emitQualifier(part,i);properCapital(Boolean(e.attributes&64));}feed(' ');});capitalize=true;emitNoun();properCapital(Boolean(e.attributes&64));}
     else for(const [i,part] of parts.entries()){if(i)feed(' ');capitalize=true;
-     if(i===parts.length-1)emitNoun();else feed(part);properCapital(Boolean(e.attributes&64));}if(be)feed(' is');}
+     if(i===parts.length-1)emitNoun();else emitQualifier(part,i);properCapital(Boolean(e.attributes&64));}if(be)feed(' is');}
    else if(actorToken&&context.actorNamePrefix&&id!==w.player){const parts=w.name(id,{indefinite:Boolean(e.person)}).split(' ');context.actorNamePrefix(()=>{feed(parts.slice(0,-1).join(' '));feed(' ');});feed(parts.at(-1)+(be?' is':''));}
    else{
     const visibleName=name(id),trace=[];
@@ -237,7 +249,7 @@ export class Text {
     if(trace&&tail)trace.push({start:previous.length-tail[0].length,end:previous.length,kind:'list-tail-delimited-by-carrier',parent,frame:listFrame(depth)-20,spaceAfter:true});
     if(trace)trace.push({start,end:start+name.length,kind:'carrying-name',parent,depth,frame:listFrame(depth)});
     if(trace)trace.push({start:start+name.length+1,end:start+name.length+3,kind:'carrying-is',parent,depth,frame:listFrame(depth)});
-    const policeLookCarrying=w.display?.pictureWindow&&source==='look'&&w.entity(w.player).parent===109&&parent===3&&depth===1;
+    const policeLookCarrying=Boolean(w.display)&&source==='look'&&w.entity(w.player).parent===109&&parent===3&&depth===1;
     if(trace)trace.push({start:start+name.length+4,end:start+name.length+12,
       kind:policeLookCarrying?'police-cab-look-carrying':'carrying-verb',parent,depth,
       frame:policeLookCarrying?0x5D1A:listFrame(depth)+2});
@@ -249,7 +261,7 @@ export class Text {
     if(trace)for(const [i,item] of names.entries()){offset=inventory.indexOf(item,offset);const prefix=item.lastIndexOf(' ');if(prefix>0)trace.push({start:start+name.length+13+offset,end:start+name.length+13+offset+prefix,kind:'carried-object-prefix',parent:children[i].id,frame:listFrame(depth)+4,spaceClearFrame:listFrame(depth)+8,spaceAfter:true});this.traceNameBuffer(trace,children[i].id,item,start+name.length+13+offset,{indefinite:true});offset+=item.length;}
     text.push(name+' is carrying '+joinList(names)+'.');
     // A97C/A990 decode the final carried noun; 105 controlled rooms, pictured or not, keep the same frame.
-    if(trace&&w.display?.pictureWindow&&source==='look'&&children.at(-1).id===25)
+    if(trace&&w.display&&source==='look'&&children.at(-1).id===25)
      trace.push({kind:'last-carried-dictionary-reference',end:text.join(' ').length,value:0x5000|(children.at(-1).noun&4095),word:names.at(-1).split(' ').at(-1)});
    }else{const relation=({1:'In',2:'On',3:'Behind',4:'Under',5:'Tied to'})[container.properties&7]||'In',name=w.name(parent),start=text.join(' ').length+(text.length?1:0);
     prefix=`${relation} ${name} there ${children.length===1?'is':'are'} `;
@@ -327,7 +339,7 @@ export class Text {
    }
    // D6A6 passes the last direction's dictionary word to A887.
    // A414 emits the period without changing A022/A023.
-   if(trace&&w.display?.pictureWindow&&source==='arrival'&&!full&&!remote&&parent===null){
+   if(trace&&w.display&&source==='arrival'&&!full&&!remote&&parent===null){
     const offset=this.dictionary.lookup(exits.at(-1))?.value;
     if(Number.isInteger(offset))lastExitReference={end:text.join(' ').length,value:offset};
     // D6A6's list introduction flushes "exits" before its direction.
@@ -348,7 +360,7 @@ export class Text {
      const last=previous.match(/\S+$/),policeLook=source==='look'&&r.description==='7E0B'&&parent===109;
      if(last)trace.push({kind:'description-delimits-inventory',start:previous.length-last[0].length,end:previous.length,
       frame:policeLook?0x5D22:0x5D1A+entryOffset-8*calls,vehicleScanKnown:policeLook,
-      ...(policeLook&&w.player===0&&w.display?.pictureWindow?{spaceAfter:true,spaceDescriptor:0x59EE}:{})});
+      ...(policeLook&&w.player===0&&w.display?{spaceAfter:true,spaceDescriptor:0x59EE}:{})});
     }
    }
    // Capture the TEXT-domain buffer effects without executing them while
@@ -374,7 +386,7 @@ export class Text {
    if(trace&&r.description==='7E0B'&&parent===109){
     const isLooking=source==='look',copula=prose.indexOf(' are ');
     if(isLooking)trace.push({kind:'police-cab-look'});
-    if(w.display?.pictureWindow)trace.push({kind:'final-dictionary-reference',
+    if(w.display)trace.push({kind:'final-dictionary-reference',
       value:this.data.texts[r.description].findLast(t=>t.op==='word').randomContext});
     // The remainder of this flat fragment cannot reach the deep copula wrap.
     trace.push({kind:'police-cab-prose',start,end:start+prose.length,frame:isLooking?0x5D36:0x5D32,vehicleScanKnown:true});
@@ -385,7 +397,7 @@ export class Text {
      const end=start+at+8;
      trace.push({kind:'police-cab-country',start:start+at+1,end,
                  frame:isLooking?0x5D36:0x5D32,vehicleScanKnown:true});
-     if(!isLooking&&w.display?.pictureWindow)trace.push({kind:'police-cab-prose-tail',start:end,end:start+prose.length,
+     if(!isLooking&&w.display)trace.push({kind:'police-cab-prose-tail',start:end,end:start+prose.length,
                                                        frame:0x5D32,vehicleScanKnown:true});
     }
 

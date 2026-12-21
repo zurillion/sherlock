@@ -137,12 +137,11 @@ export class RandomDisplay {
  cabQuestionArticle(){
   const s=this.state;
   // A9FD/AA14 flush the speaker's article at C388 entry 5D28.
-  // The following noun takes a shallower path. Only this scan pair
-  // has been traced through the later random read.
+  // The following noun takes a shallower path. The final scan AF
+  // (C39D, 1C/1D) and the scan BC (C39C/C3B7, 1E/1F) have been traced
+  // through the later random reads; the deeper fields have not.
   const column=s.cursor+s.pending.length-1;
-  const {flags,font}=this.finalGlyphScan(s.pending.at(-1),column);
-  s.scratch[0x5D1C]=flags;
-  s.scratch[0x5D1D]=font;
+  this.savedGlyphFrame(s.pending.at(-1),column,0x5D28,{to:0x5D1F});
  }
  // The twelve bytes C388 leaves below its entry frame, from frame-12:
  // final scan AF (C3B8/C39D), scan BC (C3B7/C39C), video HL (C398),
@@ -244,15 +243,15 @@ export class RandomDisplay {
    const policeScan=this.vehicleScanKnown===true&&(
     frame===0x5D22&&at===0x5D21||
     [0x5D2C,0x5D32].includes(frame)&&at===frame-12||
-    this.state.pictureWindow&&at===frame-11&&(
+    at===frame-11&&(
      frame===0x5D2C&&descriptor===0x5A20||frame===0x5D32&&this.cabWordRole==='police-cab-country'
     )||
     frame===0x5D30&&at===0x5D27||
+    frame===0x5D2E&&[0x5D22,0x5D23].includes(at)&&descriptor===0x59EE&&this.cabWordRole==='description-delimits-inventory'||
+    frame===0x5D30&&[0x5D28,0x5D29].includes(at)&&descriptor===0x5A20||
     this.state.pictureWindow&&(
      frame===0x5D2C&&at===0x5D22&&descriptor===0x5A20&&this.cabWordRole==='police-cab-copula'||
-     frame===0x5D2E&&[0x5D22,0x5D23].includes(at)&&descriptor===0x59EE&&this.cabWordRole==='description-delimits-inventory'||
-     frame===0x5D32&&at===0x5D28&&this.cabWordRole==='police-cab-country'||
-     frame===0x5D30&&[0x5D28,0x5D29].includes(at)&&descriptor===0x5A20
+     frame===0x5D32&&at===0x5D28&&this.cabWordRole==='police-cab-country'
     )
    );
    const cabProse=this.cabWordRole==='cab-possessive'&&frame===0x5D32&&at===0x5D2A||this.cabWordRole==='cab-city'&&frame===0x5D2C&&at===0x5D24;
@@ -294,7 +293,7 @@ export class RandomDisplay {
     this.state.pictureWindow&&frame===0x5D34&&descriptor===0x5A20&&at===frame-11
    );
    // C389's caller BC for the brief identity qualifier includes 1E/1F.
-   const briefIdentityCallerBC=briefIdentity&&frame===0x5D22&&this.state.pictureWindow;
+   const briefIdentityCallerBC=briefIdentity&&frame===0x5D22;
    const cabBoardName=this.cabWordRole==='cab-board-name'&&frame===0x5D2C&&at===0x5D24;
    const cabBoardScan=this.cabWordRole==='cab-board-into'&&frame===0x5D2A;
    const carriedMargin=this.cabWordRole==='carried-object-prefix'&&c===' '&&column===35&&
@@ -680,7 +679,7 @@ export class RandomDisplay {
   // DA6D may already have replaced the first byte with the lexer's NUL.
   // Project an intact suffix when all remaining bytes still belong to it.
   const buffer=s.wordBuffer,raw=buffer?.bytes.slice(0,buffer.index);
-  const retained=s.pictureWindow&&/^[a-z]{2,}\.$/i.test(s.pending)&&raw?.length===s.pending.length&&
+  const retained=/^[a-z]{2,}\.$/i.test(s.pending)&&raw?.length===s.pending.length&&
    raw[0]===0&&raw.slice(1).every(byte=>byte!==null)&&
    String.fromCharCode(...raw.slice(1)).toLowerCase()===s.pending.slice(1).toLowerCase();
   // D820 sets initial capitalization before the first action's CR.

@@ -47,6 +47,16 @@ Gli ultimi limiti, giovedì dalle 02:50, erano $5D2C–$5D35: il frame del
 glifo $C388 lasciato martedì alle 14:06 da «Mrs Jones goes south.».
 [Frame delle partenze visibili](FRAME-PARTENZE-VISIBILI.md).
 
+Con il seed 137 e la **grafica spenta**, anche il percorso della
+vittoria coincide su **tutti i 3.218 checkpoint, fino a $6AF3** di
+mercoledì alle 20:12. Quasi tutti i quindici limiti erano produttori
+già dimostrati con la grafica accesa e condizionati alla grafica: ogni
+condizione è stata tolta dopo una sonda dell’originale senza grafica.
+Sono nuove tre regole: i byte grezzi dei soggetti comuni nel buffer
+$5C0B, i qualificatori dei nomi propri come radici minuscole e
+l’iteratore di una richiesta singola fallita, che B969 non scrive.
+[Vittoria senza grafica](VITTORIA-SENZA-GRAFICA.md).
+
 ## Lavoro ancora aperto
 
 1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del
@@ -55,6 +65,10 @@ glifo $C388 lasciato martedì alle 14:06 da «Mrs Jones goes south.».
    ingresso servono comandi diversi o un percorso verso un finale.
    Le partenze con nomi di tre parole (frame di Straker $5D3C/$5D3E)
    restano senza frame nel JS.
+   Senza grafica restano legate alla grafica la copula del cab di
+   polizia ($5D2C → $5D22) e «country» in $5D28: nessun percorso le
+   legge ancora. I soggetti comuni delle partenze hanno il buffer ma
+   non i frame di $C388.
 2. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
    $CBEA è dimostrato per i treni su riga larga fresca con immagine. Cab,
    finestre strette e righe già iniziate restano esclusi. IY dopo $EB19

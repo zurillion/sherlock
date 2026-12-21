@@ -20,6 +20,7 @@ for (const scenario of cases) {
 for (const [prefix, title] of [
   ['brown-clues', 'Native seed 137 through the Brown house clues'],
   ['victoria-seed255', 'Native seed 255 on the Victoria route until the alternate ending'],
+  ['victoria-seed137', 'Native seed 137 with graphics off on the Victoria route until victory 6AF3'],
 ]) {
   test(title, async () => {
     const directory = new URL('../results/seed-and-saves/', import.meta.url);

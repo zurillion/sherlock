@@ -57,7 +57,7 @@ export class Game {
   this.sourceDisplay.write(m.raw_text??m.text,{leading:Boolean(m.paragraph_before),sceneTrace:m.scene_trace,pictureRoom:m.image_room,pictureBounded:m.picture_bounded,cabAction:m.cab_action===true,moneyEnds:m.money_ends,preserveLow:m.preserve_renderer_low===true,preserve1F:m.preserve_renderer_1f===true,preserve23:m.preserve_renderer_23===true,preserve22:m.preserve_renderer_22===true,preserve1E:m.preserve_renderer_1e===true,preserve24:m.preserve_renderer_24===true,preserve25:m.preserve_renderer_25===true,preserve20:m.preserve_renderer_20===true,preserve26:m.preserve_renderer_26===true,preserve21:m.preserve_renderer_21===true,preserve27:m.preserve_renderer_27===true,preserve28:m.preserve_renderer_28===true,preserve29:m.preserve_renderer_29===true,preserve2A:m.preserve_renderer_2a===true,preserve2B:m.preserve_renderer_2b===true,sceneFloor:m.brief_room_floor??null});if(m.scene_trace?.some(e=>e.kind==='train-platform-look'))this.sourceDisplay.invalidateScratch(0x5CF0,0x5D0F);if(this.world.npcs&&/[A-Za-z]/.test(m.raw_text??m.text))this.world.npcs.dictionaryReference=m.scene_trace?.findLast(e=>e.kind==='final-dictionary-reference')?.value??null;
   // CBC2/CC07 emits the ordinary visible arrival through compressed text.
   // Its dictionary suffix remains in the word buffer after the screen's CR.
-  if(m.arrival_entity!==undefined&&this.world.display.pictureWindow)this.text.render('68ED',{
+  if(m.arrival_entity!==undefined)this.text.render('68ED',{
    nameArguments:[m.arrival_entity],
    captureBuffer:(c,options)=>this.sourceDisplay.bufferFeed(c,options),
   });

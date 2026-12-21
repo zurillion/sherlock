@@ -608,6 +608,20 @@ for candidate in candidates:
    note=reloc_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# The Victoria victory with seed 137 and graphics off: proven producers behind each limit.
+gov_evidence=source(ROOT/'results/graphics-off-victory/evidence.json.gz','Vittoria a Victoria con seed137 e grafica spenta:ultimi scrittori delle letture e passaggi da B969')
+gov_listing=source(ROOT/'results/graphics-off-victory/request-iterator.asm','Estratto verificato di B95C..B9D9:esito della richiesta e store dell iteratore')
+gov_notes={0xB969:'Senza grafica,martedì13:36:CLIMB INTO CAB di Mrs Jones fallisce(Z),nessuna scrittura in9779/977A;il cocchiere riesce e scrive. In tutto il percorso nessuna richiesta singola fallita passa da B973/B976.',
+ 0xB9B4:'Richiesta singola(A01C=0):B9AC/B9CA liberano il record e B9B1 esce con A=0. La collettiva azzera IX+2 e riprende da B93E.',
+ 0xA9D7:'Anche senza grafica:68ED lascia «enterS.» in5C0B(Watson enters,martedì04:02),i soggetti comuni delle partenze e i qualificatori(inspector,mrs,major)restano minuscoli.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in gov_notes):
+  candidate['sources'].append(gov_evidence)
+  if any(candidate['start']<=a<candidate['end'] for a in (0xB969,0xB9B4)):candidate['sources'].append(gov_listing)
+  for rr in candidate['rows']:
+   note=gov_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END
