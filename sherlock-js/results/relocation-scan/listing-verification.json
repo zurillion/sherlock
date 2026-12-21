@@ -1,0 +1,13 @@
+{
+ "instructions": 60,
+ "bytes_roundtripped": 76,
+ "roundtrip_equal": true,
+ "regions": [
+  {
+   "start": "C388",
+   "end_exclusive": "C3D4",
+   "kind": "code",
+   "label": "Glifo del canale superiore: salva AF,BC,DE,HL del chiamante e lo stato della scansione sotto il frame di ingresso"
+  }
+ ]
+}

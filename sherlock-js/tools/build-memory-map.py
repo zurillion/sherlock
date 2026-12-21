@@ -597,6 +597,17 @@ for candidate in candidates:
    note=cb2a_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Portman Street to Thursday 13:00, seed 137 without graphics: the frames of a visible departure.
+reloc_evidence=source(ROOT/'results/relocation-scan/evidence.json.gz','Seed137 senza grafica fino a giovedì13:00:glifi C388,celle 5D2C..5D39 e ultimi scrittori delle letture')
+reloc_listing=source(ROOT/'results/relocation-scan/relocation-scan.asm','Estratto verificato di C388..C3D3 per le partenze visibili')
+reloc_notes={0xC388:'Partenza visibile con nome di due parole(«Mrs Jones goes south.»):la s del cognome entra con SP=5D38,la s di goes con SP=5D3A;il resto della frase non scende sotto 5D36.',0xC3B8:'Nel frame 5D3A del verbo:AF di scansione 5D2E/2F,BC 5D30/31,HL video 5D32/33,DE 5C0B 5D34/35;nel frame 5D38 del cognome AF 5D2C/2D. Letti giovedì fino alle12:50 dopo la scrittura di martedì14:06.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in reloc_notes):
+  candidate['sources'].extend([reloc_evidence,reloc_listing])
+  for rr in candidate['rows']:
+   note=reloc_notes.get(rr['a'])
+   if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

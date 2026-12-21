@@ -1,6 +1,6 @@
 # Stato del gameplay e ordine di completamento
 
-Aggiornamento 19 dicembre 2026.
+Aggiornamento 21 dicembre 2026.
 
 Con grafica nativa, il motore JavaScript e lo Spectrum coincidono
 dall’accensione alla vittoria **$6AF3** a Victoria per i seed 0, 1 e 137.
@@ -38,16 +38,23 @@ Il limite delle 16:10 di mercoledì era $A022: lo pubblica «Mrs Jones
 goes south.» alle 14:07 di martedì, con la parola SOUTH del modello
 della direzione. Le partenze fuori scena non lo toccano.
 [Riferimento delle partenze](RIFERIMENTO-PARTENZE-A022.md).
-L'ultimo limite, alle 19:21, era $CB2A: l'OPEN del giardiniere
+Il limite delle 19:21 di mercoledì era $CB2A: l'OPEN del giardiniere
 ripubblica l'IY entrante $E5D8.
 [IY entrante nei corpi OPEN/CLOSE](IY-ENTRANTE-OPEN-CLOSE.md).
+Prolungando le attese fino a giovedì alle 13:00, coincidono **tutti i
+663 checkpoint**, con 11.267 estrazioni e 24.376 letture, senza finale.
+Gli ultimi limiti, giovedì dalle 02:50, erano $5D2C–$5D35: il frame del
+glifo $C388 lasciato martedì alle 14:06 da «Mrs Jones goes south.».
+[Frame delle partenze visibili](FRAME-PARTENZE-VISIBILI.md).
 
 ## Lavoro ancora aperto
 
-1. **Oltre le 22:00 di mercoledì a Portman Street.** Il corpus del
-   seed 137 senza grafica coincide fino alla fine. Prolungare il
-   percorso (o farne uno nuovo verso un finale) per trovare il
-   prossimo ingresso non ricostruito.
+1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del
+   seed 137 senza grafica coincide fino alla fine, senza finale.
+   Le sole attese non producono altro testo: per trovare il prossimo
+   ingresso servono comandi diversi o un percorso verso un finale.
+   Le partenze con nomi di tre parole (frame di Straker $5D3C/$5D3E)
+   restano senza frame nel JS.
 2. **Altri veicoli e finestre per gli annunci.** Il frame dell’arrivo
    $CBEA è dimostrato per i treni su riga larga fresca con immagine. Cab,
    finestre strette e righe già iniziate restano esclusi. IY dopo $EB19

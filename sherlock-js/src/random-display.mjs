@@ -274,7 +274,13 @@ export class RandomDisplay {
    const trainBoardName=this.cabWordRole==='train-board-name'&&frame===0x5D2C&&[0x5D20,0x5D26].includes(at);
    const talkArticle=this.cabWordRole==='cabbie-talk-article'&&frame===0x5D2C&&[0x5D24,0x5D25].includes(at);
    const hailClearScan=this.cabWordRole==='qualified-hail-delimiter'&&frame===0x5D30&&descriptor===0x5A20&&[0x5D24,0x5D25].includes(at);
-   const relocationVerb=this.relocationPersonVerb===true&&frame===0x5D3A&&[0x5D30,0x5D31].includes(at);
+   // The departure verb's final glyph enters C388 at5D3A: C3B8/C3B7 leave
+   // its final scan AF at2E/2F, scan BC at30/31, C38B/C398's video HL
+   // at32/33 and C38A's word-buffer descriptor 5C0B at34/35. The surname's final
+   // glyph (frame5D38) leaves its scan AF at2C/2D. Nothing later in the
+   // sentence reaches below5D30.
+   const relocationVerb=this.relocationPersonVerb===true&&frame===0x5D3A&&at>=0x5D2E&&at<=0x5D35;
+   const relocationNoun=this.relocationPersonNoun===true&&frame===0x5D38&&[0x5D2C,0x5D2D].includes(at);
    // The countryside description flushes English at5D2E. Its final raw
    // font scan A is independent from the saved BC and video fields.
    const trainEnglishScope=this.world.player===0&&this.trainScanKnown===true&&this.cabWordRole==='train-description-english'&&
@@ -306,7 +312,7 @@ export class RandomDisplay {
     delete s[at];
     return;
    }
-   if(at>=0x5CEC&&(at<=0x5D2B||at===0x5D30||this.relocationPersonNoun&&frame===0x5D38&&at===0x5D2D||relocationVerb))s[at]=value;
+   if(at>=0x5CEC&&(at<=0x5D2B||at===0x5D30||relocationNoun||relocationVerb))s[at]=value;
   };
   // C389 saves caller C at frame-4: 5D22 for a verified passage prefix.
   // The value is the pixel offset in the current video byte.
@@ -354,7 +360,7 @@ export class RandomDisplay {
   if(descriptor!==0x5A20&&frame===0x5D2A){delete s[0x5D2A];delete s[0x5D2B];}
   if(descriptor!==0x5A20&&frame===0x5D30)delete s[0x5D30]; // Unknown return link, not an AF save.
   // 5D30 is projected independently: AF/BC/DE/HL/scan fields depend on entry depth.
-  // Cells2C–2F and31 remain unowned.
+  // Cells2C–2F and31 are owned only by the verified departure frames.
   // The verified caller owns both bytes of the saved scan AF: F at
   // frame-12 and raw font row A at frame-11 (5D1A/5D1B for frame5D26).
   // With frame5D26, frame-10/-9 retain C and B at5D1C/5D1D. B is the

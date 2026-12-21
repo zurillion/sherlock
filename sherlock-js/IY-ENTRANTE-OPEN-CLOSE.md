@@ -73,6 +73,9 @@ fino a mercoledì alle 22:00**: 9.039 estrazioni e 19.568 letture. Il corpus
 finisce lì senza finale. Il prossimo limite richiede di prolungare ancora il
 percorso o di provarne altri.
 
+**Superato.** Il percorso prolungato fino a giovedì alle 13:00 coincide su
+tutti i 663 checkpoint: vedi [Frame delle partenze visibili](FRAME-PARTENZE-VISIBILI.md).
+
 ## File
 
 - Sonda: `tools/probe-cb2a-portman.py` → `results/cb2a-portman/bridge-chronology.json.gz`, `chain.json`
