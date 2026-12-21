@@ -57,6 +57,24 @@ $5C0B, i qualificatori dei nomi propri come radici minuscole e
 l’iteratore di una richiesta singola fallita, che B969 non scrive.
 [Vittoria senza grafica](VITTORIA-SENZA-GRAFICA.md).
 
+## Nuova direzione: emulatore e generatore sostitutivo
+
+Dal 21 dicembre 2026 il progetto non insegue più l’identità byte per byte
+del generatore casuale nel motore autonomo. Sullo Spectrum vero la partita
+dipende dai tempi dei tasti e il seme viene dal registro R: quell’identità
+non ha un bersaglio reale. Il codice che ricostruisce schermo e residui di
+stack resta come profilo «esatto» e come documentazione eseguibile, ma non
+viene più esteso.
+
+Le strade ora sono due. La prima è fatta a metà: il **programma originale
+gira in un emulatore Z80 scritto in JavaScript** (`original/`), con lo
+stesso protocollo dell’oracolo. Rigioca cinque corpus senza alcuna
+differenza, compresa la vittoria $6AF3 in circa 10 secondi. Mancano la
+pagina giocabile e la modalità Spectrum fedele.
+[Emulatore Z80](EMULATORE-Z80.md).
+La seconda è un generatore sostitutivo, statisticamente equivalente, nel
+motore autonomo, giudicato sulla copertura dei comportamenti.
+
 ## Lavoro ancora aperto
 
 1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del

@@ -1,0 +1,108 @@
+{
+ "protocol": "Each native corpus replayed from the entry image through original/z80.mjs and original/bridge.mjs; every draw with its reads, clock, arena, generator state, upper bitmap and ending compared at every checkpoint.",
+ "replays": [
+  {
+   "corpus": "results/victory-route/victoria-full-route.txt",
+   "seed": 137,
+   "checkpoints": 3218,
+   "draws": 9099,
+   "reads": 19398,
+   "ending": {
+    "entry": "9E74",
+    "reason": "story",
+    "text_pointer": "6AF3"
+   },
+   "last_clock": {
+    "tick": 3613,
+    "due": 3614,
+    "minute": 12,
+    "hour": 8,
+    "day": 2,
+    "period": "pm",
+    "label": "Wed 08:12pm"
+   },
+   "instructions": 561971910,
+   "native_corpus_sha256": "102c98f61c13e3c73af4cd0c3da02dd94477551cad5a719f2a59b13eccb476fc"
+  },
+  {
+   "corpus": "results/victory-route/victoria-full-route.txt",
+   "seed": 255,
+   "checkpoints": 803,
+   "draws": 2460,
+   "reads": 5168,
+   "ending": {
+    "entry": "9E74",
+    "reason": "story",
+    "text_pointer": "6A26"
+   },
+   "last_clock": {
+    "tick": 1023,
+    "due": 1026,
+    "minute": 2,
+    "hour": 1,
+    "day": 1,
+    "period": "am",
+    "label": "Tue 01:02am"
+   },
+   "instructions": 147702608,
+   "native_corpus_sha256": "eedf6363233e11b802d9a76db89399b2c5d23ecd8bb88761dac5799a1a30da1c"
+  },
+  {
+   "corpus": "results/seed-and-saves/brown-clues-route.txt",
+   "seed": 137,
+   "checkpoints": 338,
+   "draws": 4045,
+   "reads": 8650,
+   "ending": null,
+   "last_clock": {
+    "tick": 1657,
+    "due": 1657,
+    "minute": 36,
+    "hour": 11,
+    "day": 1,
+    "period": "am",
+    "label": "Tue 11:36am"
+   },
+   "instructions": 218902522,
+   "native_corpus_sha256": "343d4f2af20a2a530746a214ef4c3957961e5bc25665b915a5caedea882c029f"
+  },
+  {
+   "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+   "seed": 137,
+   "checkpoints": 567,
+   "draws": 9039,
+   "reads": 19568,
+   "ending": null,
+   "last_clock": {
+    "tick": 3721,
+    "due": 3721,
+    "minute": 0,
+    "hour": 10,
+    "day": 2,
+    "period": "pm",
+    "label": "Wed 10:00pm"
+   },
+   "instructions": 402853368,
+   "native_corpus_sha256": "084512962002020dee6b28348b2a60d77a066e83a99215bae83334b70977ea5c"
+  },
+  {
+   "corpus": "results/seed-and-saves/brown-thursday-route.txt",
+   "seed": 137,
+   "checkpoints": 663,
+   "draws": 11267,
+   "reads": 24376,
+   "ending": null,
+   "last_clock": {
+    "tick": 4621,
+    "due": 4621,
+    "minute": 0,
+    "hour": 1,
+    "day": 3,
+    "period": "pm",
+    "label": "Thu 01:00pm"
+   },
+   "instructions": 481175764,
+   "native_corpus_sha256": "914dd74ba3f4442090ae6ee59c33b99aec9dd7df091e8b9cdba5c7ba7d30df58"
+  }
+ ]
+}
