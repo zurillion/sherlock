@@ -40,13 +40,14 @@ function show() {
   $('clock').textContent = `${DAYS[s.day % 7]} ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}${s.period}`;
   $('room').textContent = String(s.room).padStart(3, '0') + (rooms?.get(s.room) ? ' · ' + rooms.get(s.room) : '');
   $('seed').textContent = s.seed === null ? 'non ancora: premi un tasto' : String(s.seed); $('generator').textContent = String(s.generator); $('frames').textContent = String(s.frames);
+  paintKeys();
   $('tape').textContent = machine.tape.length ? 'inserito' : 'nessuno'; $('eject-tape').hidden = !machine.tape.length; $('tape-wait').hidden = !machine.waitingTape;
 }
 // Real time: one frame every 20 ms, times the chosen speed. A tab that was
 // hidden does not replay the time it missed.
 // Deferred key releases are applied frame by frame, so that a burst of frames
 // after a slow repaint cannot stretch a tap into an auto-repeat.
-function settle() { for (const code of releases) if (machine.frames - pressedAt.get(code) >= MIN_HOLD) { releases.delete(code); pressedAt.delete(code); machine.release(code); } }
+function settle() { for (const code of releases) if (machine.frames - pressedAt.get(code) >= MIN_HOLD) { releases.delete(code); letGo(code); } }
 function tick(now) {
   if (last !== null && !paused) {
     owed = Math.min(owed + (now - last) / 20 * Number($('speed').value), 40);
@@ -71,9 +72,55 @@ document.addEventListener('keydown', event => {
 // that would never be seen, so every press lasts at least three frames.
 document.addEventListener('keyup', event => {
   if (!pressedAt.has(event.code)) return;
-  if (machine.frames - pressedAt.get(event.code) >= MIN_HOLD) { pressedAt.delete(event.code); machine.release(event.code); } else releases.add(event.code);
+  if (machine.frames - pressedAt.get(event.code) >= MIN_HOLD) letGo(event.code); else releases.add(event.code);
 });
-window.addEventListener('blur', () => { releases.clear(); pressedAt.clear(); machine.releaseAll(); });
+function letGo(code) { pressedAt.delete(code); machine.release(code); if (code.startsWith('pad:')) unlatch(); }
+
+// The drawn keyboard. Each key group of the picture (id="key-...") is a key
+// of the matrix: the mouse presses it, and whatever is down in the matrix,
+// from any source, is shown pressed. The two shift keys latch on a click,
+// because a mouse cannot hold two keys, and let go after the next key.
+const PAD = { caps: 'SHIFT', symbol: 'SYM', enter: 'ENTER', space: 'SPACE' }, LATCHING = ['SHIFT', 'SYM'];
+const pads = new Map(), latched = new Set(); let shown = '';
+function unlatch() { for (const name of latched) machine.release('latch:' + name); latched.clear(); }
+function paintKeys() {
+  if (!pads.size) return;
+  const down = new Set([...machine.pressed(), ...latched]), key = [...down].sort().join(' ');
+  if (key === shown) return; shown = key;
+  for (const [name, group] of pads) group.classList.toggle('down', down.has(name));
+}
+function padDown(name, event) {
+  event.preventDefault(); canvas.focus({ preventScroll: true });
+  const assist = $('assist').checked;
+  if (LATCHING.includes(name)) {
+    if (latched.has(name)) { latched.delete(name); machine.release('latch:' + name); }
+    else { latched.add(name); if (!assist) machine.press('latch:' + name, { keys: [name] }); }
+    return;
+  }
+  if (assist) { machine.queueKey({ keys: [...latched, name] }); latched.clear(); return; }
+  const code = 'pad:' + name; releases.delete(code); pressedAt.set(code, machine.frames); machine.press(code, { keys: [name] });
+  try { event.currentTarget.setPointerCapture(event.pointerId); } catch {}
+}
+function padUp(name) {
+  const code = 'pad:' + name; if (!pressedAt.has(code)) return;
+  if (machine.frames - pressedAt.get(code) >= MIN_HOLD) letGo(code); else releases.add(code);
+}
+fetch(new URL('./zx-spectrum-48k.svg', import.meta.url)).then(r => r.ok ? r.text() : Promise.reject(Error('disegno non disponibile'))).then(text => {
+  const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+  if (svg.localName !== 'svg' || svg.querySelector('script, foreignObject')) throw Error('disegno non valido');
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+  $('keyboard').replaceChildren(document.importNode(svg, true));
+  for (const group of $('keyboard').querySelectorAll('g[id^="key-"]')) {
+    const id = group.id.slice(4), name = PAD[id] ?? id.toUpperCase();
+    group.classList.add('key'); pads.set(name, group);
+    // A rim around the key's well, lit while the key is down.
+    const rim = group.querySelector('rect').cloneNode(); rim.setAttribute('class', 'rim'); rim.setAttribute('fill', 'none'); group.append(rim);
+    group.addEventListener('pointerdown', event => padDown(name, event));
+    for (const type of ['pointerup', 'pointercancel']) group.addEventListener(type, () => padUp(name));
+  }
+}).catch(error => { $('keyboard').textContent = 'Tastiera non disegnata: ' + error.message; });
+$('assist').addEventListener('change', () => { unlatch(); canvas.focus(); });
+window.addEventListener('blur', () => { releases.clear(); pressedAt.clear(); latched.clear(); machine.releaseAll(); });
 canvas.addEventListener('click', () => canvas.focus());
 
 machine.onSave = tap => {

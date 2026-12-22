@@ -1,0 +1,562 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="646" viewBox="0 0 1024 646" role="img" aria-labelledby="title desc">
+<title id="title">Sinclair ZX Spectrum 48K</title>
+<desc id="desc">Ricostruzione vettoriale frontale dello ZX Spectrum a 40 tasti in gomma, con logo a rilievo e legende della tastiera colorate.</desc>
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2="0.1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4d4d4d"/><stop offset=".54" stop-color="#484848"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#565656"/><stop offset=".07" stop-color="#464646"/><stop offset=".64" stop-color="#454545"/><stop offset="1" stop-color="#3b3b3b"/></linearGradient>
+ <linearGradient id="outer" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#1b1b1b"/><stop offset=".014" stop-color="#343434"/><stop offset=".035" stop-color="#5a5a5a"/><stop offset=".96" stop-color="#555"/><stop offset=".985" stop-color="#2a2a2a"/><stop offset="1" stop-color="#171717"/></linearGradient>
+ <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#272727"/><stop offset=".35" stop-color="#191919"/><stop offset=".72" stop-color="#222"/><stop offset="1" stop-color="#353535"/></linearGradient>
+ <linearGradient id="seam" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#292929"/><stop offset=".18" stop-color="#252525"/><stop offset=".76" stop-color="#181818"/><stop offset=".8" stop-color="#666"/><stop offset="1" stop-color="#383838"/></linearGradient>
+ <linearGradient id="bottomLip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222"/><stop offset=".64" stop-color="#242424"/><stop offset="1" stop-color="#151515"/></linearGradient>
+ <linearGradient id="rubber" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#565656"/><stop offset=".13" stop-color="#4f4f4f"/><stop offset=".7" stop-color="#484848"/><stop offset="1" stop-color="#414141"/></linearGradient>
+ <linearGradient id="rubberSide" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#1e1e1e"/><stop offset=".35" stop-color="#373737"/><stop offset=".76" stop-color="#292929"/><stop offset="1" stop-color="#161616"/></linearGradient>
+ <linearGradient id="emboss" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#535353"/><stop offset=".25" stop-color="#4e4e4e"/><stop offset="1" stop-color="#404040"/></linearGradient>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" seed="23" stitchTiles="stitch" result="noise"/>
+  <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+  <feComposite in="mono" in2="SourceAlpha" operator="in"/>
+ </filter>
+ <clipPath id="shellClip"><path d="M37 9H988Q1008 9 1008 27V615Q1008 635 989 635H37Q18 635 18 616V26Q18 9 37 9Z"/></clipPath>
+</defs>
+<g id="case">
+<path d="M37 9H988Q1008 9 1008 27V615Q1008 635 989 635H37Q18 635 18 616V26Q18 9 37 9Z" fill="url(#outer)" stroke="#242424" stroke-width="1"/>
+<path d="M42 11H982Q998 11 999 27L1005 207Q996 187 979 186H43Q27 187 20 207L30 26Q30 11 42 11Z" fill="url(#top)"/>
+<path d="M22 208Q29 222 48 222H980Q999 220 1006 208L1002 622Q994 630 982 630H42Q29 630 22 621Z" fill="url(#body)"/>
+<g clip-path="url(#shellClip)" opacity=".16"><rect x="18" y="9" width="990" height="626" fill="#777" filter="url(#grain)"/></g>
+<path d="M19 207Q24 187 47 186H976Q998 186 1007 207L1006 213Q993 225 976 225H48Q29 224 19 213Z" fill="url(#seam)"/>
+<path d="M22 210Q32 218 49 218H975Q994 218 1004 210" fill="none" stroke="#737373" stroke-width="1.15" opacity=".8"/>
+<path d="M19 616Q34 610 48 611H979Q997 611 1007 617V623Q1006 634 990 635H37Q20 635 19 624Z" fill="url(#bottomLip)"/>
+<path d="M28 627Q38 630 51 630H979Q993 630 1001 626" fill="none" stroke="#444" stroke-width="1.3"/>
+<path d="M43 11H981" stroke="#878787" stroke-width=".85" opacity=".5"/>
+</g>
+<g id="sinclair-logo" fill="url(#emboss)" stroke="#272727" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd">
+
+<path d="M49 31H113V41H61V46H113V66H49V56H101V52H49Z" fill="url(#emboss)" />
+<path d="M117 31H128V66H117Z M117 17H128V25H117Z" fill="url(#emboss)" />
+<path d="M132 31H196V66H184V42H144V66H132Z" fill="url(#emboss)" />
+<path d="M200 31H244V42H212V55H244V66H200Z" fill="url(#emboss)" />
+<path d="M248 17H260V55H274V66H248Z" fill="url(#emboss)" />
+<path d="M278 31H341V66H278V46H329V42H278Z M290 54V57H329V54Z" fill="url(#emboss)" />
+<path d="M345 31H356V66H345Z M345 17H356V25H345Z" fill="url(#emboss)" />
+<path d="M360 31H421V42H372V66H360Z" fill="url(#emboss)" />
+</g>
+<g fill="none" stroke="#898989" stroke-width=".8" opacity=".55">
+<path d="M50 31.7H112" fill="none" />
+<path d="M118 31.7H127" fill="none" />
+<path d="M133 31.7H195" fill="none" />
+<path d="M201 31.7H243" fill="none" />
+<path d="M249 31.7H259" fill="none" />
+<path d="M279 31.7H340" fill="none" />
+<path d="M346 31.7H355" fill="none" />
+<path d="M361 31.7H420" fill="none" />
+</g>
+<text x="49" y="100" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#f1f0eb" stroke="#eeeeea" stroke-width=".27" paint-order="stroke fill" letter-spacing=".05">ZX Spectrum</text>
+<g id="rainbow-stripes" aria-label="Banda arcobaleno Sinclair">
+<path d="M877 611H891L1003 367V337Z" fill="#e84c45"/>
+<path d="M891 611H905L1003 397V367Z" fill="#f8d45c"/>
+<path d="M905 611H919L1003 427V397Z" fill="#6cc164"/>
+<path d="M919 611H933L1003 458V427Z" fill="#4da8e2"/>
+</g>
+<g id="number-row">
+<text x="51.0" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#75b7ef" stroke="#75b7ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">BLUE</text>
+<text x="51.0" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">EDIT</text>
+<g id="key-1">
+<rect x="48.0" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="49.0" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M52.0 250H114.0Q117.0 250 117.0 254L116.0 294Q115.0 298 111.0 298H54.0Q50.0 298 50.0 294L49.0 254Q49.0 250 52.0 250Z" fill="url(#rubberSide)" />
+<path d="M53.0 253Q52.0 253 52.0 256L52.0 292Q53.0 294 55.0 294H110.0Q113.0 294 113.0 291L114.0 256Q114.0 253 111.0 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M54.0 252H111.0" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="54.0" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >1</text>
+<text x="106.0" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >!</text>
+<rect x="92.0" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="98.5" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="92.5" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="53.0" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">DEF  FN</text>
+<text x="139.3" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#e27966" stroke="#e27966" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">RED</text>
+<text x="139.3" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CAPS LOCK</text>
+<g id="key-2">
+<rect x="136.3" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="137.3" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M140.3 250H202.3Q205.3 250 205.3 254L204.3 294Q203.3 298 199.3 298H142.3Q138.3 298 138.3 294L137.3 254Q137.3 250 140.3 250Z" fill="url(#rubberSide)" />
+<path d="M141.3 253Q140.3 253 140.3 256L140.3 292Q141.3 294 143.3 294H198.3Q201.3 294 201.3 291L202.3 256Q202.3 253 199.3 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M142.3 252H199.3" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="142.3" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >2</text>
+<text x="194.3" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >@</text>
+<rect x="180.3" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="180.3" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="180.8" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="141.3" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">FN</text>
+<text x="227.6" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#ca78b1" stroke="#ca78b1" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">MAGENTA</text>
+<text x="227.6" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">TRUE VIDEO</text>
+<g id="key-3">
+<rect x="224.6" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="225.6" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M228.6 250H290.6Q293.6 250 293.6 254L292.6 294Q291.6 298 287.6 298H230.6Q226.6 298 226.6 294L225.6 254Q225.6 250 228.6 250Z" fill="url(#rubberSide)" />
+<path d="M229.6 253Q228.6 253 228.6 256L228.6 292Q229.6 294 231.6 294H286.6Q289.6 294 289.6 291L290.6 256Q290.6 253 287.6 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M230.6 252H287.6" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="230.6" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >3</text>
+<text x="282.6" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >#</text>
+<rect x="268.6" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="268.6" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="275.1" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="269.1" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="229.6" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">LINE</text>
+<text x="315.9" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#82cc9c" stroke="#82cc9c" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">GREEN</text>
+<text x="315.9" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">INV. VIDEO</text>
+<g id="key-4">
+<rect x="312.9" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="313.9" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M316.9 250H378.9Q381.9 250 381.9 254L380.9 294Q379.9 298 375.9 298H318.9Q314.9 298 314.9 294L313.9 254Q313.9 250 316.9 250Z" fill="url(#rubberSide)" />
+<path d="M317.9 253Q316.9 253 316.9 256L316.9 292Q317.9 294 319.9 294H374.9Q377.9 294 377.9 291L378.9 256Q378.9 253 375.9 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M318.9 252H375.9" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="318.9" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >4</text>
+<text x="370.9" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >$</text>
+<rect x="356.9" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="363.4" y="267.5" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="357.4" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="317.9" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">OPEN #</text>
+<text x="404.2" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#92d5db" stroke="#92d5db" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CYAN</text>
+<path d="M-9.5 0L-2.5 -4.7V-2.1H8.5V2.1H-2.5V4.7Z" fill="none" stroke="#f3f5ef" stroke-width="1.7" stroke-linejoin="miter" transform="translate(419.2 242)"/>
+<g id="key-5">
+<rect x="401.2" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="402.2" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M405.2 250H467.2Q470.2 250 470.2 254L469.2 294Q468.2 298 464.2 298H407.2Q403.2 298 403.2 294L402.2 254Q402.2 250 405.2 250Z" fill="url(#rubberSide)" />
+<path d="M406.2 253Q405.2 253 405.2 256L405.2 292Q406.2 294 408.2 294H463.2Q466.2 294 466.2 291L467.2 256Q467.2 253 464.2 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M407.2 252H464.2" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="407.2" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >5</text>
+<text x="459.2" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >%</text>
+<rect x="445.2" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="451.7" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="451.7" y="267.5" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="445.7" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="406.2" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CLOSE #</text>
+<text x="492.5" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#f3e080" stroke="#f3e080" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">YELLOW</text>
+<path d="M0 5.3L-9.5 -1.1H-4.1V-4.1H4.1V-1.1H9.5Z" fill="none" stroke="#f3f5ef" stroke-width="1.7" stroke-linejoin="miter" transform="translate(507.5 242)"/>
+<g id="key-6">
+<rect x="489.5" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="490.5" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M493.5 250H555.5Q558.5 250 558.5 254L557.5 294Q556.5 298 552.5 298H495.5Q491.5 298 491.5 294L490.5 254Q490.5 250 493.5 250Z" fill="url(#rubberSide)" />
+<path d="M494.5 253Q493.5 253 493.5 256L493.5 292Q494.5 294 496.5 294H551.5Q554.5 294 554.5 291L555.5 256Q555.5 253 552.5 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M495.5 252H552.5" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="495.5" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >6</text>
+<text x="547.5" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&amp;</text>
+<rect x="533.5" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="533.5" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="540.0" y="267.5" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="534.0" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="494.5" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">MOVE</text>
+<text x="580.8" y="235" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.4" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">WHITE</text>
+<path d="M0 -5.3L-9.5 1.1H-4.1V4.1H4.1V1.1H9.5Z" fill="none" stroke="#f3f5ef" stroke-width="1.7" stroke-linejoin="miter" transform="translate(595.8 242)"/>
+<g id="key-7">
+<rect x="577.8" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="578.8" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M581.8 250H643.8Q646.8 250 646.8 254L645.8 294Q644.8 298 640.8 298H583.8Q579.8 298 579.8 294L578.8 254Q578.8 250 581.8 250Z" fill="url(#rubberSide)" />
+<path d="M582.8 253Q581.8 253 581.8 256L581.8 292Q582.8 294 584.8 294H639.8Q642.8 294 642.8 291L643.8 256Q643.8 253 640.8 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M583.8 252H640.8" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="583.8" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >7</text>
+<path d="M631.8 279l-1.6 5.2" fill="none" stroke="#e07862" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="621.8" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="621.8" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="628.3" y="261.0" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="621.8" y="267.5" width="6.5" height="6.5" rx="0" fill="#4e4e4e" />
+<rect x="622.3" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="582.8" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ERASE</text>
+<path d="M9.5 0L2.5 -4.7V-2.1H-8.5V2.1H2.5V4.7Z" fill="none" stroke="#f3f5ef" stroke-width="1.7" stroke-linejoin="miter" transform="translate(684.1 242)"/>
+<g id="key-8">
+<rect x="666.1" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="667.1" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M670.1 250H732.1Q735.1 250 735.1 254L734.1 294Q733.1 298 729.1 298H672.1Q668.1 298 668.1 294L667.1 254Q667.1 250 670.1 250Z" fill="url(#rubberSide)" />
+<path d="M671.1 253Q670.1 253 670.1 256L670.1 292Q671.1 294 673.1 294H728.1Q731.1 294 731.1 291L732.1 256Q732.1 253 729.1 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M672.1 252H729.1" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="672.1" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >8</text>
+<text x="724.1" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >(</text>
+<rect x="710.1" y="261" width="13" height="13" rx="0" fill="#f3f5ef" />
+<rect x="710.6" y="261.5" width="12" height="12" rx="0" fill="none" stroke="#f1f1ef" stroke-width="1"/>
+</g>
+<text x="671.1" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">POINT</text>
+<text x="757.4" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">GRAPHICS</text>
+<g id="key-9">
+<rect x="754.4" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="755.4" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M758.4 250H820.4Q823.4 250 823.4 254L822.4 294Q821.4 298 817.4 298H760.4Q756.4 298 756.4 294L755.4 254Q755.4 250 758.4 250Z" fill="url(#rubberSide)" />
+<path d="M759.4 253Q758.4 253 758.4 256L758.4 292Q759.4 294 761.4 294H816.4Q819.4 294 819.4 291L820.4 256Q820.4 253 817.4 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M760.4 252H817.4" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="760.4" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >9</text>
+<text x="812.4" y="286" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >)</text>
+</g>
+<text x="759.4" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CAT</text>
+<rect x="850.6999999999999" y="227" width="40" height="10" rx="0" fill="#e7e8e3" />
+<text x="870.6999999999999" y="235" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#333" >BLACK</text>
+<text x="845.6999999999999" y="246" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">DELETE</text>
+<g id="key-0">
+<rect x="842.6999999999999" y="248" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="843.6999999999999" y="249" width="69" height="50" rx="3" fill="#191919" />
+<path d="M846.6999999999999 250H908.6999999999999Q911.6999999999999 250 911.6999999999999 254L910.6999999999999 294Q909.6999999999999 298 905.6999999999999 298H848.6999999999999Q844.6999999999999 298 844.6999999999999 294L843.6999999999999 254Q843.6999999999999 250 846.6999999999999 250Z" fill="url(#rubberSide)" />
+<path d="M847.6999999999999 253Q846.6999999999999 253 846.6999999999999 256L846.6999999999999 292Q847.6999999999999 294 849.6999999999999 294H904.6999999999999Q907.6999999999999 294 907.6999999999999 291L908.6999999999999 256Q908.6999999999999 253 905.6999999999999 253Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M848.6999999999999 252H905.6999999999999" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="848.6999999999999" y="282" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >0</text>
+<path d="M852.5 279.7L859.9 264.2" fill="none" stroke="#f3f5ef" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M886.6999999999999 282h14.5" fill="none" stroke="#e07862" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<text x="847.6999999999999" y="312" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">FORMAT</text>
+</g>
+<g id="qwerty-row">
+<text x="98.0" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">SIN</text>
+<g id="key-q">
+<rect x="93.0" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="94.0" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M97.0 339H159.0Q162.0 339 162.0 343L161.0 383Q160.0 387 156.0 387H99.0Q95.0 387 95.0 383L94.0 343Q94.0 339 97.0 339Z" fill="url(#rubberSide)" />
+<path d="M98.0 342Q97.0 342 97.0 345L97.0 381Q98.0 383 100.0 383H155.0Q158.0 383 158.0 380L159.0 345Q159.0 342 156.0 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M99.0 341H156.0" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="99.0" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >Q</text>
+<text x="133.44" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >PLOT</text>
+<text x="150.0" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&lt;=</text>
+</g>
+<text x="99.0" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ASN</text>
+<text x="186.3" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">COS</text>
+<g id="key-w">
+<rect x="181.3" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="182.3" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M185.3 339H247.3Q250.3 339 250.3 343L249.3 383Q248.3 387 244.3 387H187.3Q183.3 387 183.3 383L182.3 343Q182.3 339 185.3 339Z" fill="url(#rubberSide)" />
+<path d="M186.3 342Q185.3 342 185.3 345L185.3 381Q186.3 383 188.3 383H243.3Q246.3 383 246.3 380L247.3 345Q247.3 342 244.3 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M187.3 341H244.3" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="187.3" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >W</text>
+<text x="221.74" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >DRAW</text>
+<text x="238.3" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&lt;&gt;</text>
+</g>
+<text x="187.3" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ACS</text>
+<text x="274.6" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">TAN</text>
+<g id="key-e">
+<rect x="269.6" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="270.6" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M273.6 339H335.6Q338.6 339 338.6 343L337.6 383Q336.6 387 332.6 387H275.6Q271.6 387 271.6 383L270.6 343Q270.6 339 273.6 339Z" fill="url(#rubberSide)" />
+<path d="M274.6 342Q273.6 342 273.6 345L273.6 381Q274.6 383 276.6 383H331.6Q334.6 383 334.6 380L335.6 345Q335.6 342 332.6 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M275.6 341H332.6" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="275.6" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >E</text>
+<text x="310.04" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >REM</text>
+<text x="326.6" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&gt;=</text>
+</g>
+<text x="275.6" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ATN</text>
+<text x="362.9" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">INT</text>
+<g id="key-r">
+<rect x="357.9" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="358.9" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M361.9 339H423.9Q426.9 339 426.9 343L425.9 383Q424.9 387 420.9 387H363.9Q359.9 387 359.9 383L358.9 343Q358.9 339 361.9 339Z" fill="url(#rubberSide)" />
+<path d="M362.9 342Q361.9 342 361.9 345L361.9 381Q362.9 383 364.9 383H419.9Q422.9 383 422.9 380L423.9 345Q423.9 342 420.9 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M363.9 341H420.9" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="363.9" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >R</text>
+<text x="398.34" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >RUN</text>
+<text x="414.9" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&lt;</text>
+</g>
+<text x="363.9" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">VERIFY</text>
+<text x="451.2" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">RND</text>
+<g id="key-t">
+<rect x="446.2" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="447.2" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M450.2 339H512.2Q515.2 339 515.2 343L514.2 383Q513.2 387 509.20000000000005 387H452.2Q448.2 387 448.2 383L447.2 343Q447.2 339 450.2 339Z" fill="url(#rubberSide)" />
+<path d="M451.2 342Q450.2 342 450.2 345L450.2 381Q451.2 383 453.2 383H508.20000000000005Q511.20000000000005 383 511.20000000000005 380L512.2 345Q512.2 342 509.20000000000005 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M452.2 341H509.20000000000005" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="452.2" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >T</text>
+<text x="486.64" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >RAND</text>
+<text x="503.20000000000005" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&gt;</text>
+</g>
+<text x="452.2" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">MERGE</text>
+<text x="539.5" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">STR$</text>
+<g id="key-y">
+<rect x="534.5" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="535.5" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M538.5 339H600.5Q603.5 339 603.5 343L602.5 383Q601.5 387 597.5 387H540.5Q536.5 387 536.5 383L535.5 343Q535.5 339 538.5 339Z" fill="url(#rubberSide)" />
+<path d="M539.5 342Q538.5 342 538.5 345L538.5 381Q539.5 383 541.5 383H596.5Q599.5 383 599.5 380L600.5 345Q600.5 342 597.5 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M540.5 341H597.5" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="540.5" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >Y</text>
+<text x="574.94" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >RETURN</text>
+<text x="591.5" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >AND</text>
+</g>
+<text x="540.5" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">[</text>
+<text x="627.8" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CHR$</text>
+<g id="key-u">
+<rect x="622.8" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="623.8" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M626.8 339H688.8Q691.8 339 691.8 343L690.8 383Q689.8 387 685.8 387H628.8Q624.8 387 624.8 383L623.8 343Q623.8 339 626.8 339Z" fill="url(#rubberSide)" />
+<path d="M627.8 342Q626.8 342 626.8 345L626.8 381Q627.8 383 629.8 383H684.8Q687.8 383 687.8 380L688.8 345Q688.8 342 685.8 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M628.8 341H685.8" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="628.8" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >U</text>
+<text x="663.24" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >IF</text>
+<text x="679.8" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >OR</text>
+</g>
+<text x="628.8" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">]</text>
+<text x="716.1" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CODE</text>
+<g id="key-i">
+<rect x="711.1" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="712.1" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M715.1 339H777.1Q780.1 339 780.1 343L779.1 383Q778.1 387 774.1 387H717.1Q713.1 387 713.1 383L712.1 343Q712.1 339 715.1 339Z" fill="url(#rubberSide)" />
+<path d="M716.1 342Q715.1 342 715.1 345L715.1 381Q716.1 383 718.1 383H773.1Q776.1 383 776.1 380L777.1 345Q777.1 342 774.1 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M717.1 341H774.1" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="717.1" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >I</text>
+<text x="751.54" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >INPUT</text>
+<text x="768.1" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >AT</text>
+</g>
+<text x="717.1" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">IN</text>
+<text x="804.4" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">PEEK</text>
+<g id="key-o">
+<rect x="799.4" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="800.4" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M803.4 339H865.4Q868.4 339 868.4 343L867.4 383Q866.4 387 862.4 387H805.4Q801.4 387 801.4 383L800.4 343Q800.4 339 803.4 339Z" fill="url(#rubberSide)" />
+<path d="M804.4 342Q803.4 342 803.4 345L803.4 381Q804.4 383 806.4 383H861.4Q864.4 383 864.4 380L865.4 345Q865.4 342 862.4 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M805.4 341H862.4" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="805.4" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >O</text>
+<text x="839.8399999999999" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >POKE</text>
+<text x="856.4" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >;</text>
+</g>
+<text x="805.4" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">OUT</text>
+<text x="892.6999999999999" y="332" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">TAB</text>
+<g id="key-p">
+<rect x="887.6999999999999" y="337" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="888.6999999999999" y="338" width="69" height="50" rx="3" fill="#191919" />
+<path d="M891.6999999999999 339H953.6999999999999Q956.6999999999999 339 956.6999999999999 343L955.6999999999999 383Q954.6999999999999 387 950.6999999999999 387H893.6999999999999Q889.6999999999999 387 889.6999999999999 383L888.6999999999999 343Q888.6999999999999 339 891.6999999999999 339Z" fill="url(#rubberSide)" />
+<path d="M892.6999999999999 342Q891.6999999999999 342 891.6999999999999 345L891.6999999999999 381Q892.6999999999999 383 894.6999999999999 383H949.6999999999999Q952.6999999999999 383 952.6999999999999 380L953.6999999999999 345Q953.6999999999999 342 950.6999999999999 342Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M893.6999999999999 341H950.6999999999999" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="893.6999999999999" y="364" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >P</text>
+<text x="928.1399999999999" y="377" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >PRINT</text>
+<text x="944.6999999999999" y="358" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >&quot;</text>
+</g>
+<text x="893.6999999999999" y="403" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">©</text>
+</g><g id="asdf-row">
+<text x="119.0" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">READ</text>
+<g id="key-a">
+<rect x="114.0" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="115.0" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M118.0 427H180.0Q183.0 427 183.0 431L182.0 471Q181.0 475 177.0 475H120.0Q116.0 475 116.0 471L115.0 431Q115.0 427 118.0 427Z" fill="url(#rubberSide)" />
+<path d="M119.0 430Q118.0 430 118.0 433L118.0 469Q119.0 471 121.0 471H176.0Q179.0 471 179.0 468L180.0 433Q180.0 430 177.0 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M120.0 429H177.0" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="120.0" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >A</text>
+<text x="154.44" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >NEW</text>
+<text x="171.0" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >STOP</text>
+</g>
+<text x="120.0" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">~</text>
+<text x="207.3" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">RESTORE</text>
+<g id="key-s">
+<rect x="202.3" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="203.3" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M206.3 427H268.3Q271.3 427 271.3 431L270.3 471Q269.3 475 265.3 475H208.3Q204.3 475 204.3 471L203.3 431Q203.3 427 206.3 427Z" fill="url(#rubberSide)" />
+<path d="M207.3 430Q206.3 430 206.3 433L206.3 469Q207.3 471 209.3 471H264.3Q267.3 471 267.3 468L268.3 433Q268.3 430 265.3 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M208.3 429H265.3" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="208.3" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >S</text>
+<text x="242.74" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >SAVE</text>
+<text x="259.3" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >NOT</text>
+</g>
+<text x="208.3" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">|</text>
+<text x="295.6" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">DATA</text>
+<g id="key-d">
+<rect x="290.6" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="291.6" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M294.6 427H356.6Q359.6 427 359.6 431L358.6 471Q357.6 475 353.6 475H296.6Q292.6 475 292.6 471L291.6 431Q291.6 427 294.6 427Z" fill="url(#rubberSide)" />
+<path d="M295.6 430Q294.6 430 294.6 433L294.6 469Q295.6 471 297.6 471H352.6Q355.6 471 355.6 468L356.6 433Q356.6 430 353.6 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M296.6 429H353.6" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="296.6" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >D</text>
+<text x="331.04" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >DIM</text>
+<text x="347.6" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >STEP</text>
+</g>
+<text x="296.6" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">\</text>
+<text x="383.9" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">SGN</text>
+<g id="key-f">
+<rect x="378.9" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="379.9" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M382.9 427H444.9Q447.9 427 447.9 431L446.9 471Q445.9 475 441.9 475H384.9Q380.9 475 380.9 471L379.9 431Q379.9 427 382.9 427Z" fill="url(#rubberSide)" />
+<path d="M383.9 430Q382.9 430 382.9 433L382.9 469Q383.9 471 385.9 471H440.9Q443.9 471 443.9 468L444.9 433Q444.9 430 441.9 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M384.9 429H441.9" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="384.9" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >F</text>
+<text x="419.34" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >FOR</text>
+<text x="435.9" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >TO</text>
+</g>
+<text x="384.9" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">{</text>
+<text x="472.2" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ABS</text>
+<g id="key-g">
+<rect x="467.2" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="468.2" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M471.2 427H533.2Q536.2 427 536.2 431L535.2 471Q534.2 475 530.2 475H473.2Q469.2 475 469.2 471L468.2 431Q468.2 427 471.2 427Z" fill="url(#rubberSide)" />
+<path d="M472.2 430Q471.2 430 471.2 433L471.2 469Q472.2 471 474.2 471H529.2Q532.2 471 532.2 468L533.2 433Q533.2 430 530.2 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M473.2 429H530.2" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="473.2" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >G</text>
+<text x="507.64" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >GOTO</text>
+<text x="524.2" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >THEN</text>
+</g>
+<text x="473.2" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">}</text>
+<text x="560.5" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">SQR</text>
+<g id="key-h">
+<rect x="555.5" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="556.5" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M559.5 427H621.5Q624.5 427 624.5 431L623.5 471Q622.5 475 618.5 475H561.5Q557.5 475 557.5 471L556.5 431Q556.5 427 559.5 427Z" fill="url(#rubberSide)" />
+<path d="M560.5 430Q559.5 430 559.5 433L559.5 469Q560.5 471 562.5 471H617.5Q620.5 471 620.5 468L621.5 433Q621.5 430 618.5 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M561.5 429H618.5" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="561.5" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >H</text>
+<text x="595.94" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >GOSUB</text>
+<text x="612.5" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >↑</text>
+</g>
+<text x="561.5" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">CIRCLE</text>
+<text x="648.8" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">VAL</text>
+<g id="key-j">
+<rect x="643.8" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="644.8" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M647.8 427H709.8Q712.8 427 712.8 431L711.8 471Q710.8 475 706.8 475H649.8Q645.8 475 645.8 471L644.8 431Q644.8 427 647.8 427Z" fill="url(#rubberSide)" />
+<path d="M648.8 430Q647.8 430 647.8 433L647.8 469Q648.8 471 650.8 471H705.8Q708.8 471 708.8 468L709.8 433Q709.8 430 706.8 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M649.8 429H706.8" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="649.8" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >J</text>
+<text x="684.24" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >LOAD</text>
+<path d="M689.8 441h8.5" fill="none" stroke="#e07862" stroke-width="2.1" stroke-linecap="round"/>
+</g>
+<text x="649.8" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">VAL$</text>
+<text x="737.1" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">LEN</text>
+<g id="key-k">
+<rect x="732.1" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="733.1" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M736.1 427H798.1Q801.1 427 801.1 431L800.1 471Q799.1 475 795.1 475H738.1Q734.1 475 734.1 471L733.1 431Q733.1 427 736.1 427Z" fill="url(#rubberSide)" />
+<path d="M737.1 430Q736.1 430 736.1 433L736.1 469Q737.1 471 739.1 471H794.1Q797.1 471 797.1 468L798.1 433Q798.1 430 795.1 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M738.1 429H795.1" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="738.1" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >K</text>
+<text x="772.54" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >LIST</text>
+<text x="789.1" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >+</text>
+</g>
+<text x="738.1" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">SCREEN$</text>
+<text x="825.4" y="420" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">USR</text>
+<g id="key-l">
+<rect x="820.4" y="425" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="821.4" y="426" width="69" height="50" rx="3" fill="#191919" />
+<path d="M824.4 427H886.4Q889.4 427 889.4 431L888.4 471Q887.4 475 883.4 475H826.4Q822.4 475 822.4 471L821.4 431Q821.4 427 824.4 427Z" fill="url(#rubberSide)" />
+<path d="M825.4 430Q824.4 430 824.4 433L824.4 469Q825.4 471 827.4 471H882.4Q885.4 471 885.4 468L886.4 433Q886.4 430 883.4 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M826.4 429H883.4" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="826.4" y="452" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >L</text>
+<text x="860.8399999999999" y="465" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >LET</text>
+<text x="877.4" y="446" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >=</text>
+</g>
+<text x="826.4" y="491" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">ATTR</text>
+<g id="key-enter">
+<rect x="909" y="425" width="73" height="53" rx="3.3" fill="#292929" />
+<rect x="910" y="426" width="70" height="50" rx="3" fill="#191919" />
+<path d="M913 427H976Q979 427 979 431L978 471Q977 475 973 475H915Q911 475 911 471L910 431Q910 427 913 427Z" fill="url(#rubberSide)" />
+<path d="M914 430Q913 430 913 433L913 469Q914 471 916 471H972Q975 471 975 468L976 433Q976 430 973 430Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M915 429H973" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="944.5" y="457" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.4" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >ENTER</text>
+</g>
+</g><g id="bottom-row">
+<g id="key-caps">
+<rect x="48" y="513" width="98" height="53" rx="3.3" fill="#292929" />
+<rect x="49" y="514" width="95" height="50" rx="3" fill="#191919" />
+<path d="M52 515H140Q143 515 143 519L142 559Q141 563 137 563H54Q50 563 50 559L49 519Q49 515 52 515Z" fill="url(#rubberSide)" />
+<path d="M53 518Q52 518 52 521L52 557Q53 559 55 559H136Q139 559 139 556L140 521Q140 518 137 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M54 517H137" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="96.0" y="538" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >CAPS</text>
+<text x="96.0" y="555" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >SHIFT</text>
+</g>
+<text x="164.0" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">LN</text>
+<g id="key-z">
+<rect x="159.0" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="160.0" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M163.0 515H225.0Q228.0 515 228.0 519L227.0 559Q226.0 563 222.0 563H165.0Q161.0 563 161.0 559L160.0 519Q160.0 515 163.0 515Z" fill="url(#rubberSide)" />
+<path d="M164.0 518Q163.0 518 163.0 521L163.0 557Q164.0 559 166.0 559H221.0Q224.0 559 224.0 556L225.0 521Q225.0 518 222.0 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M165.0 517H222.0" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="165.0" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >Z</text>
+<text x="199.44" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >COPY</text>
+<text x="216.0" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >:</text>
+</g>
+<text x="165.0" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">BEEP</text>
+<text x="252.3" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">EXP</text>
+<g id="key-x">
+<rect x="247.3" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="248.3" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M251.3 515H313.3Q316.3 515 316.3 519L315.3 559Q314.3 563 310.3 563H253.3Q249.3 563 249.3 559L248.3 519Q248.3 515 251.3 515Z" fill="url(#rubberSide)" />
+<path d="M252.3 518Q251.3 518 251.3 521L251.3 557Q252.3 559 254.3 559H309.3Q312.3 559 312.3 556L313.3 521Q313.3 518 310.3 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M253.3 517H310.3" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="253.3" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >X</text>
+<text x="287.74" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >CLEAR</text>
+<text x="304.3" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >£</text>
+</g>
+<text x="253.3" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">INK</text>
+<text x="340.6" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">L PRINT</text>
+<g id="key-c">
+<rect x="335.6" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="336.6" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M339.6 515H401.6Q404.6 515 404.6 519L403.6 559Q402.6 563 398.6 563H341.6Q337.6 563 337.6 559L336.6 519Q336.6 515 339.6 515Z" fill="url(#rubberSide)" />
+<path d="M340.6 518Q339.6 518 339.6 521L339.6 557Q340.6 559 342.6 559H397.6Q400.6 559 400.6 556L401.6 521Q401.6 518 398.6 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M341.6 517H398.6" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="341.6" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >C</text>
+<text x="376.04" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >CONT</text>
+<text x="392.6" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >?</text>
+</g>
+<text x="341.6" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">PAPER</text>
+<text x="428.9" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">L LIST</text>
+<g id="key-v">
+<rect x="423.9" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="424.9" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M427.9 515H489.9Q492.9 515 492.9 519L491.9 559Q490.9 563 486.9 563H429.9Q425.9 563 425.9 559L424.9 519Q424.9 515 427.9 515Z" fill="url(#rubberSide)" />
+<path d="M428.9 518Q427.9 518 427.9 521L427.9 557Q428.9 559 430.9 559H485.9Q488.9 559 488.9 556L489.9 521Q489.9 518 486.9 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M429.9 517H486.9" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="429.9" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >V</text>
+<text x="464.34" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >CLS</text>
+<text x="480.9" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >/</text>
+</g>
+<text x="429.9" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">FLASH</text>
+<text x="517.2" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">BIN</text>
+<g id="key-b">
+<rect x="512.2" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="513.2" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M516.2 515H578.2Q581.2 515 581.2 519L580.2 559Q579.2 563 575.2 563H518.2Q514.2 563 514.2 559L513.2 519Q513.2 515 516.2 515Z" fill="url(#rubberSide)" />
+<path d="M517.2 518Q516.2 518 516.2 521L516.2 557Q517.2 559 519.2 559H574.2Q577.2 559 577.2 556L578.2 521Q578.2 518 575.2 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M518.2 517H575.2" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="518.2" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >B</text>
+<text x="552.6400000000001" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >BORDER</text>
+<text x="569.2" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >*</text>
+</g>
+<text x="518.2" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">BRIGHT</text>
+<text x="605.5" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">INKEY$</text>
+<g id="key-n">
+<rect x="600.5" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="601.5" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M604.5 515H666.5Q669.5 515 669.5 519L668.5 559Q667.5 563 663.5 563H606.5Q602.5 563 602.5 559L601.5 519Q601.5 515 604.5 515Z" fill="url(#rubberSide)" />
+<path d="M605.5 518Q604.5 518 604.5 521L604.5 557Q605.5 559 607.5 559H662.5Q665.5 559 665.5 556L666.5 521Q666.5 518 663.5 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M606.5 517H663.5" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="606.5" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >N</text>
+<text x="640.94" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >NEXT</text>
+<text x="657.5" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >,</text>
+</g>
+<text x="606.5" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">OVER</text>
+<text x="693.8" y="508" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#79ca98" stroke="#79ca98" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">PI</text>
+<g id="key-m">
+<rect x="688.8" y="513" width="72" height="53" rx="3.3" fill="#292929" />
+<rect x="689.8" y="514" width="69" height="50" rx="3" fill="#191919" />
+<path d="M692.8 515H754.8Q757.8 515 757.8 519L756.8 559Q755.8 563 751.8 563H694.8Q690.8 563 690.8 559L689.8 519Q689.8 515 692.8 515Z" fill="url(#rubberSide)" />
+<path d="M693.8 518Q692.8 518 692.8 521L692.8 557Q693.8 559 695.8 559H750.8Q753.8 559 753.8 556L754.8 521Q754.8 518 751.8 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M694.8 517H751.8" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="694.8" y="540" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >M</text>
+<text x="729.24" y="553" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >PAUSE</text>
+<text x="745.8" y="534" text-anchor="end" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >.</text>
+</g>
+<text x="694.8" y="579" text-anchor="start" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" letter-spacing=".25">INVERSE</text>
+<g id="key-symbol">
+<rect x="778" y="513" width="73" height="53" rx="3.3" fill="#292929" />
+<rect x="779" y="514" width="70" height="50" rx="3" fill="#191919" />
+<path d="M782 515H845Q848 515 848 519L847 559Q846 563 842 563H784Q780 563 780 559L779 519Q779 515 782 515Z" fill="url(#rubberSide)" />
+<path d="M783 518Q782 518 782 521L782 557Q783 559 785 559H841Q844 559 844 556L845 521Q845 518 842 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M784 517H842" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="813.5" y="537" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >SYMBOL</text>
+<text x="813.5" y="550" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.7" font-weight="700" fill="#e07862" stroke="#e07862" stroke-width=".27" paint-order="stroke fill" >SHIFT</text>
+</g>
+<g id="key-space">
+<rect x="866" y="513" width="118" height="53" rx="3.3" fill="#292929" />
+<rect x="867" y="514" width="115" height="50" rx="3" fill="#191919" />
+<path d="M870 515H978Q981 515 981 519L980 559Q979 563 975 563H872Q868 563 868 559L867 519Q867 515 870 515Z" fill="url(#rubberSide)" />
+<path d="M871 518Q870 518 870 521L870 557Q871 559 873 559H974Q977 559 977 556L978 521Q978 518 975 518Z" fill="url(#rubber)" stroke="#505050" stroke-width=".6"/>
+<path d="M872 517H975" fill="none" stroke="#757575" stroke-width="1.3" opacity=".7"/>
+<text x="924.0" y="534" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >BREAK</text>
+<text x="924.0" y="552" text-anchor="middle" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#f3f5ef" stroke="#f3f5ef" stroke-width=".27" paint-order="stroke fill" >SPACE</text>
+</g>
+</g>
+
+</svg>

@@ -5,6 +5,12 @@
 #screen{width:min(100%,960px);aspect-ratio:320/256;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;border:3px solid transparent;border-radius:2px;cursor:pointer}#screen:focus{border-color:#b28242}
 .machine-status{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;margin:10px 2px;color:#526256}.machine-status b{color:#24392f}
 #tape-wait{margin:10px 0;padding:10px 14px;background:#fff5d6;border:1px solid #d9bd73;font-size:13px}
+#keyboard{max-width:960px;margin:14px auto 4px;user-select:none;-webkit-user-select:none;font-size:12px;color:#526256}#keyboard svg{display:block;width:100%;height:auto}
+#keyboard .key{cursor:pointer;touch-action:manipulation}#keyboard .key>*{transition:transform .13s ease-out,filter .13s ease-out}
+#keyboard .key .rim{stroke:#f2c14e;stroke-width:2.2;opacity:0;transition:opacity .22s ease-out;pointer-events:none}
+#keyboard .key.down>:nth-child(n+3):not(.rim){transform:translate(.6px,2.4px);transition-duration:.03s}#keyboard .key.down>path{filter:brightness(.82)}
+#keyboard .key.down>:nth-child(2){filter:brightness(.55)}#keyboard .key.down .rim{opacity:.95;transition-duration:.03s}
+@media(prefers-reduced-motion:reduce){#keyboard .key>*{transition:none}}
 .keys{font-size:13px;line-height:1.7}.keys kbd{font:12px ui-monospace,monospace;background:#fff;border:1px solid #cbd0c5;border-radius:3px;padding:1px 5px}
 </style>
 <script type="module" src="./original/spectrum-page.mjs"></script></head>
@@ -17,9 +23,10 @@
 <div class="screen"><canvas id="screen" width="320" height="256" tabindex="0" role="img" aria-label="Schermo dello ZX Spectrum. Clicca per dare il fuoco alla tastiera."></canvas></div>
 <div id="tape-wait" hidden>Il gioco aspetta un nastro (<b>PLAY SAVED GAME TAPE TO BE LOADED</b>) e la macchina è ferma, come uno Spectrum in attesa della cassetta. <button id="tape-wait-load" type="button">Scegli il file TAP</button></div>
 <div class="machine-status"><span>Orologio del gioco <b id="clock">—</b></span><span>Locazione <b id="room">—</b></span><span>Seed campionato da R <b id="seed">non ancora</b></span><span>Stato del generatore <b id="generator">—</b></span><span>Nastro <b id="tape">nessuno</b></span><span>Fotogrammi <b id="frames">0</b></span></div>
+<div id="keyboard" aria-label="Tastiera dello ZX Spectrum: i tasti si possono cliccare"></div>
 <div class="keys panel" style="padding:14px 18px">
 <p><strong>All’avvio lo schermo è vuoto:</strong> il gioco aspetta un tasto. <kbd>N</kbd> gioca senza immagini, qualunque altro tasto le attiva. Dopo la descrizione iniziale serve ancora un tasto per continuare.</p>
-<p><strong>Tastiera.</strong> Clicca sullo schermo, poi scrivi. <kbd>Invio</kbd> = ENTER · <kbd>Backspace</kbd> = DELETE (CAPS SHIFT + 0) · <kbd>Maiusc</kbd> = CAPS SHIFT · <kbd>Ctrl</kbd> o <kbd>Alt</kbd> = SYMBOL SHIFT. I segni <kbd>.</kbd> <kbd>,</kbd> <kbd>"</kbd> <kbd>'</kbd> <kbd>?</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>-</kbd> <kbd>£</kbd> e gli altri vengono tradotti nella combinazione giusta. Come sullo Spectrum, mentre il gioco stampa non legge la tastiera, e chi scrive in fretta perde lettere, soprattutto la seconda di una doppia. «Tastiera assistita» rinuncia a questa fedeltà: mette i tasti in coda e li consegna al gioco uno alla volta.</p>
+<p><strong>Tastiera.</strong> Clicca sullo schermo, poi scrivi, oppure clicca i tasti disegnati: quelli che arrivano alla macchina si abbassano e si accendono. CAPS SHIFT e SYMBOL SHIFT, col mouse, restano premuti fino al tasto successivo. <kbd>Invio</kbd> = ENTER · <kbd>Backspace</kbd> = DELETE (CAPS SHIFT + 0) · <kbd>Maiusc</kbd> = CAPS SHIFT · <kbd>Ctrl</kbd> o <kbd>Alt</kbd> = SYMBOL SHIFT. I segni <kbd>.</kbd> <kbd>,</kbd> <kbd>"</kbd> <kbd>'</kbd> <kbd>?</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>-</kbd> <kbd>£</kbd> e gli altri vengono tradotti nella combinazione giusta. Come sullo Spectrum, mentre il gioco stampa non legge la tastiera, e chi scrive in fretta perde lettere, soprattutto la seconda di una doppia. «Tastiera assistita» rinuncia a questa fedeltà: mette i tasti in coda e li consegna al gioco uno alla volta.</p>
 <p><strong>SAVE e LOAD.</strong> Scrivi <kbd>SAVE</kbd>: il gioco chiede di avviare il nastro e, al tasto, il file TAP viene scaricato; dopo «REWIND TAPE» un altro tasto fa la verifica. Scrivi <kbd>LOAD</kbd> (anche <kbd>QUIT</kbd> e i finali portano qui): il gioco aspetta il nastro, tu scegli il file. Il nastro resta inserito finché non lo togli.</p>
 </div>
 </main>

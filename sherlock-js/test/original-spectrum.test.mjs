@@ -21,8 +21,17 @@ test('Host keys reach the matrix as the Spectrum combinations', () => {
   // A quote typed as Shift+2: SYMBOL SHIFT + P, and CAPS SHIFT is not passed on.
   sp.press('ShiftLeft', hostKey('Shift')); sp.press('Digit2', hostKey('"'));
   assert.equal(sp.readPort(0xDFFE) & 1, 0); assert.equal(sp.readPort(0x7FFE) & 2, 0); assert.equal(sp.readPort(0xFEFE) & 1, 1);
-  sp.release('Digit2'); assert.equal(sp.readPort(0xFEFE) & 1, 0);
+  assert.deepEqual(sp.pressed().sort(), ['P', 'SYM']);
+  sp.release('Digit2'); assert.equal(sp.readPort(0xFEFE) & 1, 0); assert.deepEqual(sp.pressed(), ['SHIFT']);
   assert.deepEqual(hostKey('Backspace').keys, ['SHIFT', '0']); assert.equal(hostKey('F5'), null); assert.equal(Object.keys(KEY).length, 40);
+});
+
+test('The drawn keyboard has one group for each of the forty keys and no script', async () => {
+  const svg = await readFile(new URL('original/zx-spectrum-48k.svg', root), 'utf8'), page = await readFile(new URL('original/spectrum-page.mjs', root), 'utf8');
+  const alias = Object.fromEntries([...page.match(/const PAD = \{([^}]*)\}/)[1].matchAll(/(\w+): '(\w+)'/g)].map(m => [m[1], m[2]]));
+  const names = [...svg.matchAll(/<g id="key-([a-z0-9]+)"/g)].map(m => alias[m[1]] ?? m[1].toUpperCase());
+  assert.deepEqual(names.sort(), Object.keys(KEY).sort());
+  assert.doesNotMatch(svg, /<script|<foreignObject|\son[a-z]+=|href=/i);
 });
 
 test('The machine waits for a key, samples the seed from R and plays through the real keyboard', () => {

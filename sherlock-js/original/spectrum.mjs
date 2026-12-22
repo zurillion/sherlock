@@ -64,6 +64,8 @@ export class Spectrum {
     for (const entry of this.held.values()) if (entry.plain) plain = true;
     for (const entry of this.held.values()) for (const name of entry.keys) { if (plain && name === 'SHIFT') continue; const k = KEY[name]; rows[k >> 3] &= ~(1 << (k & 7)); }
   }
+  // The names of the Spectrum keys that are down in the matrix right now.
+  pressed() { const names = []; for (const name in KEY) { const k = KEY[name]; if (!(this.rows[k >> 3] & 1 << (k & 7))) names.push(name); } return names; }
   // id: any stable name for the host key (KeyboardEvent.code); entry from hostKey().
   press(id, entry) { this.held.set(id, entry); this.matrix(); }
   release(id) { this.held.delete(id); this.matrix(); }

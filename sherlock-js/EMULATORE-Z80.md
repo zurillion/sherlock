@@ -198,6 +198,13 @@ Misure di `tools/verify-original-spectrum.mjs`, in
   tutti; a 8 si perde la seconda di una lettera doppia («DOR» per «DOOR»),
   a 25 ne saltano molte. Mentre il gioco stampa, la tastiera non è letta.
 
+Sotto lo schermo c’è la tastiera disegnata (`original/zx-spectrum-48k.svg`,
+un gruppo `key-…` per ciascuno dei 40 tasti). Un clic preme il tasto nella
+matrice; ogni tasto che risulta premuto nella matrice, da qualunque
+origine, si abbassa e si accende, quindi si vede la combinazione in cui è
+stato tradotto un segno della tastiera moderna. Col mouse CAPS SHIFT e
+SYMBOL SHIFT restano premuti fino al tasto successivo.
+
 «Tastiera assistita» è un aiuto dichiaratamente non fedele: mette i tasti
 in coda e li consegna uno alla volta, guardando `KSTATE` per sapere quando
 la ROM li ha presi. I test la usano per scrivere comandi in modo
