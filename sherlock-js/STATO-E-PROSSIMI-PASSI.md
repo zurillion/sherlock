@@ -113,11 +113,12 @@ più di cento.
   tutti i suoi esiti in almeno una situazione, non in ogni stato del mondo.
 - **Dipendenza tra `$E686` e `$E695`**: due estrazioni di fila decidono
   insieme il ricordo spontaneo; l’effetto non è misurato.
-- **Quota dei finali nelle serie di Brown**: il motore autonomo con il
-  generatore sostitutivo chiude 71 partite su 96 al comando 120,
-  l’originale 75 su 128. Le partite dell’originale non sono indipendenti,
-  quindi la quota vera non è nota: va trovata la decisione che separa le
-  due strade.
+- **Finali nelle serie di Brown: chiuso il 23 dicembre 2026.** Il bivio
+  è una sola estrazione, la prima di `$F0AA` (soglia 20) nel programma
+  notturno del maggiore: vale in 128 partite su 128 per ciascun motore.
+  [Dossier](BIVIO-BROWN.md). Restano un minuto non spiegato nell’arrivo
+  del maggiore (seme 127 del motore ricostruito) e le due serie del
+  percorso di vittoria, che hanno due esiti e non sono state analizzate.
 - **Velocità del motore autonomo**: circa 10 ms per estrazione; le serie
   lunghe sono state misurate con 32 semi invece di 128.
 - **TAP** mai provato su un altro emulatore o su hardware vero.

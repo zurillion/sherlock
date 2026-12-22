@@ -183,6 +183,9 @@ memoria (nella serie di Brown finiscono tutte allo stesso comando e a
 pochi minuti di distanza, o non finiscono). Il confronto dice che i due esiti
 esistono in entrambi i motori, non con quale frequenza reale.
 
+Per la serie di Brown la decisione che separa le due strade è stata poi
+trovata: è la stessa nei due motori ([Il bivio nella serie di Brown](BIVIO-BROWN.md)).
+
 ## Differenze note
 
 - **La sequenza non è quella dell’originale.** Stesso seme e stessi comandi
