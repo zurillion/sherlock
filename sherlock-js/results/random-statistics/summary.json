@@ -1,14 +1,24 @@
 {
  "format": 1,
  "model": "the arithmetic of D2AD with a uniform byte in place of the mixed byte",
- "games": 2304,
- "draws": 4690016,
+ "games": 3968,
+ "draws": 7717851,
  "corpora": {
   "results/fact-boundary/after-basil-inputs.txt": {
    "games": 128,
    "draws": 83021,
    "commands": 16512,
    "instructions": 9949065945,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/random-statistics/watson-reading-away.txt (with the opening turn)": {
+   "games": 128,
+   "draws": 102452,
+   "commands": 8192,
+   "instructions": 3521403751,
    "endings": {
     "none": 128
    },
@@ -76,6 +86,16 @@
    },
    "seeds": "0-127 (128)"
   },
+  "results/random-statistics/watson-hypothesis.txt": {
+   "games": 128,
+   "draws": 40988,
+   "commands": 6400,
+   "instructions": 3238267507,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
   "results/objects/inputs.txt": {
    "games": 128,
    "draws": 5999,
@@ -101,6 +121,16 @@
    "draws": 116124,
    "commands": 13056,
    "instructions": 10050703341,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/random-statistics/watson-reading-present.txt (with the opening turn)": {
+   "games": 128,
+   "draws": 100777,
+   "commands": 7680,
+   "instructions": 3502644382,
    "endings": {
     "none": 128
    },
@@ -179,6 +209,107 @@
    },
    "seeds": "0-127 (128)"
   },
+  "results/victory-route/victoria-full-route.txt (lead 1)": {
+   "games": 128,
+   "draws": 969593,
+   "commands": 37716,
+   "instructions": 56725103821,
+   "endings": {
+    "9E74": 112,
+    "none": 16
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 10)": {
+   "games": 128,
+   "draws": 145722,
+   "commands": 16384,
+   "instructions": 9978610555,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 2)": {
+   "games": 128,
+   "draws": 313568,
+   "commands": 17614,
+   "instructions": 16326092751,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 3)": {
+   "games": 128,
+   "draws": 313249,
+   "commands": 17797,
+   "instructions": 16389497795,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 4)": {
+   "games": 128,
+   "draws": 312861,
+   "commands": 17862,
+   "instructions": 16499314755,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 5)": {
+   "games": 128,
+   "draws": 145589,
+   "commands": 15744,
+   "instructions": 9343066041,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 6)": {
+   "games": 128,
+   "draws": 145632,
+   "commands": 15872,
+   "instructions": 9451224951,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 7)": {
+   "games": 128,
+   "draws": 145962,
+   "commands": 16000,
+   "instructions": 9630232836,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 8)": {
+   "games": 128,
+   "draws": 145457,
+   "commands": 16128,
+   "instructions": 9713798675,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (lead 9)": {
+   "games": 128,
+   "draws": 145985,
+   "commands": 16256,
+   "instructions": 9859319445,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
   "results/seed-and-saves/watson-cab-route.txt": {
    "games": 128,
    "draws": 22320,
@@ -191,132 +322,130 @@
   }
  },
  "byte": {
-  "chi2": 3373.5,
+  "chi2": 3515.9,
   "df": 255,
-  "z": 138.09,
+  "z": 144.39,
   "values_seen": 256,
-  "least": 16834,
-  "most": 19647,
-  "expected_each": 18320.4
+  "least": 28394,
+  "most": 32191,
+  "expected_each": 30147.9
  },
  "attempts": {
-  "one": 4571959,
-  "more": 118057,
-  "share_retried": 0.02517,
+  "one": 7518684,
+  "more": 199167,
+  "share_retried": 0.02581,
   "model_share": 0.00391,
   "longest": 28,
   "histogram": {
-   "1": 4571959,
-   "2": 78711,
-   "3": 18299,
-   "4": 4243,
-   "5": 1554,
-   "6": 1221,
-   "7": 970,
-   "8": 1057,
-   "9": 1612,
-   "10": 3406,
-   "11": 1664,
-   "12": 1130,
-   "13": 319,
-   "14": 139,
-   "15": 144,
-   "16": 407,
-   "17": 692,
-   "18": 1187,
-   "19": 195,
-   "20": 86,
-   "21": 109,
-   "22": 117,
-   "23": 124,
-   "24": 255,
-   "25": 306,
-   "26": 74,
-   "27": 6,
-   "28": 30
+   "1": 7518684,
+   "2": 133683,
+   "3": 32491,
+   "4": 8245,
+   "5": 2601,
+   "6": 1722,
+   "7": 1436,
+   "8": 1777,
+   "9": 2865,
+   "10": 5320,
+   "11": 2497,
+   "12": 1459,
+   "13": 441,
+   "14": 177,
+   "15": 191,
+   "16": 440,
+   "17": 810,
+   "18": 1415,
+   "19": 271,
+   "20": 95,
+   "21": 152,
+   "22": 161,
+   "23": 146,
+   "24": 267,
+   "25": 379,
+   "26": 80,
+   "27": 9,
+   "28": 37
   }
  },
  "consecutive": {
   "equal_bytes": 0,
   "difference_fit": {
-   "chi2": 264198.1,
+   "chi2": 452839.4,
    "df": 254,
-   "z": 11710.63
+   "z": 20080.23
   },
   "difference_share_range": [
-   0.68,
-   2.119
+   0.659,
+   2.194
   ],
   "sixteenths_independence": {
-   "chi2": 153265.8,
+   "chi2": 244271.1,
    "df": 255,
-   "z": 6775.43
+   "z": 10805.22
   },
   "sixteenths_ratio_range": [
-   0.689,
-   1.607
+   0.682,
+   1.615
   ]
  },
  "byte_share_range": [
-  0.919,
-  1.072
+  0.942,
+  1.068
  ],
- "sites_never_called": [
-  "BA92"
- ],
+ "sites_never_called": [],
  "thresholds": [
   {
    "threshold": 10,
-   "draws": 537853,
-   "passed": 0.1458,
+   "draws": 1158705,
+   "passed": 0.1486,
    "model": 0.1484,
    "both_outcomes_seen": true
   },
   {
    "threshold": 20,
-   "draws": 175339,
-   "passed": 0.3008,
+   "draws": 249636,
+   "passed": 0.301,
    "model": 0.3047,
    "both_outcomes_seen": true
   },
   {
    "threshold": 30,
-   "draws": 27389,
-   "passed": 0.4445,
+   "draws": 38504,
+   "passed": 0.4481,
    "model": 0.4531,
    "both_outcomes_seen": true
   },
   {
    "threshold": 33,
-   "draws": 36669,
-   "passed": 0.4873,
+   "draws": 52409,
+   "passed": 0.4883,
    "model": 0.4766,
    "both_outcomes_seen": true
   },
   {
    "threshold": 40,
-   "draws": 468168,
-   "passed": 0.5311,
+   "draws": 660683,
+   "passed": 0.5334,
    "model": 0.5313,
    "both_outcomes_seen": true
   },
   {
    "threshold": 50,
-   "draws": 420065,
-   "passed": 0.6134,
+   "draws": 583693,
+   "passed": 0.6141,
    "model": 0.6094,
    "both_outcomes_seen": true
   },
   {
    "threshold": 60,
-   "draws": 84345,
-   "passed": 0.6914,
+   "draws": 115281,
+   "passed": 0.6901,
    "model": 0.6875,
    "both_outcomes_seen": true
   },
   {
    "threshold": 80,
-   "draws": 104786,
+   "draws": 145706,
    "passed": 0.8437,
    "model": 0.8438,
    "both_outcomes_seen": true
@@ -326,86 +455,92 @@
   {
    "width": 0,
    "base": 10,
-   "draws": 84933,
+   "draws": 190151,
    "seen": 1
   },
   {
    "width": 0,
    "base": 16,
-   "draws": 596,
+   "draws": 786,
    "seen": 1
   },
   {
    "width": 2,
    "base": 5,
-   "draws": 12552,
+   "draws": 20108,
    "seen": 3
   },
   {
    "width": 3,
    "base": 5,
-   "draws": 12327,
+   "draws": 22202,
    "seen": 4
   },
   {
    "width": 4,
    "base": 4,
-   "draws": 13396,
+   "draws": 23794,
+   "seen": 5
+  },
+  {
+   "width": 4,
+   "base": 13,
+   "draws": 256,
    "seen": 5
   },
   {
    "width": 5,
    "base": 20,
-   "draws": 896,
+   "draws": 2176,
    "seen": 6
   },
   {
    "width": 10,
    "base": 15,
-   "draws": 2056,
+   "draws": 3720,
    "seen": 11
   },
   {
    "width": 20,
    "base": 55,
-   "draws": 298,
-   "seen": 16
+   "draws": 393,
+   "seen": 18
   }
  ],
  "reads": {
   "first": {
-   "rom": 1276627,
-   "bitmap": 267666,
-   "attributes": 51971,
-   "system": 36811,
-   "stack": 17742,
-   "program-low": 750800,
-   "saved-world": 513257,
-   "program-high": 1775142
+   "rom": 2104726,
+   "bitmap": 469915,
+   "attributes": 86204,
+   "system": 61010,
+   "stack": 29297,
+   "program-low": 1236216,
+   "saved-world": 839966,
+   "program-high": 2890517
   },
   "second": {
-   "rom": 1218338,
-   "program-high": 1715807,
-   "bitmap": 359125,
-   "attributes": 59455,
-   "system": 31477,
-   "program-low": 752122,
-   "saved-world": 535892,
-   "stack": 17800
+   "rom": 1992994,
+   "program-high": 2845663,
+   "bitmap": 590398,
+   "attributes": 96772,
+   "system": 50399,
+   "program-low": 1229184,
+   "saved-world": 882769,
+   "stack": 29672
   }
  },
  "sites": {
   "9D08": {
-   "draws": 28375,
+   "draws": 43562,
    "widths": {
     "15": {
-     "draws": 28375,
+     "draws": 43562,
      "fit": {
-      "chi2": 164.2,
+      "chi2": 141.5,
       "df": 15,
-      "z": 27.23
+      "z": 23.1
      },
-     "largest_share_difference": 0.0119,
+     "largest_share_difference": 0.0082,
      "outcomes_possible": 16,
      "outcomes_seen": 16,
      "never_seen": [],
@@ -413,76 +548,92 @@
     }
    },
    "byte_fit": {
-    "chi2": 2884.6,
+    "chi2": 2201.7,
     "df": 255,
-    "z": 116.44
+    "z": 86.2
    },
    "byte_values_seen": 256,
    "offsets": {
     "0037": 1792,
-    "9CEC": 5793,
-    "9DDB": 1944,
+    "9CEC": 9656,
+    "9DDB": 3467,
     "009A": 1280,
-    "9DCA": 4935,
+    "9DCA": 5476,
     "00AB": 256,
     "00D4": 401,
     "00FD": 144,
-    "0002": 1248,
+    "0002": 1863,
     "00DF": 46,
     "0099": 1536,
     "009D": 1024,
     "03BA": 256,
     "03FD": 300,
     "03BE": 40,
-    "03C2": 140,
-    "03C0": 194,
-    "01A3": 256,
+    "03C2": 144,
+    "03C0": 218,
+    "01A3": 1024,
     "0039": 1024,
     "00D8": 1024,
-    "03BC": 390,
-    "05EC": 1152,
-    "063E": 216,
-    "03C1": 30,
-    "063D": 84,
-    "0640": 114,
-    "03BD": 180,
-    "03BF": 72,
+    "03BC": 536,
+    "05EC": 1532,
+    "063E": 312,
+    "03C1": 42,
+    "063D": 88,
+    "0640": 138,
+    "03BD": 258,
+    "03BF": 112,
     "03C4": 24,
     "03C7": 30,
-    "03C5": 54,
-    "063C": 18,
-    "063F": 30,
+    "03C5": 68,
+    "063C": 28,
+    "063F": 52,
     "03C8": 12,
     "03C3": 6,
     "00B0": 256,
-    "06FF": 308,
-    "08EE": 384,
-    "0BC4": 152,
-    "0BE1": 304,
-    "0C8C": 304,
-    "0D4F": 304,
-    "0C12": 64,
-    "0D55": 68,
-    "0BC0": 46,
-    "0BD9": 76,
-    "0C0D": 28,
-    "0E19": 16,
-    "0DF5": 20
+    "06FF": 466,
+    "08EE": 574,
+    "0BC4": 231,
+    "0BE1": 462,
+    "0C8C": 462,
+    "0D4F": 462,
+    "0C12": 78,
+    "0D55": 76,
+    "0BC0": 62,
+    "0BD9": 108,
+    "0C0D": 40,
+    "0E19": 38,
+    "0DF5": 20,
+    "003A": 256,
+    "0641": 2,
+    "0043": 256,
+    "9D68": 1920,
+    "003B": 256,
+    "00A0": 256,
+    "03FE": 768,
+    "003C": 256,
+    "00A1": 256,
+    "003D": 256,
+    "00A2": 256,
+    "003E": 256,
+    "003F": 256,
+    "0040": 256,
+    "0041": 256,
+    "0042": 256
    },
-   "actors": 3,
-   "retries": 0.0743
+   "actors": 4,
+   "retries": 0.0521
   },
   "9F03": {
-   "draws": 3516,
+   "draws": 5337,
    "widths": {
     "30": {
-     "draws": 3516,
+     "draws": 5337,
      "fit": {
-      "chi2": 492.8,
+      "chi2": 377.3,
       "df": 30,
-      "z": 59.75
+      "z": 44.84
      },
-     "largest_share_difference": 0.031,
+     "largest_share_difference": 0.0175,
      "outcomes_possible": 31,
      "outcomes_seen": 31,
      "never_seen": [],
@@ -490,63 +641,92 @@
     }
    },
    "byte_fit": {
-    "chi2": 3086.4,
+    "chi2": 2429.1,
     "df": 255,
-    "z": 125.38
+    "z": 96.27
    },
-   "byte_values_seen": 215,
+   "byte_values_seen": 252,
    "offsets": {
-    "01F8": 3516
+    "01F8": 5337
    },
    "actors": 3,
-   "retries": 0.0284
+   "retries": 0.0277
   },
   "A6DC": {
-   "draws": 151106,
+   "draws": 277605,
    "widths": {
     "1": {
-     "draws": 151106,
+     "draws": 277605,
      "fit": {
-      "chi2": 14.9,
+      "chi2": 12.1,
       "df": 1,
-      "z": 9.79
+      "z": 7.83
      },
-     "largest_share_difference": 0.005,
+     "largest_share_difference": 0.0033,
      "outcomes_possible": 2,
      "outcomes_seen": 2,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 76302,
-       "share": 0.505,
+       "seen": 139718,
+       "share": 0.5033,
        "model": 0.5
       },
       "1": {
-       "seen": 74804,
-       "share": 0.495,
+       "seen": 137887,
+       "share": 0.4967,
        "model": 0.5
       }
      }
     }
    },
    "byte_fit": {
-    "chi2": 2616.1,
+    "chi2": 2200.6,
     "df": 255,
-    "z": 104.55
+    "z": 86.15
    },
    "byte_values_seen": 256,
    "offsets": {
-    "FFF4": 37317,
-    "FFF3": 79095,
-    "FD6C": 9790,
-    "5D7A": 3200,
-    "FFF8": 17820,
-    "0779": 1908,
-    "0713": 1976
+    "FFF4": 47140,
+    "FFF3": 168435,
+    "FD6C": 15953,
+    "5D7A": 7296,
+    "FFF8": 31140,
+    "0713": 3854,
+    "0779": 3787
    },
    "actors": 13,
-   "retries": 0.0439
+   "retries": 0.0417
+  },
+  "BA92": {
+   "draws": 5120,
+   "widths": {
+    "99": {
+     "draws": 5120,
+     "fit": {
+      "chi2": 138.9,
+      "df": 99,
+      "z": 2.84
+     },
+     "largest_share_difference": 0.0045,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 417.7,
+    "df": 255,
+    "z": 7.2
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "0002": 5120
+   },
+   "actors": 1,
+   "retries": 0.0357
   },
   "BA9D": {
    "draws": 5376,
@@ -578,16 +758,16 @@
    "retries": 0.0424
   },
   "BB1D": {
-   "draws": 6440,
+   "draws": 10193,
    "widths": {
     "99": {
-     "draws": 6440,
+     "draws": 10193,
      "fit": {
-      "chi2": 110.5,
+      "chi2": 128.3,
       "df": 99,
-      "z": 0.82
+      "z": 2.08
      },
-     "largest_share_difference": 0.0043,
+     "largest_share_difference": 0.0038,
      "outcomes_possible": 100,
      "outcomes_seen": 100,
      "never_seen": [],
@@ -595,9 +775,9 @@
     }
    },
    "byte_fit": {
-    "chi2": 318.6,
+    "chi2": 362,
     "df": 255,
-    "z": 2.81
+    "z": 4.74
    },
    "byte_values_seen": 256,
    "offsets": {
@@ -611,15 +791,18 @@
     "9841": 4,
     "9842": 38,
     "9844": 12,
-    "BA65": 1280,
-    "97F8": 640,
+    "BA65": 1536,
+    "97CC": 1056,
+    "97F6": 156,
+    "97F8": 2607,
+    "97EE": 756,
+    "97AD": 163,
+    "97CB": 28,
     "97C4": 640,
     "97BC": 640,
     "978B": 473,
-    "97EE": 428,
     "977B": 117,
     "97A8": 152,
-    "97CC": 201,
     "980C": 14,
     "97E4": 64,
     "980A": 26,
@@ -634,13 +817,13 @@
     "979F": 1
    },
    "actors": 1,
-   "retries": 0.0071
+   "retries": 0.0076
   },
   "E552": {
-   "draws": 127054,
+   "draws": 263586,
    "widths": {
     "0": {
-     "draws": 85529,
+     "draws": 190937,
      "fit": {
       "chi2": 0,
       "df": 0,
@@ -653,290 +836,282 @@
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 85529,
+       "seen": 190937,
        "share": 1,
        "model": 1
       }
      }
     },
     "2": {
-     "draws": 12552,
+     "draws": 20108,
      "fit": {
-      "chi2": 2.5,
+      "chi2": 19.6,
       "df": 2,
-      "z": 0.23
+      "z": 8.78
      },
-     "largest_share_difference": 0.0061,
+     "largest_share_difference": 0.0135,
      "outcomes_possible": 3,
      "outcomes_seen": 3,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 3062,
-       "share": 0.2439,
+       "seen": 4756,
+       "share": 0.2365,
        "model": 0.25
       },
       "1": {
-       "seen": 6327,
-       "share": 0.5041,
+       "seen": 10219,
+       "share": 0.5082,
        "model": 0.5
       },
       "2": {
-       "seen": 3163,
-       "share": 0.252,
+       "seen": 5133,
+       "share": 0.2553,
        "model": 0.25
       }
      }
     },
     "3": {
-     "draws": 12327,
+     "draws": 22202,
      "fit": {
-      "chi2": 194.5,
+      "chi2": 159.2,
       "df": 3,
-      "z": 78.18
+      "z": 63.77
      },
-     "largest_share_difference": 0.0444,
+     "largest_share_difference": 0.0318,
      "outcomes_possible": 4,
      "outcomes_seen": 4,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 2535,
-       "share": 0.2056,
+       "seen": 4845,
+       "share": 0.2182,
        "model": 0.25
       },
       "1": {
-       "seen": 2919,
-       "share": 0.2368,
+       "seen": 5564,
+       "share": 0.2506,
        "model": 0.25
       },
       "2": {
-       "seen": 3542,
-       "share": 0.2873,
+       "seen": 6167,
+       "share": 0.2778,
        "model": 0.25
       },
       "3": {
-       "seen": 3331,
-       "share": 0.2702,
+       "seen": 5626,
+       "share": 0.2534,
        "model": 0.25
       }
      }
     },
     "4": {
-     "draws": 13396,
+     "draws": 24050,
      "fit": {
-      "chi2": 220,
+      "chi2": 145,
       "df": 4,
-      "z": 76.37
+      "z": 49.85
      },
-     "largest_share_difference": 0.0479,
+     "largest_share_difference": 0.0284,
      "outcomes_possible": 5,
      "outcomes_seen": 5,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 1519,
-       "share": 0.1134,
+       "seen": 3078,
+       "share": 0.128,
        "model": 0.125
       },
       "1": {
-       "seen": 3991,
-       "share": 0.2979,
+       "seen": 6695,
+       "share": 0.2784,
        "model": 0.25
       },
       "2": {
-       "seen": 3467,
-       "share": 0.2588,
+       "seen": 6005,
+       "share": 0.2497,
        "model": 0.25
       },
       "3": {
-       "seen": 3025,
-       "share": 0.2258,
+       "seen": 5604,
+       "share": 0.233,
        "model": 0.25
       },
       "4": {
-       "seen": 1394,
-       "share": 0.1041,
+       "seen": 2668,
+       "share": 0.1109,
        "model": 0.125
       }
      }
     },
     "5": {
-     "draws": 896,
+     "draws": 2176,
      "fit": {
-      "chi2": 103.7,
+      "chi2": 45.6,
       "df": 5,
-      "z": 31.21
+      "z": 12.85
      },
-     "largest_share_difference": 0.1038,
+     "largest_share_difference": 0.0427,
      "outcomes_possible": 6,
      "outcomes_seen": 6,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 56,
-       "share": 0.0625,
+       "seen": 260,
+       "share": 0.1195,
        "model": 0.125
       },
       "1": {
-       "seen": 232,
-       "share": 0.2589,
+       "seen": 566,
+       "share": 0.2601,
        "model": 0.25
       },
       "2": {
-       "seen": 317,
-       "share": 0.3538,
+       "seen": 637,
+       "share": 0.2927,
        "model": 0.25
       },
       "3": {
-       "seen": 55,
-       "share": 0.0614,
+       "seen": 185,
+       "share": 0.085,
        "model": 0.125
       },
       "4": {
-       "seen": 138,
-       "share": 0.154,
+       "seen": 266,
+       "share": 0.1222,
        "model": 0.125
       },
       "5": {
-       "seen": 98,
-       "share": 0.1094,
+       "seen": 262,
+       "share": 0.1204,
        "model": 0.125
       }
      }
     },
     "10": {
-     "draws": 2056,
+     "draws": 3720,
      "fit": {
-      "chi2": 157.1,
+      "chi2": 193.9,
       "df": 10,
-      "z": 32.9
+      "z": 41.11
      },
-     "largest_share_difference": 0.046,
+     "largest_share_difference": 0.037,
      "outcomes_possible": 11,
      "outcomes_seen": 11,
      "never_seen": [],
      "outside_model": [],
      "absolute": {
       "0": {
-       "seen": 151,
-       "share": 0.0734,
+       "seen": 277,
+       "share": 0.0745,
        "model": 0.0625
       },
       "1": {
-       "seen": 302,
-       "share": 0.1469,
+       "seen": 561,
+       "share": 0.1508,
        "model": 0.125
       },
       "2": {
-       "seen": 281,
-       "share": 0.1367,
+       "seen": 493,
+       "share": 0.1325,
        "model": 0.125
       },
       "3": {
-       "seen": 186,
-       "share": 0.0905,
+       "seen": 419,
+       "share": 0.1126,
        "model": 0.125
       },
       "4": {
-       "seen": 239,
-       "share": 0.1162,
+       "seen": 408,
+       "share": 0.1097,
        "model": 0.125
       },
       "5": {
-       "seen": 225,
-       "share": 0.1094,
+       "seen": 386,
+       "share": 0.1038,
        "model": 0.125
       },
       "6": {
-       "seen": 223,
-       "share": 0.1085,
+       "seen": 370,
+       "share": 0.0995,
        "model": 0.0625
       },
       "7": {
-       "seen": 151,
-       "share": 0.0734,
+       "seen": 259,
+       "share": 0.0696,
        "model": 0.0625
       },
       "8": {
-       "seen": 140,
-       "share": 0.0681,
+       "seen": 235,
+       "share": 0.0632,
        "model": 0.0625
       },
       "9": {
-       "seen": 98,
-       "share": 0.0477,
+       "seen": 178,
+       "share": 0.0478,
        "model": 0.0625
       },
       "10": {
-       "seen": 60,
-       "share": 0.0292,
+       "seen": 134,
+       "share": 0.036,
        "model": 0.0625
       }
      }
     },
     "20": {
-     "draws": 298,
+     "draws": 393,
      "fit": {
-      "chi2": 196.6,
+      "chi2": 149,
       "df": 20,
-      "z": 27.92
+      "z": 20.4
      },
-     "largest_share_difference": 0.1321,
+     "largest_share_difference": 0.0902,
      "outcomes_possible": 21,
-     "outcomes_seen": 16,
+     "outcomes_seen": 18,
      "never_seen": [
       {
        "result": 13,
-       "expected": 9.31
+       "expected": 12.28
       },
       {
        "result": 15,
-       "expected": 9.31
-      },
-      {
-       "result": 17,
-       "expected": 9.31
-      },
-      {
-       "result": 18,
-       "expected": 9.31
+       "expected": 12.28
       },
       {
        "result": 19,
-       "expected": 9.31
+       "expected": 12.28
       }
      ],
      "outside_model": []
     }
    },
    "byte_fit": {
-    "chi2": 3229.7,
+    "chi2": 2412.4,
     "df": 255,
-    "z": 131.72
+    "z": 95.53
    },
    "byte_values_seen": 256,
    "offsets": {
-    "0005": 127054
+    "0005": 263586
    },
    "actors": 9,
-   "retries": 0.0427
+   "retries": 0.0402
   },
   "E686": {
-   "draws": 1799403,
+   "draws": 2936136,
    "widths": {
     "99": {
-     "draws": 1799403,
+     "draws": 2936136,
      "fit": {
-      "chi2": 1728.7,
+      "chi2": 1542.1,
       "df": 99,
-      "z": 115.82
+      "z": 102.56
      },
-     "largest_share_difference": 0.0008,
+     "largest_share_difference": 0.0006,
      "outcomes_possible": 100,
      "outcomes_seen": 100,
      "never_seen": [],
@@ -944,28 +1119,28 @@
     }
    },
    "byte_fit": {
-    "chi2": 3932.5,
+    "chi2": 3672.2,
     "df": 255,
-    "z": 162.84
+    "z": 151.32
    },
    "byte_values_seen": 256,
    "offsets": {
-    "9CEC": 1799403
+    "9CEC": 2936136
    },
    "actors": 1,
-   "retries": 0.009
+   "retries": 0.0091
   },
   "E695": {
-   "draws": 714132,
+   "draws": 1166319,
    "widths": {
     "99": {
-     "draws": 714132,
+     "draws": 1166319,
      "fit": {
-      "chi2": 1377.7,
+      "chi2": 1747.7,
       "df": 99,
-      "z": 90.87
+      "z": 117.17
      },
-     "largest_share_difference": 0.0012,
+     "largest_share_difference": 0.0011,
      "outcomes_possible": 100,
      "outcomes_seen": 100,
      "never_seen": [],
@@ -973,28 +1148,28 @@
     }
    },
    "byte_fit": {
-    "chi2": 4670,
+    "chi2": 5464.1,
     "df": 255,
-    "z": 195.5
+    "z": 230.66
    },
    "byte_values_seen": 256,
    "offsets": {
-    "9CEC": 714132
+    "9CEC": 1166319
    },
    "actors": 1,
-   "retries": 0.0089
+   "retries": 0.0086
   },
   "F19A": {
-   "draws": 1854614,
+   "draws": 3004617,
    "widths": {
     "99": {
-     "draws": 1854614,
+     "draws": 3004617,
      "fit": {
-      "chi2": 2010.2,
+      "chi2": 1992.3,
       "df": 99,
-      "z": 135.82
+      "z": 134.55
      },
-     "largest_share_difference": 0.0012,
+     "largest_share_difference": 0.0009,
      "outcomes_possible": 100,
      "outcomes_seen": 100,
      "never_seen": [],
@@ -1002,19 +1177,26 @@
     }
    },
    "byte_fit": {
-    "chi2": 4131.4,
+    "chi2": 4437.1,
     "df": 255,
-    "z": 171.65
+    "z": 185.18
    },
    "byte_values_seen": 256,
    "offsets": {
-    "0005": 1854614
+    "0005": 3004617
    },
    "actors": 5,
-   "retries": 0.0437
+   "retries": 0.0457
   }
  },
  "percent": {
+  "BA92": {
+   "below": 50,
+   "draws": 5120,
+   "seen": 0.608,
+   "model": 0.6016,
+   "z": 0.94
+  },
   "BA9D": {
    "below": 70,
    "draws": 5376,
@@ -1024,17 +1206,572 @@
   },
   "BB1D": {
    "below": 25,
-   "draws": 6440,
-   "seen": 0.3666,
+   "draws": 10193,
+   "seen": 0.362,
    "model": 0.3672,
-   "z": -0.1
+   "z": -1.08
   },
   "E686": {
    "below": 50,
-   "draws": 1799403,
-   "seen": 0.6031,
+   "draws": 2936136,
+   "seen": 0.6028,
    "model": 0.6016,
-   "z": 4.29
+   "z": 4.23
+  }
+ },
+ "rules": {
+  "probability": [
+   {
+    "instruction": "E9A7",
+    "operand": 10,
+    "program_of": [
+     2
+    ],
+    "draws": 4457,
+    "passed": 787,
+    "failed": 3670,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9B5",
+    "operand": 10,
+    "program_of": [
+     2
+    ],
+    "draws": 3670,
+    "passed": 479,
+    "failed": 3191,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9C3",
+    "operand": 10,
+    "program_of": [
+     2
+    ],
+    "draws": 3191,
+    "passed": 435,
+    "failed": 2756,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9CF",
+    "operand": 10,
+    "program_of": [
+     2
+    ],
+    "draws": 2756,
+    "passed": 318,
+    "failed": 2438,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED4F",
+    "operand": 50,
+    "program_of": [
+     8
+    ],
+    "draws": 17369,
+    "passed": 10943,
+    "failed": 6426,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED6A",
+    "operand": 33,
+    "program_of": [
+     8
+    ],
+    "draws": 52409,
+    "passed": 25589,
+    "failed": 26820,
+    "thresholds": [
+     33
+    ],
+    "actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED71",
+    "operand": 50,
+    "program_of": [
+     8
+    ],
+    "draws": 26820,
+    "passed": 16868,
+    "failed": 9952,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDE1",
+    "operand": 252,
+    "program_of": [
+     8
+    ],
+    "draws": 844262,
+    "passed": 452569,
+    "failed": 391693,
+    "thresholds": [
+     20,
+     40,
+     60
+    ],
+    "actors": [
+     8,
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDF0",
+    "operand": 252,
+    "program_of": [
+     8
+    ],
+    "draws": 357469,
+    "passed": 192145,
+    "failed": 165324,
+    "thresholds": [
+     20,
+     30,
+     80
+    ],
+    "actors": [
+     8,
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDFC",
+    "operand": 50,
+    "program_of": [
+     9
+    ],
+    "draws": 330851,
+    "passed": 203550,
+    "failed": 127301,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EE03",
+    "operand": 50,
+    "program_of": [
+     9
+    ],
+    "draws": 203550,
+    "passed": 123847,
+    "failed": 79703,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F01C",
+    "operand": 10,
+    "program_of": [
+     5
+    ],
+    "draws": 1141504,
+    "passed": 169642,
+    "failed": 971862,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F02A",
+    "operand": 10,
+    "program_of": [
+     5
+    ],
+    "draws": 3127,
+    "passed": 487,
+    "failed": 2640,
+    "thresholds": [
+     10
+    ],
+    "actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F034",
+    "operand": 50,
+    "program_of": [
+     5
+    ],
+    "draws": 3127,
+    "passed": 1976,
+    "failed": 1151,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F03B",
+    "operand": 50,
+    "program_of": [
+     5
+    ],
+    "draws": 1976,
+    "passed": 1280,
+    "failed": 696,
+    "thresholds": [
+     50
+    ],
+    "actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F0AA",
+    "operand": 20,
+    "program_of": [
+     7
+    ],
+    "draws": 4090,
+    "passed": 1280,
+    "failed": 2810,
+    "thresholds": [
+     20
+    ],
+    "actors": [
+     7
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F0EE",
+    "operand": 20,
+    "program_of": [
+     7
+    ],
+    "draws": 3989,
+    "passed": 1280,
+    "failed": 2709,
+    "thresholds": [
+     20
+    ],
+    "actors": [
+     7
+    ],
+    "covered": true
+   }
+  ],
+  "durations": [
+   {
+    "instruction": "E456",
+    "base": 10,
+    "width": 0,
+    "operand": 255,
+    "program_of": [],
+    "draws": 190151,
+    "bases_seen": [
+     10
+    ],
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "actors": [
+     2,
+     3,
+     4,
+     7,
+     95
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E732",
+    "base": 13,
+    "width": 4,
+    "program_of": [
+     3
+    ],
+    "draws": 256,
+    "bases_seen": [
+     13
+    ],
+    "values_possible": 5,
+    "values_seen": 5,
+    "missing": [],
+    "actors": [
+     3
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E745",
+    "base": 15,
+    "width": 10,
+    "program_of": [
+     3
+    ],
+    "draws": 3144,
+    "bases_seen": [
+     15
+    ],
+    "values_possible": 11,
+    "values_seen": 11,
+    "missing": [],
+    "actors": [
+     3
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E751",
+    "base": 15,
+    "width": 10,
+    "program_of": [
+     3
+    ],
+    "draws": 576,
+    "bases_seen": [
+     15
+    ],
+    "values_possible": 11,
+    "values_seen": 11,
+    "missing": [],
+    "actors": [
+     3
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EEAA",
+    "base": 55,
+    "width": 20,
+    "program_of": [
+     6
+    ],
+    "draws": 393,
+    "bases_seen": [
+     55
+    ],
+    "values_possible": 21,
+    "values_seen": 18,
+    "missing": [
+     13,
+     15,
+     19
+    ],
+    "actors": [
+     6
+    ],
+    "covered": false
+   },
+   {
+    "instruction": "EF34",
+    "base": 16,
+    "width": 0,
+    "operand": 255,
+    "program_of": [
+     6
+    ],
+    "draws": 393,
+    "bases_seen": [
+     16
+    ],
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "actors": [
+     6
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F004",
+    "base": 16,
+    "width": 0,
+    "operand": 255,
+    "program_of": [
+     104
+    ],
+    "draws": 393,
+    "bases_seen": [
+     16
+    ],
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "actors": [
+     104
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F080",
+    "base": 20,
+    "width": 5,
+    "program_of": [
+     7
+    ],
+    "draws": 2176,
+    "bases_seen": [
+     20
+    ],
+    "values_possible": 6,
+    "values_seen": 6,
+    "missing": [],
+    "actors": [
+     7
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F2BA",
+    "base": 4,
+    "width": 4,
+    "program_of": [
+     31,
+     34
+    ],
+    "draws": 23794,
+    "bases_seen": [
+     4
+    ],
+    "values_possible": 5,
+    "values_seen": 5,
+    "missing": [],
+    "actors": [
+     31,
+     34
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F2D3",
+    "base": 5,
+    "width": 3,
+    "program_of": [
+     31,
+     34
+    ],
+    "draws": 22202,
+    "bases_seen": [
+     5
+    ],
+    "values_possible": 4,
+    "values_seen": 4,
+    "missing": [],
+    "actors": [
+     31,
+     34
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F2FF",
+    "base": 5,
+    "width": 2,
+    "program_of": [
+     31,
+     34
+    ],
+    "draws": 16827,
+    "bases_seen": [
+     5
+    ],
+    "values_possible": 3,
+    "values_seen": 3,
+    "missing": [],
+    "actors": [
+     31,
+     34
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F334",
+    "base": 5,
+    "width": 2,
+    "program_of": [
+     31,
+     34
+    ],
+    "draws": 3281,
+    "bases_seen": [
+     5
+    ],
+    "values_possible": 3,
+    "values_seen": 3,
+    "missing": [],
+    "actors": [
+     31,
+     34
+    ],
+    "covered": true
+   }
+  ],
+  "unlisted": [],
+  "summary": {
+   "probability_rules": 17,
+   "probability_covered": 17,
+   "probability_never_reached": [],
+   "duration_rules": 12,
+   "duration_covered": 11,
+   "duration_never_reached": []
   }
  },
  "choices": {
@@ -1047,11 +1784,11 @@
    {
     "operand": "67F9",
     "alternatives": 2,
-    "draws": 96915,
+    "draws": 199575,
     "seen": 2,
     "picks": {
-     "0": 48800,
-     "1": 48115
+     "0": 100314,
+     "1": 99261
     },
     "model": {
      "0": 0.5,
@@ -1061,11 +1798,11 @@
    {
     "operand": "6919",
     "alternatives": 2,
-    "draws": 48515,
+    "draws": 66037,
     "seen": 2,
     "picks": {
-     "0": 24570,
-     "1": 23945
+     "0": 33353,
+     "1": 32684
     },
     "model": {
      "0": 0.5,
@@ -1075,11 +1812,11 @@
    {
     "operand": "6F58",
     "alternatives": 2,
-    "draws": 3847,
+    "draws": 7584,
     "seen": 2,
     "picks": {
-     "0": 1990,
-     "1": 1857
+     "0": 3844,
+     "1": 3740
     },
     "model": {
      "0": 0.5,
@@ -1089,11 +1826,11 @@
    {
     "operand": "6D21",
     "alternatives": 2,
-    "draws": 1792,
+    "draws": 4352,
     "seen": 2,
     "picks": {
-     "0": 925,
-     "1": 867
+     "0": 2182,
+     "1": 2170
     },
     "model": {
      "0": 0.5,
@@ -1103,11 +1840,11 @@
    {
     "operand": "6F84",
     "alternatives": 2,
-    "draws": 37,
+    "draws": 57,
     "seen": 2,
     "picks": {
-     "0": 17,
-     "1": 20
+     "0": 25,
+     "1": 32
     },
     "model": {
      "0": 0.5,

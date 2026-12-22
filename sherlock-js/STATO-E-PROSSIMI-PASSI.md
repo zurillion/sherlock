@@ -76,12 +76,15 @@ fedele** (`spectrum.html`): tastiera vera, 50 Hz, schermo dalla memoria
 video. Lì il seme reale risulta sempre tra 0 e 127.
 
 **Statistiche del generatore** (`STATISTICHE-GENERATORE.md`, 22 dicembre
-2026): 2.304 partite sul ponte, 4,69 milioni di estrazioni, tutti i 128
-seed reali. Il generatore ha dieci punti di chiamata. Gli esiti che il
-gioco vede coincidono, entro circa un punto percentuale, con l’aritmetica
-di `$D2AD` alimentata da un byte uniforme: è il modello per la strada C.
-Scoperti: `$BA92` mai raggiunta, `$E552` con ampiezza 20, la copertura
-regola per regola dei programmi degli NPC.
+2026): 3.968 partite sul ponte, 7,72 milioni di estrazioni, tutti i 128
+seed reali. Il generatore ha dieci punti di chiamata, tutti raggiunti. Gli
+esiti che il gioco vede coincidono, entro circa un punto percentuale, con
+l’aritmetica di `$D2AD` alimentata da un byte uniforme: è il modello per
+la strada C. Copertura decisione per decisione: 5 scelte di testo su 5,
+17 regole a probabilità su 17 con entrambi gli esiti, 11 durate su 12
+complete, 3 test di Watson su 3. Resta la durata di Basil a `$EEAA`
+(18 valori su 21). Atlante: nuovo `$9FD9–$9FDA`, puntatore
+dell’istruzione di programma; nessun intervallo esistente cambiato.
 [Emulatore Z80](EMULATORE-Z80.md).
 La seconda è un generatore sostitutivo, statisticamente equivalente, nel
 motore autonomo, giudicato sulla copertura dei comportamenti.

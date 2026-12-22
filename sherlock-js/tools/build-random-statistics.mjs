@@ -68,6 +68,28 @@ for (const [table, rows] of Object.entries(total)) {
 }
 thresholds.sort((a, b) => a.threshold - b.threshold);
 const bases = Object.keys(total).filter(t => t.startsWith('detail:E552')).map(t => { const m = /w(\d+):base (\d+)/.exec(t); return { width: Number(m[1]), base: Number(m[2]), draws: sum(total[t]), seen: Object.keys(total[t]).length }; }).sort((a, b) => a.width - b.width || a.base - b.base);
+// Coverage rule by rule: every instruction of the NPC programs that draws, from the
+// exported program data, against what the games reached.
+const programs = JSON.parse(readFileSync(new URL('data/game.json', root))).npcPrograms, entries = programs.actors.map(a => ({ id: a.id, entry: parseInt(a.entry, 16) })).sort((a, b) => a.entry - b.entry);
+const owner = address => { const at = parseInt(address, 16), starts = [...new Set(entries.map(e => e.entry))].filter(e => e <= at); const start = starts.at(-1); return start === undefined ? [] : entries.filter(e => e.entry === start).map(e => e.id); };
+const rules = { probability: [], durations: [] };
+for (const i of Object.values(programs.instructions)) {
+  if (i.rule === 'unimplemented.F198') {
+    const seen = total['rule:F19A:' + i.source] || {}, pass = seen.pass || 0, fail = seen.fail || 0;
+    rules.probability.push({ instruction: i.source, operand: i.args[0], program_of: owner(i.source), draws: pass + fail, passed: pass, failed: fail, thresholds: Object.keys(total['rule-threshold:' + i.source] || {}).map(Number), actors: Object.keys(total['rule-actor:' + i.source] || {}).map(Number),
+      covered: pass > 0 && fail > 0 });
+  } else if (i.rule === 'counter.create') {
+    const seen = total['rule:E552:' + i.source] || {}, values = Object.keys(seen).map(k => Number(k.split('+')[1])), bases = [...new Set(Object.keys(seen).map(k => Number(k.split('+')[0])))];
+    const fixed = i.args[1] === 255;   // operand FF: the games show width 0, a single value
+    if (fixed) { rules.durations.push({ instruction: i.source, base: i.args[0], width: 0, operand: 255, program_of: owner(i.source), draws: sum(seen), bases_seen: bases, values_possible: 1, values_seen: new Set(values).size, missing: [], actors: Object.keys(total['rule-actor:' + i.source] || {}).map(Number), covered: sum(seen) > 0 }); continue; }
+    rules.durations.push({ instruction: i.source, base: i.args[0], width: i.args[1], program_of: owner(i.source), draws: sum(seen), bases_seen: bases, values_possible: i.args[1] + 1, values_seen: new Set(values).size,
+      missing: Array.from({ length: i.args[1] + 1 }, (_, v) => v).filter(v => !values.includes(v)), actors: Object.keys(total['rule-actor:' + i.source] || {}).map(Number), covered: new Set(values).size === i.args[1] + 1 });
+  }
+}
+const known = new Set([...rules.probability, ...rules.durations].map(r => r.instruction));
+rules.unlisted = Object.keys(total).filter(t => /^rule:(F19A|E552):/.test(t)).map(t => ({ instruction: t.split(':')[2], site: t.split(':')[1], draws: sum(total[t]), seen: total[t] })).filter(r => !known.has(r.instruction));
+rules.summary = { probability_rules: rules.probability.length, probability_covered: rules.probability.filter(r => r.covered).length, probability_never_reached: rules.probability.filter(r => !r.draws).map(r => r.instruction),
+  duration_rules: rules.durations.length, duration_covered: rules.durations.filter(r => r.covered).length, duration_never_reached: rules.durations.filter(r => !r.draws).map(r => r.instruction) };
 // Text choices: one entry per choice operand in the text stream.
 const choices = [];
 for (const [table, rows] of Object.entries(total)) {
@@ -88,7 +110,7 @@ const report = { format: 1, model: 'the arithmetic of D2AD with a uniform byte i
     sixteenths_independence: chi(total.pair, pairExpected), sixteenths_ratio_range: [round(Math.min(...pairRatio), 3), round(Math.max(...pairRatio), 3)] },
   byte_share_range: [round(byteReport.least / draws * 256, 3), round(byteReport.most / draws * 256, 3)],
   sites_never_called: ['9D08', '9F03', 'A6DC', 'E552', 'BA92', 'BA9D', 'BB1D', 'E686', 'E695', 'F19A'].filter(s => !sites[s]), thresholds, delays: bases,
-  reads: { first: total['first-read'], second: total['second-read'] }, sites, percent,
+  reads: { first: total['first-read'], second: total['second-read'] }, sites, percent, rules,
   choices: { operands: choices.length, with_every_alternative_seen: complete.length, well_sampled: enough.length, well_sampled_with_every_alternative: enough.filter(c => c.seen === c.alternatives).length, incomplete: choices.filter(c => c.seen < c.alternatives).map(c => ({ operand: c.operand, alternatives: c.alternatives, draws: c.draws, picks: c.picks })), list: choices } };
 if (process.argv.includes('--write')) writeFileSync(new URL('results/random-statistics/summary.json', root), JSON.stringify(report, null, 1) + '\n');
 const brief = { ...report, choices: { ...report.choices, list: report.choices.list.slice(0, 6) } }; delete brief.attempts.histogram;

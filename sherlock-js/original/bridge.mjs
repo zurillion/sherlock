@@ -44,7 +44,7 @@ const tidy = text => text.replaceAll('\b', '').replace(/[ \t]+/g, ' ').trim();
 
 export class OriginalGame {
   // image: the 65536 bytes of original/game-entry.bin; entry: original/game-entry.json.
-  constructor(image, entry, { seed = null, graphics = true, startMode = 'free', nativeGraphics = false, activeNpcs = null } = {}) {
+  constructor(image, entry, { seed = null, graphics = true, startMode = 'free', nativeGraphics = false, activeNpcs = null, observer = null } = {}) {
     if (seed !== null && (!Number.isInteger(seed) || seed < 0 || seed > 255)) throw Error('Seed must be an integer from 0 to 255.');
     if (image.length !== 65536) throw Error('The entry image must hold 65536 bytes.');
     if (startMode !== 'free' && startMode !== 'original') throw Error('Unknown startup mode.');
@@ -53,7 +53,7 @@ export class OriginalGame {
     const cpu = this.cpu = new Z80(this.m, { reference: true, frame: entry.frame_tstates }), r = entry.registers;
     Object.assign(cpu, { a: r.a, f: r.f, b: r.b, c: r.c, d: r.d, e: r.e, h: r.h, l: r.l, a2: r.a2, f2: r.f2, b2: r.b2, c2: r.c2, d2: r.d2, e2: r.e2, h2: r.h2, l2: r.l2,
       ix: r.ixh << 8 | r.ixl, iy: r.iyh << 8 | r.iyl, sp: r.sp, pc: r.pc, i: r.i, r: r.r, wz: r.memptr, iff1: r.iff, iff2: r.iff, im: r.im, halted: Boolean(r.halt), t: r.t });
-    this.observer = null; this.ended = null; this.interruptWait = false; this.phaseBudget = 9000000; this.instructions = 0;
+    this.observer = observer; this.ended = null; this.interruptWait = false; this.phaseBudget = 9000000; this.instructions = 0;
     this.tapeIn = []; this.tapeOut = []; this.reseed = null; this.explored = new Set([8]); this.listed = [];
     this.boot(graphics);
     this.inputCpu = saveCpu(cpu); this.inputStack = this.m.slice(0x5D00, 0x5D80);
@@ -83,6 +83,7 @@ export class OriginalGame {
         if (pc === 0xAA28) { if (cpu.a === 32 && !m[0xA027] && m[0x5C3C]) text += ' '; }
         else if (pc === 0xAA6E && !m[0xA027] && m[0x5C3C]) { const c = cpu.a; text += c === 13 ? (word(m, cpu.sp) === 0xA9F4 ? ' ' : '\n') : c >= 32 ? (c === 96 ? '£' : String.fromCharCode(c)) : ''; }
       }
+      if (this.observer) this.observer(pc, cpu, m);   // only when given to the constructor: the opening turn
       cpu.step(); this.instructions++;
     }
     throw Error('The original opening did not reach the first prompt.');
