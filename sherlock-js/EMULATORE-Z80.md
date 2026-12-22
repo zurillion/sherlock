@@ -28,6 +28,9 @@ importa mai, e un test lo controlla.
 | `original/z80.mjs` | Il processore: tutte le istruzioni, anche non documentate, flag 3 e 5, registro R, MEMPTR, conteggio dei T-state, interrupt. Scritto dalla documentazione dello Z80, senza codice dell’oracolo. |
 | `original/bridge.mjs` | Il «ponte»: esegue il gioco con lo stesso protocollo dell’oracolo Python (`native_world.py`). |
 | `original/page.mjs` | Punto d’ingresso della pagina con `?engine=original`. |
+| `original/spectrum.mjs` | Lo Spectrum 48K fedele: fotogrammi, interrupt, matrice della tastiera, video, cassetta. |
+| `original/spectrum-page.mjs` | La pagina `spectrum.html`: tempo reale, canvas, tastiera dell’host, file TAP. |
+| `original/tape.mjs` | Blocchi TAP e le due routine ROM di nastro, comuni a ponte e Spectrum. |
 | `original/session.mjs` | La sessione della pagina: le stesse operazioni del motore autonomo (stato, comandi, attese minuto per minuto, mappa), servite dal ponte. |
 | `original/game-entry.bin` | I 64 KB di memoria al punto d’ingresso del gioco: ROM 48K più il programma. |
 | `original/game-entry.json` | I registri in quel punto e le impronte SHA-256. |
@@ -151,17 +154,72 @@ Prove: `node tools/verify-original-tape.mjs --write` →
 `results/original-tape/verification.json`; listato tipizzato
 `results/original-tape/tape-save.asm` (`python3 tools/build-tape-listing.py`).
 
+## Lo Spectrum fedele
+
+`spectrum.html` è la terza voce del selettore: **Originale · ZX Spectrum
+fedele**. Qui non c’è ponte. `original/spectrum.mjs` è una macchina 48K:
+
+- **Tempo.** Fotogrammi di 69.888 T-state, cinquanta al secondo, e alla
+  fine di ognuno l’interrupt mascherabile, tenuto 32 T-state.
+- **Tastiera.** La porta `$FE` espone la matrice di 40 tasti. Il gioco la
+  legge come nell’originale: `$C41F` mette IY a `$5C3A`, fa `EI`, `HALT`,
+  `DI` e guarda cosa la routine d’interrupt della ROM ha lasciato in
+  `LAST-K`. Fuori da quel punto gli interrupt sono spenti.
+- **Schermo.** Il canvas disegna la memoria video `$4000–$5AFF` con
+  attributi, lampeggio e bordo. Nessun testo viene intercettato.
+- **Nastro.** Come nel ponte, solo `$04C2` e `$0556` sono sostituite da
+  blocchi TAP. SAVE scarica il file; LOAD senza cassetta ferma la macchina
+  finché non si sceglie un file. La cassetta resta inserita e, arrivata in
+  fondo, viene riavvolta.
+
+Il processore qui gira in modalità hardware (flag di `BIT n,(HL)` da
+MEMPTR, HALT che attende l’interrupt), non nella modalità «riferimento»
+che serve a coincidere con l’oracolo.
+
+### Cosa si vede solo qui
+
+Misure di `tools/verify-original-spectrum.mjs`, in
+`results/original-spectrum/verification.json`.
+
+- **Lo schermo iniziale è vuoto.** Il gioco aspetta un tasto senza
+  scrivere nulla: `N` toglie le immagini, ogni altro tasto le attiva.
+  Dopo la descrizione iniziale serve un altro tasto.
+- **Il seme reale sta tra 0 e 127.** `LD A,R` a `$A05F` dà un valore che
+  dipende dal fotogramma in cui si preme il primo tasto. Premendolo dopo
+  1…1.024 fotogrammi escono tutti i 128 valori da 0 a 127, in parti quasi
+  uguali, e mai un valore da 128 in su: il bit 7 di R non cambia e
+  nell’immagine di partenza è 0. I seed 137 e 255 dei nostri corpus non
+  possono quindi uscire su questa macchina da questo avvio.
+- **Senza tasti il tempo passa.** Dopo circa 3.000 interrogazioni della
+  tastiera, un minuto, il gioco scrive «You wait.» e fa scorrere i minuti
+  finché non si preme un tasto.
+- **Chi scrive in fretta perde lettere.** La ROM vuole il tasto rilasciato
+  per alcune scansioni. Fino a circa 6 caratteri al secondo arrivano
+  tutti; a 8 si perde la seconda di una lettera doppia («DOR» per «DOOR»),
+  a 25 ne saltano molte. Mentre il gioco stampa, la tastiera non è letta.
+
+«Tastiera assistita» è un aiuto dichiaratamente non fedele: mette i tasti
+in coda e li consegna uno alla volta, guardando `KSTATE` per sapere quando
+la ROM li ha presi. I test la usano per scrivere comandi in modo
+ripetibile.
+
+Prova nel browser del 22 dicembre 2026: avvio, comandi, SAVE con file
+scaricato, LOAD in attesa del nastro e ripresa dal file, ricarica della
+pagina, passaggio tra le tre voci del selettore. Il pannello di prova era
+nascosto e rallentava i fotogrammi, quindi la sensazione della tastiera a
+velocità reale non è stata giudicata lì.
+
 ## Cosa non c’è ancora
 
-- **Lo Spectrum fedele**: tastiera vera, interrupt a 50 Hz, tempo reale,
-  schermo dalla memoria video. Il nucleo ha già interrupt e T-state.
+- Nello Spectrum fedele: il suono, la memoria contesa e il bus flottante
+  (il gioco non ne dipende), una tastiera a schermo per i telefoni, la
+  mappa e gli altri pannelli della pagina principale.
 - Stampante (PRINT, NOPRINT) e PAUSE restano fuori dal ponte, come
   nell’oracolo: il comando viene annullato con un avviso.
 
 ## Prossimi passi
 
-1. La modalità Spectrum fedele. Provare un TAP salvato qui in un altro
-   emulatore o su hardware.
+1. Provare un TAP salvato qui in un altro emulatore o su hardware.
 2. Usare il ponte JS come oracolo veloce: molte partite con seed e comandi
    variati, per misurare la distribuzione del byte mescolato da `$D2AD`.
 3. Generatore sostitutivo nel motore autonomo (strada C). Il criterio è la

@@ -6,6 +6,8 @@
 // Beyond the oracle, SAVE and LOAD work: the ROM tape routines are replaced by
 // blocks of a TAP file, in the same format the game writes on a real cassette.
 import { Z80 } from './z80.mjs';
+import { SA_BYTES, LD_BYTES, tapBlocks, tapBytes, isSherlockSave, saveBlock, loadBlock } from './tape.mjs';
+export { tapBlocks, tapBytes };
 
 const word = (m, a) => m[a] | m[a + 1] << 8;
 const put = (m, a, v) => { m[a] = v & 255; m[a + 1] = v >> 8 & 255; };
@@ -17,32 +19,8 @@ const loadCpu = (cpu, state) => CPU_FIELDS.forEach((k, i) => { cpu[k] = state[i]
 // Printer and the ROM entry points the bridge does not serve.
 const STOP = new Uint8Array(65536);
 for (const pc of [0xB09D, 0xB002, 0xB00E]) STOP[pc] = 1;
-const SA_BYTES = 0x04C2, LD_BYTES = 0x0556;
 
 export class BridgeLimit extends Error {}
-
-// TAP container: each block is a two-byte length, the flag byte, the data and
-// the XOR checksum of flag and data.
-export function tapBlocks(bytes) {
-  const blocks = [];
-  for (let at = 0; at + 2 <= bytes.length;) {
-    const size = bytes[at] | bytes[at + 1] << 8; at += 2;
-    if (size < 2 || at + size > bytes.length) throw Error('File TAP non valido.');
-    const body = bytes.subarray(at, at + size); at += size;
-    let sum = 0; for (const b of body) sum ^= b;
-    if (sum) throw Error('File TAP con checksum errato.');
-    blocks.push({ flag: body[0], data: body.slice(1, -1) });
-  }
-  return blocks;
-}
-export function tapBytes(blocks) {
-  const out = [];
-  for (const { flag, data } of blocks) {
-    let sum = flag; for (const b of data) sum ^= b;
-    out.push(data.length + 2 & 255, data.length + 2 >> 8, flag, ...data, sum);
-  }
-  return Uint8Array.from(out);
-}
 
 // The presentation taps of native_screen.py: word packets before wrapping.
 class ScreenStream {
@@ -121,23 +99,10 @@ export class OriginalGame {
   ret(a) { const { cpu, m } = this; cpu.a = a; cpu.f = 0; cpu.pc = word(m, cpu.sp); cpu.sp = cpu.sp + 2 & 65535; }
   step() { this.cpu.step(); this.instructions++; }
 
-  // ROM SA-BYTES (04C2): A = flag, IX = start, DE = length.
-  tapeSave() {
-    const { cpu, m } = this, block = { flag: cpu.a, data: m.slice(cpu.ix, cpu.ix + cpu.de) };
-    this.tapeOut.push(block); this.tapeIn.push(block);  // the game verifies what it has just written
-    cpu.ix = cpu.ix + cpu.de & 65535; cpu.de = 0; cpu.iff1 = cpu.iff2 = 1; this.ret(0); cpu.f = 1;
-  }
-  // ROM LD-BYTES (0556): A = flag, IX = address, DE = length, carry = LOAD, no carry = VERIFY.
-  // Blocks with another flag are skipped, as the ROM does while it searches the tape.
+  // The game verifies what it has just written: the blocks go back in the queue.
+  tapeSave() { const block = saveBlock(this.cpu, this.m); this.tapeOut.push(block); this.tapeIn.push(block); }
   tapeLoad() {
-    const { cpu, m } = this, flag = cpu.a, load = cpu.f & 1, length = cpu.de;
-    let block; do block = this.tapeIn.shift(); while (block && block.flag !== flag);
-    if (!block) throw new BridgeLimit('Nessun nastro: usa «Carica partita» e scegli un file TAP salvato dal gioco.');
-    let ok = block.data.length === length;
-    if (ok && load) m.set(block.data, cpu.ix);
-    else if (ok) for (let i = 0; i < length; i++) if (m[cpu.ix + i & 65535] !== block.data[i]) { ok = false; break; }
-    if (ok) { cpu.ix = cpu.ix + length & 65535; cpu.de = 0; }
-    cpu.iff1 = cpu.iff2 = 1; this.ret(0); cpu.f = ok ? 1 : 0;
+    if (loadBlock(this.cpu, this.m, this.tapeIn) === null) throw new BridgeLimit('Nessun nastro: usa «Carica partita» e scegli un file TAP salvato dal gioco.');
   }
 
   // Runs one typed line. Yields { complete: false } once per game minute and
@@ -248,8 +213,8 @@ export class OriginalGame {
   // cassette block does not hold the generator: the game samples a new seed
   // from R, here replaced by `seed` when one is given.
   loadTape(bytes, { seed = null } = {}) {
-    const blocks = tapBlocks(bytes), header = blocks.find(b => b.flag === 0 && b.data.length === 17);
-    if (!header || header.data[0] !== 3 || String.fromCharCode(...header.data.subarray(1, 11)) !== 'SHD V2.0  ') throw Error('Il file TAP non contiene una partita salvata di Sherlock.');
+    const blocks = tapBlocks(bytes);
+    if (!isSherlockSave(blocks)) throw Error('Il file TAP non contiene una partita salvata di Sherlock.');
     if (this.m[0xA01B]) throw Error('Rispondi prima alla domanda del gioco, poi carica.');
     const ended = this.ended, messages = []; let last; this.tapeIn = blocks; this.reseed = seed;
     for (const part of this.run('LOAD', { resume: Boolean(ended) })) { messages.push(...part.messages); last = part; }

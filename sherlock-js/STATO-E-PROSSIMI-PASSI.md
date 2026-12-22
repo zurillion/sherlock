@@ -71,8 +71,9 @@ gira in un emulatore Z80 scritto in JavaScript** (`original/`), con lo
 stesso protocollo dell’oracolo. Rigioca cinque corpus senza alcuna
 differenza, compresa la vittoria $6AF3 in circa 10 secondi. È una voce del
 selettore «Motore» della pagina e gira tutto nel browser. SAVE e LOAD
-usano le routine di nastro del gioco e file TAP. Manca la modalità
-Spectrum fedele.
+usano le routine di nastro del gioco e file TAP. C’è anche lo **Spectrum
+fedele** (`spectrum.html`): tastiera vera, 50 Hz, schermo dalla memoria
+video. Lì il seme reale risulta sempre tra 0 e 127.
 [Emulatore Z80](EMULATORE-Z80.md).
 La seconda è un generatore sostitutivo, statisticamente equivalente, nel
 motore autonomo, giudicato sulla copertura dei comportamenti.

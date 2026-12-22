@@ -21,6 +21,10 @@ test('The original page returns to the autonomous engine by dropping the paramet
  const page=selector('http://127.0.0.1:8768/?engine=original');assert.equal(page.picker.value,'original');assert.match(page.hint.textContent,/emulatore Z80/);
  assert.equal(page.change('javascript'),'javascript');assert.deepEqual(page.navigations,['http://127.0.0.1:8768/']);
 });
+test('The faithful Spectrum is a page of its own',()=>{
+ const page=selector('https://zurillion.github.io/sherlock/?engine=original');assert.equal(page.change('spectrum'),'spectrum');
+ assert.deepEqual(page.navigations,['https://zurillion.github.io/sherlock/spectrum.html']);
+});
 test('A cancelled switch preserves the selected engine without navigation',()=>{
  const page=selector('http://localhost:8768/',{cancel:true});assert.equal(page.change('original'),'javascript');assert.deepEqual(page.navigations,[]);
 });

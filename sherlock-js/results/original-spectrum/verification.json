@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "image_sha256": "45c474365e624a10b24d3298723ece7eade8bd6c986c7af361fd3b39427ec34f",
+ "frame_tstates": 69888,
+ "seeds": {
+  "key_pressed_after_frames": "1..1024",
+  "distinct": 128,
+  "lowest": 0,
+  "highest": 127,
+  "above_127": 0,
+  "fewest_per_seed": 7,
+  "most_per_seed": 10,
+  "first_sixteen": [
+   45,
+   42,
+   45,
+   97,
+   25,
+   72,
+   5,
+   61,
+   123,
+   51,
+   112,
+   40,
+   102,
+   30,
+   91,
+   19
+  ],
+  "entry_r": 78
+ },
+ "typing": [
+  {
+   "frames_down": 1,
+   "frames_up": 1,
+   "characters_per_second": 25,
+   "received": "OPN OU DOR",
+   "complete": false
+  },
+  {
+   "frames_down": 2,
+   "frames_up": 2,
+   "characters_per_second": 12.5,
+   "received": "OPEN YOUR DOR",
+   "complete": false
+  },
+  {
+   "frames_down": 3,
+   "frames_up": 3,
+   "characters_per_second": 8.3,
+   "received": "OPEN YOUR DOR",
+   "complete": false
+  },
+  {
+   "frames_down": 4,
+   "frames_up": 4,
+   "characters_per_second": 6.3,
+   "received": "OPEN YOUR DOOR",
+   "complete": true
+  },
+  {
+   "frames_down": 5,
+   "frames_up": 5,
+   "characters_per_second": 5,
+   "received": "OPEN YOUR DOOR",
+   "complete": true
+  },
+  {
+   "frames_down": 3,
+   "frames_up": 10,
+   "characters_per_second": 3.8,
+   "received": "OPEN YOUR DOOR",
+   "complete": true
+  },
+  {
+   "frames_down": 1,
+   "frames_up": 15,
+   "characters_per_second": 3.1,
+   "received": "OPEN YOUR DOOR",
+   "complete": true
+  }
+ ],
+ "idle": {
+  "from": "8:01",
+  "changes": [
+   {
+    "frames": 2716,
+    "clock": "8:02"
+   },
+   {
+    "frames": 2725,
+    "clock": "8:03"
+   },
+   {
+    "frames": 2734,
+    "clock": "8:04"
+   },
+   {
+    "frames": 2747,
+    "clock": "8:05"
+   }
+  ]
+ },
+ "tape": {
+  "saved": {
+   "clock": "8:04",
+   "room": 7,
+   "tap_bytes": 7213
+  },
+  "room_before_load": 6,
+  "after_load": {
+   "clock": "8:04",
+   "room": 7,
+   "seed_samples": 2,
+   "new_seed": 124
+  },
+  "without_cassette": {
+   "machine_stopped": true,
+   "pc": "556"
+  }
+ }
+}

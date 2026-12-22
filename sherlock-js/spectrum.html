@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sherlock · ZX Spectrum fedele</title><link rel="stylesheet" href="./style.css">
+<style>
+.machine{max-width:1100px;margin:18px auto 40px;padding:0 30px}.machine .screen{display:flex;justify-content:center;background:#1d2a24;padding:18px;border-radius:6px}
+#screen{width:min(100%,960px);aspect-ratio:320/256;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;border:3px solid transparent;border-radius:2px;cursor:pointer}#screen:focus{border-color:#b28242}
+.machine-status{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;margin:10px 2px;color:#526256}.machine-status b{color:#24392f}
+#tape-wait{margin:10px 0;padding:10px 14px;background:#fff5d6;border:1px solid #d9bd73;font-size:13px}
+.keys{font-size:13px;line-height:1.7}.keys kbd{font:12px ui-monospace,monospace;background:#fff;border:1px solid #cbd0c5;border-radius:3px;padding:1px 5px}
+</style>
+<script type="module" src="./original/spectrum-page.mjs"></script></head>
+<body>
+<header><div class="brand"><span class="monogram">S</span><div><small>MELBOURNE HOUSE · ZX SPECTRUM</small><h1>Sherlock</h1></div></div><a class="memory-atlas-link" href="./src/memory.html" target="_blank" rel="noopener">Mappa della memoria ↗</a></header>
+<nav class="session-tools engine-tools" aria-label="Selezione del motore"><label for="engine-select">Motore <select id="engine-select"><option value="spectrum" selected>Originale · ZX Spectrum fedele</option><option value="original">Originale · Z80 con ponte</option><option value="javascript">Nuovo · JavaScript autonomo</option></select></label><span id="engine-hint">Il programma originale su uno Spectrum 48K emulato: tastiera vera, tempo reale, schermo dalla memoria video.</span></nav>
+<div class="session-tools"><button id="reset" type="button">Riavvia ↺</button><label>Velocità <select id="speed"><option value="1">1× · reale</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label><button id="load-tape" type="button">Inserisci nastro (TAP)</button><button id="eject-tape" type="button" hidden>Togli il nastro</button><button id="pause" type="button" aria-pressed="false">Pausa</button><label title="Non fedele: i tasti vengono messi in coda e consegnati al gioco uno alla volta, così non se ne perdono"><input id="assist" type="checkbox"> Tastiera assistita</label><input id="tape-file" type="file" accept=".tap" hidden><span id="notice" role="status"></span></div>
+<p class="engine-contract"><strong>ZX Spectrum fedele.</strong> Qui non c’è alcun ponte: il gioco legge la tastiera con l’interrupt della ROM, cinquanta volte al secondo, e il tempo scorre come sulla macchina vera. Se non scrivi nulla, dopo circa un minuto il gioco fa passare un turno da solo. Il seed casuale nasce, come nell’originale, dall’istante in cui premi il primo tasto. Manca il suono.</p>
+<main class="machine" style="display:block">
+<div class="screen"><canvas id="screen" width="320" height="256" tabindex="0" role="img" aria-label="Schermo dello ZX Spectrum. Clicca per dare il fuoco alla tastiera."></canvas></div>
+<div id="tape-wait" hidden>Il gioco aspetta un nastro (<b>PLAY SAVED GAME TAPE TO BE LOADED</b>) e la macchina è ferma, come uno Spectrum in attesa della cassetta. <button id="tape-wait-load" type="button">Scegli il file TAP</button></div>
+<div class="machine-status"><span>Orologio del gioco <b id="clock">—</b></span><span>Locazione <b id="room">—</b></span><span>Seed campionato da R <b id="seed">non ancora</b></span><span>Stato del generatore <b id="generator">—</b></span><span>Nastro <b id="tape">nessuno</b></span><span>Fotogrammi <b id="frames">0</b></span></div>
+<div class="keys panel" style="padding:14px 18px">
+<p><strong>All’avvio lo schermo è vuoto:</strong> il gioco aspetta un tasto. <kbd>N</kbd> gioca senza immagini, qualunque altro tasto le attiva. Dopo la descrizione iniziale serve ancora un tasto per continuare.</p>
+<p><strong>Tastiera.</strong> Clicca sullo schermo, poi scrivi. <kbd>Invio</kbd> = ENTER · <kbd>Backspace</kbd> = DELETE (CAPS SHIFT + 0) · <kbd>Maiusc</kbd> = CAPS SHIFT · <kbd>Ctrl</kbd> o <kbd>Alt</kbd> = SYMBOL SHIFT. I segni <kbd>.</kbd> <kbd>,</kbd> <kbd>"</kbd> <kbd>'</kbd> <kbd>?</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>-</kbd> <kbd>£</kbd> e gli altri vengono tradotti nella combinazione giusta. Come sullo Spectrum, mentre il gioco stampa non legge la tastiera, e chi scrive in fretta perde lettere, soprattutto la seconda di una doppia. «Tastiera assistita» rinuncia a questa fedeltà: mette i tasti in coda e li consegna al gioco uno alla volta.</p>
+<p><strong>SAVE e LOAD.</strong> Scrivi <kbd>SAVE</kbd>: il gioco chiede di avviare il nastro e, al tasto, il file TAP viene scaricato; dopo «REWIND TAPE» un altro tasto fa la verifica. Scrivi <kbd>LOAD</kbd> (anche <kbd>QUIT</kbd> e i finali portano qui): il gioco aspetta il nastro, tu scegli il file. Il nastro resta inserito finché non lo togli.</p>
+</div>
+</main>
+<footer>SHERLOCK / REVERSE ENGINEERING <span>Programma originale · ZX Spectrum 48K emulato in JavaScript</span></footer>
+</body></html>
