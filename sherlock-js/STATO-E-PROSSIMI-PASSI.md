@@ -74,6 +74,14 @@ selettore «Motore» della pagina e gira tutto nel browser. SAVE e LOAD
 usano le routine di nastro del gioco e file TAP. C’è anche lo **Spectrum
 fedele** (`spectrum.html`): tastiera vera, 50 Hz, schermo dalla memoria
 video. Lì il seme reale risulta sempre tra 0 e 127.
+
+**Statistiche del generatore** (`STATISTICHE-GENERATORE.md`, 22 dicembre
+2026): 2.304 partite sul ponte, 4,69 milioni di estrazioni, tutti i 128
+seed reali. Il generatore ha dieci punti di chiamata. Gli esiti che il
+gioco vede coincidono, entro circa un punto percentuale, con l’aritmetica
+di `$D2AD` alimentata da un byte uniforme: è il modello per la strada C.
+Scoperti: `$BA92` mai raggiunta, `$E552` con ampiezza 20, la copertura
+regola per regola dei programmi degli NPC.
 [Emulatore Z80](EMULATORE-Z80.md).
 La seconda è un generatore sostitutivo, statisticamente equivalente, nel
 motore autonomo, giudicato sulla copertura dei comportamenti.

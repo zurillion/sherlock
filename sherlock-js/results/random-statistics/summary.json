@@ -1,0 +1,1119 @@
+{
+ "format": 1,
+ "model": "the arithmetic of D2AD with a uniform byte in place of the mixed byte",
+ "games": 2304,
+ "draws": 4690016,
+ "corpora": {
+  "results/fact-boundary/after-basil-inputs.txt": {
+   "games": 128,
+   "draws": 83021,
+   "commands": 16512,
+   "instructions": 9949065945,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/seed-and-saves/brown-prolonged-route.txt": {
+   "games": 128,
+   "draws": 659824,
+   "commands": 19706,
+   "instructions": 32038102451,
+   "endings": {
+    "9E74": 75,
+    "none": 53
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/seed-and-saves/brown-thursday-route.txt": {
+   "games": 128,
+   "draws": 771410,
+   "commands": 19865,
+   "instructions": 36136986210,
+   "endings": {
+    "9E74": 75,
+    "none": 53
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/special-objects/clues-inputs.txt": {
+   "games": 128,
+   "draws": 5028,
+   "commands": 3840,
+   "instructions": 2222120942,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/special-objects/disguises-inputs.txt": {
+   "games": 128,
+   "draws": 8761,
+   "commands": 2944,
+   "instructions": 1620257062,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/random-statistics/greetings.txt (graphics off)": {
+   "games": 128,
+   "draws": 36615,
+   "commands": 8448,
+   "instructions": 2839858899,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/random-statistics/greetings.txt": {
+   "games": 128,
+   "draws": 36615,
+   "commands": 8448,
+   "instructions": 2839874515,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/objects/inputs.txt": {
+   "games": 128,
+   "draws": 5999,
+   "commands": 3328,
+   "instructions": 1219518285,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/natural-loss/meet-straker-inputs.txt": {
+   "games": 128,
+   "draws": 315312,
+   "commands": 6528,
+   "instructions": 14072264782,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/monday-corpse-to-cab.txt": {
+   "games": 128,
+   "draws": 116124,
+   "commands": 13056,
+   "instructions": 10050703341,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/other-endings/restricted-basil-inputs.txt": {
+   "games": 128,
+   "draws": 59973,
+   "commands": 8832,
+   "instructions": 6194029204,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/other-endings/safe-absent-inputs.txt": {
+   "games": 128,
+   "draws": 53981,
+   "commands": 7296,
+   "instructions": 5278210582,
+   "endings": {
+    "9E74": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/random-statistics/statements.txt": {
+   "games": 128,
+   "draws": 56543,
+   "commands": 9984,
+   "instructions": 4554042140,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/through-leatherhead-train.txt": {
+   "games": 128,
+   "draws": 461230,
+   "commands": 21763,
+   "instructions": 26295107879,
+   "endings": {
+    "none": 96,
+    "9E74": 32
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/fact-boundary/user-natural-inputs.txt": {
+   "games": 128,
+   "draws": 81150,
+   "commands": 14720,
+   "instructions": 10256725455,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt (graphics off)": {
+   "games": 128,
+   "draws": 958055,
+   "commands": 37795,
+   "instructions": 56888523662,
+   "endings": {
+    "9E74": 108,
+    "none": 20
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/victory-route/victoria-full-route.txt": {
+   "games": 128,
+   "draws": 958055,
+   "commands": 37795,
+   "instructions": 56888539278,
+   "endings": {
+    "9E74": 108,
+    "none": 20
+   },
+   "seeds": "0-127 (128)"
+  },
+  "results/seed-and-saves/watson-cab-route.txt": {
+   "games": 128,
+   "draws": 22320,
+   "commands": 2944,
+   "instructions": 2003873426,
+   "endings": {
+    "none": 128
+   },
+   "seeds": "0-127 (128)"
+  }
+ },
+ "byte": {
+  "chi2": 3373.5,
+  "df": 255,
+  "z": 138.09,
+  "values_seen": 256,
+  "least": 16834,
+  "most": 19647,
+  "expected_each": 18320.4
+ },
+ "attempts": {
+  "one": 4571959,
+  "more": 118057,
+  "share_retried": 0.02517,
+  "model_share": 0.00391,
+  "longest": 28,
+  "histogram": {
+   "1": 4571959,
+   "2": 78711,
+   "3": 18299,
+   "4": 4243,
+   "5": 1554,
+   "6": 1221,
+   "7": 970,
+   "8": 1057,
+   "9": 1612,
+   "10": 3406,
+   "11": 1664,
+   "12": 1130,
+   "13": 319,
+   "14": 139,
+   "15": 144,
+   "16": 407,
+   "17": 692,
+   "18": 1187,
+   "19": 195,
+   "20": 86,
+   "21": 109,
+   "22": 117,
+   "23": 124,
+   "24": 255,
+   "25": 306,
+   "26": 74,
+   "27": 6,
+   "28": 30
+  }
+ },
+ "consecutive": {
+  "equal_bytes": 0,
+  "difference_fit": {
+   "chi2": 264198.1,
+   "df": 254,
+   "z": 11710.63
+  },
+  "difference_share_range": [
+   0.68,
+   2.119
+  ],
+  "sixteenths_independence": {
+   "chi2": 153265.8,
+   "df": 255,
+   "z": 6775.43
+  },
+  "sixteenths_ratio_range": [
+   0.689,
+   1.607
+  ]
+ },
+ "byte_share_range": [
+  0.919,
+  1.072
+ ],
+ "sites_never_called": [
+  "BA92"
+ ],
+ "thresholds": [
+  {
+   "threshold": 10,
+   "draws": 537853,
+   "passed": 0.1458,
+   "model": 0.1484,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 20,
+   "draws": 175339,
+   "passed": 0.3008,
+   "model": 0.3047,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 30,
+   "draws": 27389,
+   "passed": 0.4445,
+   "model": 0.4531,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 33,
+   "draws": 36669,
+   "passed": 0.4873,
+   "model": 0.4766,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 40,
+   "draws": 468168,
+   "passed": 0.5311,
+   "model": 0.5313,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 50,
+   "draws": 420065,
+   "passed": 0.6134,
+   "model": 0.6094,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 60,
+   "draws": 84345,
+   "passed": 0.6914,
+   "model": 0.6875,
+   "both_outcomes_seen": true
+  },
+  {
+   "threshold": 80,
+   "draws": 104786,
+   "passed": 0.8437,
+   "model": 0.8438,
+   "both_outcomes_seen": true
+  }
+ ],
+ "delays": [
+  {
+   "width": 0,
+   "base": 10,
+   "draws": 84933,
+   "seen": 1
+  },
+  {
+   "width": 0,
+   "base": 16,
+   "draws": 596,
+   "seen": 1
+  },
+  {
+   "width": 2,
+   "base": 5,
+   "draws": 12552,
+   "seen": 3
+  },
+  {
+   "width": 3,
+   "base": 5,
+   "draws": 12327,
+   "seen": 4
+  },
+  {
+   "width": 4,
+   "base": 4,
+   "draws": 13396,
+   "seen": 5
+  },
+  {
+   "width": 5,
+   "base": 20,
+   "draws": 896,
+   "seen": 6
+  },
+  {
+   "width": 10,
+   "base": 15,
+   "draws": 2056,
+   "seen": 11
+  },
+  {
+   "width": 20,
+   "base": 55,
+   "draws": 298,
+   "seen": 16
+  }
+ ],
+ "reads": {
+  "first": {
+   "rom": 1276627,
+   "bitmap": 267666,
+   "attributes": 51971,
+   "system": 36811,
+   "stack": 17742,
+   "program-low": 750800,
+   "saved-world": 513257,
+   "program-high": 1775142
+  },
+  "second": {
+   "rom": 1218338,
+   "program-high": 1715807,
+   "bitmap": 359125,
+   "attributes": 59455,
+   "system": 31477,
+   "program-low": 752122,
+   "saved-world": 535892,
+   "stack": 17800
+  }
+ },
+ "sites": {
+  "9D08": {
+   "draws": 28375,
+   "widths": {
+    "15": {
+     "draws": 28375,
+     "fit": {
+      "chi2": 164.2,
+      "df": 15,
+      "z": 27.23
+     },
+     "largest_share_difference": 0.0119,
+     "outcomes_possible": 16,
+     "outcomes_seen": 16,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 2884.6,
+    "df": 255,
+    "z": 116.44
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "0037": 1792,
+    "9CEC": 5793,
+    "9DDB": 1944,
+    "009A": 1280,
+    "9DCA": 4935,
+    "00AB": 256,
+    "00D4": 401,
+    "00FD": 144,
+    "0002": 1248,
+    "00DF": 46,
+    "0099": 1536,
+    "009D": 1024,
+    "03BA": 256,
+    "03FD": 300,
+    "03BE": 40,
+    "03C2": 140,
+    "03C0": 194,
+    "01A3": 256,
+    "0039": 1024,
+    "00D8": 1024,
+    "03BC": 390,
+    "05EC": 1152,
+    "063E": 216,
+    "03C1": 30,
+    "063D": 84,
+    "0640": 114,
+    "03BD": 180,
+    "03BF": 72,
+    "03C4": 24,
+    "03C7": 30,
+    "03C5": 54,
+    "063C": 18,
+    "063F": 30,
+    "03C8": 12,
+    "03C3": 6,
+    "00B0": 256,
+    "06FF": 308,
+    "08EE": 384,
+    "0BC4": 152,
+    "0BE1": 304,
+    "0C8C": 304,
+    "0D4F": 304,
+    "0C12": 64,
+    "0D55": 68,
+    "0BC0": 46,
+    "0BD9": 76,
+    "0C0D": 28,
+    "0E19": 16,
+    "0DF5": 20
+   },
+   "actors": 3,
+   "retries": 0.0743
+  },
+  "9F03": {
+   "draws": 3516,
+   "widths": {
+    "30": {
+     "draws": 3516,
+     "fit": {
+      "chi2": 492.8,
+      "df": 30,
+      "z": 59.75
+     },
+     "largest_share_difference": 0.031,
+     "outcomes_possible": 31,
+     "outcomes_seen": 31,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 3086.4,
+    "df": 255,
+    "z": 125.38
+   },
+   "byte_values_seen": 215,
+   "offsets": {
+    "01F8": 3516
+   },
+   "actors": 3,
+   "retries": 0.0284
+  },
+  "A6DC": {
+   "draws": 151106,
+   "widths": {
+    "1": {
+     "draws": 151106,
+     "fit": {
+      "chi2": 14.9,
+      "df": 1,
+      "z": 9.79
+     },
+     "largest_share_difference": 0.005,
+     "outcomes_possible": 2,
+     "outcomes_seen": 2,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 76302,
+       "share": 0.505,
+       "model": 0.5
+      },
+      "1": {
+       "seen": 74804,
+       "share": 0.495,
+       "model": 0.5
+      }
+     }
+    }
+   },
+   "byte_fit": {
+    "chi2": 2616.1,
+    "df": 255,
+    "z": 104.55
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "FFF4": 37317,
+    "FFF3": 79095,
+    "FD6C": 9790,
+    "5D7A": 3200,
+    "FFF8": 17820,
+    "0779": 1908,
+    "0713": 1976
+   },
+   "actors": 13,
+   "retries": 0.0439
+  },
+  "BA9D": {
+   "draws": 5376,
+   "widths": {
+    "99": {
+     "draws": 5376,
+     "fit": {
+      "chi2": 129.4,
+      "df": 99,
+      "z": 2.16
+     },
+     "largest_share_difference": 0.0041,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 336.5,
+    "df": 255,
+    "z": 3.61
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "0002": 5376
+   },
+   "actors": 1,
+   "retries": 0.0424
+  },
+  "BB1D": {
+   "draws": 6440,
+   "widths": {
+    "99": {
+     "draws": 6440,
+     "fit": {
+      "chi2": 110.5,
+      "df": 99,
+      "z": 0.82
+     },
+     "largest_share_difference": 0.0043,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 318.6,
+    "df": 255,
+    "z": 2.81
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "9779": 4,
+    "9783": 320,
+    "9793": 503,
+    "9800": 46,
+    "9829": 253,
+    "9836": 61,
+    "9840": 362,
+    "9841": 4,
+    "9842": 38,
+    "9844": 12,
+    "BA65": 1280,
+    "97F8": 640,
+    "97C4": 640,
+    "97BC": 640,
+    "978B": 473,
+    "97EE": 428,
+    "977B": 117,
+    "97A8": 152,
+    "97CC": 201,
+    "980C": 14,
+    "97E4": 64,
+    "980A": 26,
+    "97B2": 24,
+    "982B": 36,
+    "979B": 44,
+    "985B": 4,
+    "97F0": 2,
+    "97B4": 19,
+    "984C": 14,
+    "97D7": 18,
+    "979F": 1
+   },
+   "actors": 1,
+   "retries": 0.0071
+  },
+  "E552": {
+   "draws": 127054,
+   "widths": {
+    "0": {
+     "draws": 85529,
+     "fit": {
+      "chi2": 0,
+      "df": 0,
+      "z": 0
+     },
+     "largest_share_difference": 0,
+     "outcomes_possible": 1,
+     "outcomes_seen": 1,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 85529,
+       "share": 1,
+       "model": 1
+      }
+     }
+    },
+    "2": {
+     "draws": 12552,
+     "fit": {
+      "chi2": 2.5,
+      "df": 2,
+      "z": 0.23
+     },
+     "largest_share_difference": 0.0061,
+     "outcomes_possible": 3,
+     "outcomes_seen": 3,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 3062,
+       "share": 0.2439,
+       "model": 0.25
+      },
+      "1": {
+       "seen": 6327,
+       "share": 0.5041,
+       "model": 0.5
+      },
+      "2": {
+       "seen": 3163,
+       "share": 0.252,
+       "model": 0.25
+      }
+     }
+    },
+    "3": {
+     "draws": 12327,
+     "fit": {
+      "chi2": 194.5,
+      "df": 3,
+      "z": 78.18
+     },
+     "largest_share_difference": 0.0444,
+     "outcomes_possible": 4,
+     "outcomes_seen": 4,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 2535,
+       "share": 0.2056,
+       "model": 0.25
+      },
+      "1": {
+       "seen": 2919,
+       "share": 0.2368,
+       "model": 0.25
+      },
+      "2": {
+       "seen": 3542,
+       "share": 0.2873,
+       "model": 0.25
+      },
+      "3": {
+       "seen": 3331,
+       "share": 0.2702,
+       "model": 0.25
+      }
+     }
+    },
+    "4": {
+     "draws": 13396,
+     "fit": {
+      "chi2": 220,
+      "df": 4,
+      "z": 76.37
+     },
+     "largest_share_difference": 0.0479,
+     "outcomes_possible": 5,
+     "outcomes_seen": 5,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 1519,
+       "share": 0.1134,
+       "model": 0.125
+      },
+      "1": {
+       "seen": 3991,
+       "share": 0.2979,
+       "model": 0.25
+      },
+      "2": {
+       "seen": 3467,
+       "share": 0.2588,
+       "model": 0.25
+      },
+      "3": {
+       "seen": 3025,
+       "share": 0.2258,
+       "model": 0.25
+      },
+      "4": {
+       "seen": 1394,
+       "share": 0.1041,
+       "model": 0.125
+      }
+     }
+    },
+    "5": {
+     "draws": 896,
+     "fit": {
+      "chi2": 103.7,
+      "df": 5,
+      "z": 31.21
+     },
+     "largest_share_difference": 0.1038,
+     "outcomes_possible": 6,
+     "outcomes_seen": 6,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 56,
+       "share": 0.0625,
+       "model": 0.125
+      },
+      "1": {
+       "seen": 232,
+       "share": 0.2589,
+       "model": 0.25
+      },
+      "2": {
+       "seen": 317,
+       "share": 0.3538,
+       "model": 0.25
+      },
+      "3": {
+       "seen": 55,
+       "share": 0.0614,
+       "model": 0.125
+      },
+      "4": {
+       "seen": 138,
+       "share": 0.154,
+       "model": 0.125
+      },
+      "5": {
+       "seen": 98,
+       "share": 0.1094,
+       "model": 0.125
+      }
+     }
+    },
+    "10": {
+     "draws": 2056,
+     "fit": {
+      "chi2": 157.1,
+      "df": 10,
+      "z": 32.9
+     },
+     "largest_share_difference": 0.046,
+     "outcomes_possible": 11,
+     "outcomes_seen": 11,
+     "never_seen": [],
+     "outside_model": [],
+     "absolute": {
+      "0": {
+       "seen": 151,
+       "share": 0.0734,
+       "model": 0.0625
+      },
+      "1": {
+       "seen": 302,
+       "share": 0.1469,
+       "model": 0.125
+      },
+      "2": {
+       "seen": 281,
+       "share": 0.1367,
+       "model": 0.125
+      },
+      "3": {
+       "seen": 186,
+       "share": 0.0905,
+       "model": 0.125
+      },
+      "4": {
+       "seen": 239,
+       "share": 0.1162,
+       "model": 0.125
+      },
+      "5": {
+       "seen": 225,
+       "share": 0.1094,
+       "model": 0.125
+      },
+      "6": {
+       "seen": 223,
+       "share": 0.1085,
+       "model": 0.0625
+      },
+      "7": {
+       "seen": 151,
+       "share": 0.0734,
+       "model": 0.0625
+      },
+      "8": {
+       "seen": 140,
+       "share": 0.0681,
+       "model": 0.0625
+      },
+      "9": {
+       "seen": 98,
+       "share": 0.0477,
+       "model": 0.0625
+      },
+      "10": {
+       "seen": 60,
+       "share": 0.0292,
+       "model": 0.0625
+      }
+     }
+    },
+    "20": {
+     "draws": 298,
+     "fit": {
+      "chi2": 196.6,
+      "df": 20,
+      "z": 27.92
+     },
+     "largest_share_difference": 0.1321,
+     "outcomes_possible": 21,
+     "outcomes_seen": 16,
+     "never_seen": [
+      {
+       "result": 13,
+       "expected": 9.31
+      },
+      {
+       "result": 15,
+       "expected": 9.31
+      },
+      {
+       "result": 17,
+       "expected": 9.31
+      },
+      {
+       "result": 18,
+       "expected": 9.31
+      },
+      {
+       "result": 19,
+       "expected": 9.31
+      }
+     ],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 3229.7,
+    "df": 255,
+    "z": 131.72
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "0005": 127054
+   },
+   "actors": 9,
+   "retries": 0.0427
+  },
+  "E686": {
+   "draws": 1799403,
+   "widths": {
+    "99": {
+     "draws": 1799403,
+     "fit": {
+      "chi2": 1728.7,
+      "df": 99,
+      "z": 115.82
+     },
+     "largest_share_difference": 0.0008,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 3932.5,
+    "df": 255,
+    "z": 162.84
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "9CEC": 1799403
+   },
+   "actors": 1,
+   "retries": 0.009
+  },
+  "E695": {
+   "draws": 714132,
+   "widths": {
+    "99": {
+     "draws": 714132,
+     "fit": {
+      "chi2": 1377.7,
+      "df": 99,
+      "z": 90.87
+     },
+     "largest_share_difference": 0.0012,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 4670,
+    "df": 255,
+    "z": 195.5
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "9CEC": 714132
+   },
+   "actors": 1,
+   "retries": 0.0089
+  },
+  "F19A": {
+   "draws": 1854614,
+   "widths": {
+    "99": {
+     "draws": 1854614,
+     "fit": {
+      "chi2": 2010.2,
+      "df": 99,
+      "z": 135.82
+     },
+     "largest_share_difference": 0.0012,
+     "outcomes_possible": 100,
+     "outcomes_seen": 100,
+     "never_seen": [],
+     "outside_model": []
+    }
+   },
+   "byte_fit": {
+    "chi2": 4131.4,
+    "df": 255,
+    "z": 171.65
+   },
+   "byte_values_seen": 256,
+   "offsets": {
+    "0005": 1854614
+   },
+   "actors": 5,
+   "retries": 0.0437
+  }
+ },
+ "percent": {
+  "BA9D": {
+   "below": 70,
+   "draws": 5376,
+   "seen": 0.7693,
+   "model": 0.7578,
+   "z": 1.97
+  },
+  "BB1D": {
+   "below": 25,
+   "draws": 6440,
+   "seen": 0.3666,
+   "model": 0.3672,
+   "z": -0.1
+  },
+  "E686": {
+   "below": 50,
+   "draws": 1799403,
+   "seen": 0.6031,
+   "model": 0.6016,
+   "z": 4.29
+  }
+ },
+ "choices": {
+  "operands": 5,
+  "with_every_alternative_seen": 5,
+  "well_sampled": 4,
+  "well_sampled_with_every_alternative": 4,
+  "incomplete": [],
+  "list": [
+   {
+    "operand": "67F9",
+    "alternatives": 2,
+    "draws": 96915,
+    "seen": 2,
+    "picks": {
+     "0": 48800,
+     "1": 48115
+    },
+    "model": {
+     "0": 0.5,
+     "1": 0.5
+    }
+   },
+   {
+    "operand": "6919",
+    "alternatives": 2,
+    "draws": 48515,
+    "seen": 2,
+    "picks": {
+     "0": 24570,
+     "1": 23945
+    },
+    "model": {
+     "0": 0.5,
+     "1": 0.5
+    }
+   },
+   {
+    "operand": "6F58",
+    "alternatives": 2,
+    "draws": 3847,
+    "seen": 2,
+    "picks": {
+     "0": 1990,
+     "1": 1857
+    },
+    "model": {
+     "0": 0.5,
+     "1": 0.5
+    }
+   },
+   {
+    "operand": "6D21",
+    "alternatives": 2,
+    "draws": 1792,
+    "seen": 2,
+    "picks": {
+     "0": 925,
+     "1": 867
+    },
+    "model": {
+     "0": 0.5,
+     "1": 0.5
+    }
+   },
+   {
+    "operand": "6F84",
+    "alternatives": 2,
+    "draws": 37,
+    "seen": 2,
+    "picks": {
+     "0": 17,
+     "1": 20
+    },
+    "model": {
+     "0": 0.5,
+     "1": 0.5
+    }
+   }
+  ]
+ }
+}

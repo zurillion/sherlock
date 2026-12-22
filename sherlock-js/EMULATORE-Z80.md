@@ -227,8 +227,7 @@ velocità reale non è stata giudicata lì.
 ## Prossimi passi
 
 1. Provare un TAP salvato qui in un altro emulatore o su hardware.
-2. Usare il ponte JS come oracolo veloce: molte partite con seed e comandi
-   variati, per misurare la distribuzione del byte mescolato da `$D2AD`.
+2. Fatto: le statistiche del generatore sono in `STATISTICHE-GENERATORE.md`.
 3. Generatore sostitutivo nel motore autonomo (strada C). Il criterio è la
    **copertura dei comportamenti**: ogni risposta possibile a ogni comando
    in ogni situazione deve poter uscire anche nel motore ricostruito, e
