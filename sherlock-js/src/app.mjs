@@ -9,7 +9,7 @@ const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)thr
 // original program in its own emulator, from outside src/). The two engines
 // never share or convert a game; this bundle itself holds no CPU or binary.
 const EXTERNAL=globalThis.sherlockEngine??null,ORIGINAL=Boolean(EXTERNAL),originalStatus=EXTERNAL?.status??null;
-const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1});
+const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1,random_model:'substitute'});
 const ENGINE_NAME=ORIGINAL?'originale Z80':'JavaScript';
 const gameHistory=()=>ORIGINAL?session.history:session.game.history;
 if(ORIGINAL){
@@ -87,7 +87,7 @@ function updateGameStatus(s){
  const text=gameStatus(s);
  $('game-status').textContent=text;$('game-status').hidden=!text;
 }
-function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
+function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
  for(const [id,node] of nodes){node.classList.toggle('current',id===s.room);node.classList.toggle('visited',s.visited.includes(id));node.setAttribute('aria-pressed',String(id===s.room));}
  for(const [edge,node] of edgeEls)node.classList.toggle('near',edge.source===s.room||edge.reverse?.source===s.room);
  updateCharacters(s);updateTrains(s);
@@ -279,7 +279,7 @@ $('reset').onclick=async()=>{
  try{
   // Let an already submitted action finish before replacing its session.
   await Promise.allSettled([...pendingRequests]);
-  const r=await engineRequest('reset',{start_mode:$('start-mode').value,seed:Number($('seed').value),native_graphics:$('native-graphics').checked});if(epoch!==operationEpoch)return;
+  const r=await engineRequest('reset',{random_model:$('random-model')?.value,start_mode:$('start-mode').value,seed:Number($('seed').value),native_graphics:$('native-graphics').checked});if(epoch!==operationEpoch)return;
   update(r.state);centerRoom(r.state.room);restarting=false;setBusy(true);
   await showMessages(r.messages);
  }catch(error){if(epoch===operationEpoch)append('error',error.message);}

@@ -38,3 +38,18 @@ export class OriginalRandom {
  }
  dump(){return {seed:this.seed,cursor:this.cursor};}
 }
+
+// Substitute source. The original mixes its previous byte with two bytes of
+// live memory; measured on 7.7 million draws, the byte it obtains is uniform
+// and never equal to the previous one. Here that byte comes from a small
+// generator owned by the game, and the rest of D2AD's arithmetic is kept:
+// halve while above min(2*width,255), then subtract the width.
+export const substituteStream=seed=>{let x=(Math.imul(seed+1,0x9E3779B1)^0x5348524C)>>>0;for(let i=0;i<4;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;}return x||1;};
+export function substituteDraw(state,width){
+ if(!byte(width)||!byte(state.seed)||!Number.isInteger(state.stream)||state.stream<1||state.stream>0xFFFFFFFF)throw Error('Invalid random state');
+ let x=state.stream,mixed;
+ do{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;mixed=x>>>24;}while(mixed===state.seed);
+ state.stream=x;state.seed=mixed;
+ const ceiling=Math.min(width*2,255);let result=mixed;while(result>ceiling)result>>>=1;
+ const signed=(result-width)&255;return Math.abs(signed>=128?signed-256:signed);
+}

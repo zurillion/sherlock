@@ -55,13 +55,14 @@ export class NpcRuntime {
   vm.restore(state.program);const primitives=new NpcPrimitives(this.w),runtime={vm,records,primitives};this.active=runtime;
   try{return operation(runtime);}finally{state.program=vm.dump();state.records=records.dump();this.active=null;}
  }
- initialize(seed=1,nativeGraphics=false){
+ initialize(seed=1,nativeGraphics=false,randomModel='exact'){
+  if(!['exact','substitute'].includes(randomModel))throw Error('Modello casuale sconosciuto.');
   if(!Number.isInteger(seed)||seed<0||seed>255)throw Error('Il seed deve essere un intero da 0 a 255.');
   const g=this.game,w=this.w,vm=new NpcProgram(g.data.npcPrograms,w.scheduler),records=new RecordLists();
   w.npcs={version:1,profile:'world-v5',clarificationOffset:0,program:null,records:records.dump(),pending:{},foreignContexts:{},playerRootSaved:[255,255,255],information:{he:Array(6).fill(0),it:Array(6).fill(0),addressee:[0x71,9,0,0,0,0]},burningNoteTicks:15,flags:{strakerMet:false,lestradeMet:false,brownClueFound:false,jonesClueFound:false,burningNoteFound:false},encounters:{2:[0,0,0],3:[30,0,0],4:[0,0],11:[0,0,0],12:[0,0,0]},literal:0};
   const watsonSelection=this.game.data.informationRules.initialWatsonSelection;if(watsonSelection)w.npcs.information.watsonSelection=clone(watsonSelection);
   for(const root of g.data.npcPrograms.actors){vm.start(root.id,root.entry);const a=w.scheduler.actor(root.id);a.enabled=true;a.program='domain';a.due=0;a.behavior=null;}
-  w.npcs.program=vm.dump();w.random={version:1,profile:'world-v5',seed,cursor:0,draws:0,trace:[]};g.configureRandom();
+  w.npcs.program=vm.dump();w.random={version:1,profile:'world-v5',seed,cursor:0,draws:0,trace:[],...(randomModel==='substitute'?g.runtimeRandom.constructor.substituteState(seed):{})};g.configureRandom();
   w.npcs.facts=clone(this.worldSource.layout.facts);
   w.npcs.information.verification={recognized:0,unproven:0,lastFact:0};
   w.npcs.information.resolution={cursors:[0,0],verb:0,triple:[0,0,0]};w.npcs.lexicalMatch=[0,0];w.npcs.parserCount=g.data.randomInputs.bootOptions.initialParserCount??null;w.npcs.parserAll=g.data.randomInputs.bootOptions.initialParserAll??null;w.npcs.editorTokenFlag=g.data.randomInputs.bootOptions.initialEditorTokenFlag??null;
@@ -578,7 +579,7 @@ export class NpcRuntime {
    case 'npc.revealJones':if(second!==67){result=yes();break;}if(!w.perceived(67,actor))throw new UnsupportedFeature('TELL di Tricia senza i vestiti visibili: il rifiuto originale non ritorna al prompt (A9B0)');this.active.identityChange=95;this.state.facts.find(f=>f.start===0x9981).terms[5]|=0x200;result=yes();break;
    case 'npc.tellBody':{const proper=Boolean(w.entity(first).noun&32768);if(!proper)g.sourceDisplay.invalidateScratch(0x5D10);this.print('6830',actor,{object:first,actorNameFrame:0x5D16,...(proper?{objectNameFrame:0x5D20}:{}),textArguments:[g.dialogue.topic(actor,second)]},messages);result=yes(1);break;}
    case 'counter.create':{
-    const p=records.prepend('counters',[actor,0]);const random=second===255?0:g.runtimeRandom.absolute(second,{actor,mixOffset:5,purpose:'private-counter'});records.arena.putByte(p+1,(first+random)&255);result=yes();break;
+    const p=records.prepend('counters',[actor,0]);const random=second===255?0:g.runtimeRandom.absolute(second,{actor,mixOffset:5,purpose:'private-counter',instruction:context.operation?.source});records.arena.putByte(p+1,(first+random)&255);result=yes();break;
    }
    case 'counter.decrement':if(!counter)return no();{const n=(records.arena.byte(counter+1)-1)&255;records.arena.putByte(counter+1,n);if(!n){records.remove('counters',counter);return no();}result=yes();break;}
    case 'counter.delete':if(!counter)return no();records.remove('counters',counter);result=yes();break;
@@ -586,7 +587,7 @@ export class NpcRuntime {
    case 'unimplemented.F198':
     if(context.operation&&!context.request&&!context.isolated&&!context.local)g.sourceDisplay.probabilityFrame(first,this.ruleResults.values[0],context.probabilityCallerB);
     else g.sourceDisplay.invalidateScratch(0x5D60,0x5D69);
-    result=first>=g.runtimeRandom.percent({actor,mixOffset:5,purpose:'probability-predicate',operands:[255,first,second]})?yes():no();break;
+    result=first>=g.runtimeRandom.percent({actor,mixOffset:5,purpose:'probability-predicate',operands:[255,first,second],instruction:context.operation?.source})?yes():no();break;
    case 'entity.relocate':result=yes(2,{observerScopeLost:this.relocate(first,second,messages,{actor,direction:w.entity(first).attributes&64?w.rooms[w.roomOf(first)].exits[0]?.direction_id:null})});break;
    case 'location.exitDirection':{const edge=w.rooms[w.roomOf(actor)].exits.find(e=>e.target===first);if(!edge||edge.direction_id>10)return no();context.saved[1]=edge.direction_id;result=yes();break;}
    case 'unimplemented.E4C9':{

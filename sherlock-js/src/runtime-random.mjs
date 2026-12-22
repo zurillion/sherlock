@@ -1,4 +1,4 @@
-import {OriginalRandom,RandomInputsUnavailable} from './random.mjs';
+import {OriginalRandom,RandomInputsUnavailable,substituteDraw,substituteStream} from './random.mjs';
 const compiled=new WeakMap();
 function constants(data){
  if(compiled.has(data))return compiled.get(data);
@@ -33,8 +33,15 @@ export class RuntimeRandom {
   throw new RandomInputsUnavailable('Ingresso casuale originale non ancora ricostruito: $'+address.toString(16).toUpperCase().padStart(4,'0')+'. Il comando non è stato applicato.',{address});
  }
  chooseIndex(count,context){return count-1-this.absolute(count-1,context);}
- absolute(width,{mixOffset,actor=3,purpose='npc',operands=null,afterReadPair=null,textReturn=null}={}){
+ absolute(width,{mixOffset,actor=3,purpose='npc',operands=null,afterReadPair=null,textReturn=null,instruction=null}={}){
   const state=this.world.random;if(!state)throw new RandomInputsUnavailable('Stato casuale originale assente in questa partita precedente: salva e usa Riavvia.');
+  if(state.model==='substitute'){
+   // No memory is read: the outcome cannot depend on a projection that is
+   // still missing, so a command is never refused for the random source.
+   const seed=state.seed,result=substituteDraw(state,width);afterReadPair?.();
+   const entry={actor,purpose,width,mixOffset,seed,cursor:0,reads:[],result,next_seed:state.seed,next_cursor:0,...(instruction?{instruction}:{})};
+   state.trace.push(entry);if(state.trace.length>256)state.trace.shift();state.draws++;this.observer?.(entry,operands);return result;
+  }
   const generator=new OriginalRandom(state),reads=[];
   const readInput=address=>{
    if(textReturn){
@@ -51,9 +58,12 @@ export class RuntimeRandom {
   state.trace.push({actor,purpose,width,mixOffset,seed:state.seed,cursor:state.cursor,reads,result,next_seed:generator.seed,next_cursor:generator.cursor});
   if(state.trace.length>256)state.trace.shift();state.seed=generator.seed;state.cursor=generator.cursor;state.draws++;return result;
  }
+ static substituteState(seed){return {model:'substitute',stream:substituteStream(seed)};}
  percent(context){return this.absolute(99,context)+1;}
  static validate(state){
   if(state===null||state===undefined)return;
+  if(state.model!==undefined&&(state.model!=='substitute'||state.profile!=='world-v5'||!Number.isInteger(state.stream)||state.stream<1||state.stream>0xFFFFFFFF))throw Error('Stato casuale JS non valido.');
+  if(state.model===undefined&&state.stream!==undefined)throw Error('Stato casuale JS non valido.');
   if(state.version!==1||!['historical-prompt-watson-v4','world-v5'].includes(state.profile)||!Number.isInteger(state.seed)||state.seed<0||state.seed>255||!Number.isInteger(state.cursor)||state.cursor<0||state.cursor>65535||!Number.isSafeInteger(state.draws)||state.draws<0||!Array.isArray(state.trace)||state.trace.length>256)throw Error('Stato casuale JS non valido.');
  }
 }

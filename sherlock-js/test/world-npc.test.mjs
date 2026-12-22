@@ -47,7 +47,7 @@ test('World save/load retains both cabs, foreign contexts and future choices',as
  for(const command of ['WAIT','WAIT','WAIT','GET OUT OF CAB','PAY 1/- TO CABBIE','WAIT']){assert.deepEqual(a.request('command',{command}),b.request('command',{command}));assert.deepEqual(a.game.dump(),b.game.dump());}
 });
 test('The page enables the reconstructed NPC host and resets old sessions explicitly',async()=>{
- const app=await readFile(new URL('../src/app.mjs',import.meta.url),'utf8');assert(app.includes("new ClientSession(bundle,{npc_profile:'world-v5',seed:1})"));
+ const app=await readFile(new URL('../src/app.mjs',import.meta.url),'utf8');assert(app.includes("new ClientSession(bundle,{npc_profile:'world-v5',seed:1,random_model:'substitute'})"));
  const s=new ClientSession(data),out=s.request('reset',{seed:42});assert.equal(out.state.npc_profile,'world-v5');assert.equal(out.state.seed,42);assert.equal(out.state.scheduler.active.length,24);assert.match(engineStatus(out.state),/NPC v5/);assert.equal(out.state.fidelity.full_game_equivalence,false);
 });
 test('The original first-prompt clock keeps its paid LOOK deadline',()=>{

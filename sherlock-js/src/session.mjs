@@ -15,7 +15,7 @@ function rawPackets(text,buffer){
  const events=[];for(const c of text.replace(/\r\n?/g,'\n')){if([' ','\n','"'].includes(c)){events.push({op:'word',text:buffer.word,delimiter:c==='\n'?'\r':c,formatted:true});buffer.word='';}else if(c==='\b')buffer.word=buffer.word.slice(0,-1);else buffer.word+=c;}return events;
 }
 export class ClientSession {
- constructor(data,options={}){this.data=data;this.game=new Game(data,options);this.job=null;this.serial=0;}
+ constructor(data,options={}){this.data=data;this.randomModel=options.random_model??'exact';this.game=new Game(data,options);this.job=null;this.serial=0;}
  continueWait(interrupt){
   const job=this.job,g=this.game,wait=g.pendingWait,checkpoint=g.world.dump(),count=wait.messages.length,actionCount=wait.actions.length,paid=wait.paid;
   let result;
@@ -60,7 +60,7 @@ export class ClientSession {
   if(operation==='printer')return {svg:paperSvg(this.game.world.display?.printerPaper||[])};
   if(operation==='data')return this.publicData();
   if(operation==='state')return this.state();
-  if(operation==='reset'){this.game=new Game(this.data,{start_mode:body.start_mode,npc_profile:'world-v5',seed:body.seed??1,native_graphics:body.native_graphics??false});this.job=null;return {state:this.state(),messages:[{kind:'narrative',text:this.game.opening,screen_events:packets(this.game.opening,{leading:true})}]};}
+  if(operation==='reset'){this.game=new Game(this.data,{start_mode:body.start_mode,npc_profile:'world-v5',seed:body.seed??1,native_graphics:body.native_graphics??false,random_model:body.random_model??this.randomModel});this.job=null;return {state:this.state(),messages:[{kind:'narrative',text:this.game.opening,screen_events:packets(this.game.opening,{leading:true})}]};}
   if(operation==='teleport'){const out=this.game.teleport(body.room);return {state:this.state(),messages:this.messages(out.messages)};}
   if(operation==='save'){if(this.job)throw Error('Completa il comando prima di salvare.');return seal(this.game.dump(),body.presentation??null).then(save=>({save}));}
   if(operation==='load'){if(this.job)throw Error('Completa il comando prima di caricare.');return verify(body.save).then(document=>{const loaded=Game.load(this.data,document);this.game=loaded;return {state:this.state(),presentation:document.presentation??null,messages:[]};});}
@@ -103,6 +103,7 @@ export class ClientSession {
 }
 
 export function engineStatus(state){
+ if(state.npc_profile==='world-v5'&&state.random_model==='substitute')return 'Partite separate. NPC v5 con generatore casuale sostitutivo: stesse probabilità dell’originale, nessun comando rifiutato per il caso. Ricostruzione ancora parziale.';
  if(state.npc_profile==='world-v5')return 'Partite separate. NPC v5: programmi condivisi attivi, cab con viaggio e pagamento, Lestrade in movimento. Ricostruzione ancora parziale.';
  if(state.random_state)return 'Partite separate. Sessione Watson v4 precedente: salva se vuoi conservarla, poi premi Riavvia per attivare NPC v5.';
  return state.random_state

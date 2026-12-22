@@ -86,10 +86,41 @@ complete, 3 test di Watson su 3. Resta la durata di Basil a `$EEAA`
 (18 valori su 21). Atlante: nuovo `$9FD9–$9FDA`, puntatore
 dell’istruzione di programma; nessun intervallo esistente cambiato.
 [Emulatore Z80](EMULATORE-Z80.md).
-La seconda è un generatore sostitutivo, statisticamente equivalente, nel
-motore autonomo, giudicato sulla copertura dei comportamenti.
+La seconda è fatta: il **generatore sostitutivo** nel motore autonomo
+(`GENERATORE-SOSTITUTIVO.md`, 22 dicembre 2026). Tiene l’aritmetica di
+`$D2AD` e prende il byte da un generatore proprio, senza leggere memoria.
+È il predefinito della pagina (menu «Caso»); nel codice il predefinito
+resta `'exact'`. Su 2.112 partite e 1,98 milioni di estrazioni nessun
+comando è rifiutato; le decisioni raggiunte sono le stesse
+dell’originale: 17 regole a probabilità su 17 con entrambi gli esiti e le
+stesse soglie, 11 durate su 12 complete, 5 scelte di testo su 5, 3 test di
+Watson su 3. Nelle serie senza finale anticipato le estrazioni per
+partita coincidono entro il 6%, ed entro il 2% dove la partita ne conta
+più di cento.
 
 ## Lavoro ancora aperto
+
+**Questioni aperte del generatore** (segnate il 22 dicembre 2026):
+
+- **Durata di Basil a `$EEAA`** (55 + 0…20): nell’originale sono usciti
+  18 valori su 21 in 393 estrazioni; mancano 13, 15 e 19. Non è dimostrato
+  che l’originale non possa darli. Le varianti del percorso di vittoria
+  non raggiungono l’istruzione: servono altre partite che la tocchino.
+- **Soglie indirette di `$EDE1` e `$EDF0`** (giardiniere e cuoca, operando
+  252): viste 20, 40, 60 e 20, 30, 80. Non è dimostrato che siano tutte:
+  va letta la tabella da cui il programma le prende.
+- **Copertura per decisione, non per situazione.** Ogni decisione ha dato
+  tutti i suoi esiti in almeno una situazione, non in ogni stato del mondo.
+- **Dipendenza tra `$E686` e `$E695`**: due estrazioni di fila decidono
+  insieme il ricordo spontaneo; l’effetto non è misurato.
+- **Quota dei finali nelle serie di Brown**: il motore autonomo con il
+  generatore sostitutivo chiude 71 partite su 96 al comando 120,
+  l’originale 75 su 128. Le partite dell’originale non sono indipendenti,
+  quindi la quota vera non è nota: va trovata la decisione che separa le
+  due strade.
+- **Velocità del motore autonomo**: circa 10 ms per estrazione; le serie
+  lunghe sono state misurate con 32 semi invece di 128.
+- **TAP** mai provato su un altro emulatore o su hardware vero.
 
 1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del
    seed 137 senza grafica coincide fino alla fine, senza finale.

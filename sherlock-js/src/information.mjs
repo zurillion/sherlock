@@ -69,12 +69,12 @@ export class Information {
    if(!triple)continue;
    const fact=this.atoms().find(f=>this.triplesEqual(f,triple));
    if(fact&&(fact.flags&32)){mode=2;last=triple;}
-   else if(this.host.game.runtimeRandom.percent({actor:3,mixOffset:2,purpose:'watson-information-acceptance'})<(fact?50:70)){mode=fact?3:4;last=triple;}
+   else if(this.host.game.runtimeRandom.percent({actor:3,mixOffset:2,purpose:'watson-information-acceptance',instruction:fact?'BA92':'BA9D'})<(fact?50:70)){mode=fact?3:4;last=triple;}
    if(last)break; // BA7F reaches the response directly; later nodes are discarded.
   }
   const duplicate=last?this.remembered().find(t=>this.triplesEqual(t,last)):null;
   if(last){working.mode=mode;working.recording=1;working.triple=[last.subject,last.predicate,last.object];this.remember(last);}
-  if(mode&&this.host.game.runtimeRandom.percent({actor:3,mixOffset:duplicate?.pointer??0xBA65,purpose:'watson-information-response'})>=25){
+  if(mode&&this.host.game.runtimeRandom.percent({actor:3,mixOffset:duplicate?.pointer??0xBA65,purpose:'watson-information-response',instruction:'BB1D'})>=25){
    const a=this.remembered().find(t=>(t.subject===last.subject&&t.object!==last.object)||(t.object===last.subject&&t.subject!==last.object)||(t.object===last.object&&t.subject!==last.subject)||(t.subject===last.object&&t.object!==last.subject));
    if(a){const common=[a.subject,a.object].find(id=>id===last.subject||id===last.object),other=[a.subject,a.object].find(id=>id!==common),requested=last.subject===common?last.object:last.subject;this.print('6F62',3,messages,{nameArguments:[other,requested]});return;}
   }

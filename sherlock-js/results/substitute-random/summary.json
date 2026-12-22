@@ -1,0 +1,1110 @@
+{
+ "format": "sherlock-substitute-coverage-v1",
+ "model": "substitute",
+ "games": 2112,
+ "commands_done": 152788,
+ "draws": 1975407,
+ "original_games_on_these_corpora": 2176,
+ "refused": {
+  "games": 0,
+  "list": []
+ },
+ "crashed": {
+  "games": 0,
+  "list": []
+ },
+ "corpora": {
+  "results/fact-boundary/after-basil-inputs.txt": {
+   "games": 128,
+   "commands_done": 16512,
+   "draws": 82981,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 83021,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/fact-boundary/user-natural-inputs.txt": {
+   "games": 128,
+   "commands_done": 14720,
+   "draws": 81278,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 81150,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/natural-loss/meet-straker-inputs.txt": {
+   "games": 128,
+   "commands_done": 6528,
+   "draws": 316029,
+   "endings": {
+    "ended": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 315312,
+   "original_endings": {
+    "9E74": 128
+   }
+  },
+  "results/objects/inputs.txt": {
+   "games": 128,
+   "commands_done": 3328,
+   "draws": 6244,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 5999,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/other-endings/restricted-basil-inputs.txt": {
+   "games": 128,
+   "commands_done": 8832,
+   "draws": 60153,
+   "endings": {
+    "ended": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 59973,
+   "original_endings": {
+    "9E74": 128
+   }
+  },
+  "results/other-endings/safe-absent-inputs.txt": {
+   "games": 128,
+   "commands_done": 7296,
+   "draws": 54100,
+   "endings": {
+    "ended": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 53981,
+   "original_endings": {
+    "9E74": 128
+   }
+  },
+  "results/random-statistics/greetings.txt": {
+   "games": 128,
+   "commands_done": 8448,
+   "draws": 36599,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 36615,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/random-statistics/statements.txt": {
+   "games": 128,
+   "commands_done": 9984,
+   "draws": 55709,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 56543,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/random-statistics/watson-hypothesis.txt": {
+   "games": 128,
+   "commands_done": 6400,
+   "draws": 41195,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 40988,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/random-statistics/watson-reading-away.txt": {
+   "games": 128,
+   "commands_done": 8192,
+   "draws": 102235,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 102452,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/random-statistics/watson-reading-present.txt": {
+   "games": 128,
+   "commands_done": 7680,
+   "draws": 100728,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 100777,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/seed-and-saves/brown-prolonged-route.txt": {
+   "games": 96,
+   "commands_done": 13570,
+   "draws": 408093,
+   "endings": {
+    "ended": 71,
+    "none": 25
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 659824,
+   "original_endings": {
+    "9E74": 75,
+    "none": 53
+   }
+  },
+  "results/seed-and-saves/brown-thursday-route.txt": {
+   "games": 32,
+   "commands_done": 4435,
+   "draws": 142394,
+   "endings": {
+    "ended": 25,
+    "none": 7
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 771410,
+   "original_endings": {
+    "9E74": 75,
+    "none": 53
+   }
+  },
+  "results/seed-and-saves/watson-cab-route.txt": {
+   "games": 128,
+   "commands_done": 2944,
+   "draws": 22586,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 22320,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/special-objects/clues-inputs.txt": {
+   "games": 128,
+   "commands_done": 3840,
+   "draws": 5314,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 5028,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/special-objects/disguises-inputs.txt": {
+   "games": 128,
+   "commands_done": 2944,
+   "draws": 8953,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 8761,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/victory-route/monday-corpse-to-cab.txt": {
+   "games": 128,
+   "commands_done": 13056,
+   "draws": 116320,
+   "endings": {
+    "none": 128
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 116124,
+   "original_endings": {
+    "none": 128
+   }
+  },
+  "results/victory-route/through-leatherhead-train.txt": {
+   "games": 32,
+   "commands_done": 5286,
+   "draws": 111542,
+   "endings": {
+    "ended": 11,
+    "none": 21
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 461230,
+   "original_endings": {
+    "none": 96,
+    "9E74": 32
+   }
+  },
+  "results/victory-route/victoria-full-route.txt": {
+   "games": 32,
+   "commands_done": 8793,
+   "draws": 222954,
+   "endings": {
+    "ended": 29,
+    "none": 3
+   },
+   "refused": 0,
+   "crashed": 0,
+   "original_games": 128,
+   "original_draws": 958055,
+   "original_endings": {
+    "9E74": 108,
+    "none": 20
+   }
+  }
+ },
+ "rules": {
+  "probability": [
+   {
+    "instruction": "E9A7",
+    "operand": 10,
+    "draws": 286,
+    "passed": 52,
+    "failed": 234,
+    "passed_share": 0.1818,
+    "original_draws": 4457,
+    "original_passed_share": 0.1766,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     2
+    ],
+    "original_actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9B5",
+    "operand": 10,
+    "draws": 234,
+    "passed": 34,
+    "failed": 200,
+    "passed_share": 0.1453,
+    "original_draws": 3670,
+    "original_passed_share": 0.1305,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     2
+    ],
+    "original_actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9C3",
+    "operand": 10,
+    "draws": 200,
+    "passed": 22,
+    "failed": 178,
+    "passed_share": 0.11,
+    "original_draws": 3191,
+    "original_passed_share": 0.1363,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     2
+    ],
+    "original_actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "E9CF",
+    "operand": 10,
+    "draws": 178,
+    "passed": 24,
+    "failed": 154,
+    "passed_share": 0.1348,
+    "original_draws": 2756,
+    "original_passed_share": 0.1154,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     2
+    ],
+    "original_actors": [
+     2
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED4F",
+    "operand": 50,
+    "draws": 3632,
+    "passed": 2188,
+    "failed": 1444,
+    "passed_share": 0.6024,
+    "original_draws": 17369,
+    "original_passed_share": 0.63,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     8
+    ],
+    "original_actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED6A",
+    "operand": 33,
+    "draws": 9612,
+    "passed": 4489,
+    "failed": 5123,
+    "passed_share": 0.467,
+    "original_draws": 52409,
+    "original_passed_share": 0.4883,
+    "thresholds": [
+     33
+    ],
+    "original_thresholds": [
+     33
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     8
+    ],
+    "original_actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "ED71",
+    "operand": 50,
+    "draws": 5123,
+    "passed": 3193,
+    "failed": 1930,
+    "passed_share": 0.6233,
+    "original_draws": 26820,
+    "original_passed_share": 0.6289,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     8
+    ],
+    "original_actors": [
+     8
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDE1",
+    "operand": 252,
+    "draws": 154366,
+    "passed": 82064,
+    "failed": 72302,
+    "passed_share": 0.5316,
+    "original_draws": 844262,
+    "original_passed_share": 0.5361,
+    "thresholds": [
+     20,
+     40,
+     60
+    ],
+    "original_thresholds": [
+     20,
+     40,
+     60
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     8,
+     9
+    ],
+    "original_actors": [
+     8,
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDF0",
+    "operand": 252,
+    "draws": 64430,
+    "passed": 34228,
+    "failed": 30202,
+    "passed_share": 0.5312,
+    "original_draws": 357469,
+    "original_passed_share": 0.5375,
+    "thresholds": [
+     20,
+     30,
+     80
+    ],
+    "original_thresholds": [
+     20,
+     30,
+     80
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     8,
+     9
+    ],
+    "original_actors": [
+     8,
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EDFC",
+    "operand": 50,
+    "draws": 58070,
+    "passed": 35421,
+    "failed": 22649,
+    "passed_share": 0.61,
+    "original_draws": 330851,
+    "original_passed_share": 0.6152,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     9
+    ],
+    "original_actors": [
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "EE03",
+    "operand": 50,
+    "draws": 35421,
+    "passed": 21502,
+    "failed": 13919,
+    "passed_share": 0.607,
+    "original_draws": 203550,
+    "original_passed_share": 0.6084,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     9
+    ],
+    "original_actors": [
+     9
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F01C",
+    "operand": 10,
+    "draws": 413440,
+    "passed": 61149,
+    "failed": 352291,
+    "passed_share": 0.1479,
+    "original_draws": 1141504,
+    "original_passed_share": 0.1486,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     5
+    ],
+    "original_actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F02A",
+    "operand": 10,
+    "draws": 891,
+    "passed": 132,
+    "failed": 759,
+    "passed_share": 0.1481,
+    "original_draws": 3127,
+    "original_passed_share": 0.1557,
+    "thresholds": [
+     10
+    ],
+    "original_thresholds": [
+     10
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     5
+    ],
+    "original_actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F034",
+    "operand": 50,
+    "draws": 891,
+    "passed": 530,
+    "failed": 361,
+    "passed_share": 0.5948,
+    "original_draws": 3127,
+    "original_passed_share": 0.6319,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     5
+    ],
+    "original_actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F03B",
+    "operand": 50,
+    "draws": 530,
+    "passed": 320,
+    "failed": 210,
+    "passed_share": 0.6038,
+    "original_draws": 1976,
+    "original_passed_share": 0.6478,
+    "thresholds": [
+     50
+    ],
+    "original_thresholds": [
+     50
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     5
+    ],
+    "original_actors": [
+     5
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F0AA",
+    "operand": 20,
+    "draws": 1026,
+    "passed": 320,
+    "failed": 706,
+    "passed_share": 0.3119,
+    "original_draws": 4090,
+    "original_passed_share": 0.313,
+    "thresholds": [
+     20
+    ],
+    "original_thresholds": [
+     20
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     7
+    ],
+    "original_actors": [
+     7
+    ],
+    "covered": true
+   },
+   {
+    "instruction": "F0EE",
+    "operand": 20,
+    "draws": 1021,
+    "passed": 320,
+    "failed": 701,
+    "passed_share": 0.3134,
+    "original_draws": 3989,
+    "original_passed_share": 0.3209,
+    "thresholds": [
+     20
+    ],
+    "original_thresholds": [
+     20
+    ],
+    "thresholds_missing": [],
+    "thresholds_new": [],
+    "actors": [
+     7
+    ],
+    "original_actors": [
+     7
+    ],
+    "covered": true
+   }
+  ],
+  "durations": [
+   {
+    "instruction": "E456",
+    "base": 10,
+    "width": 0,
+    "draws": 46518,
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     2,
+     3,
+     4,
+     7,
+     95
+    ],
+    "original_actors": [
+     2,
+     3,
+     4,
+     7,
+     95
+    ],
+    "drawn": false,
+    "covered": true
+   },
+   {
+    "instruction": "E732",
+    "base": 13,
+    "width": 4,
+    "draws": 2112,
+    "values_possible": 5,
+    "values_seen": 5,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     3
+    ],
+    "original_actors": [
+     3
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "E745",
+    "base": 15,
+    "width": 10,
+    "draws": 1754,
+    "values_possible": 11,
+    "values_seen": 11,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     3
+    ],
+    "original_actors": [
+     3
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "E751",
+    "base": 15,
+    "width": 10,
+    "draws": 128,
+    "values_possible": 11,
+    "values_seen": 11,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     3
+    ],
+    "original_actors": [
+     3
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "EEAA",
+    "base": 55,
+    "width": 20,
+    "draws": 53,
+    "values_possible": 21,
+    "values_seen": 18,
+    "missing": [
+     15,
+     16,
+     20
+    ],
+    "original_missing": [
+     13,
+     15,
+     19
+    ],
+    "new_against_original": [
+     13,
+     19
+    ],
+    "actors": [
+     6
+    ],
+    "original_actors": [
+     6
+    ],
+    "drawn": true,
+    "covered": false
+   },
+   {
+    "instruction": "EF34",
+    "base": 16,
+    "width": 0,
+    "draws": 53,
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     6
+    ],
+    "original_actors": [
+     6
+    ],
+    "drawn": false,
+    "covered": true
+   },
+   {
+    "instruction": "F004",
+    "base": 16,
+    "width": 0,
+    "draws": 53,
+    "values_possible": 1,
+    "values_seen": 1,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     104
+    ],
+    "original_actors": [
+     104
+    ],
+    "drawn": false,
+    "covered": true
+   },
+   {
+    "instruction": "F080",
+    "base": 20,
+    "width": 5,
+    "draws": 448,
+    "values_possible": 6,
+    "values_seen": 6,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     7
+    ],
+    "original_actors": [
+     7
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "F2BA",
+    "base": 4,
+    "width": 4,
+    "draws": 5335,
+    "values_possible": 5,
+    "values_seen": 5,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     31,
+     34
+    ],
+    "original_actors": [
+     31,
+     34
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "F2D3",
+    "base": 5,
+    "width": 3,
+    "draws": 5163,
+    "values_possible": 4,
+    "values_seen": 4,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     31,
+     34
+    ],
+    "original_actors": [
+     31,
+     34
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "F2FF",
+    "base": 5,
+    "width": 2,
+    "draws": 4754,
+    "values_possible": 3,
+    "values_seen": 3,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     31,
+     34
+    ],
+    "original_actors": [
+     31,
+     34
+    ],
+    "drawn": true,
+    "covered": true
+   },
+   {
+    "instruction": "F334",
+    "base": 5,
+    "width": 2,
+    "draws": 511,
+    "values_possible": 3,
+    "values_seen": 3,
+    "missing": [],
+    "original_missing": [],
+    "new_against_original": [],
+    "actors": [
+     31,
+     34
+    ],
+    "original_actors": [
+     31,
+     34
+    ],
+    "drawn": true,
+    "covered": true
+   }
+  ],
+  "unlisted": [],
+  "summary": {
+   "probability": 17,
+   "probability_with_both_outcomes": 17,
+   "durations_drawn": 9,
+   "durations_with_every_value": 8,
+   "durations_fixed": 3
+  }
+ },
+ "choices": [
+  {
+   "text": "67F7",
+   "draws": 65270,
+   "picks": {
+    "0": 32662,
+    "1": 32608
+   },
+   "alternatives_seen": 2
+  },
+  {
+   "text": "6918",
+   "draws": 25794,
+   "picks": {
+    "0": 12397,
+    "1": 13397
+   },
+   "alternatives_seen": 2
+  },
+  {
+   "text": "6D20",
+   "draws": 896,
+   "picks": {
+    "0": 444,
+    "1": 452
+   },
+   "alternatives_seen": 2
+  },
+  {
+   "text": "6F54",
+   "draws": 8025,
+   "picks": {
+    "0": 3972,
+    "1": 4053
+   },
+   "alternatives_seen": 2
+  },
+  {
+   "text": "6F80",
+   "draws": 82,
+   "picks": {
+    "0": 36,
+    "1": 46
+   },
+   "alternatives_seen": 2
+  }
+ ],
+ "watson": {
+  "BA92": {
+   "draws": 5120,
+   "limit": 50,
+   "below": 3018,
+   "not_below": 2102,
+   "below_share": 0.5895,
+   "both_outcomes_seen": true
+  },
+  "BA9D": {
+   "draws": 4608,
+   "limit": 70,
+   "below": 3461,
+   "not_below": 1147,
+   "below_share": 0.7511,
+   "both_outcomes_seen": true
+  },
+  "BB1D": {
+   "draws": 9423,
+   "limit": 25,
+   "below": 3470,
+   "not_below": 5953,
+   "below_share": 0.3682,
+   "both_outcomes_seen": true
+  }
+ },
+ "turn": [
+  {
+   "site": "encounter w15",
+   "draws": 15310,
+   "values_possible": 16,
+   "values_seen": 16
+  },
+  {
+   "site": "npc-night-rest w30",
+   "draws": 1215,
+   "values_possible": 31,
+   "values_seen": 31
+  },
+  {
+   "site": "watson-information w99",
+   "draws": 1023431,
+   "values_possible": 100,
+   "values_seen": 100
+  }
+ ]
+}
