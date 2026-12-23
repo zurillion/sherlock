@@ -66,7 +66,7 @@ tutta la memoria. **Tutti e dieci sono stati raggiunti.**
 |---|---|---:|---:|
 | `$F19A` | percentuale ≤ soglia: regola dei programmi dei personaggi | 99 | 3.004.617 |
 | `$E686` | percentuale < 50: richiamo spontaneo dei ricordi | 99 | 2.936.136 |
-| `$E695` | percentuale: quale ricordo richiamare | 99 | 1.166.319 |
+| `$E695` | percentuale: solo il valore 1 richiama il primo ricordo | 99 | 1.166.319 |
 | `$A6DC` | scelta tra due alternative di testo | 1 | 277.605 |
 | `$E552` | durata: base + estrazione, nei programmi dei personaggi | 0, 2, 3, 4, 5, 10, 20 | 263.586 |
 | `$9D08` | ricarica di un contatore: 30 + estrazione | 15 | 43.562 |
@@ -336,8 +336,8 @@ Chi vuole più varietà deve variare i comandi.
 - Va tenuto il divieto di due byte uguali di fila: fa parte dell’algoritmo.
 - La dipendenza tra estrazioni consecutive non viene riprodotta. Può
   contare solo dove due estrazioni di fila decidono insieme un esito
-  (`$E686` seguita da `$E695`); va misurata prima di dichiararla
-  irrilevante.
+  (`$E686` seguita da `$E695`); misurata, non si vede
+  ([dossier](RICORDI-SPONTANEI.md)).
 - Nel motore autonomo il punto d’innesto esiste già: `src/random.mjs`
   contiene l’aritmetica e chiede i byte a un fornitore esterno.
 - L’elenco delle decisioni casuali è chiuso: 5 scelte di testo, 17 regole

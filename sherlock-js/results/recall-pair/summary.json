@@ -1,0 +1,125 @@
+{
+ "format": "sherlock-recall-pair-v1",
+ "rule": "E686 percent >= 50, then E695 percent = 1 prints the first remembered fact (6F80); any other value prints nothing",
+ "bytes": {
+  "passing_the_first": 102,
+  "picking_at_the_second": [
+   99,
+   199
+  ]
+ },
+ "model": {
+  "second_per_first": 0.39844,
+  "picked_per_second": 0.00781
+ },
+ "original_all_recorded_games": {
+  "draws": 1166319,
+  "distinct": 190918,
+  "picking_draws": 9423,
+  "picking_distinct": 1522,
+  "after_a_failing_first_byte": 0,
+  "picking_share": {
+   "draws": 0.00808,
+   "distinct": 0.00797,
+   "model": 0.00781
+  },
+  "first_bytes_that_pass": 102,
+  "first_bytes_seen_before_a_pick": 102
+ },
+ "engines": {
+  "original": {
+   "games": 384,
+   "first": 33536,
+   "second": 13727,
+   "picked": 103,
+   "printed": 57,
+   "corpora": {
+    "results/random-statistics/greetings.txt": {
+     "games": 128,
+     "first": 11520,
+     "second": 4871,
+     "picked": 45,
+     "printed": 0,
+     "first_print": null
+    },
+    "results/random-statistics/statements.txt": {
+     "games": 128,
+     "first": 13056,
+     "second": 5222,
+     "picked": 37,
+     "printed": 37,
+     "first_print": {
+      "seed": 0,
+      "command": 77,
+      "first": 73,
+      "first_byte": 171,
+      "second": 1,
+      "second_byte": 199
+     }
+    },
+    "results/random-statistics/watson-hypothesis.txt": {
+     "games": 128,
+     "first": 8960,
+     "second": 3634,
+     "picked": 21,
+     "printed": 20,
+     "first_print": {
+      "seed": 3,
+      "command": 30,
+      "first": 71,
+      "first_byte": 29,
+      "second": 1,
+      "second_byte": 99
+     }
+    }
+   },
+   "second_per_first": 0.40932,
+   "picked_per_second": 0.0075
+  },
+  "substitute": {
+   "games": 384,
+   "first": 33536,
+   "second": 13210,
+   "picked": 118,
+   "printed": 82,
+   "corpora": {
+    "results/random-statistics/greetings.txt": {
+     "games": 128,
+     "first": 11520,
+     "second": 4548,
+     "picked": 36,
+     "printed": 0,
+     "first_print": null
+    },
+    "results/random-statistics/statements.txt": {
+     "games": 128,
+     "first": 13056,
+     "second": 5128,
+     "picked": 48,
+     "printed": 48,
+     "first_print": {
+      "seed": 2,
+      "command": 49,
+      "first": 89,
+      "second": 1
+     }
+    },
+    "results/random-statistics/watson-hypothesis.txt": {
+     "games": 128,
+     "first": 8960,
+     "second": 3534,
+     "picked": 34,
+     "printed": 34,
+     "first_print": {
+      "seed": 6,
+      "command": 20,
+      "first": 73,
+      "second": 1
+     }
+    }
+   },
+   "second_per_first": 0.39391,
+   "picked_per_second": 0.00893
+  }
+ }
+}

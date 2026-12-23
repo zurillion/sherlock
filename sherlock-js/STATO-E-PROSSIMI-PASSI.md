@@ -120,8 +120,13 @@ più di cento.
   un’altra soglia. [Dossier](SOGLIE-INDIRETTE.md).
 - **Copertura per decisione, non per situazione.** Ogni decisione ha dato
   tutti i suoi esiti in almeno una situazione, non in ogni stato del mondo.
-- **Dipendenza tra `$E686` e `$E695`**: due estrazioni di fila decidono
-  insieme il ricordo spontaneo; l’effetto non è misurato.
+- **Dipendenza tra `$E686` e `$E695`**: **chiusa il 24 dicembre 2026.**
+  Le due estrazioni decidono un solo esito: Watson richiama il primo
+  ricordo quando la prima percentuale è almeno 50 e la seconda vale 1.
+  Nell’originale la seconda vale 1 nello 0,80% dei casi distinti (modello
+  0,78%) e dopo tutti i 102 byte che fanno passare la prima; i due motori
+  stampano il richiamo con la stessa regola (57 e 82 volte su 384 partite).
+  [Dossier](RICORDI-SPONTANEI.md).
 - **Finali nelle serie di Brown: chiuso il 23 dicembre 2026.** Il bivio
   è una sola estrazione, la prima di `$F0AA` (soglia 20) nel programma
   notturno del maggiore: vale in 128 partite su 128 per ciascun motore.

@@ -197,8 +197,8 @@ trovata: è la stessa nei due motori ([Il bivio nella serie di Brown](BIVIO-BROW
   misura mirata li ha trovati tutti ([La durata di Basil](DURATA-BASIL.md)).
 - **Dipendenza tra estrazioni consecutive.** L’originale mostra una debole
   dipendenza tra un byte e il successivo; il generatore sostitutivo no.
-  Conta solo per il ricordo spontaneo (`$E686` seguita da `$E695`) e non è
-  misurata.
+  Poteva contare solo per il ricordo spontaneo (`$E686` seguita da
+  `$E695`): misurata, non si vede ([dossier](RICORDI-SPONTANEI.md)).
 - **Copertura per decisione, non per situazione.** Come per l’originale:
   ogni decisione ha dato i suoi esiti in almeno una situazione.
 
