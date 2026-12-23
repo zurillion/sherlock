@@ -113,9 +113,11 @@ più di cento.
   casi distinti (minimo 8, una durata di Watson) e sui casi le differenze
   dal modello scendono. Seed e grafica non producono casi nuovi, i comandi
   spostati sì. [Riconteggio](STATISTICHE-GENERATORE.md).
-- **Soglie indirette di `$EDE1` e `$EDF0`** (giardiniere e cuoca, operando
-  252): viste 20, 40, 60 e 20, 30, 80. Non è dimostrato che siano tutte:
-  va letta la tabella da cui il programma le prende.
+- **Soglie indirette di `$EDE1` e `$EDF0`**: **chiusa il 23 dicembre
+  2026.** L’operando 252 è il secondo argomento dell’istruzione che chiama
+  la sottoregola; le chiamate sono 30 e danno solo 20, 40, 60 e 20, 30, 80.
+  Su 256 partite dell’originale tutte e 30 sono state raggiunte, mai con
+  un’altra soglia. [Dossier](SOGLIE-INDIRETTE.md).
 - **Copertura per decisione, non per situazione.** Ogni decisione ha dato
   tutti i suoi esiti in almeno una situazione, non in ogni stato del mondo.
 - **Dipendenza tra `$E686` e `$E695`**: due estrazioni di fila decidono

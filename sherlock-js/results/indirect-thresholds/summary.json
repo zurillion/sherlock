@@ -1,0 +1,394 @@
+{
+ "format": "sherlock-indirect-thresholds-v1",
+ "games": 256,
+ "draws": 384331,
+ "corpora": {
+  "results/seed-and-saves/brown-thursday-route.txt": {
+   "games": 128,
+   "draws": 161534
+  },
+  "results/victory-route/victoria-full-route.txt": {
+   "games": 128,
+   "draws": 222797
+  }
+ },
+ "thresholds_possible": {
+  "EDE1": [
+   20,
+   40,
+   60
+  ],
+  "EDF0": [
+   20,
+   30,
+   80
+  ]
+ },
+ "calls": 30,
+ "calls_reached": 30,
+ "calls_never_reached": [],
+ "calls_with_another_threshold": [],
+ "draws_without_a_listed_call": {},
+ "list": [
+  {
+   "instruction": "ED56",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 9975,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED5A",
+   "test": "EDF0",
+   "threshold_in_program": 30,
+   "draws": 6411,
+   "thresholds_used": [
+    30
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED5E",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 9850,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED62",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 9163,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED66",
+   "test": "EDE1",
+   "threshold_in_program": 20,
+   "draws": 10680,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED78",
+   "test": "EDE1",
+   "threshold_in_program": 20,
+   "draws": 10063,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED7C",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 8820,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED80",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 9658,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED84",
+   "test": "EDF0",
+   "threshold_in_program": 30,
+   "draws": 5758,
+   "thresholds_used": [
+    30
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED88",
+   "test": "EDF0",
+   "threshold_in_program": 20,
+   "draws": 8377,
+   "thresholds_used": [
+    20
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED8F",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 15115,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED93",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 15174,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED97",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 15311,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED9B",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 14631,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "ED9F",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 14772,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDA3",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 15097,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDAA",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10138,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDAE",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 9943,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDB2",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 9715,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDB6",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10060,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDBA",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10163,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDBE",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10134,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDC2",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 9848,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDC6",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10114,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDCA",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10256,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDCE",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10238,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDD2",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10075,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EDD6",
+   "test": "EDE1",
+   "threshold_in_program": 40,
+   "draws": 10067,
+   "thresholds_used": [
+    40
+   ],
+   "actors": [
+    8
+   ]
+  },
+  {
+   "instruction": "EE0A",
+   "test": "EDF0",
+   "threshold_in_program": 80,
+   "draws": 46854,
+   "thresholds_used": [
+    80
+   ],
+   "actors": [
+    9
+   ]
+  },
+  {
+   "instruction": "EE16",
+   "test": "EDE1",
+   "threshold_in_program": 60,
+   "draws": 37871,
+   "thresholds_used": [
+    60
+   ],
+   "actors": [
+    9
+   ]
+  }
+ ]
+}

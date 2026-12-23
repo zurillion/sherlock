@@ -185,7 +185,7 @@ Ognuna è stata vista sia passare sia fallire.
 
 Due istruzioni hanno l’operando 252: la soglia non è scritta nel programma
 ma arriva da fuori. Si sono viste 20, 40 e 60 per la prima e 20, 30 e 80
-per la seconda; non è dimostrato che siano tutte.
+per la seconda. Sono tutte: [dossier](SOGLIE-INDIRETTE.md).
 
 ### Durate casuali dei personaggi: 11 su 12
 
@@ -317,8 +317,8 @@ Chi vuole più varietà deve variare i comandi.
    non hanno aggiunto campioni. Non è dimostrato che l’originale non possa
    darli: qui la memoria letta varia poco da una partita all’altra. La
    differenza è di minuti di attesa, non di tipo di comportamento.
-2. **Le soglie indirette** di `$EDE1` e `$EDF0`: viste sei, non provate
-   tutte.
+2. **Le soglie indirette** di `$EDE1` e `$EDF0`: chiuse, le sei viste
+   sono tutte ([dossier](SOGLIE-INDIRETTE.md)).
 3. **La copertura è delle decisioni casuali, non delle situazioni.** Ogni
    regola ha dato tutti i suoi esiti in almeno una situazione; non in
    ogni stato del mondo in cui può trovarsi.
