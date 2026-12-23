@@ -82,8 +82,8 @@ esiti che il gioco vede coincidono, entro circa un punto percentuale, con
 l’aritmetica di `$D2AD` alimentata da un byte uniforme: è il modello per
 la strada C. Copertura decisione per decisione: 5 scelte di testo su 5,
 17 regole a probabilità su 17 con entrambi gli esiti, 11 durate su 12
-complete, 3 test di Watson su 3. Resta la durata di Basil a `$EEAA`
-(18 valori su 21). Atlante: nuovo `$9FD9–$9FDA`, puntatore
+complete, 3 test di Watson su 3. La durata di Basil a `$EEAA`
+(18 valori su 21 in quella misura) è stata poi completata: [dossier](DURATA-BASIL.md). Atlante: nuovo `$9FD9–$9FDA`, puntatore
 dell’istruzione di programma; nessun intervallo esistente cambiato.
 [Emulatore Z80](EMULATORE-Z80.md).
 La seconda è fatta: il **generatore sostitutivo** nel motore autonomo
@@ -102,12 +102,10 @@ più di cento.
 
 **Questioni aperte del generatore** (segnate il 22 dicembre 2026):
 
-- **Durata di Basil a `$EEAA`** (55 + 0…20): nell’originale sono usciti
-  18 valori su 21 in 393 estrazioni; mancano 13, 15 e 19. Non è dimostrato
-  che l’originale non possa darli, ma è probabile: il motore autonomo, con
-  un byte uniforme, li ha dati tutti e 21 in 146 estrazioni. Se è così,
-  lì Basil può aspettare 68, 70 o 74 minuti che nell’originale non
-  esistono. Va letto da dove l’originale prende il byte in quel punto.
+- **Durata di Basil a `$EEAA`** (55 + 0…20): **chiusa il 23 dicembre
+  2026.** L’originale dà tutti i 21 valori, compresi 13, 15 e 19: mancavano
+  perché le 393 estrazioni della prima misura erano 78 casi ripetuti.
+  [Dossier](DURATA-BASIL.md).
 - **Soglie indirette di `$EDE1` e `$EDF0`** (giardiniere e cuoca, operando
   252): viste 20, 40, 60 e 20, 30, 80. Non è dimostrato che siano tutte:
   va letta la tabella da cui il programma le prende.

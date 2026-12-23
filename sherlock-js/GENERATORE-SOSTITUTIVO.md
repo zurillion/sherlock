@@ -192,13 +192,9 @@ trovata: è la stessa nei due motori ([Il bivio nella serie di Brown](BIVIO-BROW
 - **La sequenza non è quella dell’originale.** Stesso seme e stessi comandi
   danno una partita diversa da quella del programma del 1984. Chi vuole
   l’originale byte per byte usa il motore «Programma originale».
-- **Durata di Basil a `$EEAA`.** Nel motore autonomo sono usciti tutti
-  i 21 valori in 146 estrazioni, compresi 13, 15 e 19 che l’originale
-  non ha mai mostrato in 393. Con un byte uniforme, mancarne tre in 393
-  estrazioni è praticamente impossibile: è probabile che l’originale non
-  possa darli, e che qui Basil possa aspettare 68, 70 o 74 minuti che là
-  non esistono. Resta da dimostrare leggendo da dove l’originale prende
-  quel byte.
+- **Durata di Basil a `$EEAA`: non è una differenza.** Qui escono tutti
+  i 21 valori; nella prima misura dell’originale ne mancavano tre, ma una
+  misura mirata li ha trovati tutti ([La durata di Basil](DURATA-BASIL.md)).
 - **Dipendenza tra estrazioni consecutive.** L’originale mostra una debole
   dipendenza tra un byte e il successivo; il generatore sostitutivo no.
   Conta solo per il ricordo spontaneo (`$E686` seguita da `$E695`) e non è

@@ -1,0 +1,688 @@
+{
+ "format": "sherlock-basil-duration-v1",
+ "instruction": "EEAA",
+ "base": 55,
+ "width": 20,
+ "games": 2120,
+ "draws": 1233,
+ "distinct_draws": 401,
+ "results_matching_arithmetic": 1233,
+ "values_seen": 21,
+ "missing": [],
+ "values": [
+  {
+   "value": 0,
+   "minutes": 55,
+   "draws": 30,
+   "distinct_draws": 17,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 2,
+    "command": 240,
+    "before": 160,
+    "mixed": 82,
+    "attempts": [
+     {
+      "first": "7518",
+      "first_byte": 114,
+      "second": "751E",
+      "second_byte": 64
+     }
+    ]
+   }
+  },
+  {
+   "value": 1,
+   "minutes": 56,
+   "draws": 57,
+   "distinct_draws": 26,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 3,
+    "command": 240,
+    "before": 235,
+    "mixed": 86,
+    "attempts": [
+     {
+      "first": "E116",
+      "first_byte": 160,
+      "second": "E11C",
+      "second_byte": 221
+     }
+    ]
+   }
+  },
+  {
+   "value": 2,
+   "minutes": 57,
+   "draws": 86,
+   "distinct_draws": 20,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 105,
+    "command": 198,
+    "before": 243,
+    "mixed": 176,
+    "attempts": [
+     {
+      "first": "2516",
+      "first_byte": 138,
+      "second": "251C",
+      "second_byte": 205
+     }
+    ]
+   }
+  },
+  {
+   "value": 3,
+   "minutes": 58,
+   "draws": 45,
+   "distinct_draws": 19,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 0,
+    "command": 240,
+    "before": 77,
+    "mixed": 185,
+    "attempts": [
+     {
+      "first": "2318",
+      "first_byte": 249,
+      "second": "231E",
+      "second_byte": 255
+     }
+    ]
+   }
+  },
+  {
+   "value": 4,
+   "minutes": 59,
+   "draws": 81,
+   "distinct_draws": 31,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 1,
+    "command": 198,
+    "before": 97,
+    "mixed": 96,
+    "attempts": [
+     {
+      "first": "8917",
+      "first_byte": 3,
+      "second": "891D",
+      "second_byte": 4
+     }
+    ]
+   }
+  },
+  {
+   "value": 5,
+   "minutes": 60,
+   "draws": 102,
+   "distinct_draws": 32,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 34,
+    "command": 198,
+    "before": 210,
+    "mixed": 50,
+    "attempts": [
+     {
+      "first": "5717",
+      "first_byte": 0,
+      "second": "571D",
+      "second_byte": 0
+     },
+     {
+      "first": "5817",
+      "first_byte": 56,
+      "second": "581D",
+      "second_byte": 56
+     }
+    ]
+   }
+  },
+  {
+   "value": 6,
+   "minutes": 61,
+   "draws": 101,
+   "distinct_draws": 26,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 2)",
+    "seed": 1,
+    "command": 241,
+    "before": 209,
+    "mixed": 14,
+    "attempts": [
+     {
+      "first": "1617",
+      "first_byte": 92,
+      "second": "161D",
+      "second_byte": 35
+     }
+    ]
+   }
+  },
+  {
+   "value": 7,
+   "minutes": 62,
+   "draws": 77,
+   "distinct_draws": 24,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 40,
+    "command": 198,
+    "before": 75,
+    "mixed": 110,
+    "attempts": [
+     {
+      "first": "1C18",
+      "first_byte": 92,
+      "second": "1C1E",
+      "second_byte": 201
+     }
+    ]
+   }
+  },
+  {
+   "value": 8,
+   "minutes": 63,
+   "draws": 110,
+   "distinct_draws": 26,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 9,
+    "command": 198,
+    "before": 64,
+    "mixed": 227,
+    "attempts": [
+     {
+      "first": "FA17",
+      "first_byte": 86,
+      "second": "FA1D",
+      "second_byte": 117
+     }
+    ]
+   }
+  },
+  {
+   "value": 9,
+   "minutes": 64,
+   "draws": 84,
+   "distinct_draws": 21,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 9,
+    "command": 240,
+    "before": 130,
+    "mixed": 117,
+    "attempts": [
+     {
+      "first": "DB17",
+      "first_byte": 9,
+      "second": "DB1D",
+      "second_byte": 254
+     }
+    ]
+   }
+  },
+  {
+   "value": 10,
+   "minutes": 65,
+   "draws": 97,
+   "distinct_draws": 37,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 2)",
+    "seed": 0,
+    "command": 241,
+    "before": 86,
+    "mixed": 247,
+    "attempts": [
+     {
+      "first": "3218",
+      "first_byte": 129,
+      "second": "321E",
+      "second_byte": 32
+     }
+    ]
+   }
+  },
+  {
+   "value": 11,
+   "minutes": 66,
+   "draws": 111,
+   "distinct_draws": 26,
+   "bytes_giving_it": 16,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 12,
+    "command": 240,
+    "before": 227,
+    "mixed": 248,
+    "attempts": [
+     {
+      "first": "DE16",
+      "first_byte": 50,
+      "second": "DE1C",
+      "second_byte": 237
+     }
+    ]
+   }
+  },
+  {
+   "value": 12,
+   "minutes": 67,
+   "draws": 29,
+   "distinct_draws": 13,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 17,
+    "command": 240,
+    "before": 216,
+    "mixed": 129,
+    "attempts": [
+     {
+      "first": "CE17",
+      "first_byte": 119,
+      "second": "CE1D",
+      "second_byte": 206
+     }
+    ]
+   }
+  },
+  {
+   "value": 13,
+   "minutes": 68,
+   "draws": 31,
+   "distinct_draws": 15,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 53,
+    "command": 240,
+    "before": 132,
+    "mixed": 134,
+    "attempts": [
+     {
+      "first": "8C1A",
+      "first_byte": 57,
+      "second": "8C20",
+      "second_byte": 59
+     }
+    ]
+   }
+  },
+  {
+   "value": 14,
+   "minutes": 69,
+   "draws": 34,
+   "distinct_draws": 12,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 15,
+    "command": 240,
+    "before": 201,
+    "mixed": 139,
+    "attempts": [
+     {
+      "first": "3E17",
+      "first_byte": 0,
+      "second": "3E1D",
+      "second_byte": 66
+     }
+    ]
+   }
+  },
+  {
+   "value": 15,
+   "minutes": 70,
+   "draws": 39,
+   "distinct_draws": 9,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 2)",
+    "seed": 42,
+    "command": 241,
+    "before": 247,
+    "mixed": 5,
+    "attempts": [
+     {
+      "first": "D517",
+      "first_byte": 201,
+      "second": "D51D",
+      "second_byte": 197
+     }
+    ]
+   }
+  },
+  {
+   "value": 16,
+   "minutes": 71,
+   "draws": 32,
+   "distinct_draws": 12,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/seed-and-saves/brown-prolonged-route.txt",
+    "seed": 62,
+    "command": 198,
+    "before": 201,
+    "mixed": 73,
+    "attempts": [
+     {
+      "first": "D017",
+      "first_byte": 110,
+      "second": "D01D",
+      "second_byte": 126
+     }
+    ]
+   }
+  },
+  {
+   "value": 17,
+   "minutes": 72,
+   "draws": 19,
+   "distinct_draws": 10,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 35,
+    "command": 240,
+    "before": 99,
+    "mixed": 3,
+    "attempts": [
+     {
+      "first": "B417",
+      "first_byte": 189,
+      "second": "B41D",
+      "second_byte": 35
+     }
+    ]
+   }
+  },
+  {
+   "value": 18,
+   "minutes": 73,
+   "draws": 31,
+   "distinct_draws": 9,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 2)",
+    "seed": 25,
+    "command": 241,
+    "before": 93,
+    "mixed": 154,
+    "attempts": [
+     {
+      "first": "9317",
+      "first_byte": 61,
+      "second": "931D",
+      "second_byte": 0
+     }
+    ]
+   }
+  },
+  {
+   "value": 19,
+   "minutes": 74,
+   "draws": 10,
+   "distinct_draws": 9,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 4,
+    "command": 240,
+    "before": 104,
+    "mixed": 1,
+    "attempts": [
+     {
+      "first": "7B17",
+      "first_byte": 32,
+      "second": "7B1D",
+      "second_byte": 137
+     }
+    ]
+   }
+  },
+  {
+   "value": 20,
+   "minutes": 75,
+   "draws": 27,
+   "distinct_draws": 7,
+   "bytes_giving_it": 8,
+   "first_seen": {
+    "corpus": "results/victory-route/victoria-full-route.txt (until 239) (insert 1)",
+    "seed": 11,
+    "command": 240,
+    "before": 118,
+    "mixed": 40,
+    "attempts": [
+     {
+      "first": "7117",
+      "first_byte": 131,
+      "second": "711D",
+      "second_byte": 209
+     }
+    ]
+   }
+  }
+ ],
+ "corpora": {
+  "results/seed-and-saves/brown-prolonged-route.txt": {
+   "games": 128,
+   "draws": 53,
+   "distinct": 7,
+   "new_distinct": 7
+  },
+  "results/seed-and-saves/brown-thursday-route.txt": {
+   "games": 128,
+   "draws": 53,
+   "distinct": 7,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 1)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 35
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 2)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 35
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 3)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 14
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 4)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 20
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 5)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 20
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 6)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 19
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 7)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 21
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 8)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 22
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 9)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 19
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 10)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 16
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 11)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 13
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 12)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 12
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 13)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 14
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 14)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 9
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 15)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 7
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 16)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 6
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 17)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 8
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 18)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 7
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 19)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 8
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 20)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 3
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 21)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 4
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 22)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 6
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 23)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 3
+  },
+  "results/victory-route/victoria-full-route.txt (until 239) (insert 24)": {
+   "games": 35,
+   "draws": 35,
+   "distinct": 35,
+   "new_distinct": 4
+  },
+  "results/victory-route/victoria-full-route.txt (lead 1)": {
+   "games": 128,
+   "draws": 95,
+   "distinct": 36,
+   "new_distinct": 36
+  },
+  "results/victory-route/victoria-full-route.txt (lead 10)": {
+   "games": 128,
+   "draws": 0,
+   "distinct": 0,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (lead 2)": {
+   "games": 128,
+   "draws": 0,
+   "distinct": 0,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (lead 3)": {
+   "games": 128,
+   "draws": 0,
+   "distinct": 0,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (lead 4)": {
+   "games": 128,
+   "draws": 0,
+   "distinct": 0,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (lead 5)": {
+   "games": 128,
+   "draws": 0,
+   "distinct": 0,
+   "new_distinct": 0
+  },
+  "results/victory-route/victoria-full-route.txt (graphics off)": {
+   "games": 128,
+   "draws": 96,
+   "distinct": 35,
+   "new_distinct": 33
+  },
+  "results/victory-route/victoria-full-route.txt": {
+   "games": 128,
+   "draws": 96,
+   "distinct": 35,
+   "new_distinct": 0
+  }
+ }
+}

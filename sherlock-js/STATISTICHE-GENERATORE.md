@@ -198,7 +198,7 @@ Sono tutte le istruzioni che creano un contatore (`$E52F`). Con operando
 | `$E732` | watson | 13 + 0…4 | 256 | 5 su 5 |
 | `$E745` | watson | 15 + 0…10 | 3.144 | 11 su 11 |
 | `$E751` | watson | 15 + 0…10 | 576 | 11 su 11 |
-| `$EEAA` | basil phipps | 55 + 0…20 | 393 | 18 su 21 — mancano 13, 15, 19 |
+| `$EEAA` | basil phipps | 55 + 0…20 | 393 | 18 su 21 — mancano 13, 15, 19 (trovati poi: [dossier](DURATA-BASIL.md)) |
 | `$EF34` | basil phipps | 16 + 0…0 | 393 | 1 su 1 |
 | `$F004` | german agent | 16 + 0…0 | 393 | 1 su 1 |
 | `$F080` | major percival ffoulkes | 20 + 0…5 | 2.176 | 6 su 6 |
