@@ -117,8 +117,12 @@ più di cento.
   è una sola estrazione, la prima di `$F0AA` (soglia 20) nel programma
   notturno del maggiore: vale in 128 partite su 128 per ciascun motore.
   [Dossier](BIVIO-BROWN.md). Restano un minuto non spiegato nell’arrivo
-  del maggiore (seme 127 del motore ricostruito) e le due serie del
-  percorso di vittoria, che hanno due esiti e non sono state analizzate.
+  del maggiore (seme 127 del motore ricostruito).
+- **Bivi del percorso di vittoria: chiuso il 23 dicembre 2026.** Quattro
+  esiti decisi da tre fatti casuali (partenza del maggiore, Lestrade al
+  torrente, cab di Parliament Street), uguali nei due motori in 128
+  partite su 128. [Dossier](BIVI-PERCORSO-VITTORIA.md). Resta da
+  ricostruire quale somma di attese fa ripartire il cab al comando 229.
 - **Velocità del motore autonomo**: circa 10 ms per estrazione; le serie
   lunghe sono state misurate con 32 semi invece di 128.
 - **TAP** mai provato su un altro emulatore o su hardware vero.

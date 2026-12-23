@@ -80,9 +80,9 @@ stessa soglia, lo stesso personaggio e lo stesso effetto.
 - **Ora del finale.** L’originale chiude tra l’01:02 e l’01:12, il motore
   ricostruito tra l’01:02 e l’01:14: stessi minuti più frequenti, code
   diverse. Dipende da altre estrazioni, non misurate qui.
-- **Le altre serie con due esiti** (`brown-thursday-route.txt`, che ha gli
-  stessi primi 120 comandi, e le due serie del percorso di vittoria) non
-  sono state analizzate in questo modo.
+- **`brown-thursday-route.txt`** ha gli stessi primi 120 comandi: vale lo
+  stesso bivio. Le serie del percorso di vittoria sono in
+  [I bivi nel percorso di vittoria](BIVI-PERCORSO-VITTORIA.md).
 
 ## Come rifarlo
 
