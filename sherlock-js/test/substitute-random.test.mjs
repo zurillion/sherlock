@@ -58,9 +58,9 @@ test('Where the exact source stops for a missing input, the substitute one goes 
 
 test('The recorded coverage: no command refused and the same decisions as the original', async () => {
   const summary = JSON.parse(await readFile(new URL('results/substitute-random/summary.json', root))), original = JSON.parse(await readFile(new URL('results/random-statistics/summary.json', root)));
-  assert.equal(summary.refused.games, 0); assert.equal(summary.crashed.games, 0); assert(summary.games >= 2048);
+  assert.equal(summary.refused.games, 0); assert.equal(summary.crashed.games, 0); assert.equal(summary.games, 19 * 128);
   assert.equal(Object.keys(summary.corpora).length, 19);
-  for (const [name, corpus] of Object.entries(summary.corpora)) { assert(corpus.original_draws > 0, name); if (corpus.games === 128 && !corpus.endings.ended) assert(Math.abs(corpus.draws / corpus.original_draws - 1) < 0.07, name); }
+  for (const [name, corpus] of Object.entries(summary.corpora)) { assert.equal(corpus.games, 128, name); assert(corpus.original_draws > 0, name); if (corpus.games === 128 && !corpus.endings.ended) assert(Math.abs(corpus.draws / corpus.original_draws - 1) < 0.07, name); }
   const { probability, durations, unlisted } = summary.rules;
   assert.deepEqual(unlisted, []); assert.equal(probability.length, 17); assert.equal(durations.length, 12);
   for (const rule of probability) {

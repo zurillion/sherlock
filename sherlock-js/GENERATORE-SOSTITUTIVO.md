@@ -54,11 +54,12 @@ comandi sul motore autonomo e conta ogni decisione casuale;
 lista di controllo dell’originale. Esito in
 `results/substitute-random/summary.json`.
 
-Partite giocate: 2.112, con 152.788 comandi e
-1.975.407 estrazioni. Sono le stesse diciannove serie di comandi
-misurate sull’originale. Quindici serie hanno tutti i 128 semi; le quattro
-più lunghe ne hanno 32, perché il motore autonomo impiega circa 10 ms per
-estrazione.
+Partite giocate: 2.432, con 212.556 comandi e
+3.569.703 estrazioni. Sono le stesse diciannove serie di comandi
+misurate sull’originale, ciascuna con tutti i 128 semi. Le quattro più
+lunghe erano ferme a 32 o 96 semi finché il motore autonomo costava
+58 ms per turno; ora ne costa 17
+([stato](STATO-E-PROSSIMI-PASSI.md)).
 
 ### Comandi rifiutati
 
@@ -85,14 +86,14 @@ decisione è un’estrazione.
 | `random-statistics/watson-hypothesis.txt` | 128 | 322 | 320 |
 | `random-statistics/watson-reading-away.txt` | 128 | 799 | 800 |
 | `random-statistics/watson-reading-present.txt` | 128 | 787 | 787 |
-| `seed-and-saves/brown-prolonged-route.txt` | 96 | 4251 | 5155 |
-| `seed-and-saves/brown-thursday-route.txt` | 32 | 4450 | 6027 |
+| `seed-and-saves/brown-prolonged-route.txt` | 128 | 4218 | 5155 |
+| `seed-and-saves/brown-thursday-route.txt` | 128 | 4797 | 6027 |
 | `seed-and-saves/watson-cab-route.txt` | 128 | 176 | 174 |
 | `special-objects/clues-inputs.txt` | 128 | 42 | 39 |
 | `special-objects/disguises-inputs.txt` | 128 | 70 | 68 |
 | `victory-route/monday-corpse-to-cab.txt` | 128 | 909 | 907 |
-| `victory-route/through-leatherhead-train.txt` | 32 | 3486 | 3603 |
-| `victory-route/victoria-full-route.txt` | 32 | 6967 | 7485 |
+| `victory-route/through-leatherhead-train.txt` | 128 | 3463 | 3603 |
+| `victory-route/victoria-full-route.txt` | 128 | 6892 | 7485 |
 
 ### Regole a probabilità
 
@@ -100,51 +101,51 @@ decisione è un’estrazione.
 
 | Istruzione | Soglie viste | Estrazioni | Passa | Passa nell’originale |
 |---|---|---:|---:|---:|
-| `$E9A7` | 10 | 286 | 18,2% | 17,7% |
-| `$E9B5` | 10 | 234 | 14,5% | 13,1% |
-| `$E9C3` | 10 | 200 | 11,0% | 13,6% |
-| `$E9CF` | 10 | 178 | 13,5% | 11,5% |
-| `$ED4F` | 50 | 3.632 | 60,2% | 63,0% |
-| `$ED6A` | 33 | 9.612 | 46,7% | 48,8% |
-| `$ED71` | 50 | 5.123 | 62,3% | 62,9% |
-| `$EDE1` | 20, 40, 60 | 154.366 | 53,2% | 53,6% |
-| `$EDF0` | 20, 30, 80 | 64.430 | 53,1% | 53,8% |
-| `$EDFC` | 50 | 58.070 | 61,0% | 61,5% |
-| `$EE03` | 50 | 35.421 | 60,7% | 60,8% |
-| `$F01C` | 10 | 413.440 | 14,8% | 14,9% |
-| `$F02A` | 10 | 891 | 14,8% | 15,6% |
-| `$F034` | 50 | 891 | 59,5% | 63,2% |
-| `$F03B` | 50 | 530 | 60,4% | 64,8% |
-| `$F0AA` | 20 | 1.026 | 31,2% | 31,3% |
-| `$F0EE` | 20 | 1.021 | 31,3% | 32,1% |
+| `$E9A7` | 10 | 888 | 14,6% | 17,7% |
+| `$E9B5` | 10 | 758 | 13,7% | 13,1% |
+| `$E9C3` | 10 | 654 | 13,2% | 13,6% |
+| `$E9CF` | 10 | 568 | 13,7% | 11,5% |
+| `$ED4F` | 50 | 9.453 | 60,6% | 63,0% |
+| `$ED6A` | 33 | 25.795 | 47,2% | 48,8% |
+| `$ED71` | 50 | 13.610 | 61,8% | 62,9% |
+| `$EDE1` | 20, 40, 60 | 410.392 | 53,0% | 53,6% |
+| `$EDF0` | 20, 30, 80 | 155.871 | 53,8% | 53,8% |
+| `$EDFC` | 50 | 145.049 | 61,1% | 61,5% |
+| `$EE03` | 50 | 88.599 | 60,7% | 60,8% |
+| `$F01C` | 10 | 546.560 | 14,8% | 14,9% |
+| `$F02A` | 10 | 1.749 | 16,0% | 15,6% |
+| `$F034` | 50 | 1.749 | 60,3% | 63,2% |
+| `$F03B` | 50 | 1.054 | 60,7% | 64,8% |
+| `$F0AA` | 20 | 2.147 | 29,8% | 31,3% |
+| `$F0EE` | 20 | 1.951 | 32,8% | 32,1% |
 
 Soglie e personaggi coincidono con l’originale per tutte le regole.
 
 ### Durate
 
-8 durate variabili su 9 con tutti i valori. Altre 3 sono fisse
+9 durate variabili su 9 con tutti i valori. Altre 3 sono fisse
 (`$E456`, `$EF34`, `$F004`): entrambi i motori chiamano il generatore con
 ampiezza zero e ottengono sempre zero. Sono state raggiunte tutte e tre.
 
 | Istruzione | Durata | Estrazioni | Valori visti | Mancano | Mancano nell’originale |
 |---|---|---:|---:|---|---|
-| `$E732` | 13 + 0…4 | 2.112 | 5 su 5 | — | — |
-| `$E745` | 15 + 0…10 | 1.754 | 11 su 11 | — | — |
+| `$E732` | 13 + 0…4 | 2.432 | 5 su 5 | — | — |
+| `$E745` | 15 + 0…10 | 2.074 | 11 su 11 | — | — |
 | `$E751` | 15 + 0…10 | 128 | 11 su 11 | — | — |
-| `$EEAA` | 55 + 0…20 | 53 | 18 su 21 | 15, 16, 20 | 13, 15, 19 |
-| `$F080` | 20 + 0…5 | 448 | 6 su 6 | — | — |
-| `$F2BA` | 4 + 0…4 | 5.335 | 5 su 5 | — | — |
-| `$F2D3` | 5 + 0…3 | 5.163 | 4 su 4 | — | — |
-| `$F2FF` | 5 + 0…2 | 4.754 | 3 su 3 | — | — |
-| `$F334` | 5 + 0…2 | 511 | 3 su 3 | — | — |
+| `$EEAA` | 55 + 0…20 | 146 | 21 su 21 | — | 13, 15, 19 |
+| `$F080` | 20 + 0…5 | 768 | 6 su 6 | — | — |
+| `$F2BA` | 4 + 0…4 | 9.766 | 5 su 5 | — | — |
+| `$F2D3` | 5 + 0…3 | 9.211 | 4 su 4 | — | — |
+| `$F2FF` | 5 + 0…2 | 7.889 | 3 su 3 | — | — |
+| `$F334` | 5 + 0…2 | 1.338 | 3 su 3 | — | — |
 
 ### Scelte di testo
 
 | Testo | Estrazioni | Prima alternativa | Seconda |
 |---|---:|---:|---:|
-| `$67F7` | 65.270 | 32.662 | 32.608 |
-| `$6918` | 25.794 | 12.397 | 13.397 |
-| `$6D20` | 896 | 444 | 452 |
+| `$67F7` | 93.337 | 46.765 | 46.572 |
+| `$6918` | 34.846 | 16.841 | 18.005 |
+| `$6D20` | 1.536 | 768 | 768 |
 | `$6F54` | 8.025 | 3.972 | 4.053 |
 | `$6F80` | 82 | 36 | 46 |
 
@@ -160,9 +161,9 @@ ampiezza zero e ottengono sempre zero. Sono state raggiunte tutte e tre.
 
 | Punto | Estrazioni | Valori visti |
 |---|---:|---:|
-| encounter w15 | 15.310 | 16 su 16 |
-| npc-night-rest w30 | 1.215 | 31 su 31 |
-| watson-information w99 | 1.023.431 | 100 su 100 |
+| encounter w15 | 22.876 | 16 su 16 |
+| npc-night-rest w30 | 2.550 | 31 su 31 |
+| watson-information w99 | 1.870.455 | 100 su 100 |
 
 ### Finali
 
@@ -172,10 +173,10 @@ entrambi al comando 120, oppure arriva al comando 202.
 
 | Serie | Partite finite | Nell’originale |
 |---|---:|---:|
-| `seed-and-saves/brown-prolonged-route.txt` | 71 su 96 | 75 su 128 |
-| `seed-and-saves/brown-thursday-route.txt` | 25 su 32 | 75 su 128 |
-| `victory-route/through-leatherhead-train.txt` | 11 su 32 | 32 su 128 |
-| `victory-route/victoria-full-route.txt` | 29 su 32 | 108 su 128 |
+| `seed-and-saves/brown-prolonged-route.txt` | 96 su 128 | 75 su 128 |
+| `seed-and-saves/brown-thursday-route.txt` | 96 su 128 | 75 su 128 |
+| `victory-route/through-leatherhead-train.txt` | 46 su 128 | 32 su 128 |
+| `victory-route/victoria-full-route.txt` | 120 su 128 | 108 su 128 |
 
 Le quote non sono confrontabili alla lettera: nell’originale le 128 partite
 non sono indipendenti, perché semi diversi leggono in gran parte la stessa
@@ -191,11 +192,13 @@ trovata: è la stessa nei due motori ([Il bivio nella serie di Brown](BIVIO-BROW
 - **La sequenza non è quella dell’originale.** Stesso seme e stessi comandi
   danno una partita diversa da quella del programma del 1984. Chi vuole
   l’originale byte per byte usa il motore «Programma originale».
-- **Durata di Basil a `$EEAA`.** Nel motore autonomo sono usciti
-  18 valori su 21 in 53 estrazioni, compresi 13 e 19 che l’originale
-  non ha mai mostrato in 393. Se l’originale non può darli, qui Basil può
-  aspettare un numero di minuti che là non esiste; non è dimostrato né in
-  un senso né nell’altro.
+- **Durata di Basil a `$EEAA`.** Nel motore autonomo sono usciti tutti
+  i 21 valori in 146 estrazioni, compresi 13, 15 e 19 che l’originale
+  non ha mai mostrato in 393. Con un byte uniforme, mancarne tre in 393
+  estrazioni è praticamente impossibile: è probabile che l’originale non
+  possa darli, e che qui Basil possa aspettare 68, 70 o 74 minuti che là
+  non esistono. Resta da dimostrare leggendo da dove l’originale prende
+  quel byte.
 - **Dipendenza tra estrazioni consecutive.** L’originale mostra una debole
   dipendenza tra un byte e il successivo; il generatore sostitutivo no.
   Conta solo per il ricordo spontaneo (`$E686` seguita da `$E695`) e non è

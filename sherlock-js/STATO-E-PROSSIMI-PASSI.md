@@ -90,10 +90,10 @@ La seconda è fatta: il **generatore sostitutivo** nel motore autonomo
 (`GENERATORE-SOSTITUTIVO.md`, 22 dicembre 2026). Tiene l’aritmetica di
 `$D2AD` e prende il byte da un generatore proprio, senza leggere memoria.
 È il predefinito della pagina (menu «Caso»); nel codice il predefinito
-resta `'exact'`. Su 2.112 partite e 1,98 milioni di estrazioni nessun
+resta `'exact'`. Su 2.432 partite e 3,57 milioni di estrazioni nessun
 comando è rifiutato; le decisioni raggiunte sono le stesse
 dell’originale: 17 regole a probabilità su 17 con entrambi gli esiti e le
-stesse soglie, 11 durate su 12 complete, 5 scelte di testo su 5, 3 test di
+stesse soglie, 12 durate su 12 complete, 5 scelte di testo su 5, 3 test di
 Watson su 3. Nelle serie senza finale anticipato le estrazioni per
 partita coincidono entro il 6%, ed entro il 2% dove la partita ne conta
 più di cento.
@@ -104,8 +104,10 @@ più di cento.
 
 - **Durata di Basil a `$EEAA`** (55 + 0…20): nell’originale sono usciti
   18 valori su 21 in 393 estrazioni; mancano 13, 15 e 19. Non è dimostrato
-  che l’originale non possa darli. Le varianti del percorso di vittoria
-  non raggiungono l’istruzione: servono altre partite che la tocchino.
+  che l’originale non possa darli, ma è probabile: il motore autonomo, con
+  un byte uniforme, li ha dati tutti e 21 in 146 estrazioni. Se è così,
+  lì Basil può aspettare 68, 70 o 74 minuti che nell’originale non
+  esistono. Va letto da dove l’originale prende il byte in quel punto.
 - **Soglie indirette di `$EDE1` e `$EDF0`** (giardiniere e cuoca, operando
   252): viste 20, 40, 60 e 20, 30, 80. Non è dimostrato che siano tutte:
   va letta la tabella da cui il programma le prende.
@@ -133,7 +135,8 @@ più di cento.
   e stato completo a ogni comando. Resta la copia del mondo a ogni minuto
   di gioco (`driver.clock` in `game.mjs`), circa metà del tempo rimasto:
   serve a mostrare e interrompere le attese, non l’ho toccata. Le quattro
-  serie lunghe della copertura sono ancora misurate con 32 semi su 128.
+  serie lunghe della copertura sono state rimisurate con tutti i 128 semi
+  (23 dicembre 2026).
 - **TAP** mai provato su un altro emulatore o su hardware vero.
 
 1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del
