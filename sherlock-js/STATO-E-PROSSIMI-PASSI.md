@@ -123,8 +123,17 @@ più di cento.
   torrente, cab di Parliament Street), uguali nei due motori in 128
   partite su 128. [Dossier](BIVI-PERCORSO-VITTORIA.md). Resta da
   ricostruire quale somma di attese fa ripartire il cab al comando 229.
-- **Velocità del motore autonomo**: circa 10 ms per estrazione; le serie
-  lunghe sono state misurate con 32 semi invece di 128.
+- **Velocità del motore autonomo**: dal commit `62345a5` (24 ottobre) ogni
+  passo di ogni personaggio ricaricava e risalvava per intero lo stato dei
+  programmi e l’archivio dei record. Ora lo stato dei programmi è l’oggetto
+  salvato stesso e i record restano caricati fra un passo e l’altro
+  (`NpcRuntime.attach`): un `WAIT` è passato da 58 a 17 ms, la serie Brown
+  di 120 comandi da 9,5 a 2,6 secondi, la suite completa a circa 10 minuti.
+  Quindici partite registrate prima e dopo coincidono in testi, estrazioni
+  e stato completo a ogni comando. Resta la copia del mondo a ogni minuto
+  di gioco (`driver.clock` in `game.mjs`), circa metà del tempo rimasto:
+  serve a mostrare e interrompere le attese, non l’ho toccata. Le quattro
+  serie lunghe della copertura sono ancora misurate con 32 semi su 128.
 - **TAP** mai provato su un altro emulatore o su hardware vero.
 
 1. **Oltre giovedì alle 13:00 a Portman Street.** Il corpus del

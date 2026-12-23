@@ -96,12 +96,16 @@ export class NpcProgram {
   throw new UnsupportedFeature('programma NPC senza ritorno di tempo o controllo');
  }
  dump(){return {version:1,states:clone(this.states),erased:clone(this.erased)};}
- restore(saved){
+ validate(saved){
   if(saved?.version!==1||!saved.states||!Array.isArray(saved.erased))throw Error('Invalid NPC program save');
   for(const [id,s] of Object.entries(saved.states)){
    this.scheduler.actor(Number(id));if(!s||typeof s.pc!=='string'||!Array.isArray(s.saved)||s.saved.length!==3||!s.saved.every(v=>Number.isInteger(v)&&v>=0&&v<=255)||!Array.isArray(s.contexts)||s.working!==undefined&&(!Array.isArray(s.working)||s.working.length!==3||!s.working.every(v=>Number.isInteger(v)&&v>=0&&v<=255))||!Number.isInteger(s.failures)||s.failures<0||s.failures>10||typeof s.requestAvailable!=='boolean')throw Error('Invalid NPC program state');
    for(const c of s.contexts)if(typeof c.origin!=='string'||typeof c.request!=='boolean'||!Array.isArray(c.saved)||c.saved.length!==3||!c.saved.every(v=>Number.isInteger(v)&&v>=0&&v<=255))throw Error('Invalid NPC continuation');
   }
-  this.states=clone(saved.states);this.erased=clone(saved.erased);
+  return saved;
  }
+ restore(saved){this.validate(saved);this.states=clone(saved.states);this.erased=clone(saved.erased);}
+ // The host keeps one program state per world: adopting it shares the saved
+ // object instead of copying every actor at each actor step.
+ adopt(saved){this.validate(saved);this.states=saved.states;this.erased=saved.erased;}
 }

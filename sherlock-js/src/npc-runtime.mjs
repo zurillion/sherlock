@@ -49,11 +49,21 @@ export class NpcRuntime {
  // DDC5 writes only its low byte; old saves retain unknown untouched cells.
  temporaryCost(value,{lowOnly=false}={}){const cells=this.state.temporaryCost??=[null,null];cells[0]=value&255;if(!lowOnly)cells[1]=(value>>>8)&255;}
 
+ // The program state is the saved object itself and the record lists stay
+ // loaded between actor steps. A world restore installs a new saved object,
+ // which is loaded again here; `records` reads as its saved form on demand.
  use(operation){
   if(this.active)return operation(this.active);
-  const state=this.state,vm=new NpcProgram(this.game.data.npcPrograms,this.w.scheduler),records=RecordLists.load(state.records);
-  vm.restore(state.program);const primitives=new NpcPrimitives(this.w),runtime={vm,records,primitives};this.active=runtime;
-  try{return operation(runtime);}finally{state.program=vm.dump();state.records=records.dump();this.active=null;}
+  const live=this.attach(),runtime={vm:live.vm,records:live.records,primitives:new NpcPrimitives(this.w)};this.active=runtime;
+  try{return operation(runtime);}finally{this.active=null;}
+ }
+ attach(){
+  const state=this.state,w=this.w,live=this.live;
+  if(live&&live.state===state&&live.scheduler===w.scheduler&&state.program?.states===live.vm.states&&state.program.erased===live.vm.erased&&Object.getOwnPropertyDescriptor(state,'records')?.get===live.read)return live;
+  const vm=new NpcProgram(this.game.data.npcPrograms,w.scheduler),records=RecordLists.load(state.records),read=()=>records.dump();
+  vm.adopt(state.program);
+  Object.defineProperty(state,'records',{enumerable:true,configurable:true,get:read,set:value=>Object.defineProperty(state,'records',{value,writable:true,enumerable:true,configurable:true})});
+  return this.live={state,scheduler:w.scheduler,vm,records,read};
  }
  initialize(seed=1,nativeGraphics=false,randomModel='exact'){
   if(!['exact','substitute'].includes(randomModel))throw Error('Modello casuale sconosciuto.');
