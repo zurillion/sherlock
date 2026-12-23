@@ -61,3 +61,31 @@ test('The statement that reaches BA92 and the opening turn are seen by the probe
   const opening = measure(['WAIT'], { seed: 9, opening: true }), plain = measure(['WAIT'], { seed: 9 });
   assert.equal(Object.values(opening.count['rule:E552:E732']).reduce((a, b) => a + b, 0), 1); assert.equal(plain.count['rule:E552:E732'], undefined);
 });
+
+test('Counted by distinct cases the recorded statistics keep every claim', async () => {
+  const cases = JSON.parse(await readFile(new URL('results/random-statistics/cases.json', root)));
+  // The second measurement is the first one again, series by series.
+  assert.equal(cases.games, summary.games); assert.equal(cases.draws, summary.draws);
+  for (const [name, corpus] of Object.entries(summary.corpora)) assert.equal(cases.corpora[name].draws, corpus.draws, name);
+  assert(cases.distinct < cases.draws / 5);
+  for (const [key, site] of Object.entries(cases.sites)) {
+    const [name, width] = key.split(' w'), first = summary.sites[name].widths[width];
+    assert.equal(site.draws, first.draws, key); assert.equal(site.outcomes_seen, first.outcomes_seen, key);
+    if (key !== 'E552 w20') assert(site.fewest_distinct_cases_of_an_outcome >= 18, key);
+    if (site.distinct > 1000) assert(site.largest_share_difference.distinct < 0.02, key);
+  }
+  for (const rule of cases.rules.probability) assert(rule.passed.distinct >= 74 && rule.failed.distinct >= 74, rule.instruction);
+  for (const rule of cases.rules.durations) if (rule.instruction !== 'EEAA') assert(rule.fewest_distinct_cases_of_a_value >= 8, rule.instruction);
+  assert.equal(cases.rules.durations.find(r => r.instruction === 'EEAA').distinct, 78);
+  for (const choice of cases.choices) for (const pick of Object.values(choice.picks)) assert(pick.distinct >= 20, choice.operand);
+  for (const t of cases.thresholds) assert(Math.abs(t.passed_share.distinct - t.passed_share.model) < 0.01, String(t.threshold));
+  // Graphics off repeats the draws of graphics on.
+  for (const [name, corpus] of Object.entries(cases.corpora)) if (name.endsWith('(graphics off)')) assert.equal(corpus.only_here, 0, name);
+});
+
+test('The probe gives the same case to the same draw', async () => {
+  const commands = (await lines('results/random-statistics/greetings.txt')).slice(0, 12), a = new Map(), b = new Map();
+  const run = measure(commands, { seed: 5, cases: a }); measure(commands, { seed: 5, cases: b }); measure(commands, { seed: 5, graphics: false, cases: b });
+  const count = m => [...m.values()].reduce((n, t) => n + [...t.values()].reduce((x, y) => x + y, 0), 0), distinct = m => [...m.values()].reduce((n, t) => n + t.size, 0);
+  assert.equal(count(a), run.count.draws.total); assert.equal(count(b), 2 * count(a)); assert.equal(distinct(b), distinct(a));
+});

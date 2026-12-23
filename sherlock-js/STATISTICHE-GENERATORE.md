@@ -1,6 +1,6 @@
 # Statistiche del generatore casuale originale
 
-Aggiornamento 22 dicembre 2026.
+Aggiornamento 23 dicembre 2026: aggiunto il riconteggio per casi distinti.
 
 ## Scopo
 
@@ -220,6 +220,95 @@ Con quella frase `$BA92` è stata chiamata 5.120 volte.
 `$9D08`, `$9F03`, `$E686` e `$E695` non appartengono a regole: girano a
 ogni turno o in un solo contesto. Tutti i loro esiti possibili sono usciti.
 
+## Riconteggio per casi distinti (23 dicembre 2026)
+
+Le tabelle sopra contano le estrazioni. Ma l’originale si ripete: due
+estrazioni che partono dallo stesso byte di stato, leggono gli stessi due
+indirizzi e mescolano lo stesso byte sono **la stessa estrazione**, e molte
+partite la condividono. Contarle tutte fa sembrare i campioni più numerosi
+di quanto sono; è l’errore che aveva fatto credere impossibili tre durate
+di Basil ([dossier](DURATA-BASIL.md)).
+
+Le 31 serie sono state rifatte uguali (`--cases`), annotando per ogni
+estrazione la decisione e il caso: byte di stato prima, i due indirizzi
+letti dall’ultimo tentativo, numero di tentativi, byte mescolato.
+`tools/build-random-cases.mjs` li unisce in
+`results/random-statistics/cases.json`. La rimisura dà le stesse
+estrazioni della prima, serie per serie.
+
+| | |
+|---|---:|
+| Estrazioni | 7.717.851 |
+| Casi distinti | 1.372.678 |
+| Estrazioni per caso, in media | 5,6 |
+| Il caso più ripetuto | 216 volte |
+
+### Che cosa cambia
+
+**Niente nelle conclusioni di copertura, e i confronti col modello
+migliorano.** Tutti gli esiti che risultavano visti poggiano su più casi
+distinti, e l’unico buco resta quello già noto e poi chiuso (`$EEAA`).
+
+| Punto, ampiezza | Estrazioni | Casi distinti | Esiti visti | Casi dell’esito più raro | Differenza massima dal modello: estrazioni | casi |
+|---|---:|---:|---:|---:|---:|---:|
+| `$F19A`, 99 | 3.004.617 | 531.270 | 100 su 100 | 3.921 | 0,09 | 0,07 |
+| `$E686`, 99 | 2.936.136 | 481.189 | 100 su 100 | 3.647 | 0,06 | 0,03 |
+| `$E695`, 99 | 1.166.319 | 190.918 | 100 su 100 | 1.426 | 0,11 | 0,07 |
+| `$A6DC`, 1 | 277.605 | 77.923 | 2 su 2 | 38.829 | 0,33 | 0,17 |
+| `$E552`, 2 | 20.108 | 4.873 | 3 su 3 | 1.142 | 1,4 | 1,6 |
+| `$E552`, 3 | 22.202 | 5.280 | 4 su 4 | 1.271 | 3,2 | 1,0 |
+| `$E552`, 4 | 24.050 | 5.647 | 5 su 5 | 688 | 2,8 | 1,1 |
+| `$E552`, 5 | 2.176 | 608 | 6 su 6 | 65 | 4,3 | 1,8 |
+| `$E552`, 10 | 3.720 | 1.454 | 11 su 11 | 65 | 3,7 | 1,8 |
+| `$E552`, 20 | 393 | **78** | 18 su 21 | 0 | 9,0 | 7,9 |
+| `$9D08`, 15 | 43.562 | 11.352 | 16 su 16 | 641 | 0,82 | 0,60 |
+| `$BB1D`, 99 | 10.193 | 8.814 | 100 su 100 | 54 | 0,38 | 0,35 |
+| `$BA9D`, 99 | 5.376 | 4.578 | 100 su 100 | 21 | 0,41 | 0,40 |
+| `$9F03`, 30 | 5.337 | 1.046 | 31 su 31 | 25 | 1,8 | 1,5 |
+| `$BA92`, 99 | 5.120 | 3.972 | 100 su 100 | 18 | 0,45 | 0,35 |
+
+Le differenze di 3–4 punti sulle durate (`$E552`) erano quindi in buona
+parte ripetizioni: contando i casi scendono sotto i 2 punti.
+
+Le soglie di `$F19A`, quota di passaggi:
+
+| Soglia | Casi distinti | Sulle estrazioni | Sui casi | Modello |
+|---:|---:|---:|---:|---:|
+| 10 | 157.120 | 14,9% | 14,9% | 14,8% |
+| 20 | 51.839 | 30,1% | 30,3% | 30,5% |
+| 30 | 7.647 | 44,8% | 45,6% | 45,3% |
+| 33 | 11.736 | 48,8% | 48,4% | 47,7% |
+| 40 | 136.498 | 53,3% | 53,7% | 53,1% |
+| 50 | 114.913 | 61,4% | 61,4% | 60,9% |
+| 60 | 22.542 | 69,0% | 68,7% | 68,8% |
+| 80 | 28.975 | 84,4% | 84,2% | 84,4% |
+
+Le decisioni con meno casi:
+
+| Decisione | Estrazioni | Casi distinti | Casi dell’esito più raro |
+|---|---:|---:|---:|
+| scelta di testo `$6F84` | 57 | 46 | 20 |
+| durata `$EEAA` (Basil) | 393 | 78 | 0 (poi trovati) |
+| durata `$E732` (Watson, 13 + 0…4) | 256 | 128 | 8 |
+| durata `$E751` (Watson) | 576 | 438 | 21 |
+| regola `$F03B` (Daphne) | 1.976 | 408 | 169 |
+| regola `$E9CF` (Lestrade) | 2.756 | 510 | 74 |
+
+Tutte le 17 regole a probabilità hanno almeno 74 casi distinti per
+ciascun esito; tutte le durate, tolta `$EEAA`, almeno 8 per ciascun valore.
+
+### Quanto si ripetono le serie
+
+- La serie **senza grafica** non aggiunge nessun caso a quella con grafica
+  (vittoria e saluti): sono le stesse estrazioni.
+- **Brown prolungata** non ha un solo caso che non sia anche in Brown fino a
+  giovedì; **Leatherhead** nessuno che non sia nella via della vittoria.
+- Le varianti con i `LOOK` in testa sono invece quasi tutte nuove: con un
+  `LOOK` 297.734 casi su 371.478 non compaiono in nessun’altra serie.
+
+Spostare i comandi produce casi nuovi; cambiare seed o grafica quasi no.
+Chi vuole più varietà deve variare i comandi.
+
 ## Che cosa resta scoperto
 
 1. **La durata di Basil a `$EEAA`** (55 + 0…20): in 393 estrazioni sono
@@ -235,8 +324,10 @@ ogni turno o in un solo contesto. Tutti i loro esiti possibili sono usciti.
    ogni stato del mondo in cui può trovarsi.
 4. **Le partite non sono indipendenti.** Stessi comandi con seed diversi
    leggono in gran parte la stessa memoria, e la serie senza grafica dà le
-   stesse estrazioni di quella con grafica: i test statistici vanno letti
-   come misure di grandezza, non come prove formali.
+   stesse estrazioni di quella con grafica: 7,7 milioni di estrazioni sono
+   1,37 milioni di casi (vedi il riconteggio). Anche i casi distinti non
+   sono indipendenti tra loro: i confronti vanno letti come misure di
+   grandezza, non come prove formali.
 
 ## Conseguenze per la strada C
 

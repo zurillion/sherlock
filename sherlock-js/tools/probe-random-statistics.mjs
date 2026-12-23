@@ -2,7 +2,11 @@
 // program run by the JavaScript Z80 bridge. For every draw at D2AD it
 // records which of the ten call sites asked, with which width, the mixed
 // byte, how many attempts it took and the result; only counts are kept.
-//   node tools/probe-random-statistics.mjs --corpus results/x.txt --seeds 0-127 [--graphics off] [--start original] [--opening] [--lead N] --out part.json
+// With --cases it also writes, for every decision, the distinct draws: two
+// draws that start from the same state byte, read the same two addresses and
+// mix to the same byte in the same number of attempts are one case, however
+// many games repeat it.
+//   node tools/probe-random-statistics.mjs --corpus results/x.txt --seeds 0-127 [--graphics off] [--start original] [--opening] [--lead N] --out part.json [--cases cases.json]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { OriginalGame } from '../original/bridge.mjs';
 
@@ -15,7 +19,7 @@ const word = (m, a) => m[a] | m[a + 1] << 8, hex = n => n.toString(16).toUpperCa
 const SITES = { 0x9D0B: '9D08', 0x9F06: '9F03', 0xA6DF: 'A6DC', 0xE555: 'E552', 0xBA95: 'BA92', 0xBAA0: 'BA9D', 0xBB20: 'BB1D', 0xE689: 'E686', 0xE698: 'E695', 0xF19D: 'F19A' };
 const region = a => a < 0x4000 ? 'rom' : a < 0x5800 ? 'bitmap' : a < 0x5B00 ? 'attributes' : a < 0x5CCB ? 'system' : a < 0x5D80 ? 'stack' : a < 0x840B ? 'program-low' : a < 0xA01F ? 'saved-world' : 'program-high';
 
-export function measure(commands, { seed, graphics = true, startMode = 'free', opening = false }) {
+export function measure(commands, { seed, graphics = true, startMode = 'free', opening = false, cases = null }) {
   const count = {}, bump = (table, key, n = 1) => { const t = count[table] ??= {}; t[key] = (t[key] || 0) + n; };
   let pending = null, previous = null;
   const observer = (pc, cpu, m) => {
@@ -45,6 +49,11 @@ export function measure(commands, { seed, graphics = true, startMode = 'free', o
       if (p.site === 'E552') { bump('rule:E552:' + p.rule, `${p.threshold}+${Math.abs(result)}`); bump('rule-actor:' + p.rule, p.actor); }
       // Dependence between consecutive draws, in sixteenths of the byte range.
       if (previous !== null) { bump('pair', (previous >> 4) + ',' + (mixed >> 4)); bump('delta', mixed - previous & 255); }
+      if (cases) {
+        // 53 bits: state byte, the two addresses of the last attempt, attempts (at most 31), mixed byte.
+        const decision = `${key}|${p.rule ?? p.detail}${p.site === 'F19A' ? '|' + p.threshold : ''}`, id = (((p.before * 65536 + p.first) * 65536 + p.second) * 32 + Math.min(p.attempts, 31)) * 256 + mixed;
+        let table = cases.get(decision); if (!table) cases.set(decision, table = new Map()); table.set(id, (table.get(id) || 0) + 1);
+      }
       previous = mixed; pending = null;
     }
   };
@@ -59,7 +68,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const corpus = arg('corpus'), [from, to = from] = (arg('seeds') || '0').split('-').map(Number), graphics = arg('graphics') !== 'off', startMode = arg('start') || 'free', lead = Number(arg('lead') || 0), opening = process.argv.includes('--opening');
   // --lead N puts N LOOK commands in front: the same route with every later draw shifted.
   const commands = [...Array(lead).fill('LOOK'), ...readFileSync(new URL(corpus, root), 'utf8').split('\n').filter(line => line && !line.startsWith('#'))];
-  const runs = [];
-  for (let seed = from; seed <= to; seed++) { const t = Date.now(), run = measure(commands, { seed, graphics, startMode, opening }); run.seconds = (Date.now() - t) / 1000; runs.push(run); console.error(corpus, seed, run.commands, run.clock, run.count.draws?.total, run.seconds); }
-  const report = { corpus: corpus + (startMode === 'free' ? '' : ' (original start)') + (opening ? ' (with the opening turn)' : '') + (lead ? ` (lead ${lead})` : ''), graphics, runs }; if (arg('out')) writeFileSync(arg('out'), JSON.stringify(report)); else console.log(JSON.stringify(report).slice(0, 2000));
+  const runs = [], cases = arg('cases') ? new Map() : null;
+  for (let seed = from; seed <= to; seed++) { const t = Date.now(), run = measure(commands, { seed, graphics, startMode, opening, cases }); run.seconds = (Date.now() - t) / 1000; runs.push(run); console.error(corpus, seed, run.commands, run.clock, run.count.draws?.total, run.seconds); }
+  const report = { corpus: corpus + (startMode === 'free' ? '' : ' (original start)') + (opening ? ' (with the opening turn)' : '') + (lead ? ` (lead ${lead})` : ''), graphics, runs }; if (cases) writeFileSync(arg('cases'), JSON.stringify({ format: 'sherlock-random-cases-part-v1', corpus: report.corpus, graphics, seeds: [from, to], cases: Object.fromEntries([...cases].map(([d, t]) => [d, [...t].flat()])) }));
+  if (arg('out')) writeFileSync(arg('out'), JSON.stringify(report)); else console.log(JSON.stringify(report).slice(0, 2000));
 }

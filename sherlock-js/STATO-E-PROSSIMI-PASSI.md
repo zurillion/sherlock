@@ -106,6 +106,13 @@ più di cento.
   2026.** L’originale dà tutti i 21 valori, compresi 13, 15 e 19: mancavano
   perché le 393 estrazioni della prima misura erano 78 casi ripetuti.
   [Dossier](DURATA-BASIL.md).
+- **Le altre misure contavano estrazioni, non casi: ricontate il 23
+  dicembre 2026.** Le 3.968 partite rifatte danno le stesse 7.717.851
+  estrazioni, che sono 1.372.678 casi distinti (5,6 estrazioni per caso).
+  Nessuna conclusione di copertura cambia: ogni esito visto poggia su più
+  casi distinti (minimo 8, una durata di Watson) e sui casi le differenze
+  dal modello scendono. Seed e grafica non producono casi nuovi, i comandi
+  spostati sì. [Riconteggio](STATISTICHE-GENERATORE.md).
 - **Soglie indirette di `$EDE1` e `$EDF0`** (giardiniere e cuoca, operando
   252): viste 20, 40, 60 e 20, 30, 80. Non è dimostrato che siano tutte:
   va letta la tabella da cui il programma le prende.
