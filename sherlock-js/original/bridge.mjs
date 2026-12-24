@@ -123,7 +123,10 @@ export class OriginalGame {
     let messages = [], buffer = '', channel = null, editing = true, terminal = null, phase = 0, outcome = 'ok', scene = false, listed = [];
     const flush = () => {
       const value = tidy(buffer), display = screen.drain();
-      if (value || display.length) messages.push({ kind: channel ?? 'narrative', text: value, screen_events: display });
+      // The command window needs the characters as sent: spaces, CRs, and no CR
+      // after a question, whose prompt continues the same row.
+      const lower = channel === 'error' ? { lower_text: buffer.replaceAll('\n', '\r') } : {};
+      if (value || display.length || lower.lower_text) messages.push({ kind: channel ?? 'narrative', text: value, screen_events: display, ...lower });
       buffer = '';
     };
     const emit = (kind, c) => {

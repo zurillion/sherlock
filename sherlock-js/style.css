@@ -59,3 +59,7 @@ html{scroll-padding-top:16px}header{position:static}.divider{position:relative;h
 .node .train-marker .train-window{fill:#f8f5ec;stroke:none}
 .node .train-marker .train-rails{fill:none;stroke:#2b6654;stroke-width:2;stroke-linecap:round}
 .node .train-marker text{fill:var(--ink);font:700 10px ui-monospace,monospace}
+
+/* A question keeps its answer on the same row, as in the original window. */
+.entry.question{border-left:0;padding-left:0;font:12px/1.6 ui-monospace,monospace;color:var(--teal)}
+.input-row>#command-prompt.question{font:15px ui-monospace,monospace;white-space:nowrap}

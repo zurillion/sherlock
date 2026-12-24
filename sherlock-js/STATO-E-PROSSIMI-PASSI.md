@@ -98,6 +98,11 @@ Watson su 3. Nelle serie senza finale anticipato le estrazioni per
 partita coincidono entro il 6%, ed entro il 2% dove la partita ne conta
 più di cento.
 
+**Finestra dei comandi** (24 dicembre 2026): le cinque righe in basso della
+pagina seguono ora l’editor e il canale basso dell’originale, tasto per
+tasto: punti automatici, domande con la risposta sulla stessa riga, a capo a
+36 colonne, frecce, `@` e `_`. [Dossier](FINESTRA-COMANDI.md).
+
 ## Lavoro ancora aperto
 
 **Questioni aperte del generatore** (segnate il 22 dicembre 2026):

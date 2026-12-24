@@ -2,6 +2,7 @@ import {NODE_W,NODE_H,OPPOSITE,portDirection,boundary,cornerPoint,graphConnectio
 import {Transcript} from './transcript.mjs';
 import {SpectrumTerminal} from './spectrum.mjs';
 import {ClientSession,engineStatus,gameStatus} from './session.mjs';
+import {typedLine,enteredLine,isQuestion} from './command-window.mjs';
 import {rememberTab,recallTab,TAB_SESSION_KEY,capturePresentation,lastResponse} from './tab-session.mjs';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)throw Error('Dati del gioco non disponibili');return response.json();});
@@ -44,7 +45,7 @@ displayCompatibility(preference('sherlock-compatibility','false')==='true');
 $('compatibility').onchange=async()=>{
  const enabled=$('compatibility').checked;if(busy&&enabled){$('compatibility').checked=spectrum.active;return;}
  displayCompatibility(enabled);if(!enabled){focusCommand();return;}if(!data||!state)return;
- const epoch=++operationEpoch;spectrum.reset();setBusy(true);try{const current=await engineRequest('state');if(epoch!==operationEpoch)return;update(current);if(current.game_over){spectrum.resumeSession();await showMessages(current.ending_messages||[]);}else{if(!current.opening)spectrum.resumeSession();await spectrum.writeMessages([{kind:'narrative',text:current.opening||current.initial,screen_events:current.opening_screen||current.initial_screen,image_room:current.room}]);}}catch(error){if(epoch===operationEpoch)append('error',error.message);}finally{if(epoch===operationEpoch){setBusy(false);focusCommand();}}
+ const epoch=++operationEpoch;spectrum.reset();setBusy(true);try{const current=await engineRequest('state');if(epoch!==operationEpoch)return;update(current);if(current.game_over){spectrum.resumeSession();await showMessages(current.ending_messages||[]);}else{if(!current.opening)spectrum.resumeSession();await spectrum.writeMessages([{kind:'narrative',text:current.opening||current.initial,screen_events:current.opening_screen||current.initial_screen,image_room:current.room},...(question?[question]:[])]);}}catch(error){if(epoch===operationEpoch)append('error',error.message);}finally{if(epoch===operationEpoch){setBusy(false);focusCommand();}}
 };
 $('compat-picture-mode').onchange=()=>{savePreference('sherlock-compat-picture-mode',$('compat-picture-mode').value);spectrum.setPictureMode($('compat-picture-mode').value);};
 $('compat-scale').onchange=()=>{savePreference('sherlock-compat-scale',$('compat-scale').value);spectrum.setScale($('compat-scale').value);};
@@ -59,7 +60,16 @@ async function showMessages(messages,options){
 
 function svg(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
-function append(kind,text,record=true){if(!text)return;if(record&&!replayingTranscript)transcriptRows.push({kind,text});$('transcript').append(el('div',text,`entry ${kind}`));$('transcript').scrollTop=$('transcript').scrollHeight;}
+// The question of an incomplete command, while the answer is awaited. As in the
+// original, the answer is typed and shown on the row of the question.
+let question=null;
+function setQuestion(row){question=row;const label=$('command-prompt');label.textContent=row?row.text.trim()+'>':'>';label.classList.toggle('question',Boolean(row));}
+function append(kind,text,record=true){
+ if(!text)return;if(record&&!replayingTranscript)transcriptRows.push({kind,text});
+ const entry=$('transcript').lastElementChild;
+ if(kind==='command'&&question&&entry?.classList.contains('question')){entry.append(el('span','> '+text));}
+ else $('transcript').append(el('div',text,`entry ${kind}`));
+ if(kind==='command')setQuestion(null);$('transcript').scrollTop=$('transcript').scrollHeight;}
 function appendScene(message){
  if(!replayingTranscript){transcriptRows.push(structuredClone(message));textTranscript.message(message);}
  const url=data.pictures?.[message.image_room];let picture=null;
@@ -68,6 +78,7 @@ function appendScene(message){
   img.addEventListener('error',()=>figure.remove());link.append(img);figure.append(link,el('figcaption',img.alt+' · apri SVG'));$('transcript').append(figure);picture=figure;
  }
  append(message.kind,message.text,false);
+ if(isQuestion(message)){setQuestion(message);$('transcript').lastElementChild.classList.add('question');}
  if(picture&&!$('pictures').checked)return;
  if(picture)$('transcript').scrollTop+=picture.getBoundingClientRect().top-$('transcript').getBoundingClientRect().top;
 }
@@ -138,7 +149,9 @@ async function perform(path,body,focus=true){
   }
  }
 }
-async function command(text){if(busy||!text.trim())return;if(state?.game_over)return;history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(text);append('command',text);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:text});}
+async function command(text){
+ if(busy||!text.trim()&&!spectrum.active&&!question)return;if(state?.game_over)return;
+ const input=text,shown=enteredLine(text,{question:Boolean(question)});if(text.trim())history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(input);append('command',shown);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:input});}
 function notice(text){$('session-notice').textContent=text;}
 async function saveGame(){
  if(busy||!state)return;
@@ -193,7 +206,7 @@ $('load-file').onchange=async()=>{
   else{const document=JSON.parse(await file.text());validatePresentation(document.presentation);setBusy(true);result=await engineRequest('load',{save:document});}
   const epoch=++operationEpoch;
   $('native-graphics').checked=Boolean(result.state.native_graphics);
-  spectrum.reset();$('transcript').replaceChildren();$('analysis').textContent='';$('command').value='';transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;
+  spectrum.reset();$('transcript').replaceChildren();setQuestion(null);$('analysis').textContent='';$('command').value='';transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;
   const p=result.presentation;
   if(p){
    await restorePresentation(p,result.state);
@@ -205,7 +218,7 @@ $('load-file').onchange=async()=>{
   if(epoch===operationEpoch)notice(ORIGINAL?`Nastro caricato dal gioco. Come sullo Spectrum, il generatore casuale riparte da un nuovo seed (${result.seed}).`:'Partita JavaScript ripristinata.');
  }catch(error){notice(error.message);}finally{persisting=false;setBusy(false);focusCommand();}
 };
-async function teleport(id){if(busy||state?.game_over)return;$('search-results').hidden=true;$('search').value='';await perform('teleport',{room:id},false);}
+async function teleport(id){if(busy||state?.game_over)return;$('search-results').hidden=true;$('search').value='';setQuestion(null);spectrum.withdraw();await perform('teleport',{room:id},false);}
 function applyView(){$('map').setAttribute('viewBox',view.join(' '));}
 function zoom(factor,cx=view[0]+view[2]/2,cy=view[1]+view[3]/2){const width=Math.min(7000,Math.max(250,view[2]*factor)),ratio=width/view[2];view=[cx+(view[0]-cx)*ratio,cy+(view[1]-cy)*ratio,width,view[3]*ratio];applyView();}
 function point(e){const p=$('map').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('map').getScreenCTM().inverse());}
@@ -268,13 +281,18 @@ function buildGraph(){
  $('graph-count').textContent=`${nodes.size} luoghi · ${connections.length} collegamenti`;$('map').classList.add('show-labels');centerRoom(8);
 }
 $('command-form').addEventListener('submit',e=>{e.preventDefault();command($('command').value);});
-$('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyAt=Math.max(0,Math.min(history.length,historyAt+(e.key==='ArrowUp'?-1:1)));$('command').value=history[historyAt]||'';}});
+$('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyAt=Math.max(0,Math.min(history.length,historyAt+(e.key==='ArrowUp'?-1:1)));$('command').value=typedLine(history[historyAt]||'',{question:Boolean(question)});}});
+// The text field shows the line as the original editor does while it is typed.
+$('command').addEventListener('input',e=>{
+ if(e.isComposing)return;const field=$('command'),options={question:Boolean(question)},line=typedLine(field.value,options);if(line===field.value)return;
+ const caret=typedLine(field.value.slice(0,field.selectionStart),options).length;field.value=line;field.setSelectionRange(caret,caret);
+});
 for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>command(b.dataset.command);
 $('reset').onclick=async()=>{
  if(restarting||persisting||!data)return;const epoch=++operationEpoch;restarting=true;notice('');
  try{if(ORIGINAL)session.forget(sessionStorage);else sessionStorage.removeItem(TAB_SESSION_KEY);}catch{}
  waitControls(null,false);interruptRequested=false;
- spectrum.reset();$('transcript').replaceChildren();transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;$('command').value='';$('analysis').textContent='';history=[];historyAt=0;
+ spectrum.reset();$('transcript').replaceChildren();setQuestion(null);transcriptRows=[];textTranscript=new Transcript();pendingTranscriptCommand=null;$('command').value='';$('analysis').textContent='';history=[];historyAt=0;
  $('search').value='';$('search-results').hidden=true;setBusy(true);
  try{
   // Let an already submitted action finish before replacing its session.

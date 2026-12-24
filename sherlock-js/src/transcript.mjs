@@ -1,3 +1,4 @@
+import {enteredLine} from './command-window.mjs';
 // Presentation-only journal: never part of world state or random inputs.
 export class Transcript {
  constructor(entries=[]){
@@ -9,7 +10,7 @@ export class Transcript {
  message(message){if(['narrative','error'].includes(message.kind)&&message.text)this.entries.push({kind:message.kind,text:message.text});}
  dump(){return structuredClone(this.entries);}
  text({includeCommands=false}={}){
-  const parts=this.entries.filter(e=>e.kind!=='command'||includeCommands&&e.accepted).map(e=>e.kind==='command'?'> '+e.text.toUpperCase():e.text.replace(/\r\n?/g,'\n').replace(/\x08/g,''));
+  const parts=this.entries.filter(e=>e.kind!=='command'||includeCommands&&e.accepted).map(e=>e.kind==='command'?'> '+enteredLine(e.text):e.text.replace(/\r\n?/g,'\n').replace(/\x08/g,''));
   return parts.length?parts.join('\n\n')+'\n':'';
  }
  static fromPresentation(p){return new Transcript(p?.textTranscript??p?.transcript?.filter(e=>['narrative','error'].includes(e.kind)).map(({kind,text})=>({kind,text}))??[]);}

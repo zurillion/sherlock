@@ -15,7 +15,7 @@ test('Text transcript includes only executed player inputs, optionally and upper
  }
  const text=log.text({includeCommands:true});
  assert(!text.includes('> NONSENSE'));assert(!text.includes('> OPEN DOOR'));
- assert(text.includes('> YOUR\n'));assert(text.includes('> I\n'));assert(text.includes('You open your door.'));
+ assert(text.includes('> YOUR.\n'));assert(text.includes('> I.\n'));assert(text.includes('You open your door.'));
  assert(!log.text().includes('> '));assert(log.text().includes('Good morning Holmes.'));
 });
 test('Rollback and NPC-only activity cannot qualify an input',()=>{

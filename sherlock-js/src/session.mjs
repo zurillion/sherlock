@@ -38,7 +38,10 @@ export class ClientSession {
   const before=this.game.world.dump();try{this.game.world.restore(frame.world);const s=this.game.state();if(s.analysis)s.analysis={...s.analysis,actions:s.analysis.actions.slice(0,frame.actionCount)};return {...s,command_running:true,job:this.job?.id};}finally{this.game.world.restore(before);}
  }
  state(){if(this.job?.liveWait)return {...this.game.state(),command_running:true,job:this.job.id};const s=this.job?this.frameState(this.job.frames[Math.max(0,this.job.index-1)]):this.game.state();return {...s,initial_screen:packets(s.initial),opening_screen:s.opening?packets(s.opening,{leading:true}):null};}
- messages(messages,{pending='',buffer={word:pending}}={}){return messages.map(m=>{if(m.kind!=='narrative')return m;let events;
+ messages(messages,{pending='',buffer={word:pending}}={}){
+  // The question of a clarification has no CR, so the prompt follows it.
+  const question=this.game.analysis?.outcome==='clarification'?messages.findLast(m=>m.kind==='error'&&!m.lower_projected):null;
+  return messages.map(m=>{if(m.kind==='error')return {...m,lower_text:' '+m.text.toUpperCase()+(m===question?'':'\r')};if(m.kind!=='narrative')return m;let events;
   if(m.screen_pause)events=[{op:'pause'}];
   else if(m.screen_ack)events=[{op:'acknowledge',reason:'ending'}];
   else if(m.screen_clear)events=[...Array.from({length:18},()=>[{op:'word',text:'',delimiter:'\r',formatted:true},{op:'counter',value:0}]).flat(),{op:'clear-picture'}];
