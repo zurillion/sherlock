@@ -71,12 +71,37 @@ La differenza tra i due motori vista prima (71 su 96 contro 75 su 128) non
 indica quindi un comportamento diverso: la decisione è la stessa, con la
 stessa soglia, lo stesso personaggio e lo stesso effetto.
 
+## Il minuto in più o in meno: la porta di quercia
+
+Aggiornamento 24 dicembre 2026. Il turno d’arrivo del maggiore non dipende
+solo dal numero di estrazioni: arriva **un minuto prima quando trova già
+aperta la «heavy oak door»** di casa sua, perché non spende il turno per
+aprirla.
+
+La porta di Sidmouth Street e quella tra l’ingresso e il salotto della
+villa di Leatherhead sono **lo stesso oggetto** del gioco (entità 48): chi
+la apre a Leatherhead la apre anche a Londra. Di solito chi passa la
+richiude tre minuti dopo. Nel seme 127 del motore ricostruito il giardiniere
+l’ha aperta alle 21:00 e non l’ha più richiusa; il maggiore, uscito alle
+23:04, è passato alle 23:06 invece che alle 23:07.
+
+Regola: entra nella fumeria alle 23:49 più il numero di estrazioni, un
+minuto prima con la porta aperta. Vale in tutte le 256 partite.
+
+| Estrazioni | Porta | Entra al comando | Originale | Motore ricostruito |
+|---:|---|---:|---:|---:|
+| 4 | chiusa | 118 | 9 | 12 |
+| 4 | aperta | 117 | 0 | 1 (seme 127) |
+| 5 | chiusa | 120 | 17 | 9 |
+| 5 | aperta | 118 | 2 (semi 37 e 67) | 1 (seme 99) |
+
+Succede quindi anche nell’originale. Con cinque estrazioni e la porta
+aperta entra alle 23:53, in tempo per il comando 118; con la porta chiusa
+alle 23:54, quando Holmes è già uscito. L’esito della serie non cambia in
+nessuno dei quattro casi con la porta aperta.
+
 ## Cosa resta aperto
 
-- **Un minuto non spiegato.** Nel motore ricostruito, con quattro
-  estrazioni il maggiore entra al comando 118 in dodici partite e al
-  comando 117 in una (seme 127). Nell’originale con quattro estrazioni entra
-  sempre al 118. L’esito non cambia, ma la causa non è stata cercata.
 - **Ora del finale.** L’originale chiude tra l’01:02 e l’01:12, il motore
   ricostruito tra l’01:02 e l’01:14: stessi minuti più frequenti, code
   diverse. Dipende da altre estrazioni, non misurate qui.

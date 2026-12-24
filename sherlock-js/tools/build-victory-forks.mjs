@@ -10,9 +10,11 @@ import { fileURLToPath } from 'node:url';
 const dir = process.argv[2], at = process.argv.indexOf('--out'), out = at < 0 ? fileURLToPath(new URL('../results/victory-forks/summary.json', import.meta.url)) : process.argv[at + 1];
 // Lestrade's tests come in rounds of up to four; a round stops at the first test that passes.
 export const firstRound = draws => { for (const d of draws) { if (d.percent <= d.operand) return d.rule; if (d.rule === 'E9CF') return null; } return null; };
+// The cabbie's last wait for a customer (F2BA, 4 plus the draw) started before Holmes comes back at command 229.
+const cabWait = g => { const last = (g.cab_waits || []).filter(d => d.at > 200 && d.at <= 229).at(-1); return last ? { command: last.at, clock: last.clock, value: last.value } : null; };
 export const rowOf = (g, search) => {
   const major = g.draws.filter(d => d.rule === 'F0AA'), lestrade = g.draws.filter(d => d.rule !== 'F0AA');
-  return { seed: g.seed, major_tests: major.map(d => d.percent), lestrade_tests: lestrade.length, lestrade_first_round: lestrade.length ? firstRound(lestrade) ?? 'none passed' : 'not reached', gun: g.gun, cab_leaves: g.cab_leaves, ended: g.ended, done: g.done, clock: g.clock };
+  return { seed: g.seed, major_tests: major.map(d => d.percent), lestrade_tests: lestrade.length, lestrade_first_round: lestrade.length ? firstRound(lestrade) ?? 'none passed' : 'not reached', gun: g.gun, cab_wait: cabWait(g), cab_leaves: g.cab_leaves, ended: g.ended, done: g.done, clock: g.clock };
 };
 export const branch = r => r.major_tests.length >= 4 ? 'major too late' : r.lestrade_first_round === 'E9C3' ? 'Lestrade walks away' : r.cab_leaves.includes(229) ? 'cab drives away' : 'victory';
 

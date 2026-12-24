@@ -40,3 +40,14 @@ test('Victory forks: a victory replays on the rebuilt engine', async () => {
   const game = await playRebuilt(route(), r.seed); game.draws = game.draws.filter(d => d.rule === 'F0AA' || d.at <= search);
   assert.deepEqual(rowOf(game, search), r, `seed ${r.seed}`);
 });
+
+test('Victory forks: the cab drives away only when a wait of four turns starts at 13:51', () => {
+  // The last tick of command 226 is the first one after which nobody is left in the cab; a wait drawn there
+  // is counted down at commands 227, 228 and twice at 229, so only the shortest one, 4 + 0, runs out.
+  for (const [name, engine] of Object.entries(summary.engines)) {
+    const reached = engine.rows.filter(r => r.done >= 229); assert(reached.length > 70, name);
+    for (const r of reached) assert.equal(r.cab_leaves.includes(229), r.cab_wait?.clock === 'Tue 01:51pm' && r.cab_wait.value === 0, `${name} seed ${r.seed}`);
+    const there = reached.filter(r => r.cab_wait?.clock === 'Tue 01:51pm');
+    assert(there.some(r => r.cab_wait.value > 0), name); assert(there.some(r => r.cab_wait.value === 0), name);
+  }
+});

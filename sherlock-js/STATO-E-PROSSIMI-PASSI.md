@@ -130,13 +130,17 @@ più di cento.
 - **Finali nelle serie di Brown: chiuso il 23 dicembre 2026.** Il bivio
   è una sola estrazione, la prima di `$F0AA` (soglia 20) nel programma
   notturno del maggiore: vale in 128 partite su 128 per ciascun motore.
-  [Dossier](BIVIO-BROWN.md). Restano un minuto non spiegato nell’arrivo
-  del maggiore (seme 127 del motore ricostruito).
+  [Dossier](BIVIO-BROWN.md). Il minuto di differenza nell’arrivo del
+  maggiore è spiegato (24 dicembre 2026): trova già aperta la «heavy oak
+  door», che è lo stesso oggetto della porta di Leatherhead; succede in
+  entrambi i motori.
 - **Bivi del percorso di vittoria: chiuso il 23 dicembre 2026.** Quattro
   esiti decisi da tre fatti casuali (partenza del maggiore, Lestrade al
   torrente, cab di Parliament Street), uguali nei due motori in 128
-  partite su 128. [Dossier](BIVI-PERCORSO-VITTORIA.md). Resta da
-  ricostruire quale somma di attese fa ripartire il cab al comando 229.
+  partite su 128. [Dossier](BIVI-PERCORSO-VITTORIA.md). Il cab riparte
+  al comando 229 solo se un’attesa del cliente comincia alle 13:51 (primo
+  turno col cab vuoto) e la sua estrazione vale 0: regola senza eccezioni
+  nei due motori (24 dicembre 2026).
 - **Velocità del motore autonomo**: dal commit `62345a5` (24 ottobre) ogni
   passo di ogni personaggio ricaricava e risalvava per intero lo stato dei
   programmi e l’archivio dei record. Ora lo stato dei programmi è l’oggetto

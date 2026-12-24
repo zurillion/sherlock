@@ -12,8 +12,11 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url), ROUTE = 'results/victory-route/victoria-full-route.txt';
 const word = (m, a) => m[a] | m[a + 1] << 8, hex = n => n.toString(16).toUpperCase().padStart(4, '0');
 export const route = () => readFileSync(new URL(ROUTE, root), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+// Command 229 brings Holmes back to the cab waiting in Parliament Street.
+export const RETURN = 229;
 const RULES = new Set(['F0AA', 'E9A7', 'E9B5', 'E9C3', 'E9CF']), SEARCH = 'CLOSELY EXAMINE STREAM';
-const blank = (engine, seed) => ({ engine, seed, draws: [], gun: null, cab_leaves: [], refused: [], ended: null, ending: null, done: 0 });
+// F2BA is the cabbie's wait for a customer: 4 plus a draw of 0 to 4 turns.
+const blank = (engine, seed) => ({ engine, seed, draws: [], cab_waits: [], gun: null, cab_leaves: [], refused: [], ended: null, ending: null, done: 0 });
 const notice = (game, at, text) => {
   text = text.replace(/\s+/g, ' ').trim();
   if (game.gun === null && /pulls out a gun/.test(text)) game.gun = at;
@@ -30,11 +33,11 @@ export async function playOriginal(commands, seed) {
   // D2EC is the exit of the random routine, with the signed result in A.
   original.observer = (pc, cpu, m) => {
     if (pc === 0xD2AD) pending = { rule: hex(word(m, 0x9FD9)), at: game.done + 1, operand: m[0xA034] };
-    else if (pc === 0xD2EC && pending) { const a = cpu.a < 128 ? cpu.a : cpu.a - 256; if (RULES.has(pending.rule)) game.draws.push({ ...pending, percent: Math.abs(a) + 1 }); pending = null; }
+    else if (pc === 0xD2EC && pending) { const a = cpu.a < 128 ? cpu.a : cpu.a - 256; if (RULES.has(pending.rule)) game.draws.push({ ...pending, percent: Math.abs(a) + 1 }); else if (pending.rule === 'F2BA') game.cab_waits.push({ at: pending.at, value: Math.abs(a), clock: original.clock().label }); pending = null; }
   };
   for (const command of commands) {
     const out = original.command(command); game.done++;
-    notice(game, game.done, out.messages.map(m => m.text).join(' '));
+    notice(game, game.done, out.messages.map(m => m.text).join(' ')); if (game.done === RETURN) game.clock_at_return = original.clock().label;
     if (original.ended) { game.ended = game.done; game.ending = original.ended.text_pointer ?? null; break; }
   }
   game.clock = original.clock().label; return game;
@@ -45,12 +48,12 @@ export async function playRebuilt(commands, seed) {
   const data = JSON.parse(readFileSync(new URL('data/game.json', root)));
   const game = blank('rebuilt', seed);
   const session = new ClientSession(data, { npc_profile: 'world-v5', seed, random_model: 'substitute' });
-  session.game.runtimeRandom.observer = (e, operands) => { if (RULES.has(e.instruction)) game.draws.push({ rule: e.instruction, at: game.done + 1, operand: operands?.[1] ?? null, percent: e.result + 1 }); };
+  session.game.runtimeRandom.observer = (e, operands) => { if (e.instruction === 'F2BA') game.cab_waits.push({ at: game.done + 1, value: e.result, clock: session.game.world.clock().label }); if (RULES.has(e.instruction)) game.draws.push({ rule: e.instruction, at: game.done + 1, operand: operands?.[1] ?? null, percent: e.result + 1 }); };
   for (const command of commands) {
     let out = await session.request('command', { command }), text = out.messages.map(m => m.text).join(' ');
     for (let guard = 0; out.running && guard < 20000; guard++) { out = await session.request('continue-command', { job: out.job, interrupt: false }); text += ' ' + out.messages.map(m => m.text).join(' '); }
     if (out.state?.analysis?.outcome === 'not_translated') { game.untranslated = { command, at: game.done + 1, notice: String(out.state.analysis.notice ?? '').slice(0, 160) }; break; }
-    game.done++; notice(game, game.done, text);
+    game.done++; notice(game, game.done, text); if (game.done === RETURN) game.clock_at_return = session.game.world.clock().label;
     if (out.state?.game_over) { game.ended = game.done; game.ending = text.replace(/\s+/g, ' ').trim().slice(-90); break; }
   }
   game.clock = session.game.world.clock().label; return game;

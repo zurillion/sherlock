@@ -17,7 +17,7 @@ const notice = (game, at, text) => {
   if (game.enters === null && /Ffoulkes enters/.test(text)) game.enters = at;
   if (game.confesses === null && /my shameful secret/.test(text)) game.confesses = at;
 };
-const blank = (engine, seed) => ({ engine, seed, draws: [], enters: null, confesses: null, ended: null, done: 0 });
+const blank = (engine, seed) => ({ engine, seed, draws: [], door_open: null, enters: null, confesses: null, ended: null, done: 0 });
 
 export async function playOriginal(commands, seed) {
   const { OriginalGame } = await import('../original/bridge.mjs');
@@ -29,7 +29,9 @@ export async function playOriginal(commands, seed) {
   original.observer = (pc, cpu, m) => {
     if (pc === 0xD2AD) pending = { rule: hex(word(m, 0x9FD9)), at: game.done + 1, actor: m[0xA036], operand: m[0xA034], width: cpu.a };
     // For a duration the operand is its fixed part: only the drawn part is kept, as in the rebuilt engine.
-    else if (pc === 0xD2EC && pending) { const a = cpu.a < 128 ? cpu.a : cpu.a - 256; if (RULES.has(pending.rule)) game.draws.push({ ...pending, operand: pending.rule === 'F0AA' ? pending.operand : null, result: Math.abs(a) }); pending = null; }
+    else if (pc === 0xD2EC && pending) { const a = cpu.a < 128 ? cpu.a : cpu.a - 256; if (RULES.has(pending.rule)) game.draws.push({ ...pending, operand: pending.rule === 'F0AA' ? pending.operand : null, result: Math.abs(a) });
+      // Entity 48, the heavy oak door on the major's way out: bit 5 of its attribute byte (record + 5) is "open".
+      if (pending.rule === 'F0AA') game.door_open = (m[word(m, 0x8B70 + 3 * 48) + 5] & 32) !== 0; pending = null; }
   };
   for (const command of commands) {
     const out = original.command(command); game.done++;
@@ -47,6 +49,7 @@ export async function playRebuilt(commands, seed) {
   session.game.runtimeRandom.observer = (e, operands) => {
     if (!RULES.has(e.instruction)) return;
     game.draws.push({ rule: e.instruction, at: game.done + 1, actor: e.actor, operand: operands?.[1] ?? null, width: e.width, result: e.result });
+    if (e.instruction === 'F0AA') game.door_open = (session.game.world.entities[48].attributes & 32) !== 0;
   };
   for (const command of commands) {
     let out = await session.request('command', { command }), text = out.messages.map(m => m.text).join(' ');

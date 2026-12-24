@@ -82,8 +82,35 @@ partita dell’originale (seme 62) e in due del motore ricostruito (semi 5 e
 117) riparte proprio in quel turno: i comandi successivi falliscono e la
 serie non arriva alla vittoria.
 
-Qui non c’è una singola estrazione da indicare: l’istante in cui il cab
-riparte dipende dalla somma di tutte le sue attese precedenti.
+**Aggiornamento 24 dicembre 2026: la regola è trovata.** Il cab riparte
+al comando 229 quando succedono insieme due cose:
+
+1. una nuova attesa del cliente (`$F2BA`) comincia **alle 13:51**,
+   nell’ultimo turno del comando 226;
+2. l’estrazione di quell’attesa vale **0**, cioè l’attesa è la più corta
+   possibile: quattro turni.
+
+Perché proprio lì. Finché Mrs Jones è nel cab, il vetturino che comincia
+un’attesa trova subito qualcuno a bordo (`$F2C2`) e passa alla fase
+«dove andiamo?» (`$F2D3`), che non lo fa mai ripartire. Mrs Jones viene
+portata via al comando 227. Un’attesa cominciata nell’ultimo turno del 226
+è la prima che trova il cab vuoto: viene scalata ai comandi 227, 228 e due
+volte al 229 (che dura due minuti). Quattro scatti: basta solo l’attesa di
+quattro. Un’attesa cominciata più tardi non fa in tempo a scadere; una
+cominciata prima trova ancora Mrs Jones.
+
+| | Originale | Motore ricostruito |
+|---|---:|---:|
+| Partite arrivate al comando 229 | 96 | 82 |
+| Attesa cominciata alle 13:51 | 7 | 9 |
+| … con estrazione 0: il cab riparte | 1 | 2 |
+| … con estrazione 1–4: il cab resta | 6 | 7 |
+| Attesa cominciata in un altro minuto: il cab resta | 89 | 73 |
+| Eccezioni alla regola | 0 | 0 |
+
+Il minuto in cui comincia l’attesa dipende dalla somma delle attese
+precedenti del vetturino (tre estrazioni dal comando 216), quindi le
+estrazioni in gioco sono più d’una; ma l’esito si legge tutto dall’ultima.
 
 ## Cosa dice e cosa non dice
 
@@ -98,8 +125,6 @@ riparte dipende dalla somma di tutte le sue attese precedenti.
 
 ## Cosa resta aperto
 
-- **Il turno esatto del cab.** Non ho ricostruito quale somma di attese lo
-  fa ripartire al comando 229.
 - **Minuto del finale anticipato.** L’originale chiude al comando 131 (31
   partite) o 134 (una); il motore ricostruito al 131 (39), 132, 133 o 135
   (sette in tutto). Dipende da altre estrazioni, non cercate.

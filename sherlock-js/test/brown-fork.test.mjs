@@ -37,3 +37,14 @@ test('Brown fork: a game that goes on replays on the rebuilt engine', async () =
   const r = summary.engines.rebuilt.rows.find(r => !r.ended);
   assert.deepEqual(row(await playRebuilt(route().slice(0, 120), r.seed)), pick(r), `seed ${r.seed}`);
 });
+
+test('The major reaches the den a minute earlier when the heavy oak door is already open', () => {
+  // He leaves at 23:00 plus one minute per test and enters at 23:49 plus the tests, one less with the door open;
+  // commands 115 to 118 end at 23:50 to 23:53, and after that Holmes has left and sees him only at command 120.
+  const expected = (tests, open) => { const minute = 49 + tests - (open ? 1 : 0); return minute <= 53 ? 115 + minute - 50 : 120; };
+  for (const [name, engine] of Object.entries(summary.engines)) {
+    for (const row of engine.rows) assert.equal(row.enters, expected(row.percents.length, row.door_open), `${name} seed ${row.seed}`);
+    assert(engine.door_found_open.length > 0, name);
+    assert(engine.door_found_open.some(g => g.enters < expected(g.tests, false)), name);
+  }
+});
