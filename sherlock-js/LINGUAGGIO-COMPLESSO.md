@@ -128,6 +128,11 @@ aggiunge spazio, punto e CR, come il laboratorio `native_lookup`.
 
 ## Tre confini ancora espliciti
 
+Aggiornamento del 24 dicembre 2026: le citazioni residue che restano dentro
+la riga sono ora riprodotte, anche quando la allungano. Resta dichiarata
+solo la ricerca che esce dalla riga
+([Copertura per situazione](COPERTURA-PER-SITUAZIONE.md)).
+
 Non considero equivalenti questi casi:
 
 1. Una citazione residua può iniziare sul punto finale della nuova riga e

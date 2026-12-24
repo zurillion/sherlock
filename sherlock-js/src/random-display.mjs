@@ -562,7 +562,7 @@ export class RandomDisplay {
  normalizeCapital(c){this.state.capitalizationFlag=normalizedCapital(this.state.capitalizationFlag,c);}
  moneyCapital(pence){if(moneyClearsCapital(pence))this.state.capitalizationFlag=0;}
  normalizeSpacing(c){const s=this.state;if(!s)return;this.normalizeCapital(c);if(c==='\n'||c==='\r')s.spacingFlag=0;else if(c!==' '||s.spacingFlag!=null&&s.spacingFlag!==0)s.spacingFlag=1;}
- flush(wrapFrame=null){const s=this.state,word=s.pending;if(!word.length)return;const exactSpacing=s.remaining===word.length;if(s.remaining<word.length){if(wrapFrame||this.glyphFrame)this.glyphResidue(' ',wrapFrame??this.glyphFrame-6,s.windowMode===1&&s.counter!==15?17:35,0x5A20);else if(this.upperGlyphKnown===false){delete s.scratch[0x5D22];delete s.scratch[0x5D23];delete s.scratch[0x5D1E];delete s.scratch[0x5D24];delete s.scratch[0x5D25];delete s.scratch[0x5D20];delete s.scratch[0x5D26];delete s.scratch[0x5D21];delete s.scratch[0x5D27];delete s.scratch[0x5D28];delete s.scratch[0x5D29];delete s.scratch[0x5D2A];delete s.scratch[0x5D2B];}this.normalizeSpacing('\r');this.newline();}const exact=s.remaining===word.length;for(const [i,c]of [...word].entries()){this.normalizeSpacing(c);this.glyphResidue(c,this.glyphFrame,s.cursor,0x5C0B,word.length-i);this.put(c,this.glyphFrame,word.length-i);}s.pending='';if(exactSpacing)s.spacingFlag=0;if(exact)s.started=false;}
+ flush(wrapFrame=null){const s=this.state,word=s.pending;if(!word.length)return;if(s.residue){s.residue=false;this.releasedResidue=word;}const exactSpacing=s.remaining===word.length;if(s.remaining<word.length){if(wrapFrame||this.glyphFrame)this.glyphResidue(' ',wrapFrame??this.glyphFrame-6,s.windowMode===1&&s.counter!==15?17:35,0x5A20);else if(this.upperGlyphKnown===false){delete s.scratch[0x5D22];delete s.scratch[0x5D23];delete s.scratch[0x5D1E];delete s.scratch[0x5D24];delete s.scratch[0x5D25];delete s.scratch[0x5D20];delete s.scratch[0x5D26];delete s.scratch[0x5D21];delete s.scratch[0x5D27];delete s.scratch[0x5D28];delete s.scratch[0x5D29];delete s.scratch[0x5D2A];delete s.scratch[0x5D2B];}this.normalizeSpacing('\r');this.newline();}const exact=s.remaining===word.length;for(const [i,c]of [...word].entries()){this.normalizeSpacing(c);this.glyphResidue(c,this.glyphFrame,s.cursor,0x5C0B,word.length-i);this.put(c,this.glyphFrame,word.length-i);}s.pending='';if(exactSpacing)s.spacingFlag=0;if(exact)s.started=false;}
  // A9B7 owns a reused word workspace. Flushing resets its pointer, not bytes.
  lexicalWorkspace(copies=[],candidateCopies=[]){
   const b=this.state?.wordBuffer;if(!b)return;
@@ -592,7 +592,7 @@ export class RandomDisplay {
  // Dictionary/name emission is suppressed earlier at A887. Hidden output
  // uses the shared word pointer but never advances the screen cursor.
  hiddenSpacing(c,length){if(this.world.npcs?.outputChannel==null){this.state.spacingFlag=null;return;}if(this.world.npcs.outputChannel!==0)return;if(![' ','\n','\r','"'].includes(c))return;if(length){for(let i=0;i<length;i++){const kind=this.state.wordBuffer.capitalClasses?.[i]??(this.state.wordBuffer.bytes[i]==null?null:capitalKind(String.fromCharCode(this.state.wordBuffer.bytes[i])));if(kind===null)this.state.capitalizationFlag=null;else if(kind>=0)this.state.capitalizationFlag=kind;}if(this.state.remaining<length)this.normalizeSpacing('\r');this.state.spacingFlag=1;/* A nonempty buffered word emits non-space characters. */if(this.state.remaining===length)this.state.spacingFlag=0;}this.normalizeSpacing(c);}
- bufferFeed(c,{known=true,hidden=false}={}){const s=this.state;if(!s)return;const b=s.wordBuffer??(s.wordBuffer={bytes:Array(128).fill(null),index:0});if(hidden)this.hiddenSpacing(c,b.index);if(!b.capitalClasses)b.capitalClasses=b.bytes.map(v=>v==null?null:capitalKind(String.fromCharCode(v)));if([' ','\n','\r','"'].includes(c)){b.index=0;return;}if(c==='\b'){b.index=Math.max(0,b.index-1);return;}if(b.index>=128)throw new RandomInputsUnavailable('Buffer parola oltre il confine ricostruito');b.capitalClasses[b.index]=capitalKind(c);b.bytes[b.index++]=known?(c==='£'?96:c.charCodeAt(0)):null;}
+ bufferFeed(c,{known=true,hidden=false}={}){const s=this.state;if(!s)return;const b=s.wordBuffer??(s.wordBuffer={bytes:Array(128).fill(null),index:0});if(hidden)this.hiddenSpacing(c,b.index);/* A9DF flushes the shared word: a visible word still waiting is lost with the hidden one. */if(hidden&&s.pending&&[' ','\n','\r','"'].includes(c)){s.pending='';if(s.residue)s.residue=false;else this.lostWord=true;}/* The letters themselves, for the word a text leaves waiting. */s.heldWord=[' ','\n','\r','"'].includes(c)?'':c==='\b'?(s.heldWord??'').slice(0,-1):(s.heldWord??'')+c;if(!b.capitalClasses)b.capitalClasses=b.bytes.map(v=>v==null?null:capitalKind(String.fromCharCode(v)));if([' ','\n','\r','"'].includes(c)){b.index=0;return;}if(c==='\b'){b.index=Math.max(0,b.index-1);return;}if(b.index>=128)throw new RandomInputsUnavailable('Buffer parola oltre il confine ricostruito');b.capitalClasses[b.index]=capitalKind(c);b.bytes[b.index++]=known?(c==='£'?96:c.charCodeAt(0)):null;}
  feed(c,{buffer=true,preserveClearDescriptor=false}={}){
   const s=this.state;if(!s)return;if(buffer)this.bufferFeed(c,{known:!/[A-Za-z]/.test(c)});
   if(c==='\b'){s.pending=s.pending.slice(0,-1);return;}
@@ -641,7 +641,7 @@ export class RandomDisplay {
  }
  // Lower-channel rejection preserves low stack only for callers separately proved
  // by the complete original pipeline. Clarifications and other errors revoke it.
- error(messages,{inline=false}={}){this.setChannel(1);const s=this.state;if(!s)return;this.invalidateGlyphExtras({preserveLow:messages.length>0&&messages.every(m=>m.preserve_renderer_low===true),preserve1F:messages.length>0&&messages.every(m=>m.preserve_renderer_1f===true),preserve23:messages.length>0&&messages.every(m=>m.preserve_renderer_23===true),preserve22:messages.length>0&&messages.every(m=>m.preserve_renderer_22===true),preserve1E:messages.length>0&&messages.every(m=>m.preserve_renderer_1e===true),preserve24:messages.length>0&&messages.every(m=>m.preserve_renderer_24===true),preserve25:messages.length>0&&messages.every(m=>m.preserve_renderer_25===true),preserve20:messages.length>0&&messages.every(m=>m.preserve_renderer_20===true),preserve26:messages.length>0&&messages.every(m=>m.preserve_renderer_26===true),preserve21:messages.length>0&&messages.every(m=>m.preserve_renderer_21===true),preserve27:messages.length>0&&messages.every(m=>m.preserve_renderer_27===true),preserve28:messages.length>0&&messages.every(m=>m.preserve_renderer_28===true),preserve29:messages.length>0&&messages.every(m=>m.preserve_renderer_29===true),preserve2A:messages.length>0&&messages.every(m=>m.preserve_renderer_2a===true),preserve2B:messages.length>0&&messages.every(m=>m.preserve_renderer_2b===true),preserveLowerClear:messages.length>0&&messages.every(m=>m.lower_scenery_clear===true)});if(this.world.npcs)this.world.npcs.dictionaryReference=null;
+ error(messages,{inline=false}={}){this.setChannel(1);const s=this.state;if(!s){this.setChannel(0);return;}this.invalidateGlyphExtras({preserveLow:messages.length>0&&messages.every(m=>m.preserve_renderer_low===true),preserve1F:messages.length>0&&messages.every(m=>m.preserve_renderer_1f===true),preserve23:messages.length>0&&messages.every(m=>m.preserve_renderer_23===true),preserve22:messages.length>0&&messages.every(m=>m.preserve_renderer_22===true),preserve1E:messages.length>0&&messages.every(m=>m.preserve_renderer_1e===true),preserve24:messages.length>0&&messages.every(m=>m.preserve_renderer_24===true),preserve25:messages.length>0&&messages.every(m=>m.preserve_renderer_25===true),preserve20:messages.length>0&&messages.every(m=>m.preserve_renderer_20===true),preserve26:messages.length>0&&messages.every(m=>m.preserve_renderer_26===true),preserve21:messages.length>0&&messages.every(m=>m.preserve_renderer_21===true),preserve27:messages.length>0&&messages.every(m=>m.preserve_renderer_27===true),preserve28:messages.length>0&&messages.every(m=>m.preserve_renderer_28===true),preserve29:messages.length>0&&messages.every(m=>m.preserve_renderer_29===true),preserve2A:messages.length>0&&messages.every(m=>m.preserve_renderer_2a===true),preserve2B:messages.length>0&&messages.every(m=>m.preserve_renderer_2b===true),preserveLowerClear:messages.length>0&&messages.every(m=>m.lower_scenery_clear===true)});if(this.world.npcs)this.world.npcs.dictionaryReference=null;
   // A027 selects the unbuffered lower channel. C1FD wraps at 36 characters,
   // including the dictionary's initial space; CR scrolls before the prompt.
   // Proven flat6894 errors publish the selected model descriptor after
@@ -674,20 +674,25 @@ export class RandomDisplay {
    this.lowerText(text+(lineEnds?'\r':''));if(this.world.npcs)this.world.npcs.dictionaryReference=Number.isInteger(message.dictionary_reference)&&message.dictionary_reference>=0&&message.dictionary_reference<=65535?message.dictionary_reference:null;}
   this.setChannel(0); // D710/D7CA/CB74 write zero, rather than restoring the incoming channel.
  }
- lexed(tokens){const s=this.state;if(!s)return;s.counter=0;this.wideWindow();
+ lexed(tokens){this.lostWord=false;this.releasedResidue=null;const s=this.state;if(!s)return;s.counter=0;this.wideWindow();
   // D719/C142 reset the row and its count. The pending pointer survives.
-  // DA6D may already have replaced the first byte with the lexer's NUL.
-  // Project an intact suffix when all remaining bytes still belong to it.
-  const buffer=s.wordBuffer,raw=buffer?.bytes.slice(0,buffer.index);
-  const retained=/^[a-z]{2,}\.$/i.test(s.pending)&&raw?.length===s.pending.length&&
-   raw[0]===0&&raw.slice(1).every(byte=>byte!==null)&&
-   String.fromCharCode(...raw.slice(1)).toLowerCase()===s.pending.slice(1).toLowerCase();
-  // D820 sets initial capitalization before the first action's CR.
-  const suffix=s.pending.slice(1).toLowerCase();
-  s.pending=retained?'\0'+(s.forceUppercase===1?suffix.toUpperCase():suffix[0].toUpperCase()+suffix.slice(1)):'';
+  // DA6D writes the letters of each typed word after its first one, and DA75
+  // a NUL, over that very buffer: a word that a text left waiting comes out
+  // before the next one with its length and what the typing left there.
+  const buffer=s.wordBuffer,raw=buffer?.bytes.slice(0,buffer.index)??[],held=s.heldWord??s.pending;
+  let residue='';
+  if(raw.every((byte,i)=>byte!==null||held[i])){
+   let capital=true; // D820 sets initial capitalization before the first action's CR.
+   for(const [i,byte] of raw.entries()){
+    const c=(byte===null?held[i]:byte===96?'£':String.fromCharCode(byte)).toLowerCase(),letter=c>='a'&&c<='z';
+    residue+=letter&&(capital||s.forceUppercase===1)?c.toUpperCase():c;
+    if(letter)capital=false;else if(c==='.')capital=true;
+   }
+  }
+  s.pending=residue;s.residue=residue!=='';
   if(!s.tokens)return;
   for(let i=0;i<96;i++){s.tokens[i]=0;s.tokenKnown[i]=true;}const bytes=tokens.flatMap(t=>[t.type,...([128,160,176,192].includes(t.type)?[]:[t.value>>>8,t.value&255])]);for(const [i,v]of bytes.entries()){s.tokens[i]=v;s.tokenKnown[i]=true;}}
- quoted(quote,{consumed=false}={}){const s=this.state;if(!s?.tokens)return;const size=quote.tokens.slice(0,-1).reduce((n,t)=>n+([128,160,176,192].includes(t.type)?1:3),0),at=quote.tokenPointer-0x5B81+size;if(at>=0&&at<s.tokens.length){s.tokens[at]=consumed?144:192;s.tokenKnown[at]=true;}}
+ quoted(quote,{consumed=false}={}){const s=this.state;if(!s?.tokens)return;const size=quote.tokens.slice(0,-1).reduce((n,t)=>n+([128,160,176,192].includes(t.type)?1:3),0),at=(quote.closing??quote.tokenPointer+size)-0x5B81;if(at>=0&&at<s.tokens.length){s.tokens[at]=consumed?144:192;s.tokenKnown[at]=true;}}
  rowByte(text,row,byteX){
   let result=0;for(let column=0;column<36;column++){
    const c=text[column]||' ',code=c==='£'?96:c.charCodeAt(0),glyph=spectrumGlyph(this.data.spectrum,code);

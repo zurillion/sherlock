@@ -16,7 +16,7 @@ test('Native parameter variants keep caller C independent of descriptor and B',a
 });
 test('A composed proper room prefix replaces actor-name C with its deeper saved scan F',()=>{
  const g=new Game(data,{npc_profile:'world-v5',seed:1}),p=g.sourceDisplay,seen=[],glyph=p.glyphResidue.bind(p);p.glyphResidue=(c,frame,...args)=>{if(frame===0x5D32)seen.push(c);return glyph(c,frame,...args);};
- p.upperGlyphKnown=true;p.glyphResidue('r',0x5D2A,8,0x5C0B,1);assert.equal(p.read(0x5D26),2);
+ p.setChannel(0);p.upperGlyphKnown=true;p.glyphResidue('r',0x5D2A,8,0x5C0B,1);assert.equal(p.read(0x5D26),2);
  g.npcRuntime.print('682A',2,{object:31,action:29,args:[10,255],actorNameFrame:0x5D2A,actorNameUpper:true,roomNameFrame:0x5D32,preserveGlyphFlags:true},[],{force:true});
  assert(seen.join('').toLowerCase().includes('parliament'));assert.equal(p.read(0x5D26),0);assert.equal(p.read(0x5D25),0x5C,'independent descriptor D is now owned');
 });

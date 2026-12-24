@@ -50,7 +50,7 @@ ipotesi; 128 seed ciascuno), i due motori a confronto:
 | | Originale | Motore sostitutivo | Modello |
 |---|---:|---:|---:|
 | Prime estrazioni | 33.536 | 33.536 | |
-| Seconde ogni prima | 40,9% | 39,4% | 39,8% |
+| Seconde ogni prima | 40,9% | 39,7% | 39,8% |
 | Valore 1 ogni seconda | 0,75% (103) | 0,89% (118) | 0,78% |
 | Richiami stampati | 57 | 82 | |
 

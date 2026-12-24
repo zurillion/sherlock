@@ -199,8 +199,11 @@ trovata: è la stessa nei due motori ([Il bivio nella serie di Brown](BIVIO-BROW
   dipendenza tra un byte e il successivo; il generatore sostitutivo no.
   Poteva contare solo per il ricordo spontaneo (`$E686` seguita da
   `$E695`): misurata, non si vede ([dossier](RICORDI-SPONTANEI.md)).
-- **Copertura per decisione, non per situazione.** Come per l’originale:
-  ogni decisione ha dato i suoi esiti in almeno una situazione.
+- **Copertura per decisione.** Questa misura dice che ogni decisione ha
+  dato i suoi esiti in almeno una situazione. Il confronto in situazioni
+  generate a caso è in [Copertura per situazione](COPERTURA-PER-SITUAZIONE.md),
+  che ha corretto molte regole dopo questa misura: le frequenze qui sopra
+  non sono state rifatte.
 
 ## Mappa della memoria
 

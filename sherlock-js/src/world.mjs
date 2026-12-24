@@ -13,6 +13,14 @@ export class World {
  get playerDue(){return this.scheduler.actors[0].due;}set playerDue(value){this.scheduler.actors[0].due=value;}
  entity(id){const e=this.entities[id];if(!e)throw Error('Unknown entity');return e;}
  roomOf(id=this.player){return this.entity(id).rooms[0];}
+ // D46C. No exit of the opium den has the hidden door, though it can be seen
+ // from there: the search stops at the end of the exits and its callers read on
+ // into the next room, whose flags pass for the gate (entity 4, the chief
+ // constable) and the low byte of whose name passes for the destination.
+ passage(room,gate){
+  const found=this.rooms[room].exits.find(e=>e.gate===gate),next=this.rooms[room+1];
+  return found??{target:next.nameWords[0]&255,gate:next.flags,direction_id:255};
+ }
  owns(owner,id){const seen=new Set();for(let p=this.entity(id).parent;p!==null;p=this.entity(p).parent){if(p===owner)return true;if(seen.has(p))throw Error('Containment cycle');seen.add(p);}return false;}
  barrier(id){const seen=new Set();let object=this.entity(id);while(object.parent!==null){const p=object.parent;if(seen.has(p))throw Error('Containment cycle');seen.add(p);object=this.entity(p);if(!(object.attributes&128)||!(object.attributes&40))return p;}return null;}
  perceived(id,actor=this.player,room=this.roomOf(actor)){
@@ -20,10 +28,12 @@ export class World {
   const b=this.barrier(id);if(b===actor)return true;if(b!==a)return false;if(b!==null)return true;return e.rooms.includes(room);
  }
  timeClass(){const hour=Math.floor(this.minutes/60)%24;if(hour>=20||hour<6)return 1;if(hour===19)return 2;if(hour===12)return 4;if(hour>=13)return 3;if(hour===6)return 5;return 4;}
- dark(actor=this.player,perceptionRoom=this.roomOf(actor)){
+ // `viewer` is whoever must see the light: a refusal is written on behalf of
+ // Holmes, who while disguised is nowhere near (CB4A).
+ dark(actor=this.player,perceptionRoom=this.roomOf(actor),viewer=actor){
   const a=this.entity(actor);if(!(a.properties&128))return false;
   if(this.barrier(actor)===null&&((this.rooms[this.roomOf(actor)].flags&128)||this.timeClass()!==1))return false;
-  return !this.entities.some(e=>e.rooms.length===1&&((e.attributes^183)&92)===0&&(e.properties&128)&&this.perceived(e.id,actor,perceptionRoom));
+  return !this.entities.some(e=>e.rooms.length===1&&((e.attributes^183)&92)===0&&(e.properties&128)&&this.perceived(e.id,viewer,viewer===actor?perceptionRoom:this.roomOf(viewer)));
  }
  move(id,room,parent=null){
   if(parent===id||(parent!==null&&this.owns(id,parent)))throw Error('Containment cycle');
@@ -37,11 +47,8 @@ export class World {
  }
  weight(id){return Math.min(255,this.entity(id).weight+this.contentsWeight(id));}
  remainingCapacity(id){return (this.entity(id).weight-this.contentsWeight(id))&255;}
- nounMatches(e,group){
-  const names=[e.noun,...e.qualifiers].filter(Boolean).map(x=>x&4095),q=group.qualifiers.map(x=>x&4095);
-  return (!group.noun||names.includes(group.noun&4095))&&q.every(id=>names.includes(id));
- }
  name(id,{indefinite=false,proper=true}={}){
+  if(this.lowerWindow)indefinite=false; // A7EE: only THE down there.
   const e=this.entity(id);let name=e.name;
   // A7D0–A7E9: YOU has a proper-name bit but remains lowercase inline.
   if(e.person&&proper&&(e.noun&32768)&&(e.noun&4095)!==0x09EE)name=name.replace(/\b\w/g,c=>c.toUpperCase());
@@ -53,7 +60,7 @@ export class World {
  }
  roomName(id,{indefinite=true,short=false}={}){
   const room=this.rooms[id],word=value=>this.data.dictionary.find(w=>w.id===(value&4095)),name=[...(short?[]:room.nameWords.slice(1).filter(Boolean).map(v=>word(v).form)),word(room.nameWords[0])?.stem].filter(Boolean).join(' ');
-  if(room.nameWords[0]&32768)return this.player===0&&/^your\b/.test(name)?name:name.replace(/\b\w/g,c=>c.toUpperCase());
+  if(room.nameWords[0]&32768)return name.replace(/\b\w/g,c=>c.toUpperCase());
   return indefinite?(({0:'the ',4096:'a ',8192:'an ',12288:'some '})[room.nameWords[0]&12288])+name:name;
  }
  clock(){const day=Math.floor(this.minutes/1440)&255,minute=this.minutes%60,h=Math.floor(this.minutes/60)%24,hour=h%12||12,period=h<12?'am':'pm';return {tick:this.tick,due:this.playerDue,day,minute,hour,period,label:`${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][day%7]} ${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}${period}`};}

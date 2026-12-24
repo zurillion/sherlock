@@ -123,8 +123,14 @@ tasto: punti automatici, domande con la risposta sulla stessa riga, a capo a
   la sottoregola; le chiamate sono 30 e danno solo 20, 40, 60 e 20, 30, 80.
   Su 256 partite dell’originale tutte e 30 sono state raggiunte, mai con
   un’altra soglia. [Dossier](SOGLIE-INDIRETTE.md).
-- **Copertura per decisione, non per situazione.** Ogni decisione ha dato
-  tutti i suoi esiti in almeno una situazione, non in ogni stato del mondo.
+- **Copertura per situazione**: **misurata il 24 dicembre 2026.** I due
+  motori giocano affiancati partite generate a caso, con le stesse
+  estrazioni; ogni differenza è una differenza di regole. All’inizio nessuna
+  di 50 partite era uguale; dopo le correzioni 875 prove (108.726
+  comandi, comprese le situazioni costruite) non mostrano differenze.
+  Restano dichiarati sei casi in cui l’originale si guasta o si blocca.
+  Non è una prova per ogni situazione possibile: ogni partita nuova è una
+  prova nuova. [Dossier](COPERTURA-PER-SITUAZIONE.md).
 - **Dipendenza tra `$E686` e `$E695`**: **chiusa il 24 dicembre 2026.**
   Le due estrazioni decidono un solo esito: Watson richiama il primo
   ricordo quando la prima percentuale è almeno 50 e la seconda vale 1.
@@ -845,6 +851,10 @@ originali, code di citazioni lette dai token vivi, modo finale delle richieste,
 pronomi/affermazioni in contesto, ripetizione @, lettore numerico con cursore
 e contatore dell'editor. Vedere [LINGUAGGIO-COMPLESSO.md](LINGUAGGIO-COMPLESSO.md)
 e `results/language-verification.json`.
+
+Dal 24 dicembre 2026 lettura della frase, scelta dell’oggetto e rifiuti
+seguono per intero le routine originali, confrontate su frasi casuali
+([Copertura per situazione](COPERTURA-PER-SITUAZIONE.md)).
 
 Sono confrontate integralmente 58 storie naturali con tutti gli attori. Tre
 storie di corruzione dei buffer rimangono fuori dalla parità: due ripristinano

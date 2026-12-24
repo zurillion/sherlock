@@ -41,7 +41,7 @@ export class ClientSession {
  messages(messages,{pending='',buffer={word:pending}}={}){
   // The question of a clarification has no CR, so the prompt follows it.
   const question=this.game.analysis?.outcome==='clarification'?messages.findLast(m=>m.kind==='error'&&!m.lower_projected):null;
-  return messages.map(m=>{if(m.kind==='error')return {...m,lower_text:' '+m.text.toUpperCase()+(m===question?'':'\r')};if(m.kind!=='narrative')return m;let events;
+  return messages.map(m=>{if(m.kind==='error')return {...m,lower_text:' '+m.text.toUpperCase()+(m===question?'':'\r')};if(m.kind!=='narrative')return m;let events;if(m.discard_word)buffer.word='';
   if(m.screen_pause)events=[{op:'pause'}];
   else if(m.screen_ack)events=[{op:'acknowledge',reason:'ending'}];
   else if(m.screen_clear)events=[...Array.from({length:18},()=>[{op:'word',text:'',delimiter:'\r',formatted:true},{op:'counter',value:0}]).flat(),{op:'clear-picture'}];
@@ -56,7 +56,7 @@ export class ClientSession {
   if(m.screen_prefix){
    // The first CR releases the residual word before this action's text.
    events[0]={...events[0],text:m.screen_prefix,formatted:true};
-   return {...m,text:m.screen_prefix.slice(1)+'\n'+m.text,screen_events:events};
+   return {...m,text:m.screen_prefix.replaceAll('\0','')+'\n'+m.text,screen_events:events};
   }
   return {...m,screen_events:events};});}
  request(operation,body={}){

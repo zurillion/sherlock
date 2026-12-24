@@ -114,7 +114,8 @@ export class OriginalGame {
     if (this.ended && !resume) { yield { complete: true, messages: [], gameOver: this.ended }; return; }
     const { cpu, m } = this, backup = { memory: m.slice(), cpu: saveCpu(cpu), inputCpu: this.inputCpu, inputStack: this.inputStack, explored: new Set(this.explored) };
     this.interruptWait = false; this.tapeOut = [];
-    // resume: continue from where an ending or QUIT stopped, at B0AC, which
+    // resume: continue from where an ending or QUIT stopped, at B0AC (at A0EB when
+    // the records ran out of memory), which
     // asks for a saved game exactly as the cassette version does.
     if (!resume) { loadCpu(cpu, this.inputCpu); m.set(this.inputStack, 0x5D00); m[0xA027] = 1; }
     const line = text.trim().toUpperCase().replace(/\.$/, ''), loading = resume || line === 'LOAD';
@@ -142,7 +143,8 @@ export class OriginalGame {
         if (pc >= 0x9E74) {
           if (pc === 0xB0A6) { if (!loading) terminal = { entry: 'B0A6', reason: 'quit' }; }
           else if (pc === 0x9E74) terminal = { entry: '9E74', reason: 'story', text_pointer: hex4(cpu.hl) };
-          else if (pc === 0xB0AC) { if (terminal) { flush(); this.ended = terminal; yield done({ gameOver: terminal }); return; } }
+          else if (pc === 0xC1D8) terminal = { entry: 'C1D8', reason: 'memory' };
+          else if (pc === 0xB0AC || pc === 0xA0EB) { if (terminal) { flush(); this.ended = terminal; yield done({ gameOver: terminal }); return; } }
           else if (pc === 0xA074) {
             flush(); const batch = messages; messages = []; phase = 0;
             if ((yield { complete: false, messages: batch, clock: this.clock() }) === true) this.interruptWait = true;

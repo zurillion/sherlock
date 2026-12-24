@@ -6,6 +6,7 @@ import {NpcPrimitives} from './npc-primitives.mjs';
 import {UnsupportedFeature} from './world.mjs';
 import {CabRoutes,account,balance,transferMoney,formatMoney,encodeMoney,wrapMoney} from './cab-economy.mjs';
 import {nodeWords} from './parser.mjs';
+import {tokenWidth} from './lexer.mjs';
 import {searchDescription} from './description-search.mjs';
 import {specialObjectBody} from './special-objects.mjs';
 import {Information} from './information.mjs';
@@ -110,9 +111,31 @@ export class NpcRuntime {
   this.ruleResults.invalidate(); // Boot input/WAIT bridge result is not yet projected.
   return messages;
  }
- prepare(actor){if(actor.id===this.w.player)return {};return this.use(({vm})=>{if(this.state.pending[actor.id]&&!this.w.scheduler.requests.some(r=>r.recipient===actor.id))this.w.scheduler.requests.unshift({sender:this.state.pending[actor.id].sender,recipient:actor.id,command:{continuation:true}});vm.prepare(actor.id);return {};});}
+ prepare(actor){if(actor.id===this.w.player)return {};return this.use(({vm})=>{this.prepareRequest(actor.id);vm.prepare(actor.id);return {};});}
+ prepareRequest(id){
+  const {pending,suspendedRequests}=this.state,{requests}=this.w.scheduler,waiting=suspendedRequests?.[id];
+  if(waiting?.length&&!pending[id])pending[id]=waiting.pop();
+  if(!pending[id])return;
+  // B91F always starts from the newest record: an order left halfway goes on
+  // before the older ones, and waits for those that came after it.
+  const at=requests.findIndex(r=>r.recipient===id),order=this.active.records.records('requests'),place=record=>order.indexOf(record);
+  if(at<0||pending[id].record&&requests[at].record&&place(pending[id].record)<place(requests[at].record))requests.unshift({sender:pending[id].sender,recipient:id,command:{continuation:true}});
+ }
+ // CCB3: the player's turn too begins with what was asked of the player (SAY
+ // TO ME). Returns its cost, zero when there is nothing left to do.
+ playerOrders(messages,actions){
+  const id=this.w.player,result=this.use(runtime=>{
+   this.prepareRequest(id);const request=this.w.scheduler.takeRequest(id);if(!request)return null;
+   return this.environment(runtime,messages,actions).request(request,{actor:id,operation:{},saved:this.state.playerRootSaved});
+  });
+  if(result?.defer){const [first=255,second=255]=result.args||[];runPlayerProgram(this,result.defer,this.state.playerRootSaved[0],[first,second],messages,actions,{order:true});return 0;}
+  return result?.handled?result.cost||0:0;
+ }
  driver(messages,actions){return {prepare:a=>this.prepare(a),step:a=>this.step(a,messages,actions),callback:(a,c,s,old)=>this.callback(a,old,messages)};}
- step(actor,messages,actions){return this.use(runtime=>{const start=runtime.vm.state(actor.id).pc;const result=runtime.vm.step(actor.id,this.environment(runtime,messages,actions,start));if(runtime.identityChange!==undefined){changeNpcIdentity(this,actor.id,runtime.identityChange);delete runtime.identityChange;}return result;});}
+ // CC5A decides once, when an actor's turn opens, whether what it does is
+ // shown (5C3C). Walking out of sight does not silence the rest of the turn.
+ shown(actor){return this.w.perceived(actor)||this.turn?.actor===actor&&this.turn.shown;}
+ step(actor,messages,actions){this.turn={actor:actor.id,shown:this.w.perceived(this.w.player,actor.id)};return this.use(runtime=>{const start=runtime.vm.state(actor.id).pc;const result=runtime.vm.step(actor.id,this.environment(runtime,messages,actions,start));if(runtime.identityChange!==undefined){changeNpcIdentity(this,actor.id,runtime.identityChange);delete runtime.identityChange;}return result;});}
  environment(runtime,messages,actions,start=null){const {vm,records}=runtime;return {
   beginStep:()=>{this.temporaryCost(0);(this.state.requestOpcodes??=[null,null])[0]=0;}, // CC89 opens each DOMAIN dispatch.
   forcedCost:value=>this.temporaryCost(value),
@@ -144,11 +167,24 @@ export class NpcRuntime {
    return this.action(action,args,c,messages,actions);
   }
  };}
+ // 9A90 answers the player's HELLO in the lower window and leaves A027 there:
+ // what is written before the next announcement goes down there as well.
+ lowerWindow(messages,compose){
+  const w=this.w,g=this.game;w.lowerWindow=true;let text;try{text=compose();}finally{delete w.lowerWindow;}
+  const line={...g.error(text.trim().toUpperCase()),lower_projected:true};messages.push(line);g.sourceDisplay.error([line]);g.sourceDisplay.setChannel(1);return text;
+ }
  print(text,actor,context,messages,{force=false}={}){
   if(this.state.executionPhase===0)this.state.announcementMode=0; // A5AD..A5B3.
   // CC37/C821 select the output by perception; successful NPC speech is
   // still printed in darkness (A2E4 only rejects dark failure output).
-  const g=this.game,visible=force||this.w.perceived(actor);
+  const g=this.game,visible=force||this.shown(actor);
+  if(visible&&this.state.outputChannel===1)return this.lowerWindow(messages,()=>g.text.render(text,{...context,actor}));
+  // A026: an amount of money, or an empty inventory, ends its line without a
+  // full stop, so what comes next goes on in lower case.
+  const before=messages.findLast(m=>m.kind==='narrative'&&m.text.trim());
+  // Whatever else is written in between ends a sentence, seen or not.
+  if(!visible)this.sentenceEnded(before);
+  else if(before!==this.closedLine&&(before?.money_ends?.some(e=>e.end===before.text.length)||before?.text.endsWith(' carrying nothing')))context={...context,continued:true};
   // F2C6's departure speech at a fresh upper row stays above the
   // saved scan registers, including its wraps before a MORE pause.
   const screen=g.sourceDisplay.state;
@@ -250,7 +286,7 @@ export class NpcRuntime {
  }
  finishObjectLine(messages,start){
   this.game.sourceDisplay.feed('\n');
-  const parts=messages.splice(start);if(parts.length)messages.push({kind:'narrative',text:parts.map(m=>m.text).join(' '),raw_text:parts.map(m=>m.raw_text??m.text).join('')+'\n'});
+  const parts=messages.splice(start);if(parts.length)messages.push({kind:'narrative',...(parts[0].discard_word?{discard_word:true}:{}),text:parts.map(m=>m.text).join(' '),raw_text:parts.map(m=>m.raw_text??m.text).join('')+'\n'});
  }
  runPlayerObject(program,action,args,messages,actions){
   const actor=this.w.player,saved=[action,args[0]??255,args[1]??255];
@@ -259,7 +295,8 @@ export class NpcRuntime {
   for(let guard=0;guard<100;guard++){
    const op=this.game.data.npcPrograms.instructions[job.pc];if(!op)throw new UnsupportedFeature('sequenza oggetto '+job.pc);
    if(op.op==='return.success'){
-    this.use(({records})=>{const predecessor=records.remove('contexts',job.record);this.state.playerRootSaved=records.returnSaved(predecessor);});
+    // A context of the player kept open by someone else's program stands for the row.
+    this.use(({records})=>{const predecessor=records.remove('contexts',job.record);if(!this.playerFrame())this.state.playerRootSaved=records.returnSaved(predecessor);});
     delete this.state.playerLocal;this.state.playerProgramCounter='9945';return;
    }
    if(op.op!=='rule')throw new UnsupportedFeature('operazione della sequenza oggetto '+job.pc);
@@ -285,12 +322,14 @@ export class NpcRuntime {
   const request=this.w.scheduler.requests.find(r=>r.sender===sender&&r.recipient===recipient&&!r.record);
   const p=this.active.records.prepend('requests',[recipient,255,command.action,...command.args,0,0,0]);if(request)request.record=p;
  }
- queue(sender,recipient,nodes,mode=nodes[0]?.subject?2:1){
-  this.use(({records})=>{const syntax=nodes.map(n=>{
-   const p=this.syntaxRecord(n,records);
-   this.recordDeferredQuote(n,records);
-   return p;
-  });for(let i=0;i<syntax.length;i++)records.arena.putWord(syntax[i]-2,syntax[i+1]||0);const p=records.prepend('requests',[recipient,0,0,0,0,syntax[0]&255,syntax[0]>>>8,mode]);this.w.scheduler.sendRequest(sender,recipient,{nodes,syntax,mode});this.w.scheduler.requests[0].record=p;});
+ queue(sender,recipient,nodes,mode=nodes[0]?.subject?2:1,readings=[{nodes}]){
+  this.use(({records})=>{const syntax=[],record=n=>{const p=this.syntaxRecord(n,records);this.recordQuotes(n,records);return p;};
+  for(const {nodes:read,lookahead,discarded=[]}of readings){
+   read.forEach((n,i)=>{for(const d of discarded.filter(d=>d.before===i))record(d.node); /* AEEA leaves these orphans allocated. */syntax.push(record(n));});
+   // AD4D frees the sentence begun after AND: the next reading starts it again.
+   if(lookahead)records.arena.release(this.syntaxRecord(lookahead,records));
+  }
+  for(let i=0;i<syntax.length;i++)records.arena.putWord(syntax[i]-2,syntax[i+1]||0);const p=records.prepend('requests',[recipient,0,0,0,0,syntax[0]&255,syntax[0]>>>8,mode]);this.w.scheduler.sendRequest(sender,recipient,{nodes,syntax,mode});this.w.scheduler.requests[0].record=p;});
  }
  // AC24 clears the nominal workspace; AC8F/AC94 and AC84 populate it.
  nominal(group){this.state.parserNominal=[group.relations[0]||0,group.relations[1]||0,group.noun||0,group.qualifiers[0]||0,group.qualifiers[1]||0].flatMap(v=>[v&255,v>>>8]);}
@@ -301,7 +340,8 @@ export class NpcRuntime {
   const allocations=[];
   const allocate=n=>{const p=this.syntaxRecord(n,records);if(allocations.length)records.arena.putWord(allocations.at(-1).pointer-2,p);allocations.push({pointer:p,discarded:false});this.recordQuotes(n,records);return p;};
   for(const [i,n]of raw.entries()){for(const d of discarded.filter(d=>d.before===i)){allocate(d.node);allocations.at(-1).discarded=true;}pointers.push(allocate(n));}
-  for(const [i,a]of allocations.entries())if(a.discarded){records.arena.putWord(allocations[i-1].pointer-2,allocations[i+1]?.pointer||0);records.arena.putWord(a.pointer-2,0); /* AEEA leaves this orphan allocated. */}
+  const kept=allocations.filter(a=>!a.discarded);for(const [i,a]of kept.entries())records.arena.putWord(a.pointer-2,kept[i+1]?.pointer||0);
+  for(const a of allocations)if(a.discarded)records.arena.putWord(a.pointer-2,0); /* AEEA leaves these orphans allocated. */
   if(lookahead){const temp=this.syntaxRecord(lookahead,records);if(pointers.length)records.arena.putWord(pointers.at(-1)-2,temp);records.arena.release(temp);if(pointers.length)records.arena.putWord(pointers.at(-1)-2,0);}
   if(pending&&pointers.length){
    records.arena.putWord(pending-2,pointers[0]);
@@ -319,41 +359,51 @@ export class NpcRuntime {
   this.use(({records})=>{
   const current=pointer;
   if(retain){records.heads.syntax=current;this.state.parserPending=current;records.heads.parsed=records.arena.word(current-2);records.arena.putWord(current-2,0);}
-  node=this.game.semanticNode(node);
-  const action=this.game.action(node);let rejected=(!!node.implicitMissing||this.game.action(node)===52)&&!retain&&!collective;this.state.sceneryFailure=null;
-  if([12,13,14,17,18,19,20,21,22,24,25,26,27,29,30,35,36,38,39,40,42,43,44,45,46,47,48,51,53,54].includes(action)&&!retain&&!collective){for(let slot=0;slot<node.groups.length;slot++){const group=node.groups[slot];if(group.noun&32768||!group.noun&&!group.qualifiers.length)break;const candidates=this.game.referenceCandidates(node,action,slot);if(!candidates.possible.length){this.state.sceneryFailure={action,slot,found:searchDescription(this.game.data,this.w,records,group,this.w.player)};rejected=true;break;}if(candidates.possible.length>1)break;}}
-  // A failed class-9 lookup with no perceived nominal target searches the
-  // room description, just like other absent references. A visible object
-  // rejected by the TAKE predicate retains its separate execution refusal.
-  if([11,23,41].includes(action)&&!retain&&!collective){const group=node.groups[0],candidates=this.game.referenceCandidates(node,action,0);if(group&&!candidates.possible.length&&!candidates.nominal.some(e=>this.game.canTake(e,{semantic:true}))){this.state.sceneryFailure={action,slot:0,found:searchDescription(this.game.data,this.w,records,group,this.w.player)};rejected=true;}}
-  this.finishPlayerResolution(!rejected&&!retain&&Boolean(action));
+  // D85B keeps the refused node until the next stage frees it. The scenery
+  // search of B6DA runs on these records, so its answer is stored here.
+  const result=retain||collective?null:this.game.resolution.resolve(node),rejected=Boolean(result?.failure);this.state.sceneryFailure=null;
+  if(result?.failure==='none'){
+   const {action,slot,slots}=result,{group,typed}=slots[slot],kind=this.game.resolution.model(action).classes[slot];
+   if(typed&&kind!==5&&!(group.noun&0x8000))this.state.sceneryFailure={action,slot,found:searchDescription(this.game.data,this.w,records,group,this.w.player)};
+  }
+  this.finishPlayerResolution(!rejected&&!retain);
   if(rejected)this.state.parserRejected=current;
   else if(!retain&&!collective){this.popParsed();}
  });}
 
  recordQuotes(node,records){for(const quote of(node.quotes||[node.quote]).filter(Boolean)){records.append('quotes',[quote.tokenPointer&255,quote.tokenPointer>>>8]);this.game.sourceDisplay.quoted(quote);}}
- recordDeferredQuote(node,records,{restoreOpening=false}={}){
-  const pointer=node.deferredQuotePointer;
-  if(pointer===undefined)return;
-  records.append('quotes',[pointer&255,pointer>>>8]);
-  const opening=pointer-0x5B81-3;
-  this.w.display.tokens[opening]=restoreOpening?144:192;this.w.display.tokenKnown[opening]=true;
+ // The line buffer read as AE7F does, up to the next C0. Whatever an earlier
+ // line left beyond the end is still there.
+ bufferTokens(address){
+  const bytes=this.w.display.tokens,tokens=[];let at=address-0x5B81;
+  while(at>=0&&at<bytes.length){
+   const start=at,type=bytes[at++];
+   const size=tokenWidth(type),value=size===1?0:((bytes[at++]??0)<<8)|(bytes[at++]??0),word=size===1?null:this.game.dictionary.word(value)?.stem??null;
+   tokens.push({type,value,word,at:0x5B81+start,start,end:at,source:word??''});if(type===192)return tokens;
+  }
+  tokens.push({type:192,value:0,word:null,at:null});return tokens;
+ }
+ // B085: past the end of the buffer the original walks through all its memory
+ // and comes back to the start of the line. (Now and then it stops earlier, at
+ // a screen byte that looks like a mark; the sentence fails in either case.)
+ closeQuote(pointer){
+  const find=from=>{let at=from;while(at-0x5B81<this.w.display.tokens.length){const run=this.bufferTokens(at),mark=run.find(t=>t.type===144&&t.value===0);if(mark)return mark.at;const last=run.at(-1);if(last.at===null)return null;at=last.at+1;}return null;};
+  const at=find(pointer)??find(0x5B81);if(at===null)return null;
+  this.w.display.tokens[at-0x5B81]=192;this.w.display.tokenKnown[at-0x5B81]=true;
+  return {at,tokens:this.bufferTokens(at+3)};
  }
  consumeQuote(currentQuotes=[]){return this.use(({records})=>{
   const p=records.heads.quotes;if(!p)return null;
   const pointer=records.arena.word(p);this.state.lastConsumedQuote=pointer;records.remove('quotes',p);
-  const bytes=this.w.display.tokens,tokens=[];let at=pointer-0x5B81;
-  // When the retained pointer lands on the new opening mark, the failed
-  // implicit TALK restores that mark. The outer closing mark stays C0.
-  const retainedOpening=bytes[at]===144&&!bytes[at+1]&&!bytes[at+2]&&[48,64].includes(bytes[at+3]);
-  for(let guard=0;guard<128&&at<bytes.length;guard++){
-   const start=at,type=bytes[at++],size=[128,160,176,192].includes(type)?1:3,value=size===1?0:(bytes[at++]<<8)|bytes[at++],word=this.game.dictionary.word(value)?.stem??null;
-   tokens.push({type,value,word,start,end:at,source:word??''});
-   if(type===192){if(0x5B81+start===this.game.currentInputEnd)throw new UnsupportedFeature('citazione residua che ripristina il terminatore della riga: scansione originale oltre i buffer');if(!retainedOpening)bytes[start]=144;break;}
-  }
-  if(tokens.at(-1)?.type!==192)tokens.push({type:192,value:0,word:null});
-  return {tokens,tokenPointer:pointer,residual:!currentQuotes.some(quote=>quote.tokenPointer===pointer)};
+  return {tokens:this.bufferTokens(pointer),tokenPointer:pointer,residual:!currentQuotes.some(quote=>quote.tokenPointer===pointer)};
  });}
+ // B8D1/B8A6: the C0 where the reading ended, or after a failure the first one
+ // from the start of the quotation, becomes a quotation mark again. When it was
+ // the end of the line, the line goes on.
+ restoreQuote(quote,end=null){
+  const at=end??this.bufferTokens(quote.tokenPointer).at(-1).at;
+  if(at!=null)this.w.display.tokens[at-0x5B81]=144;
+ }
  consumeQuotes(){return this.consumeQuote();}
 
  failedParse(nodes){this.use(({records})=>{
@@ -363,7 +413,7 @@ export class NpcRuntime {
   for(const list of ['syntax','parsed'])while(records.heads[list])records.remove(list,records.heads[list]);
   this.state.parserPending=null;
  });}
- failedQuote(nodes){this.use(({records})=>{const temporary=[];for(const node of nodes){const p=this.syntaxRecord(node,records);if(temporary.length)records.arena.putWord(temporary.at(-1)-2,p);temporary.push(p);this.recordDeferredQuote(node,records,{restoreOpening:true});}for(const p of temporary)records.arena.release(p);});}
+ failedQuote(nodes){this.use(({records})=>{const temporary=[];for(const node of nodes){const p=this.syntaxRecord(node,records);if(temporary.length)records.arena.putWord(temporary.at(-1)-2,p);temporary.push(p);this.recordQuotes(node,records);}for(const p of temporary)records.arena.release(p);});}
  // D835 preserves the current node while ALL's search has more references.
  // The final unsuccessful search (D86A) releases it, after the last paid turn.
  finishCollective(node,visits){if(visits)this.beginResolution(node,{player:true});this.finishPlayerResolution(false);this.popParsed();}
@@ -372,11 +422,14 @@ export class NpcRuntime {
  invalidateParserProjection({preserveDisplay=false}={}){this.state.recordsSourceKnown=false;this.state.parserTokenStart=null;this.state.previousTokenClass=null;this.state.parserMode=null;if(!preserveDisplay)this.game.sourceDisplay.invalidateScratch();}
  // E2BA/CFB9 searches contexts by the VEHICLE id, not its driver.
  canHail(vehicle){return this.use(({records})=>!records.records('contexts').some(p=>records.arena.byte(p)===vehicle));}
+ // E3B8/CFB9: the passenger the driver of this cab is serving, if any.
+ serviceCustomer(vehicle){return this.use(({records})=>{const p=records.records('contexts').find(p=>records.arena.byte(p)===vehicle+1);return p?records.arena.byte(p+3):null;});}
+ lastAddressee(){const b=this.state.information.addressee,word=i=>b[i]|b[i+1]<<8;return {noun:word(0),qualifiers:[word(2),word(4)].filter(Boolean),relations:[]};}
  hail(vehicle,customer,{domainAction=false}={}){this.use(runtime=>{
   // E2CB's hidden DOMAIN action reaches SP5D4E from entry5D6E,
   // without a renderer call. It cannot overwrite the lower text workspace.
   const hiddenDomain=domainAction&&customer!==this.w.player&&!this.w.perceived(customer);
-  const s=runtime.vm.state(vehicle+1);if(s.contexts.length&&!hiddenDomain)this.game.sourceDisplay.invalidateScratch(0x5D10);const origin=s.pc,prior=customer===this.w.player?31:runtime.vm.saved(customer)[0],frame={origin,saved:[prior,customer,vehicle],request:false,external:true,resume:origin};
+  const s=runtime.vm.state(vehicle+1);if(s.contexts.length&&!hiddenDomain)this.game.sourceDisplay.invalidateScratch(0x5D10);const origin=s.pc,/* An order to oneself still finds the words of the command that gave it. */prior=customer===this.w.player?this.game.actingActor===undefined?31:this.state.playerRootSaved[0]:runtime.vm.saved(customer)[0],frame={origin,saved:[prior,customer,vehicle],request:false,external:true,resume:origin};
   frame.record=runtime.records.prepend('contexts',[vehicle+1,parseInt(origin,16)&255,parseInt(origin,16)>>>8,customer,vehicle,2,prior]);s.contexts.push(frame);s.pc='F2B6';
  });}
  request(request,context,messages,actions){
@@ -387,7 +440,9 @@ export class NpcRuntime {
   opcodes[1]=this.sourceBytes.get(Number.parseInt(context.operation?.source,16))??null;
   // BA20 only dispatches statements to Watson and Lestrade. Other actors
   // leave that request linked while continuing their ordinary turn.
-  if(request.command.mode===2&&actor!==2&&actor!==3&&!state.pending[actor]){
+  // B91F always finds the newest request first: an unfinished one waits.
+  if(state.pending[actor]&&!request.command.continuation){((state.suspendedRequests??={})[actor]??=[]).push(state.pending[actor]);delete state.pending[actor];}
+  if(request.command.mode===2&&actor!==2&&actor!==3){
    const queue=this.w.scheduler.requests;
    const order=this.active.records.records('requests');
    const position=order.indexOf(request.record);
@@ -399,6 +454,9 @@ export class NpcRuntime {
   if(!job){job={sender:request.sender,record:request.record,nodes:request.command.nodes||null,mode:request.command.mode,syntax:request.command.syntax||[],action:request.command.action??null,args:request.command.args??null,index:0,prefab:request.command.kind==='prefabricated'};state.pending[actor]=job;}
   const release=()=>{if(job.record&&this.active.records.records('requests').includes(job.record))this.active.records.remove('requests',job.record);job.record=null;};
   const cancel=(advanceSyntax=false)=>{for(const [i,p]of job.syntax.entries()){if(i<job.index)continue;if(advanceSyntax&&job.record)this.active.records.arena.putWord(job.record+5,job.syntax[i+1]||0);this.active.records.arena.release(p);}release();delete state.pending[actor];};
+  // B9B1 returns with Z: CCB9 goes on to the character's own instruction in the
+  // same cycle, and B934 still forbids what the request was forbidden.
+  const refusedRequest={handled:true,cost:0,refused:true};
   // B9CA advances before releasing and skips every BUT/EXCEPT node.
   const advanceSyntax=()=>{do{if(job.record)this.active.records.arena.putWord(job.record+5,job.syntax[job.index+1]||0);if(job.syntax[job.index])this.active.records.arena.release(job.syntax[job.index]);job.index++;}while(job.nodes?.[job.index]?.exclusion);};
   if(job.prefab)release();
@@ -407,7 +465,11 @@ export class NpcRuntime {
    if(job.nodes){if(!node){delete state.pending[actor];return {handled:true,cost:0};}action=this.game.action(node);}
    if(node&&!(job.mode===2||job.mode===undefined&&node.subject))opcodes[0]=opcodes[1];
    if(node&&!(job.mode===2||job.mode===undefined&&node.subject))this.beginResolution(node,{requestMode:job.record?this.active.records.arena.byte(job.record+2):null});
-   if(!job.prefab&&context.restriction&&[12,13,21,22,24,25,40,49,50].includes(action)){
+   // CBA7 speaks inside the predicates, once for every candidate it refuses.
+   const everything=Boolean(node?.all)&&this.game.resolution.model(action)?.singleSelection===false;
+   const preflight=!job.prefab&&context.restriction&&node&&job.mode!==2&&!node.subject?this.game.resolution.resolve(node,actor,{restricted:true,collective:everything,after:everything?job.collectiveCursor??null:null}):null;
+   const refusals=preflight?.refused??0;
+   if(refusals&&preflight.failure){
     // CBA7 rejects the restricted order during preflight. B9AC still
     // clears the syntax pointer through B9D4 before freeing the request.
     this.game.sourceDisplay.setChannel(0);
@@ -415,16 +477,15 @@ export class NpcRuntime {
     const preserved=inVehicle?[0x5D23,0x5D29]:[];
     this.print('681A',actor,{object:job.sender,
      ...(action===12&&inVehicle?{onRefusalMargin:()=>preserved.push(0x5D10,0x5D11)}:{})},messages);
-    const follow=[21,22].includes(action)&&context.operation.source==='EAC6';
-    if(follow){
-     // FOLLOW runs the same predicate in both the candidate scan and
-     // the ordinary action fallback when the DOMAIN operation forbids it.
-     this.print('681A',actor,{object:job.sender},messages);
-    }
+    for(let i=1;i<refusals;i++)this.print('681A',actor,{object:job.sender},messages);
     this.game.sourceDisplay.invalidateScratch(0x5D06,0x5D31,preserved);
-    cancel(true);
-    if(follow)this.active.vm.state(actor).pc=context.operation.next;
-    return {handled:true,cost:0};
+    // B9BA: the end of ALL is not a failure, and B9C7 obeys the next sentence.
+    if(everything){
+     if(job.record)this.active.records.arena.putByte(job.record+2,0);
+     advanceSyntax();delete job.collectiveCursor;if(job.index<job.nodes.length)continue;
+     release();delete state.pending[actor];return refusedRequest;
+    }
+    cancel(true);return refusedRequest;
    }
    if(job.mode===2||job.mode===undefined&&node?.subject){
     const nodes=job.nodes.slice(job.index),firstMessage=messages.length;if(actor===3)this.information.watson(nodes,messages);else if(actor===2){const handler=this.information.lestrade(nodes,messages);
@@ -432,70 +493,69 @@ export class NpcRuntime {
      // registers and the ones just written by the 67FF name prefix.
      // Other BA3E/BB94/BCxx branches can reach as low as 5D02.
      this.game.sourceDisplay.invalidateScratch(handler===0x9A59?0x5D1E:0x5D02);}
-    const parts=messages.splice(firstMessage);if(parts.length)messages.push({kind:'narrative',text:parts.map(m=>m.text).join(' '),raw_text:parts.map(m=>m.raw_text??m.text).join('')});
+    const parts=messages.splice(firstMessage);if(parts.length)messages.push({kind:'narrative',...(parts[0].discard_word?{discard_word:true}:{}),text:parts.map(m=>m.text).join(' '),raw_text:parts.map(m=>m.raw_text??m.text).join('')});
     cancel();return {handled:true,cost:0};
    }
-   const forcedSingle=this.game.data.actions.find(a=>a.id===action)?.singleSelection;
-   const collectiveNode=node?.all&&!forcedSingle?node:null;if(node?.all&&forcedSingle)node={...node,all:false};
+   const actionModel=this.game.data.actions.find(a=>a.id===action),forcedSingle=actionModel?.singleSelection;
+   const collectiveNode=node?.all&&actionModel&&!forcedSingle?node:null;if(node?.all&&forcedSingle)node={...node,all:false};
    if(collectiveNode){
     const previous=this.game.actingActor;this.game.actingActor=actor;
-    try{node=[...this.game.collective(collectiveNode)].find(n=>(n.resolved?.[0]??-1)>(job.collectiveCursor??-1));}finally{this.game.actingActor=previous;}
+    try{node=this.game.collective(collectiveNode,{after:job.collectiveCursor??null}).next().value;}finally{this.game.actingActor=previous;}
     if(!node){
      if(job.record)this.active.records.arena.putByte(job.record+2,0);
      // B9B4/B9CA release the exhausted ALL node; B9C7 resolves the next
      // command in the same request, rather than discarding that suffix.
      advanceSyntax();delete job.collectiveCursor;
      if(job.index<job.nodes.length)continue;
-     release();delete state.pending[actor];return {handled:true,cost:0};
+     release();delete state.pending[actor];return refusedRequest;
     }
-    job.collectiveCursor=node.resolved[0];
+    job.collectiveCursor=node.resolved[0]??null;
    }
    const ctx={...context,request:true,node,sender:job.sender,prefab:job.prefab};
-   let result,objectSemantic=false;
+   // B980 frees the sentence, and B9F5 the finished order, before C4D1 obeys
+   // it: a conversation or the driver of a hailed cab takes their place.
+   const early=!collectiveNode&&(Boolean(node?.quote)&&action===46||node&&action===31)&&!this.game.resolution.resolve(node,actor).failure;
+   if(early){advanceSyntax();if(job.index>=job.nodes.length)release();}
+   let result;
    if(node&&![21,22,29,30,45].includes(action)){
-    const out=this.game.executeAs(node,actor,{requestRestriction:context.restriction});if(out.requestRefused){this.game.sourceDisplay.setChannel(0);this.print('681A',actor,{object:job.sender},messages);this.game.sourceDisplay.invalidateScratch(0x5D06);cancel(true);return {handled:true,cost:0};}
+    const out=this.game.executeAs(node,actor,{requestRestriction:context.restriction});if(out.requestRefused){this.game.sourceDisplay.setChannel(0);this.print('681A',actor,{object:job.sender},messages);this.game.sourceDisplay.invalidateScratch(0x5D06);cancel(true);return refusedRequest;}
     // B969 jumps to B9B4 before storing the search iterator on refusal.
-    if((action===26&&out.semanticFailed)||(action===46&&node.deferredQuotePointer!==undefined&&!out.cost)){cancel(true);return {handled:true,cost:0};}
-    objectSemantic=Boolean(out.objectRule);this.showAction(out,actor,messages,actions);result=out.objectRule?this.rule(out.objectRule,[out.args[0]??255,out.args[1]??255],{...ctx,saved:[action,...out.args,255].slice(0,3),isolated:true},messages,actions):{...yes(out.cost,{args:out.args}),success:out.cost>0||action===32};
+    if(out.failed==='resolution'||(action===46&&node.quote&&!out.cost)){cancel(true);return refusedRequest;}
+    this.showAction(out,actor,messages,actions);this.showRefusal(out,actor,messages);result=out.objectRule?this.rule(out.objectRule,[out.args[0]??255,out.args[1]??255],{...ctx,saved:[action,...out.args,255].slice(0,3),isolated:true},messages,actions):{...yes(out.cost,{args:out.args}),success:out.cost>0||action===32};
    }else{
     // B191's failed semantic resolution returns to B9B4/B9AC: an NPC
     // discards the remaining request, without asking the player to clarify.
-    if(node){args=this.resolveRequest(node,action,actor);if(!args){cancel(true);return {handled:true,cost:0};}}
+    if(node){args=this.resolveRequest(node,action,actor);if(!args){cancel(true);return refusedRequest;}}
     result=this.action(action,args,ctx,messages,actions);
    }
    // B969 (JR Z after CALL B191): a failed single request jumps to B9B4,
    // finds A01C=0 and returns through B9AC/B9B1 without B973/B976, so the
    // record keeps its previous iterator bytes. A collective request (ALL,
    // A01C set) resumes at B93E and keeps the cursor model below.
-   if(node&&job.record&&(collectiveNode||result.success!==false)&&(collectiveNode||node.groups.length||[21,22,29,30].includes(action)||objectSemantic)){
+   if(node&&job.record){
     // B973/B976 preserve the first-argument iterator. The B190 flag
     // stops a single-selection search at its first successful entity.
     // Other entity searches end at the terminator. A room search keeps
     // its ordinal in the high byte (D39B/D3CD).
     const selected=collectiveNode?job.collectiveCursor:forcedSingle?result.args?.[0]:undefined;
-    const iterator=[29,30].includes(action)?this.w.rooms.length<<8:0x8B6F+3*(selected??this.w.entities.length);
+    const kind=this.game.resolution.model(action).classes[0];
+    // B34F starts from zero whatever is no entity; amounts and commands
+    // without an argument never move it.
+    const iterator=collectiveNode&&selected===null||!kind||kind===5||kind===6?0:kind<5?(collectiveNode?selected:this.w.rooms.length)<<8:0x8B6F+3*(selected??this.w.entities.length);
     if(collectiveNode)this.active.records.arena.putByte(job.record+2,128);
     this.active.records.arena.putWord(job.record+3,iterator);
    }
    if(collectiveNode)return result.defer?result:{handled:true,cost:result.cost};
-   advanceSyntax();
+   if(!early)advanceSyntax();
    if(!job.nodes||job.index>=job.nodes.length){release();delete state.pending[actor];}
    if(result.defer)return result;
    if(result.cost)return {handled:true,cost:result.cost};
-   if(!state.pending[actor])return {handled:true,cost:0};
+   // B983: one sentence per call, whatever came of it. A free or refused one
+   // leaves the rest of the request to the actor's next search.
+   return {handled:true,cost:0};
   }
  }
- resolveRequest(node,action,actor){
-  const groups=node.groups,w=this.w;
-  if([21,22].includes(action)){const previous=this.game.actingActor;this.game.actingActor=actor;try{const resolved=this.game.resolve(node,action);return resolved.entity?[resolved.entity.id,255]:null;}finally{this.game.actingActor=previous;}}
-  if([29,30].includes(action)){
-   const group=groups[0];if(!group)return null;
-   const rooms=w.rooms.filter(r=>r.id&&(!group.noun||r.nameWords.some(n=>(n&4095)===(group.noun&4095)))&&group.qualifiers.every(q=>r.nameWords.some(n=>(n&4095)===(q&4095))));
-   return rooms.length===1?[rooms[0].id,255]:null;
-  }
-  if(action===45){const group=groups[0],people=w.entities.filter(e=>e.person&&w.perceived(e.id,actor)&&w.nounMatches(e,group));if(people.length!==1)return null;const location=this.resolveRequest({...node,groups:groups.slice(1)},29,actor);return location?[people[0].id,location[0]]:null;}
-  return null;
- }
+ resolveRequest(node,action,actor){return this.game.resolution.resolve(node,actor).args??null;}
  select(value,kind,actor){
   const w=this.w;if(kind===0)return value;
   const valid=id=>{
@@ -598,7 +658,7 @@ export class NpcRuntime {
     if(context.operation&&!context.request&&!context.isolated&&!context.local)g.sourceDisplay.probabilityFrame(first,this.ruleResults.values[0],context.probabilityCallerB);
     else g.sourceDisplay.invalidateScratch(0x5D60,0x5D69);
     result=first>=g.runtimeRandom.percent({actor,mixOffset:5,purpose:'probability-predicate',operands:[255,first,second],instruction:context.operation?.source})?yes():no();break;
-   case 'entity.relocate':result=yes(2,{observerScopeLost:this.relocate(first,second,messages,{actor,direction:w.entity(first).attributes&64?w.rooms[w.roomOf(first)].exits[0]?.direction_id:null})});break;
+   case 'entity.relocate':result=yes(2,{observerScopeLost:this.relocate(first,second,messages,{actor,released:true,direction:w.entity(first).attributes&64?w.rooms[w.roomOf(first)].exits[0]?.direction_id:null})});break;
    case 'location.exitDirection':{const edge=w.rooms[w.roomOf(actor)].exits.find(e=>e.target===first);if(!edge||edge.direction_id>10)return no();context.saved[1]=edge.direction_id;result=yes();break;}
    case 'unimplemented.E4C9':{
     const travel=[2,3,4].includes(first);
@@ -642,7 +702,10 @@ export class NpcRuntime {
    // CD91/D026 then commits the working scope through Holmes while IY
    // still identifies the visiting actor. Without a Holmes context this
    // overwrites that actor's ROOT, even while its child scope is suspended.
-   const frame=this.state.foreignContexts[w.player]?.at(-1);
+   // A program of Holmes's own (FOLLOW, GO TO) that waits meanwhile is such
+   // a context too: the train's destination becomes the person he follows.
+   const local=this.state.playerLocal,frame=this.state.foreignContexts[w.player]?.at(-1)??local?.state?.contexts?.at(-1);
+   if(local&&frame&&frame.record===local.record)local.saved=[...context.saved];
    if(frame){frame.saved=[...context.saved];records.arena.putByte(frame.record+3,context.saved[1]);records.arena.putByte(frame.record+4,context.saved[2]);records.arena.putByte(frame.record+6,context.saved[0]);}
    else this.active.vm.state(actor).saved.splice(0,3,...context.saved);
   }
@@ -681,6 +744,12 @@ export class NpcRuntime {
   // Failed preflight never enters CB34. Deferred actions may call a predicate first.
   const actor=context.actor,w=this.w,g=this.game,priorResults=[...this.ruleResults.values];let preflightRejected=false;this.state.executionPhase=0; // C4E9 action preflight.
   if(action>=128&&action<153){const meta=g.data.npcPrograms.internalActions?.[action];if(!meta)throw new UnsupportedFeature('azione interna '+action);return this.rule(meta,input,context,messages,actions);}
+  if(context.forbidden&&!context.request){
+   // CBA7 refuses each candidate that gets as far as the predicate.
+   const candidates=input[0]===255&&g.resolution.model(action)?.classes[0]>=7?w.entities.map(e=>[e.id,input[1]]):[input];
+   const refused=candidates.filter(args=>g.resolution.evaluate(action,args,actor,{restricted:true})?.refused).length;
+   if(refused){g.sourceDisplay.setChannel(0);for(let i=0;i<refused;i++)this.print('681A',actor,{},messages);g.sourceDisplay.invalidateScratch(0x5D06,0x5D31);this.ruleResults.invalidate();return no();}
+  }
   this.setActionClasses(action);
   if(!this.state.argumentClasses.some((kind,i)=>kind!==0&&input[i]===255))this.projectArguments(input);
   if([29,30].includes(action)&&[31,34].includes(actor)){this.ruleResults.invalidate();return this.travel(actor,input[0],action===30,messages);}
@@ -697,7 +766,7 @@ export class NpcRuntime {
   }
   const classByAction={12:8,13:8,24:8,25:8,40:8,31:8,19:8,41:9,42:9,44:9,11:9,23:9,16:10,17:10,38:10,39:10,36:8,14:8,26:10,32:0,49:0};
   let args=input.slice();if(action===31){if(args[0]===255){const e=w.entities.find(e=>g.cab.available(e,actor));if(!e)return no();args[0]=e.id;}}
-  else if(classByAction[action]!==undefined){if(args[0]===255&&classByAction[action]!==0){const previous=g.actingActor;g.actingActor=actor;try{const e=w.entities.find(e=>{const checked=this.checkAction(action,[e.id,args[1]],actor,{phase:0});return checked!==false&&this.select(e.id,classByAction[action],actor)!==null&&g.canResolve(e,action,0);});if(!e)return no();args[0]=e.id;}finally{g.actingActor=previous;}}else{preflightRejected=this.checkAction(action,args,actor)===false;const selected=this.select(args[0],classByAction[action],actor);if(selected===null)return no();args[0]=selected;}}
+  else if(classByAction[action]!==undefined){if(args[0]===255&&classByAction[action]!==0){const previous=g.actingActor;g.actingActor=actor;try{const e=w.entities.find(e=>{const checked=this.checkAction(action,[e.id,args[1]],actor,{phase:0});return checked!==false&&g.resolution.passes(action,[e.id,args[1]],actor);});if(!e)return no();args[0]=e.id;}finally{g.actingActor=previous;}}else{preflightRejected=this.checkAction(action,args,actor)===false;const selected=this.select(args[0],classByAction[action],actor);if(selected===null)return no();args[0]=selected;}}
   this.projectArguments(args);
   // Action lookup: a resolved entity without an OPEN/CLOSE rule is a
   // failed operation, not an untranslated special body (e.g. Daphne ED2A).
@@ -708,7 +777,7 @@ export class NpcRuntime {
   const entering=[...this.ruleResults.values];
   this.ruleResults.invalidate(); // Selected ordinary callbacks remain unknown until projected.
   const untouched=this.ruleResults.changes;
-  if(action===31){const vehicle=w.entity(args[0]);if(!g.cab.available(vehicle,actor))return no();g.text.setQualifierMode(0);g.cab.arrive(vehicle,actor,{domainAction:!context.request});const out={messages:[{kind:'narrative',text:w.name(actor)+' hails '+w.name(vehicle.id)+'.'}],cost:1,action,args};this.showAction(out,actor,messages,actions,{argumentFlags:!context.request&&!context.isolated});this.bind(context,args);return yes(1,{args});}
+  if(action===31){const vehicle=w.entity(args[0]);if(!g.cab.available(vehicle,actor))return no();g.text.setQualifierMode(0);g.cab.arrive(vehicle,actor,{domainAction:!context.request});const out={messages:[{kind:'narrative',text:w.name(actor).replace(/^./,c=>c.toUpperCase())+' hails '+w.name(vehicle.id)+'.'}],cost:1,action,args};this.showAction(out,actor,messages,actions,{argumentFlags:!context.request&&!context.isolated});this.bind(context,args);return yes(1,{args});}
   if(input[0]===255||classByAction[action]===undefined)preflightRejected=this.checkAction(action,args,actor,{ordinaryDomain:!context.request&&!context.isolated})===false;
   const headerCost=g.data.entities[args[0]]?.rules.find(r=>r.action===action)?.headerCost??g.data.actions.find(a=>a.id===action)?.headerCost;if(headerCost!==null&&headerCost!==undefined)this.temporaryCost(headerCost);
   this.state.executionPhase=1;this.state.announcementMode=1; // C53C / CA37: execute the selected action.
@@ -717,7 +786,7 @@ export class NpcRuntime {
   // Only a rejected global header with no local override proves no callback ran.
   if(preflightRejected&&!g.data.argumentChecks.entities[args[0]]?.[action]&&!out.cost&&!out.objectRule)this.ruleResults.write(...priorResults);
   this.showAction(out,actor,messages,actions,{argumentFlags:!context.request&&!context.isolated});
-  if(actor===w.player){const errors=out.messages.filter(m=>m.kind==='error');if(errors.length){for(const e of errors)e.lower_projected=true;messages.push(...errors);g.sourceDisplay.error(errors);}}
+  this.showRefusal(out,actor,messages);
   if(out.objectRule)return this.rule(out.objectRule,[out.args[0]??255,out.args[1]??255],context,messages,actions);
   // B9B4 executes a queued command in its own working arguments. A completed
   // immediate request does not bind the suspended program's root arguments;
@@ -764,10 +833,18 @@ export class NpcRuntime {
  captureAnnouncementOperands(action,args){
   this.state.announcementOperands=[action,args[0]??255,args[1]??255];
  }
+ showRefusal(out,actor,messages){
+  const errors=actor===this.w.player?out.messages.filter(m=>m.kind==='error'):[];if(!errors.length)return;
+  for(const e of errors)e.lower_projected=true;messages.push(...errors);this.game.sourceDisplay.error(errors);
+ }
+ sentenceEnded(line){this.closedLine=line;}
+ // Every announcement ends with a full stop, whether or not it is seen.
+ unseenAnnouncement(messages){this.sentenceEnded(messages.findLast(m=>m.kind==='narrative'&&m.text.trim()));}
  showAction(out,actor,messages,actions,{argumentFlags=false}={}){
+  if(actor!==this.w.player&&!this.shown(actor))this.unseenAnnouncement(messages);
   if(out.cost&&(out.action>=1&&out.action<=10||[14,28,36,49,50].includes(out.action)))this.captureAnnouncementOperands(out.action,out.args);
   this.game.sourceDisplay.setChannel(0); // A306: action announcement mode1; A352 leaves zero, including suppressed output.
-  const w=this.w,visible=out.visibilityResolved||w.perceived(actor);
+  const w=this.w,visible=out.visibilityResolved||this.shown(actor);
   if(out.offstageMovement&&argumentFlags){
    const model=this.game.data.actions.find(action=>action.id===out.action);
    const gate=out.action===28?w.entity(out.args[0]):null;
@@ -858,13 +935,20 @@ export class NpcRuntime {
   if(directional){this.captureAnnouncementOperands(notification.direction,[id,room]);g.text.setQualifierMode(0);g.sourceDisplay.setChannel(0);this.modelFlags(notification.direction);} // CA76 -> A323: model lookup also occurs with suppressed off-stage output.
   if(directional&&visible){const message=g.text.directionalMovement(w.name(id),notification.direction,{relocatingActor:id});messages.push(message);g.projectMessages([message]);}
   if(directional&&!visible){
+   this.unseenAnnouncement(messages);
    const model=g.data.actions.find(action=>action.id===notification.direction);
    g.sourceDisplay.offstageActionPeriod({descriptor:model?.wordReferences[0],modelFlags:model?.modelFlags[0]});
   }
-  w.move(id,room);this.moved(room);
+  // E4A6 takes the entity out of whatever held it; the vehicles' own rules call
+  // DD0E alone: a train Holmes has picked up leaves and stays his.
+  w.move(id,room,notification.released?null:w.entity(id).parent);this.moved(room);
   if(before!==w.roomOf()){
    const room=w.rooms[w.roomOf()],full=!(room.flags&64);
    const parent=w.entity(w.player).parent;
+   if(this.state.outputChannel===1){
+    if(full)messages.push({kind:'narrative',text:'',image_room:w.roomOf()});
+    this.lowerWindow(messages,()=>g.sceneMessage({full,source:notification.sceneSource??'arrival',perceptionRoom:before}).text);room.flags|=64;return false;
+   }
    const boundedPicture=w.display?.pictureWindow&&notification.sceneSource==='cab-arrival'&&[30,33].includes(parent);
    const message={...g.sceneMessage({full,source:notification.sceneSource??'arrival',perceptionRoom:before}),image_room:full?w.roomOf():null,
     ...(boundedPicture?{picture_bounded:true}:{})};room.flags|=64;messages.push(message);g.projectMessages([message]);
@@ -877,11 +961,13 @@ export class NpcRuntime {
    if(notification.sceneSource==='cab-arrival'&&full&&!room.description&&[30,33].includes(parent))g.sourceDisplay.invalidateScratch(0x5D0E,0x5D11);
    if(notification.sceneSource==='cab-arrival'&&!room.description&&parent===109)g.sourceDisplay.invalidateScratch(0x5D08,0x5D0F);
   }else if(old!==room&&id!==w.player&&[30,33].includes(id)&&notification.sceneSource!=='cab-arrival'&&w.perceived(id)){
-   const message={kind:'narrative',text:w.name(id)+' is in '+g.text.roomName(room)+'.'};message.text=message.text[0].toUpperCase()+message.text.slice(1);messages.push(message);g.projectMessages([message]);
+   if(this.state.outputChannel===1)this.lowerWindow(messages,()=>w.name(id)+' is in '+g.text.roomName(room)+'.');
+   else{const message={kind:'narrative',text:w.name(id)+' is in '+g.text.roomName(room)+'.'};message.text=message.text[0].toUpperCase()+message.text.slice(1);messages.push(message);g.projectMessages([message]);}
   }else if(old!==room&&!visible&&w.perceived(id)){
    // CAAF/CBC2 announce the outermost arriving entity; a vehicle's
    // passengers are described by their own subsequent actions.
    let outer=id;while(w.entity(outer).parent!==null)outer=w.entity(outer).parent;
+   const lower=this.state.outputChannel===1;if(lower)this.lowerWindow(messages,()=>w.name(outer,{indefinite:true})+' enters.');
    const name=w.name(outer,{indefinite:true}),message={kind:'narrative',text:name[0].toUpperCase()+name.slice(1)+' enters.',arrival_entity:outer};
    if(name.startsWith('Inspector ')&&id===outer&&id===notification.actor){
     // CBEA enters the notification with one extra saved register pair.
@@ -893,13 +979,16 @@ export class NpcRuntime {
     const words=name.split(' ');
     if(words.length===3)message.rule_arrival_vehicle={qualifierEnd:words[0].length+1+words[1].length,nounEnd:name.length};
    }
-   messages.push(message);g.projectMessages([message]);
+   if(!lower){messages.push(message);g.projectMessages([message]);}
   } // An internal, non-directional departure is silent in CAAF/CBC2.
   if(notification.actor!==undefined&&before===w.roomOf()&&actorOld!==before&&w.roomOf(notification.actor)===before){let outer=notification.actor;while(w.entity(outer).parent!==null)outer=w.entity(outer).parent;return !w.perceived(outer);}
   return false;
  }
  travel(actor,target,furiously,messages){
-  const w=this.w,vehicle=actor-1,route=this.routes.find(w.roomOf(vehicle),target,{furiously});if(!route){this.print('6C34',actor,{},messages);return yes();}
+  const w=this.w,vehicle=actor-1,driver=w.entity(actor);
+  // 9B50: wherever the driver is, any order to travel begins from the box.
+  driver.parent=vehicle;driver.rooms=[w.roomOf(vehicle)];
+  const route=this.routes.find(w.roomOf(vehicle),target,{furiously});if(!route){this.print('6C34',actor,{},messages);return yes();}
   const customer=this.active.vm.saved(actor)[1],playerBefore=w.roomOf();this.temporaryCost(route.cost);
   const money=account(w,actor);if(money)money.pence=wrapMoney(money.pence-route.fare);
   w.entity(vehicle).attributes&=127;w.rooms[1].flags&=~64;this.relocate(vehicle,1,messages,{sceneSource:furiously?'cab-departure-urgent':'cab-departure'});
@@ -910,18 +999,24 @@ export class NpcRuntime {
   const hiddenArrival=playerBefore===1&&!w.perceived(actor);
   return {cost:route.cost,defer:'F3AD',args:[target,customer],scopeOwner:hiddenArrival?w.player:actor};
  }
- playerAction(outcome){this.use(({records})=>{const saved=[outcome.action,outcome.args?.[0]??255,outcome.args?.[1]??255],frame=this.state.foreignContexts[this.w.player]?.at(-1);if(frame){frame.saved=saved;records.arena.putByte(frame.record+3,saved[1]);records.arena.putByte(frame.record+4,saved[2]);records.arena.putByte(frame.record+6,saved[0]);}else this.state.playerRootSaved=saved;});}
+ playerFrame(){return this.state.foreignContexts[this.w.player]?.at(-1);}
+ playerAction(outcome){this.savePlayerWords([outcome.action,outcome.args?.[0]??255,outcome.args?.[1]??255]);}
+ savePlayerWords(saved){this.use(({records})=>{const frame=this.playerFrame();if(frame){frame.saved=saved;records.arena.putByte(frame.record+3,saved[1]);records.arena.putByte(frame.record+4,saved[2]);records.arena.putByte(frame.record+6,saved[0]);}else this.state.playerRootSaved=saved;});}
+ // D026: every completed stage copies the working words back to the actor row.
+ completePlayerStage(){if(this.state.playerWorkingSaved){this.state.playerRootSaved=this.state.playerWorkingSaved;delete this.state.playerWorkingSaved;}}
  playerInputFailures(stages,messages,actions){
   if(this.state.playerFailures===undefined)throw new UnsupportedFeature('contatore dei tentativi del giocatore assente da questo salvataggio precedente');
   // CEB8 counts failed DOMAIN rules, not rejected input lines. CC8C yields
   // one minute at ten failures; empty node/token checks count too. Each
   // stage names the player program's continuation after the failed rule.
-  for(const pc of stages){this.temporaryCost(0);if(pc==='992D'&&this.state.parserRejected)this.use(({records})=>{records.remove('parsed',this.state.parserRejected);delete this.state.parserRejected;});if(++this.state.playerFailures===10){this.temporaryCost(1);this.state.playerProgramCounter=pc;const [action,...args]=this.state.playerRootSaved;this.game.advance(1,{action,args,messages,actions,preservePlayerStage:true});if(this.game.ended)return;}}
+  // A1AF drops every sentence still parsed before the search at 992D, so a
+  // minute that passes there already finds their records free.
+  for(const pc of stages){this.temporaryCost(0);if(pc==='992D'&&!this.game.pending){delete this.state.parserRejected;this.discardParsed();}if(++this.state.playerFailures===10){this.completePlayerStage();this.temporaryCost(1);this.state.playerProgramCounter=pc;const [action,...args]=this.state.playerRootSaved;this.game.advance(1,{action,args,messages,actions,preservePlayerStage:true});if(this.game.ended)return;}}
   this.temporaryCost(0);this.state.playerProgramCounter='9923';this.state.argumentClasses=[0,0];
  }
  demand(actor,recipient,owner,messages){
   const amount=balance(this.w,owner);if(amount===null)return;
-  const g=this.game,visible=this.w.perceived(actor),c=visible?g.npcTextContext(actor):{};c.bufferVisible=visible;c.bufferSink=(ch,options)=>g.sourceDisplay.bufferFeed(ch,{...options,hidden:!visible});
+  const g=this.game,visible=this.shown(actor),c=visible?g.npcTextContext(actor):{};c.bufferVisible=visible;c.bufferSink=(ch,options)=>g.sourceDisplay.bufferFeed(ch,{...options,hidden:!visible});
   if(visible)c.actorNamePrefix=write=>{const previous=g.sourceDisplay.glyphFrame,upper=g.sourceDisplay.upperGlyphKnown;g.sourceDisplay.glyphFrame=0x5D1A;g.sourceDisplay.upperGlyphKnown=false;try{write();}finally{g.sourceDisplay.glyphFrame=previous;g.sourceDisplay.upperGlyphKnown=upper;}};
   // In the request for a fare, the recipient name call flushes the
   // preceding word "to" at the C388 entry used by the second argument.
@@ -959,10 +1054,10 @@ export class NpcRuntime {
   }
   const prefix=g.text.render('6BB7',{...c,actor,object:recipient,other:owner}),pence=(-amount)&16383,money=' '+formatMoney(pence),tail=' "\n',suffix=money+tail;
   const append=text=>{for(const ch of text){g.sourceDisplay.bufferFeed(ch.replace('d','D'),{hidden:!visible});c.sink?.(ch);}};append(money);g.sourceDisplay.moneyCapital(pence);append(tail);
-  if(visible)messages.push(g.textMessage(prefix+' '+suffix.trim(),c));
+  if(visible)messages.push(g.textMessage(prefix+' '+suffix.trim(),c));else this.unseenAnnouncement(messages);
  }
  sayPayment(actor,recipient,pence,messages){this.game.text.setQualifierMode(0);this.game.sourceDisplay.setChannel(0);this.modelFlags(37); // E34B/CA76 -> A323/A38B, including off-stage payments.
-  const w=this.w,amount=formatMoney(pence);if(!w.perceived(actor)){for(const ch of ' '+amount.replace(/d\./g,'D.'))this.game.sourceDisplay.bufferFeed(ch,{hidden:true});this.game.sourceDisplay.moneyCapital(pence);for(const ch of '.\n')this.game.sourceDisplay.bufferFeed(ch,{hidden:true});return;}const recipientName=recipient===w.player?'you':w.name(recipient);
+  const w=this.w,amount=formatMoney(pence);if(!this.shown(actor)){this.unseenAnnouncement(messages);for(const ch of ' '+amount.replace(/d\./g,'D.'))this.game.sourceDisplay.bufferFeed(ch,{hidden:true});this.game.sourceDisplay.moneyCapital(pence);for(const ch of '.\n')this.game.sourceDisplay.bufferFeed(ch,{hidden:true});return;}const recipientName=recipient===w.player?'you':w.name(recipient);
   const text=w.name(actor)+' pays '+amount+(amount.endsWith('.')?' To ':' to ')+recipientName+'.';
   const message={kind:'narrative',text:text[0].toUpperCase()+text.slice(1),cab_action:[31,34].includes(actor)&&recipient===w.player,money_ends:[{end:text.indexOf(amount)+amount.length,pence}]};
   const titleEnd=recipientName.indexOf(' '),recipientEntity=w.entity(recipient);

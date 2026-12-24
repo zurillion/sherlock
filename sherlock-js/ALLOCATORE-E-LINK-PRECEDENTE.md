@@ -49,9 +49,10 @@ e tenta le fusioni; A20C fonde soltanto blocchi esattamente adiacenti.
 l’inizio del nuovo blocco invece del suo link+2. Non è stato corretto come
 si farebbe in un allocatore moderno.
 
-Nessuna di queste liberazioni scrive A11A. L’esaurimento del pool rimane
-il confine già dichiarato: le prove controllate si fermano al servizio C1D8,
-prima della UI originale; non certificano il messaggio di memoria esaurita.
+Nessuna di queste liberazioni scrive A11A. Le prove controllate
+di questo dossier si fermano al servizio C1D8. Che cosa succede dopo è ora
+ricostruito: `Out of memory`, un tasto, ritorno al nastro, partita persa
+([Copertura per situazione](COPERTURA-PER-SITUAZIONE.md)).
 Le dimensioni di payload coperte sono quelle ammesse dal runtime ricostruito,
 non l’overflow arbitrario di ADD A,3 con richieste fuori intervallo.
 

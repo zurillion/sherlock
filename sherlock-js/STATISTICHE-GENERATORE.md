@@ -321,7 +321,8 @@ Chi vuole più varietà deve variare i comandi.
    sono tutte ([dossier](SOGLIE-INDIRETTE.md)).
 3. **La copertura è delle decisioni casuali, non delle situazioni.** Ogni
    regola ha dato tutti i suoi esiti in almeno una situazione; non in
-   ogni stato del mondo in cui può trovarsi.
+   ogni stato del mondo in cui può trovarsi. Il confronto per situazione è
+   nel [dossier dedicato](COPERTURA-PER-SITUAZIONE.md).
 4. **Le partite non sono indipendenti.** Stessi comandi con seed diversi
    leggono in gran parte la stessa memoria, e la serie senza grafica dà le
    stesse estrazioni di quella con grafica: 7,7 milioni di estrazioni sono

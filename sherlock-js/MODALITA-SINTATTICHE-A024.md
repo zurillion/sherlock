@@ -67,6 +67,8 @@ Tre tentativi restano esplicitamente fuori dal certificato:
   nell’originale. La modalità e le sue scritture coincidono, ma il resto della
   conversazione non è equivalente. La divergenza è riprodotta anche con il
   codice precedente, commit89d8dd3; è conservata in `unrelated-boundary.json`.
+  **Chiusa il 24 dicembre 2026**: nel [confronto affiancato](COPERTURA-PER-SITUAZIONE.md)
+  i due motori danno ora testo, estrazioni e stato uguali con i semi 1, 2 e 3.
 
 La nuova acquisizione continua della modalità e il certificato completo del
 ramo del testimone sono prove distinte: i risultati finali sono nei rapporti

@@ -1,6 +1,9 @@
 // Domain record storage with the original best-fit allocation layout. Addresses
 // are record identities/data used by the game's lists and random source. This
 // does not execute machine code or emulate a processor.
+// C1D8: no free block is large enough. The game prints a message of the ROM,
+// waits for a key and goes back to the tape: whatever was being played is lost.
+export class MemoryExhausted extends Error{constructor(){super('OUT OF MEMORY');this.messages=[];}}
 export class RecordArena {
  constructor({base=0x9570,length=752}={}){this.base=base;this.bytes=new Uint8Array(length);this.free=[{start:base,size:length}];this.allocated=new Map();this.allocationLink=null;this.syncFree();}
  byte(at){if(at<this.base||at>=this.base+this.bytes.length)throw Error('Record address outside arena');return this.bytes[at-this.base];}
@@ -17,7 +20,7 @@ export class RecordArena {
    // including an equal-size replacement. Release and failed scans keep it.
    this.allocationLink=i?this.free[i-1].start+2:0x9FE3;
   }
-  if(best<0)throw Error('Original record arena exhausted');
+  if(best<0)throw new MemoryExhausted();
   const block=this.free[best],remainder=block.size-total;let start;
   if(remainder<4){start=block.start;this.free.splice(best,1);}else{start=block.start+remainder;block.size=remainder;}
   this.syncFree();this.putByte(start,total);for(let i=1;i<total;i++)this.putByte(start+i,0);
@@ -32,7 +35,8 @@ export class RecordArena {
   const merge=link=>{
    // The list-head prefix contains the calendar (am/pm); with this original
    // pool its computed end cannot be an address inside the pool.
-   if(link===null)return false;
+   // Below the pool lie two zero bytes, which never lead to a neighbour.
+   if(link===null||link-2<this.base)return false;
    const size=this.word(link-2),following=this.word(link);
    if(!following||((link-2+size)&65535)!==following)return false;
    this.putWord(link-2,(size+this.word(following))&65535);this.putWord(link,this.word(following+2));return true;

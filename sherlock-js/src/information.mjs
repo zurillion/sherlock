@@ -21,7 +21,8 @@ export class Information {
   state.verb=node.verb&4095;state.cursors=[indexBase-3,indexBase-3];
   const predicate=this.rules.predicates.indexOf(state.verb)+1;if(!predicate)return null;state.triple[1]=predicate;
   this.state.nominalVisibility=2; // BDF0 allows the fact resolver to find offstage referents.
-  const find=(g,slot)=>{const matches=w.entities.filter(e=>e.id!==0&&w.nounMatches(e,g));state.cursors[slot]=matches.length>1?indexBase+3*matches[1].id:indexEnd;if(matches.length)state.triple[slot===0?0:2]=matches[0].id;return matches;};
+  // D04F starts the iterator before entry zero: YOU (Holmes) is a valid term.
+  const find=(g,slot)=>{const matches=w.entities.filter(e=>this.host.game.resolution.entityMatches(e,g));state.cursors[slot]=matches.length>1?indexBase+3*matches[1].id:indexEnd;if(matches.length)state.triple[slot===0?0:2]=matches[0].id;return matches;};
   const subjects=find(group(subject),0);if(!subjects.length)return null;if(subjects.length!==1)throw new UnsupportedFeature('internal ambiguous information reference');
   const remember=e=>{info[e.attributes&64?'he':'it']=this.reference(e);};remember(subjects[0]);
   const objects=find(node.groups[0]||{noun:0,qualifiers:[]},1);if(!objects.length)return null;if(objects.length!==1)throw new UnsupportedFeature('internal ambiguous information reference');remember(objects[0]);
@@ -76,7 +77,7 @@ export class Information {
   if(last){working.mode=mode;working.recording=1;working.triple=[last.subject,last.predicate,last.object];this.remember(last);}
   if(mode&&this.host.game.runtimeRandom.percent({actor:3,mixOffset:duplicate?.pointer??0xBA65,purpose:'watson-information-response',instruction:'BB1D'})>=25){
    const a=this.remembered().find(t=>(t.subject===last.subject&&t.object!==last.object)||(t.object===last.subject&&t.subject!==last.object)||(t.object===last.object&&t.subject!==last.subject)||(t.subject===last.object&&t.object!==last.subject));
-   if(a){const common=[a.subject,a.object].find(id=>id===last.subject||id===last.object),other=[a.subject,a.object].find(id=>id!==common),requested=last.subject===common?last.object:last.subject;this.print('6F62',3,messages,{nameArguments:[other,requested]});return;}
+   if(a){const common=[a.subject,a.object].find(id=>id===last.subject||id===last.object),other=a.subject===common?a.object:a.subject,requested=last.subject===common?last.object:last.subject;this.print('6F62',3,messages,{nameArguments:[other,requested]});return;}
   }
   this.print('6F54',3,messages);
  }
@@ -84,7 +85,9 @@ export class Information {
  accept(fact,actor,messages,count=1){
   const preserveTriciaPrefix=count===1&&fact.handler===0x9A59, textContext=preserveTriciaPrefix?{preserveTriciaPrefix:true}:{};
   this.print('67FF',actor,messages,preserveTriciaPrefix?{...textContext,actorNameFrame:0x5D20}:{});if(count!==1)this.print('72D6',actor,messages);
-  if(fact.flags&16){fact.flags&=~2;this.print('72E1',actor,messages,{fact});if(fact.handler)this.print(fact.handler.toString(16).toUpperCase(),actor,messages,{fact});else{const message={kind:'narrative',text:'".',raw_text:' ".'};messages.push(message);for(const c of message.raw_text)this.host.game.sourceDisplay.feed(c);}return;}
+  // 72D6 ends without a full stop: what follows goes on in small letters.
+  const continued=count!==1?{continued:true}:{};
+  if(fact.flags&16){fact.flags&=~2;this.print('72E1',actor,messages,{fact,...continued});if(fact.handler)this.print(fact.handler.toString(16).toUpperCase(),actor,messages,{fact});else{const message={kind:'narrative',text:'".',raw_text:' ".'};messages.push(message);for(const c of message.raw_text)this.host.game.sourceDisplay.feed(c);}return;}
   fact.flags=(fact.flags|2)&254;
   const at=address=>this.state.facts.find(f=>f.start===address);
   let text;
@@ -94,10 +97,13 @@ export class Information {
    case 0x9A4B:at(0x9973).flags|=2;text='6FAB';break;
    case 0x9A59:{const e=this.world.entity(95);e.parent=null;e.rooms=[0];at(0x9981).flags|=2;text='6FCA';break;}
    default:throw new UnsupportedFeature('deduction handler '+fact.handler.toString(16));
-  }this.print(text,actor,messages,{fact,...textContext});
+  }this.print(text,actor,messages,{fact,...textContext,...continued});
  }
  lestrade(nodes,messages){let found=0,newFact=null;const working=this.verification();working.recognized=0;working.unproven=0;
-  for(const node of nodes){let triple;try{triple=this.resolve(node);}catch(error){if(error instanceof UnsupportedFeature&&error.message.includes('internal ambiguous information reference')){this.print('7243',2,messages);return;}throw error;}if(!triple)continue;
+  for(const node of nodes){let triple;try{triple=this.resolve(node);}catch(error){if(error instanceof UnsupportedFeature&&error.message.includes('internal ambiguous information reference')){this.print('7243',2,messages);return;}throw error;}
+   // BB73 does not look at BD7E's outcome: a sentence that is not a fact goes
+   // on with the terms it did find and, for the rest, those of the last one.
+   if(!triple){const [subject,predicate,object]=this.state.information.resolution.triple;triple={subject,predicate,object};}
    const fact=this.atoms().find(f=>this.triplesEqual(f,triple)&&(f.flags&192)===128);if(!fact)continue;working.lastFact=fact.start;const atoms=this.atoms();if(!this.evaluate(atoms,atoms.findIndex(a=>a.start===fact.start))){fact.flags|=1;newFact=fact;working.unproven=1;}found++;working.recognized=(working.recognized+1)&255;
   }
   if(!found){this.print('725F',2,messages);return;}

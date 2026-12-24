@@ -233,3 +233,5 @@ velocità reale non è stata giudicata lì.
    in ogni situazione deve poter uscire anche nel motore ricostruito, e
    nessuna azione deve avere un esito che l’originale non può dare. Non
    conta in quale ordine escano a parità di seed.
+   Fatto e confrontato situazione per situazione:
+   [dossier](COPERTURA-PER-SITUAZIONE.md).

@@ -1,4 +1,5 @@
 import {nameCapital} from './output-capitalization.mjs';
+import {encodeMoney} from './cab-economy.mjs';
 import {UnsupportedFeature,joinList,DIRECTION_NAMES} from './world.mjs';
 
 // Compressed prose has been decoded to JSON data by the offline build step.
@@ -98,7 +99,7 @@ export class Text {
  render(id,context={}){
   const w=this.world,actor=context.actor??w.player,object=context.object??actor,other=context.other??actor;
   const sourceCase=(context.bufferSink||context.captureBuffer||context.sink)?w.display:null;
-  let result='',capitalize=true,force=sourceCase?.forceUppercase===1,depth=0,argumentsUsed=0,mixOffset=context.mixOffset??null,inChoice=false,pending='',pendingCap=true;const fragments=[];
+  let result='',capitalize=context.continued!==true,force=sourceCase?.forceUppercase===1,depth=0,argumentsUsed=0,mixOffset=context.mixOffset??null,inChoice=false,pending='',pendingCap=true;const fragments=[];
   const remember=value=>{if(context.bufferVisible!==false)this.rememberDictionaryReference(value);};
   const properCapital=(proper=true)=>{if(w.display&&(context.bufferSink||context.sink))w.display.capitalizationFlag=nameCapital(w.display.capitalizationFlag,proper);};
   const dictionaryCapital=()=>{if(w.display&&context.bufferVisible!==false&&context.sink)w.display.capitalizationFlag=1;};
@@ -114,9 +115,11 @@ export class Text {
    result+=c;context.sink?.(c);
   }};
   const name=(id,be=false)=>w.name(id,{indefinite:Boolean(w.entity(id).person)})+(be?(id===0?' are':' is'):'');
-  const feedName=(id,be=false,actorToken=false)=>{const previousNameBuffer=nameBuffer;nameBuffer=true;try{
+  // Outside an announcement (A2E4) A7EB takes the indefinite table. D3F3
+  // keeps the capital for people; D405 (a name in the text's own data) does not.
+  const feedName=(id,be=false,actorToken=false,{indefinite=false,direct=false}={})=>{const previousNameBuffer=nameBuffer;nameBuffer=true;try{
    feed(' ');const e=w.entity(id);
-   if(e.person&&(e.noun&32768)&&id!==w.player){const parts=w.name(id).split(' ');
+   if((e.person||direct)&&(e.noun&32768)&&id!==0){const parts=w.name(id).split(' ');
     // D442/A815 decode the proper noun's dictionary stem before case
     // conversion. Leave unresolved qualifiers on the conservative path.
     const emitNoun=()=>{const last=parts.at(-1),stem=this.dictionary.word(e.noun)?.stem;
@@ -133,8 +136,8 @@ export class Text {
      if(i===parts.length-1)emitNoun();else emitQualifier(part,i);properCapital(Boolean(e.attributes&64));}if(be)feed(' is');}
    else if(actorToken&&context.actorNamePrefix&&id!==w.player){const parts=w.name(id,{indefinite:Boolean(e.person)}).split(' ');context.actorNamePrefix(()=>{feed(parts.slice(0,-1).join(' '));feed(' ');});feed(parts.at(-1)+(be?' is':''));}
    else{
-    const visibleName=name(id),trace=[];
-    this.traceNameBuffer(trace,id,visibleName,0,{indefinite:Boolean(e.person)});
+    const visibleName=indefinite?w.name(id,{indefinite:true}):name(id),trace=[];
+    this.traceNameBuffer(trace,id,visibleName,0,{indefinite:indefinite||Boolean(e.person)});
     const raw=trace[0]?.events.map(event=>event.c).join('').trimStart();
     feed(visibleName,{raw:raw??visibleName,rawNameKnown:raw!==undefined});
     if(be)feed(id===0?' are':' is');
@@ -160,9 +163,13 @@ export class Text {
      if(!Number.isInteger(index)||index<0||index>=t.options.length)throw Error('Invalid original text choice');
      inChoice=true;const jump=emit(t.options[index]);inChoice=false;return jump;
     }
-    case 'nameArgument':{const id=context.nameArguments?.[argumentsUsed++];if(!Number.isInteger(id))throw new UnsupportedFeature('nome nella memoria delle informazioni');if(t.nameMode==='full')this.setQualifierMode(0);feedName(id);break;}
+    case 'nameArgument':{const id=context.nameArguments?.[argumentsUsed++];if(!Number.isInteger(id))throw new UnsupportedFeature('nome nella memoria delle informazioni');
+     // D405 does not look at the money flag that D3FD honours: it takes the sum
+     // for the first qualifier and prints whatever the dictionary holds there.
+     {const e=this.world.entity(id),sum=e.money?encodeMoney(e.pence):0;if(!(sum&0x8000)&&(sum&0x0FFF))throw new UnsupportedFeature('nome dei soldi: l’originale legge la somma come una parola del dizionario');}
+     if(t.nameMode==='full')this.setQualifierMode(0);feedName(id,false,false,{indefinite:true,direct:true});break;}
     case 'argumentIs':{const id=context.nameArguments?.[argumentsUsed++];if(!Number.isInteger(id))throw new UnsupportedFeature('nome con copula nell’argomento di testo');this.setQualifierMode(1);feedName(id,true);mixOffset=id===0?0x007A:0x0485;remember(mixOffset);break;}
-    case 'relationArgument':{const f=context.fact;if(!f)throw new UnsupportedFeature('relazione nella memoria delle informazioni');feedName(f.subject);const id=this.data.informationRules.predicates[f.predicate-1];feed(' ');const word=this.dictionary.word(id??93);if(!word)throw new UnsupportedFeature('predicato delle informazioni');feed(actor===0?word.stem:word.form);feedName(f.object);mixOffset=id;break;}
+    case 'relationArgument':{const f=context.fact;if(!f)throw new UnsupportedFeature('relazione nella memoria delle informazioni');feedName(f.subject,false,false,{indefinite:true});const id=this.data.informationRules.predicates[f.predicate-1];feed(' ');const word=this.dictionary.word(id??93);if(!word)throw new UnsupportedFeature('predicato delle informazioni');feed(actor===0?word.stem:word.form);feedName(f.object,false,false,{indefinite:true});mixOffset=id;break;}
     case 'textArgument':{
      mixOffset=context.argumentContexts?.[argumentsUsed]??null;
      const id=context.textArguments?.[argumentsUsed++];
@@ -187,7 +194,7 @@ export class Text {
      // A3A9/A3EF puts TELL ABOUT's relation between its two arguments;
      // A3C8/A3CE prints "me" when the first argument is the speaker.
      if(action===47||action===48){feed(' tell',{dict:true});if(args[0]===actor)feed(' me',{dict:true});else argument(args[0],0);if(action===48)feed(' about',{dict:true});argument(args[1],1);feed('.');break;}
-     if(model.words[3]){feed(' ',{dict:true});feed(model.words[3],{dict:true});}feed(' ',{dict:true});feed(model.words[0],{dict:true});if(model.words[1]){feed(' ',{dict:true});feed(model.words[1],{dict:true});}argument(args[0],0);if(model.words[2]){feed(' ',{dict:true});feed(model.words[2],{dict:true});}argument(args[1],1);feed('.');break;
+     if(model.words[3]){feed(' ',{dict:true});feed(model.words[3],{dict:true});}feed(' ',{dict:true});feed(model.words[0],{dict:true});if(model.words[1]){feed(' ',{dict:true});feed(model.words[1],{dict:true});}if(args[0]===actor)feed(' me',{dict:true});else argument(args[0],0);if(model.words[2]){feed(' ',{dict:true});feed(model.words[2],{dict:true});}argument(args[1],1);feed('.');break;
     }
     case 'time':return w.timeClass()===t.value&&emit(t.token);
     case 'actorName':this.setQualifierMode(0);feedName(actor,false,true);break;
@@ -219,7 +226,12 @@ export class Text {
  }
  scene({full=true,room=this.world.roomOf(),remote=false,mark=true,trace=null,source='look',perceptionRoom,ordinaryLook=true}={}){
   const w=this.world,r=w.rooms[room],text=[],actorName=remote&&w.entity(w.player).parent!==null?w.name(w.entity(w.player).parent).replace(/^./,c=>c.toUpperCase()):w.player===0?'You':w.name(w.player,{indefinite:true}).replace(/^./,c=>c.toUpperCase()),actorIs=actorName+(w.player===0?' are':' is');w.lastListed=[];
-  const briefDark=!full&&!remote&&w.dark(w.player,perceptionRoom);
+  // D1A3 gives the subject back before the list of the room (D4A7).
+  const lister=remote?w.player===0?'You':w.name(w.player,{indefinite:true}).replace(/^./,c=>c.toUpperCase()):actorName;
+  // A cab describes the new place while A00A still holds the one it left; a
+  // train has already changed it.
+  const seenFrom=source.startsWith('cab-')?perceptionRoom:undefined;
+  const briefDark=!full&&w.dark(w.player,seenFrom);
   const parent=remote?null:w.entity(w.player).parent;
   if(trace&&source==='look'&&parent!==null&&this.data.pictures[room]&&w.entity(parent).name.includes('train'))trace.push({kind:'train-platform-look'});
   // D526's recursive list frame adds six bytes per level. A LOOK enters
@@ -228,7 +240,7 @@ export class Text {
   // D1B2's brief scene skips D102's three pushes and D113's call (8 bytes).
   const entryOffset=['look','cab-departure','cab-departure-urgent'].includes(source)?4:full?0:8;
   const listFrame=depth=>0x5D18+entryOffset-(parent!==null?2:0)-6*depth;
-  const list=parent=>w.entities.filter(e=>e.parent===parent&&e.id!==w.player&&e.rooms.length<2&&!w.owns(w.player,e.id)&&w.perceived(e.id));
+  const list=parent=>w.entities.filter(e=>e.parent===parent&&e.id!==w.player&&e.rooms.length<2&&!w.owns(e.id,w.player)&&w.perceived(e.id,w.player,seenFrom));
   const renderChildren=(parent,depth=0)=>{
    const children=list(parent);if(!children.length)return;
    const names=children.map(e=>{this.setQualifierMode(0);return w.name(e.id,{indefinite:true});});
@@ -236,12 +248,12 @@ export class Text {
    // A414 leaves the final exit/passage noun buffered. The room-list
    // introduction provides its delimiter, then SEE flushes in the first
    // object's naming call. AND is a separate dictionary invocation.
-   if(parent===null){const previous=text.join(' '),tail=previous.match(/\S+$/);if(trace&&tail&&/^(Visible exits are |To the |Above |Below )/.test(text.at(-1)))trace.push({kind:'room-list-delimits-exits',start:previous.length-tail[0].length,end:previous.length,frame:listFrame(depth)-(w.player!==0&&source==='arrival'&&full?4:2)});prefix=actorName+' can see ';const start=text.join(' ').length+(text.length?1:0);text.push(prefix+joinList(names)+'.');
+   if(parent===null){const previous=text.join(' '),tail=previous.match(/\S+$/);if(trace&&tail&&/^(Visible exits are |To the |Above |Below )/.test(text.at(-1)))trace.push({kind:'room-list-delimits-exits',start:previous.length-tail[0].length,end:previous.length,frame:listFrame(depth)-(w.player!==0&&source==='arrival'&&full?4:2)});prefix=lister+' can see ';const start=text.join(' ').length+(text.length?1:0);text.push(prefix+joinList(names)+'.');
     if(trace)trace.push({kind:'room-list-see',start:start+prefix.length-4,end:start+prefix.length-1,frame:listFrame(depth)+((children[0].noun&32768)?4:2)});
     if(trace){let offset=0;const inventory=joinList(names),conjunction=inventory.lastIndexOf(' and ');if(conjunction>=0)trace.push({kind:'root-list-conjunction',start:start+prefix.length+conjunction+1,end:start+prefix.length+conjunction+4,frame:listFrame(depth)+((children.at(-1).noun&0x8000)?4:2)});for(const [i,item] of names.entries()){offset=inventory.indexOf(item,offset);const length=item.lastIndexOf(' ');if(length>0)trace.push({kind:'root-object-prefix',parent:children[i].id,start:start+prefix.length+offset,end:start+prefix.length+offset+length,frame:listFrame(depth)+4,spaceAfter:true,spaceClearFrame:listFrame(depth)+8});this.traceNameBuffer(trace,children[i].id,item,start+prefix.length+offset,{indefinite:true});offset+=item.length;}}
    }
    else{const container=w.entity(parent);if(container.person){
-    const start=text.join(' ').length+(text.length?1:0),name=w.name(parent);
+    const start=text.join(" ").length+(text.length?1:0),name=w.name(parent,{indefinite:true}); // A2AA and A027 are clear: A7EB takes the indefinite table
     // The last noun of the preceding list is still buffered. The first
     // literal name argument of this carrying phrase flushes it, including
     // its trailing space, before the carrier's own name is printed.
@@ -406,10 +418,11 @@ export class Text {
   };
   if(parent!==null){
    this.setQualifierMode(0); // actor-is in the container introduction.
-   const expand=full&&Boolean(r.description);
+   // A LOOK names the company whether or not the place has prose of its own.
+   const expand=full&&Boolean(r.description),company=full&&!expand&&source==='look';
    const container=w.entity(parent),peers=w.entities.filter(e=>e.parent===parent&&e.id!==w.player&&w.perceived(e.id)),names=peers.map(e=>w.name(e.id,{indefinite:true}));
    // D1B2 enters at the room phrase, past D113's container introduction.
-   if(source!=='cab-arrival'||full)text.push(actorIs+' in '+w.name(parent,{indefinite:true})+(expand&&names.length?' with '+joinList(names):'')+'.');
+   if(source!=='cab-arrival'||full)text.push(actorIs+' '+({2:'on',3:'behind',4:'under',5:'tied to'}[container.properties&7]||'in')+' '+w.name(parent,{indefinite:true})+((expand||company)&&names.length?' with '+joinList(names):'')+'.');
    // D144/D147 flush the final container noun through A414. When D182
    // then has no room prose, D197 temporarily makes that container the
    // subject; its name prefix flushes inside the actor-is text argument.
@@ -417,11 +430,15 @@ export class Text {
 
    if(trace&&expand&&names.length){const inventory=joinList(names),base=text.join(' ').length-inventory.length-1;let offset=0;for(const [i,e]of peers.entries()){const name=names[i],prefix=name.lastIndexOf(' ');offset=inventory.indexOf(name,offset);if(prefix>0&&!(e.noun&32768))trace.push({kind:'passenger-name-prefix',parent:e.id,start:base+offset,end:base+offset+prefix,frame:listFrame(0)+4});offset+=name.length;}}
    if(trace&&expand&&peers.length===1&&peers[0].person&&(peers[0].noun&32768))trace.push({kind:'literal-person-name',parent:peers[0].id,start:text.join(' ').length-names[0].length-1,end:text.join(' ').length,frame:listFrame(0)-26});
+   if(company)for(const e of peers){w.lastListed.push(e.id);if(mark)e.status|=128;renderChildren(e.id,1);}
    if(expand){for(const e of peers){w.lastListed.push(e.id);if(mark)e.status|=128;renderChildren(e.id,1);}describe();}
    else{const start=text.length?text.join(' ').length+1:0,name=w.name(parent),prefix=name.lastIndexOf(' ');text.push((name[0].toUpperCase()+name.slice(1))+' is '+({2:'in',3:'on',4:'at'}[(r.flags&14)/2]||'in')+' '+this.roomName(room)+'.');if(trace&&prefix>0)trace.push({kind:'container-as-subject-prefix',start,end:start+prefix,frame:0x5D16+entryOffset});}
    if(briefDark)return text.join(' ')+' '+this.render('68C1');
    if(full)describePassages();
    describeExits();
+   // D17C lists the room from inside a container too: D4EF leaves out
+   // what the container hides and what already contains the actor.
+   renderChildren(null);
    return text.map(s=>s.replace(/^./,c=>c.toUpperCase())).join(' ');
   }
   if(full&&r.description)describe();

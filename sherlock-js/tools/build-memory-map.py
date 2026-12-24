@@ -622,6 +622,47 @@ for candidate in candidates:
    note=gov_notes.get(rr['a'])
    if note and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
 
+# Side-by-side comparison of the two engines: the roles of the parser, of the
+# resolver and of the printer that it brought to light.
+side_evidence=source(ROOT/'COPERTURA-PER-SITUAZIONE.md','Copertura per situazione: confronto affiancato dei due motori su partite casuali')
+side_notes={0xAB37:'Punto senza nulla prima: frase vuota (A=2). Fallisce in 992D e il resto della riga cade.',
+ 0xACFB:'Un verbo dove non era atteso: la riga torna all’AND e la frase nuova riparte da lì; il nodo in corso esce dalla catena.',
+ 0xAE1F:'Eredità all’indietro: procede un passo oltre la prima frase. Se quella non ha verbo e la sua seconda voce ha una relazione, la copia cade su A000–A009.',
+ 0xB17E:'Iteratore dell’argomento: B34F lo azzera per le classi sotto 7, le stanze valgono ordinale<<8, gli oggetti 8B6F+3*id. La richiesta lo conserva comunque quando è risolta.',
+ 0xB095:'La chiusura delle virgolette viene cercata senza guardare la fine della riga: C0 può essere scritto fuori da 5B81–5C00. Di solito la ricerca si ferma in ROM, sullo schermo o a 5CD5 (resto del caricatore BASIC, che nessuno rilegge).',
+ 0xD026:'Le parole di lavoro passano alla riga dell’attore al primo stadio completato, non al fallimento. Un ordine dato a sé stessi non le cambia.',
+ 0xD17C:'L’elenco della stanza compare anche dentro un contenitore: D4EF toglie ciò che il contenitore nasconde e ciò che contiene chi guarda. All’arrivo di una carrozza A00A è ancora la stanza lasciata: le altre carrozze ferme lì non sono nominate.',
+ 0xCB4A:'A036=0 anche per un travestito: «ME» vale solo per il record 0 e il buio è giudicato con gli occhi di Holmes.',
+ 0x9A90:'Holmes: A027=1 e nessuno lo riporta a 0. I testi che seguono, fino al prossimo annuncio, escono nella finestra dei comandi, in maiuscolo.',
+ 0xA0EB:'Raggiunto anche da C1D8 quando finisce la memoria degli ordini: da qui si torna al nastro (B0D7) e la partita è persa.',
+ 0xC1D8:'Memoria degli ordini esaurita (752 byte): stampa dalla ROM 13C5 «Out of memory», aspetta un tasto e salta ad A0EB. Bastano quattro ordini lunghi a Watson.',
+ 0xCB6E:'HL è l’indirizzo del messaggio di rifiuto. Dopo DEE4 senza posto residuo vale ancora A034: il programma esegue le proprie variabili (FOLLOW di chi siede dove non c’è più posto).',
+ 0xDEFD:'Senza posto residuo esce con A=0 e HL invariato: nessun messaggio di rifiuto è preparato. Vedi CB6E.',
+ 0xCBA7:'Chiamata dai predicati, quindi una volta per ogni candidato che arriva al controllo: il rifiuto 681A può ripetersi nella stessa visita.',
+ 0xB91F:'La ricerca parte sempre dalla testa di 9FEE, cioè dalla richiesta più nuova: un ordine a metà passa davanti ai più vecchi e aspetta i più nuovi.',
+ 0xB9B1:'Esce con Z anche dopo un rifiuto: CCB9 prosegue nello stesso ciclo con l’istruzione propria del personaggio.',
+ 0xB980:'La frase esaurita è liberata prima che C4D1 esegua l’azione.',
+ 0xB9F5:'La richiesta finita è liberata prima che C4D1 esegua l’azione.',
+ 0xBB73:'Se nessuna formula corrisponde, prosegue con la terna rimasta dall’ultima lettura.',
+ 0xAD4D:'Dopo AND la frase seguente è letta due volte: il record provvisorio è allocato, liberato e riallocato. I nodi orfani di EXCEPT restano occupati.',
+ 0xCCC2:'Un ordine a sé stessi usa byte 2 e origine 9937, non 1 e 9941: le frasi rimaste sono eseguite ai turni seguenti, anche mentre si segue qualcuno.',
+ 0xD46C:'La porta nascosta (29) non è tra le uscite della stanza 13: da dentro la ricerca finisce oltre l’elenco, nel record della stanza seguente.',
+ 0xD5C9:'La parola in/on/behind/under/tied to dipende solo dai tre bit bassi delle proprietà del contenitore.',
+ 0xCBEA:'Se Holmes non percepisce l’arrivo, le parole di lavoro restano comunque scritte nel suo contesto (D026): un FOLLOW in corso può cambiare bersaglio.',
+ 0xA9DF:'Il buffer della parola è uno solo: se la stampa seguente è fuori scena (5C3C=0) anche la parola visibile in attesa va perduta.',
+ 0xB1C6:'Ogni ricerca di TALK (46), anche quella ripetuta da ALL, scrive in A002 il nome dell’interlocutore; senza un nome lo rilegge da lì.',
+ 0xD55B:'Dopo l’elenco, il contenuto di ciascun oggetto elencato. Vale anche per INVENTORY: ciò che sta dentro o addosso alle cose portate è nominato.',
+ 0xE4F0:'Cambia soltanto la stanza (DD0E), non il contenitore: un treno preso in mano parte e resta di chi lo porta.',
+ 0xE4A6:'Scrive 255 nel contenitore: è l’unico spostamento che libera l’entità da chi la porta.',
+ 0xBBF0:'72D6 finisce senza punto: il testo che segue continua in minuscolo.',
+ 0xB2D5:'Mai raggiunto: B29A ha già contato un solo secondo oggetto e B2DF lo riconta nelle stesse condizioni, perciò il testo 687C non risulta stampabile.'}
+for candidate in candidates:
+ if any(candidate['start']<=a<candidate['end'] for a in side_notes):
+  candidate['sources'].append(side_evidence)
+  for rr in candidate['rows']:
+   for a,note in side_notes.items():
+    if rr['a']<=a<rr['a']+rr['n'] and note not in rr['c']:rr['c']=(rr['c']+' '+note).strip()
+
 # Resolve overlap once, deterministically. Smaller typed intervals win within
 # a source priority. Grey is not inferred as code or data from its byte values.
 owners=[None]*END

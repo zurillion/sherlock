@@ -50,9 +50,9 @@ test('A game with the substitute source is decided by its seed and survives a sa
 
 test('Where the exact source stops for a missing input, the substitute one goes on', async () => {
   const commands = await lines('results/random-statistics/statements.txt');
-  const exact = await play(new ClientSession(data, { npc_profile: 'world-v5', seed: 16 }), commands);
+  const exact = await play(new ClientSession(data, { npc_profile: 'world-v5', seed: 3 }), commands);
   assert.equal(exact.at(-1), 'not_translated'); assert(exact.length < commands.length);
-  const substitute = await play(new ClientSession(data, { npc_profile: 'world-v5', seed: 16, random_model: 'substitute' }), commands);
+  const substitute = await play(new ClientSession(data, { npc_profile: 'world-v5', seed: 3, random_model: 'substitute' }), commands);
   assert.equal(substitute.length, commands.length); assert(!substitute.includes('not_translated'));
 });
 

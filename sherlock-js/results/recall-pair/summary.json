@@ -79,7 +79,7 @@
   "substitute": {
    "games": 384,
    "first": 33536,
-   "second": 13210,
+   "second": 13310,
    "picked": 118,
    "printed": 82,
    "corpora": {
@@ -94,12 +94,12 @@
     "results/random-statistics/statements.txt": {
      "games": 128,
      "first": 13056,
-     "second": 5128,
+     "second": 5228,
      "picked": 48,
      "printed": 48,
      "first_print": {
       "seed": 2,
-      "command": 49,
+      "command": 47,
       "first": 89,
       "second": 1
      }
@@ -118,8 +118,8 @@
      }
     }
    },
-   "second_per_first": 0.39391,
-   "picked_per_second": 0.00893
+   "second_per_first": 0.39689,
+   "picked_per_second": 0.00887
   }
  }
 }

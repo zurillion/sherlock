@@ -30,7 +30,8 @@ export class NpcProgram {
   // A failed child restores working arguments through D008. Successful
   // operations commit through D026 even at zero cost; a failure path can
   // suspend a new child first, preserving the previous actor-row bytes.
-  if(result.cost){if(s.working&&!s.contexts.length)s.saved.splice(0,3,...s.working);delete s.working;}
+  // A paid request leaves CCBE without D026: the working words are lost.
+  if(result.cost){if(s.working&&!s.contexts.length&&!result.uncommitted)s.saved.splice(0,3,...s.working);delete s.working;}
   return result;
  }
  visit(actor,environment,{maxInternal=10000}={}){
@@ -55,6 +56,7 @@ export class NpcProgram {
     const origin=this.node(frame.origin),failedLoop=this.branch(actor,origin,op.op==='return.success');
     if(failedLoop){environment.forcedCost?.(1);return {cost:1};}if(op.op==='return.failure')continue;return {cost:0};
    }
+   let forbidden=false;
    if(!['yield'].includes(op.op)&&s.requestAvailable){
     if(typeof environment.request!=='function')throw new UnsupportedFeature('esecuzione della richiesta NPC');
     s.requestAvailable=false;const request=this.scheduler.takeRequest(actor);
@@ -62,10 +64,11 @@ export class NpcProgram {
      if(typeof environment.request!=='function')throw new UnsupportedFeature('esecuzione della richiesta NPC');
      const result=environment.request(request,{actor,restriction:op.restriction,operation:op,saved});
      if(result?.defer){this.defer(actor,op,result,result.args||[255,255],{request:true,environment});return {cost:result.cost||0};}
-     if(result?.handled)return {cost:result.cost||0};
+     if(result?.refused)forbidden=op.restriction;
+     else if(result?.handled)return {cost:result.cost||0,uncommitted:true};
     }
    }
-   const context={actor,saved,operation:op},args=(op.args||[255,255]).map(v=>this.resolve(v,actor,saved));let result;
+   const context={actor,saved,operation:op,...(forbidden?{forbidden}:{})},args=(op.args||[255,255]).map(v=>this.resolve(v,actor,saved));let result;
    switch(op.op){
     case 'yield':environment.forcedCost?.(1);result={success:true,cost:1};break;
     case 'signal.send':this.scheduler.sendSignal(actor,op.recipient);environment.signalSend?.(actor,op.recipient);result={success:true,cost:0};break;
