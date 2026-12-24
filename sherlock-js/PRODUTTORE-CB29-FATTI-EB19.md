@@ -94,7 +94,7 @@ callback ignoti: continuano a invalidare.
   0, 1, 137, ingresso anticipato e finali 693A.
 
 Il perimetro non dimostra l’uguaglianza di ogni byte RAM: restano i limiti
-dichiarati in HANDOFF.md §4.
+dichiarati nella §4 dell’HANDOFF.md di allora (`git show d7f5a48:HANDOFF.md`).
 
 ## Atlante
 

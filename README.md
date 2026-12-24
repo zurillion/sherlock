@@ -1,28 +1,40 @@
 # Sherlock · ZX Spectrum
 
-Reverse engineering di **Sherlock** (Melbourne House) e ricostruzione autonoma
-in JavaScript. Il gioco originale è usato come riferimento offline; la versione
-web esegue la logica ricostruita nel browser.
+Ricostruzione in JavaScript di **Sherlock** (Melbourne House, ZX Spectrum) a
+partire dallo studio del programma originale. La versione web esegue nel browser
+le regole ricostruite; il gioco originale, in un emulatore, serve da riferimento
+e si può giocare accanto alla ricostruzione.
 
-- [Gioca su GitHub Pages](https://zurillion.github.io/sherlock/)
+- [Gioca](https://zurillion.github.io/sherlock/)
 - [Esplora la mappa della memoria](https://zurillion.github.io/sherlock/src/memory.html)
-- [Stato e lavoro ancora da fare](sherlock-js/RIPRESA-GAMEPLAY.md)
+- [Stato e cose da fare](sherlock-js/STATO-E-PROSSIMI-PASSI.md)
+- [Guida per chi riprende il lavoro](HANDOFF.md)
 
-La ricostruzione è ancora parziale. L’ultimo prefisso naturale certificato
-comprende 423 checkpoint fino a mercoledì 18:10, con tutti i 24 posti attore,
-estrazioni casuali, stato e output confrontati con l’originale. Superato 5D29,
-il prossimo limite effettivo è A029. Vedere
-`sherlock-js/GLIFI-CONTATORE-SCANSIONE-5D29.md`. La documentazione distingue i test
-controllati dalla certificazione di una partita completa e conserva i limiti aperti.
+## A che punto è
+
+Il gioco ricostruito si gioca dall’inizio ai finali, con tutti i personaggi
+attivi. Le sue regole sono state confrontate con l’originale comando per comando
+in 875 prove, senza differenze; restano sei casi limite, quasi tutti guasti
+dell’originale, [descritti uno per uno](sherlock-js/DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md).
+Non è una prova per ogni situazione possibile: metodo e limiti sono in
+[Copertura per situazione](sherlock-js/COPERTURA-PER-SITUAZIONE.md).
+
+La pagina offre tre motori:
+
+| Motore | Che cos’è |
+| --- | --- |
+| Nuovo · JavaScript autonomo | La ricostruzione, senza codice Z80 |
+| Originale · Z80 con ponte | Il programma originale emulato, nella pagina moderna |
+| Originale · ZX Spectrum fedele | Il programma originale su uno Spectrum emulato, con tastiera e schermo |
 
 ## Contenuto
 
 | Percorso | Contenuto |
 | --- | --- |
-| `sherlock-js/` | Gioco nel browser, documentazione, test e prove differenziali |
+| `sherlock-js/` | Il gioco, l’emulatore, la documentazione, i test e le prove |
 | `sherlock-analisi/` | Decoder, strumenti Python, disassemblati e analisi |
-| `Foggy London/` | Documentazione e sorgenti del tool originale di ispezione |
-| `skoolkit-10.1/` | Distribuzione degli strumenti usati per l’analisi offline |
+| `Foggy London/` | Documentazione e sorgenti di uno strumento di ispezione dell’epoca |
+| `skoolkit-10.1/` | Strumenti usati per l’analisi |
 | TAP, TZX e manuale | Materiali originali di riferimento |
 
 I materiali originali e gli strumenti di terzi conservano i rispettivi diritti
@@ -30,17 +42,16 @@ e licenze; la copia di SkoolKit include il proprio file `COPYING`.
 
 ## Avvio locale
 
-Serve Node.js 20 o successivo; GitHub Actions verifica la versione 24.
+Serve Node.js 20 o successivo, senza pacchetti da installare.
 
 ```sh
 cd sherlock-js
-npm start -- --port 8768
+npm start
 ```
 
-Aprire `http://127.0.0.1:8768/`. Il selettore del motore originale richiede
-anche il relativo server locale sulla porta 8766; su GitHub Pages è disponibile
-solo la ricostruzione JavaScript. Salvataggi e cronologia restano nel browser
-o nei file esportati dall’utente.
+Poi aprire `http://127.0.0.1:8768/`. Tutti e tre i motori girano nel browser: il
+server distribuisce soltanto file. Salvataggi e cronologia restano nel browser o
+nei file esportati.
 
 ## Test e pubblicazione
 
@@ -50,17 +61,10 @@ node --test --test-concurrency=2 test/*.test.mjs
 npm run build:pages
 ```
 
-Il secondo comando genera `_site/` alla radice del repository: gioco e atlante
-sono alla radice del sito; tutti i file del progetto tracciati da Git (eccetto
-la configurazione di pubblicazione) sono copiati sotto `archivio/`, conservando
-i percorsi del repository. Il pacchetto è escluso da Git.
+La suite completa richiede una decina di minuti. Il secondo comando genera
+`_site/` (escluso da Git): gioco e mappa alla radice, e una copia dei file
+tracciati sotto `archivio/`, elencati nel
+[manifest](https://zurillion.github.io/sherlock/archivio/manifest.json).
 
-Il workflow `.github/workflows/pages.yml` esegue i test e pubblica su Pages a
-ogni push su `main`, oppure su avvio manuale. Analisi, disassemblati, prove e
-materiali di riferimento sono quindi disponibili anche tramite URL diretto su
-Pages. [Il manifest dell’archivio](https://zurillion.github.io/sherlock/archivio/manifest.json)
-elenca percorsi, URL relativi alla cartella archivio, dimensioni e hash SHA-256.
-Non è ancora prevista un’interfaccia di consultazione: i file `.asm`, `.md`,
-`.txt` e gli altri formati sono serviti come file statici, non eseguiti.
-La cronologia Git locale è conservata. File di sistema, cache, credenziali
-locali e oggetti di compilazione sono esclusi dalla versione corrente.
+Ogni push su `main` esegue i test e pubblica su GitHub Pages
+(`.github/workflows/pages.yml`).

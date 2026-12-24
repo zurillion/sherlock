@@ -228,7 +228,8 @@ velocità reale non è stata giudicata lì.
 
 1. Provare un TAP salvato qui in un altro emulatore o su hardware.
 2. Fatto: le statistiche del generatore sono in `STATISTICHE-GENERATORE.md`.
-3. Generatore sostitutivo nel motore autonomo (strada C). Il criterio è la
+3. Fatto: il generatore sostitutivo nel motore autonomo (strada C), in
+   `GENERATORE-SOSTITUTIVO.md`. Il criterio era la
    **copertura dei comportamenti**: ogni risposta possibile a ogni comando
    in ogni situazione deve poter uscire anche nel motore ricostruito, e
    nessuna azione deve avere un esito che l’originale non può dare. Non

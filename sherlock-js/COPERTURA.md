@@ -1,6 +1,6 @@
 > Aggiornamento 24 ottobre 2026: la pagina avvia ora **NPC v5**. Per architettura, prove e limiti attuali vedere [NPC-RUNTIME.md](NPC-RUNTIME.md) e `results/world-npc-verification.json`. Questo documento conserva l’ambito della fase precedente; le affermazioni sul solo Watson attivo o sul cab non collegato non descrivono le nuove partite.
 
-> Inventario aggiornato del lavoro ancora da fare: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md), 25 ottobre 2026.
+> **Documento storico del 24 ottobre 2026.** Stato attuale e cose da fare: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
 
 # Copertura della riscrittura autonoma
 

@@ -1,3 +1,5 @@
+> **Historical record.** Current status and backlog: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
+
 # Stato attuale: NPC v5
 
 27 October, natural loss playthroughs: [FINALI-NATURALI.md](FINALI-NATURALI.md)

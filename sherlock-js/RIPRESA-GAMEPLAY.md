@@ -1,3 +1,5 @@
+> **Documento storico.** Stato attuale e cose da fare: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
+
 # Punto di ripresa dopo la digressione sulla mappa della memoria
 
 Il lavoro sul gameplay non è concluso. L’atlante della memoria è una digressione

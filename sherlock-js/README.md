@@ -1,116 +1,109 @@
-# Aggiornamento: NPC v5 nella pagina
+# Sherlock in JavaScript
 
-26 ottobre: WAIT UNTIL avanza ora davvero un minuto alla volta. Invio o
-**Interrompi attesa** fermano il comando; i messaggi non lo interrompono.
-Uso e confronto con l’originale: [WAIT-UNTIL.md](WAIT-UNTIL.md).
+La ricostruzione di Sherlock: regole, dati e testi del gioco originale riscritti
+in JavaScript, senza eseguire codice Z80. Nella stessa pagina si può scegliere
+anche il programma originale, che gira in un emulatore.
 
-26 ottobre, cronologia reale di Basil: completato il confronto di 115 comandi
-con l’originale e la ripresa verificata alle 11:54. Il salvataggio ricostruito
-e le istruzioni sono in [CRONOLOGIA-BASIL-UTENTE.md](CRONOLOGIA-BASIL-UTENTE.md).
-È preferibile al vecchio stato casuale già divergente.
-
-26 ottobre: corretto il blocco ripetuto dopo l’alibi di Basil su `$99FB`,
-con continuazione e caricamento verificati. **Salvare prima di ricaricare
-la pagina, poi caricare il salvataggio**: non occorre riavviare la partita v5.
-Analisi e limiti: [BASIL-E-CONFINE-DEI-FATTI.md](BASIL-E-CONFINE-DEI-FATTI.md).
-
-26 ottobre: travestimenti con cambio d'identità, indizi e oggetti speciali
-sono ora collegati al motore autonomo. Comandi, algoritmi e prove sono in
-[IDENTITA-E-INDIZI.md](IDENTITA-E-INDIZI.md). Ricaricare la pagina carica i nuovi
-moduli; **Riavvia** avvia una partita di prova da zero.
-
-25 ottobre: l'inventario corrente delle parti mancanti e l'ordine di lavoro
-sono in [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md). Il primo
-passaggio sulle azioni degli oggetti è documentato in
-[OGGETTI-E-CONTENITORI.md](OGGETTI-E-CONTENITORI.md).
-
-24 ottobre 2026. Ricarica la pagina sulla porta 8768 e premi **Riavvia**: ora vengono eseguiti tutti i programmi degli attori, con richieste al cab, viaggio, conto/resto, percorso di Lestrade e avvertimenti dei poliziotti. Il seed iniziale è selezionabile e i salvataggi v5 conservano il nuovo stato. Le sessioni precedenti restano nel proprio profilo.
-
-La guida aggiornata, le sequenze da provare e i limiti sono in [NPC-RUNTIME.md](NPC-RUNTIME.md). Il rapporto delle prove è `results/world-npc-verification.json`. La ricostruzione resta parziale; le sezioni storiche sotto descrivono le fasi precedenti e non costituiscono la copertura attuale.
-
-Le correzioni successive del cab e del viaggio in treno con Lestrade sono in [TRASPORTI.md](TRASPORTI.md): includono corse dopo LOOK/chiarimento e il percorso come passeggero fino alle 10:49, con salvataggio e caricamento a bordo.
-
-Il percorso con Watson, lettura del giornale, FOLLOW e chiarimento della porta è completato nei confronti descritti in [WATSON-E-CAB.md](WATSON-E-CAB.md), incluso il salvataggio mentre il gioco chiede `WHICH DOOR ?`.
-
-# Sherlock: riscrittura autonoma in JavaScript
-
-Questa è la prima parte di una riscrittura funzionale di Sherlock. **Non è ancora il gioco completo.** Il motore contiene regole JavaScript su oggetti logici e non esegue il programma Z80. Il vecchio esperimento web in `sherlock-analisi/locazioni` rimane uno strumento di riferimento separato.
+Stato attuale e cose da fare: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
 
 ## Avvio
 
-Serve Node.js 20 o successivo, senza pacchetti da installare:
+Serve Node.js 20 o successivo, senza pacchetti da installare.
 
 ```sh
-cd "/Users/giovanni/Documents/Development/Sherlock rebuild/sherlock-js"
-node tools/serve.mjs --port 8768
+npm start -- --port 8768
 ```
 
-Aprire <http://127.0.0.1:8768/>. Il server distribuisce solamente file: i comandi e lo stato della partita vengono gestiti nel browser. Non occorrono Python, SkoolKit, TAP, TZX, un file ROM esterno o un altro servizio: i valori immutabili usati dalla sorgente casuale sono già nei dati. La cartella può essere copiata da sola su un server statico. Il doppio clic su `index.html` non è sufficiente, perché i browser limitano i moduli e il caricamento JSON attraverso `file://`.
+Aprire <http://127.0.0.1:8768/>. Il server distribuisce solo file, quindi la
+cartella funziona su qualsiasi server statico. Aprire `index.html` con un doppio
+clic non basta: i browser bloccano moduli e dati attraverso `file://`.
 
-Interfaccia testuale alternativa, con lo stesso motore:
+Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
+(seguiti da un percorso) e `:exit` gestiscono la partita.
 
-```sh
-node tools/play.mjs
-```
+## La pagina
 
-Nel terminale, `:save /percorso/partita.json`, `:load /percorso/partita.json` e `:exit` gestiscono la sessione.
+- **Motore**: Nuovo · JavaScript autonomo, Originale · Z80 con ponte,
+  Originale · ZX Spectrum fedele. Ogni motore conserva la propria partita.
+- **Caso**: *Sostitutivo*, il predefinito, ha le probabilità dell’originale e non
+  rifiuta comandi; *Esatto* ricostruisce il generatore byte per byte e può
+  fermarsi. Ha effetto da **Riavvia**.
+- **Compatibilità ZX Spectrum**: il testo su uno schermo a 36 colonne con la
+  [finestra dei comandi](FINESTRA-COMANDI.md) dell’originale. Senza, il testo
+  scorre in un taccuino moderno.
+- **Atlante**: il grafo delle locazioni, da esplorare senza consumare tempo.
+- **Salva, Carica, Cronologia, Trascrizione**: file della partita, comandi dati
+  ed eventi, testo scaricabile.
 
-## Scelta del motore
+## Che cosa provare
 
-Il selettore **Motore** in alto passa fra **Originale · Z80** (porta 8766) e **Nuovo · JavaScript autonomo** (porta 8768). Le partite sono separate: il nuovo conserva la propria sessione nella scheda e l’originale nel server già esistente. Non viene convertita una partita da un formato all’altro. Il cambio è disponibile anche durante l’avvio, la stampa e il MORE. Dettagli e limiti: [FASE-2.md](FASE-2.md).
-
-## Cosa provare
+I comandi sono in inglese, come nell’originale.
 
 ```text
+TAKE LAMP
+INVENTORY
+SAY TO WATSON "HELLO"
+SAY TO WATSON "TELL ME ABOUT LESTRADE"
+WAIT UNTIL 8:20
 OPEN DOOR
-ALL
+YOUR
 WEST
 DOWN
 OPEN FRONT DOOR
 SOUTH
-NORTH
-UP
-EAST
+HAIL CAB
+GET INTO CAB
 ```
 
-Oppure, dopo un riavvio: `TAKE LAMP`, `INVENTORY`, `GIVE LAMP TO WATSON`, `COUNT MONEY`, `WAIT`. I clic sul grafo permettono di esplorare le descrizioni senza consumare tempo. Sono presenti immagini SVG e pixel originali e la presentazione in stile Spectrum.
+`OPEN DOOR` chiede quale porta: si risponde con `YOUR` oppure `ALL`. Un percorso
+completo fino alla vittoria è in [PERCORSO-VITTORIA.md](PERCORSO-VITTORIA.md):
+**rivela la soluzione**.
 
-**Watson risponde ora ai saluti e a TELL nelle nuove partite del profilo storico v4.** Ricarica la pagina JavaScript e premi **Riavvia**; salva prima se vuoi conservare la partita precedente. La pagina ripristina automaticamente le vecchie sessioni, che non ricevono uno stato casuale inventato.
+## Com’è fatto
 
-Prova `SAY TO WATSON "HELLO"`, ripetilo, poi `SAY TO WATSON "TELL ME ABOUT LESTRADE"`. `HELLO` senza citazione mantiene `HI.` nella zona comandi. Restano disponibili gli ordini TAKE/DROP, WAIT e FOLLOW ME, e il seguito attraverso uscite adiacenti. Sono collegati il secondo contatore di lettura, le callback e il biglietto di Watson nel profilo verificato.
+| Cartella | Contenuto |
+| --- | --- |
+| `src/` | Il gioco. Non importa mai `original/` e non contiene un interprete di CPU |
+| `original/` | Emulatore Z80, ponte con la pagina e Spectrum fedele |
+| `data/game.json` | Dizionario, oggetti, locazioni, uscite, programmi dei personaggi e testi estratti |
+| `images/` | Le 14 immagini originali, in SVG |
+| `test/` | Test automatici |
+| `tools/` | Server, estrazione dei dati, sonde e confronti |
+| `results/` | Prove registrate, usate dai test e citate dai dossier |
 
-**Non è ancora una ricostruzione completa degli NPC.** Il profilo ha solo Watson attivo e manca il bootstrap da seed. La sorgente originale usa anche lo schermo e altri dati: i percorsi verificati generano gli ingressi; regioni ancora sconosciute causano l'annullamento esplicito del comando. Nella prova storica di saluti ripetuti, questo confine arriva al comando 33. Dettagli, provenienza dei valori usati e ambito dei confronti: [WATSON-RUNTIME.md](WATSON-RUNTIME.md) e [FIDELITY.md](FIDELITY.md).
+Un comando segue la strada lettura delle parole → grammatica → scelta degli
+oggetti → regola → effetti sul mondo e testo → turni dei personaggi →
+presentazione. La presentazione riceve messaggi e stato da `ClientSession`
+(`src/session.mjs`): è il punto a cui collegare un’interfaccia diversa.
 
-Su Baker Street (e nelle altre nove strade della rete) prova `HAIL CAB`, `GET INTO CAB`, `GET OUT OF CAB`. Cab, cocchiere e denaro arrivano insieme; chiamata, salita e discesa sono salvate. Ora è disponibile anche `PAY 1/- TO CABBIE`, come trasferimento ordinario. **Viaggio, attese, richieste di pagamento, proteste e resto non sono ancora tradotti.** Un avviso fuori dal testo del gioco segnala questo limite. La separazione fra comandi è ora verificata sulle righe dello schermo originale; i messaggi degli NPC non introducono una separazione supplementare. Analisi del prefisso: [SALUTI-E-CAB.md](SALUTI-E-CAB.md). Aggiornamento, tabella TELL e contesto delle scelte: [CONVERSATIONS.md](CONVERSATIONS.md). Le conversazioni nella pagina restano incomplete.
+`data/game.json` si rigenera con `npm run build:data`, dalle analisi del
+repository. I salvataggi hanno un checksum e contengono lo stato del gioco, non
+memoria o registri.
 
-Lo stesso esperimento funziona con `YOUR` per aprire soltanto la propria porta. Sono supportati anche `OPEN ALL DOORS`, `CLOSE ALL`, `TAKE ALL`, `DROP ALL` e `GIVE ALL TO WATSON` nelle varianti generiche già tradotte; BUT/EXCEPT resta esplicitamente mancante.
-
-## Sorgenti e verifiche
-
-Il flusso è `Lexer → Parser → Game → World/Text → scheduler → presentazione`. [ARCHITETTURA.md](ARCHITETTURA.md) lo descrive con esempi. [COPERTURA.md](COPERTURA.md) distingue ciò che funziona, ciò che è parziale e ciò che manca.
+## Test
 
 ```sh
-node --test test/*.test.mjs
+node --test --test-concurrency=2 test/*.test.mjs
 ```
 
-Le fixture sono risultati congelati dell'originale, non chiamate al vecchio motore durante i test. Molti confronti di frasi normalizzano spaziatura e maiuscole; quelli nuovi del corpo TELL conservano le maiuscole. Non certificano l'output grafico esatto. Il rapporto corrente elenca i test automatici, compreso il confronto del selettore testuale con 1.280 esecuzioni controllate originali. La parità di seed e della sequenza di gioco non è ancora implementata. `results/verification.json` registra l'ambito delle prove; `results/tests.tap` ne conserva il risultato.
+Una decina di minuti per la suite completa. Il confronto diretto dei due motori
+si fa invece con `tools/lockstep.mjs` e gli strumenti descritti in
+[COPERTURA-PER-SITUAZIONE.md](COPERTURA-PER-SITUAZIONE.md).
 
-## Dati e salvataggi
+## Documenti da cui partire
 
-`data/game.json` contiene dizionario, oggetti, locazioni, grafo e testi estratti. I testi sono rappresentati come operazioni semantiche di un formato dati, ad esempio parola, nome dell'oggetto e condizione sull'ora. Nessuna di queste operazioni è un'istruzione CPU. I dati includono separatamente valori immutabili di ROM e codice consultati come ingressi dalla sorgente casuale; non sono mai eseguiti. [WATSON-RUNTIME.md](WATSON-RUNTIME.md) ne dichiara la provenienza e i limiti.
+| Argomento | Documento |
+| --- | --- |
+| Fedeltà: metodo, esito, limiti | [COPERTURA-PER-SITUAZIONE.md](COPERTURA-PER-SITUAZIONE.md) |
+| Bug dell’originale e scelte della ricostruzione | [DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md) |
+| Il caso | [STATISTICHE-GENERATORE.md](STATISTICHE-GENERATORE.md), [GENERATORE-SOSTITUTIVO.md](GENERATORE-SOSTITUTIVO.md) |
+| Emulatore e Spectrum fedele | [EMULATORE-Z80.md](EMULATORE-Z80.md) |
+| Mappa della memoria | [MAPPA-MEMORIA.md](MAPPA-MEMORIA.md) |
+| Lingua dei comandi | [LINGUAGGIO-COMPLESSO.md](LINGUAGGIO-COMPLESSO.md) |
+| Personaggi | [NPC-RUNTIME.md](NPC-RUNTIME.md), [NPC-AVANZATI.md](NPC-AVANZATI.md) |
+| Indagine e finali | [INFORMAZIONI-E-DEDUZIONI.md](INFORMAZIONI-E-DEDUZIONI.md), [CONCLUSIONE-INDAGINE.md](CONCLUSIONE-INDAGINE.md) |
+| Cab, treni, tempo | [TRASPORTI.md](TRASPORTI.md), [COMANDI-E-CALENDARIO.md](COMANDI-E-CALENDARIO.md), [WAIT-UNTIL.md](WAIT-UNTIL.md) |
 
-Il programma giocabile usa esclusivamente questi dati e i moduli JS. Per rigenerare i dati dalle analisi già presenti nel progetto, separatamente dall'esecuzione:
-
-```sh
-node tools/build-data.mjs --project "/Users/giovanni/Documents/Development/Sherlock rebuild"
-```
-
-L'estrattore legge anche le sezioni dati del payload originale, senza eseguirlo. Conserviamo gli identificatori delle parole e dei frammenti per poterli confrontare con le analisi. La riscrittura è indipendente dal codice eseguibile originale, non dagli asset e dai contenuti del gioco.
-
-I nuovi salvataggi `sherlock-js-save` memorizzano entità, locazioni, tempo, domanda di chiarimento pendente e presentazione. La versione 4 conserva anche accumulatore, cursore e ingressi video/input generati, oltre al programma, ai contatori e agli ordini di Watson. I file v3 mantengono il vecchio profilo privo di sorgente casuale: Riavvia attiva i nuovi dialoghi. Le versioni 1 e 2 sono caricabili con gli NPC disabilitati come in precedenza; Riavvia attiva il nuovo profilo. Sono controllati tramite checksum e non contengono RAM o registri. I vecchi snapshot del ponte Z80 non sono compatibili. La ripresa deterministica è verificata per il nucleo attuale; comprende le scelte future del profilo v4 implementato, senza certificare la partita completa originale.
-
-Il lavoro sul kernel condiviso degli NPC è descritto in [NPC-FOUNDATIONS.md](NPC-FOUNDATIONS.md). Programmi semantici, continuazioni, arena dei record e aritmetica del cab sono implementati e confrontati separatamente; i tre NPC completi non sono ancora disponibili nella pagina. Per rigenerare i dati occorre prima esportare `ai/results/domain-programs.json` con il comando documentato in quel file.
-
-Informazioni e deduzioni: [INFORMAZIONI-E-DEDUZIONI.md](INFORMAZIONI-E-DEDUZIONI.md), con esempi SAY, memoria di Watson, prove di Lestrade e limiti della verifica.
-
-Difetti del programma originale e comportamento della ricostruzione, caso per caso: [DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md).
+Gli altri file `.md` sono dossier di singole scoperte, ciascuno valido alla sua
+data: quando indicano un limite «aperto», fa fede il documento di stato. Il
+percorso compiuto è in [STORICO-STATO.md](STORICO-STATO.md).
