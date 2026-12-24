@@ -112,3 +112,5 @@ I nuovi salvataggi `sherlock-js-save` memorizzano entità, locazioni, tempo, dom
 Il lavoro sul kernel condiviso degli NPC è descritto in [NPC-FOUNDATIONS.md](NPC-FOUNDATIONS.md). Programmi semantici, continuazioni, arena dei record e aritmetica del cab sono implementati e confrontati separatamente; i tre NPC completi non sono ancora disponibili nella pagina. Per rigenerare i dati occorre prima esportare `ai/results/domain-programs.json` con il comando documentato in quel file.
 
 Informazioni e deduzioni: [INFORMAZIONI-E-DEDUZIONI.md](INFORMAZIONI-E-DEDUZIONI.md), con esempi SAY, memoria di Watson, prove di Lestrade e limiti della verifica.
+
+Difetti del programma originale e comportamento della ricostruzione, caso per caso: [DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md).

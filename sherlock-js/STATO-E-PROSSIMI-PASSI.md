@@ -130,7 +130,8 @@ tasto: punti automatici, domande con la risposta sulla stessa riga, a capo a
   comandi, comprese le situazioni costruite) non mostrano differenze.
   Restano dichiarati sei casi in cui l’originale si guasta o si blocca.
   Non è una prova per ogni situazione possibile: ogni partita nuova è una
-  prova nuova. [Dossier](COPERTURA-PER-SITUAZIONE.md).
+  prova nuova. [Dossier](COPERTURA-PER-SITUAZIONE.md),
+  [difetti dell’originale caso per caso](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md).
 - **Dipendenza tra `$E686` e `$E695`**: **chiusa il 24 dicembre 2026.**
   Le due estrazioni decidono un solo esito: Watson richiama il primo
   ricordo quando la prima percentuale è almeno 50 e la seconda vale 1.

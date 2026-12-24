@@ -219,6 +219,9 @@ Ogni riga era un’azione con un esito diverso dal gioco vero.
 
 ## Che cosa resta dichiarato
 
+La spiegazione caso per caso, con le risposte dei due giochi, è in
+[Difetti dell’originale](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md).
+
 In questi casi l’originale si guasta, si blocca o dipende da byte che qui non
 esistono. Nei casi 1, 3, 4, 5 e 6 il motore autonomo si ferma e lo dice, invece
 di inventare; nel caso 2 prosegue come spiegato:
