@@ -37,21 +37,24 @@ Vincoli già chiari:
 - ogni immagine corrisponde a una o più delle 105 locazioni.
 
 **Fatto: la prova di Baker Street.** Cinque locazioni (5, 6, 7, 8, 9), di mattina
-e di notte, con un’[anteprima](illustrated/index.html). Metodo, stile e regole
+e di notte, con una [galleria](illustrated/gallery.html). Metodo, stile e regole
 delle immagini sono in [`illustrated/`](illustrated/README.md).
+
+**Fatto: la pagina giocabile.** [`illustrated/index.html`](illustrated/index.html)
+ha l’immagine sopra e il testo sotto, con il comando scritto in coda. Si gioca la
+partita intera; i luoghi non ancora disegnati mostrano un cartello col nome.
 
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
 variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
-**Da fare**, dopo il giudizio sulla prova:
+**Da fare:**
 
 - correggere gli oggetti costruiti male: le due poltrone e il portaombrelli
   dell’ingresso sono strutturalmente impossibili; ricontrollare anche gli altri
   arredi (rimandato);
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
-- la pagina giocabile a schermo diviso;
 - i personaggi;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.

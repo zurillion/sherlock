@@ -37,10 +37,10 @@ Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
 
 ## La versione illustrata
 
-Una variante in preparazione, con l’immagine della locazione sopra e il testo
-sotto. Per ora ci sono le immagini di Baker Street:
-<http://127.0.0.1:8768/illustrated/>. Come si disegnano:
-[illustrated/README.md](illustrated/README.md).
+La stessa partita con l’immagine della locazione sopra e il testo sotto:
+<http://127.0.0.1:8768/illustrated/>. Per ora sono disegnati i cinque luoghi di
+Baker Street; gli altri mostrano un cartello col nome. Come funziona e come si
+disegnano le immagini: [illustrated/README.md](illustrated/README.md).
 
 ## Che cosa provare
 

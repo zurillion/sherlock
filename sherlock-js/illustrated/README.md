@@ -1,8 +1,29 @@
 # Versione illustrata
 
 Schermo diviso: sopra l’immagine della locazione, sotto il testo. Le regole del
-gioco sono quelle di `src/`; qui ci sono soltanto le immagini e la loro
-anteprima. La pagina giocabile non esiste ancora.
+gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
+
+- **Giocare**: `npm start`, poi `/illustrated/`.
+- **Guardare solo le immagini**: `/illustrated/gallery.html`.
+
+## Come la pagina sceglie l’immagine
+
+`stage.mjs` legge lo stato del gioco e decide che cosa mostrare; `play.mjs`
+disegna e gestisce il testo. Nessuno dei due cambia le regole.
+
+- **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
+  non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
+- **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
+  altrimenti mattina, l’unica luce diurna disegnata finora.
+- **Oggetti**: visibili finché nessuno li porta o li indossa.
+- **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco.
+- **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
+  much else». L’immagine notturna resta, senza gli oggetti.
+
+I personaggi, e gli oggetti senza un livello, compaiono solo nel testo.
+
+I file salvati sono gli stessi della pagina principale. La partita che resta
+nella scheda dopo un ricaricamento è invece separata.
 
 ## Come nasce un’immagine
 
@@ -12,7 +33,7 @@ anteprima. La pagina giocabile non esiste ancora.
 2. **Disegno** in `art/<luogo>.mjs`: la scena costruita in metri, con una
    prospettiva vera, usando gli strumenti di `art/kit.mjs`.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
-4. **Anteprima**: `npm start`, poi `/illustrated/`.
+4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
 
 Gli SVG non si modificano a mano: si rigenerano.
 
