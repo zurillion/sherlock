@@ -3,6 +3,7 @@ import {Transcript} from './transcript.mjs';
 import {SpectrumTerminal} from './spectrum.mjs';
 import {ClientSession,engineStatus,gameStatus} from './session.mjs';
 import {splitTurbo} from './turbo.mjs';
+import {installSplitter} from './split.mjs';
 import {typedLine,enteredLine,isQuestion} from './command-window.mjs';
 import {rememberTab,recallTab,TAB_SESSION_KEY,capturePresentation,lastResponse} from './tab-session.mjs';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
@@ -46,6 +47,7 @@ function displayCompatibility(enabled){if(STAGE)enabled=false;$('compatibility')
 $('compat-picture-mode').value=preference('sherlock-compat-picture-mode','svg');spectrum.pictureMode=$('compat-picture-mode').value;
 $('compat-scale').value=preference('sherlock-compat-scale','2');spectrum.setScale($('compat-scale').value);
 displayCompatibility(preference('sherlock-compatibility','false')==='true');
+installSplitter({main:document.querySelector('main'),bar:$('splitter'),read:preference,write:savePreference,scrollers:['transcript','stage-text']});
 $('compatibility').onchange=async()=>{
  const enabled=$('compatibility').checked;if(busy&&enabled){$('compatibility').checked=spectrum.active;return;}
  displayCompatibility(enabled);if(!enabled){focusCommand();return;}if(!data||!state)return;

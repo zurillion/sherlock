@@ -45,6 +45,11 @@ continua da dove si era. A schermo intero, senza mappa e con una partita sua:
 Baker Street; gli altri mostrano un cartello col nome. Come funziona e come si
 disegnano le immagini: [illustrated/README.md](illustrated/README.md).
 
+La barra verticale fra gioco e mappa si trascina per dare più spazio all’uno o
+all’altra; con un doppio clic torna la divisione iniziale. La scelta resta nel
+browser, separata per vista normale, illustrata e Compatibilità ZX Spectrum. Nelle
+finestre strette, con i pannelli uno sotto l’altro, la barra non c’è.
+
 ## Che cosa provare
 
 I comandi sono in inglese, come nell’originale.

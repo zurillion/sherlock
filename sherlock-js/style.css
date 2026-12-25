@@ -63,3 +63,11 @@ html{scroll-padding-top:16px}header{position:static}.divider{position:relative;h
 /* A question keeps its answer on the same row, as in the original window. */
 .entry.question{border-left:0;padding-left:0;font:12px/1.6 ui-monospace,monospace;color:var(--teal)}
 .input-row>#command-prompt.question{font:15px ui-monospace,monospace;white-space:nowrap}
+/* The bar between game and map lives in the gap of the two columns. */
+main{position:relative}#splitter{display:none;position:absolute;grid-column:2;left:-22px;width:22px;top:24px;bottom:24px;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#splitter::before{content:'';position:absolute;inset:0 10px;border-radius:2px;background:var(--teal);opacity:0;transition:opacity .15s}#splitter i{position:sticky;display:block;top:calc(50vh - 26px);width:6px;height:52px;margin:0 auto;border-radius:3px;background:#a9b5a4}
+#splitter:hover::before,#splitter:focus-visible::before,#splitter.dragging::before{opacity:.55}#splitter:hover i,#splitter:focus-visible i,#splitter.dragging i{background:var(--teal)}#splitter:focus-visible{outline:none}
+main.split .map-tools{flex-wrap:wrap}
+@media(min-width:1001px){body:not(.compatibility-mode) #splitter{display:block}body:not(.compatibility-mode) main.split{grid-template-columns:minmax(350px,var(--game)) minmax(300px,var(--map))}}
+@media(min-width:1151px){.compatibility-mode #splitter{display:block}.compatibility-mode main.split{grid-template-columns:minmax(min-content,var(--game)) minmax(300px,var(--map))}}
+@media(max-width:1324px){.compatibility-mode:has(#compat-scale option[value="3"]:checked) #splitter{display:none}}
