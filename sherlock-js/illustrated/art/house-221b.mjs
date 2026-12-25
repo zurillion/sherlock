@@ -119,7 +119,7 @@ export function stick(s, foot, head, { color, furled, crook = 0, knob }) {
 /** Wing chair with rolled arms, built from the parts of a real one: two arms from the
  *  legs up, a raked back between them, two wings that stand on the arms and lean on the
  *  back, a seat rail and a loose cushion. u across, v from the front to the back. */
-export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a' } = {}) {
+export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a', sitter = () => {} } = {}) {
   const a = yaw * Math.PI / 180, U = [Math.cos(a), Math.sin(a), 0], V = [-Math.sin(a), Math.cos(a), 0], near = Math.sin(a) >= 0 ? -1 : 1;
   const at = (u, v, z) => [x + U[0] * u + V[0] * (v - .4), y + U[1] * u + V[1] * (v - .4), z], look = { light: [.35, -.55, .75], line: 1.1 };
   const ARM = .345, ROLL = .07, SEAT = .275, LOW = .15, FRONT = .03;
@@ -150,8 +150,8 @@ export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a' } = {}) {
     cushion(s, at, [-.273, .273], [.02, .68], .412, color, look);
     for (const z of [.37, .452]) s.line([-.27, -.14, 0, .14, .27].map(u => at(u, .021, z + (z > .4 ? .014 * Math.cos(Math.PI * u / .6) : 0))), { sw: .9, op: .7 });
   };
-  // From the far side to the near one: each part covers what is behind it.
-  arm(-near); wing(-near); back(); seat(); arm(near); wing(near);
+  // From the far side to the near one: each part covers what is behind it, and the near arm whoever sits.
+  arm(-near); wing(-near); back(); seat(); sitter(); arm(near); wing(near);
 }
 
 export function books(face, a, b, w, h, r, { lean = true } = {}) {

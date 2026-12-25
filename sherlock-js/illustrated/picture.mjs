@@ -22,6 +22,14 @@ function plate({ name, light }, note) {
   box.lastChild.append(name[0].toUpperCase() + name.slice(1)); const small = document.createElement('small'); small.textContent = note; box.lastChild.append(small); return box;
 }
 
+/** Shows, of all the figures drawn in a scene, the ones of this cast. */
+export function showCast(root, cast) {
+  for (const g of root.querySelectorAll('[data-who]')) {
+    const { who, at, pose, paper } = g.dataset, on = cast.some(c => String(c.who) === who && String(c.at) === at && c.pose === pose && (!paper || (paper === 'yes') === Boolean(c.paper)));
+    g.setAttribute('display', on ? 'inline' : 'none');
+  }
+}
+
 /** `box` is an element of class "picture"; the result draws a state of the game in it. */
 export function createPicture(box, scenes) {
   let shown = '', turn = 0, now;
@@ -29,6 +37,7 @@ export function createPicture(box, scenes) {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
+    showCast(root, stage.cast);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
   }
   return async function draw(state, entities) {

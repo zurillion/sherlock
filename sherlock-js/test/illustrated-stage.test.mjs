@@ -36,6 +36,32 @@ test('Night falls in the picture when it falls in the rules', () => {
   for (let hour = 0; hour < 24; hour++) { world.minutes = hour * 60; assert.equal(lightOf(world.clock()) === 'night', world.timeClass() === 1, `hour ${hour}`); }
 });
 
+const holmes = (at, pose = 'alone', who = 0) => ({ who, at, pose }), watson = (at, pose = 'alone', paper = true) => ({ who: 3, at, pose, paper });
+
+test('Holmes and Watson sit where the game says, and Watson ends up on Holmes', () => {
+  const { stage, play } = game();
+  assert.deepEqual(stage().cast, [holmes('standing'), watson(24)]);
+  assert.deepEqual(play('CLIMB INTO YOUR ARMCHAIR').cast, [holmes(23), watson(24)]);
+  assert.deepEqual(play('GET OUT', 'CLIMB INTO WATSONS ARMCHAIR').cast, [holmes(24, 'under'), watson(24, 'lap')], 'also when Watson was there first');
+  assert.deepEqual(play('GET OUT', 'SAY TO WATSON "FOLLOW ME"', 'CLIMB INTO YOUR ARMCHAIR').cast, [holmes(23, 'under'), watson(23, 'lap')]);
+});
+
+test('A disguise changes the figure, and the newspaper leaves Watson with the rules', () => {
+  const { stage, play } = game();
+  assert.deepEqual(play('SAY TO WATSON "GIVE ME THE DAILY CHRONICLE"').cast, [holmes('standing'), watson(24, 'alone', false)]);
+  assert.deepEqual(play('OPEN PLAIN DOOR', 'NORTH', 'WEAR CHINA MANS DISGUISE').cast[0], holmes('standing', 'alone', 1));
+  assert.deepEqual(play('TAKE OFF DISGUISE', 'WEAR OLD MANS DISGUISE').cast[0], holmes('standing', 'alone', 100));
+  assert.deepEqual(play('SOUTH', 'CLIMB INTO YOUR ARMCHAIR').cast[0], holmes(23, 'alone', 100)); assert.equal(stage().key, 'baker-street-room');
+});
+
+test('In the dark only Holmes is seen, with whoever sits on him; inside a cab nobody is', () => {
+  const { session, play } = game(), entities = session.game.world.entities, view = (state, change = {}) => stageOf({ ...session.request('state'), ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes);
+  play('CLIMB INTO YOUR ARMCHAIR'); const alone = view({ dark: true }); assert.deepEqual(alone.cast, [holmes(23)]); assert.equal(alone.present(23), true); assert.equal(alone.present(24), false);
+  assert.deepEqual(view({ dark: true }, { 3: { parent: 23 } }).cast, [holmes(23, 'under'), watson(23, 'lap')]);
+  assert.deepEqual(view({}, { 0: { parent: 32 }, 3: { parent: 32 } }).cast, []);
+  assert.deepEqual(view({}, { 3: { parent: null, rooms: [40] } }).cast, [holmes(23)]);
+});
+
 test('A place without a picture still has its name', () => {
   const { session } = game(), state = { ...session.request('state'), room: 40, name: 'elsewhere' }, stage = stageOf(state, session.game.world.entities, scenes);
   assert.equal(stage.key, null); assert.equal(stage.name, 'elsewhere');

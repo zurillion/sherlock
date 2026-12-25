@@ -1,5 +1,6 @@
 // Room 5, Baker Street: from the carriageway, looking north-west. The front of
 // 221B lies on y = 0; x runs east, the terrace runs away to the west.
+import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
 
@@ -24,6 +25,7 @@ export function street(light) {
     if (i % 2 === 1) { const lx = x + 4.7; lamp(s, [lx, KERB + .4], night, i === 1 ? 0 : Math.min(.85, (-lx - 6) / 70 + .1), fog, glows); }
   }
   const lit = holmes(s, night);
+  standing(s, 'street', { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95] });
 
   // Light.
   if (night) {

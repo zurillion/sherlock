@@ -1,4 +1,5 @@
 // Room 8. Seen from the closet door, looking south: right is west.
+import { sitters, standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRASS, HALL, PALMETTE, ROOM, WOOD, armchair, beyond, boards, books, ceiling, cornice, gas, papers, picture, sofa } from './house-221b.mjs';
 
@@ -47,10 +48,13 @@ export function sittingRoom(light) {
   foot(85); s.turned([[.03, 0], [.05, .03], [.05, .14], [.03, .18], [.055, .26], [.03, .38], [.04, .48], [.09, .5]], [T[0], T[1], .16], WOOD); foot(200); foot(320);
   s.loft([.655, .69].map(z => ring(T[0], T[1], .36, .36, 36).map(p => [...p, z])), WOOD, { gap: 9 }); s.floor(.691).hatch(ring(...T, .33), { angle: 12, gap: .045, op: .35 });
 
-  s.group({ 'data-object': 23 }, () => armchair(s, [-1.42, 3.98], 34, '#6d1f2b'));
-  s.group({ 'data-object': 24 }, () => armchair(s, [1.12, 3.5], -44, '#3f5a3a'));
+  for (const [id, at, yaw, color] of [[23, [-1.42, 3.98], 34, '#6d1f2b'], [24, [1.12, 3.5], -44, '#3f5a3a']]) {
+    s.group({ 'data-object': id }, () => armchair(s, at, yaw, color, { sitter: () => sitters(s, id, at, yaw < 0, 'base') })); sitters(s, id, at, yaw < 0, 'front');
+  }
   const lamp = [T[0], T[1], .69];
   s.group({ 'data-object': 22 }, () => oilLamp(s, lamp, night));
+
+  standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true] });
 
   // Light.
   if (night) {

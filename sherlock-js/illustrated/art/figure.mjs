@@ -1,0 +1,61 @@
+// Drawing tools for the characters: shapes measured in centimetres, y upwards,
+// with the feet at the origin. Same ink, flat colours and hatching as the scenes.
+import { INK, hatching } from './kit.mjs';
+
+const n = v => { const r = Math.round(v * 100) / 100; return Object.is(r, -0) ? 0 : r; };
+const P = ([x, y]) => `${n(x)} ${n(-y)}`;
+/** Bezier pieces through the points; a third value in a point makes it a corner. */
+function curve(points, closed, tension = .5) {
+  const m = points.length, at = i => closed ? points[(i + m) % m] : points[Math.max(0, Math.min(m - 1, i))], out = [];
+  const handle = (i, sign, len) => {
+    const p = at(i); if (p[2]) return p;
+    const a = at(i - 1), b = at(i + 1), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, k = sign * len * tension * .68 / l;
+    return [p[0] + dx * k, p[1] + dy * k];
+  };
+  for (let i = 0; i < (closed ? m : m - 1); i++) { const a = at(i), b = at(i + 1), len = Math.hypot(b[0] - a[0], b[1] - a[1]); out.push([a, handle(i, 1, len), handle(i + 1, -1, len), b]); }
+  return out;
+}
+const d = (pieces, closed) => `M${P(pieces[0][0])}` + pieces.map(([, b, c, e]) => `C${P(b)} ${P(c)} ${P(e)}`).join('') + (closed ? 'Z' : '');
+const flat = pieces => pieces.flatMap(([a, b, c, e]) => [0, .25, .5, .75].map(t => { const u = 1 - t; return [0, 1].map(k => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * e[k]); }));
+
+export class Figure {
+  constructor(name) { this.name = name; this.out = []; this.ids = 0; }
+  raw(text) { this.out.push(text); return this; }
+  /** Draw inside a moved, turned, mirrored or scaled copy of the paper. */
+  put({ x = 0, y = 0, turn = 0, flip = false, size = 1 }, draw) {
+    this.raw(`<g transform="translate(${n(x)} ${n(-y)})${turn ? ` rotate(${n(-turn)})` : ''}${flip || size !== 1 ? ` scale(${flip ? -size : size} ${size})` : ''}">`); draw(this); return this.raw('</g>');
+  }
+  /** A closed shape: returned, so that it can be shaded. */
+  shape(points, fill, { sw = .62, stroke = INK, op } = {}) {
+    const pieces = curve(points, true), s = { d: d(pieces, true), poly: flat(pieces) };
+    this.raw(`<path d="${s.d}" fill="${fill}"${sw ? ` stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"` : ''}${op ? ` opacity="${op}"` : ''}/>`); return s;
+  }
+  line(points, { sw = .5, stroke = INK, op } = {}) {
+    this.raw(`<path d="${d(curve(points, false), false)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${op ? ` opacity="${op}"` : ''}/>`); return this;
+  }
+  lines(list, style) { for (const l of list) this.line(l, style); return this; }
+  dot(x, y, r, fill = INK, sw = 0) { return this.raw(`<circle cx="${n(x)}" cy="${n(-y)}" r="${r}" fill="${fill}"${sw ? ` stroke="${INK}" stroke-width="${sw}"` : ''}/>`); }
+  /** Whatever is drawn shows only inside the shape, whose outline is then drawn again. */
+  inside(s, draw, { sw = .62 } = {}) {
+    const id = `${this.name}-${++this.ids}`; this.raw(`<clipPath id="${id}"><path d="${s.d}"/></clipPath><g clip-path="url(#${id})">`); draw(this); this.raw('</g>');
+    if (sw) this.raw(`<path d="${s.d}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`); return this;
+  }
+  hatch(points, { angle = 60, gap = 1.5, sw = .3, op = .6 } = {}) {
+    const poly = Array.isArray(points) ? flat(curve(points, true)) : points.poly, r = v => Math.round(v * 10) / 10;
+    const path = hatching(poly.map(([x, y]) => [x, y]), angle, gap).map(([a, b]) => `M${r(a[0])} ${r(-a[1])}L${r(b[0])} ${r(-b[1])}`).join('');
+    return path ? this.raw(`<path d="${path}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`) : this;
+  }
+  /** The dark side of a shape: a flat darker tone, with hatching along its edge. */
+  shade(s, points, { tone = .22, angle = 60, gap = 1.5, op = .5, sw } = {}) {
+    return this.inside(s, f => { f.shape(points, '#1a0f1c', { sw: 0, op: tone }); if (op) f.hatch(points, { angle, gap, op }); }, { sw });
+  }
+  svg() { return this.out.join(''); }
+}
+export const mirror = points => points.map(([x, ...rest]) => [-x, ...rest]);
+/** The two edges of a limb: points along its middle with half its width there. Its ends are cut square. */
+export function edges(points) {
+  const side = k => points.map(([x, y, w], i) => {
+    const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, p = [x - dy / l * w * k, y + dx / l * w * k];
+    return i && i < points.length - 1 ? p : [...p, 1]; });
+  return [side(1), side(-1)];
+}

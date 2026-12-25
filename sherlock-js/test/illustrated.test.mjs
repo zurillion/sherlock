@@ -19,6 +19,19 @@ for (const scene of SCENES) test(`${scene.name}: the published pictures are the 
   }
 });
 
+/** The figures of a picture, as who/at/pose with the newspaper; all of them must start hidden. */
+const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g)].map(([, tag]) => {
+  const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
+const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
+const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
+
+test('Every scene holds Holmes under each identity and Watson, hidden until the game needs them', async () => {
+  for (const scene of SCENES) for (const light of LIGHTS) {
+    const svg = await image(scene, light); assert.deepEqual(figures(svg), [...STANDING, ...(scene.room === 8 ? SEATED : [])].sort(), scene.key);
+    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
+  }
+});
+
 test('The preview knows every scene and light', async () => {
   const list = JSON.parse(await readFile(new URL('../illustrated/images/scenes.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.scenes.map(s => s.key), SCENES.map(s => s.key)); assert.deepEqual(list.lights, LIGHTS);

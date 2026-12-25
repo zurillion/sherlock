@@ -1,0 +1,36 @@
+// Puts the characters in a scene: hidden layers, one for each person, place and
+// pose, that the page shows when the state of the game says so.
+//   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson
+//   data-at    "standing", or the entity of the armchair
+//   data-pose  "alone", "under" (somebody on the knees) or "lap" (on somebody's knees)
+//   data-paper Watson with the Daily Chronicle in his hands, or without
+import { Figure } from './figure.mjs';
+import { STANDING, SITTING } from './bodies.mjs';
+import { ring } from './kit.mjs';
+
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson' }, HOLMES = [0, 1, 100], WATSON = 3;
+
+function place(s, id, at, flip, attributes, draw, under = () => {}) {
+  const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; draw(f); if (!f.out.length) return;
+  s.group({ ...attributes, display: 'none' }, () => { under(); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})">${f.svg()}</g>`); });
+}
+const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
+const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
+
+/** Holmes, whoever he is today, and Watson on their feet: [x, y, turned to the left]. */
+export function standing(s, dress, { holmes, watson, z = 0 }) {
+  const spot = who => who === WATSON ? watson : holmes, far = who => s.view([...spot(who).slice(0, 2), z])[1];
+  for (const who of [...HOLMES, WATSON].sort((a, b) => far(b) - far(a))) papers(who, paper => {
+    const [x, y, flip = false] = spot(who);
+    place(s, `w${who}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'alone', ...sheet(paper) }, f => STANDING[WHO[who]][dress](f, paper),
+      () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
+  });
+}
+
+/** Everybody who can sit in an armchair. `part` is "base", between its back and its
+ *  near arm, or "front", over the whole of it. */
+export function sitters(s, chair, [x, y], flip, part) {
+  const at = [x, y, 0], layer = (who, pose, set, options, paper) => place(s, `c${chair}${part[0]}${pose[0]}${who}${paper ? 'p' : ''}`, at, flip, { 'data-who': who, 'data-at': chair, 'data-pose': pose, ...sheet(paper) }, f => set[part]?.(f, options));
+  for (const who of HOLMES) { layer(who, 'alone', SITTING[WHO[who]]); layer(who, 'under', SITTING.under[WHO[who]]); }
+  for (const [pose, set] of [['alone', SITTING.watson], ['lap', SITTING.lap]]) if (part === 'base') layer(WATSON, pose, set); else papers(WATSON, paper => layer(WATSON, pose, set, { paper }, paper));
+}

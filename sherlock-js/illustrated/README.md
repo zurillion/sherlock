@@ -30,7 +30,12 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 
-I personaggi, e gli oggetti senza un livello, compaiono solo nel testo.
+- **Personaggi**: Holmes, con l’identità del momento, e Watson: in piedi, seduti in
+  una poltrona, o uno in braccio all’altro se la dividono. Al buio si vedono solo
+  Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
+
+Gli altri personaggi, gli oggetti senza un livello e ciò che Holmes ha in mano
+compaiono solo nel testo. Lo stesso vale per chi è dentro una carrozza.
 
 I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
 ricaricamento è in comune fra motore JavaScript e versione illustrata della
@@ -45,6 +50,11 @@ pagina generale; quella a schermo intero ne ha una sua.
    prospettiva vera, usando gli strumenti di `art/kit.mjs`.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
+
+Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
+`art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, misurati in centimetri con gli
+strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
+scena sceglie, con la grandezza che dà la prospettiva.
 
 Gli SVG non si modificano a mano: si rigenerano.
 
@@ -65,8 +75,9 @@ a tratto nero sopra colori piatti e pieni.
 
 ## Regole per tutte le scene
 
-- **Nessun personaggio nello sfondo.** I personaggi saranno figure separate,
-  presenti solo se nel gioco sono lì.
+- **Nessun personaggio nello sfondo.** I personaggi sono livelli separati, nascosti
+  finché il gioco non dice che sono lì: `data-who` (l’entità), `data-at`
+  (`standing` o la poltrona), `data-pose` (`alone`, `under`, `lap`), `data-paper`.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).
@@ -74,7 +85,7 @@ a tratto nero sopra colori piatti e pieni.
   può prendere né nominare, può stare nello sfondo; se si può, è un livello.
 - **Una luce, una mappa.** Il disegno è lo stesso a ogni ora: cambiano la mappa
   di luce moltiplicata sopra, il cielo e ciò che splende. La luce copre anche
-  oggetti e, in futuro, personaggi.
+  oggetti e personaggi.
 - **Coerenza di un edificio**: i materiali della casa sono definiti una volta
   sola, all’inizio della descrizione, e valgono per tutte le sue stanze.
 - **Ogni oggetto si deve poter costruire.** I mobili si disegnano dai loro pezzi

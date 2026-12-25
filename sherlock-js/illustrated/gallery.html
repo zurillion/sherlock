@@ -16,7 +16,9 @@
   nav, fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; border: 0; }
   button { font: inherit; font-size: 16px; color: var(--cream); background: none; border: 1px solid #8d7355; padding: 6px 14px; min-height: 40px; cursor: pointer; }
   button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
-  button:focus-visible, input:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
+  #cast { margin: 14px 0 0; align-items: center; }
+  #cast select { font: inherit; font-size: 16px; color: var(--cream); background: var(--paper); border: 1px solid #8d7355; min-height: 40px; padding: 4px 8px; max-width: 100%; }
   #layers { margin: 14px 0 0; gap: 4px 22px; min-height: 40px; align-items: center; }
   label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
   input { width: 18px; height: 18px; accent-color: #a8402c; }
@@ -30,17 +32,31 @@
   <nav id="scenes" aria-label="Locazione"></nav>
   <nav id="lights" aria-label="Luce"></nav>
   <figure><div id="picture" role="img"></div></figure>
+  <nav id="cast" aria-label="Personaggi"></nav>
   <fieldset id="layers" aria-label="Oggetti e porte"></fieldset>
   <p id="status" role="status"></p>
   <p><a href="./">Gioca la versione illustrata</a></p>
 </main>
 <script type="module">
+import { showCast } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio' };
 const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
 const { scenes, lights } = await (await fetch('images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
 let scene = pick(scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
+const WHO = [['', 'Nessuno'], ['0', 'Sherlock Holmes'], ['1', 'Travestito da cinese'], ['100', 'Travestito da vecchio']], AT = [['standing', 'in piedi'], ['23', 'nella poltrona di Holmes'], ['24', 'nella poltrona di Watson']];
+const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', paper: query.get('paper') !== 'no' };
+/** The same rule as in the game: two in one armchair, and Watson is on the other's knees. */
+function cast() {
+  const place = at => $('picture').querySelector(`[data-at="${at}"]`) ? at : 'standing', list = [], at = place(pose.at), there = place(pose.watson), together = pose.holmes && pose.watson && at === there && at !== 'standing';
+  if (pose.holmes) list.push({ who: pose.holmes, at, pose: together ? 'under' : 'alone' }); if (pose.watson) list.push({ who: 3, at: there, pose: together ? 'lap' : 'alone', paper: pose.paper }); return list;
+}
+function choice(name, key, list) {
+  const label = document.createElement('label'), box = document.createElement('select'); box.append(...list.map(([value, text]) => new Option(text, value, false, value === pose[key])));
+  box.onchange = () => { pose[key] = box.value; remember(); apply(); }; label.append(name, box); return label;
+}
+function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }) })); }
 const hidden = new Set(), open = new Set();
 
 function buttons(box, list, current, choose) {
@@ -56,11 +72,12 @@ function toggle(text, checked, change) {
 }
 function apply() {
   for (const g of $('picture').querySelectorAll('[data-object]')) g.style.display = hidden.has(g.dataset.object) ? 'none' : '';
+  showCast($('picture'), cast());
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }
 async function show() {
   const mine = ++turn, url = `images/${scene.key}-${light.key}.svg`;
-  history.replaceState(null, '', `?scene=${scene.key}&light=${light.key}`);
+  remember();
   try {
     const answer = await fetch(url); if (!answer.ok) throw Error(answer.status); const svg = await answer.text(); if (mine !== turn) return;
     $('picture').innerHTML = svg; $('picture').setAttribute('aria-label', `${scene.name}, ${light.name.toLowerCase()}`); $('status').textContent = '';
@@ -71,6 +88,9 @@ async function show() {
     ...ids('gate').map(id => toggle(GATES[id], open.has(id), on => on ? open.add(id) : open.delete(id))));
   apply();
 }
+const paper = toggle('con il giornale', pose.paper, on => { pose.paper = on; remember(); });
+$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper);
+$('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes');
 buttons($('scenes'), scenes, () => scene, x => { scene = x; }); buttons($('lights'), lights, () => light, x => { light = x; }); show();
 </script>
 </body>

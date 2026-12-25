@@ -1,4 +1,5 @@
 // Room 9. Seen from its door, looking north. The dressing room of an actor.
+import { standing } from './cast.mjs';
 import { INK, Scene, WAVE, arc, box2, dark, pale, ring, trace } from './kit.mjs';
 import { BRASS, PALMETTE, ROOM, WOOD, boards, stick } from './house-221b.mjs';
 
@@ -27,6 +28,7 @@ export function closet(light) {
   const boots = shelves(s, r), candles = dressing(s, r, night); trunk(s); sticks(s, r);
 
   threshold(s);
+  standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true] });
   if (night) {
     s.light('#2c3260', () => { for (const c of candles) s.pool(c, 760, 560, '#ffcf86', .8); s.pool([800, 700], 800, 330, '#c98a4c', .5); });
     for (const c of candles) s.pool(c, 80, 80, '#ffdc90', .85);
