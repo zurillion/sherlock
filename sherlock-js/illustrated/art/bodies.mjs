@@ -433,14 +433,15 @@ function newspaper(f, { pages: at = FLAT, skin = RUDDY, size = 1 } = {}) {
 }
 
 /** With a friend on the knees: pressed against the back, looking over a shoulder. */
+const ASIDE = { x: -21, y: 118, turn: 6 }; // Head, neck and shoulders lean out together.
 const UNDER = who => ({
   base(f) {
-    const j = joints(f, { wide: .09 }), wrist = j.at(-.335, .14, .7); legs(f, who, j); f.put({ x: -13, y: 113 }, () => TORSO[who](f));
+    const j = joints(f, { wide: .09 }), wrist = j.at(-.335, .14, .7); legs(f, who, j); f.put(ASIDE, () => TORSO[who](f));
     if (who === 'china-man') silkLap(f, j); else coatLap(f, j, who === 'holmes' ? GOWN : ULSTER, { low: .13, pattern: who === 'holmes' ? undefined : s => checks(f, s, { gap: 4.4, op: .5 }) });
     SLEEVE[who](f, [[0, 101, 5], [14, 90, 6.4], [wrist[0] - 9, wrist[1] + 8, 6.4], [wrist[0] - 2, wrist[1] + 1.6, 6]]); hand(f, wrist[0], wrist[1], { turn: 40, flip: true, curl: .4, size: .92 });
-    f.put({ x: -20, y: 121, turn: 5 }, () => HEAD[who](f, { brow: 1.5, gaze: .35 }));
+    f.put(ASIDE, () => HEAD[who](f, { brow: 1.5, gaze: .35 }));
   },
-  front(f) { nearArm(f, who, -25, 101); },
+  front(f) { nearArm(f, who, -35, 106); },
 });
 /** Watson on somebody's knees: higher, nearer, his feet off the floor. */
 const LAP = { ahead: .17, up: .14 };
