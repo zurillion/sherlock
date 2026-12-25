@@ -18,13 +18,13 @@ export function landing(light) {
   north.poly(open, { fill: night ? s.down([0, '#1c2c6e'], [1, '#5068b4']) : s.down([0, '#f3e2b4'], [1, '#fff4d6']), stroke: INK, sw: 1.2 });
   if (night) north.poly(ring(wx + .72, wz + 1.25, .1), { fill: '#f1ecd2' }); else north.hatch(open, { angle: 90, gap: .12, op: .1 });
   const b = .13; for (let i = 0; i < 9; i++) for (const a of [wx, wx + ww - b]) north.rect(a, wz + i * wh / 9, b, wh / 9, { fill: glass[(i + (a > wx ? 2 : 0)) % 4], stroke: INK, sw: 1.6, fo: .92 });
-  for (let i = 0; i < 6; i++) { if (i > 0 && i < 5) north.rect(wx + i * ww / 6, wz, ww / 6, b, { fill: glass[(i + 1) % 4], stroke: INK, sw: 1.6, fo: .92 }); }
+  for (let i = 0; i < 4; i++) north.rect(wx + b + i * (ww - 2 * b) / 4, wz, (ww - 2 * b) / 4, b, { fill: glass[(i + 2) % 4], stroke: INK, sw: 1.6, fo: .92 });
   for (let i = 0; i < 9; i++) north.poly([...arc(wx + ww / 2, wz + wh, ww / 2, ww / 2, i * 20, i * 20 + 20, 4), ...arc(wx + ww / 2, wz + wh, ww / 2 - b, ww / 2 - b, i * 20 + 20, i * 20, 4)], { fill: glass[(i + 1) % 4], stroke: INK, sw: 1.6, fo: .92 });
   north.lines([[[wx + ww / 2, wz + b], [wx + ww / 2, wz + wh + ww / 2 - b]], [[wx + b, wz + wh], [wx + ww - b, wz + wh]], [[wx + b, wz + .7], [wx + ww - b, wz + .7]]], { sw: 3 }); north.poly(ring(wx + ww / 2, wz + wh, .1, .1, 16), { fill: glass[0], stroke: INK, sw: 1.6 });
   north.shift(0, 0, .1).rect(wx - .14, wz - .12, ww + .28, .07, { fill: pale(WOOD, .15), stroke: INK, sw: 1.2 });
   // Pictures on the east wall, beyond the door; distances run from the north corner.
-  picture(east, .5, 1.45, .5, .66, (p, w, h) => { p.poly(trace(`M0 ${h * .25} C${w * .3} ${h * .5} ${w * .6} ${h * .2} ${w} ${h * .4} L${w} 0 L0 0 Z`), { fill: '#6f7f5a', stroke: INK, sw: .8 }).hatch(box2(0, h * .5, w, h * .5), { angle: 0, gap: .04, op: .5 }); p.poly([[w * .55, h * .3], [w * .6, h * .7], [w * .65, h * .3]], { fill: '#5a5148', stroke: INK, sw: .8 }); });
-  picture(east, 1.28, 1.55, .36, .46, (p, w, h) => { p.poly(ring(w / 2, h * .6, w * .17, h * .17), { fill: '#d9b896', stroke: INK, sw: .8 }).poly(trace(`M${w * .15} ${h * .06} C${w * .2} ${h * .42} ${w * .8} ${h * .42} ${w * .85} ${h * .06} Z`), { fill: '#26202a', stroke: INK, sw: .8 }); });
+  picture(east, .5, 1.45, .5, .66, (p, w, h) => { p.poly(trace(`M0 ${h * .25} C${w * .3} ${h * .5} ${w * .6} ${h * .2} ${w} ${h * .4} L${w} 0 L0 0 Z`), { fill: '#6f7f5a', stroke: INK, sw: .8 }).hatch(box2(0, h * .5, w, h * .5), { angle: 0, gap: .04, op: .5 }); p.poly([[w * .52, h * .28], [w * .52, h * .52], [w * .58, h * .72], [w * .64, h * .52], [w * .64, h * .28]], { fill: '#5a5148', stroke: INK, sw: .8 }).poly([[w * .64, h * .26], [w * .64, h * .42], [w * .9, h * .42], [w * .9, h * .26]], { fill: '#7a6f60', stroke: INK, sw: .8 }); });
+  picture(east, 1.28, 1.55, .36, .46, (p, w, h) => { p.poly(trace(`M${w * .1} 0 C${w * .12} ${h * .34} ${w * .3} ${h * .36} ${w * .4} ${h * .4} L${w * .6} ${h * .4} C${w * .7} ${h * .36} ${w * .88} ${h * .34} ${w * .9} 0 Z`), { fill: '#26202a', stroke: INK, sw: .8 }).poly([[w * .4, h * .41], [w * .5, h * .24], [w * .6, h * .41]], { fill: '#efe6d0', stroke: INK, sw: .7 }).rect(w * .42, h * .38, w * .16, h * .12, { fill: '#cfa886' }).poly(ring(w / 2, h * .6, w * .17, h * .17, 20), { fill: '#d9b896', stroke: INK, sw: .8 }).poly(trace(`M${w * .32} ${h * .62} C${w * .3} ${h * .84} ${w * .7} ${h * .84} ${w * .68} ${h * .62} C${w * .62} ${h * .74} ${w * .4} ${h * .74} ${w * .32} ${h * .62} Z`), { fill: '#5a4a40', stroke: INK, sw: .7 }); });
 
   // Holmes' door.
   const door = 2.42, dw = .92, dh = 2.15;
@@ -33,13 +33,16 @@ export function landing(light) {
   s.poly(box2(E - .5, N - door - dw, .45, dw).map(p => [...p, .01]), { fill: '#7d5a2c', stroke: INK }); s.floor(.012).hatch(box2(E - .48, N - door - dw + .02, .41, dw - .04), { angle: 45, gap: .035, op: .5 });
   const lamp = gas(s, east, 3.78, 1.9, .26, night);
   // Half-moon table with the aspidistra.
-  const T = [E, N - 1.42, .8]; s.poly(arc(E, T[1], .36, .42, 90, 270, 16).map(p => [...p, .002]), { fill: '#100a0c', op: .4 });
-  for (const [a, q] of [[-.3, -.12], [-.3, .16], [-.06, -.36], [-.06, .36]]) s.turned([[.012, 0], [.022, .1], [.018, .5], [.032, .72]], [E + a, T[1] + q, 0], WOOD, { hatch: false });
-  const half = arc(E, T[1], .4, .46, 90, 270, 18); for (const [z, c] of [[.72, dark(WOOD, .35)], [.8, pale(WOOD, .1)]]) s.poly(half.map(p => [...p, z]), { fill: c, stroke: INK });
-  const pot = [E - .19, T[1] + .05, .8]; s.turned([[.07, 0], [.1, .06], [.12, .15], [.1, .19], [.12, .21]], pot, '#2f6a72', { shine: .5 }); const [px, py] = s.project([pot[0], pot[1], 1]), k = s.scale(pot);
+  const T = [E, N - 1.42, .8], half = (rx, ry, z) => arc(E, T[1], rx, ry, 90, 270, 22).map(p => [...p, z]); s.poly(half(.36, .42, .002), { fill: '#100a0c', op: .4 });
+  for (const a of [104, 152, 208, 256]) { const q = a / 57.3; s.turned([[.012, 0], [.02, .06], [.016, .1], [.02, .5], [.03, .62], [.03, .66]], [E + .34 * Math.cos(q), T[1] + .4 * Math.sin(q), 0], WOOD, { hatch: false }); }
+  s.loft([half(.36, .42, .64), half(.36, .42, .765)], WOOD, { gap: .06 }); s.loft([half(.4, .46, .765), half(.4, .46, .8)], pale(WOOD, .05), { gap: 9 });
+  const pot = [E - .19, T[1] + .05, .8]; s.turned([[.07, 0], [.1, .06], [.12, .15], [.1, .19], [.12, .21]], pot, '#2f6a72', { shine: .5, cap: '#1d130d' }); const [px, py] = s.project([pot[0], pot[1], 1]), k = s.scale(pot);
   for (let i = 0; i < 17; i++) { const a = (-78 + i * 9.7 + r.range(-4, 4)) / 57.3, l = r.range(.32, .52) * k, x = px + Math.sin(a) * l, y = py - Math.cos(a) * l * .95 + Math.abs(a) * .1 * k, m = [px + Math.sin(a) * l * .35, py - l * .62], n = 13; s.poly2(trace(`M${px - 2} ${py} Q${m[0] - n} ${m[1]} ${x} ${y} Q${m[0] + n} ${m[1] + 6} ${px + 2} ${py} Z`), { fill: r.pick(['#3b6b3f', '#2f5a36', '#4d7f49']), stroke: INK, sw: 1 }).line2(trace(`M${px} ${py} Q${m[0]} ${m[1] + 3} ${x} ${y}`), { sw: .7, op: .7 }); }
   s.poly(ring(E - .22, T[1] - .24, .1, .13, 16).map(p => [...p, .815]), { fill: '#c9c9c4', stroke: INK }); s.poly([[E - .26, T[1] - .3, .82], [E - .15, T[1] - .27, .82], [E - .17, T[1] - .18, .82], [E - .28, T[1] - .21, .82]], { fill: '#f3ead0', stroke: INK, sw: .8 });
-  picture(east, 4.2, 1.42, .52, .62, (p, w, h) => { p.poly(ring(w / 2, h / 2, w * .4, h * .42, 30), { fill: '#cfd6c8', stroke: INK }).lines([trace(`M${w * .2} ${h * .3} C${w * .4} ${h * .5} ${w * .6} ${h * .3} ${w * .8} ${h * .6}`), trace(`M${w * .3} ${h * .7} C${w * .5} ${h * .6} ${w * .6} ${h * .8} ${w * .7} ${h * .7}`), [[w * .5, h * .1], [w * .5, h * .9]], [[w * .12, h * .5], [w * .88, h * .5]]], { sw: 1.2 }); });
+  picture(east, 4.2, 1.42, .52, .62, (p, w, h) => { // A hemisphere: meridians, parallels and the two Americas.
+    const R = w * .4, at = (a, b) => [w / 2 + R * a, h / 2 + R * b]; p.poly(ring(w / 2, h / 2, R * 1.05, R * 1.05, 40), { fill: '#b98632', stroke: INK }).poly(ring(w / 2, h / 2, R, R, 40), { fill: '#cfd6c8', stroke: INK });
+    p.lines([-.66, -.33, .33, .66].map(k => arc(w / 2, h / 2, R * Math.abs(k), R, k < 0 ? 90 : -90, k < 0 ? 270 : 90, 18)).concat([[at(0, 1), at(0, -1)]], [-.7, -.36, 0, .36, .7].map(k => [at(-Math.sqrt(1 - k * k), k), at(Math.sqrt(1 - k * k), k)])), { sw: .8, op: .55 });
+    for (const land of ['M-.6 .62 C-.4 .84 .1 .86 .3 .7 C.2 .56 .02 .5 -.02 .32 C-.1 .3 -.2 .3 -.12 .16 L-.02 .08 C-.2 .1 -.3 .22 -.36 .34 C-.5 .44 -.5 .54 -.6 .62 Z', 'M0 .1 C.16 .16 .42 0 .46 -.1 C.4 -.26 .3 -.34 .2 -.46 C.16 -.6 .12 -.72 .06 -.76 C.02 -.6 .04 -.4 -.04 -.24 C-.12 -.1 -.06 .04 0 .1 Z']) p.poly(trace(land, 8).map(q => at(...q)), { fill: '#a89a62', stroke: INK }); });
   clock(s, night);
   // Runner.
   const f = s.floor(.006); f.rect(.85, S, 1.0, N - S - .5, { fill: '#22365e', stroke: INK }).rect(.91, S, .88, N - S - .56, { fill: '#c79a4a' }).rect(.94, S, .82, N - S - .59, { fill: '#8c2a2a', stroke: INK, sw: .7 }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z'), trace('M.5 .3 L.65 .5 L.5 .7 L.35 .5 Z')], { size: .23, fill: 'none', stroke: '#c79a4a', sw: 1.2, half: false }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z')], { size: .23, half: false, stroke: '#c79a4a', sw: 1.3 }).hatch(box2(.85, S, 1, N - S - .5), { angle: 0, gap: .05, op: .22 });
@@ -65,15 +68,15 @@ function closetWall(s) {
 /** Coloured light thrown on the boards by the stair window. */
 function coloured(s, wx, ww, wz, wh, glass) {
   const land = (a, z) => { const t = z / .8; return [a + .12 * t, N - .72 * t, .008]; }, q = [], tint = (a, z, w, h, c) => q.push([box2(a, z, w, h).map(p => land(...p)), c]);
-  for (let i = 0; i < 9; i++) for (const [a, o] of [[wx, 0], [wx + ww - .13, 2]]) tint(a, wz + i * wh / 9, .13, wh / 9, glass[(i + o) % 4]); for (let i = 1; i < 5; i++) tint(wx + i * ww / 6, wz, ww / 6, .13, glass[(i + 1) % 4]);
+  for (let i = 0; i < 9; i++) for (const [a, o] of [[wx, 0], [wx + ww - .13, 2]]) tint(a, wz + i * wh / 9, .13, wh / 9, glass[(i + o) % 4]); for (let i = 0; i < 4; i++) tint(wx + .13 + i * (ww - .26) / 4, wz, (ww - .26) / 4, .13, glass[(i + 2) % 4]);
   s.group({ style: 'mix-blend-mode:screen', filter: s.soft(2.5) }, () => { for (const [a, z, w, h] of [[wx + .15, wz + .15, ww / 2 - .17, .53], [wx + ww / 2 + .02, wz + .15, ww / 2 - .17, .53], [wx + .15, wz + .72, ww / 2 - .17, .5], [wx + ww / 2 + .02, wz + .72, ww / 2 - .17, .5]]) s.poly(box2(a, z, w, h).map(p => land(...p)), { fill: '#ffe6ae', op: .55 }); for (const [p, c] of q) s.poly(p, { fill: c, op: .75 }); });
 }
 
 function clock(s, night) {
   const x = -.98, w = .28, y = N - w, d = .46, c = '#5b2c1a'; s.box([x, y, 0], [d, w, .5], c); s.box([x + .05, y + .04, .5], [d - .1, w - .04, 1.05], c); s.box([x, y, 1.55], [d, w, .5], c); s.box([x - .03, y - .03, 2.05], [d + .06, w + .03, .06], pale(c, .1));
-  const p = s.plane([x, y, 0]); p.shift(0, 0, .002).poly([[0, 2.11], [d / 2 - .03, 2.3], [d / 2 + .03, 2.3], [d, 2.11]], { fill: c, stroke: INK, sw: 1.2 });
+  const p = s.plane([x, y, 0]); s.loft([y + .1, y + .01].map(b => [[x, b, 2.11], [x + d, b, 2.11], [x + d / 2 + .03, b, 2.3], [x + d / 2 - .03, b, 2.3]]), c, { line: 1.2, gap: 9 });
   p.poly(ring(d / 2, 1.8, .19, .19, 28), { fill: BRASS, stroke: INK, sw: 1.2 }).poly(ring(d / 2, 1.8, .165, .165, 28), { fill: '#f0e4c2', stroke: INK, sw: .8 }); const t = []; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; t.push([[d / 2 + Math.cos(a) * .13, 1.8 + Math.sin(a) * .13], [d / 2 + Math.cos(a) * .155, 1.8 + Math.sin(a) * .155]]); } p.lines(t, { sw: 1.8 }); p.hands(d / 2, 1.8, .165, night ? 11 : 8, night ? 10 : 5);
-  const q = p.shift(0, 0, -.04); q.poly(trace(`M.1 .62 L.36 .62 L.36 1.36 C.34 1.48 .12 1.48 .1 1.36 Z`), { fill: '#1a0e0b', stroke: BRASS, sw: 1.8 }).lines([[[d / 2, 1.42], [d / 2 + .02, .86]], [[.17, 1.4], [.17, 1.05]], [[.29, 1.4], [.29, .98]]], { stroke: BRASS, sw: 1.6 }).poly(ring(d / 2 + .02, .82, .055), { fill: BRASS, stroke: INK }); for (const [a, z] of [[.17, .95], [.29, .88]]) q.rect(a - .022, z, .044, .12, { fill: BRASS, stroke: INK, sw: .8 }); p.panel(.08, .1, d - .16, .3, c);
+  const q = p.shift(0, 0, -.04); q.poly(trace(`M.1 .62 L.36 .62 L.36 1.36 C.34 1.48 .12 1.48 .1 1.36 Z`, 14), { fill: '#1a0e0b', stroke: BRASS, sw: 1.8 }).lines([[[d / 2, 1.42], [d / 2 + .02, .86]], [[.17, 1.4], [.17, 1.05]], [[.29, 1.4], [.29, .98]]], { stroke: BRASS, sw: 1.6 }).poly(ring(d / 2 + .02, .82, .055), { fill: BRASS, stroke: INK }); for (const [a, z] of [[.17, .95], [.29, .88]]) q.rect(a - .022, z, .044, .12, { fill: BRASS, stroke: INK, sw: .8 }); p.panel(.08, .1, d - .16, .3, c);
 }
 
 /** The opening of the stair, its last steps going down, and the balustrade around it. */
@@ -88,6 +91,7 @@ function stairwell(s) {
   }
   // Edge of the floor over the well, balusters and rail.
   const p = s.plane([x1, y0, 0], [0, 1, 0]), len = y1 - y0; s.box([x1 - .05, y0, -.02], [.12, len, .05], WOOD);
-  for (let y = y1 - .16; y > y0 + .05; y -= .15) baluster(s, [x1 + .01, y, .03], .86); newel(s, [x1 + .01, y1, 0], 1.12);
-  s.box([x1 - .035, y0, .89], [.09, len, .06], pale(WOOD, .06)); s.line([[x1 + .055, y0, .93], [x1 + .055, y1 - .08, .93]], { sw: 1, op: .6 });
+  // The newel is the farthest; the rail ends against its block.
+  newel(s, [x1 + .01, y1, 0], 1.12); for (let y = y1 - .16; y > y0 + .05; y -= .15) baluster(s, [x1 + .01, y, .03], .86);
+  s.box([x1 - .035, y0, .89], [.09, len - .075, .06], pale(WOOD, .06)); s.line([[x1 + .055, y0, .93], [x1 + .055, y1 - .08, .93]], { sw: 1, op: .6 });
 }

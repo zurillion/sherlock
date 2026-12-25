@@ -80,21 +80,26 @@ Quindi a destra c’è l’ovest. Prospettiva centrale, altezza d’occhio 1,55 
 **Parete di fondo.** Due finestre a ghigliottina, alte quasi fino alla cornice,
 dodici vetri ciascuna, tende pesanti verde bottiglia legate ai lati e tendine
 chiare. Oltre i vetri, le case di fronte sfumate dalla foschia. Tra le finestre
-un sofà di velluto consumato, a tre posti, con lo schienale a onda. Sopra il
-sofà la carta da parati è bucata: «V.R.» in fori di proiettile, con l’intonaco
+un sofà di velluto consumato, a tre posti, con lo schienale a onda
+bordato di mogano, due braccioli arrotondati, tre cuscini e una fila di gambe
+tornite davanti e una dietro. Sopra il sofà la carta da parati è bucata: «V.R.» in fori di proiettile, con l’intonaco
 scheggiato. **A destra del sofà** la rastrelliera con sei pipe, appesa al muro;
-sotto, uno sgabello con pile di carte.
+sotto, uno sgabello con pile di carte. Le tende sono raccolte da una fascia
+fermata al muro da una rosetta, con la sua nappa.
 
 **Parete sinistra (est).** In primo piano una libreria piena. Poi il camino: mensola di legno, piano ingombro, la
-pantofola persiana appesa a un lato, le lettere inchiodate al centro dal
-coltello, un orologio, due candelieri. Sopra, uno specchio in cornice dorata.
-Nel focolare, carbone acceso. Accanto, il secchio del carbone. Verso il fondo,
-nell’angolo, la custodia del violino e pile di manoscritti legati con lo spago.
+pantofola persiana appesa a un lato, le lettere fissate dal coltello al bordo
+della mensola, un orologio, due candelieri. Sopra, uno specchio in cornice dorata.
+Il focolare è un cesto di ferro su quattro piedi, con le sbarre davanti, i
+carboni ammucchiati dentro e le fiamme sopra; un parafuoco d’ottone chiude il
+piano di pietra su tre lati. Accanto, il secchio del carbone. Verso il fondo,
+nell’angolo, la custodia del violino in piedi contro il muro e pile di manoscritti legati con lo spago.
 
 **Parete destra (ovest).** Verso chi guarda, **la porta di Holmes**. Dopo la
 porta, fogli fissati fitti: tavole anatomiche, una mappa di Londra, diagrammi,
 formule. **Nell’angolo in fondo** il tavolo di abete macchiato d’acido, con
-storte, provette, un becco Bunsen, bottiglie colorate, un microscopio.
+una storta retta da un sostegno sopra il becco Bunsen, provette nella loro
+rastrelliera, bottiglie colorate, un microscopio.
 
 **Pavimento.** Assi scure, un grande tappeto turco rosso e blu. Il primo piano
 resta libero: è il posto dei personaggi.
@@ -108,7 +113,7 @@ accanto allo specchio, la lampada a olio accesa.
 
 **Livelli.** Poltrona di Holmes (23), rossa, accanto al camino; poltrona di
 Watson (24), verde, girata verso il fuoco. Lampada a olio (22), su un tavolino
-tondo tra le due, che fa parte dello sfondo; tolta la lampada, sparisce anche la
+tondo a treppiede tra le due, che fa parte dello sfondo; tolta la lampada, sparisce anche la
 sua luce. Porta di Holmes (21), chiusa o aperta: aperta, mostra il pianerottolo
 con la balaustra e resta ripiegata contro il muro, fuori campo.
 
@@ -128,11 +133,12 @@ interrogativo della pubblicità.
 
 **Fondo.** Un’asse con cinque pomelli: i due al centro sono liberi e aspettano i
 travestimenti, gli altri reggono un impermeabile, una sciarpa e un cappotto
-liso. Sopra, una mensola con cappelliere, una bombetta, un cilindro, una testa di
+liso. Sopra, una mensola su staffe d’ottone con cappelliere, una bombetta, un cilindro, una testa di
 legno con parrucca.
 
-**A sinistra** il tavolo da trucco: specchio inclinato fra due candele, vasetti,
-baffi finti su un cuscinetto, uno sgabello.
+**A sinistra** il tavolo da trucco: specchio ovale che gira fra due
+colonnine, due candele, vasetti,
+baffi finti su un cuscinetto, uno sgabello tondo.
 
 **A destra** scaffali con stivali di ogni misura, bastoni e ombrelli in un vaso,
 rotoli, scatole con etichette.
@@ -155,7 +161,7 @@ la finestra e la scala.
 
 **A destra (est)** **la porta di Holmes**: mogano, quattro pannelli, cornice con
 architrave, pomello d’ottone lucido, uno stuoino. Oltre la porta un tavolino a
-mezzaluna con un’aspidistra e un vassoio per i biglietti; sopra, due stampe. Di
+mezzaluna, su quattro gambe tornite, con un’aspidistra e un vassoio per i biglietti; sopra, due stampe. Di
 qua dalla porta un braccio a gas e una carta geografica incorniciata.
 
 **Fondo (nord).** Una finestra ad arco con il bordo di vetri colorati e, nell’angolo
@@ -213,8 +219,9 @@ sudest: le facciate corrono da destra verso sinistra e si perdono nella foschia.
 **Il 221B** occupa la parte destra. Piano terra bianco a bugne, annerito dal
 fumo; due gradini di pietra; **la porta nera ad arco**, sei pannelli, battente
 e cassetta delle lettere d’ottone, lunetta a ventaglio con «221 B»; accanto, la
-finestra del salotto di sotto. Al primo piano le due finestre della camera di
-Holmes, alte fino al balcone di ferro. Sopra, mattoni bruno-gialli. Cancellata
+finestra del salotto di sotto; ai lati della porta due lanterne su bracci di
+ferro. Al primo piano le due finestre della camera di
+Holmes, alte fino al balcone di ferro, che poggia su mensole di pietra. Sopra, mattoni bruno-gialli. Cancellata
 nera a punte lungo il fossato del seminterrato, passaggio a scacchi.
 
 **La via.** Case gemelle una dopo l’altra, con i comignoli. Lampioni a gas a

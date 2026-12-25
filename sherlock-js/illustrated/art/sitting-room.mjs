@@ -1,6 +1,6 @@
 // Room 8. Seen from the closet door, looking south: right is west.
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
-import { BRASS, HALL, PALMETTE, ROOM, WOOD, armchair, beyond, boards, books, ceiling, cornice, gas, papers, picture } from './house-221b.mjs';
+import { BRASS, HALL, PALMETTE, ROOM, WOOD, armchair, beyond, boards, books, ceiling, cornice, gas, papers, picture, sofa } from './house-221b.mjs';
 
 const W = 2.9, D = 5.2, H = 3.3, WINDOWS = [-2.36, 1.16], WW = 1.2, SILL = .72, WH = 2.12, SUN = [.36, -.95, -.74];
 
@@ -35,7 +35,7 @@ export function sittingRoom(light) {
   // East wall: chimney breast.
   const fire = fireplace(s, r, night); if (night) glow.push(gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24, true)); else gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24);
   corner(s, r);
-  sofa(s, r);
+  couch(s);
   stool(s, r);
   bookcase(s, r);
   if (!night) sunlight(s, back);
@@ -43,10 +43,9 @@ export function sittingRoom(light) {
 
   // Pedestal table: the lamp stands on it while it is in the room.
   const T = [-.02, 3.86]; s.poly(ring(T[0], T[1], .36, .3).map(p => [...p, .002]), { fill: '#100a0c', op: .4 });
-  for (const a of [200, 320, 85]) s.line([[T[0], T[1], .16], [T[0] + .24 * Math.cos(a / 57.3), T[1] + .24 * Math.sin(a / 57.3), .02]], { sw: 7, stroke: INK }).line([[T[0], T[1], .16], [T[0] + .24 * Math.cos(a / 57.3), T[1] + .24 * Math.sin(a / 57.3), .02]], { sw: 4.5, stroke: WOOD });
-  s.turned([[.05, 0], [.03, .06], [.055, .16], [.03, .3], [.04, .46], [.09, .52]], [T[0], T[1], .13], WOOD);
-  s.poly([...arc(T[0], T[1], .36, .36, 0, 360, 30)].map(p => [...p, .66]), { fill: dark(WOOD, .4), stroke: INK }).poly([...arc(T[0], T[1], .36, .36, 0, 360, 30)].map(p => [...p, .69]), { fill: pale(WOOD, .1), stroke: INK });
-  s.floor(.69).hatch(ring(...T, .33), { angle: 12, gap: .045, op: .35 });
+  const foot = a => { const c = Math.cos(a / 57.3), q = Math.sin(a / 57.3), shape = trace('M.02 .3 C.13 .28 .15 .1 .27 .045 C.29 .03 .29 .01 .27 0 L.21 0 C.17 .06 .12 .17 .02 .2 Z', 6); s.loft([-.017, .017].map(w => shape.map(([d, z]) => [T[0] + c * d - q * w, T[1] + q * d + c * w, z])), WOOD); };
+  foot(85); s.turned([[.03, 0], [.05, .03], [.05, .14], [.03, .18], [.055, .26], [.03, .38], [.04, .48], [.09, .5]], [T[0], T[1], .16], WOOD); foot(200); foot(320);
+  s.loft([.655, .69].map(z => ring(T[0], T[1], .36, .36, 36).map(p => [...p, z])), WOOD, { gap: 9 }); s.floor(.691).hatch(ring(...T, .33), { angle: 12, gap: .045, op: .35 });
 
   s.group({ 'data-object': 23 }, () => armchair(s, [-1.42, 3.98], 34, '#6d1f2b'));
   s.group({ 'data-object': 24 }, () => armchair(s, [1.12, 3.5], -44, '#3f5a3a'));
@@ -129,7 +128,9 @@ function curtains(s, p, x) {
       q.line(fold, { sw: 1.1, op: .8 }); q.line(fold.map(([a, b]) => [a + (m ? .012 : -.012), b]), { sw: 2.2, stroke: pale(c, .3), op: .35 });
     }
     q.hatch(shape, { angle: 90, gap: .03, op: .35, jitter: .6 });
-    q.poly(box2(m ? X(.13) : X(-.01), 1.36, .14, .045), { fill: BRASS, stroke: INK, sw: 1 }); q.line([[X(.1), 1.36], [X(.13), 1.12]], { stroke: BRASS, sw: 3 }); q.poly(ring(X(.13), 1.08, .025, .05, 8), { fill: BRASS, stroke: INK, sw: .7 });
+    // The tie: a band around the gathered cloth, held by a rosette on the wall, its tassel hanging from it.
+    q.poly(trace('M-.03 1.45 C.02 1.39 .08 1.37 .135 1.39 L.135 1.345 C.08 1.32 .01 1.34 -.03 1.41 Z', 8).map(([a, b]) => [X(a), b]), { fill: BRASS, stroke: INK, sw: 1 }); q.poly(ring(X(-.03), 1.43, .03, .03, 14), { fill: BRASS, stroke: INK, sw: 1 }).poly(ring(X(-.03), 1.43, .013, .013, 10), { stroke: INK, sw: .8 });
+    q.line([[X(.05), 1.335], [X(.055), 1.17]], { sw: 4 }).line([[X(.05), 1.335], [X(.055), 1.17]], { stroke: BRASS, sw: 2.4 }).poly([[X(.04), 1.17], [X(.07), 1.17], [X(.08), 1.05], [X(.03), 1.05]], { fill: BRASS, stroke: INK, sw: .8 });
   }
   const y = top + .02; q.line([[x - .27, y], [x + WW + .27, y]], { sw: 8 }).line([[x - .27, y], [x + WW + .27, y]], { sw: 5, stroke: BRASS });
   for (const a of [x - .27, x + WW + .27]) q.poly(ring(a, y, .04), { fill: BRASS, stroke: INK, sw: 1 });
@@ -166,7 +167,7 @@ function charts(p, r) {
     p.poly(pts, { fill: color, stroke: INK, sw: 1 }); draw(p.shift(a, b, .004), w, h); for (const q of [pts[2], pts[3]]) p.poly(ring(q[0] - .015 * (q === pts[2] ? 1 : -1), q[1] - .015, .009, .009, 6), { fill: '#8c2f26', stroke: INK, sw: .5 });
   };
   // London, with the river.
-  sheet(.16, 1.86, .56, .62, '#dccb9a', (q, w, h) => { q.line(trace('M0 .2 C.12 .28 .2 .12 .3 .2 C.4 .28 .44 .1 .56 .16'), { sw: 4, stroke: '#4d6f8a' }); q.hatch(box2(.02, .3, w - .04, h - .34), { angle: 20, gap: .035, op: .5 }); q.hatch(box2(.02, .3, w - .04, h - .34), { angle: 100, gap: .05, op: .5 }); q.lines([[[.05, .05], [.5, .1]], [[.1, .02], [.2, .2]]]); q.poly(ring(.24, .42, .02), { fill: '#a3262b' }); });
+  sheet(.16, 1.86, .56, .62, '#dccb9a', (q, w, h) => { q.line(trace('M.005 .2 C.12 .28 .2 .12 .3 .2 C.4 .28 .44 .1 .553 .16'), { sw: 4, stroke: '#4d6f8a', cap: 'butt' }); q.hatch(box2(.02, .3, w - .04, h - .34), { angle: 20, gap: .035, op: .5 }); q.hatch(box2(.02, .3, w - .04, h - .34), { angle: 100, gap: .05, op: .5 }); q.lines([[[.05, .05], [.5, .1]], [[.1, .02], [.2, .2]]]); q.poly(ring(.24, .42, .02), { fill: '#a3262b' }); });
   // Anatomical plate.
   sheet(.78, 1.5, .4, .92, '#e8dbb6', q => { q.poly(ring(.2, .8, .05, .06), { stroke: INK, sw: 1 }); q.lines([[[.2, .74], [.2, .42]], ...[.68, .63, .58, .53].map(y => arc(.2, y, .085, .03, 200, 340, 6)), [[.2, .7], [.07, .6], [.05, .42]], [[.2, .7], [.33, .6], [.35, .42]], [[.2, .42], [.13, .24], [.12, .05]], [[.2, .42], [.27, .24], [.28, .05]], arc(.2, .42, .07, .04, 180, 360, 6)], { sw: 1.3 }); q.lines([.7, .5, .3, .15].map(y => [[.3, y], [.38, y]]), { op: .7 }); });
   // Curves and formulae.
@@ -190,52 +191,55 @@ function fireplace(s, r, night) {
   cornice(p, y0, y1 - y0, H); cornice(end, 0, .35, H);
   // Hearth stone, surround, fire.
   s.floor(.03).rect(X, 3.1, .5, 1.45, { fill: '#6c6a66', stroke: INK, sw: 1.2 }).hatch(box2(X, 3.1, .5, 1.45), { angle: 90, gap: .06, op: .4 });
-  p.rect(3.08, 0, 1.5, 1.2, { fill: WOOD, stroke: INK, sw: 1.2 });
-  p.panel(3.14, .1, .24, .84, WOOD); p.panel(4.28, .1, .24, .84, WOOD); p.panel(3.44, .98, .78, .16, WOOD);
-  p.rect(3.42, .03, .82, .9, { fill: '#3f5d58', stroke: INK }); // tiles
-  p.lines([.2, .4, .6, .8].flatMap(z => [[[3.42, z], [3.56, z]], [[4.1, z], [4.24, z]]]), { op: .9 }); for (const z of [.1, .3, .5, .7]) for (const a of [3.49, 4.17]) p.poly(ring(a, z, .035, .05, 6), { fill: '#d8c58d', stroke: INK, sw: .5 });
-  const hole = trace('M3.56 .03 L3.56 .6 C3.6 .82 4.06 .82 4.1 .6 L4.1 .03 Z', 6); p.poly(hole, { fill: '#0d0708', stroke: INK, sw: 1.5 });
-  const coals = []; for (let i = 0; i < 26; i++) { const a = r.range(3.6, 4.06), z = r.range(.16, .32) - Math.abs(a - 3.83) * .15; coals.push([a, z, r.range(.025, .045)]); }
-  for (const [a, z, k] of coals) p.poly(ring(a, z, k, k, 6), { fill: r.pick(['#ff8b2c', '#d9481c', '#ffc04a', '#5a1a10', '#a32a14']), stroke: '#2a0d08', sw: .8 });
-  for (let i = 0; i < 6; i++) { const a = 3.66 + i * .065, h = r.range(.14, .3); p.poly(trace(`M${a - .035} .28 Q${a - .05} ${.3 + h * .5} ${a + .01} ${.3 + h} Q${a + .055} ${.3 + h * .4} ${a + .035} .28 Z`), { fill: r.pick(['#ffb43a', '#ff8a2a', '#ffd76a']), op: .85 }); }
-  const g = s.plane([X + .1, 0, 0], [0, 1, 0]); g.lines([.12, .19, .26].map(z => [[3.58, z], [4.08, z]]), { sw: 3 }).lines(Array.from({ length: 8 }, (_, i) => [[3.6 + i * .066, .06], [3.6 + i * .066, .28]]), { sw: 1.8 });
-  // Fender.
-  s.plane([X + .5, 0, 0], [0, 1, 0]).rect(3.1, .03, 1.45, .13, { fill: BRASS, stroke: INK, sw: 1.1 }).hatch(box2(3.1, .03, 1.45, .13), { angle: 90, gap: .05, op: .8 }); s.plane([X, 3.1, 0]).rect(0, .03, .5, .13, { fill: dark(BRASS, .3), stroke: INK });
+  // The surround stands a hand's breadth in front of the breast; its end can be seen.
+  const T = X + .09, m = s.plane([T, 0, 0], [0, 1, 0]); s.plane([X, 3.08, 0]).rect(0, 0, .09, 1.2, { fill: dark(WOOD, .3), stroke: INK, sw: 1.1 }).hatch(box2(0, 0, .09, 1.2), { angle: 90, gap: .02, op: .4 });
+  m.rect(3.08, 0, 1.5, 1.2, { fill: WOOD, stroke: INK, sw: 1.2 }); m.panel(3.14, .1, .24, .84, WOOD); m.panel(4.28, .1, .24, .84, WOOD); m.panel(3.44, .98, .78, .16, WOOD);
+  m.rect(3.42, .03, .82, .9, { fill: '#3f5d58', stroke: INK }); // tiles
+  m.lines([.2, .4, .6, .8].flatMap(z => [[[3.42, z], [3.56, z]], [[4.1, z], [4.24, z]]]), { op: .9 }); for (const z of [.1, .3, .5, .7]) for (const a of [3.49, 4.17]) m.poly(ring(a, z, .035, .05, 6), { fill: '#d8c58d', stroke: INK, sw: .5 });
+  const hole = trace('M3.56 .03 L3.56 .6 C3.6 .82 4.06 .82 4.1 .6 L4.1 .03 Z', 14); m.poly(hole, { fill: '#0d0708', stroke: INK, sw: 1.5 });
+  // The fire burns in an iron basket on four feet: flames behind, coals heaped inside, bars in front.
+  const F = T + .03, bars = s.plane([F, 0, 0], [0, 1, 0]), bed = s.plane([T - .03, 0, 0], [0, 1, 0]), heap = s.plane([T - .05, 0, 0], [0, 1, 0]), [g0, g1] = [3.63, 4.03], mid = (g0 + g1) / 2, crest = a => .345 - ((a - mid) / .2) ** 2 * .07;
+  s.clip2(hole.map(q => m.screen(...q)), () => {
+    s.poly([[X - .1, g1, .12], [F, g1, .12], [F, g1, .29], [X - .1, g1, .29]], { fill: '#2a1712', stroke: INK });
+    for (let i = 0; i < 6; i++) { const a = mid + (i - 2.5) * .052, h = r.range(.16, .32) - Math.abs(i - 2.5) * .03, z = crest(a) - .05; heap.poly(trace(`M${a - .035} ${z} Q${a - .055} ${z + h * .45} ${a + .01} ${z + h + .05} Q${a + .06} ${z + h * .4} ${a + .035} ${z} Z`, 9), { fill: r.pick(['#ffb43a', '#ff8a2a', '#ffd76a']), op: .85 }); }
+    const top = Array.from({ length: 13 }, (_, i) => g0 + .01 + i * (g1 - g0 - .02) / 12); bed.poly([...top.map(a => [a, crest(a)]), [g1 - .01, .12], [g0 + .01, .12]], { fill: '#5a1a10', stroke: '#2a0d08', sw: 1 });
+    for (let z = .3, n = 0; z > .12; z -= .045, n++) for (let a = g0 + .04 + (n % 2) * .028; a < g1 - .02; a += .056) if (z < crest(a) - .01) { const k = r.range(.026, .034); bed.poly(ring(a + r.range(-.006, .006), z, k, k * .85, 7), { fill: r.pick(n < 2 ? ['#ff8b2c', '#ffc04a', '#f0642a'] : ['#d9481c', '#a32a14', '#ff8b2c', '#5a1a10']), stroke: '#2a0d08', sw: .8 }); }
+    s.poly([[X - .1, g0, .12], [F, g0, .12], [F, g0, .29], [X - .1, g0, .29]], { fill: '#1a0f0c', stroke: INK });
+  });
+  bars.lines([.12, .175, .23, .285].map(z => [[g0, z], [g1, z]]), { sw: 3 }); for (const y of [g1, g0]) { bars.line([[y, .03], [y, .32]], { sw: 4.4 }); s.poly2(ring(...bars.screen(y, .335), 4, 4, 14), { fill: BRASS, stroke: INK, sw: .8 }); }
+  // Fender: a brass kerb on three sides of the hearth.
+  s.box([X + .09, 4.52, .03], [.41, .03, .13], BRASS, { hatch: false }); s.box([X + .47, 3.1, .03], [.03, 1.45, .13], BRASS, { hatch: false, faces: { right: (f, w, h) => f.hatch(box2(0, .02, w, h - .04), { angle: 90, gap: .05, op: .8, jitter: 0 }) } }); s.box([X + .09, 3.1, .03], [.41, .03, .13], BRASS, { hatch: false });
   // Mirror over the shelf.
   p.panel(3.42, 1.5, 1.06, 1.12, '#b98632', { bevel: .1, sunk: true }); p.poly(trace('M3.52 1.6 L4.38 1.6 L4.38 2.42 C4.2 2.58 3.7 2.58 3.52 2.42 Z'), { fill: s.across([0, night ? '#5a4a3c' : '#b7a88c'], [.5, night ? '#8a6a44' : '#dccfae'], [1, night ? '#4a3a34' : '#a08e74']), stroke: INK, sw: 1 });
   p.hatch(box2(3.54, 1.62, .82, .8), { angle: 62, gap: .07, op: .28 }); p.poly(trace('M3.79 2.62 C3.81 2.8 4.09 2.8 4.11 2.62 Z'), { fill: '#b98632', stroke: INK });
   // Shelf and what lies on it.
   s.box([X, 3.0, 1.2], [.27, 1.66, .06], pale(WOOD, .05)); const top = 1.26, on = (y, z = top, d = .12) => [X + d, y, z];
   s.turned([[.05, 0], [.05, .02], [.015, .04], [.02, .12], [.012, .2], [.028, .22]], on(4.5), BRASS); s.turned([[.012, 0], [.012, .13]], on(4.5, top + .22), '#f0e6cc');
-  s.box([X + .04, 3.7, top], [.13, .26, .05], '#241510'); s.poly(trace(`M3.72 ${top + .05} L3.72 ${top + .2} C3.74 ${top + .36} 3.92 ${top + .36} 3.94 ${top + .2} L3.94 ${top + .05} Z`).map(([a, z]) => [X + .17, a, z]), { fill: '#2c1812', stroke: INK, sw: 1.1 });
-  s.poly(ring(3.83, top + .2, .075).map(([a, z]) => [X + .175, a, z]), { fill: '#f0e4c2', stroke: BRASS, sw: 1.6 }); s.plane([X + .18, 0, 0], [0, 1, 0]).hands(3.83, top + .2, .075, night ? 11 : 8, night ? 10 : 5);
+  s.box([X + .03, 3.69, top], [.16, .28, .035], '#241510'); s.loft([X + .05, X + .16].map(x => trace(`M3.72 ${top + .035} L3.72 ${top + .2} C3.74 ${top + .35} 3.92 ${top + .35} 3.94 ${top + .2} L3.94 ${top + .035} Z`, 10).map(([a, z]) => [x, a, z])), '#2c1812', { gap: 9 });
+  s.poly(ring(3.83, top + .19, .075).map(([a, z]) => [X + .162, a, z]), { fill: '#f0e4c2', stroke: BRASS, sw: 1.6 }); s.plane([X + .165, 0, 0], [0, 1, 0]).hands(3.83, top + .19, .075, night ? 11 : 8, night ? 10 : 5);
   s.turned([[.04, 0], [.045, .1], [.035, .13], [.045, .15]], on(4.22), '#5b7f86', { shine: .5 }); s.turned([[.035, 0], [.04, .16], [.012, .2], [.012, .25]], on(3.45), '#4c3a1c');
   s.turned([[.05, 0], [.05, .02], [.015, .04], [.02, .12], [.012, .2], [.028, .22]], on(3.12), BRASS); s.turned([[.012, 0], [.012, .1]], on(3.12, top + .22), '#f0e6cc');
   // Letters under the jack-knife, slipper on its nail.
-  const e = s.plane([X + .275, 0, 0], [0, 1, 0]); for (const [a, t] of [[3.74, .02], [3.77, -.03], [3.76, .01]]) e.poly([[a, 1.05], [a + .16, 1.05 + t], [a + .16, 1.2 + t], [a, 1.2]], { fill: '#eadfbd', stroke: INK, sw: .8 }); e.line([[3.84, 1.17], [3.87, 1.29]], { sw: 5 }).line([[3.84, 1.17], [3.87, 1.29]], { sw: 2.6, stroke: '#c9c9c4' }); e.line([[3.865, 1.27], [3.885, 1.35]], { sw: 5.5, stroke: '#4a2415' });
-  const sl = p.shift(3.24, .74, .03); sl.line([[.0, .2], [0, .3]], { sw: 1 }); sl.poly(trace('M-.05 .2 L.05 .2 C.06 .06 .08 -.02 .12 -.08 C.1 -.14 .02 -.14 -.03 -.06 C-.06 .04 -.06 .12 -.05 .2 Z', 5), { fill: '#b7862f', stroke: INK, sw: 1.1 }); sl.lines([trace('M-.04 .14 C0 .1 .02 .1 .05 .14'), trace('M-.04 .02 C0 -.02 .03 -.02 .06 .02')], { stroke: '#7a1f2a', sw: 1.6 });
+  const e = s.plane([X + .273, 0, 0], [0, 1, 0]); for (const [a, t] of [[3.74, .02], [3.77, -.03], [3.76, .01]]) e.poly([[a, 1.09], [a + .16, 1.09 + t], [a + .16, 1.245 + t], [a, 1.245]], { fill: '#eadfbd', stroke: INK, sw: .8 });
+  // The knife goes through them into the edge of the shelf.
+  const blade = [[X + .27, 3.845, 1.232], [X + .33, 3.86, 1.275]], haft = [blade[1], [X + .42, 3.882, 1.34]]; s.line(blade, { sw: 5 }).line(blade, { sw: 2.8, stroke: '#c9c9c4' }).line(haft, { sw: 8 }).line(haft, { sw: 5.4, stroke: '#4a2415' });
+  const sl = m.shift(3.26, .74, .02); sl.poly(ring(0, .3, .01, .01, 8), { fill: INK }).line([[-.03, .2], [0, .3], [.03, .2]], { sw: 1 }); sl.poly(trace('M-.05 .2 L.05 .2 C.06 .06 .08 -.02 .12 -.08 C.1 -.14 .02 -.14 -.03 -.06 C-.06 .04 -.06 .12 -.05 .2 Z', 8), { fill: '#b7862f', stroke: INK, sw: 1.1 }); sl.lines([trace('M-.04 .14 C0 .1 .02 .1 .05 .14'), trace('M-.04 .02 C0 -.02 .03 -.02 .06 .02')], { stroke: '#7a1f2a', sw: 1.6 });
   // Coal scuttle, with the cigars.
-  const c = [-1.86, 3.12, 0]; s.turned([[.11, 0], [.09, .04], [.15, .12], [.17, .3]], c, '#8a5a26', { shine: .45 }); s.poly(arc(c[0], c[1], .17, .17, 0, 360, 18).map(q => [...q, .3]), { fill: '#1a1210', stroke: INK }); for (const k of [-.07, 0, .06]) s.line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 5 }).line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 3, stroke: '#7a4a22' }); s.line(arc(0, 0, .17, .24, 0, 180, 10).map(([a, z]) => [c[0] + a, c[1], .3 + z]), { sw: 2.2 });
+  const c = [-1.8, 2.86, 0]; s.turned([[.11, 0], [.09, .04], [.15, .12], [.17, .3]], c, '#8a5a26', { shine: .45 }); s.poly(arc(c[0], c[1], .17, .17, 0, 360, 18).map(q => [...q, .3]), { fill: '#1a1210', stroke: INK }); for (const k of [-.07, 0, .06]) s.line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 5 }).line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 3, stroke: '#7a4a22' }); s.line(arc(0, 0, .17, .24, 0, 180, 10).map(([a, z]) => [c[0] + a, c[1], .3 + z]), { sw: 2.2 });
   return s.project([X + .1, 3.83, .3]);
 }
 
 function corner(s, r) {
-  papers(s, [-2.62, 4.78, 0], [.36, .3, .2], r); papers(s, [-2.58, 4.8, .2], [.32, .28, .16], r); papers(s, [-2.1, 4.86, 0], [.32, .26, .3], r);
-  const p = s.plane([-2.5, 4.98, .2], [.98, 0, .18], [-.18, 0, .98]); p.poly(trace('M0 0 C-.04 .2 .02 .34 .04 .44 L.07 .86 L.17 .86 L.19 .44 C.22 .34 .28 .2 .24 0 C.2 -.06 .04 -.06 0 0 Z'), { fill: '#241613', stroke: INK, sw: 1.3 }).hatch(box2(.02, 0, .18, .8), { angle: 90, gap: .03, op: .4, stroke: '#a37a52' }); for (const z of [.2, .5]) p.rect(.2, z, .03, .05, { fill: BRASS, stroke: INK, sw: .6 });
+  const base = [-2.62, 4.93, 0], up = [.02, .19, .98], out = trace('M0 0 C-.03 .18 .02 .32 .045 .42 L.07 .82 C.08 .86 .16 .86 .17 .82 L.195 .42 C.22 .32 .27 .18 .24 0 C.21 -.03 .03 -.03 0 0 Z', 6), lean = (d, k = 1) => out.map(([a, z]) => [base[0] + .12 + (a - .12) * k, base[1] + up[1] * z + d, .03 + up[2] * z]);
+  s.loft([lean(0, .96), lean(.015), lean(.1)], '#33201a', { crease: .4 });
+  const lid = s.plane([base[0], base[1] - .003, .03], [1, 0, 0], up); for (const z of [.2, .52]) lid.rect(.2, z, .035, .045, { fill: BRASS, stroke: INK, sw: .6 }); lid.line(trace('M.1 .33 C.09 .37 .15 .37 .14 .33'), { sw: 4 }).line(trace('M.1 .33 C.09 .37 .15 .37 .14 .33'), { sw: 2.2, stroke: '#7a4a2a' });
+  papers(s, [-2.3, 4.72, 0], [.34, .28, .2], r); papers(s, [-2.28, 4.74, .2], [.3, .24, .13], r); papers(s, [-1.92, 4.8, 0], [.32, .26, .24], r);
 }
 
-function sofa(s, r) {
-  const c = '#8a6d35', x0 = -1.2, x1 = .42, y = 4.42, back = s.plane([0, 5.0, 0]);
-  s.poly(box2(x0 - .05, y - .08, x1 - x0 + .1, .7).map(p => [...p, .002]), { fill: '#0f090b', op: .45 });
-  for (const x of [x0 + .1, (x0 + x1) / 2, x1 - .1]) s.turned([[.02, 0], [.016, .03], [.035, .08], [.03, .14]], [x, y, 0], WOOD, { hatch: false });
-  const m = (x0 + x1) / 2, shape = trace(`M${x0 + .04} .3 L${x0 + .04} .8 C${x0 + .1} .98 ${x0 + .4} .86 ${m - .3} 1 C${m - .1} 1.1 ${m + .1} 1.1 ${m + .3} 1 C${x1 - .4} .86 ${x1 - .1} .98 ${x1 - .04} .8 L${x1 - .04} .3 Z`, 8);
-  back.poly(shape, { fill: WOOD, stroke: INK, sw: 1.4 }); const inner = shape.map(([a, b]) => [m + (a - m) * .955, b > .5 ? b - .045 : b]); back.poly(inner, { fill: c, stroke: INK, sw: 1 }).hatch(inner, { angle: 60, gap: .035, op: .35 });
-  for (let q = 0; q < 3; q++) for (let i = 0; i < 9 - q % 2; i++) { const a = x0 + .2 + (i + (q % 2) / 2) * .155, b = .55 + q * .14; if (b > .8 && (i < 2 || i > 6)) continue; back.poly(ring(a, b, .012, .012, 6), { fill: '#d8b26a', stroke: INK, sw: .7 }); back.lines([[[a, b], [a + .07, b + .12]], [[a, b], [a - .07, b + .12]]], { sw: .8, op: .55 }); }
-  s.extrude(trace('M0 .14 L.6 .14 L.6 .4 L0 .4 Z'), [x0 + .1, y, 0], x1 - x0 - .2, c, { light: [0, -.55, .8] }); s.box([x0 + .06, y - .01, .13], [x1 - x0 - .12, .02, .06], WOOD);
-  for (let i = 0; i < 3; i++) s.extrude(trace('M.02 .38 L.56 .38 L.56 .5 C.4 .54 .2 .54 .06 .51 C-.03 .49 -.03 .4 .02 .38 Z', 5), [x0 + .13 + i * .455, y, 0], .45, c, { light: [0, -.5, .85] });
-  for (const x of [x0 + .16, x1 + .02]) s.extrude(trace('M0 .14 L.16 .14 L.16 .52 C.22 .6 .2 .74 .08 .74 C-.04 .74 -.06 .6 0 .52 Z', 6), [x, y - .02, 0], .58, c, { yaw: 90, light: [0, -.4, .9], cap: f => f.lines([ring(.08, .64, .06, .06, 12), ring(.08, .64, .03, .03, 10)], { sw: 1 }) });
+function couch(s) {
+  sofa(s, [-.39, 4.42], '#8a6d35');
   // A cushion, and the newspapers of the week.
-  const k = s.plane([-.98, 4.8, .5], [1, 0, .15], [-.1, .25, 1]); k.poly(trace('M0 0 C.12 .03 .24 .03 .36 0 C.34 .1 .34 .2 .36 .3 C.24 .27 .12 .27 0 .3 C.02 .2 .02 .1 0 0 Z'), { fill: '#7a1f2a', stroke: INK, sw: 1.1 }).paper(box2(.03, .03, .3, .24), [ring(.5, .5, .25, .25, 6)], { size: .075, stroke: '#d8b26a', sw: .8, op: .9 });
+  const k = s.plane([-.99, 4.82, .5], [1, 0, .15], [-.1, .25, 1]); k.poly(trace('M0 0 C.12 .03 .24 .03 .36 0 C.34 .1 .34 .2 .36 .3 C.24 .27 .12 .27 0 .3 C.02 .2 .02 .1 0 0 Z'), { fill: '#7a1f2a', stroke: INK, sw: 1.1 }).paper(box2(.03, .03, .3, .24), [ring(.5, .5, .25, .25, 6)], { size: .075, stroke: '#d8b26a', sw: .8, op: .9 });
   for (let i = 0; i < 3; i++) s.poly([[.02 + i * .05, 4.55], [.3 + i * .03, 4.5 + i * .04], [.33, 4.78], [.05, 4.82]].map(q => [...q, .53 + i * .008]), { fill: '#e2d6b4', stroke: INK, sw: .8 });
 }
 
@@ -266,12 +270,16 @@ function chemistry(s, r) {
   const on = (a, b) => [x + a, y + b, z + .005];
   for (const [a, b, h, col] of [[.16, .84, .3, '#2f5a4a'], [.3, .86, .24, '#8a2f2a'], [.42, .84, .33, '#c7962e'], [.55, .86, .22, '#27426f'], [.68, .84, .28, '#5b3a6a'], [.78, .8, .2, '#7a7f5a']]) s.turned([[.045, 0], [.05, .02], [.05, h * .62], [.018, h * .76], [.018, h * .92], [.026, h]], on(a, b), col, { shine: .55 });
   // Retort on its stand over a burner.
-  const q = s.plane([x, y + .5, z]); q.lines([[[.2, 0], [.2, .5]], [[.2, .26], [.36, .26]]], { sw: 3 }); q.rect(.12, 0, .16, .02, { fill: INK });
-  q.poly(trace('M.36 .24 C.27 .28 .28 .42 .4 .42 C.44 .42 .47 .4 .52 .36 L.76 .24 L.75 .21 L.5 .31 C.47 .25 .42 .22 .36 .24 Z', 6), { fill: '#c9dccf', stroke: INK, sw: 1.2, fo: .8 }).poly(trace('M.31 .3 C.35 .31 .42 .29 .47 .31 C.46 .25 .4 .23 .36 .24 C.33 .25 .31 .27 .31 .3 Z', 5), { fill: '#7fae3a', stroke: INK, sw: .7 }).line(trace('M.36 .39 C.33 .38 .32 .35 .32 .32'), { stroke: '#ffffff', sw: 2, op: .8 });
+  const q = s.plane([x, y + .5, z]); s.box([x + .47, y + .46, z + .005], [.14, .1, .02], '#2a201c', { line: .9 }); const rod = [[.55, .02], [.55, .5]]; q.line(rod, { sw: 5 }).line(rod, { sw: 2.6, stroke: '#9a9a96' }); q.line([[.55, .225], [.46, .225]], { sw: 4 }).poly(ring(.39, .225, .075, .014, 18), { stroke: INK, sw: 3 }); // its bulb sits in the ring, its neck in the clamp
+  q.poly(trace('M.36 .24 C.27 .28 .28 .42 .4 .42 C.44 .42 .47 .4 .52 .36 L.76 .24 L.75 .21 L.5 .31 C.47 .25 .42 .22 .36 .24 Z', 6), { fill: '#c9dccf', stroke: INK, sw: 1.2, fo: .8 }).poly(trace('M.31 .3 C.35 .31 .42 .29 .47 .31 C.46 .25 .4 .23 .36 .24 C.33 .25 .31 .27 .31 .3 Z', 5), { fill: '#7fae3a', stroke: INK, sw: .7 }).line(trace('M.36 .39 C.33 .38 .32 .35 .32 .32'), { stroke: '#ffffff', sw: 2, op: .8 }); q.rect(.528, .27, .03, .105, { fill: BRASS, stroke: INK, sw: 1 }).rect(.545, .3, .03, .03, { fill: '#2a201c', stroke: INK, sw: .8 });
   s.turned([[.045, 0], [.045, .015], [.012, .03], [.012, .13]], on(.38, .48), BRASS); q.poly(trace('M.365 .13 Q.35 .18 .38 .22 Q.41 .18 .395 .13 Z'), { fill: '#7fb2e8', stroke: '#2f5fa8', sw: .7 });
-  // Tubes and microscope.
-  const m = s.plane([x + .02, y + .16, z]); for (let i = 0; i < 5; i++) { m.rect(.05 + i * .055, .03, .026, .17, { fill: ['#b9d2c8', '#8a2f2a', '#c7962e', '#b9d2c8', '#4f7f9a'][i], stroke: INK, sw: .8 }); } m.rect(.02, .1, .31, .03, { fill: WOOD, stroke: INK, sw: .9 }).rect(.02, 0, .31, .03, { fill: WOOD, stroke: INK, sw: .9 });
-  const u = s.plane([x + .52, y + .22, z]); u.poly(trace('M0 0 L.22 0 L.2 .03 L.02 .03 Z'), { fill: '#1d1512', stroke: INK }).line(trace('M.17 .02 C.24 .12 .22 .22 .14 .25'), { sw: 7 }).line(trace('M.17 .02 C.24 .12 .22 .22 .14 .25'), { sw: 4, stroke: BRASS }).poly([[.04, .09], [.085, .075], [.18, .34], [.135, .355]], { fill: BRASS, stroke: INK, sw: 1.2 }).rect(.0, .06, .13, .018, { fill: '#1d1512' });
+  // Test tubes in a wooden rack: a foot, two ends and a bar with holes.
+  const R = [x + .03, y + .1, z + .005], glassy = ['#b9d2c8', '#8a2f2a', '#c7962e', '#b9d2c8', '#4f7f9a'], tubes = (a, h) => { const q = s.plane([R[0], R[1] + .04, R[2]]); for (let i = 0; i < 5; i++) q.rect(.045 + i * .055, a, .026, h, { fill: glassy[i], stroke: INK, sw: .8 }); };
+  s.box(R, [.32, .08, .02], WOOD, { line: .9 }); for (const a of [.298, 0]) s.box([R[0] + a, R[1] + .015, R[2] + .02], [.022, .05, .1], WOOD, { line: .8, hatch: false }); tubes(.025, .1); s.box([R[0], R[1] + .01, R[2] + .11], [.32, .06, .018], WOOD, { line: .9 }); tubes(.13, .07);
+  // Microscope from the side: foot, pillar, stage with its mirror below, limb and tube.
+  const u = s.plane([x + .54, y + .2, z + .005]), brass = { fill: BRASS, stroke: INK, sw: 1 }, black = { fill: '#1d1512', stroke: INK, sw: 1 };
+  s.box([x + .54, y + .15, z + .005], [.21, .1, .02], '#2a201c', { line: .9 }); u.rect(.155, .02, .025, .1, brass); u.poly(ring(.085, .065, .024, .03, 12), { fill: '#c9d6d8', stroke: INK, sw: 1 }).line([[.108, .065], [.156, .065]], { sw: 2 });
+  const limb = trace('M.168 .115 C.225 .16 .22 .27 .15 .285 L.1 .285', 8); u.line(limb, { sw: 9 }).line(limb, { sw: 6, stroke: BRASS }); u.rect(.02, .115, .165, .016, black); u.rect(.076, .15, .018, .03, brass).rect(.066, .178, .038, .17, brass).rect(.06, .345, .05, .02, black).rect(.062, .235, .046, .012, black); u.poly(ring(.2, .215, .016, .016, 10), brass);
 }
 
 function oilLamp(s, at, lit) {

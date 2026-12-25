@@ -44,15 +44,16 @@ delle immagini sono in [`illustrated/`](illustrated/README.md).
 ha l’immagine sopra e il testo sotto, con il comando scritto in coda. Si gioca la
 partita intera; i luoghi non ancora disegnati mostrano un cartello col nome.
 
+**Fatto: gli arredi di Baker Street.** Tutti ricontrollati, e ridisegnati dai loro
+pezzi quelli che non stavano in piedi (poltrone, sofà, tavolini, focolare,
+attaccapanni, scaffali, balcone, lanterne).
+
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
 variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 **Da fare:**
 
-- ricontrollare gli altri arredi, a cominciare dal divano, che non ha una gamba
-  sotto il bracciolo destro; le due poltrone e il portaombrelli dell’ingresso
-  sono stati ridisegnati;
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
 - i personaggi;

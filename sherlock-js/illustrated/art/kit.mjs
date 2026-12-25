@@ -211,15 +211,23 @@ export class Scene {
     return this;
   }
   /** Turned work: a silhouette facing the eye. profile in (radius, height), bottom up. */
-  turned(profile, at, color, { line = 1, shine = .25, hatch = true, tilt = 0, fill } = {}) {
-    const k = this.scale(at), [cx, cy] = this.project(at), t = tilt * Math.PI / 180;
-    const put = (r, h) => { const x = r * k, y = -h * k; return [cx + x * Math.cos(t) - y * Math.sin(t), cy + x * Math.sin(t) + y * Math.cos(t)]; };
-    const pts = [...profile.map(([r, h]) => put(r, h)), ...[...profile].reverse().map(([r, h]) => put(-r, h))];
+  turned(profile, at, color, { line = 1, shine = .25, hatch = true, tilt = 0, fill, cap } = {}) {
+    const k = this.scale(at), [cx, cy] = this.project(at), t = tilt * Math.PI / 180, v = this.view(at), far = Math.hypot(v[0], v[1]), [e, g] = [v[1] / far, v[0] / far];
+    // A point of the solid: x across the line of sight, d along it. Its outline is where the sight only grazes it.
+    const spot = (x, d, h) => { const p = this.flat([v[0] + x * e + d * g, v[1] - x * g + d * e, v[2] + h]), a = p[0] - cx, b = p[1] - cy; return [cx + a * Math.cos(t) - b * Math.sin(t), cy + a * Math.sin(t) + b * Math.cos(t)]; };
+    const put = (r, h) => spot(r, 0, h);
+    // Both ends are round: half of each ring closes the outline, the end that faces the eye is a disc.
+    const high = this.camera.at[2], round = r => r * k > 2 && k > 25;
+    const half = ([r, h], front) => arc(0, 0, r, r, 0, front ? -180 : 180, 10).map(([x, d]) => spot(x, d, h));
+    const lo = profile[0], hi = profile.at(-1), under = at[2] + lo[1] > high, over = at[2] + hi[1] < high;
+    const pts = [...profile.map(([r, h]) => put(r, h)), ...(round(hi[0]) ? half(hi, !over).slice(1, -1) : []), ...[...profile].reverse().map(([r, h]) => put(-r, h)), ...(round(lo[0]) ? half(lo, !under).reverse().slice(1, -1) : [])];
     this.poly2(pts, { fill: fill ?? this.across([0, dark(color, .5)], [.3, pale(color, shine)], [.62, color], [1, dark(color, .55)]), stroke: INK, sw: line, join: 'round' });
     if (hatch && k > 40) {
       let d = ''; for (const s of [.55, .7, .84]) d += Scene.d(profile.map(([r, h]) => put(r * s, h)));
       this.path(d, { stroke: INK, sw: .6, op: .45 });
     }
+    const disc = (end, color) => this.poly2([...half(end, true), ...half(end, false).reverse().slice(1, -1)], { fill: color, stroke: INK, sw: line * .9 });
+    if (over && round(hi[0])) disc(hi, cap ?? fill ?? pale(color, .14)); if (under && round(lo[0])) disc(lo, dark(color, .5));
     return this;
   }
 

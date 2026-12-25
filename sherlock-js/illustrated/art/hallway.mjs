@@ -1,6 +1,6 @@
 // Room 6, "entrance hallway": from the front door, looking north.
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
-import { BRASS, HALL, PALMETTE, WOOD, baluster, ceiling, cornice, gas, newel, picture } from './house-221b.mjs';
+import { BRASS, HALL, PALMETTE, WOOD, baluster, ceiling, cornice, gas, newel, picture, stick } from './house-221b.mjs';
 
 const W0 = -1.5, W1 = 1.4, N = 6.6, H = 3.15, STAIR = -.38, OPEN = 3.3, Y0 = 2.35, RUN = .265, RISE = .185;
 
@@ -108,21 +108,6 @@ function stand(s) {
   bay(y0 + .02, A, y0 + .02, [
     { foot: [1.27, y0 + .23], head: [1.3, y0 + .26], high: .93, color: '#7a5226', crook: -1 }, { foot: [1.2, y0 + .21], head: [1.215, y0 + .2], high: .9, color: '#3a2416', furled: '#22242e', crook: -1 },
     { foot: [1.15, y0 + .12], head: [1.11, y0 + .09], high: .88, color: '#8a5a2a', crook: -1 }, { foot: [1.25, y0 + .1], head: [1.285, y0 + .07], high: .86, color: '#241a18', knob: true }]);
-}
-
-/** A walking stick, or a furled umbrella, from its foot to the bend of its handle. */
-function stick(s, foot, head, { color, furled, crook = 0, knob }) {
-  const a = s.project(foot), b = s.project(head), k = s.scale(foot), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(a[1] - b[1]) / l, (b[0] - a[0]) / l], on = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const body = profile => [...profile.map(([t, r]) => [on(t), r]), ...[...profile].reverse().map(([t, r]) => [on(t), -r])].map(([p, r]) => [p[0] + n[0] * r * k, p[1] + n[1] * r * k]);
-  const R = .0105, r = .045, bend = arc(-r, 0, r, r, 0, 200, 12).map(([x, z]) => s.project([head[0] - crook * x * -1, head[1], head[2] + z]));
-  if (crook) s.line2([on(.97), ...bend], { sw: (R * 2 * k + 2.4).toFixed(1) }).line2([on(.97), ...bend], { sw: (R * 2 * k).toFixed(1), stroke: color });
-  s.poly2(body([[0, .006], [.05, .008], [1, R]]), { fill: color, stroke: INK, sw: 1.1 }).line2([on(.06), on(.97)].map(p => [p[0] - R * .4 * k, p[1]]), { stroke: pale(color, .4), sw: 1, op: .7 }); s.poly2(body([[0, .006], [.05, .009]]), { fill: '#b9b4a6', stroke: INK, sw: .8 });
-  if (furled) {
-    s.poly2(body([[.07, .009], [.14, .02], [.5, .029], [.74, .027], [.79, .018], [.8, .011]]), { fill: furled, stroke: INK, sw: 1.2, join: 'round' });
-    for (const q of [-.5, 0, .5]) s.line2([[.1, .012], [.5, .029], [.78, .018]].map(([t, w]) => { const p = on(t); return [p[0] + n[0] * w * q * k, p[1] + n[1] * w * q * k]; }), { stroke: pale(furled, .35), sw: .9, op: .8 });
-    s.poly2(body([[.64, .03], [.67, .03]]), { fill: dark(furled, .4), stroke: INK, sw: .7 });
-  }
-  if (knob) s.poly2(ring(...b, .023 * k, .02 * k, 14), { fill: '#c9c9c4', stroke: INK, sw: 1.1 }).poly2(body([[.93, .013], [.97, .013]]), { fill: '#c9c9c4', stroke: INK, sw: .8 });
 }
 
 /** A bowler standing on its brim. */

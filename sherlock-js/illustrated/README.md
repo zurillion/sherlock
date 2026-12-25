@@ -68,6 +68,8 @@ a tratto nero sopra colori piatti e pieni.
   sola, all’inizio della descrizione, e valgono per tutte le sue stanze.
 - **Ogni oggetto si deve poter costruire.** I mobili si disegnano dai loro pezzi
   veri (`Scene.loft`), dal più lontano al più vicino: ciò che sta su qualcosa vi
-  poggia, ciò che è appeso ha il suo gancio, niente si attraversa.
+  poggia, ciò che è appeso ha il suo gancio, niente si attraversa. Ciò che è tondo
+  (`Scene.turned`) mostra il cerchio di sopra o di sotto secondo l’altezza
+  dell’occhio.
 - **La pianta del gioco comanda.** Le uscite stanno sulla parete giusta; quelle
   alle spalle di chi guarda si dichiarano nella descrizione.

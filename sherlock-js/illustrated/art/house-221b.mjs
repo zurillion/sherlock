@@ -35,7 +35,7 @@ export function gas(s, wall, a, b, reach = .3, lit = false) {
   for (const [w, c] of [[.034 * k, INK], [.022 * k, BRASS]]) s.path(`M${p0.map(Math.round).join(' ')}Q${p1.map(Math.round).join(' ')} ${p2.map(Math.round).join(' ')}`, { stroke: c, sw: Math.round(w * 10) / 10, cap: 'round' });
   const at = wall.at(a, b, reach);
   s.turned([[.05, 0], [.03, .03], [.05, .05], [.052, .06]], at, BRASS);
-  s.turned(trace('M.045 .06 C.13 .09 .13 .2 .06 .24 L.075 .27', 5), at, lit ? '#ffe9a8' : '#dfe5d8', { shine: .7, fill: lit ? '#fff0b8' : undefined });
+  s.turned(trace('M.045 .06 C.13 .09 .13 .2 .06 .24 L.075 .27', 12), at, lit ? '#ffe9a8' : '#dfe5d8', { shine: .7, fill: lit ? '#fff0b8' : undefined });
   if (lit) s.poly2(trace(`M${p2[0] - .03 * k} ${p2[1] - .1 * k} Q${p2[0] - .05 * k} ${p2[1] - .15 * k} ${p2[0]} ${p2[1] - .21 * k} Q${p2[0] + .05 * k} ${p2[1] - .15 * k} ${p2[0] + .03 * k} ${p2[1] - .1 * k}Z`), { fill: '#fffdf0', stroke: '#f0a63a', sw: 1 });
   return s.project(wall.at(a, b + .15, reach));
 }
@@ -55,6 +55,65 @@ export function newel(s, [x, y, z], height, color = WOOD, size = .15) {
   s.box([x - size / 2, y - size / 2, z + height * .76], [size, size, height * .2], color, { faces: { front: (f, w, h) => f.panel(w * .2, h * .15, w * .6, h * .7, color, { bevel: .015 }) } });
   s.box([x - size * .65, y - size * .65, z + height * .96], [size * 1.3, size * 1.3, .035], color);
   s.turned([...arc(0, .1, .085, .085, -70, 90, 8)].map(([r, h]) => [Math.max(0, r), h]), [x, y, z + height * .96 + .03], color);
+}
+
+/** An upholstered back: `face(u, z)` is the depth of its front, `top(u)` its crest. */
+function tufted(s, at, color, { half, face, top, foot, look, trim, du, dz, z0, low = .3 }) {
+  const n = Math.round(half / .0325), stations = Array.from({ length: n + 1 }, (_, i) => -half + i * 2 * half / n);
+  s.loft(stations.map(u => {
+    const h = top(u), f = face(u, h - .05), z = [0, .25, .5, .75, 1].map(k => low + (h - .13 - low) * k);
+    return [...z.map(z => [face(u, z), z]), [f, h - .05], [f + .012, h - .02], [f + .035, h - .004], [f + .06, h], [f + .09, h - .015], [f + .105, h - .05], foot].map(([v, z]) => at(u, v, z));
+  }), color, { ...look, crease: .3 });
+  // Buttons in quincunx: every fold runs from one to the next, the outer ones to the border.
+  const P = (u, z) => at(u, face(u, z) - .004, z), folds = [], buttons = [], m = Math.ceil(half / du);
+  for (let r = 0; r < 6; r++) for (let c = -m; c <= m; c++) {
+    const u = (c + (r % 2 ? .5 : 0)) * du, z = z0 + r * dz; if (Math.abs(u) > half - .055 || z > top(u) - .08) continue;
+    buttons.push([u, z]); for (const [i, j] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const q = Math.max(-half + .005, Math.min(half - .005, u + i * du / 2)), p = [q, Math.max(z0 - .09, Math.min(top(q) - .055, z + j * dz))]; folds.push([[u, z], [(u + p[0]) / 2 + i * .006, (z + p[1]) / 2 - .006], p]); }
+  }
+  s.path(folds.map(l => Scene.d(l.map(p => s.project(P(...p))))).join(''), { stroke: INK, sw: .9, op: .55, cap: 'round' });
+  for (const b of buttons) { const p = s.project(P(...b)), k = s.scale(P(...b)); s.poly2(ring(...p, .009 * k, .009 * k, 8), { fill: trim, stroke: INK, sw: .8 }); }
+}
+/** A loose seat cushion from u0 to u1 and v0 to v1, its middle at height z. */
+function cushion(s, at, [u0, u1], [v0, v1], z, color, look) {
+  const round = (c, p) => Math.sign(c) * Math.abs(c) ** p, mid = (u0 + u1) / 2, half = (u1 - u0) / 2;
+  const slice = (u, k) => Array.from({ length: 28 }, (_, i) => { const t = i * Math.PI / 14, h = round(Math.sin(t), .5) * .066 * k; return at(u, (v0 + v1) / 2 + round(Math.cos(t), .35) * (v1 - v0) / 2 * (k * .1 + .9), z + h + (h > 0 ? .022 * Math.cos(Math.PI * (u - mid) / half / 2.2) : 0)); });
+  s.loft([[-1, .8], [-.95, 1], [-.55, 1], [0, 1], [.55, 1], [.95, 1], [1, .8]].map(([u, k]) => slice(mid + u * half, k)), color, { ...look, crease: .2, gap: .03 });
+}
+
+/** Camel-back sofa for three, facing the eye: the same parts as the armchair, with a
+ *  mahogany crest and rail. x is its middle, y its front. */
+export function sofa(s, [x, y], color, { half = .87, trim = '#d8b26a' } = {}) {
+  const at = (u, v, z) => [x + u, y + v, z], look = { light: [0, -.5, .85], line: 1.1 }, ROLL = .075, ARM = half - ROLL, SEAT = ARM - .07, LOW = .15;
+  s.poly(box2(-half + .02, -.04, 2 * half - .04, .78).map(([u, v]) => at(u, v, .002)), { fill: '#0f090b', op: .45 });
+  for (const v of [.66, .06]) for (const u of [-ARM, -.27, .27, ARM]) s.turned([[.012, 0], [.02, .012], [.02, .03], [.014, .045], [.036, .1], [.032, LOW + .01]], at(u, v, 0), WOOD, { hatch: false });
+  for (const m of [-1, 1]) {
+    const outline = [[SEAT, LOW], [SEAT, .36], ...arc(ARM, .59, ROLL, ROLL, 180, -55, 14), [ARM + .03, .49], [ARM + .028, LOW]], f = s.plane(at(0, .02, 0)), side = l => l.map(([u, z]) => [u * m, z]);
+    s.loft([.02, .3, .72].map(v => outline.map(([u, z]) => at(u * m, v, z))), color, { ...look, caps: [() => {
+      const curl = Array.from({ length: 31 }, (_, i) => { const t = (200 - i * 17) * Math.PI / 180, r = .06 - i * .0014; return [ARM + r * Math.cos(t), .59 + r * Math.sin(t)]; });
+      f.line(side([[SEAT + .015, LOW + .02], [SEAT + .015, .57], ...curl]), { op: .85 }).poly(side(ring(ARM, .59, .013, .013, 10)), { fill: trim, stroke: INK, sw: .7 });
+    }] });
+  }
+  const face = (u, z) => .55 + (z - .4) * .14 - .025 * Math.sin(Math.PI * Math.min(1, Math.max(0, (z - .3) / .8))), top = u => .84 + .21 * Math.exp(-((u / .36) ** 2)) + .05 * (u / SEAT) ** 4;
+  tufted(s, at, color, { half: SEAT, face, top, foot: [.72, LOW], look, trim, du: .16, dz: .12, z0: .57 });
+  const crest = Array.from({ length: 29 }, (_, i) => -SEAT + i * SEAT / 14), edge = (d, v = 0) => crest.map(u => at(u, face(u, top(u) - .05) - .012 + v, top(u) + d));
+  s.poly([...edge(-.04), ...edge(.012).reverse()], { fill: WOOD, stroke: INK, sw: 1.2 }).poly([...edge(.012), ...edge(.014, .07).reverse()], { fill: pale(WOOD, .2), stroke: INK });
+  s.box(at(-SEAT, .05, LOW), [2 * SEAT, .6, .06], WOOD); s.loft([-SEAT, SEAT].map(u => [[.05, .21], [.05, .345], [.6, .345], [.6, .21]].map(([v, z]) => at(u, v, z))), color, look);
+  for (let i = 0; i < 3; i++) cushion(s, at, [0, 1].map(k => -SEAT + .004 + (i + k) * (2 * SEAT - .008) / 3), [.015, .6], .412, color, look);
+}
+
+/** A walking stick, or a furled umbrella, from its foot to the bend of its handle. */
+export function stick(s, foot, head, { color, furled, crook = 0, knob }) {
+  const a = s.project(foot), b = s.project(head), k = s.scale(foot), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(a[1] - b[1]) / l, (b[0] - a[0]) / l], on = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const body = profile => [...profile.map(([t, r]) => [on(t), r]), ...[...profile].reverse().map(([t, r]) => [on(t), -r])].map(([p, r]) => [p[0] + n[0] * r * k, p[1] + n[1] * r * k]);
+  const R = .0105, r = .045, bend = arc(-r, 0, r, r, 0, 200, 12).map(([x, z]) => s.project([head[0] - crook * x * -1, head[1], head[2] + z]));
+  if (crook) s.line2([on(.97), ...bend], { sw: (R * 2 * k + 2.4).toFixed(1) }).line2([on(.97), ...bend], { sw: (R * 2 * k).toFixed(1), stroke: color });
+  s.poly2(body([[0, .006], [.05, .008], [1, R]]), { fill: color, stroke: INK, sw: 1.1 }).line2([on(.06), on(.97)].map(p => [p[0] - R * .4 * k, p[1]]), { stroke: pale(color, .4), sw: 1, op: .7 }); s.poly2(body([[0, .006], [.05, .009]]), { fill: '#b9b4a6', stroke: INK, sw: .8 });
+  if (furled) {
+    s.poly2(body([[.07, .009], [.14, .02], [.5, .029], [.74, .027], [.79, .018], [.8, .011]]), { fill: furled, stroke: INK, sw: 1.2, join: 'round' });
+    for (const q of [-.5, 0, .5]) s.line2([[.1, .012], [.5, .029], [.78, .018]].map(([t, w]) => { const p = on(t); return [p[0] + n[0] * w * q * k, p[1] + n[1] * w * q * k]; }), { stroke: pale(furled, .35), sw: .9, op: .8 });
+    s.poly2(body([[.64, .03], [.67, .03]]), { fill: dark(furled, .4), stroke: INK, sw: .7 });
+  }
+  if (knob) s.poly2(ring(...b, .023 * k, .02 * k, 14), { fill: '#c9c9c4', stroke: INK, sw: 1.1 }).poly2(body([[.93, .013], [.97, .013]]), { fill: '#c9c9c4', stroke: INK, sw: .8 });
 }
 
 /** Wing chair with rolled arms, built from the parts of a real one: two arms from the
@@ -84,25 +143,11 @@ export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a' } = {}) {
     s.loft([layer(.318, .96), layer(.33, 1), layer(.366, 1), layer(.378, .96)], color, { ...look, crease: .3, caps: [seam(.317), seam(.379)], capShade: .02 });
   };
   const face = (u, z) => .635 + (z - .4) * .17 - .03 * Math.cos(Math.PI * u / .66) * Math.sin(Math.PI * Math.min(1, Math.max(0, (z - .3) / .85))), top = u => 1.055 + .06 * Math.cos(Math.PI * u / .66);
-  const back = () => {
-    const stations = Array.from({ length: 11 }, (_, i) => -.325 + i * .065);
-    s.loft(stations.map(u => {
-      const h = top(u), f = face(u, h - .05); return [...[.3, .45, .6, .75, .9].map(z => [face(u, z), z]), [f, h - .05], [f + .012, h - .02], [f + .035, h - .004], [f + .06, h], [f + .09, h - .015], [f + .105, h - .05], [.8, LOW]].map(([v, z]) => at(u, v, z));
-    }), color, { ...look, crease: .3 });
-    // Buttons in quincunx: every fold runs from one to the next, the outer ones to the border.
-    const P = (u, z) => at(u, face(u, z) - .004, z), folds = [], buttons = [], du = .13, dz = .115, z0 = .56;
-    for (let r = 0; r < 5; r++) for (let c = -2; c <= 2; c++) {
-      const u = (c + (r % 2 ? .5 : 0)) * du, z = z0 + r * dz; if (Math.abs(u) > .27 || z > top(u) - .08) continue;
-      buttons.push([u, z]); for (const [i, j] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const p = [Math.max(-.32, Math.min(.32, u + i * du / 2)), Math.max(.47, Math.min(top(u) - .035, z + j * dz))]; folds.push([[u, z], [(u + p[0]) / 2 + i * .006, (z + p[1]) / 2 - .006], p]); }
-    }
-    s.path(folds.map(l => Scene.d(l.map(p => s.project(P(...p))))).join(''), { stroke: INK, sw: .9, op: .55, cap: 'round' });
-    for (const b of buttons) { const p = s.project(P(...b)), k = s.scale(P(...b)); s.poly2(ring(...p, .009 * k, .009 * k, 8), { fill: trim, stroke: INK, sw: .8 }); }
-  };
+  const back = () => tufted(s, at, color, { half: .325, face, top, foot: [.8, LOW], look, trim, du: .13, dz: .115, z0: .56 });
   const seat = () => {
     s.loft([-SEAT, SEAT].map(u => [[.055, LOW], [.055, .345], [.7, .345], [.7, LOW]].map(([v, z]) => at(u, v, z))), color, look);
     s.line([at(-SEAT, .054, LOW + .02), at(SEAT, .054, LOW + .02)], { sw: .9, op: .6 });
-    const round = (c, p) => Math.sign(c) * Math.abs(c) ** p, cushion = (u, k) => Array.from({ length: 28 }, (_, i) => { const t = i * Math.PI / 14, z = round(Math.sin(t), .5) * .066 * k; return at(u, .35 + round(Math.cos(t), .35) * .33 * (k * .1 + .9), .412 + z + (z > 0 ? .022 * Math.cos(Math.PI * u / .6) : 0)); });
-    s.loft([[-.273, .8], [-.26, 1], [-.15, 1], [0, 1], [.15, 1], [.26, 1], [.273, .8]].map(l => cushion(...l)), color, { ...look, crease: .2, gap: .03 });
+    cushion(s, at, [-.273, .273], [.02, .68], .412, color, look);
     for (const z of [.37, .452]) s.line([-.27, -.14, 0, .14, .27].map(u => at(u, .021, z + (z > .4 ? .014 * Math.cos(Math.PI * u / .6) : 0))), { sw: .9, op: .7 });
   };
   // From the far side to the near one: each part covers what is behind it.

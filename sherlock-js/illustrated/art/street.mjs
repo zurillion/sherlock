@@ -16,7 +16,11 @@ export function street(light) {
   // The terrace, from the far end to our door; each house a little more in the fog.
   const count = 11; for (let i = count; i >= 0; i--) {
     const x = EAST - HOUSE * (i + 1), far = -x; house(s, x, i, night, r, glows);
-    const veil = Math.min(.93, Math.max(0, (far - 7) / 62) ** .72); if (veil) { const e = [[x - .3, AREA, 0], [x + HOUSE, AREA, 0], [x + HOUSE, AREA, 3], [x + HOUSE, 0, TOP + .02], [x - .3, 0, TOP + .02]]; s.poly(e, { fill: fog, op: veil.toFixed(2) }); }
+    const veil = Math.min(.93, Math.max(0, (far - 7) / 62) ** .72); if (veil) { // Exactly the house and what juts out of it, as one shape: no seams between one veil and the next.
+      const X = x + HOUSE, g = GROUND, b = g + 1.05, D = -.85, parts = [[[x, 0, 0], [X, 0, 0], [X, 0, TOP + .02], [x, 0, TOP + .02]], [[x, D, g], [X, D, g], [X, D, b], [x, D, b]], [[x, 0, g], [X, 0, g], [X, D, g], [x, D, g]], [[x, AREA, 0], [X, AREA, 0], [X, AREA, i < 3 ? 1.4 : 1.27], [x, AREA, i < 3 ? 1.4 : 1.27]], [[x, 0, 0], [X, 0, 0], [X, AREA, 0], [x, AREA, 0]]];
+      if (i < 3) for (const u of [.5, .66]) parts.push([[x + u, 0, g], [x + u, D + .12, g], [x + u, D + .12, g - .1], [x + u, 0, g - .44]]);
+      const turn = q => q.reduce((a, [u, v], n) => { const [m, o] = q[(n + 1) % q.length]; return a + u * o - m * v; }, 0) < 0 ? q.reverse() : q;
+      s.path(parts.map(q => Scene.d(turn(q.map(p => s.project(p))), true)).join(''), { fill: fog, op: veil.toFixed(2) }); }
     if (i % 2 === 1) { const lx = x + 4.7; lamp(s, [lx, KERB + .4], night, i === 1 ? 0 : Math.min(.85, (-lx - 6) / 70 + .1), fog, glows); }
   }
   const lit = holmes(s, night);
@@ -64,7 +68,7 @@ function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, bl
   if (!lit && !night) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h], [a, b + h]], { fill: '#d8cfae', op: .55 });
   if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: lit ? '#ffe2a2' : '#cfc09a', stroke: INK, sw: .6 });
   const bars = []; for (let i = 1; i < cols; i++) bars.push([[a + w * i / cols, b], [a + w * i / cols, b + h]]); for (let i = 1; i < rows; i++) bars.push([[a, b + h * i / rows], [a + w, b + h * i / rows]]); if (detail) p.lines(bars, { stroke: '#e9dfc4', sw: 2.6 }).lines(bars, { sw: .5, op: .5 }); p.rect(a, b + h / 2 - .025, w, .05, { fill: '#e9dfc4', stroke: INK, sw: .5 });
-  p.shift(0, 0, .08).rect(a - .16, b - .12, w + .32, .1, { fill: STUCCO, stroke: INK, sw: .9 });
+  p.rect(a - .16, b - .2, w + .32, .1, { fill: '#3a2c22', op: .4 }); p.shift(0, 0, .08).rect(a - .16, b - .12, w + .32, .1, { fill: STUCCO, stroke: INK, sw: .9 });
 }
 
 function house(s, x, i, night, r, glows) {
@@ -81,18 +85,26 @@ function house(s, x, i, night, r, glows) {
   // Ground floor in channelled stucco.
   p.shift(0, 0, .06).rect(0, 0, HOUSE, GROUND, { fill: stucco, stroke: INK, sw: 1.2 }); const g = p.shift(0, 0, .07); if (mid) { const l = []; for (let z = .5, n = 0; z < GROUND - .2; z += .42, n++) { l.push([[0, z], [HOUSE, z]]); if (near) for (let a = (n % 2) * .45; a < HOUSE; a += .9) l.push([[a, z], [a, z + .42]]); } g.lines(l, { sw: 1.3, op: .5 }).lines(l.map(q => q.map(([a, b]) => [a + .015, b - .02])), { stroke: '#fff6dc', sw: .8, op: .5 }); }
   if (near) { g.hatch([[0, 0], [HOUSE, 0], [HOUSE, .5], [4, .9], [2, .55], [0, .8]], { angle: 90, gap: .05, op: .3 }); const soot = []; for (let k = 0; k < 40; k++) { const a = r() * HOUSE; soot.push([[a, GROUND - .1], [a, GROUND - r.range(.2, .9)]]); } g.lines(soot, { sw: 1.1, op: .28 }); }
-  door(s, g, x, i, night, near, own, glows);
+  if (near) sideRail(s, x + .72);
+  door(s, g, x, i, night, near, own, glows); if (near) sideRail(s, x + 2.4);
   sash(g, 3.55, 1.05, 1.6, 2.1, { night, lit: night && i % 3 === 1, detail: mid, rows: 2, cols: 2, blind: own ? .35 : .2 });
-  if (near) { const q = g.shift(0, 0, .05), cu = own ? '#efe3c4' : '#d8c8a0'; for (const m of [0, 1]) { const X = v => m ? 5.15 - v : 3.55 + v; q.poly(trace('M0 3.15 L.7 3.15 C.62 2.4 .4 1.9 .1 1.6 L.14 1.05 L0 1.05 Z').map(([a, b]) => [X(a), b]), { fill: cu, op: night ? .55 : .85, stroke: INK, sw: .7 }); } }
+  if (near) { const q = g.shift(0, 0, .05), cu = own ? '#efe3c4' : '#d8c8a0'; for (const m of [0, 1]) { const X = v => m ? 5.15 - v : 3.55 + v; q.poly(trace('M0 3.15 L.7 3.15 C.62 2.4 .4 1.9 .1 1.6 L.14 1.05 L0 1.05 Z', 16).map(([a, b]) => [X(a), b]), { fill: cu, op: night ? .55 : .85, stroke: INK, sw: .7 }); } }
   balcony(s, p, near, mid);
   railings(s, x, i, near, mid, own);
 }
 
+/** The rail that runs back from the street to the wall, on one side of the steps. */
+function sideRail(s, a) {
+  const q = s.plane([a, AREA, .14], [0, 1, 0]), d = -AREA - .06, m = []; for (let y = .15; y < d - .05; y += .16) m.push([[y, .1], [y, 1.12]]);
+  s.box([a - .05, AREA, .14], [.1, d, .1], '#b3a78e', { hatch: false, line: .9 }); q.lines(m, { stroke: IRON, sw: 3 }).lines([[[0, 1.02], [d, 1.02]], [[0, .2], [d, .2]]], { stroke: IRON, sw: 4 });
+}
+
 function balcony(s, p, near, mid) {
   const D = .85, z = GROUND, f = p.shift(0, 0, D); s.poly([[0, 0], [HOUSE, 0], [HOUSE, D], [0, D]].map(([a, o]) => p.at(a, z, o)), { fill: '#7d7260', stroke: INK }); f.rect(0, z, HOUSE, .16, { fill: '#cfc2a0', stroke: INK, sw: 1 });
-  if (near) for (const a of [.5, 2.1, 3.6, 5.4]) f.shift(0, 0, -.05).poly(trace(`M${a} ${z} L${a + .16} ${z} L${a + .16} ${z - .1} C${a + .15} ${z - .25} ${a + .05} ${z - .25} ${a} ${z - .4} Z`), { fill: dark(STUCCO, .15), stroke: INK });
+  // Consoles: from the wall, under the slab.
+  if (near) for (const a of [.5, 2.75, 3.4, 5.4]) s.loft([a, a + .16].map(u => trace(`M0 ${z} L${D - .12} ${z} L${D - .12} ${z - .1} C${D - .16} ${z - .24} .3 ${z - .14} .2 ${z - .32} C.16 ${z - .42} .08 ${z - .42} 0 ${z - .44} Z`, 7).map(([o, h]) => p.at(u, h, o))), dark(STUCCO, .08), { gap: 9, crease: .5 });
   const lo = z + .22, hi = z + 1.02, l = []; for (let a = .05; a < HOUSE; a += mid ? .2 : .5) l.push([[a, lo], [a, hi]]); f.lines(l, { stroke: IRON, sw: near ? 2.2 : 1.2 }); f.lines([[[0, lo], [HOUSE, lo]], [[0, hi - .14], [HOUSE, hi - .14]]], { stroke: IRON, sw: near ? 2.4 : 1.2 }).line([[0, hi], [HOUSE, hi]], { stroke: IRON, sw: near ? 5 : 2 });
-  if (near) { const c = []; for (let a = .15; a < HOUSE - .1; a += .2) c.push(trace(`M${a - .1} ${lo + .02} C${a - .1} ${lo + .22} ${a + .1} ${lo + .22} ${a + .1} ${lo + .02}`, 5), trace(`M${a - .1} ${hi - .16} C${a - .1} ${hi - .34} ${a + .1} ${hi - .34} ${a + .1} ${hi - .16}`, 5)); f.lines(c, { stroke: IRON, sw: 1.6 }); }
+  if (near) { const c = []; for (let a = .15; a < HOUSE - .1; a += .2) c.push(trace(`M${a - .1} ${lo + .02} C${a - .1} ${lo + .22} ${a + .1} ${lo + .22} ${a + .1} ${lo + .02}`, 10), trace(`M${a - .1} ${hi - .16} C${a - .1} ${hi - .34} ${a + .1} ${hi - .34} ${a + .1} ${hi - .16}`, 10)); f.lines(c, { stroke: IRON, sw: 1.6 }); }
 }
 
 function door(s, g, x, i, night, near, own, glows) {
@@ -116,21 +128,19 @@ function door(s, g, x, i, night, near, own, glows) {
   } else leaf();
   // Steps, bridge over the area, and the wall lantern of our house.
   const X = x + a - .25, W = w + .5; if (near || i < 6) { s.box([X, -.5, .14], [W, .5, .3], '#cfc4a8', { hatch: near }); s.box([X, -.85, .14], [W, .35, .15], '#cfc4a8', { hatch: near }); const f = s.floor(.145); if (near) { const c = []; for (let u = 0; u < 9; u++) for (let v = 0; v < 3; v++) if ((u + v) % 2) c.push(box2(X + u * W / 9, AREA + v * .17, W / 9, .17)); f.rect(X, AREA, W, .5, { fill: '#ece2c8', stroke: INK }).polys(c, { fill: '#221e20' }); } }
-  if (own) for (const lx of [a - .52, a + w + .5]) { const c = g.at(lx, 2.62, .3), [px, py] = s.project(c), k = s.scale(c); s.line([g.at(lx, 2.98), g.at(lx, 3.0, .3), g.at(lx, 2.9, .3)], { stroke: IRON, sw: 3 }); s.poly2([[px - .09 * k, py], [px + .09 * k, py], [px + .14 * k, py - .27 * k], [px - .14 * k, py - .27 * k]], { fill: night ? '#ffe3a0' : '#c9c8b2', stroke: IRON, sw: 2.6 }).poly2([[px - .18 * k, py - .27 * k], [px + .18 * k, py - .27 * k], [px, py - .42 * k]], { fill: IRON, stroke: INK }); s.line2([[px, py], [px, py - .27 * k]], { stroke: IRON, sw: 1.6 }); if (night) glows.push({ at: [px, py - .14 * k], foot: s.project(g.at(lx, -.2, 1)), k: k * .42 }); }
+  if (own) for (const lx of [a - .52, a + w + .5]) { const c = g.at(lx, 2.62, .3), [px, py] = s.project(c), k = s.scale(c); g.shift(0, 0, .02).rect(lx - .05, 2.28, .1, .34, { fill: IRON, stroke: INK }); const arm = trace('M0 2.36 C.16 2.3 .3 2.4 .3 2.6', 9).map(([o, h]) => g.at(lx, h, o)); s.line(arm, { stroke: IRON, sw: 5 }).line([g.at(lx, 2.55), g.at(lx, 2.55, .28)], { stroke: IRON, sw: 3 }); s.poly2(ring(px, py + .02 * k, .11 * k, .035 * k, 12), { fill: IRON, stroke: INK }); s.poly2([[px - .09 * k, py], [px + .09 * k, py], [px + .14 * k, py - .27 * k], [px - .14 * k, py - .27 * k]], { fill: night ? '#ffe3a0' : '#c9c8b2', stroke: IRON, sw: 2.6 }).poly2([[px - .18 * k, py - .27 * k], [px + .18 * k, py - .27 * k], [px, py - .42 * k]], { fill: IRON, stroke: INK }); s.line2([[px, py], [px, py - .27 * k]], { stroke: IRON, sw: 1.6 }); if (night) glows.push({ at: [px, py - .14 * k], foot: s.project(g.at(lx, -.2, 1)), k: k * .42 }); }
 }
 
 function railings(s, x, i, near, mid, own) {
   const p = s.plane([x, AREA, .14]), gap = [.72, 2.4], h = 1.12, l = [], tip = [], runs = [[0, gap[0]], [gap[1], HOUSE]];
   if (near) { s.floor(.142).rect(x + gap[1], AREA + .06, HOUSE - gap[1], -AREA - .12, { fill: '#15110f', stroke: INK }).rect(x, AREA + .06, gap[0], -AREA - .12, { fill: '#15110f', stroke: INK }); for (const [a, b] of runs) p.rect(a, 0, b - a, .1, { fill: '#b3a78e', stroke: INK }); }
-  // Side rails running back to the wall on each side of the steps.
-  if (near) for (const a of gap) { const q = s.plane([x + a, AREA, .14], [0, 1, 0]), m = []; for (let y = .05; y < -AREA - .1; y += .16) m.push([[y, .1], [y, h]]); q.lines(m, { stroke: IRON, sw: 3 }).line([[0, h - .1], [-AREA - .05, h - .1]], { stroke: IRON, sw: 4 }); }
   for (const [a, b] of runs) for (let u = a + .04; u < b; u += mid ? .15 : .3) { l.push([[u, .08], [u, h]]); if (near) tip.push([[u - .028, h], [u, h + .13], [u + .028, h], [u, h - .03]]); }
   p.lines(l, { stroke: IRON, sw: near ? (own ? 3.6 : 2.6) : 1.4 }); if (near) p.polys(tip, { fill: IRON, stroke: INK, sw: .6 }); for (const [a, b] of runs) p.lines([[[a, h - .1], [b, h - .1]], [[a, .2], [b, .2]]], { stroke: IRON, sw: near ? 4 : 1.8 });
   if (near) for (const a of [gap[0], gap[1]]) s.turned([[.05, 0], [.06, .05], [.035, .1], [.035, h - .05], [.06, h], [.03, h + .05], [.055, h + .12], [0, h + .24]], [x + a, AREA, .14], '#2a2628', { shine: .2 });
 }
 
 function lamp(s, [x, y], night, veil, fog, glows) {
-  const at = [x, y, .14], k = s.scale(at), H = 3.35; const draw = () => {
+  const at = [x, y, .14], k = s.scale(at), H = 3.27; const draw = () => {
     s.turned([[.17, 0], [.17, .1], [.13, .14], [.12, .6], [.14, .66], [.08, .74], [.065, .9], [.055, 2.3], [.08, 2.34], [.05, 2.42], [.045, 2.86], [.09, 2.92], [.05, 3], [.1, 3.1]], at, GREEN, { shine: .3 });
     const [px, py] = s.project([x, y, .14 + H]), q = (a, b) => [px + a * k, py - b * k]; s.line2([q(-.42, -.72), q(.42, -.72)], { sw: Math.max(2, .06 * k) }).line2([q(-.42, -.72), q(.42, -.72)], { sw: Math.max(1, .04 * k), stroke: GREEN }); for (const m of [-.42, .42]) s.poly2(ring(...q(m, -.72), .04 * k, .04 * k, 10), { fill: GREEN, stroke: INK });
     s.poly2([q(-.13, -.12), q(.13, -.12), q(.25, .42), q(-.25, .42)], { fill: night ? '#ffeab0' : '#d9dccb', stroke: GREEN, sw: Math.max(1.4, .035 * k) }); s.line2([q(-.045, -.12), q(-.09, .42)], { stroke: GREEN, sw: Math.max(1, .025 * k) }).line2([q(.045, -.12), q(.09, .42)], { stroke: GREEN, sw: Math.max(1, .025 * k) });
@@ -144,7 +154,7 @@ function lamp(s, [x, y], night, veil, fog, glows) {
 /** What can be seen of the sitting room through its two windows. */
 function holmes(s, night) {
   const p = s.plane([EAST - HOUSE, 0, 0], [1, 0, 0]).shift(0, 0, .01), out = [], c = '#33513a'; for (const a of [.95, 3.75]) {
-    if (night) p.poly(box2(a, 5.6, 1.25, .95), { fill: '#a8402c', op: .35 }); for (const m of [0, 1]) { const X = v => m ? a + 1.25 - v : a + v; p.poly(trace('M0 6.57 L.5 6.57 C.46 5.8 .36 5.2 .12 4.95 L.16 4.12 L0 4.12 Z').map(([q, z]) => [X(q), z]), { fill: c, stroke: INK, sw: .8, op: .92 }); }
+    if (night) p.poly(box2(a, 5.6, 1.25, .95), { fill: '#a8402c', op: .35 }); for (const m of [0, 1]) { const X = v => m ? a + 1.25 - v : a + v; p.poly(trace('M0 6.57 L.5 6.57 C.46 5.8 .36 5.2 .12 4.95 L.16 4.12 L0 4.12 Z', 16).map(([q, z]) => [X(q), z]), { fill: c, stroke: INK, sw: .8, op: .92 }); }
     out.push(p.screen(a + .62, 5.3));
   }
   // The balcony stands in front of the glass.

@@ -1,6 +1,6 @@
 // Room 9. Seen from its door, looking north. The dressing room of an actor.
 import { INK, Scene, WAVE, arc, box2, dark, pale, ring, trace } from './kit.mjs';
-import { BRASS, PALMETTE, ROOM, WOOD, boards } from './house-221b.mjs';
+import { BRASS, PALMETTE, ROOM, WOOD, boards, stick } from './house-221b.mjs';
 
 const W = 1.5, D = 2.35, LOW = 2.3, HIGH = 2.95, PAPER = '#8a5630', WAVES = '#5a3118', N = -.2;
 
@@ -18,10 +18,12 @@ export function closet(light) {
   hats(s, back, r);
   // Pegs.
   back.rect(-W, 1.6, 2 * W, .12, { fill: WOOD, stroke: INK, sw: 1.2 }).lines([[[-W, 1.63], [W, 1.63]], [[-W, 1.69], [W, 1.69]]], { op: .6 });
-  const pegs = [-1.12, -.74, -.27, .27, .82]; for (const x of pegs) s.turned([[.03, 0], [.012, .015], [.012, .05], [.026, .07]], [x, D - .07, 1.62], BRASS, { hatch: false });
+  const pegs = [-1.12, -.74, -.27, .27, .82]; for (const x of pegs) back.poly(ring(x, 1.66, .034, .034, 14), { fill: dark(BRASS, .2), stroke: INK });
   mackintosh(back.shift(-1.12, 0, .1)); scarf(back.shift(-.74, 0, .1)); coat(back.shift(.82, 0, .1));
   s.group({ 'data-object': 14 }, () => tunic(back.shift(-.27, 0, .13)));
   s.group({ 'data-object': 101 }, () => ulster(back.shift(.27, 0, .13)));
+  // The knobs of the pegs come out through the loops of what hangs from them.
+  for (const x of [pegs[0], pegs[1], pegs[4]]) { const k = back.shift(x, 1.655, .16), stem = [back.screen(x, 1.66), k.screen(0, 0)]; s.line2(stem, { sw: 11 }).line2(stem, { sw: 8, stroke: dark(BRASS, .1) }); k.poly(ring(0, 0, .021, .021, 14), { fill: BRASS, stroke: INK }).poly(ring(-.006, .007, .007, .007, 8), { fill: pale(BRASS, .6) }); }
   const boots = shelves(s, r), candles = dressing(s, r, night); trunk(s); sticks(s, r);
 
   threshold(s);
@@ -42,10 +44,10 @@ function threshold(s) {
     s.plane([m * a, m < 0 ? -.1 : .02, 0], [0, -m, 0]).rect(0, 0, .12, 2.4, { fill: dark(WOOD, .35), stroke: INK }); p.rect(at(a, .1), 0, .1, 2.4, { fill: WOOD, stroke: INK, sw: 1.6 }).lines([.025, .055, .08].map(k => [[m * (a + k), 0], [m * (a + k), 2.4]]), { sw: 1.4, op: .7 }); }
 }
 function hats(s, back, r) {
-  s.box([-W, D - .3, 1.86], [2 * W, .3, .035], WOOD); const z = 1.895, y = D - .16;
-  for (const x of [-1.05, 0, 1.05]) back.shift(0, 0, .02).poly(trace(`M${x - .02} 1.72 L${x + .02} 1.72 L${x + .02} 1.86 L${x - .02} 1.86 Z`), { fill: BRASS, stroke: INK, sw: .8 });
-  const box = (x, w, h, c, band) => { s.turned([[w, 0], [w, h - .06], [w + .012, h - .06], [w + .012, h]], [x, y, z], c, { shine: .3 }); const k = s.scale([x, y, z]), [cx, cy] = s.project([x, y, z + h * .4]); s.poly2([[cx - w * k, cy - 5], [cx + w * k, cy - 5], [cx + w * k, cy + 5], [cx - w * k, cy + 5]], { fill: band, stroke: INK, sw: .7 }); };
-  box(-1.18, .17, .27, '#b8874a', '#5f1d25'); box(1.16, .18, .22, '#7c8a78', '#d7bf86'); box(1.14, .13, .15, '#a7472f', '#2b1a14');
+  const z = 1.895, y = D - .16;
+  const box = (x, w, h, c, band, up = 0) => { s.turned([[w, 0], [w, h - .06], [w + .012, h - .06], [w + .012, h]], [x, y, z + up], c, { shine: .3 }); const q = Math.atan2(y - s.camera.at[1], x - s.camera.at[0]) * 180 / Math.PI, wrap = v => arc(x, y, w, w, q + 90, q + 270, 14).map(p => [...p, v]); // the ribbon goes round it
+    s.poly([...wrap(z + up + h * .34), ...wrap(z + up + h * .46).reverse()], { fill: band, stroke: INK, sw: .8 }); };
+  box(-1.18, .17, .27, '#b8874a', '#5f1d25'); box(1.17, .13, .15, '#a7472f', '#2b1a14', .21); box(1.16, .18, .22, '#7c8a78', '#d7bf86');
   // Bowler, top hat, a wig on its block, a straw boater leaning.
   s.turned([[.14, 0], [.16, .025], [.15, .03], [.105, .03], ...trace('M.105 .03 C.108 .12 .08 .165 0 .165')], [-.72, y, z], '#241a18', { shine: .35 });
   s.turned([[.14, 0], [.145, .015], [.085, .025], [.083, .13], [.095, .24], [.093, .245]], [-.32, y, z], '#1c1718', { shine: .5 });
@@ -53,6 +55,9 @@ function hats(s, back, r) {
   const q = (a, b) => `${Math.round(wx + a * k)} ${Math.round(wy - b * k)}`; s.poly2(trace(`M${q(-.09, .06)} C${q(-.13, .2)} ${q(-.08, .32)} ${q(0, .31)} C${q(.08, .32)} ${q(.13, .2)} ${q(.09, .06)} C${q(.06, .1)} ${q(.07, .2)} ${q(.04, .23)} C${q(0, .2)} ${q(-.04, .24)} ${q(-.055, .22)} C${q(-.07, .16)} ${q(-.06, .1)} ${q(-.09, .06)} Z`), { fill: '#b8481f', stroke: INK, sw: 1.1 });
   s.path([[-.08, .1], [-.06, .24], [0, .27], [.05, .25], [.08, .12]].map(([a, b]) => `M${q(a, b)}l${Math.round(r.range(-5, 5))} -9`).join(''), { stroke: INK, sw: 1, op: .7 });
   s.turned([[.17, 0], [.17, .015], [.1, .02], [.1, .1]], [.52, y, z], '#d8b469', { shine: .4 }); s.turned([[.102, .025], [.102, .055]], [.52, y, z], '#7a1f2a', { hatch: false });
+  // The shelf comes last: seen from below, its edge hides the foot of what stands on it.
+  for (const x of [-1.05, 0, 1.05]) s.loft([x - .018, x + .018].map(q => trace(`M${D} 1.72 L${D} 1.86 L${D - .24} 1.86 L${D - .24} 1.835 C${D - .12} 1.83 ${D - .04} 1.8 ${D - .035} 1.72 Z`, 8).map(([b, h]) => [q, b, h])), BRASS, { gap: 9 });
+  s.box([-W, D - .3, 1.86], [2 * W, .3, .035], WOOD);
 }
 const folds = (p, list, op = .7) => p.lines(list, { sw: 1.1, op });
 function mackintosh(p) {
@@ -82,31 +87,55 @@ function ulster(p) {
   b.poly(trace('M-.17 1.63 C-.1 1.6 .1 1.6 .17 1.64 C.12 1.68 .1 1.68 .09 1.7 C.09 1.78 .04 1.8 0 1.77 C-.05 1.81 -.09 1.77 -.09 1.7 C-.1 1.68 -.13 1.67 -.17 1.63 Z', 6), { fill: '#4a3a2a', stroke: INK, sw: 1.2 }).line(trace('M-.09 1.69 C-.03 1.665 .03 1.665 .09 1.69'), { sw: 4, stroke: '#1d1410' });
 }
 function shelves(s, r) {
-  const x = W - .34, y0 = 1.15, y1 = D, p = s.plane([x, y1, 0], [0, -1, 0]), w = y1 - y0, colors = ['#2a1a14', '#5a3218', '#3c2a24', '#6d4420'];
-  s.box([x, y0, 0], [.34, w, 1.55], WOOD); p.rect(.04, .06, w - .08, 1.44, { fill: '#170d09', stroke: INK });
-  for (const z of [.08, .55, 1.02]) p.rect(.02, z - .03, w - .04, .035, { fill: pale(WOOD, .15), stroke: INK });
-  for (const [k, z] of [[0, .085], [1, .555]]) for (let i = 0; i < 4; i++) { const a = .08 + i * .27, c = colors[(i + k) % 4], h = k ? .24 : .36; p.poly(trace(`M${a} ${z} L${a + .2} ${z} C${a + .22} ${z + .06} ${a + .14} ${z + .09} ${a + .11} ${z + .11} L${a + .11} ${z + h} L${a} ${z + h} Z`, 5), { fill: c, stroke: INK, sw: 1.1 }); p.lines([[[a, z + .02], [a + .21, z + .02]], [[a + .11, z + .12], [a + .02, z + .14]], ...[.16, .2].map(q => [[a + .06, z + q], [a + .11, z + q]])], { stroke: '#c7a06a', sw: .9, op: .8 }); }
-  for (let i = 0; i < 3; i++) { p.rect(.07 + i * .35, 1.025, .3, .2 + (i % 2) * .08, { fill: ['#a88653', '#7f8f7a', '#9a5a3a'][i], stroke: INK }); p.rect(.13 + i * .35, 1.08, .17, .08, { fill: '#efe3c0', stroke: INK, sw: .8 }).lines([[[.15 + i * .35, 1.12], [.27 + i * .35, 1.12]]], { sw: 1 }); }
-  s.box([x + .02, y0 + .2, 1.55], [.28, .3, .16], '#8b6b3f', { faces: { left: (f, a, b) => f.rect(a * .3, b * .3, a * .4, b * .4, { fill: '#efe3c0', stroke: INK, sw: .7 }) } }); for (let i = 0; i < 4; i++) s.turned([[.032, 0], [.032, .36]], [x + .1 + (i % 2) * .09, y0 + .72 + i * .06, 1.55], '#d9c79c', { tilt: -8 + i * 5 });
+  const x = W - .34, y0 = 1.15, y1 = D, p = s.plane([x, y1, 0], [0, -1, 0]), w = y1 - y0, colors = ['#4a2c20', '#6d4122', '#54403a', '#7d5228'], tall = 1.55, levels = [.08, .55, 1.02];
+  // On top, above the eye: the cabinet hides their feet. Rolled plans tied in a bundle, and a box.
+  const rolls = [[.09, .035], [.165, .035], [.127, .1]].map(([a, h]) => [x + a, tall + h]); for (const [a, h] of rolls) s.loft([2.0, 1.52].map(y => ring(a, h, .036, .036, 16).map(([u, v]) => [u, y, v])), '#d9c79c', { gap: .012, capShade: 0, caps: [null, () => { const f = s.plane([a, 1.519, h]); f.poly(ring(0, 0, .022, .022, 12), { stroke: INK, sw: .8 }).poly(ring(0, 0, .01, .01, 8), { fill: INK }); }] });
+  s.line([[x + .052, 1.72, tall + .01], [x + .06, 1.72, tall + .07], [x + .1, 1.72, tall + .135], [x + .155, 1.72, tall + .135], [x + .2, 1.72, tall + .06]], { sw: 2.4, stroke: '#8c2f26' });
+  s.box([x + .02, y0 + .05, tall], [.28, .26, .16], '#8b6b3f', { faces: { left: (f, a, b) => f.rect(a * .3, b * .3, a * .4, b * .4, { fill: '#efe3c0', stroke: INK, sw: .7 }) } });
+  s.box([x, y0, 0], [.34, w, tall], WOOD);
+  const hole = box2(.04, .06, w - .08, 1.44); p.poly(hole, { fill: '#170d09', stroke: INK });
+  s.clip2(hole.map(q => p.screen(...q)), () => {
+    // Far end, then each shelf running back into the dark, and what stands on it.
+    s.poly([[x, y1 - .04, .06], [W, y1 - .04, .06], [W, y1 - .04, 1.5], [x, y1 - .04, 1.5]], { fill: dark(WOOD, .55), stroke: INK });
+    for (const [n, z] of levels.entries()) {
+      s.poly([[x, y0, z], [W, y0, z], [W, y1, z], [x, y1, z]], { fill: dark(WOOD, .35), stroke: INK }).poly([[x + .2, y0, z + .001], [W, y0, z + .001], [W, y1, z + .001], [x + .2, y1, z + .001]], { fill: '#0c0705', op: .5 });
+      if (n < 2) for (let i = 0; i < 4; i++) {
+        const q = p.shift(.07 + i * .275, z, -.1), c = colors[(i + n) % 4], h = n ? .25 : .36, shape = trace(`M0 0 L.2 0 C.22 .06 .14 .09 .11 .12 L.115 ${h} L0 ${h} Z`, 7);
+        for (const [o, t] of [[-.09, .4], [0, 0]]) { const b = q.shift(.012 * (o ? 1 : 0), 0, o); b.poly(shape, { fill: dark(c, t), stroke: INK, sw: 1.1 }); if (o) continue; b.poly(arc(.0575, h, .0575, .014, 0, 360, 14), { fill: '#120a08', stroke: INK, sw: .8 }).rect(0, 0, .055, .022, { fill: '#1a100c' }).lines([[[0, .024], [.205, .024]], ...[.13, .17, .21].filter(v => v < h - .02).map(v => [[.055, v], [.11, v + .012]])], { stroke: '#d8b07a', sw: 1, op: .85 }); }
+      } else for (const [i, [d, h, c]] of [[.26, .2, '#a88653'], [.28, .27, '#7f8f7a'], [.28, .18, '#9a5a3a']].entries()) s.box([x + .05, y1 - .08 - i * .34 - d, z], [.24, d, h], c, { faces: { left: (f, a, b) => f.rect(a * .22, b * .32, a * .56, .08, { fill: '#efe3c0', stroke: INK, sw: .8 }).line([[a * .3, b * .32 + .04], [a * .7, b * .32 + .04]], { sw: 1 }) } });
+    }
+  });
+  for (const z of levels) p.rect(.02, z - .035, w - .04, .035, { fill: pale(WOOD, .15), stroke: INK });
 }
 function dressing(s, r, lit) {
   const y0 = 1.36, y1 = 2.24, w = .58, z = .74, x = -W;
+  for (const y of [y1 - .08, y0 + .035]) s.box([x + w - .08, y, 0], [.045, .045, z - .15], WOOD); // legs, inside the frame of the drawers
   s.box([x, y0, z - .16], [w, y1 - y0, .14], WOOD, { faces: { right: (f, a, b) => { f.panel(.05, .025, a / 2 - .07, b - .05, WOOD, { bevel: .015 }); f.panel(a / 2 + .02, .025, a / 2 - .07, b - .05, WOOD, { bevel: .015 }); for (const k of [.25, .75]) f.poly(ring(a * k, b / 2, .014), { fill: BRASS, stroke: INK, sw: .8 }); } } });
-  for (const y of [y0 + .04, y1 - .08]) s.box([x + w - .07, y, 0], [.045, .045, z - .16], WOOD); s.box([x - .02, y0 - .03, z - .02], [w + .04, y1 - y0 + .06, .035], pale(WOOD, .08));
-  const m = s.plane([x + .1, 2.2, z + .02], [.78, -.62, 0]), at = z + .02; m.poly(trace('M.02 0 L.44 0 L.44 .05 L.02 .05 Z'), { fill: WOOD, stroke: INK }); m.lines([[[.03, 0], [.03, .5]], [[.43, 0], [.43, .5]]], { sw: 7 }).lines([[[.03, 0], [.03, .5]], [[.43, 0], [.43, .5]]], { sw: 4, stroke: WOOD });
-  const oval = ring(.23, .36, .19, .27, 28); m.poly(ring(.23, .36, .215, .295, 28), { fill: '#a5702a', stroke: INK, sw: 1.3 }).poly(oval, { fill: s.down([0, lit ? '#c99a5c' : '#cfc7b4'], [1, lit ? '#6b4630' : '#8b8492']), stroke: INK }).hatch(oval, { angle: 60, gap: .05, op: .35 });
+  s.box([x - .02, y0 - .03, z - .02], [w + .04, y1 - y0 + .06, .035], pale(WOOD, .08));
+  const m = s.plane([x + .1, 2.2, z + .02], [.78, -.62, 0]), at = z + .02; const turnM = Math.atan2(-.62, .78) * 180 / Math.PI, away = [.62, .78], M = (a, o, h = 0) => { const l = Math.hypot(.78, .62); return [x + .1 + (.78 * a + away[0] * o) / l, 2.2 + (-.62 * a + away[1] * o) / l, at + h]; };
+  // Toilet mirror: two posts on crosswise feet, joined by a bar; the oval turns between them.
+  for (const a of [.02, .44]) s.box(M(a - .015, -.07), [.03, .14, .025], WOOD, { yaw: turnM, line: .9 }); s.box(M(.03, -.01, .045), [.4, .02, .03], WOOD, { yaw: turnM, line: .9 }); for (const a of [.02, .44]) s.turned([[.014, 0], [.016, .06], [.01, .1], [.012, .42], [.017, .45], [.008, .48], [0, .5]], M(a, 0, .025), WOOD, { hatch: false });
+  const oval = ring(.23, .37, .168, .262, 28); for (const [a, b] of [[.02, .06], [.4, .44]]) m.line([[a, .37], [b, .37]], { sw: 5 }).line([[a, .37], [b, .37]], { sw: 3, stroke: BRASS }); m.poly(ring(.23, .37, .19, .285, 28), { fill: '#a5702a', stroke: INK, sw: 1.3 }).poly(oval, { fill: s.down([0, lit ? '#c99a5c' : '#cfc7b4'], [1, lit ? '#6b4630' : '#8b8492']), stroke: INK }).hatch(oval, { angle: 60, gap: .05, op: .35 });
   const tops = []; for (const [a, b] of [[x + .16, 1.5], [x + .5, 2.06]]) { s.turned([[.05, 0], [.055, .01], [.015, .025], [.022, .08], [.012, .13], [.03, .15]], [a, b, at], BRASS); s.turned([[.012, 0], [.011, lit ? .1 : .15]], [a, b, at + .15], '#f3ead2', { hatch: false }); const p = s.project([a, b, at + (lit ? .25 : .3)]), k = s.scale([a, b, at]); if (lit) s.poly2(trace(`M${p[0]} ${p[1] + 2} Q${p[0] - .022 * k} ${p[1] - .02 * k} ${p[0]} ${p[1] - .075 * k} Q${p[0] + .022 * k} ${p[1] - .02 * k} ${p[0]} ${p[1] + 2} Z`), { fill: '#fff2b8', stroke: '#f2a23a', sw: 1.2 }); tops.push([p[0], p[1] - .03 * k]); }
   for (const [a, b, q, h, c] of [[.36, 1.62, .03, .06, '#d8c9b0'], [.44, 1.56, .025, .05, '#a3262b'], [.42, 1.74, .035, .045, '#e6d9c0'], [.3, 1.48, .025, .09, '#4f6f6a'], [.5, 1.7, .02, .04, '#6b4a30']]) s.turned([[q, 0], [q, h * .75], [q * 1.1, h * .75], [q * 1.1, h]], [x + a, b, at], c);
   const t = s.floor(at + .003); t.poly(ring(x + .46, 1.46, .06, .05), { fill: '#7a1f2a', stroke: INK }); t.poly(trace(`M${x + .41} 1.46 C${x + .43} 1.5 ${x + .45} 1.46 ${x + .46} 1.47 C${x + .47} 1.46 ${x + .49} 1.5 ${x + .51} 1.46 C${x + .49} 1.44 ${x + .43} 1.44 ${x + .41} 1.46 Z`, 5), { fill: '#2c1810', stroke: INK, sw: .7 });
   // Stool pushed under.
-  s.turned([[.11, 0], [.1, .02], [.035, .06], [.03, .36], [.16, .4], [.16, .46], [.12, .48]], [x + .72, 1.72, 0], '#7a3a22'); return tops;
+  s.turned([[.12, 0], [.12, .02], [.05, .05], [.03, .1], [.035, .3], [.06, .38], [.155, .4], [.16, .42], [.16, .46], [.152, .475]], [x + .72, 1.72, 0], '#7a3a22'); return tops;
 }
 function trunk(s) {
   const c = '#55616a', [x, y, w, d, h] = [-.42, 1.72, .98, .5, .36]; s.poly(box2(x - .04, y - .05, w + .1, d).map(p => [...p, .002]), { fill: '#100a0c', op: .45 });
   s.box([x, y, 0], [w, d, h], c, { faces: { front: (f, a, b) => { f.hatch(box2(0, 0, a, b), { angle: 0, gap: .02, op: .25 }); f.rect(0, b - .08, a, .02, { fill: dark(c, .35), stroke: INK, sw: .8 }); for (const k of [.2, .74]) { f.rect(a * k, 0, .06, b, { fill: '#5f3417', stroke: INK }); f.rect(a * k - .008, b * .55, .076, .06, { stroke: BRASS, sw: 2.4 }); } f.rect(a / 2 - .05, b - .15, .1, .11, { fill: BRASS, stroke: INK }).poly(ring(a / 2, b - .1, .012), { fill: INK }); f.rect(.03, .05, .14, .12, { fill: '#e9ddba', stroke: INK, sw: .8 }).lines([[[.05, .13], [.15, .13]], [[.05, .1], [.13, .1]], [[.05, .07], [.15, .07]]], { sw: 1 }); } } });
   const t = s.floor(h + .002); for (const k of [.2, .74]) t.rect(x + w * k, y, .06, d, { fill: '#6f401f', stroke: INK }); t.hatch(box2(x, y, w, d), { angle: 0, gap: .05, op: .3 });
 }
-function sticks(s, r) {
-  const at = [.84, 1.5, 0]; for (const [dx, h, t, c, hook] of [[-.05, .92, -8, '#5a3218', 1], [.02, .86, 3, '#2a1a14', 0], [.05, .96, 9, '#7a5226', 1], [-.01, .8, -3, '#1c1a24', 0]]) { const k = s.scale(at), [x, y] = s.project([at[0] + dx, at[1], .12]), a = t / 57.3, X = x + Math.sin(a) * h * k, Y = y - Math.cos(a) * h * k; for (const [w, q] of [[8, INK], [5, c]]) { s.line2([[x, y], [X, Y]], { sw: w, stroke: q }); if (hook) s.path(`M${Math.round(X)} ${Math.round(Y)}c0 -26 30 -26 30 2`, { sw: w, stroke: q, cap: 'round' }); else s.poly2(ring(X, Y, 9, 9), { fill: BRASS, stroke: INK }); } }
-  s.turned([[.1, 0], [.1, .03], [.085, .05], [.095, .3], [.12, .46], [.125, .48]], at, '#3e6a68', { shine: .4 }); const [cx, cy] = s.project([at[0], at[1], .24]), k = s.scale(at); s.poly2(trace(`M${cx} ${cy - .1 * k} L${cx + .06 * k} ${cy} L${cx} ${cy + .1 * k} L${cx - .06 * k} ${cy} Z`), { fill: '#d8c58d', stroke: INK });
+function sticks(s) {
+  // They stand on the bottom of the jar and lean on its rim.
+  const at = [.84, 1.5, 0], RIM = .125, H = .48, rim = arc(at[0], at[1], RIM, RIM, 0, 360, 28).slice(0, -1).map(p => [...p, H]);
+  s.turned([[.1, 0], [.1, .03], [.085, .05], [.095, .3], [.12, .46], [RIM, H]], at, '#3e6a68', { shine: .4, cap: '#0f1d1d' }); s.poly(rim, { fill: '#0f1d1d', stroke: INK });
+  const lean = [[-.045, .05, .98, { color: '#5a3218', crook: -1 }, -.1, .06], [.03, .055, .9, { color: '#2a1a14', knob: true }, .05, .07], [.05, -.02, .99, { color: '#7a5226', crook: -1 }, .1, 0], [-.04, -.03, .86, { color: '#22242e', furled: '#23262f', crook: -1 }, -.085, -.04]];
+  for (const [fx, fy, high, look, rx, ry] of lean) { const t = high / H; stick(s, [at[0] + fx * .6, at[1] + fy * .6, .05], [at[0] + fx * .6 + (rx - fx * .6) * t * .8, at[1] + fy * .6 + (ry - fy * .6) * t * .8, high], look); }
+  // The front of the jar, over the sticks.
+  const lip = arc(at[0], at[1], RIM, RIM, 180, 360, 14).map(p => s.project([...p, H])), k = s.scale(at), [cx] = s.project(at), body = [[RIM, H], [.12, .46], [.095, .3], [.085, .05], [.1, .03], [.1, 0]], y = h => s.project([at[0], at[1], h])[1];
+  const foot = arc(at[0], at[1], .1, .1, 360, 180, 10).map(p => s.project([...p, 0]));
+  s.poly2([...lip, ...body.slice(1, -1).map(([q, h]) => [cx + q * k, y(h)]), ...foot, ...body.slice(1, -1).reverse().map(([q, h]) => [cx - q * k, y(h)])], { fill: s.across([0, dark('#3e6a68', .5)], [.3, pale('#3e6a68', .4)], [.62, '#3e6a68'], [1, dark('#3e6a68', .55)]), stroke: INK });
+  const [dx, dy] = s.project([at[0], at[1] - .1, .24]); s.poly2([[dx, dy - .09 * k], [dx + .055 * k, dy], [dx, dy + .09 * k], [dx - .055 * k, dy]], { fill: '#d8c58d', stroke: INK });
 }
