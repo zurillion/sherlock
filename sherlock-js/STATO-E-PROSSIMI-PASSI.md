@@ -20,8 +20,8 @@ altri documenti rimandano qui. Le note di avanzamento precedenti sono in
   fedele, in un [emulatore Z80 in JavaScript](EMULATORE-Z80.md).
 - **Mappa della memoria**: 40.320 byte documentati, 305 in parte, 975
   sconosciuti, su 41.600.
-- **Test**: 144 file. L’ultima suite completa, sul commit `cca8151`, ha dato
-  2.118 test superati su 2.118, più i 17 di `native-picture-window`.
+- **Test**: 145 file. L’ultima suite completa, con le immagini di Baker Street,
+  ha dato 2.135 test superati su 2.135.
 
 ## Prossimo lavoro: la versione illustrata
 
@@ -36,8 +36,25 @@ Vincoli già chiari:
 - la versione attuale, con la compatibilità Spectrum, resta com’è;
 - ogni immagine corrisponde a una o più delle 105 locazioni.
 
-Stile, formato, uso del mouse e ordine delle locazioni sono da decidere con chi
-ha chiesto il lavoro, prima di disegnarle.
+**Fatto: la prova di Baker Street.** Cinque locazioni (5, 6, 7, 8, 9), di mattina
+e di notte, con un’[anteprima](illustrated/index.html). Metodo, stile e regole
+delle immagini sono in [`illustrated/`](illustrated/README.md).
+
+**Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
+segue l’orologio del gioco; poche immagini chiave disegnate una per una e
+variazioni per i luoghi simili; stile coerente dentro ogni edificio.
+
+**Da fare**, dopo il giudizio sulla prova:
+
+- correggere gli oggetti costruiti male: le due poltrone e il portaombrelli
+  dell’ingresso sono strutturalmente impossibili; ricontrollare anche gli altri
+  arredi (rimandato);
+- le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
+  già un’illustrazione nell’originale;
+- la pagina giocabile a schermo diviso;
+- i personaggi;
+- le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
+  della locazione e bisogna prima rendere chiaro quale uscita è quale.
 
 ## Cose da fare
 

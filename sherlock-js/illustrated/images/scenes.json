@@ -1,0 +1,39 @@
+{
+ "lights": [
+  {
+   "key": "morning",
+   "name": "Mattina"
+  },
+  {
+   "key": "night",
+   "name": "Notte"
+  }
+ ],
+ "scenes": [
+  {
+   "key": "baker-street-room",
+   "room": 8,
+   "name": "Your room"
+  },
+  {
+   "key": "baker-street-closet",
+   "room": 9,
+   "name": "Small closet"
+  },
+  {
+   "key": "baker-street-landing",
+   "room": 7,
+   "name": "Hall"
+  },
+  {
+   "key": "baker-street-hallway",
+   "room": 6,
+   "name": "Entrance hallway"
+  },
+  {
+   "key": "baker-street",
+   "room": 5,
+   "name": "Baker Street"
+  }
+ ]
+}

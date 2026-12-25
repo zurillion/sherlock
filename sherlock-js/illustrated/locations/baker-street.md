@@ -1,0 +1,226 @@
+# Baker Street 221B: descrizioni
+
+Cinque locazioni: la camera di Holmes (8), lo sgabuzzino (9), il pianerottolo
+(7), l’ingresso (6), la strada (5).
+
+## Riferimenti
+
+**Il gioco.** Descrizione della stanza 8: il sole entra da due ampie finestre;
+rastrelliera di pipe a destra del sofà; fori di proiettile su una parete, carte
+e diagrammi su un’altra; tavolo macchiato d’acido nell’angolo. Porta di Holmes a
+ovest, porta semplice a nord. Le altre quattro hanno solo il nome. Le
+illustrazioni originali 5 e 6 mostrano un muro a blocchi con porta ad arco e
+lampione verde, e una scala a sinistra con pareti rosse e pavimento verde.
+
+**Doyle**, letto nei testi online:
+
+- [*A Study in Scarlet*](https://sherlock-holm.es/stories/html/stud.html): un
+  solo soggiorno grande e arioso, due finestre ampie sulla strada animata; una
+  mattina di nebbia color terra sopra i tetti.
+- [*The Musgrave Ritual*](https://sherlock-holm.es/stories/html/musg.html):
+  sigari nel secchio del carbone, tabacco nella pantofola persiana, lettere
+  fissate alla mensola di legno con un coltello, «V.R.» a colpi di pistola,
+  pile di manoscritti negli angoli, una grande cassa di latta.
+- [*The Empty House*](https://sherlock-holm.es/stories/html/empt.html): angolo
+  della chimica con il tavolo d’abete macchiato, scaffale di raccoglitori,
+  diagrammi, custodia del violino, portapipe; la finestra illuminata che si
+  staglia nel buio, il vento nella strada quasi vuota.
+
+**Il museo di Baker Street**, dalle
+[fotografie su Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=%22Sherlock+Holmes+Museum%22&title=Special:MediaSearch&type=image):
+casa larga due finestre; piano terra bianco a bugne, porta nera ad arco con
+lunetta «221B» e lanterna ai lati; mattoni bruno-gialli sopra; finestre alte al
+primo piano con balcone continuo di ferro; cancellata nera a punte e passaggio a
+scacchi bianchi e neri. Ho trovato solo l’esterno: non le fotografie delle
+stanze. L’insegna e la vetrina verde sono del museo e non si usano.
+
+**La Londra dell’epoca.** Le case della via sono schiere georgiane del 1789
+circa, in [mattone giallo di Londra](https://historicengland.org.uk/listing/the-list/list-entry/1217884).
+La luce pubblica è a gas, con [lampionai](https://londonist.com/2013/12/romancing-the-dark-lamplights-of-victorian-london)
+che accendono ogni sera. Negli ingressi, [mattonelle a encausto](https://buildingconservation.com/articles/tiles/tiles.htm)
+e [zoccolature in lincrusta](https://buildingconservation.com/articles/lincrusta-walton/lincrusta-walton.html),
+rispettivamente dagli anni Sessanta e dal 1877.
+
+Dove le fonti tacciono la scelta è mia, ed è indicata come *invenzione*.
+
+## La casa
+
+Pianta, con il nord in alto. La strada è a sud.
+
+```text
+PRIMO PIANO                      PIANO TERRA
++---------+-----------+          +---------+-----------+
+|         | sgabuz. 9 |          | cucina  |           |
+| piane-  +---plain---+          | (non    |  salotto  |
+| rottolo |           |          |  nel    |  di sotto |
+|    7   your  camera |          |  gioco) |  (non nel |
+|        door    8    |          | ingr. 6 |  gioco)   |
+| scala   |           |          | scala   |           |
++---------+-[##]-[##]-+          +-[door]--+---[##]----+
+            finestre                Baker Street 5
+```
+
+Materiali comuni a tutte le stanze (*invenzione*, salvo le mattonelle):
+
+| Elemento | Aspetto |
+| --- | --- |
+| Legno di porte, scala, zoccoli | Mogano scuro, `#5a2c1c` |
+| Porte interne | Quattro pannelli rialzati, pomello d’ottone |
+| Zoccolatura | Lincrusta bruno-rossa, con una cimasa di mogano |
+| Carta dell’ingresso e del pianerottolo | Rosso mattone, dal rosso dell’illustrazione originale |
+| Carta della camera | Cremisi scuro, con un motivo a palmette |
+| Soffitti | Crema annerito dal gas, con cornice di gesso |
+| Luce artificiale | Bracci a gas d’ottone con globo di vetro |
+
+## 8. La camera di Holmes
+
+**Chi guarda** è con le spalle allo sgabuzzino e guarda verso la strada, a sud.
+Quindi a destra c’è l’ovest. Prospettiva centrale, altezza d’occhio 1,55 m.
+
+**Parete di fondo.** Due finestre a ghigliottina, alte quasi fino alla cornice,
+dodici vetri ciascuna, tende pesanti verde bottiglia legate ai lati e tendine
+chiare. Oltre i vetri, le case di fronte sfumate dalla foschia. Tra le finestre
+un sofà di velluto consumato, a tre posti, con lo schienale a onda. Sopra il
+sofà la carta da parati è bucata: «V.R.» in fori di proiettile, con l’intonaco
+scheggiato. **A destra del sofà** la rastrelliera con sei pipe, appesa al muro;
+sotto, uno sgabello con pile di carte.
+
+**Parete sinistra (est).** In primo piano una libreria piena. Poi il camino: mensola di legno, piano ingombro, la
+pantofola persiana appesa a un lato, le lettere inchiodate al centro dal
+coltello, un orologio, due candelieri. Sopra, uno specchio in cornice dorata.
+Nel focolare, carbone acceso. Accanto, il secchio del carbone. Verso il fondo,
+nell’angolo, la custodia del violino e pile di manoscritti legati con lo spago.
+
+**Parete destra (ovest).** Verso chi guarda, **la porta di Holmes**. Dopo la
+porta, fogli fissati fitti: tavole anatomiche, una mappa di Londra, diagrammi,
+formule. **Nell’angolo in fondo** il tavolo di abete macchiato d’acido, con
+storte, provette, un becco Bunsen, bottiglie colorate, un microscopio.
+
+**Pavimento.** Assi scure, un grande tappeto turco rosso e blu. Il primo piano
+resta libero: è il posto dei personaggi.
+
+**Luci.** *Mattina*: il sole entra di sbieco dalle finestre, da sinistra, in due
+fasci pieni di pulviscolo che disegnano i vetri sul tappeto e sulla porta.
+*Notte*: tende aperte sul blu della strada, fuoco nel camino, il gas acceso
+accanto allo specchio, la lampada a olio accesa.
+
+**Uscite.** Ovest, porta di Holmes: a destra. Nord, porta semplice: alle spalle.
+
+**Livelli.** Poltrona di Holmes (23), rossa, accanto al camino; poltrona di
+Watson (24), verde, girata verso il fuoco. Lampada a olio (22), su un tavolino
+tondo tra le due, che fa parte dello sfondo; tolta la lampada, sparisce anche la
+sua luce. Porta di Holmes (21), chiusa o aperta: aperta, mostra il pianerottolo
+con la balaustra e resta ripiegata contro il muro, fuori campo.
+
+## 9. Lo sgabuzzino
+
+**Chi guarda** è sulla soglia, nella camera, e guarda a nord: gli stipiti della
+porta incorniciano la scena. Stanza larga 3 m, profonda poco più di 2, con il soffitto che scende verso il fondo.
+
+**Carattere** (*invenzione*, dalle abitudini di Holmes): è il camerino di un
+attore. Nessuna finestra. Carta bruna a onde, come il riquadro con il punto
+interrogativo della pubblicità.
+
+**Fondo.** Un’asse con cinque pomelli: i due al centro sono liberi e aspettano i
+travestimenti, gli altri reggono un impermeabile, una sciarpa e un cappotto
+liso. Sopra, una mensola con cappelliere, una bombetta, un cilindro, una testa di
+legno con parrucca.
+
+**A sinistra** il tavolo da trucco: specchio inclinato fra due candele, vasetti,
+baffi finti su un cuscinetto, uno sgabello.
+
+**A destra** scaffali con stivali di ogni misura, bastoni e ombrelli in un vaso,
+rotoli, scatole con etichette.
+
+**A terra** assi nude e la cassa di latta dei vecchi casi, con le cinghie.
+
+**Luci.** *Mattina*: tutta la luce viene dalla porta alle spalle, calda al centro
+e spenta ai lati. *Notte*: le due candele accese.
+
+**Uscite.** Sud, porta semplice: alle spalle.
+
+**Livelli.** Travestimento da cinese (14) e da vecchio (101), sui due pomelli
+centrali.
+
+## 7. Il pianerottolo
+
+Nel gioco si chiama «hall». **Chi guarda** è all’estremità sud del
+pianerottolo e guarda a nord, un poco verso est: così si vedono insieme la porta,
+la finestra e la scala.
+
+**A destra (est)** **la porta di Holmes**: mogano, quattro pannelli, cornice con
+architrave, pomello d’ottone lucido, uno stuoino. Oltre la porta un tavolino a
+mezzaluna con un’aspidistra e un vassoio per i biglietti; sopra, due stampe. Di
+qua dalla porta un braccio a gas e una carta geografica incorniciata.
+
+**Fondo (nord).** Una finestra ad arco con il bordo di vetri colorati e, nell’angolo
+a sinistra, un orologio a pendolo. Dietro la finestra si immagina il cortile.
+
+**Primo piano.** La balaustra corre da sinistra, con colonnine tornite e
+corrimano, e finisce al pilastro d’angolo. Oltre il pilastro si vedono i
+primi gradini che **scendono**, con la guida rossa fermata da bacchette d’ottone.
+
+**Luci.** *Mattina*: la finestra getta sul pavimento macchie rosse, blu e ambra
+(licenza: guarda a nord, il sole diretto non ci arriverebbe). *Notte*: il gas
+acceso accanto alla porta, la luna nella finestra, la scala quasi nera.
+
+**Uscite.** Est, porta di Holmes: a destra. Giù, scala: in primo piano a sinistra.
+
+**Livelli.** Porta di Holmes (21), chiusa o aperta: aperta, mostra la parete nord
+della camera. Gli orologi hanno le lancette separate (`data-hand`): una pagina
+potrà metterle all’ora del gioco.
+
+## 6. L’ingresso
+
+Nel gioco si chiama «entrance hallway». **Chi guarda** ha appena chiuso il
+portone alle spalle e guarda a nord.
+
+**A sinistra**, come nell’illustrazione originale, **la scala sale** lungo il
+muro: guida rossa, bacchette d’ottone, colonnine tornite, un pilastro massiccio
+con la sfera. Diciassette gradini nel canone; qui se ne vedono quindici. In cima
+si apre il vano verso il primo piano. Sotto la scala, la porticina del ripostiglio.
+
+**Al centro** il corridoio stretto, fino alla porta a vetri della cucina della
+signora Hudson, che nel gioco non è un’uscita: è chiusa e in ombra.
+
+**A destra** l’attaccapanni di mogano con specchio, un cappello, bastoni e
+ombrelli; una stampa con una barca; un braccio a gas; la porta chiusa del salotto di sotto.
+
+**Pavimento.** Mattonelle a encausto verdi, crema, rosse e nere: il verde è quello
+dell’illustrazione originale.
+
+**Luci.** *Mattina*: la lunetta sopra il portone proietta il suo ventaglio di
+luce sulle mattonelle. *Notte*: il gas basso, riflessi sulla scala, il corridoio
+che si perde nel buio.
+
+**Uscite.** Su, scala: a sinistra. Sud, portone: alle spalle.
+
+**Livelli.** Nessuno.
+
+## 5. La strada
+
+**Chi guarda** è sulla carreggiata, sul lato di fronte, e guarda la schiera da
+sudest: le facciate corrono da destra verso sinistra e si perdono nella foschia.
+
+**Il 221B** occupa la parte destra. Piano terra bianco a bugne, annerito dal
+fumo; due gradini di pietra; **la porta nera ad arco**, sei pannelli, battente
+e cassetta delle lettere d’ottone, lunetta a ventaglio con «221 B»; accanto, la
+finestra del salotto di sotto. Al primo piano le due finestre della camera di
+Holmes, alte fino al balcone di ferro. Sopra, mattoni bruno-gialli. Cancellata
+nera a punte lungo il fossato del seminterrato, passaggio a scacchi.
+
+**La via.** Case gemelle una dopo l’altra, con i comignoli. Lampioni a gas a
+distanza regolare, in ghisa verde scuro come nell’illustrazione originale: il
+primo in primo piano, gli altri sempre più pallidi. Marciapiede di lastre,
+cordolo, carreggiata di blocchetti lucidi di pioggia. Sul fondo la sagoma di un
+campanile. La carreggiata a sinistra resta vuota: è il posto delle carrozze.
+
+**Luci.** *Mattina*: foschia dorata; il sole basso, alle spalle di chi guarda,
+scalda i mattoni e lascia in ombra il piano terra; lampioni spenti. *Notte*: blu cobalto sfumato come nella pubblicità,
+leggera nebbia, aloni dei lampioni, riflessi sul selciato, le due finestre di
+Holmes accese.
+
+**Uscite.** Nord, portone: a destra.
+
+**Livelli.** Portone (19), chiuso o aperto. La carrozza e i personaggi verranno
+dopo.

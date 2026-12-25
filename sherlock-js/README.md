@@ -35,6 +35,13 @@ Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
 - **Salva, Carica, Cronologia, Trascrizione**: file della partita, comandi dati
   ed eventi, testo scaricabile.
 
+## La versione illustrata
+
+Una variante in preparazione, con l’immagine della locazione sopra e il testo
+sotto. Per ora ci sono le immagini di Baker Street:
+<http://127.0.0.1:8768/illustrated/>. Come si disegnano:
+[illustrated/README.md](illustrated/README.md).
+
 ## Che cosa provare
 
 I comandi sono in inglese, come nell’originale.

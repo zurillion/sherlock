@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sherlock illustrato: le locazioni</title>
+<style>
+  :root { --cream: #efe3c0; --ink: #17100d; --paper: #2a1a14; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 20px 16px 32px; background: var(--paper); color: var(--cream); font: 17px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 400; margin: 0 0 12px; }
+  figure { margin: 0; padding: clamp(8px, 1.4vw, 18px); background: var(--cream); }
+  #picture { box-sizing: content-box; margin: 0 auto; width: calc(100% - 6px); border: 3px solid var(--ink); aspect-ratio: 1600 / 720; background: var(--ink); overflow: hidden; }
+  #picture svg { display: block; width: 100%; height: 100%; }
+  nav, fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; border: 0; }
+  button { font: inherit; font-size: 16px; color: var(--cream); background: none; border: 1px solid #8d7355; padding: 6px 14px; min-height: 40px; cursor: pointer; }
+  button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  button:focus-visible, input:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
+  #layers { margin: 14px 0 0; gap: 4px 22px; min-height: 40px; align-items: center; }
+  label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+  input { width: 18px; height: 18px; accent-color: #a8402c; }
+  p { margin: 8px 0 0; max-width: 70ch; color: #cdb98f; }
+  a { color: #e6b95a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sherlock illustrato: anteprima delle locazioni</h1>
+  <nav id="scenes" aria-label="Locazione"></nav>
+  <nav id="lights" aria-label="Luce"></nav>
+  <figure><div id="picture" role="img"></div></figure>
+  <fieldset id="layers" aria-label="Oggetti e porte"></fieldset>
+  <p id="status" role="status"></p>
+  <p>Solo le immagini: la pagina giocabile non esiste ancora. <a href="../">Torna al gioco</a></p>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio' };
+const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
+const { scenes, lights } = await (await fetch('images/scenes.json')).json();
+const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
+let scene = pick(scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
+const hidden = new Set(), open = new Set();
+
+function buttons(box, list, current, choose) {
+  box.replaceChildren(...list.map(item => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = item.room ? `${item.name} (${item.room})` : item.name;
+    b.setAttribute('aria-pressed', item === current()); b.onclick = () => { choose(item); for (const [i, x] of [...box.children].entries()) x.setAttribute('aria-pressed', list[i] === item); show(); };
+    return b;
+  }));
+}
+function toggle(text, checked, change) {
+  const label = document.createElement('label'), input = document.createElement('input'); input.type = 'checkbox'; input.checked = checked;
+  input.onchange = () => { change(input.checked); apply(); }; label.append(input, text); return label;
+}
+function apply() {
+  for (const g of $('picture').querySelectorAll('[data-object]')) g.style.display = hidden.has(g.dataset.object) ? 'none' : '';
+  for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
+}
+async function show() {
+  const mine = ++turn, url = `images/${scene.key}-${light.key}.svg`;
+  history.replaceState(null, '', `?scene=${scene.key}&light=${light.key}`);
+  try {
+    const answer = await fetch(url); if (!answer.ok) throw Error(answer.status); const svg = await answer.text(); if (mine !== turn) return;
+    $('picture').innerHTML = svg; $('picture').setAttribute('aria-label', `${scene.name}, ${light.name.toLowerCase()}`); $('status').textContent = '';
+  } catch { if (mine === turn) $('status').textContent = 'L’immagine non si è caricata. Ricarica la pagina per riprovare.'; return; }
+  const ids = name => [...new Set([...$('picture').querySelectorAll(`[data-${name}]`)].map(g => g.dataset[name]))];
+  $('layers').replaceChildren(
+    ...ids('object').map(id => toggle(OBJECTS[id], !hidden.has(id), on => on ? hidden.delete(id) : hidden.add(id))),
+    ...ids('gate').map(id => toggle(GATES[id], open.has(id), on => on ? open.add(id) : open.delete(id))));
+  apply();
+}
+buttons($('scenes'), scenes, () => scene, x => { scene = x; }); buttons($('lights'), lights, () => light, x => { light = x; }); show();
+</script>
+</body>
+</html>

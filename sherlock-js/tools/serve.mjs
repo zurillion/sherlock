@@ -8,8 +8,8 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const server=createServer(async(req,res)=>{
  try{
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end('Static files only');return;}
-  const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname),path=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
-  if(!path.startsWith(root+sep)||!['/index.html','/style.css','/spectrum.html'].includes(pathname)&&!['src','data','images','original'].some(p=>path.startsWith(resolve(root,p)+sep))&&pathname!=='/'){res.writeHead(404);res.end('Not found');return;}
+  const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname),path=resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));
+  if(!path.startsWith(root+sep)||!['/index.html','/style.css','/spectrum.html'].includes(pathname)&&!['src','data','images','original','illustrated'].some(p=>path.startsWith(resolve(root,p)+sep))&&pathname!=='/'){res.writeHead(404);res.end('Not found');return;}
   if(!(await stat(path)).isFile())throw Error('Not a file');const body=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream','Content-Length':body.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404);res.end('Not found');}
 });
