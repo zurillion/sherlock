@@ -9,4 +9,8 @@
 .plate svg { position: absolute; inset: 0; }
 .plate div { position: relative; max-width: 80%; padding: .5em 1.6em .6em; text-align: center; color: #17100d; background: #efe3c0; border: 3px solid #17100d; outline: 8px solid #efe3c0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(18px, 3.8cqw, 40px); line-height: 1.2; }
 .plate small { display: block; margin-top: .4em; font-size: 16px; font-style: italic; font-weight: 400; letter-spacing: 0; }
-@media (prefers-reduced-motion: reduce) { .scene { animation: none; } }
+/* A train comes in out of its steam, and goes back into it (picture.mjs says when). */
+.scene [data-train] { animation: train-comes .7s ease-out; }
+@keyframes train-comes { from { opacity: 0; } }
+@keyframes train-leaves { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scene { animation: none; } .scene [data-train] { animation: none !important; } }

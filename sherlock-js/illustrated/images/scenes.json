@@ -39,6 +39,36 @@
    "key": "hansom-cab",
    "room": 1,
    "name": "Hansom cab"
+  },
+  {
+   "key": "kings-cross-road",
+   "room": 18,
+   "name": "King’s Cross Road"
+  },
+  {
+   "key": "kings-cross-station",
+   "room": 19,
+   "name": "King’s Cross Station"
+  },
+  {
+   "key": "kings-cross-platform-one",
+   "room": 20,
+   "name": "Platform one"
+  },
+  {
+   "key": "kings-cross-platform-two",
+   "room": 21,
+   "name": "Platform two"
+  },
+  {
+   "key": "kings-cross-platform-three",
+   "room": 22,
+   "name": "Platform three"
+  },
+  {
+   "key": "kings-cross-platform-four",
+   "room": 23,
+   "name": "Platform four"
   }
  ]
 }

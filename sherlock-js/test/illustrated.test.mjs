@@ -6,7 +6,7 @@ import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
 const image = (scene, light) => readFile(new URL(`../illustrated/images/${scene.key}-${light.key}.svg`, import.meta.url), 'utf8');
 const marks = (svg, name) => [...new Set([...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map(m => +m[1]))].sort((a, b) => a - b);
 // Things and doors of the game that each picture must keep apart from its background.
-const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101], gate: [] }, 7: { object: [], gate: [21] }, 6: { object: [], gate: [] }, 5: { object: [], gate: [19] }, 1: { object: [], gate: [] } };
+const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101], gate: [] }, 7: { object: [], gate: [21] }, 6: { object: [], gate: [] }, 5: { object: [], gate: [19] }, 1: { object: [], gate: [] }, ...Object.fromEntries([18, 19, 20, 21, 22, 23].map(room => [room, { object: [], gate: [] }])) };
 
 for (const scene of SCENES) test(`${scene.name}: the published pictures are the ones the drawing makes`, async () => {
   for (const light of LIGHTS) {
@@ -36,9 +36,16 @@ test('Every scene holds Holmes under each identity and Watson, hidden until the 
 test('Either cab can wait in front or behind, and either driver looks in through the roof', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const svg = await image(scene, light), found = new Set([...svg.matchAll(/<g ([^>]*data-cab=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-cab="(\d+)" data-slot="(\w+)"/).slice(1).join('/'); }));
-    assert.deepEqual([...found].sort(), { 5: ['30/back', '30/front', '33/back', '33/front'], 1: ['30/inside', '33/inside'] }[scene.room] ?? [], scene.key);
-    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, { 5: ['31', '31', '34', '34'], 1: ['31', '34'] }[scene.room] ?? []);
+    assert.deepEqual([...found].sort(), { 5: ['30/back', '30/front', '33/back', '33/front'], 18: ['30/back', '30/front', '33/back', '33/front'], 1: ['30/inside', '33/inside'] }[scene.room] ?? [], scene.key);
+    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, { 5: ['31', '31', '34', '34'], 18: ['31', '31', '34', '34'], 1: ['31', '34'] }[scene.room] ?? []);
     for (const ride of ['still', 'moving']) assert.equal(svg.includes(`data-ride="${ride}"`), scene.room === 1);
+  }
+});
+
+test('Only the platforms have trains, near and far, and none shows before the game says so', async () => {
+  for (const scene of SCENES) for (const light of LIGHTS) {
+    const found = [...(await image(scene, light)).matchAll(/<g ([^>]*data-train=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-train="(\w+)"/)[1]; });
+    assert.deepEqual([...new Set(found)].sort(), scene.room >= 20 && scene.room <= 23 ? ['far', 'near'] : [], scene.key);
   }
 });
 

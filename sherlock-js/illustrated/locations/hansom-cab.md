@@ -50,7 +50,8 @@ Paraocchi, collare, sellino, redini lunghe fino alle mani del cocchiere.
 **In Baker Street.** Le carrozze vengono verso chi guarda, sulla loro sinistra,
 cioè dal lato del 221B. La prima sta accostando, un poco di traverso, sulla parte
 sinistra dell’immagine; la seconda aspetta dietro, vicino al cordolo, più piccola.
-Se la prima riparte, la seconda resta dov’è. Nelle altre strade, che non hanno
+Se la prima riparte, la seconda resta dov’è. **In King’s Cross Road** è lo stesso,
+con la prima in primo piano e la seconda davanti alla stazione. Nelle altre strade, che non hanno
 ancora un’immagine, i cab si vedono solo da dentro.
 
 ## 1. Dentro il cab

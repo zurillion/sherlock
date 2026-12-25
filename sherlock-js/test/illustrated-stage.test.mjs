@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { parkCabs, stageOf, lightOf, tidy } from '../illustrated/stage.mjs';
+import { holdTrains, LEAVE, parkCabs, STAY, stageOf, lightOf, tidy } from '../illustrated/stage.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const data = await read('../data/game.json'), { scenes } = await read('../illustrated/images/scenes.json');
@@ -82,6 +82,32 @@ test('A cab keeps its place when the other one leaves', () => {
   assert.deepEqual(parkCabs([]), {}); assert.deepEqual(parkCabs([33]), { front: 33 }); assert.deepEqual(parkCabs([30, 33]), { front: 30, back: 33 });
   assert.deepEqual(parkCabs([30, 33], { front: 33 }), { front: 33, back: 30 }, 'the first to come stays in front');
   assert.deepEqual(parkCabs([33], { front: 30, back: 33 }), { back: 33 }); assert.deepEqual(parkCabs([30, 33], { back: 33 }), { front: 30, back: 33 });
+});
+
+test('A train is in the picture while it stands at the platform, seen from either side of the rails', () => {
+  const { session, stage, play } = game(), none = { near: false, far: false };
+  assert.deepEqual(stage().trains, none); session.game.teleport(20); assert.equal(stage().key, 'kings-cross-platform-one'); assert.deepEqual(stage().trains, none);
+  while (!stage().trains.near) play('WAIT'); assert.equal(stage().minute % 10, 5); assert.deepEqual(stage().trains, { near: true, far: false });
+  session.game.teleport(21); assert.deepEqual(stage().trains, { near: false, far: true }); assert.equal(stage().key, 'kings-cross-platform-two');
+  session.game.teleport(19); assert.deepEqual(stage().trains, none);
+  // Whoever gets in leaves the platform, and the train leaves with him.
+  session.game.teleport(20); while (!stage().trains.near) play('WAIT'); const aboard = play('GET INTO TRAIN'); assert.deepEqual(aboard.trains.near, true); assert.deepEqual(aboard.cast, []); while (stage().key) play('WAIT'); assert.deepEqual(stage().trains, none);
+});
+
+test('A train that comes and goes within one WAIT stays in the picture long enough to be seen', () => {
+  const here = { near: true, far: false }, none = { near: false, far: false }; assert.deepEqual(holdTrains(none, {}, 1000), {});
+  const come = holdTrains(here, {}, 1000); assert.deepEqual(come, { near: { since: 1000 } }); assert.deepEqual(holdTrains(here, come, 9000), come);
+  const gone = holdTrains(none, come, 1200); assert.equal(gone.near.until, 1000 + STAY); assert.deepEqual(holdTrains(none, gone, 1300), gone); assert.deepEqual(holdTrains(none, gone, 1000 + STAY), {});
+  assert.equal(holdTrains(none, come, 60000).near.until, 60000 + LEAVE, 'whoever stood there a while only needs the time to leave');
+  assert.deepEqual(holdTrains(here, gone, 2000), { near: { since: 2000 } }, 'the next one is another train');
+});
+
+test('The Leatherhead train comes in at platform four and goes out from platform three, as the board in the hall says', async () => {
+  const { session, play } = game(), seen = { near: [], far: [] }, clock = () => { const { hour, minute, period } = session.request('state').clock; return `${hour % 12 + (period === 'pm' ? 12 : 0)}.${String(minute).padStart(2, '0')}`; };
+  let before = { near: false, far: false }; session.game.teleport(22);
+  for (let i = 0; i < 48; i++) { const { trains } = play('WAIT'); assert(!(trains.near && trains.far), 'it is one train, shunted'); for (const at of ['near', 'far']) if (trains[at] !== before[at]) seen[at].push(clock()); before = trains; }
+  assert.deepEqual(seen.far.filter((_, i) => i % 2 === 0), ['9.00', '10.30', '12.00']); assert.deepEqual(seen.near.filter((_, i) => i % 2), ['9.25', '10.55']);
+  const hall = await readFile(new URL('../illustrated/images/kings-cross-station-morning.svg', import.meta.url), 'utf8'), [out, into] = hall.split('Arrivals, platform 4'); for (const time of ['9.25', '10.55']) assert(out.includes(`>${time}<`)); for (const time of ['9.00', '10.30', '12.00']) assert(into.includes(`>${time}<`));
 });
 
 test('A place without a picture still has its name', () => {

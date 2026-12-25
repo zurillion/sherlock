@@ -34,14 +34,20 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
   una poltrona, o uno in braccio all’altro se la dividono. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
-- **Cab**: i due hansom del gioco, ciascuno col suo cabbie. In Baker Street il primo
+- **Treni**: ai quattro binari di King’s Cross si vedono finché prendono passeggeri,
+  a questo binario e a quello di fronte. Un WAIT passa i suoi minuti in un attimo:
+  un treno che arriva e riparte in uno solo resta comunque in vista tre secondi, poi
+  si dissolve. Può quindi essere già partito, come dice il testo. Con TURBO, che salta
+  molti minuti alla volta, può non vedersi. Vedi [King’s Cross](locations/kings-cross.md).
+- **Cab**: i due hansom del gioco, ciascuno col suo cabbie. In Baker Street e in King’s
+  Cross Road il primo
   che arriva sta davanti, il secondo dietro; se uno riparte l’altro resta dov’è.
   Appena Holmes sale si vede l’interno, in qualunque strada: fermo, o in viaggio
   nella stanza 1. Vedi [L’hansom cab](locations/hansom-cab.md).
 
 Gli altri personaggi, gli oggetti senza un livello e ciò che Holmes ha in mano
 compaiono solo nel testo. Lo stesso vale per chi è dentro un cab che Holmes vede da
-fuori, e per il cab della polizia.
+fuori, per il cab della polizia e per l’interno dei treni, non ancora disegnato.
 
 I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
 ricaricamento è in comune fra motore JavaScript e versione illustrata della
@@ -90,6 +96,8 @@ a tratto nero sopra colori piatti e pieni.
 - **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
   `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
   finestrini è `data-ride`: `still` o `moving`.
+- **I treni sono livelli** (`data-train`: `near`, `far`), con la luce dei loro fanali e
+  dei finestrini.
 - **Quello che è dipinto nello sfondo non è un oggetto del gioco**: se non si
   può prendere né nominare, può stare nello sfondo; se si può, è un livello.
 - **Una luce, una mappa.** Il disegno è lo stesso a ogni ora: cambiano la mappa

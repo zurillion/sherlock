@@ -1,7 +1,7 @@
 # I personaggi: descrizioni
 
 Per ora Holmes, nelle sue tre identità, e Watson, nei cinque luoghi di Baker
-Street e dentro il cab. I due cabbie sono descritti con [la loro
+Street, nei sei di King’s Cross e dentro il cab. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
 ## Che cosa dice il gioco

@@ -47,7 +47,7 @@ export function street(light) {
   return s.svg('Baker Street, outside number 221B');
 }
 
-function clouds(s, r) { const f = s.soft(14); for (let i = 0; i < 9; i++) s.raw(`<ellipse cx="${Math.round(r.range(0, 900))}" cy="${Math.round(r.range(20, 300))}" rx="${Math.round(r.range(120, 300))}" ry="${Math.round(r.range(8, 26))}" fill="${r.pick(['#fff0c8', '#8f979a', '#f3dda4'])}" opacity=".45" filter="${f}"/>`); }
+export function clouds(s, r) { const f = s.soft(14); for (let i = 0; i < 9; i++) s.raw(`<ellipse cx="${Math.round(r.range(0, 900))}" cy="${Math.round(r.range(20, 300))}" rx="${Math.round(r.range(120, 300))}" ry="${Math.round(r.range(8, 26))}" fill="${r.pick(['#fff0c8', '#8f979a', '#f3dda4'])}" opacity=".45" filter="${f}"/>`); }
 
 function skyline(s, night, fog) {
   const c = night ? '#4e64b2' : '#d3c08f', c2 = night ? '#3b509e' : '#bda877';
@@ -145,7 +145,7 @@ function railings(s, x, i, near, mid, own) {
   if (near) for (const a of [gap[0], gap[1]]) s.turned([[.05, 0], [.06, .05], [.035, .1], [.035, h - .05], [.06, h], [.03, h + .05], [.055, h + .12], [0, h + .24]], [x + a, AREA, .14], '#2a2628', { shine: .2 });
 }
 
-function lamp(s, [x, y], night, veil, fog, glows) {
+export function lamp(s, [x, y], night, veil, fog, glows) {
   const at = [x, y, .14], k = s.scale(at), H = 3.27; const draw = () => {
     s.turned([[.17, 0], [.17, .1], [.13, .14], [.12, .6], [.14, .66], [.08, .74], [.065, .9], [.055, 2.3], [.08, 2.34], [.05, 2.42], [.045, 2.86], [.09, 2.92], [.05, 3], [.1, 3.1]], at, GREEN, { shine: .3 });
     const [px, py] = s.project([x, y, .14 + H]), q = (a, b) => [px + a * k, py - b * k]; s.line2([q(-.42, -.72), q(.42, -.72)], { sw: Math.max(2, .06 * k) }).line2([q(-.42, -.72), q(.42, -.72)], { sw: Math.max(1, .04 * k), stroke: GREEN }); for (const m of [-.42, .42]) s.poly2(ring(...q(m, -.72), .04 * k, .04 * k, 10), { fill: GREEN, stroke: INK });
@@ -167,7 +167,7 @@ function holmes(s, night) {
   balcony(s, s.plane([EAST - HOUSE, 0, 0]), true, true); return out;
 }
 
-function reflections(s, glows, r, more = 1) {
+export function reflections(s, glows, r, more = 1) {
   s.group({ style: 'mix-blend-mode:screen' }, () => { for (const g of glows) { if (g.k < 12) continue; const [x, y] = g.foot, n = Math.min(16, 5 + g.k / 8); for (let i = 0; i < n; i++) { const w = g.k * r.range(.1, .5), yy = y + 8 + i * (680 - y) / n * .9; if (yy > 715) continue; s.path(`M${Math.round(x - w + r.range(-4, 4))} ${Math.round(yy)}h${Math.round(2 * w)}`, { stroke: '#ffcf80', sw: r.range(1.5, 4).toFixed(1), cap: 'round', op: Math.min(1, more * (.5 * (1 - i / n) + .06)).toFixed(2) }); } } });
 }
 

@@ -1,6 +1,6 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
-import { parkCabs, stageOf } from './stage.mjs';
+import { holdTrains, LEAVE, parkCabs, stageOf } from './stage.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
@@ -37,15 +37,25 @@ export function showCabs(root, at, moving = false) {
   for (const g of root.querySelectorAll('[data-ride]')) g.setAttribute('display', (g.dataset.ride === 'moving') === moving ? 'inline' : 'none');
 }
 
+/** Shows the trains that stand at the platform, `near`, and at the one across, `far`. */
+export function showTrains(root, trains) {
+  for (const g of root.querySelectorAll('[data-train]')) g.setAttribute('display', trains[g.dataset.train] ? 'inline' : 'none');
+}
+
 /** `box` is an element of class "picture"; the result draws a state of the game in it. */
 export function createPicture(box, scenes) {
-  let shown = '', turn = 0, now, parked = {}, street = null;
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later;
   function dress() {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }, stage.moving);
+    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }, stage.moving); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
+  }
+  function dressTrains(root, trains) {
+    const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);
+    for (const g of root.querySelectorAll('[data-train]')) { const until = held[g.dataset.train]?.until; g.style.animation = until ? `train-leaves ${LEAVE}ms ${until - time - LEAVE}ms ease-in both` : ''; }
+    const next = Math.min(...Object.values(held).map(t => t.until ?? Infinity)); if (next < Infinity) later = setTimeout(dress, next - time);
   }
   return async function draw(state, entities) {
     now = { state, entities };
@@ -61,7 +71,7 @@ export function createPicture(box, scenes) {
     } else layer = plate(stage, 'Immagine non ancora disegnata');
     if (mine !== turn) return;
     // The state may have moved on while the file was loading: dress it as it is now.
-    const old = [...box.querySelectorAll('.scene')]; box.append(layer); dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
+    const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
     // What may come next: the places beyond the exits, and the inside of a cab that waits.
     for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
   };
