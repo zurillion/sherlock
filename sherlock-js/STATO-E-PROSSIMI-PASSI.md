@@ -40,7 +40,9 @@ Vincoli già chiari:
 e di notte, con una [galleria](illustrated/gallery.html). Metodo, stile e regole
 delle immagini sono in [`illustrated/`](illustrated/README.md).
 
-**Fatto: la pagina giocabile.** [`illustrated/index.html`](illustrated/index.html)
+**Fatto: la versione illustrata nella pagina generale.** È una voce del menu
+Motore: immagine e testo a sinistra, mappa a destra, stessa partita del motore
+JavaScript. **E a schermo intero:** [`illustrated/index.html`](illustrated/index.html)
 ha l’immagine sopra e il testo sotto, con il comando scritto in coda. Si gioca la
 partita intera; i luoghi non ancora disegnati mostrano un cartello col nome.
 

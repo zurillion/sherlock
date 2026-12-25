@@ -6,7 +6,7 @@ le regole ricostruite; il gioco originale, in un emulatore, serve da riferimento
 e si può giocare accanto alla ricostruzione.
 
 - [Gioca](https://zurillion.github.io/sherlock/)
-- [Gioca la versione illustrata, in costruzione](https://zurillion.github.io/sherlock/illustrated/)
+- [Gioca la versione illustrata, in costruzione](https://zurillion.github.io/sherlock/?engine=illustrated)
 - [Esplora la mappa della memoria](https://zurillion.github.io/sherlock/src/memory.html)
 - [Stato e cose da fare](sherlock-js/STATO-E-PROSSIMI-PASSI.md)
 - [Guida per chi riprende il lavoro](HANDOFF.md)

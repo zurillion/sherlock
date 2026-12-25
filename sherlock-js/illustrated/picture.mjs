@@ -1,0 +1,49 @@
+// The picture of the place, for whichever page holds it. It fetches the scene,
+// fades it in and dresses it with the things, doors and clocks of the moment.
+import { stageOf } from './stage.mjs';
+
+const HERE = import.meta.url;
+export async function loadScenes() {
+  const r = await fetch(new URL('./images/scenes.json', HERE)); if (!r.ok) throw Error(`scenes.json: ${r.status}`); return (await r.json()).scenes;
+}
+
+const files = new Map();
+function picture(key, light) {
+  const name = `${key}-${light}`;
+  if (!files.has(name)) files.set(name, fetch(new URL(`./images/${name}.svg`, HERE)).then(r => { if (!r.ok) throw Error(r.status); return r.text(); })
+    // Two pictures share the page while one fades into the other: keep their gradients apart.
+    .then(svg => svg.replace(/\bid="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`))
+    .catch(error => { files.delete(name); throw error; }));
+  return files.get(name);
+}
+function plate({ name, light }, note) {
+  const box = document.createElement('div'); box.className = `scene plate ${light}`;
+  box.innerHTML = '<svg aria-hidden="true"><defs><pattern id="waves" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13Q12-5 24 13T48 13" fill="none" stroke="#2b1610" stroke-width="4" opacity=".55"/></pattern></defs><rect width="100%" height="100%" fill="url(#waves)"/></svg><div></div>';
+  box.lastChild.append(name[0].toUpperCase() + name.slice(1)); const small = document.createElement('small'); small.textContent = note; box.lastChild.append(small); return box;
+}
+
+/** `box` is an element of class "picture"; the result draws a state of the game in it. */
+export function createPicture(box, scenes) {
+  let shown = '', turn = 0, now;
+  function dress() {
+    const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
+    for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
+    for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
+    for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
+  }
+  return async function draw(state, entities) {
+    now = { state, entities };
+    const stage = stageOf(state, entities, scenes), want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
+    box.setAttribute('aria-label', stage.name);
+    if (want === shown) { dress(); return; }
+    const mine = ++turn; shown = want; let layer;
+    if (stage.key) {
+      try { const svg = await picture(stage.key, stage.light); layer = document.createElement('div'); layer.className = 'scene'; layer.innerHTML = svg; }
+      catch { layer = plate(stage, 'L’immagine non si è caricata.'); if (mine === turn) shown = ''; }
+    } else layer = plate(stage, 'Immagine non ancora disegnata');
+    if (mine !== turn) return;
+    // The state may have moved on while the file was loading: dress it as it is now.
+    const old = [...box.querySelectorAll('.scene')]; box.append(layer); dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
+    for (const e of state.exits) { const next = scenes.find(s => s.room === e.target); if (next) picture(next.key, stage.light).catch(() => {}); }
+  };
+}

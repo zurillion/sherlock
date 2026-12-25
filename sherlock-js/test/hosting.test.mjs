@@ -25,6 +25,13 @@ test('The faithful Spectrum is a page of its own',()=>{
  const page=selector('https://zurillion.github.io/sherlock/?engine=original');assert.equal(page.change('spectrum'),'spectrum');
  assert.deepEqual(page.navigations,['https://zurillion.github.io/sherlock/spectrum.html']);
 });
+test('The illustrated version is an entry of the same menu, on the same page',()=>{
+ const page=selector('https://zurillion.github.io/sherlock/');assert.equal(page.change('illustrated'),'illustrated');
+ assert.deepEqual(page.navigations,['https://zurillion.github.io/sherlock/?engine=illustrated']);
+ const back=selector('https://zurillion.github.io/sherlock/?engine=illustrated');assert.equal(back.picker.value,'illustrated');assert.match(back.hint.textContent,/la partita è la stessa/);
+ back.change('javascript');assert.deepEqual(back.navigations,['https://zurillion.github.io/sherlock/']);
+ assert(html.includes('illustrated:"./illustrated/page.mjs"'));
+});
 test('A cancelled switch preserves the selected engine without navigation',()=>{
  const page=selector('http://localhost:8768/',{cancel:true});assert.equal(page.change('original'),'javascript');assert.deepEqual(page.navigations,[]);
 });

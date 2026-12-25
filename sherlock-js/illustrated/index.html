@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sherlock illustrato</title>
+<link rel="stylesheet" href="./picture.css">
 <style>
   :root { --cream: #efe3c0; --ink: #17100d; --night: #1c110d; --brass: #d9a441; }
   * { box-sizing: border-box; }
@@ -11,16 +12,6 @@
   body { background: var(--night); color: var(--ink); font: 20px/1.45 Georgia, 'Times New Roman', serif; }
   #game { height: 100dvh; width: min(100vw, 122dvh); margin: 0 auto; display: flex; flex-direction: column; background: var(--cream); }
   #frame { flex: none; padding: 10px 10px 0; }
-  #picture { box-sizing: content-box; position: relative; aspect-ratio: 1600 / 720; overflow: hidden; background: var(--ink); border: 3px solid var(--ink); }
-  #picture > * { position: absolute; inset: 0; }
-  #picture svg { display: block; width: 100%; height: 100%; }
-  .scene { animation: appear .45s ease-out; }
-  @keyframes appear { from { opacity: 0; } }
-  .plate { display: grid; place-items: center; background: #8a5630; }
-  .plate svg { position: absolute; inset: 0; }
-  .plate div { position: relative; max-width: 80%; padding: .5em 1.6em .6em; text-align: center; background: var(--cream); border: 3px solid var(--ink); outline: 8px solid var(--cream); font-size: clamp(18px, 3.4vw, 40px); line-height: 1.2; }
-  .plate small { display: block; margin-top: .4em; font-size: 16px; font-style: italic; }
-  .plate.night { background: #3a2740; }
   #bar { flex: none; display: flex; align-items: center; gap: 6px 14px; margin: 0 10px; padding: 0 12px 2px; background: var(--ink); color: var(--cream); font-size: 17px; }
   #place { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #place::first-letter { text-transform: uppercase; }
@@ -40,12 +31,11 @@
   #more { position: sticky; bottom: -8px; float: right; font: inherit; font-size: 16px; min-height: 34px; padding: 2px 14px; background: var(--ink); color: var(--cream); border: 0; cursor: pointer; }
   [hidden] { display: none !important; }
   @media (max-width: 640px) { body { font-size: 18px; } #frame { padding: 6px 6px 0; } #bar { flex-wrap: wrap; margin: 0 6px; padding: 4px 8px; } #place { flex-basis: 50%; } #text { padding: 10px 14px; } }
-  @media (prefers-reduced-motion: reduce) { .scene { animation: none; } }
 </style>
 </head>
 <body>
 <main id="game">
-  <div id="frame"><div id="picture" role="img" aria-label="Caricamento"></div></div>
+  <div id="frame"><div id="picture" class="picture" role="img" aria-label="Caricamento"></div></div>
   <div id="bar">
     <span id="place"></span><span id="clock" role="timer" aria-label="Ora del gioco"></span>
     <button type="button" id="save" disabled>Salva</button><button type="button" id="load" disabled>Carica</button><button type="button" id="restart" disabled>Ricomincia</button>

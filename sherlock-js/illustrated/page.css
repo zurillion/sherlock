@@ -1,0 +1,45 @@
+/* The left panel of the general page when it holds the illustrated version. */
+.illustrated .compatibility-tools, .illustrated .pictures-switch, .illustrated .divider, .illustrated #command-hint { display: none; }
+.illustrated header { padding-block: 7px; }
+.illustrated .session-tools { padding-top: 7px; gap: 7px 12px; }
+.illustrated .engine-tools { flex-wrap: nowrap; padding-bottom: 7px; }
+.illustrated .engine-tools label { flex: none; }
+.illustrated .engine-tools #engine-hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.illustrated #seed-hint { display: none; }
+.illustrated #session-notice { flex: 1; }
+.illustrated main { padding-block: 12px 24px; grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr); max-width: 1900px; }
+.illustrated .game { max-height: none; align-self: start; background: #efe3c0; color: #17100d; }
+.illustrated .engine-contract { margin: 0 auto 20px; }
+.illustrated .game .panel-title { padding-block: 9px; }
+.illustrated .game .panel-title > span { margin-right: auto; }
+.illustrated .game .panel-title #reset { margin-left: 10px; }
+.illustrated .picture { margin: 10px 10px 0; }
+.illustrated .location-heading { margin: 0 10px; padding: 6px 14px; gap: 10px; background: #17100d; color: #efe3c0; }
+.illustrated .location-heading > span { font-size: 17px; color: #d9a441; border-color: #6b5744; padding-right: 10px; }
+.illustrated .location-heading > div:first-of-type { flex: 1; min-width: 0; }
+.illustrated #room-name { margin: 0; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.illustrated #room-name::first-letter { text-transform: uppercase; }
+.illustrated .location-heading .clock { display: block; font: 17px Georgia, 'Times New Roman', serif; font-variant-numeric: tabular-nums; }
+.illustrated .location-heading .clock .lamp, .illustrated .location-heading .clock small { display: none; }
+#stage-text { position: relative; height: 300px; overflow-y: auto; padding: 12px 24px 16px; font: 18px/1.5 Georgia, 'Times New Roman', serif; overflow-wrap: anywhere; }
+#stage-text #transcript { height: auto; min-height: 0; overflow: visible; padding: 0; }
+#stage-text .entry { margin: 0 0 .6em; font: inherit; color: inherit; }
+#stage-text .entry.command, #stage-text .entry.question { margin-top: .9em; padding: 0; border: 0; color: #8a2a1c; }
+#stage-text .entry.command::before { content: 'What now? '; color: inherit; }
+#stage-text .entry.system { font-size: 16px; font-style: italic; }
+/* A question still waiting is the prompt of its answer, not a line of its own. */
+#stage-text .entry.question:last-child:not(:has(span)) { display: none; }
+#stage-text form { padding: 0; margin-top: .9em; }
+#stage-text form:has(#command:disabled) { visibility: hidden; }
+#stage-text form > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#stage-text .input-row { gap: .45em; align-items: baseline; padding: 0; border: 0; color: #8a2a1c; }
+#stage-text .input-row > #command-prompt { flex: none; max-width: 60%; font: inherit; color: inherit; white-space: normal; }
+#stage-text #command-prompt:not(.question) { font-size: 0; }
+#stage-text #command-prompt:not(.question)::before { content: 'What now?'; font-size: 18px; }
+#stage-text #command { padding: 0; font: inherit; color: inherit; caret-color: #8a2a1c; }
+#stage-text #command::placeholder { color: transparent; }
+#stage-text #submit { display: none; }
+#stage-more { position: sticky; bottom: -8px; float: right; min-height: 34px; padding: 2px 14px; font: 16px Georgia, 'Times New Roman', serif; color: #efe3c0; background: #17100d; border: 0; }
+#stage-more[hidden] { display: none; }
+@media (max-width: 1000px) { .illustrated .engine-tools { flex-wrap: wrap; } .illustrated .engine-tools #engine-hint { white-space: normal; } .illustrated main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { #stage-text { padding: 10px 14px; } .illustrated .picture { margin: 6px 6px 0; } .illustrated .location-heading { margin: 0 6px; padding: 6px 10px; } }

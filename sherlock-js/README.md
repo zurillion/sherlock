@@ -37,7 +37,10 @@ Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
 
 ## La versione illustrata
 
-La stessa partita con l’immagine della locazione sopra e il testo sotto:
+Nel menu **Motore** scegli **Nuovo · JavaScript illustrato**: a sinistra
+l’immagine della locazione con il testo sotto, a destra la stessa mappa. È la
+stessa partita del motore JavaScript autonomo, e passando dall’una all’altro si
+continua da dove si era. A schermo intero, senza mappa e con una partita sua:
 <http://127.0.0.1:8768/illustrated/>. Per ora sono disegnati i cinque luoghi di
 Baker Street; gli altri mostrano un cartello col nome. Come funziona e come si
 disegnano le immagini: [illustrated/README.md](illustrated/README.md).

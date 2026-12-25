@@ -11,6 +11,9 @@ const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)thr
 // never share or convert a game; this bundle itself holds no CPU or binary.
 const EXTERNAL=globalThis.sherlockEngine??null,ORIGINAL=Boolean(EXTERNAL),originalStatus=EXTERNAL?.status??null;
 const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1,random_model:'substitute'});
+// A page may also hand over a stage: something that shows the place in its own
+// way beside the text. It only reads the state; the game is the same.
+const STAGE=globalThis.sherlockStage??null,stageText=text=>STAGE?STAGE.text(text):text;
 const ENGINE_NAME=ORIGINAL?'originale Z80':'JavaScript';
 const gameHistory=()=>ORIGINAL?session.history:session.game.history;
 if(ORIGINAL){
@@ -38,7 +41,7 @@ window.addEventListener('sherlock:engine-change',event=>{
  try{checkpointTab();}catch(error){event.preventDefault();notice('Non posso conservare la partita in questa scheda: '+error.message);}
 });
 window.addEventListener('pagehide',()=>{try{checkpointTab();}catch{}});
-function displayCompatibility(enabled){$('compatibility').checked=enabled;document.body.classList.toggle('compatibility-mode',enabled);$('spectrum-panel').hidden=!enabled;spectrum.setActive(enabled);$('compat-picture-mode').disabled=!enabled;$('compat-scale').disabled=!enabled;savePreference('sherlock-compatibility',enabled);}
+function displayCompatibility(enabled){if(STAGE)enabled=false;$('compatibility').checked=enabled;document.body.classList.toggle('compatibility-mode',enabled);$('spectrum-panel').hidden=!enabled;spectrum.setActive(enabled);$('compat-picture-mode').disabled=!enabled;$('compat-scale').disabled=!enabled;if(!STAGE)savePreference('sherlock-compatibility',enabled);}
 $('compat-picture-mode').value=preference('sherlock-compat-picture-mode','svg');spectrum.pictureMode=$('compat-picture-mode').value;
 $('compat-scale').value=preference('sherlock-compat-scale','2');spectrum.setScale($('compat-scale').value);
 displayCompatibility(preference('sherlock-compatibility','false')==='true');
@@ -63,17 +66,17 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefine
 // The question of an incomplete command, while the answer is awaited. As in the
 // original, the answer is typed and shown on the row of the question.
 let question=null;
-function setQuestion(row){question=row;const label=$('command-prompt');label.textContent=row?row.text.trim()+'>':'>';label.classList.toggle('question',Boolean(row));}
+function setQuestion(row){question=row;const label=$('command-prompt');label.textContent=row?(STAGE?stageText(row.text).trim():row.text.trim()+'>'):'>';label.classList.toggle('question',Boolean(row));}
 function append(kind,text,record=true){
  if(!text)return;if(record&&!replayingTranscript)transcriptRows.push({kind,text});
  const entry=$('transcript').lastElementChild;
  if(kind==='command'&&question&&entry?.classList.contains('question')){entry.append(el('span','> '+text));}
- else $('transcript').append(el('div',text,`entry ${kind}`));
+ else $('transcript').append(el('div',kind==='command'?text:stageText(text),`entry ${kind}`));
  if(kind==='command')setQuestion(null);$('transcript').scrollTop=$('transcript').scrollHeight;}
 function appendScene(message){
  if(!replayingTranscript){transcriptRows.push(structuredClone(message));textTranscript.message(message);}
  const url=data.pictures?.[message.image_room];let picture=null;
- if(url){const figure=el('figure',undefined,'scene-picture'),link=el('a'),img=el('img');
+ if(url&&!STAGE){const figure=el('figure',undefined,'scene-picture'),link=el('a'),img=el('img');
   link.href=url;link.target='_blank';link.rel='noopener';img.src=url;img.width=1024;img.height=1408;img.alt=`${String(message.image_room).padStart(3,'0')} · ${rooms.get(message.image_room)?.name_hint||'Locazione'}`;
   img.addEventListener('error',()=>figure.remove());link.append(img);figure.append(link,el('figcaption',img.alt+' · apri SVG'));$('transcript').append(figure);picture=figure;
  }
@@ -93,12 +96,12 @@ $('close-history').onclick=()=>$('command-history').close();
 $('copy-history').onclick=async()=>{renderHistory();const area=$('history-text');try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(area.value);$('history-status').textContent='Cronologia copiata.';}catch{area.focus();area.select();$('history-status').textContent=document.execCommand('copy')?'Cronologia copiata.':'Testo selezionato: premi ⌘C o Ctrl+C per copiarlo.';}};
 
 function setBusy(value){busy=value;if($('engine-select'))$('engine-select').disabled=false;const ended=Boolean(state?.game_over);$('command').disabled=value||ended;$('submit').disabled=value||ended;$('reset').disabled=restarting||persisting||!data;$('seed').disabled=value||persisting;$('start-mode').disabled=persisting;$('native-graphics').disabled=persisting||restarting;$('save-game').disabled=value||!state;$('load-game').disabled=value||!state;$('busy-label').textContent=value?'Analisi del comando…':'In inglese, come nell’originale';$('map').setAttribute('aria-busy',String(value));spectrum.setBusy(value);for(const button of document.querySelectorAll('[data-command]'))button.disabled=value||ended;}
-function setClock(clock){spectrum.setClock(clock.label);$('clock').textContent=clock.label;$('ticks').textContent=`Tick ${clock.tick} · ${state?.visited.length||0} luoghi esplorati`;}
+function setClock(clock){STAGE?.show({...state,clock},session.game.world.entities);spectrum.setClock(clock.label);$('clock').textContent=clock.label;$('ticks').textContent=`Tick ${clock.tick} · ${state?.visited.length||0} luoghi esplorati`;}
 function updateGameStatus(s){
  const text=gameStatus(s);
  $('game-status').textContent=text;$('game-status').hidden=!text;
 }
-function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
+function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):STAGE?engineStatus(s).replace('Partite separate.','Stessa partita del JavaScript autonomo, con le immagini.'):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
  for(const [id,node] of nodes){node.classList.toggle('current',id===s.room);node.classList.toggle('visited',s.visited.includes(id));node.setAttribute('aria-pressed',String(id===s.room));}
  for(const [edge,node] of edgeEls)node.classList.toggle('near',edge.source===s.room||edge.reverse?.source===s.room);
  updateCharacters(s);updateTrains(s);

@@ -1,0 +1,12 @@
+/* The picture of the place: shared by the full-screen page and the general one. */
+.picture { box-sizing: content-box; position: relative; aspect-ratio: 1600 / 720; overflow: hidden; container-type: inline-size; background: #17100d; border: 3px solid #17100d; }
+.picture > * { position: absolute; inset: 0; }
+.picture svg { display: block; width: 100%; height: 100%; }
+.scene { animation: appear .45s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+.plate { display: grid; place-items: center; background: #8a5630; }
+.plate.night { background: #3a2740; }
+.plate svg { position: absolute; inset: 0; }
+.plate div { position: relative; max-width: 80%; padding: .5em 1.6em .6em; text-align: center; color: #17100d; background: #efe3c0; border: 3px solid #17100d; outline: 8px solid #efe3c0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(18px, 3.8cqw, 40px); line-height: 1.2; }
+.plate small { display: block; margin-top: .4em; font-size: 16px; font-style: italic; font-weight: 400; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) { .scene { animation: none; } }

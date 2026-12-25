@@ -3,50 +3,13 @@
 import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
 import { isQuestion } from '../src/command-window.mjs';
-import { stageOf, tidy } from './stage.mjs';
+import { createPicture, loadScenes } from './picture.mjs';
+import { tidy } from './stage.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
-let session, scenes = [], state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false;
-
-// --- Picture -------------------------------------------------------------
-const files = new Map();
-function picture(key, light) {
-  const name = `${key}-${light}`;
-  if (!files.has(name)) files.set(name, fetch(`images/${name}.svg`).then(r => { if (!r.ok) throw Error(r.status); return r.text(); })
-    // Two pictures share the page while one fades into the other: keep their gradients apart.
-    .then(svg => svg.replace(/\bid="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`))
-    .catch(error => { files.delete(name); throw error; }));
-  return files.get(name);
-}
-function plate({ name, light }, note) {
-  const box = document.createElement('div'); box.className = `scene plate ${light}`;
-  box.innerHTML = '<svg aria-hidden="true"><defs><pattern id="waves" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13Q12-5 24 13T48 13" fill="none" stroke="#2b1610" stroke-width="4" opacity=".55"/></pattern></defs><rect width="100%" height="100%" fill="url(#waves)"/></svg><div></div>';
-  box.lastChild.append(name[0].toUpperCase() + name.slice(1)); const small = document.createElement('small'); small.textContent = note; box.lastChild.append(small); return box;
-}
-let shown = '', turn = 0;
-function dress(stage) {
-  const root = [...$('picture').querySelectorAll('.scene')].at(-1); if (!root) return;
-  for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
-  for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-  for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
-}
-async function draw() {
-  const stage = stageOf(state, session.game.world.entities, scenes), want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
-  $('picture').setAttribute('aria-label', stage.name);
-  if (want === shown) { dress(stage); return; }
-  const mine = ++turn; shown = want; let layer;
-  if (stage.key) {
-    try { const svg = await picture(stage.key, stage.light); layer = document.createElement('div'); layer.className = 'scene'; layer.innerHTML = svg; }
-    catch { layer = plate(stage, 'L’immagine non si è caricata.'); if (mine === turn) shown = ''; }
-  } else layer = plate(stage, 'Immagine non ancora disegnata');
-  if (mine !== turn) return;
-  const old = [...$('picture').querySelectorAll('.scene')]; $('picture').append(layer);
-  // The state may have moved on while the file was loading.
-  dress(stageOf(state, session.game.world.entities, scenes)); setTimeout(() => old.forEach(o => o.remove()), 500);
-  for (const e of state.exits) { const next = scenes.find(s => s.room === e.target); if (next) picture(next.key, stage.light).catch(() => {}); }
-}
+let session, draw, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false;
 
 // --- Text ----------------------------------------------------------------
 function print(kind, text, keep = true) {
@@ -72,7 +35,7 @@ function focus() { if (!$('command').disabled) $('command').focus({ preventScrol
 
 // --- Game ----------------------------------------------------------------
 function update(next) {
-  state = next; $('place').textContent = state.name; $('clock').textContent = state.clock.label; draw();
+  state = next; $('place').textContent = state.name; $('clock').textContent = state.clock.label; draw(state, session.game.world.entities);
 }
 function setBusy(value) {
   busy = value; const ended = Boolean(state?.game_over);
@@ -141,7 +104,7 @@ addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repea
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
-  const [data, list] = await Promise.all([json('../data/game.json'), json('images/scenes.json')]); scenes = list.scenes;
+  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes);
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');

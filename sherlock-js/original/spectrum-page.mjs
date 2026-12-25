@@ -10,7 +10,7 @@ const notice = text => { $('notice').textContent = text; };
 
 $('engine-select').addEventListener('change', () => {
   const engine = $('engine-select').value; if (engine === 'spectrum') return;
-  const target = new URL('./', window.location.href); if (engine === 'original') target.searchParams.set('engine', 'original');
+  const target = new URL('./', window.location.href); if (engine !== 'javascript') target.searchParams.set('engine', engine);
   window.location.assign(target.href);
 });
 window.addEventListener('pageshow', () => { $('engine-select').value = 'spectrum'; });

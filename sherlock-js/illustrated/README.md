@@ -3,13 +3,21 @@
 Schermo diviso: sopra l’immagine della locazione, sotto il testo. Le regole del
 gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 
-- **Giocare**: `npm start`, poi `/illustrated/`.
+- **Giocare con la mappa a fianco**: `npm start`, poi **Nuovo · JavaScript
+  illustrato** nel menu Motore della pagina generale (`/?engine=illustrated`).
+- **Giocare a schermo intero**: `/illustrated/`.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`.
 
 ## Come la pagina sceglie l’immagine
 
-`stage.mjs` legge lo stato del gioco e decide che cosa mostrare; `play.mjs`
-disegna e gestisce il testo. Nessuno dei due cambia le regole.
+`stage.mjs` legge lo stato del gioco e decide che cosa mostrare; `picture.mjs` lo
+disegna. Li usano due pagine, e nessuna cambia le regole:
+
+- `page.mjs` prepara il pannello sinistro della pagina generale e le consegna
+  l’immagine (`globalThis.sherlockStage`); comandi, mappa, salvataggi e partita
+  sono quelli di `src/app.mjs`. Lo schermo «Compatibilità ZX Spectrum» qui non
+  c’è: se era acceso, tornando al motore JavaScript va riacceso;
+- `play.mjs` è la pagina a schermo intero, con il suo testo.
 
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
@@ -22,8 +30,9 @@ disegna e gestisce il testo. Nessuno dei due cambia le regole.
 
 I personaggi, e gli oggetti senza un livello, compaiono solo nel testo.
 
-I file salvati sono gli stessi della pagina principale. La partita che resta
-nella scheda dopo un ricaricamento è invece separata.
+I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
+ricaricamento è in comune fra motore JavaScript e versione illustrata della
+pagina generale; quella a schermo intero ne ha una sua.
 
 ## Come nasce un’immagine
 
