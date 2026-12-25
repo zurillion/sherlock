@@ -121,8 +121,8 @@ function roof(s, night) {
   const hole = box2(a, b, w, h).map(p => c.screen(...p)), [x, y] = s.project([.0, b + h, ROOF]);
   s.clip2(hole, () => {
     for (const id of [30, 33]) { const f = new Figure(`t${id}`), stout = id === 30, coat = stout ? '#6b4a34' : '#5a6250';
-      f.shape([[-40, -2], [-26, 3], [-9, 5], [9, 5], [26, 3], [40, -2], [40, -30], [-40, -30]], coat); f.shape([[-11, 6], [-12, 0], [0, -3], [12, 0], [11, 6], [0, 3]], stout ? '#8c2434' : '#c39a3d'); (stout ? stoutHead : thinHead)(f);
-      s.group({ 'data-cab': id, 'data-slot': 'inside', 'data-driver': LIVERY[id].driver, display: 'none' }, () => s.raw(`<g transform="translate(${(x - 6).toFixed(1)} ${(y - 10).toFixed(1)}) rotate(7) scale(5)">${f.svg()}</g>`)); }
+      f.shape([[-52, -6], [-26, 3], [-9, 5], [9, 5], [26, 3], [52, -6], [52, -30], [-52, -30]], coat); f.shape([[-11, 6], [-12, 0], [0, -3], [12, 0], [11, 6], [0, 3]], stout ? '#8c2434' : '#c39a3d'); (stout ? stoutHead : thinHead)(f);
+      s.group({ 'data-cab': id, 'data-slot': 'inside', 'data-driver': LIVERY[id].driver, display: 'none' }, () => s.raw(`<g transform="translate(${(x - 6).toFixed(1)} ${(y - 7).toFixed(1)}) rotate(7) scale(4)">${f.svg()}</g>`)); }
     s.poly([[a, b + h, ROOF], [a + w, b + h, ROOF], [a + w, b + h, ROOF + .035], [a, b + h, ROOF + .035]], { fill: WOOD, stroke: INK });
   });
   c.rect(a, b, w, h, { stroke: INK, sw: 1.6 });
