@@ -331,6 +331,31 @@ function footing(f, who) {
     if (sock !== LINEN && who !== 'holmes') f.lines([[[2.6, -3.6], [6, -3]], [[4, -5.6], [7.4, -5]], [[5.6, -7.6], [9, -7]]], { sw: .42, stroke: '#8b8f9c' });
   });
 }
+/** The near leg thrown over the other: the thigh goes across, its knee is above the far one, and the shin
+ *  hangs beyond it with the foot in the air. Thigh, knee and shin are one shape. */
+function crossed(f, at, fill) {
+  const h = at(.1, .44, .6), k = at(-.09, -.03, .7), a = at(-.19, -.16, .275);
+  const unit = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }, t = unit(h, k), s = unit(k, a);
+  const T = (c, w, o = 0) => { const p = [h[0] + (k[0] - h[0]) * c, h[1] + (k[1] - h[1]) * c]; return [p[0] - t[1] * w + t[0] * o, p[1] + t[0] * w + t[1] * o]; }; // along the thigh, w upwards
+  const C = (c, w, o = 0) => { const p = [k[0] + (a[0] - k[0]) * c, k[1] + (a[1] - k[1]) * c]; return [p[0] - s[1] * w + s[0] * o, p[1] + s[0] * w + s[1] * o]; }; // along the shin, w to its front
+  // The foot follows the shin, its toe let down a little.
+  f.put({ x: a[0], y: a[1], turn: Math.atan2(s[1], s[0]) * 57.3 + 90 - 32, size: 1.12 }, () => slipper(f, .4, -1, '#7a2430', '#2c2935'));
+  const l = f.shape([T(0, 10), T(.4, 10.4), T(.8, 9.4), T(.97, 8.4), T(1, 5.4, 6.4), C(.07, 9.2), C(.24, 8), C(.55, 7), [...C(1, 6.6), 1], C(1, 0, 1.6), [...C(1, -6.4), 1], C(.7, -7.4), C(.42, -8.8), C(.24, -8.6), T(.62, -10.4), T(.3, -11.6), T(0, -11)], fill);
+  f.shade(l, [T(0, -4), T(.4, -4.6), T(.78, -3.4), C(.12, -.6), C(.4, -1.4), C(1, -1.6), C(1.1, -16), C(.3, -18), T(.5, -22), T(0, -22)], { op: .45, angle: 40 });
+  f.lines([[T(.7, -8.6), T(.84, -5.4), T(.95, -1)], [T(.76, -9.4), T(.92, -7), T(1, -4)], [T(.2, 5.6), T(.36, 1), T(.46, -4.6)], [T(.98, 5.4), C(.04, 5), C(.12, 5.8)], [C(.84, 5.6), C(.88, 0), C(.86, -5.2)]], { sw: .42, op: .8 });
+}
+/** The far skirt of the dressing gown, hanging from the seat behind the legs. */
+function gownFar(f, at) {
+  const s = f.shape([at(-.16, .42, .6), at(-.24, .3, .54), at(-.25, .02, .44), at(-.25, -.01, .26), [...at(-.25, -.01, .1), 1], at(-.15, -.02, .075), [...at(-.04, -.01, .1), 1], at(-.05, 0, .3), at(-.05, .04, .5)], GOWN);
+  f.shade(s, [at(-.1, .3, .6), at(-.17, 0, .45), at(-.18, 0, .04), at(.05, 0, .04), at(.05, .1, .55)], { op: .4, angle: 80 });
+}
+/** The near one: over the hip and the root of the crossed thigh, then down the front of the seat in one fall. */
+function gownNear(f, at) {
+  const [x, y] = at(0, .53, 1.105), hem = [at(.25, -.012, .1), at(.16, -.03, .07), at(.075, -.012, .095)];
+  const s = f.shape([[x - 16, y - 40], [x - 18, y - 50], at(.24, .36, .52), at(.255, .1, .46), at(.255, .0, .36), [...hem[0], 1], hem[1], [...hem[2], 1], at(.085, 0, .3), at(.09, .02, .47), at(.07, .1, .62), at(.02, .22, .72), [x + 5, y - 45], [x, y - 40]], GOWN);
+  f.shade(s, [[x - 30, y - 36], [x - 13, y - 42], at(.17, .3, .62), at(.19, .1, .5), at(.2, 0, .38), at(.215, 0, .03), at(.4, 0, 0), at(.4, .5, .5)], { op: .4, angle: 80 });
+  f.lines([[[x - 5, y - 44], at(.1, .3, .67), at(.13, .1, .55), at(.13, 0, .4), at(.125, -.02, .22)], [at(.17, .06, .46), at(.17, -.01, .3), at(.165, -.025, .1)], [at(.215, 0, .3), at(.21, -.02, .1)]], { sw: .42, op: .8 });
+}
 /** The skirts of a gown or a coat, over the thighs and down on either side of the shins. */
 function coatLap(f, { at, near, far }, fill, { low = .2, pattern } = {}) {
   for (const [k, { knee }] of [[-1, far], [1, near]]) {
@@ -365,21 +390,10 @@ function watsonArms(f, { paper }, options) {
   f.put({ x, y: y + 1 }, () => watsonHead(f));
 }
 
-/** Skirts of a gown or coat: behind the legs, down the front of the seat. */
-function skirts(f, fill, { wide = 0, low = 0, pattern } = {}) {
-  for (const s of [f.shape([[-16, 62], [-25 - wide, 50], [-27 - wide, 26], [-28 - wide, low, 1], [-20 - wide, low - 3], [-8, low, 1], [-4, 40]], fill), f.shape([[14, 62], [26 + wide, 50], [28 + wide, 26], [28 + wide, low + 1, 1], [20 + wide, low - 2], [10, low + 1, 1], [8, 40]], fill)]) { if (pattern) pattern(s); f.hatch(s, { angle: 80, gap: 2, sw: .3, op: .5 }); }
-}
-
 const SEATED = {
   holmes: {
     base(f) {
-      skirts(f, GOWN, { low: -2 }); f.put({ x: -2, y: 112 }, () => TORSO.holmes(f));
-      slipper(f, 15, -8, '#7a2430', '#2c2935'); tube(f, [[12, 40, 9.8], [13.4, 24, 9], [15, -10, 7.8]], CLOTH);
-      // The other leg, thrown over the first.
-      f.put({ x: 33, y: 15, turn: -14 }, () => slipper(f, 0, 0, '#7a2430', '#2c2935')); tube(f, [[18, 47, 9], [25, 33, 8.8], [32, 15, 7.6]], CLOTH);
-      const s = f.shape([[-14, 64], [-22, 54], [-22.6, 44], [-15, 36], [-4, 34], [8, 36], [20, 38], [27, 43], [28, 51], [22, 58], [10, 63]], CLOTH); f.shade(s, [[-26, 46], [-12, 41], [4, 40], [18, 43], [31, 48], [28, 30], [-24, 28]], { angle: 20 });
-      f.line([[-14, 45], [0, 49], [12, 54]], { sw: .45, op: .8 }).line([[16, 52], [22, 50], [26, 46]], { sw: .4, op: .8 });
-      f.shape([[-20, 68], [-26, 54], [-27, 38], [-20, 36], [-16, 46], [-8, 56], [-1, 60], [-4, 64]], GOWN); f.lines([[[-23, 44], [-17, 54], [-9, 60]]], { sw: .4 });
+      const j = joints(f), { at } = j; gownFar(f, at); f.put({ x: -2, y: 112 }, () => TORSO.holmes(f)); leg(f, j.far, CLOTH, footing(f, 'holmes')); crossed(f, at, CLOTH); gownNear(f, at);
       // The pipe, the elbow on the far arm of the chair.
       SLEEVE.holmes(f, [[9.6, 101, 5], [18, 88, 6.4], [25.6, 76, 6.2]]); f.shape([[14, 95, 1], [16.4, 82], [20, 71.6], [25, 66.4], [30.6, 67.6], [32.6, 73], [29.4, 84], [24.6, 97, 1]], GOWN); f.shape([[13.4, 101, 1], [14.8, 91.6, 1], [26.8, 93.4, 1], [24, 103, 1]], QUILT, { sw: .5 }); pipe(f, 3.6, 117); grip(f, 15, 109.4, { wx: 4, wy: -9.6, size: .94, thumb: false }); smoke(f, 16, 119);
       f.put({ x: -2, y: 112 }, () => holmesHead(f));

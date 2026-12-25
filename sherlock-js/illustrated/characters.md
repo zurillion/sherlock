@@ -40,7 +40,9 @@ Blaze*.
 - **In strada**: mantello inverness di tweed bruno chiaro con mantellina, e
   sciarpa cremisi, il colore della mantella nella pubblicità; berretto da cacciatore con
   i paraorecchi legati in cima; guanti e bastone.
-- **Seduto**: schiena appoggiata, gambe accavallate, pipa in mano.
+- **Seduto**: schiena appoggiata, pipa in mano. Gambe accavallate: la coscia vicina passa
+  sopra il ginocchio lontano, lo stinco scende oltre e il piede resta sospeso. La veste si
+  apre sulle gambe e cade ai due lati, davanti al sedile.
 
 ## Il cinese (1)
 
