@@ -65,6 +65,11 @@ HAIL CAB
 GET INTO CAB
 ```
 
+`TURBO` davanti a un’attesa (`TURBO WAIT UNTIL 11:00AM`) la fa scorrere alla
+massima velocità: ore di gioco in una frazione di secondo, con gli stessi eventi
+e gli stessi messaggi. È un’aggiunta di questa versione: la parola viene tolta
+prima di arrivare al gioco, e nel programma originale non esiste.
+
 `OPEN DOOR` chiede quale porta: si risponde con `YOUR` oppure `ALL`. Un percorso
 completo fino alla vittoria è in [PERCORSO-VITTORIA.md](PERCORSO-VITTORIA.md):
 **rivela la soluzione**.

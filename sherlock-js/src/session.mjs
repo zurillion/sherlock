@@ -4,6 +4,7 @@ import {UnsupportedFeature} from './world.mjs';
 import {RandomInputsUnavailable} from './random.mjs';
 import {presentationPackets} from './spectrum.mjs';
 import {seal,verify} from './save.mjs';
+import {splitTurbo,TURBO_SLICE} from './turbo.mjs';
 
 function packets(text,{leading=false,formatted=false}={}){
  const raw=formatted?(text.endsWith('\n')?text.slice(0,-1):text):text.replace(/ +"/g,'"');
@@ -19,9 +20,15 @@ export class ClientSession {
  continueWait(interrupt){
   const job=this.job,g=this.game,wait=g.pendingWait,checkpoint=g.world.dump(),count=wait.messages.length,actionCount=wait.actions.length,paid=wait.paid;
   let result;
-  try{result=g.continueWait({interrupt});}
+  try{
+   result=g.continueWait({interrupt});
+   // TURBO: more minutes on one checkpoint, whose copy costs more than they do.
+   if(job.turbo&&!job.stepwise&&!interrupt)for(const end=performance.now()+TURBO_SLICE;result.running&&performance.now()<end;)result=g.continueWait();
+  }
   catch(error){
    g.world.restore(checkpoint);wait.messages.length=count;wait.actions.length=actionCount;wait.paid=paid;
+   // Take the stretch again minute by minute, to lose only the one that fails.
+   if(job.turbo&&!job.stepwise&&!interrupt&&(error instanceof UnsupportedFeature||error instanceof RandomInputsUnavailable)){job.stepwise=true;return this.continueWait(false);}
    if(!(error instanceof UnsupportedFeature||error instanceof RandomInputsUnavailable))throw error;
    // Preserve already displayed minutes. Do not roll back the whole WAIT or
    // install the future state from a precomputed execution.
@@ -31,7 +38,7 @@ export class ClientSession {
   const batch=result.messages.slice(job.sent);job.sent=result.messages.length;
   const messages=this.messages(batch,{buffer:job.buffer});if(job.first&&(result.running||g.analysis?.outcome!=='not_translated')){let first=messages.find(m=>m.kind!=='system');if(!first){first={kind:'narrative',text:'',screen_events:[]};messages.unshift(first);}first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];job.first=false;}
   if(!result.running){this.job=null;return {running:false,state:this.state(),messages};}
-  return {running:true,job:job.id,state:this.state(),clock:g.world.clock(),messages,can_interrupt:true};
+  return {running:true,job:job.id,state:this.state(),clock:g.world.clock(),messages,can_interrupt:true,...(job.turbo?{turbo:true}:{})};
  }
  publicData(){return {rooms:this.data.rooms.map(r=>({...r,name_hint:r.name})),edges:this.data.rooms.flatMap(r=>r.exits),pictures:this.data.pictures,cab_stops:this.data.cab.streets};}
  frameState(frame){
@@ -69,16 +76,17 @@ export class ClientSession {
   if(operation==='load'){if(this.job)throw Error('Completa il comando prima di caricare.');return verify(body.save).then(document=>{const loaded=Game.load(this.data,document);this.game=loaded;return {state:this.state(),presentation:document.presentation??null,messages:[]};});}
   if(operation==='command'||operation==='start-command'){
    if(this.job)throw Error('Un comando è già in corso.');
-   const liveWait=operation==='start-command'&&this.game.canStreamWait(body.command);
-   const out=this.game.submit(body.command,{streamWait:liveWait});
-   if(this.game.pendingWait){this.job={id:String(++this.serial),liveWait:true,sent:0,buffer:{word:''},first:true,canInterrupt:true};return this.continueWait(false);}
+   const {turbo,command}=splitTurbo(body.command);
+   const liveWait=operation==='start-command'&&this.game.canStreamWait(command);
+   const out=this.game.submit(command,{streamWait:liveWait});
+   if(this.game.pendingWait){this.job={id:String(++this.serial),liveWait:true,turbo,sent:0,buffer:{word:''},first:true,canInterrupt:true};return this.continueWait(false);}
    const messages=this.messages(out.messages);
    if(this.game.analysis?.outcome!=='lexical_error'&&messages.length){const first=messages.find(m=>m.kind!=='system');if(first)first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];}
    // Domain transitions stay synchronous. Presentation releases their messages
    // in minute order; WAIT UNTIL interruption restores the complete domain state
    // at the displayed minute, including NPCs and pending orders.
    const frames=this.game.lastFrames||[];
-   if(operation==='start-command'&&frames.length>1){
+   if(operation==='start-command'&&!turbo&&frames.length>1){
     this.job={id:String(++this.serial),frames,index:0,messages,sent:0,canInterrupt:out.state.analysis.actions.filter(a=>[0,1,100].includes(a.actor)).length===1&&out.state.analysis.actions[0].id===50};
     return this.request('continue-command',{job:this.job.id});
    }

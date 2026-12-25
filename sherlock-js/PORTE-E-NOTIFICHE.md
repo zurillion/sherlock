@@ -67,3 +67,27 @@ node --test test/shared-door.test.mjs test/fact-boundary.test.mjs
 
 Il listing originale di CAAF/CAF0 e D471 è già in
 `../sherlock-analisi/ai/results/random-input-code.asm`.
+
+## Lo stato resta comune: la porta di Baker Street
+
+Il silenzio riguarda solo il messaggio. Aperta o chiusa è un bit del record, e
+il record è uno: la `front door` (entità 19) è insieme l’ingresso di Baker Street
+(5/6), di casa Jones (93/96) e della casa di Cobden Lane (51/56). Chi aspetta in
+Baker Street la trova quindi aperta o chiusa da altri, e la versione illustrata
+lo fa vedere.
+
+Verifica del 25 dicembre 2026: Holmes e Watson escono, la porta resta aperta,
+`WAIT UNTIL 11PM`, seed 1. Watson non si muove mai dalla 005.
+
+| La porta | Ora | Chi, a casa Jones |
+|---|---|---|
+| si chiude | 12:35pm | Straker |
+| si apre, si chiude | 1:23pm, 1:26pm | Lestrade |
+| si apre, si chiude | 1:33pm, 1:36pm | Lestrade |
+| si apre, si chiude | 1:59pm, 2:02pm | Lestrade |
+| si apre, si chiude | 2:17pm, 2:20pm | maggiore ffoulkes |
+
+Nel programma originale, letto a ogni minuto con il ponte Z80, lo stesso bit
+cambia agli stessi minuti; solo l’ultima coppia dipende dal caso (2:13 e 2:16).
+E non è solo apparenza: alle 12:40 `NORTH` risponde `YOU CANNOT GO NORTH.` in
+entrambi i motori. È un comportamento dell’originale, conservato.

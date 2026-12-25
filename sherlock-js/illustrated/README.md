@@ -24,7 +24,9 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
   altrimenti mattina, l’unica luce diurna disegnata finora.
 - **Oggetti**: visibili finché nessuno li porta o li indossa.
-- **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco.
+- **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco. La porta
+  d’ingresso di Baker Street può aprirsi e chiudersi da sola: nel gioco è la
+  stessa di altre due case, vedi [Porte condivise](../PORTE-E-NOTIFICHE.md).
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 

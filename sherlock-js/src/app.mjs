@@ -2,6 +2,7 @@ import {NODE_W,NODE_H,OPPOSITE,portDirection,boundary,cornerPoint,graphConnectio
 import {Transcript} from './transcript.mjs';
 import {SpectrumTerminal} from './spectrum.mjs';
 import {ClientSession,engineStatus,gameStatus} from './session.mjs';
+import {splitTurbo} from './turbo.mjs';
 import {typedLine,enteredLine,isQuestion} from './command-window.mjs';
 import {rememberTab,recallTab,TAB_SESSION_KEY,capturePresentation,lastResponse} from './tab-session.mjs';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
@@ -127,7 +128,7 @@ async function consumeCommand(result,epoch){
   if(epoch!==operationEpoch)return;
   $('spectrum-status').textContent=canInterrupt?'Attesa in corso: Invio interrompe; MORE continua la pagina.':'Comando in corso…';
   // Let each native clock frame be painted before executing the next minute.
-  await new Promise(resolve=>setTimeout(resolve,100));
+  await new Promise(resolve=>setTimeout(resolve,result.turbo?0:100));
   if(epoch!==operationEpoch)return;
   const interrupt=interruptRequested;interruptRequested=false;
   result=await engineRequest('continue-command',{job:activeJob,interrupt});
@@ -154,7 +155,7 @@ async function perform(path,body,focus=true){
 }
 async function command(text){
  if(busy||!text.trim()&&!spectrum.active&&!question)return;if(state?.game_over)return;
- const input=text,shown=enteredLine(text,{question:Boolean(question)});if(text.trim())history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(input);append('command',shown);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:input});}
+ const input=text,shown=enteredLine(text,{question:Boolean(question)});if(text.trim())history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(ORIGINAL?input:splitTurbo(input).command);append('command',shown);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:input});}
 function notice(text){$('session-notice').textContent=text;}
 async function saveGame(){
  if(busy||!state)return;

@@ -56,7 +56,7 @@ async function run(command) {
     for (;;) {
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
       show(r.messages); reveal(first); if (!r.running) break;
-      waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, 100));
+      waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, r.turbo ? 0 : 100));
       const stop = interrupt; interrupt = false; r = await session.request('continue-command', { job: r.job, interrupt: stop });
     }
     if (state.game_over) print('system', 'Partita terminata. Premi Ricomincia per una nuova partita.');
