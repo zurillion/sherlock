@@ -150,3 +150,14 @@ test('Straker waits at Leatherhead station, and the train from London stands at 
   while (!stage().trains.far) play('WAIT'); session.game.teleport(55); assert.equal(stage().key, 'leatherhead-platform-two'); assert.deepEqual(stage().trains, { near: true, far: false });
   for (const [room, key] of [[50, 'leatherhead-main-street'], [104, 'leatherhead-police-station']]) { session.game.teleport(room); assert.equal(stage().key, key); }
 });
+
+test('The debug switch shows the night picture by day, and the game does not notice', async () => {
+  const { createPicture } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], asked = [];
+  const element = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: () => [] });
+  globalThis.fetch = async url => { asked.push(String(url).split('/').at(-1)); return { ok: true, text: async () => '<svg/>' }; }; globalThis.document = { createElement: element };
+  try {
+    const { session } = game(), state = { ...session.request('state'), exits: [] }, entities = session.game.world.entities, was = JSON.stringify([state, entities]), draw = createPicture(element(), scenes);
+    assert.equal(lightOf(state.clock), 'morning'); await draw(state, entities); await draw.night(true); await draw.night(false);
+    const [day, night] = asked; assert.match(day, /-morning\.svg$/); assert.equal(night, day.replace('morning', 'night')); assert.equal(JSON.stringify([state, entities]), was);
+  } finally { [globalThis.fetch, globalThis.document] = before; }
+});

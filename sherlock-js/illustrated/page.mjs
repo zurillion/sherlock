@@ -17,8 +17,18 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, la stazione di King’s Cross e l’interno del cab; gli altri luoghi mostrano un cartello col nome.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, la stazione di King’s Cross, Leatherhead e l’interno del cab e dei treni; gli altri luoghi mostrano un cartello col nome.';
   return picture;
+}
+
+/** For whoever checks the pictures: the night one of every place, also by day. The clock and the
+ *  rules stay as they are. The choice lasts as long as the tab. */
+function nightSwitch(show) {
+  const KEY = 'sherlock-debug-night', button = make('button', { id: 'debug-night', type: 'button', textContent: 'Debug: notte', title: 'Mostra le immagini notturne anche di giorno. Ora e regole del gioco non cambiano.' });
+  const set = on => { button.setAttribute('aria-pressed', on); try { sessionStorage.setItem(KEY, on ? '1' : ''); } catch { /* It just will not survive a reload. */ } return show.night(on); };
+  let kept = false; try { kept = Boolean(sessionStorage.getItem(KEY)); } catch { /* No storage. */ }
+  button.onclick = () => { set(button.getAttribute('aria-pressed') !== 'true'); $('command').focus({ preventScroll: true }); };
+  document.querySelector('.location-heading').append(button); set(kept);
 }
 
 /** An answer is shown from its beginning; what does not fit waits for More. */
@@ -49,7 +59,7 @@ function follow() {
 
 try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
-  const show = createPicture(arrange(), scenes); follow();
+  const show = createPicture(arrange(), scenes); follow(); nightSwitch(show);
   globalThis.sherlockStage = { show, text: tidy };
   await import('../src/app.mjs');
 } catch (error) {

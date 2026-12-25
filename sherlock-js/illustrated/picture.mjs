@@ -47,9 +47,10 @@ export function showTrains(root, trains) {
   for (const g of root.querySelectorAll('[data-train]')) g.setAttribute('display', trains[g.dataset.train] ? 'inline' : 'none');
 }
 
-/** `box` is an element of class "picture"; the result draws a state of the game in it. */
+/** `box` is an element of class "picture"; the result draws a state of the game in it.
+ *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. */
 export function createPicture(box, scenes) {
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later;
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false;
   function dress() {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
@@ -62,9 +63,9 @@ export function createPicture(box, scenes) {
     for (const g of root.querySelectorAll('[data-train]')) { const until = held[g.dataset.train]?.until; g.style.animation = until ? `train-leaves ${LEAVE}ms ${until - time - LEAVE}ms ease-in both` : ''; }
     const next = Math.min(...Object.values(held).map(t => t.until ?? Infinity)); if (next < Infinity) later = setTimeout(dress, next - time);
   }
-  return async function draw(state, entities) {
+  async function draw(state, entities) {
     now = { state, entities };
-    const stage = stageOf(state, entities, scenes);
+    const stage = stageOf(state, entities, scenes); if (night) stage.light = 'night';
     if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
     const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
     box.setAttribute('aria-label', stage.name);
@@ -79,5 +80,7 @@ export function createPicture(box, scenes) {
     const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
     for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : []), ...(stage.trains.near ? [state.room < 22 ? 2 : 3] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
-  };
+  }
+  draw.night = on => { night = on; return now && draw(now.state, now.entities); };
+  return draw;
 }
