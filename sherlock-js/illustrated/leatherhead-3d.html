@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sherlock illustrato: il modellino di Leatherhead</title>
+<style>
+  :root { --cream: #efe3c0; --ink: #17100d; --paper: #2a1a14; --line: #8d7355; --soft: #cdb98f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 20px 16px 32px; background: var(--paper); color: var(--cream); font: 17px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 1500px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 400; margin: 0 0 12px; } h2 { font-size: 20px; font-weight: 400; margin: 0; } h3 { font-size: 16px; font-weight: 700; margin: 16px 0 2px; }
+  p { margin: 8px 0 0; } a { color: #e6b95a; }
+  button { font: inherit; font-size: 16px; color: var(--cream); background: none; border: 1px solid var(--line); padding: 6px 14px; min-height: 40px; cursor: pointer; }
+  button[aria-pressed=true], .main { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  button:focus-visible, input:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; align-items: center; } .bar > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 12px; cursor: pointer; } input { width: 18px; height: 18px; accent-color: #a8402c; }
+  #desk { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 16px; align-items: start; }
+  #stage { position: relative; overflow: hidden; border: 3px solid var(--ink); outline: 8px solid var(--cream); margin: 8px; height: max(420px, calc(100vh - 210px)); background: #e6d9b3; } #stage.eye { height: auto; aspect-ratio: 1600 / 720; }
+  canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } canvas:active { cursor: grabbing; }
+  #tags > * { position: absolute; left: 0; top: 0; } #tags > [hidden] { display: none; }
+  .tag { min-height: 0; padding: 1px 6px; border: 1px solid var(--ink); border-radius: 9px; color: #fff; font: 700 13px/1.3 Georgia, serif; } .tag.on { background: #ffe08a !important; color: var(--ink); font-size: 16px; z-index: 2000 !important; }
+  .sign { padding: 1px 8px; background: var(--cream); color: var(--ink); border: 1px solid var(--ink); font-size: 15px; pointer-events: none; z-index: 1100; white-space: nowrap; }
+  #compass { position: absolute; right: 10px; top: 10px; width: 52px; height: 52px; pointer-events: none; z-index: 1200; } #wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); text-align: center; padding: 20px; } #wait[hidden] { display: none; }
+  #card { border-top: 1px solid var(--line); padding: 12px 0 16px; } #card .where { margin: 0; color: var(--soft); font-size: 16px; } #card .main { margin-top: 12px; }
+  #card ul { list-style: none; margin: 0; padding: 0; } #card li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } #card li span { min-width: 84px; color: var(--soft); } #card li button { border: 0; padding: 4px 0; min-height: 32px; text-decoration: underline; text-align: left; } #card li em { color: var(--soft); }
+  details { border-top: 1px solid var(--line); padding: 4px 0; } summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
+  #places button { display: flex; gap: 10px; align-items: center; width: 100%; border: 0; text-align: left; padding: 3px 6px; min-height: 36px; } #places button:hover { background: #3a271e; } #places button[aria-current=true] { background: var(--cream); color: var(--ink); }
+  #places i { font: 700 13px/1.5 Georgia, serif; min-width: 32px; text-align: center; border-radius: 9px; color: #fff; }
+  .help { max-width: 80ch; color: var(--soft); }
+  @media (max-width: 900px) { #desk { grid-template-columns: minmax(0, 1fr); } #stage { height: 62vh; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leatherhead in un modellino: dove stanno le locazioni e cosa si vede da ognuna</h1>
+  <div class="bar">
+    <div role="group" aria-label="Taglio"><button type="button" data-level="2">Con i tetti</button><button type="button" data-level="1">Primo piano</button><button type="button" data-level="0">Piano terra</button></div>
+    <div role="group" aria-label="Inquadratura"><button type="button" data-view="all">Tutta la zona</button><button type="button" data-view="top">Pianta</button><button type="button" data-view="brown">Casa Brown</button><button type="button" data-view="stream">Ruscello</button><button type="button" data-view="basil">Casa di Basil</button><button type="button" data-view="jones">Casa Jones</button></div>
+    <div role="group" aria-label="Luce"><button type="button" data-light="morning">Mattina</button><button type="button" data-light="night">Notte</button></div>
+  </div>
+  <div id="desk">
+    <div>
+      <div id="stage"><canvas id="model" tabindex="0" aria-label="Modellino tridimensionale di Leatherhead"></canvas><div id="tags"></div>
+        <svg id="compass" viewBox="-26 -26 52 52" aria-hidden="true"><circle r="24" fill="#efe3c0" stroke="#17100d" stroke-width="1.5"/><g id="needle"><path d="M0-19L5 0H-5Z" fill="#a8402c"/><path d="M0 19L5 0H-5Z" fill="#17100d"/></g></svg>
+        <div id="wait" role="status">Preparo il modellino…</div></div>
+      <div class="bar" style="margin: 14px 8px 0"><div><label><input type="checkbox" id="trees" checked> Alberi</label><label><input type="checkbox" id="town" checked> Case del paese</label><label><input type="checkbox" id="pins" checked> Pedine e numeri</label></div></div>
+      <p class="help" style="margin: 4px 8px 0">Trascina per girare, usa la rotellina o due dita per avvicinarti, tieni premuto Maiuscole mentre trascini per spostarti. Un clic su una pedina o sul pavimento di una stanza sceglie la locazione; «Guarda da qui» mostra l’inquadratura prevista per il disegno.</p>
+    </div>
+    <aside><div id="card"></div><div id="places"></div><p><a href="./gallery.html">Galleria delle locazioni disegnate</a></p></aside>
+  </div>
+</main>
+<script type="module">
+import { start } from './area/viewer.mjs';
+const wait = document.getElementById('wait');
+try { const data = await (await fetch('../data/game.json')).json(); await new Promise(done => setTimeout(done, 30)); window.model = await start(data); wait.hidden = true; } catch (error) { wait.textContent = `Impossibile mostrare il modellino: ${error.message}`; }
+</script>
+</body>
+</html>

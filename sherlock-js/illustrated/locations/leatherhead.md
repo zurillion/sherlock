@@ -1,7 +1,8 @@
 # Leatherhead: descrizioni
 
 Cinque stanze del gioco: la stazione (53), i suoi due binari (54 e 55), Main Street (50) e il
-posto di polizia (104).
+posto di polizia (104). Il resto della zona, ancora da disegnare, è progettato in
+[Leatherhead: la zona intera](leatherhead-area.md).
 
 ## Che cosa dice il gioco
 

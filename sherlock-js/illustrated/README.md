@@ -8,6 +8,9 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 - **Giocare a schermo intero**: `/illustrated/`.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
   pagina sola, di giorno o di notte (`?scene=all&light=night`).
+- **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
+  le locazioni al loro posto. Serve a preparare le immagini, non al gioco: vedi
+  [la zona intera](locations/leatherhead-area.md).
 
 ## Come la pagina sceglie l’immagine
 
