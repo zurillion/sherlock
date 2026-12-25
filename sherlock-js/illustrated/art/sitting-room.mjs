@@ -266,8 +266,11 @@ function carpet(s, r) {
 function chemistry(s, r) {
   const c = '#b98e55', x = 1.98, y = 4.05, w = .84, d = .92, z = .78;
   s.poly(box2(x - .06, y - .05, w + .1, d + .05).map(p => [...p, .002]), { fill: '#0f090b', op: .4 });
+  // From the back to the front: the far legs, what stands under the table, the near legs.
+  const legs = b => { for (const a of [x + .04, x + w - .06]) s.box([a - .03, b - .03, 0], [.06, .06, z - .04], c, { line: .9 }); };
+  legs(y + d - .06);
   papers(s, [x + .12, y + .3, 0], [.36, .4, .3], r); s.turned([[.1, 0], [.11, .02], [.11, .3], [.035, .36], [.035, .42]], [x + .64, y + .3, 0], '#3c5a3c', { shine: .5 });
-  for (const [a, b] of [[x + .04, y + d - .06], [x + w - .06, y + d - .06], [x + .04, y + .04], [x + w - .06, y + .04]]) s.box([a - .03, b - .03, 0], [.06, .06, z - .04], c, { line: .9 });
+  legs(y + .04);
   s.box([x + .03, y + .03, z - .14], [w - .06, d - .06, .12], c); s.box([x - .03, y - .03, z - .03], [w + .06, d + .06, .035], c);
   const t = s.floor(z + .006); t.lines([.2, .4, .6].map(k => [[x + w * k, y - .03], [x + w * k, y + d + .03]]), { op: .6 });
   for (let i = 0; i < 9; i++) { const a = x + r.range(.1, w - .1), b = y + r.range(.05, .6), k = r.range(.03, .09); t.poly(ring(a, b, k, k, 11).map(([u, v]) => [u + r.range(-.02, .02), v + r.range(-.02, .02)]), { fill: r.pick(['#3a2418', '#6d4320', '#54603a', '#2a1a18']), op: .75 }); }
