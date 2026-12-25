@@ -60,36 +60,45 @@ export function column(s, [x, y, z], top, { u = [1, 0, 0], v = [0, 1, 0], reach 
   for (const m of sides) draw(p, m, reach); if (v) draw(s.plane([x, y, z], v), 1, reach * .9);
 }
 /**
- * A chimney: a shaft of brick, a stone band, a crown, two or three pots. It comes out of a
- * slope: `roof(x, y)` is the height of the tiles there, and what is under them is not drawn.
+ * A chimney. On a roof it stands astride the `ridge`: { axis: the coordinate that is the same
+ * all along it, at, z, k: the fall of the tiles for a metre }. The half towards the eye goes down
+ * to the tiles, with a strip of lead; the other half is hidden by the ridge itself.
  * The eye is below, so what stands higher is painted first and the lower part covers it.
  */
-export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK, roof = null) {
-  const top = z + h, eye = s.camera.at; for (let i = 0; i < pots; i++) { const a = w >= d ? [x + (i + .5) * w / pots, y + d / 2] : [x + w / 2, y + (pots - i - .5) * d / pots]; s.turned([[.12, 0], [.1, .4], [.13, .46]], [...a, top + .34], '#bb6a40', { hatch: false, line: .8 }); }
+export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK, ridge = null) {
+  const top = z + h, eye = s.camera.at, i = ridge?.axis === 'y' ? 1 : 0, tiles = p => ridge ? ridge.z - ridge.k * Math.abs(p[i] - ridge.at) : z; for (let i = 0; i < pots; i++) { const a = w >= d ? [x + (i + .5) * w / pots, y + d / 2] : [x + w / 2, y + (pots - i - .5) * d / pots]; s.turned([[.12, 0], [.1, .4], [.13, .46]], [...a, top + .34], '#bb6a40', { hatch: false, line: .8 }); }
   s.box([x - .02, y - .02, top + .18], [w + .04, d + .04, .16], brick, { hatch: false }); s.box([x - .08, y - .08, top], [w + .16, d + .16, .18], BUFF, { hatch: false });
-  const side = (a, b, on, tone) => { // One face, from the tiles up, with the strip of lead where they meet.
-    if (!on) return; const low = p => roof ? Math.min(top, roof(...p)) : z, at = (t, q) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, q]; s.poly([at(0, low(a)), at(1, low(b)), at(1, top), at(0, top)], { fill: dark(brick, tone), stroke: INK });
-    for (let q = top - .22; q > Math.min(low(a), low(b)); q -= .22) { const k0 = low(a), k1 = low(b), t = k0 === k1 ? 0 : (q - k0) / (k1 - k0); if (q > Math.max(k0, k1)) s.line([at(0, q), at(1, q)], { sw: .5, op: .4 }); else if (k0 !== k1) s.line([at(k0 < k1 ? 0 : t, q), at(k0 < k1 ? t : 1, q)], { sw: .5, op: .4 }); }
-    if (roof) s.poly([at(0, low(a)), at(1, low(b)), at(1, low(b) + .14), at(0, low(a) + .14)], { fill: LEAD, stroke: INK, sw: .7 });
+  // The outline of the roof against the sky: what is beyond the ridge shows only above it.
+  const sky = ridge && (() => { const [a, b] = (i ? [[x - 8, ridge.at], [x + w + 8, ridge.at]] : [[ridge.at, y - 8], [ridge.at, y + d + 8]]).map(p => s.project([...p, ridge.z])); return [a, b, [b[0], -4000], [a[0], -4000]]; })();
+  const piece = (a, b, t0, t1, low, tone) => { // A part of a face, from its foot up, with its courses and the corners of the whole face.
+    const at = (t, q) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, q], k0 = low(at(t0)), k1 = low(at(t1)); s.poly([at(t0, k0), at(t1, k1), at(t1, top), at(t0, top)], { fill: dark(brick, tone) });
+    for (let q = top - .22; q > Math.min(k0, k1); q -= .22) { const t = k0 === k1 ? t0 : t0 + (t1 - t0) * (q - k0) / (k1 - k0), over = q > Math.max(k0, k1); s.line([at(over || k0 < k1 ? t0 : t, q), at(over || k0 >= k1 ? t1 : t, q)], { sw: .5, op: .4 }); }
+    if (t0 === 0) s.line([at(0, k0), at(0, top)], { sw: 1.2 }); if (t1 === 1) s.line([at(1, k1), at(1, top)], { sw: 1.2 }); return [at(t0, k0), at(t1, k1)];
+  };
+  const side = (a, b, on, tone) => {
+    if (!on) return; if (!ridge) { piece(a, b, 0, 1, () => z, tone); return; }
+    const cut = (ridge.at - a[i]) / (b[i] - a[i]), ends = cut > 0 && cut < 1 ? [0, cut, 1] : [0, 1], parts = ends.slice(1).map((t1, n) => [ends[n], t1]), near = ([t0, t1]) => ((a[i] + (b[i] - a[i]) * (t0 + t1) / 2) - ridge.at) * (eye[i] - ridge.at) >= 0;
+    for (const q of parts) if (!near(q)) s.clip2(sky, () => piece(a, b, q[0] && q[0] - .06, q[1] === 1 ? 1 : q[1] + .06, () => ridge.z - 1.5, tone));
+    for (const q of parts) if (near(q)) { const [p0, p1] = piece(a, b, ...q, tiles, tone); s.poly([p0, p1, [p1[0], p1[1], p1[2] + .14], [p0[0], p0[1], p0[2] + .14]], { fill: LEAD, stroke: INK, sw: .7 }); }
   };
   side([x, y + d], [x + w, y + d], eye[1] > y + d, .3); side([x, y], [x, y + d], eye[0] < x, .26); side([x + w, y], [x + w, y + d], eye[0] > x + w, .26); side([x, y], [x + w, y], eye[1] < y, .06);
 }
 /**
  * A building with a roof of two slopes, seen from the side of its gable. `at` is the foot of
  * the gable on the left, `u` runs along it, `n` goes into the building. What shows is worked
- * out from the eye: the tiles from above, or the boards under them. Returns the height of the
- * tiles on each slope, for the chimneys.
+ * out from the eye: the tiles from above, or the boards under them. Returns its ridge, for the
+ * chimneys.
  */
 export function gabled(s, { at: [x, y], u, n, w, depth, eaves, top, base = 0, over = .3, eave = over, wall = BRICK, roof = TILE, gap = .36, front, side }) {
   const P = (a, b, z) => [x + u[0] * a + n[0] * b, y + u[1] * a + n[1] * b, z], m = w / 2, k = (top - eaves) / m, T = .1, eye = s.camera.at, ea = (eye[0] - x) * u[0] + (eye[1] - y) * u[1];
-  const slopes = [-1, 1].map(g => { const wallAt = g < 0 ? 0 : w, e = g < 0 ? -eave : w + eave, Z = a => top + T - (a - m) * g * k, F = (X, Y) => Z((X - x) * u[0] + (Y - y) * u[1]); return { g, wallAt, e, Z, F, above: eye[2] > Z(ea), face: g < 0 ? ea < 0 : ea > w }; });
+  const slopes = [-1, 1].map(g => { const wallAt = g < 0 ? 0 : w, e = g < 0 ? -eave : w + eave, Z = a => top + T - (a - m) * g * k; return { g, wallAt, e, Z, above: eye[2] > Z(ea), face: g < 0 ? ea < 0 : ea > w }; });
   for (const q of slopes) if (q.face) { const p = s.plane(P(q.wallAt, 0, 0), n); p.rect(0, base, depth, eaves - base, { fill: dark(wall, .24), stroke: INK }); side?.(p); }
   const p = s.plane(P(0, 0, 0), u); p.poly([[0, base], [w, base], [w, eaves], [m, top], [0, eaves]], { fill: wall, stroke: INK, sw: 1.3 }); front?.(p);
   for (const q of slopes) if (!q.above) { const { e, Z, wallAt: a } = q; s.poly([P(e, -over, Z(e) - T), P(m, -over, top), P(m, 0, top), P(a, 0, Z(a) - T), P(e, 0, Z(e) - T)], { fill: dark(roof, .68), stroke: INK, sw: .7 }); if (q.face && eave > .06) s.poly([P(e, -over, Z(e) - T), P(a, -over, Z(a) - T), P(a, depth, Z(a) - T), P(e, depth, Z(e) - T)], { fill: dark(roof, .68), stroke: INK, sw: .7 }); }
   for (const q of slopes) if (q.above) { const { e, Z } = q; s.poly([P(e, -over, Z(e)), P(e, depth, Z(e)), P(m, depth, top + T), P(m, -over, top + T)], { fill: roof, stroke: INK, sw: 1.2 }); const c = Math.round((m + eave) / gap); for (let i = 1; i < c; i++) { const a = e + (m - e) * i / c; s.line([P(a, -over, Z(a)), P(a, depth, Z(a))], { sw: .6, op: .45 }); } }
   for (const q of slopes) if (q.face) s.poly([P(q.e, -over, q.Z(q.e)), P(q.e, depth, q.Z(q.e)), P(q.e, depth, q.Z(q.e) - T - .06), P(q.e, -over, q.Z(q.e) - T - .06)], { fill: dark(roof, .5), stroke: INK, sw: .8 });
   for (const { e, Z } of slopes) s.poly([P(m, -over, top + T), P(e, -over, Z(e)), P(e, -over, Z(e) - .3), P(m, -over, top + T - .36)], { fill: dark(roof, .45), stroke: INK, sw: 1.1 });
-  return { left: slopes[0].F, right: slopes[1].F };
+  return { axis: u[0] ? 'x' : 'y', at: u[0] ? x + u[0] * m : y + u[1] * m, z: top + T, k };
 }
 
 /** A tree in leaf: three masses, each darker below, on a trunk. */
@@ -114,7 +123,7 @@ export function hanging(s, at, top, night, lamps) { const [x, y] = s.project(at)
 export const churn = (s, at) => { s.turned([[.2, 0], [.21, .04], [.19, .1], [.17, .46], [.1, .58], [.1, .64], [.14, .66], [.14, .71]], at, '#a9adb0', { shine: .5 }); const [x, y] = s.project([at[0], at[1], at[2] + .5]), k = s.scale(at); s.line2([[x - .2 * k, y - .02 * k], [x - .24 * k, y + .08 * k], [x - .19 * k, y + .14 * k]], { sw: 2 }); };
 
 // ------------------------------------------------------------------ the front
-const X0 = -14.4, X1 = 2.5, STEP = .45, EDGE = -3.7, DECK = 4.5, BAY = (X1 - X0) / 5;
+const X0 = -14.4, X1 = 2.5, STEP = .45, EDGE = -3.7, DECK = 4.5, BAY = (X1 - X0) / 5, WING = { x: 9, c: (X1 + 9) / 2, eaves: 4.5, top: 7.1, k: 2.6 / ((9 - X1) / 2) };
 export function station(light) {
   const night = light === 'night', s = new Scene({ camera: { at: [4, -13, 1.62], yaw: -28, f: 720, hy: 486, cx: 800 }, seed: 53 }), r = s.random, lamps = [];
   // Every part before the one that can hide it: from the far end to the wing beside the eye.
@@ -143,7 +152,7 @@ function forecourt(s, night, r) {
 
 function house(s, night, r) {
   const x0 = -24.4, x1 = -17.9, y = -2.4, wall = [[x0, 0], [x1, 0], [x1, 5.9], [(x0 + x1) / 2, 8.7], [x0, 5.9]], p = s.plane([0, y, 0]), c = (x0 + x1) / 2;
-  const tiles = gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 10.4, eaves: 5.9, top: 8.7, front: () => courses(p, wall, r, { gap: .15, tints: 170 }), side: q => courses(q, box2(0, 0, 10.4, 5.9), r, { gap: .2, tints: 30 }) }); stack(s, [-20.9, 1.2, 0], [.75, 1.3, 10.3], 3, BRICK, tiles.right);
+  const ridge = gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 7, eaves: 5.9, top: 8.7, front: () => courses(p, wall, r, { gap: .15, tints: 170 }), side: q => courses(q, box2(0, 0, 7, 5.9), r, { gap: .2, tints: 30 }) }); stack(s, [c - .4, 1.2, 0], [.8, 1.3, 10.3], 3, BRICK, ridge);
   p.rect(x0, 0, x1 - x0, .5, { fill: SOOT, stroke: INK, sw: .8 }).rect(x0, 3.35, x1 - x0, .22, { fill: STONE, stroke: INK, sw: .8 }).rect(x0, 3.57, x1 - x0, .12, { fill: BUFF, stroke: INK, sw: .6 });
   for (const m of [-1, 1]) { voussoirs(p, c + m * .85, .62, 2.05, .28, { n: 9, line: .6 }); sash(p, c + m * .85, .62, .95, 2.05, night, { lit: true }); } p.rect(c - .13, .95, .26, 1.1, { fill: STONE, stroke: INK, sw: .7 }); voussoirs(p, c, .72, 5.35, .3, { n: 11, line: .6 }); sash(p, c, .72, 4.1, 5.35, night, { lit: false });
   { const q = p.shift(0, 0, .3); q.rect(c - 1, 4, 2, .08, { fill: STONE, stroke: INK, sw: .7 }); const l = []; for (let a = -.9; a < .95; a += .15) l.push([[c + a, 4.08], [c + a, 4.5]]); q.lines(l, { sw: 1.4 }).line([[c - .95, 4.5], [c + .95, 4.5]], { sw: 2 }); }
@@ -152,18 +161,24 @@ function house(s, night, r) {
 /** Curled iron on a ridge. */
 function cresting(s, at, u, n = 1) { const p = s.plane(at, u); for (let i = 0; i < n; i++) p.lines([[[i, 0], [i, .9]], trace(`M${i} .1 C${i + .5} .1 ${i + .5} .6 ${i + .2} .5`, 7), trace(`M${i} .1 C${i - .5} .1 ${i - .5} .6 ${i - .2} .5`, 7)], { sw: 1.8 }); }
 
-/** The porch at the foot of the tower: two stout columns of stone that carry a pediment. */
+/** The porch at the foot of the tower: a floor of stone, two stout columns, and on them a beam
+ *  and a small roof of two slopes that runs back to the wall. */
 function porch(s, night) {
-  const x0 = -17.7, x1 = -14.9, y = -2.9, m = (x0 + x1) / 2, back = s.plane([0, -1.2, 0]).shift(0, 0, .02); back.poly(arched(m, .62, .3, 2.1), { fill: night ? '#c9823e' : '#3a2418', stroke: INK }).rect(m - .55, .3, 1.1, 1.85, { fill: '#5c3a24', stroke: INK }).panel(m - .42, .45, .84, .7, '#5c3a24').panel(m - .42, 1.25, .84, .75, '#5c3a24');
-  s.box([x0 - .1, y - .2, 0], [x1 - x0 + .2, 1.9, .3], STONE, { hatch: false }); { const p = s.plane([x1, y, 0], [0, 1, 0]); p.rect(0, 2.55, 1.7, .5, { fill: dark(STONE, .28), stroke: INK }).poly([[1.2, .3], [1.7, .3], [1.7, 2.55], [1.2, 2.55]], { fill: dark(BRICK, .25), stroke: INK }); }
-  for (const x of [x0 + .3, x1 - .3]) s.turned([[.3, 0], [.3, .25], [.22, .32], [.24, .5], [.2, 1.55], [.24, 1.62], [.2, 1.68], [.32, 2.02], [.34, 2.2]], [x, y + .3, .3], STONE, { shine: .3 });
-  const p = s.plane([0, y, 0]); p.poly([[x0, 2.5], [x0 + .62, 2.5], ...arc(m, 2.5, m - x0 - .62, .75, 180, 0, 14), [x1, 2.5], [x1, 3.05], [m, 4.05], [x0, 3.05]], { fill: STONE, stroke: INK, sw: 1.2 }).poly([[x0 - .15, 3], [m, 4.05], [x1 + .15, 3], [x1 + .15, 3.2], [m, 4.28], [x0 - .15, 3.2]], { fill: pale(STONE, .4), stroke: INK }).hatch([[x0 + .1, 2.6], [x0 + .5, 2.6], [m, 3.4], [m, 3.9], [x0 + .1, 3]], { angle: 60, gap: .1, op: .35 });
+  const x0 = -17.7, x1 = -14.9, y = -2.9, back = -1.2, m = (x0 + x1) / 2, under = 2.5, w = x1 - x0, p = s.plane([0, back, 0]).shift(0, 0, .02);
+  s.box([m - 1, y - .55, 0], [2, .35, .15], STONE, { hatch: false }); s.box([x0 - .1, y - .2, 0], [w + .2, back - y + .2, .3], STONE, { hatch: false });
+  p.poly(arched(m, .66, .3, 1.7), { fill: STONE, stroke: INK }).poly(arched(m, .55, .3, 1.7), { fill: night ? '#e8a85a' : '#6f7a78', stroke: INK }).rect(m - .55, .3, 1.1, 1.4, { fill: '#5c3a24', stroke: INK }).panel(m - .46, .42, .4, 1.15, '#5c3a24').panel(m + .06, .42, .4, 1.15, '#5c3a24');
+  for (const x of [x0 + .06, x1 - .4]) s.box([x, back - .12, .3], [.34, .12, under - .3], STONE, { hatch: false });
+  s.poly([[x0, y, under], [x1, y, under], [x1, back, under], [x0, back, under]], { fill: dark(STONE, .5), stroke: INK });
+  for (const x of [x0 + .34, x1 - .34]) s.turned([[.3, 0], [.3, .22], [.22, .3], [.23, .5], [.19, 1.6], [.23, 1.66], [.19, 1.72], [.29, 2.02], [.31, 2.2]], [x, y + .34, .3], STONE, { shine: .3 });
+  gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w, depth: back - y, eaves: 3, top: 3.95, base: under, over: .14, eave: .16, gap: .2, wall: STONE, front: q => q.lines([[[x0, 2.62], [x1, 2.62]], [[x0, 2.92], [x1, 2.92]]].map(l => l.map(([a, z]) => [a - x0, z])), { sw: .8 }).poly(ring(w / 2, 3.33, .22, .22, 20), { fill: BUFF, stroke: INK, sw: .9 }).poly(ring(w / 2, 3.33, .12, .12, 16), { fill: dark(STONE, .3), stroke: INK, sw: .7 }), side: q => q.line([[0, 2.62], [back - y, 2.62]], { sw: .8 }) });
 }
 
 /** The booking hall: five arches, the last of them open on the trains. */
 function hall(s, night, r) {
-  stack(s, [-12.6, 4.6, 6.2], [1.3, .7, 2.2]); stack(s, [-3.4, 4.6, 6.2], [1.3, .7, 2.2]);
-  s.poly([[X0, -.3, 4.9], [X1, -.3, 4.9], [X1, 4.6, 7.4], [X0, 4.6, 7.4]], { fill: TILE, stroke: INK }); for (let i = 1; i < 14; i++) { const t = i / 14; s.line([[X0, -.3 + 4.9 * t, 4.9 + 2.5 * t], [X1, -.3 + 4.9 * t, 4.9 + 2.5 * t]], { sw: .6, op: .45 }); }
+  // The long roof runs on to the right until it meets the roof of the wing, in a valley.
+  const y0 = -.3, ridge = { axis: 'y', at: 4.6, z: 7.2, k: 2.3 / 4.9 }, z0 = ridge.z - (ridge.at - y0) * ridge.k, valley = z => WING.c - (WING.top + .1 - z) / WING.k; s.poly([[-14.7, y0, z0], [valley(z0), y0, z0], [valley(ridge.z), ridge.at, ridge.z], [-14.7, ridge.at, ridge.z]], { fill: TILE, stroke: INK });
+  for (let i = 1; i < 14; i++) { const t = i / 14, y = y0 + (ridge.at - y0) * t, h = z0 + (ridge.z - z0) * t; s.line([[-14.7, y, h], [valley(h), y, h]], { sw: .6, op: .45 }); }
+  for (const x of [-12.6, -3.4, 3.1]) stack(s, [x, 4.25, 0], [1.3, .7, 8.6], 2, BRICK, ridge);
   const p = s.plane([0, 0, 0]), wall = box2(X0, 0, X1 - X0, 4.95), z = STEP; p.poly(wall, { fill: BRICK, stroke: INK }); courses(p, wall, r, { tints: 220 }); p.rect(X0, z, X1 - X0, .55, { fill: SOOT, stroke: INK, sw: .8 });
   for (let i = 0; i < 5; i++) {
     const c = X0 + BAY * (i + .5), w = 1.02, h = z + 2.35; voussoirs(p, c, w, h, .4, { n: 15 }); p.lines([arc(c, h, w + .5, w + .5, 0, 180, 20)], { stroke: STONE, sw: 3 });
@@ -184,7 +199,7 @@ function roof(s, night, lamps) {
   for (let x = x0; x <= x1 + .01; x += (x1 - x0) / 25) s.line([[x, EDGE, under], [x, 0, under]], { sw: 1.4, op: .7 }); for (const y of [-2.5, -1.25]) s.line([[x0, y, under], [x1, y, under]], { sw: 3 }).line([[x0, y, under], [x1, y, under]], { sw: 1.8, stroke: CREAM });
   const xs = [-12.5, -8.9, -5.3, -1.7, 1.9]; for (const x of xs) s.box([x - .05, EDGE + .3, under - .1], [.1, -EDGE - .3, .1], CREAM, { hatch: false, line: .7 });
   for (const x of [-11.2, -5.4, -1.1]) hanging(s, [x, -1.9, 3.35], DECK - .2, night, lamps);
-  for (const x of xs) column(s, [x, EDGE + .35, STEP], under - .08, { sides: [-1, 1] });
+  for (const x of xs) column(s, [x, EDGE + .35, STEP], under - .08, { sides: x > 1 ? [-1] : [-1, 1] });
   // The station clock, under the fringe.
   { const c = [-3.5, EDGE - .05, 3.32], p = s.plane([c[0], c[1], c[2]]); s.line([[c[0], c[1], 3.7], [c[0], c[1], 4]], { sw: 5 }); p.poly(ring(0, 0, .42, .42, 30), { fill: IRON, stroke: INK, sw: 1.3 }).poly(ring(0, 0, .35, .35, 30), { fill: night ? '#fff0c0' : '#f8f1de', stroke: INK }).lines(Array.from({ length: 12 }, (_, i) => { const t = i * Math.PI / 6; return [[Math.cos(t) * .28, Math.sin(t) * .28], [Math.cos(t) * .32, Math.sin(t) * .32]]; }), { sw: 1.6 }).hands(0, 0, .33, 9, 5); }
   valance(s.plane([0, EDGE, 0]), x0, x1, 3.98, .62); s.plane([0, EDGE - .06, 0]).rect(-.95, 4.08, 2.9, .42, { fill: SIGN, stroke: INK, sw: 1.2 }).text('TO THE TRAINS', .5, 4.19, .28, { fill: CREAM, ...mid }); valance(s.plane([x1, EDGE, 0], [0, 1, 0]), 0, -EDGE, 3.98, .62, { color: dark(CREAM, .16) });
@@ -192,8 +207,8 @@ function roof(s, night, lamps) {
 
 /** The wing on the right: two windows under one great arch. */
 function wing(s, night, r) {
-  const x0 = X1, x1 = 9, y = -1.5, c = (x0 + x1) / 2, h = 2.75, p = s.plane([0, y, 0]); stack(s, [2.9, 2, 4.4], [1.3, .8, 2.9]);
-  gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 7.5, eaves: 4.5, top: 7.1, front: () => courses(p, [[x0, 0], [x1, 0], [x1, 4.5], [c, 7.1], [x0, 4.5]], r, { gap: .15, tints: 170 }) }); p.rect(x0, 0, x1 - x0, .6, { fill: SOOT, stroke: INK }).rect(x0, .6, x1 - x0, .13, { fill: STONE, stroke: INK, sw: .8 });
+  const x0 = X1, x1 = WING.x, y = -1.5, c = WING.c, h = 2.75, p = s.plane([0, y, 0]);
+  gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 7.5, eaves: WING.eaves, top: WING.top, front: () => courses(p, [[x0, 0], [x1, 0], [x1, WING.eaves], [c, WING.top], [x0, WING.eaves]], r, { gap: .15, tints: 170 }) }); p.rect(x0, 0, x1 - x0, .6, { fill: SOOT, stroke: INK }).rect(x0, .6, x1 - x0, .13, { fill: STONE, stroke: INK, sw: .8 });
   const big = [...arc(c, h + .15, 2.5, 2.9, 0, 180, 30)]; p.poly([...arc(c, h + .15, 2.86, 3.26, 0, 180, 30), ...[...big].reverse()], { fill: '#8c3a22', stroke: INK, sw: 1 }); { const l = []; for (let i = 0; i <= 30; i++) { const t = i * Math.PI / 30; l.push([[c + Math.cos(t) * 2.5, h + .15 + Math.sin(t) * 2.9], [c + Math.cos(t) * 2.86, h + .15 + Math.sin(t) * 3.26]]); } p.lines(l, { sw: .8 }); } p.lines([arc(c, h + .15, 2.68, 3.08, 0, 180, 30)], { stroke: BUFF, sw: 3 });
   // Herringbone between the arches.
   s.clip2([...arc(c, h + 1.55, 1.75, 1.2, 0, 180, 20)].map(q => p.screen(...q)), () => { p.poly(box2(c - 2, h + 1.4, 4, 1.6), { fill: BUFF }); const l = []; for (let x = -2.2; x < 2.2; x += .24) for (const m of [0, .24, .48, .72, .96]) l.push([[c + x, h + 1.5 + m], [c + x + .12, h + 1.62 + m]], [[c + x + .12, h + 1.62 + m], [c + x + .24, h + 1.5 + m]]); p.lines(l, { stroke: '#7a2f1e', sw: 3 }); }); p.lines([arc(c, h + 1.55, 1.75, 1.2, 0, 180, 20), [[c - 1.75, h + 1.55], [c + 1.75, h + 1.55]]], { sw: 1.1 });

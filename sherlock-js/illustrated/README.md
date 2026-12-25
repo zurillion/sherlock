@@ -126,8 +126,8 @@ a tratto nero sopra colori piatti e pieni.
   spigoli che si vedono attraverso una superficie. `--under` elenca anche le facce
   di sotto visibili, per scoprire ciò che galleggia. La prova automatica rifiuta
   una scena con un difetto di oltre 20 caselle da 4 × 4 pixel. Poi si guarda l’immagine da vicino, perché il
-  controllo non sa se le parti hanno senso: un camino esce dalla falda ed è
-  tagliato dalla sua pendenza (`stack`), un tetto a capanna mostra solo i lati
+  controllo non sa se le parti hanno senso: un camino sta a cavallo del
+  colmo, con il piede sulle tegole (`stack`), un tetto a capanna mostra solo i lati
   che l’occhio può vedere (`gabled`), le travi arrivano ai muri, ciò che pende
   pende da una trave.
 - **La pianta del gioco comanda.** Le uscite stanno sulla parete giusta; quelle

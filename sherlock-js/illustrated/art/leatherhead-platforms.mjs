@@ -54,21 +54,21 @@ function acrossRoof({ s, night, lamps }, y0, y1, name) {
 /** Platform two from platform one: the waiting room with its four tall doors, and the wall of blind arches. */
 function waiting(v) {
   const { s, night } = v, y0 = 11, y1 = 24; grove(s, [[-23, 34, 10], [-21, 44, 9], [-24, 56, 11], [-20, 68, 9]], night, v.r); acrossWall(v, null, y1, 110, 2.9); acrossDeck(v);
-  const tiles = gabled(s, { at: [OTHER - 4.4, y0], u: [1, 0, 0], n: [0, 1, 0], w: 4.4, depth: y1 - y0, eaves: 4, top: 6.1, gap: .24, front: p => courses(p, [[0, 0], [4.4, 0], [4.4, 4], [2.2, 6.1], [0, 4]], v.r, { tints: 40, sw: .45 }), side: p => {
+  const ridge = gabled(s, { at: [OTHER - 4.4, y0], u: [1, 0, 0], n: [0, 1, 0], w: 4.4, depth: y1 - y0, eaves: 4, top: 6.1, gap: .24, front: p => courses(p, [[0, 0], [4.4, 0], [4.4, 4], [2.2, 6.1], [0, 4]], v.r, { tints: 40, sw: .45 }), side: p => {
     courses(p, box2(0, 0, y1 - y0, 4), v.r, { tints: 90, sw: .45 }); p.rect(0, 0, y1 - y0, .5, { fill: SOOT, stroke: INK, sw: .8 }).rect(0, 1.95, y1 - y0, .3, { fill: STONE, stroke: INK, sw: .8 });
     for (let i = 0; i < 4; i++) { const c = 1.7 + i * 3.2; voussoirs(p, c, .82, 2.3, .3, { n: 11, line: .6 }); p.poly(arched(c, .82, .02, 2.3), { fill: STONE, stroke: INK }).poly(arched(c, .72, .02, 2.3), { fill: night ? LIT : '#59615f', stroke: INK }).rect(c - .72, .02, 1.44, 1, { fill: DOOR, stroke: INK }).lines([[[c, .02], [c, 3]], [[c - .72, 2.3], [c + .72, 2.3]]], { stroke: STONE, sw: 2.2 }); }
-  } }); for (const y of [20.4, 14]) stack(s, [OTHER - 2.55, y, 0], [.7, 1.2, 7.3], 2, BRICK, tiles.right); acrossWall(v, null, 6, y0, 2.9);
+  } }); for (const y of [20.4, 14]) stack(s, [OTHER - 2.55, y, 0], [.7, 1.2, 7.3], 2, BRICK, ridge); acrossWall(v, null, 6, y0, 2.9);
   acrossRoof(v, y0 - .6, y1 + .6, 17);
 }
 /** The station from platform two: house, tower, hall, all of them behind the covered way. */
 function building(v) {
   const { s, r, night } = v; grove(s, [[-26, 44, 10], [-23, 58, 9], [-28, 74, 12]], night, r); acrossWall(v, null, 36, 110, 2.9);
   // The stationmaster's house, its gable towards the rails; before it the tower, then the hall.
-  const tiles = gabled(s, { at: [OTHER, 27.9], u: [0, 1, 0], n: [-1, 0, 0], w: 6.5, depth: 8, eaves: 5.9, top: 8.7, front: p => { courses(p, [[0, 0], [6.5, 0], [6.5, 5.9], [3.25, 8.7], [0, 5.9]], r, { gap: .2, tints: 40, sw: .45 }); p.rect(0, 5.6, 6.5, .2, { fill: STONE, stroke: INK, sw: .8 }); sash(p, 3.25, .6, 5.95, 7, night, { lit: true }); }, side: p => courses(p, box2(0, 0, 8, 5.9), r, { gap: .2, tints: 30, sw: .45 }) });
-  stack(s, [-19.4, 30.6, 0], [.75, 1.1, 10.3], 2, BRICK, tiles.left); tower(s, [-22.2, 24.6], r, night, { lit: true });
+  const ridge = gabled(s, { at: [OTHER, 27.9], u: [0, 1, 0], n: [-1, 0, 0], w: 6.5, depth: 8, eaves: 5.9, top: 8.7, front: p => { courses(p, [[0, 0], [6.5, 0], [6.5, 5.9], [3.25, 8.7], [0, 5.9]], r, { gap: .2, tints: 40, sw: .45 }); p.rect(0, 5.6, 6.5, .2, { fill: STONE, stroke: INK, sw: .8 }); sash(p, 3.25, .6, 5.95, 7, night, { lit: true }); }, side: p => courses(p, box2(0, 0, 8, 5.9), r, { gap: .2, tints: 30, sw: .45 }) });
+  stack(s, [-19.4, 30.6, 0], [.75, 1.1, 10.3], 2, BRICK, ridge); tower(s, [-22.2, 24.6], r, night, { lit: true });
   // The booking hall under its long roof.
   acrossWall(v, null, 2, 27.9, 4.4, [0, 99]); s.poly([[-14.7, 2, 4.4], [-14.7, 24.4, 4.4], [-18, 24.4, 6.8], [-18, 2, 6.8]], { fill: TILE, stroke: INK }); for (let i = 1; i < 13; i++) { const t = i / 13; s.line([[-14.7 - 3.3 * t, 2, 4.4 + 2.4 * t], [-14.7 - 3.3 * t, 24.4, 4.4 + 2.4 * t]], { sw: .6, op: .45 }); }
-  for (const y of [18.6, 13]) stack(s, [-18.2, y, 0], [.8, 1.2, 8.3], 2, BRICK, x => 4.4 + (-14.7 - x) * 2.4 / 3.3); acrossDeck(v);
+  for (const y of [18.6, 13]) stack(s, [-18.4, y, 0], [.8, 1.2, 8.3], 2, BRICK, { axis: 'x', at: -18, z: 6.8, k: 2.4 / 3.3 }); acrossDeck(v);
   const p = s.plane([OTHER, 0, 0], [0, 1, 0]).shift(0, 0, .02); for (let i = 0; i < 9; i++) { const y = 8 + i * 3.1, w = .95; voussoirs(p, y, w, 2.1, .3, { n: 11, line: .6 }); if (i === 4) p.poly(arched(y, w, .02, 2.1), { fill: night ? '#ffdf9a' : '#3a2a20', stroke: INK }); else sash(p, y, w, .75, 2.1, night, { lit: i % 3 !== 2 }); } p.rect(2, 0, 32.4, .5, { fill: SOOT, stroke: INK, sw: .8 }); { const w = [20.4 - .95, 20.4 + .95]; p.rect(w[0], .02, 1.9, .5, { fill: night ? '#ffdf9a' : '#3a2a20' }); }
   acrossRoof(v, 2, 40, 17);
 }

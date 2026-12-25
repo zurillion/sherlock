@@ -26,11 +26,12 @@ function shell({ s, r }) {
 function beams(s) { for (let y = BACK - .9; y > .5; y -= 1.5) s.box([W0, y - .16, TOP - .22], [W1 - W0, .2, .22], '#6b4a34', { hatch: false }); }
 /** The left wall: the door on the street, and the window with the blue lamp outside. */
 function street(v) {
-  const { s, night } = v, p = s.plane([W0, 0, 0], [0, 1, 0]), a = 4.95, w = 1.2, b = 1.12, h = 1.55; p.door(3.32, 0, .98, 2.16, '#1f3560', { frame: .1, split: false, knob: 'left', panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] });
+  const { s, night } = v, p = s.plane([W0, 0, 0], [0, 1, 0]), a = 3.4, w = 1.45, b = 1.1, h = 1.7; p.door(5.3, 0, .98, 2.16, '#1f3560', { frame: .1, split: false, knob: 'left', panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] });
   p.rect(a - .1, b - .1, w + .2, h + .2, { fill: '#5e3f2a', stroke: INK, sw: 1.1 }); const hole = box2(a, b, w, h); s.clip2(hole.map(q => p.screen(...q)), () => {
     s.poly2([[0, 0], [600, 0], [600, 700], [0, 700]], { fill: night ? '#131d52' : '#dfe0c4' }); const x = -9, q = s.plane([x, 0, 0], [0, 1, 0]); q.poly([[4, 0], [40, 0], [40, 4.6], [4, 4.6]], { fill: night ? '#33406f' : '#e8dcba', stroke: INK }).poly([[4, 4.6], [40, 4.6], [40, 6.4], [4, 6.4]], { fill: night ? '#2b2c50' : '#a5563c', stroke: INK }); for (let y = 9; y < 36; y += 3) q.rect(y, 1.2, 1.3, 1.5, { fill: night ? '#ffcd76' : '#7c8582', stroke: INK });
-    v.blue = blueLamp(s, [W0 - .8, 6.8, 2.05], [W0, 6.8, 2.3], night); });
-  const l = [[[a, b + h / 2], [a + w, b + h / 2]]]; for (const k of [1 / 3, 2 / 3]) l.push([[a + w * k, b], [a + w * k, b + h]]); p.lines(l, { sw: 5 }).lines(l, { sw: 3, stroke: '#efe4c4' }); p.poly(hole, { stroke: INK, sw: 1.2 }); s.box([W0, a - .16, b - .18], [.2, w + .32, .08], '#5e3f2a', { hatch: false }); v.glass = p.screen(a + w / 2, b + h / 2);
+    v.blue = blueLamp(s, [W0, 5.79, 2.55], [-1, 0, 0], night);
+    { const bars = s.plane([W0 - .15, 0, 0], [0, 1, 0]), l = []; for (let y = a - .3; y < a + w + .3; y += .16) l.push([[y, b - .1], [y, b + h + .1]]); bars.lines(l, { sw: 3 }); } });
+  const l = [[[a, b + h / 2], [a + w, b + h / 2]]]; for (const k of [1 / 3, 2 / 3]) l.push([[a + w * k, b], [a + w * k, b + h]]); p.lines(l, { sw: 5 }).lines(l, { sw: 3, stroke: '#efe4c4' }); p.poly(hole, { stroke: INK, sw: 1.2 }); s.box([W0, a - .14, b - .18], [.14, w + .28, .08], '#5e3f2a', { hatch: false }); v.glass = p.screen(a + w / 2, b + h / 2);
 }
 
 function back(v) {
@@ -66,9 +67,14 @@ function fire({ s, night }, p) {
 }
 function bill(p, a, b, w, h, [head, sum], face) { p.rect(a, b, w, h, { fill: '#e9dcb4', stroke: INK }).text(head, a + w / 2, b + h - .13, .105, { ...mid }); if (sum) p.text(sum, a + w / 2, b + h - .36, .2, { ...mid }); if (face) p.poly(ring(a + w / 2, b + .42, .1, .12, 16), { fill: '#cbb68a', stroke: INK, sw: .8 }).poly([[a + w / 2 - .11, b + .5], [a + w / 2 + .11, b + .5], [a + w / 2 + .08, b + .57], [a + w / 2 - .08, b + .57]], { fill: INK }).line([[a + w / 2 - .06, b + .37], [a + w / 2 + .06, b + .37]], { sw: 2.4 }); const l = []; for (let z = b + .06; z < b + (face ? .26 : .38); z += .05) l.push([[a + .07, z], [a + w - .07 - (z * 37 % .1), z]]); p.lines(l, { sw: 1.1, op: .75 }); }
 
-/** The right wall: handcuffs and truncheons in a row, and the shelves of ledgers. */
+/** The right wall: the ledgers and the box files on two shelves, each a body with its spine, its side and its paper. */
 function right({ s, r }) {
-  const p = s.plane([W1, 0, 0], [0, -1, 0]); for (const z of [1.62, 2.12]) { const a = -6.4, w = 2.1; let x = a + .04; while (x < a + w - .1) { const k = r.range(.07, .12), h = r.range(.3, .4); p.rect(x, z, k, h, { fill: r.pick(['#5e2a22', '#33473c', '#7a5a34', '#2e3a5a']), stroke: INK, sw: .8 }).rect(x + .015, z + h * .6, k - .03, .05, { fill: '#e2d3a4' }); x += k + .004; } s.box([W1 - .3, 4.3, z - .05], [.3, 2.1, .05], OAK, { hatch: false }); }
+  for (const z of [2.12, 1.62]) {
+    const from = 4.58, to = 6.24, files = []; for (let y = from; y < to - .12;) { const k = r.range(.075, .125); files.push([y, k, r.range(.3, .4), r.range(.2, .25), r.pick(['#5e2a22', '#33473c', '#7a5a34', '#2e3a5a'])]); y += k + .006; }
+    for (const [y, k, h, deep, color] of files.reverse()) s.box([W1 - .02 - deep, y, z], [deep, k, h], color, { hatch: false, line: .8, faces: { left: (p, a) => { p.rect(a * .14, h * .56, a * .72, .07, { fill: '#e2d3a4', stroke: INK, sw: .5 }); for (const q of [.1, h - .06]) p.line([[0, q], [a, q]], { stroke: BRASS, sw: 1.1 }); }, front: (p, a) => p.rect(.03, .012, a - .03, h - .024, { fill: '#d8c89c', stroke: INK, sw: .5 }).lines([.25, .5, .75].map(t => [[.03 + (a - .03) * t, .012], [.03 + (a - .03) * t, h - .012]]), { sw: .5, op: .5 }) } });
+    for (const y of [6.3, 4.4]) s.poly([[W1, y, z - .05], [W1 - .24, y, z - .05], [W1 - .2, y, z - .09], [W1 - .05, y, z - .24], [W1, y, z - .3]], { fill: '#3b3a42', stroke: INK });
+    s.box([W1 - .3, 4.3, z - .05], [.3, 2.1, .05], OAK, { hatch: false });
+  }
 }
 /** The counter of the sergeant: the open ledger, ink and pen, a bull's-eye lantern, a bell. */
 function counter({ s, night }) {

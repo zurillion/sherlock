@@ -50,12 +50,17 @@ banchina a destra con una parete rossa, cielo sopra. La pianta delle nostre è q
 - **Il primo posto di polizia** era [nel Fairfield](https://www.leatherheadlocalhistory.org.uk/miscellany/Leatherhead-Kingston-Road.htm),
   a pochi passi da High Street. Non abbiamo trovato né la data né l’aspetto: dentro e fuori è
   un posto di polizia vittoriano verosimile, non quello vero.
+- **L’attraversamento** davanti al posto di polizia è un antenato delle strisce pedonali: nelle città
+  vittoriane i *crossings* erano fasce di cubetti di granito larghe da 6 a 9 piedi, posate da un
+  marciapiede all’altro sulle strade di pietrisco, e gli spazzini le tenevano libere dal fango
+  ([Lee Jackson, Yale University Press](https://yalebooks.yale.edu/2014/11/26/victorian-fashion-and-filth-on-the-streets-of-dirty-old-london/)).
+  La fonte parla di Londra: che ce ne fosse uno proprio qui è un’aggiunta nostra.
 
 ## 1. La stazione (53)
 
 **Chi guarda** arriva da Main Street ed è sul piazzale, di fronte all’ala di destra.
 **La facciata**, da sinistra, più lontana, a destra: la casa del capostazione, con il suo
-timpano; la torretta con il portico; le cinque arcate sotto la pensilina; l’ala con le due
+timpano; la torretta con il portico (due colonne di pietra, una trave e un tetto a due falde fino al muro); le cinque arcate sotto la pensilina; l’ala con le due
 finestre ad arco. La pensilina ha cinque colonnine con le mensole traforate e un orologio appeso,
 con l’ora del gioco.
 **L’ingresso** è l’ultima arcata a destra, aperta, sotto il cartello TO THE TRAINS (il cartello è
@@ -83,20 +88,21 @@ rotaie a sinistra.
 **Chi guarda** è sul lato sud dell’incrocio. **Di fronte** Station Road, con la torretta della
 stazione in fondo. **A sinistra** lo Swan Hotel, bianco, con il cigno sul portico e l’arco per le
 carrozze; dietro, il camino e la torre della birreria. **A destra** il posto di polizia, di mattoni rossi,
-con la lampada azzurra sopra la porta; poi le case basse di High Street.
+con la lampada azzurra sopra la porta, appesa a tre ferri che partono dal muro; poi le case basse di High Street.
 **In mezzo** il palo indicatore: EPSOM a est, GUILDFORD a ovest, STATION a nord.
-**Per terra** terra battuta, solchi e marciapiedi di mattoni.
+**Per terra** terra battuta, solchi e marciapiedi di mattoni; a destra l’attraversamento di cubetti di
+granito, largo sette piedi.
 **Luci.** *Notte*: due lampioni a gas, le finestre dell’albergo, la lampada azzurra.
 Tra il posto di polizia e il negozio accanto c’è un passaggio con il cancello: i due tetti
 non si toccano.
 
 ## 4. Il posto di polizia (104)
 
-**Chi guarda** è appena entrato. **A sinistra** la porta sulla strada e la finestra: fuori si vede
-la lampada azzurra. **In fondo**, da sinistra: gli elmetti e le mantelle ai pioli; la porta della
+**Chi guarda** è appena entrato. **A sinistra** la finestra con le sbarre e, più in là, la porta sulla
+strada, nello stesso ordine della facciata; fuori si vede la lampada azzurra. **In fondo**, da sinistra: gli elmetti e le mantelle ai pioli; la porta della
 cella, di quercia chiodata, con lo spioncino, e le chiavi appese; l’orologio, che segna
 l’ora del gioco, sopra la carta del Surrey; la stufa di ghisa, con il bollitore. **A destra** il banco del sergente, alto, con il registro
-aperto, il calamaio e la lanterna cieca; dietro, gli avvisi. **Muri** crema sopra, verde
+aperto, il calamaio e la lanterna cieca; dietro, gli avvisi e due mensole di registri e fascicoli. **Muri** crema sopra, verde
 scuro sotto, come in ogni ufficio pubblico. **Per terra** lastre di pietra.
 La cella non è una stanza del gioco: resta chiusa.
 **Luci.** *Mattina*: dalla finestra e dal fuoco. *Notte*: il gas è spento, perché per il gioco
