@@ -91,7 +91,26 @@ test('A train is in the picture while it stands at the platform, seen from eithe
   session.game.teleport(21); assert.deepEqual(stage().trains, { near: false, far: true }); assert.equal(stage().key, 'kings-cross-platform-two');
   session.game.teleport(19); assert.deepEqual(stage().trains, none);
   // Whoever gets in leaves the platform, and the train leaves with him.
-  session.game.teleport(20); while (!stage().trains.near) play('WAIT'); const aboard = play('GET INTO TRAIN'); assert.deepEqual(aboard.trains.near, true); assert.deepEqual(aboard.cast, []); while (stage().key) play('WAIT'); assert.deepEqual(stage().trains, none);
+  session.game.teleport(20); while (!stage().trains.near) play('WAIT'); const aboard = play('GET INTO TRAIN'); assert.equal(aboard.key, 'underground-train'); assert.equal(aboard.name, 'platform one'); assert.equal(aboard.ride, 'still'); assert.deepEqual(aboard.cast, [holmes('train')]);
+  while (stage().ride === 'still') play('WAIT'); assert.equal(stage().key, 'underground-train'); assert.equal(stage().ride, 'moving'); assert.deepEqual(stage().trains, none);
+});
+
+test('Holmes meets Lestrade at platform three and finds him again on the train, through the country and the goods yard', () => {
+  const { session, stage, play } = game(), lestrade = at => ({ who: 2, at, pose: 'alone' }), entities = () => session.game.world.entities;
+  session.game.teleport(22); while (!stage().cast.some(c => c.who === 2)) play('WAIT'); assert.deepEqual(stage().cast, [holmes('standing'), lestrade('standing')]); assert.equal(stage().key, 'kings-cross-platform-three');
+  while (entities()[2].parent === null) play('WAIT'); assert.equal(stage().trains.near, true); assert.deepEqual(stage().cast, [holmes('standing')], 'who is in the train stays in the text for who is not');
+  const seated = play('GET INTO TRAIN'); assert.equal(seated.key, 'country-train'); assert.equal(seated.name, 'platform three'); assert.equal(seated.ride, 'still'); assert.deepEqual(seated.cast, [holmes('train'), lestrade('train')]);
+  while (stage().ride === 'still') play('WAIT'); assert.equal(stage().ride, 'moving'); assert.equal(session.request('state').room, 3); assert.equal(stage().key, 'country-train'); assert.deepEqual(stage().cast, [holmes('train'), lestrade('train')]);
+  while (stage().ride === 'moving') play('WAIT'); assert.equal(stage().ride, 'still'); assert.equal(session.request('state').room, 54); assert.deepEqual(stage().cast, [holmes('train')], 'he gets off at Leatherhead');
+  while (stage().ride === 'still') play('WAIT'); assert.equal(stage().ride, 'shunting'); assert.equal(session.request('state').room, 4); assert.equal(stage().key, 'country-train');
+});
+
+test('Each train shows its own compartment, and only the people in it', () => {
+  const { session } = game(), entities = session.game.world.entities, view = (room, change) => stageOf({ ...session.request('state'), room }, entities.map(e => ({ ...e, ...change[e.id] })), scenes), inside = (parent, room) => ({ parent, rooms: [room] });
+  const trains = entities.filter(e => e.name === 'steam train').map(e => e.id); assert.deepEqual(trains, [36, 37, 38, 39, 40, 41, 42, 43]);
+  for (const id of trains) assert.equal(view(2, { 0: inside(id, 2) }).key, entities[id].rooms[0] === 3 || id >= 42 ? 'country-train' : 'underground-train');
+  assert.deepEqual(view(2, { 0: inside(37, 2), 2: inside(38, 2), 3: inside(37, 2) }).cast, [holmes('train'), watson('train')]);
+  assert.deepEqual(view(1, { 0: inside(30, 1), 2: inside(30, 1) }).cast, [holmes('cab'), { who: 2, at: 'cab', pose: 'alone' }]);
 });
 
 test('A train that comes and goes within one WAIT stays in the picture long enough to be seen', () => {

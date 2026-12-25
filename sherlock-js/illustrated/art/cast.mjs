@@ -1,14 +1,15 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
-//   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson
-//   data-at    "standing", the entity of the armchair, or "cab"
+//   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
+//              2 Lestrade
+//   data-at    "standing", the entity of the armchair, "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees) or "lap" (on somebody's knees)
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 import { Figure } from './figure.mjs';
-import { RIDING, STANDING, SITTING } from './bodies.mjs';
+import { PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson' }, HOLMES = [0, 1, 100], WATSON = 3;
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade' }, HOLMES = [0, 1, 100], WATSON = 3, LESTRADE = 2;
 
 function place(s, id, at, flip, attributes, draw, under = () => {}) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; draw(f); if (!f.out.length) return;
@@ -17,10 +18,13 @@ function place(s, id, at, flip, attributes, draw, under = () => {}) {
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
 
-/** Holmes, whoever he is today, and Watson on their feet: [x, y, turned to the left]. */
-export function standing(s, dress, { holmes, watson, z = 0 }) {
-  const spot = who => who === WATSON ? watson : holmes, far = who => s.view([...spot(who).slice(0, 2), z])[1];
-  for (const who of [...HOLMES, WATSON].sort((a, b) => far(b) - far(a))) papers(who, paper => {
+const spotOf = ({ holmes, watson, lestrade }) => who => who === WATSON ? watson : who === LESTRADE ? lestrade : holmes;
+const people = ({ lestrade }) => [...HOLMES, WATSON, ...(lestrade ? [LESTRADE] : [])];
+
+/** Holmes, whoever he is today, Watson and, where he can come, Lestrade on their feet: [x, y, turned to the left]. */
+export function standing(s, dress, { z = 0, ...spots }) {
+  const spot = spotOf(spots), far = who => s.view([...spot(who).slice(0, 2), z])[1];
+  for (const who of people(spots).sort((a, b) => far(b) - far(a))) papers(who, paper => {
     const [x, y, flip = false] = spot(who);
     place(s, `w${who}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'alone', ...sheet(paper) }, f => STANDING[WHO[who]][dress](f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
@@ -35,7 +39,15 @@ export function sitters(s, chair, [x, y], flip, part) {
   for (const [pose, set] of [['alone', SITTING.watson], ['lap', SITTING.lap]]) if (part === 'base') layer(WATSON, pose, set); else papers(WATSON, paper => layer(WATSON, pose, set, { paper }, paper));
 }
 
-/** Side by side in a cab: where each neck is, in the scene. Watson looks at Holmes. */
-export function riders(s, { holmes, watson }) {
-  for (const who of [...HOLMES, WATSON]) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, who === WATSON ? watson : holmes, who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
+/** Side by side in a cab: where each neck is, in the scene. Watson looks at Holmes; a third
+ *  person squeezes in between them, a little behind. */
+export function riders(s, spots) {
+  const spot = spotOf(spots); for (const who of [LESTRADE, ...HOLMES, WATSON]) if (spot(who)) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, spot(who), who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
+}
+
+/** On the benches of a train, the farthest first: [x, y, turned to the left]. */
+export function passengers(s, spots) {
+  const spot = spotOf(spots); for (const who of people(spots).sort((a, b) => spot(b)[1] - spot(a)[1])) papers(who, paper => {
+    const [x, y, flip = false] = spot(who); place(s, `t${who}${paper ? 'p' : ''}`, [x, y, 0], flip, { 'data-who': who, 'data-at': 'train', 'data-pose': 'alone', ...sheet(paper) }, f => PASSENGER[WHO[who]](f, paper));
+  });
 }

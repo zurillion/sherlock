@@ -24,9 +24,15 @@ la linea di Leatherhead sono di un minuto più tardi.
 
 ## Riferimenti
 
-- **La stazione** di Lewis Cubitt, 1852: due volte affiancate da 32 metri, e la
+- **La stazione** esiste: è di Lewis Cubitt, 1852. Due volte affiancate da 32 metri, e la
   facciata che le lascia vedere, due enormi lunette vetrate con in mezzo la torre
-  dell’orologio, tutta di mattoni gialli di Londra, quasi senza ornamenti.
+  dell’orologio, alta 34 metri, tutta di mattoni gialli di Londra, quasi senza
+  ornamenti ([Wikipedia](https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station)).
+  Il disegno segue [un’incisione del 1852](https://commons.wikimedia.org/wiki/File:Kings_Cross_ILN_1852.jpg),
+  [una foto del 2014](https://commons.wikimedia.org/wiki/File:King's_Cross_station,_August_2014.jpg) e
+  [una vista da Euston Road](https://commons.wikimedia.org/wiki/File:London_-_Euston_Road_-_View_NE_on_King's_Cross_Railway_Station_1852_by_Lewis_Cubitt.jpg).
+  Dei 34 metri e dei 32 abbiamo la misura; le altre sono prese a occhio dalle foto. Le insegne
+  «GREAT NORTHERN» e «RAILWAY» sono un’invenzione.
 - **La stazione della Metropolitan**, 1863, la prima ferrovia sotterranea del mondo:
   due banchine ai lati di due binari, muri di sostegno di mattoni con arcate cieche,
   una volta di ferro e vetro, le gallerie alle estremità.
@@ -37,10 +43,12 @@ la linea di Leatherhead sono di un minuto più tardi.
 ## 1. King’s Cross Road (18)
 
 **Chi guarda** è sulla carreggiata, di fronte alla stazione e un poco a destra.
-**Fondo**: la facciata intera. Un portico basso di mattoni con sei arcate davanti
-agli ingressi; sopra, le due lunette, ciascuna divisa da montanti; al centro la torre
-quadrata, con l’orologio sulle quattro facce e la torretta a piramide. L’orologio
-segna l’ora del gioco.
+**Fondo**: la facciata intera. In basso tre arcate per parte, con le porte; sopra, le
+due lunette, ciascuna divisa da montanti e chiusa da tre ghiere di mattoni; ai lati,
+due pilastri massicci. Al centro la torre: sporge dalla facciata per tutta l’altezza, e
+passa **davanti** al parapetto; sotto l’orologio si stringe di un gradino. Ha una sola
+feritoia, una cornice su mensole e un tetto basso con la banderuola. A destra l’arco
+dei cab, a sinistra gli uffici. L’orologio segna l’ora del gioco.
 **Primo piano**: marciapiede a destra, dove stanno Holmes e Watson; carreggiata a
 sinistra, con le due posizioni dei cab: la prima vicina, la seconda davanti alla stazione.
 **Luci.** *Mattina*: foschia dorata. *Notte*: blu; le lunette accese dall’interno.

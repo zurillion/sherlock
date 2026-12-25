@@ -1,8 +1,11 @@
 // What the picture must show for a state of the game. Presentation only: it
 // reads the state and the entities, and never changes them.
 const PASSABLE = 32; // The attribute that opening a door sets.
-const WATSON = 3, CHRONICLE = 25, ARMCHAIRS = [23, 24];
+const WATSON = 3, LESTRADE = 2, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
+// The trains, by the line they run on, and the room each line travels through; the ones for
+// Leatherhead also have a room where they are shunted from one platform to the other.
+const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <= 41 ? UNDERGROUND : id === 42 || id === 43 ? COUNTRY : null;
 
 const ACROSS = { 20: 21, 21: 20, 22: 23, 23: 22 }; // The platforms of King's Cross, in pairs with the rails between.
 
@@ -12,18 +15,19 @@ export function lightOf({ hour, period }) {
   return h >= 20 || h < 6 ? 'night' : 'morning';
 }
 
-/** Who is in the picture, and how: Holmes under the identity of the moment, and Watson.
+/** Who is in the picture, and how: Holmes under the identity of the moment, Watson and Lestrade.
  * An armchair of the game holds two people, and forgets who sat down first: then
  * Watson is always the one on the other's knees. In the dark Holmes still knows where
- * he is himself, and who is sitting on him. In a cab there are only the people who sit
- * in that one: two cabs can be in the same room. Whoever is inside something that has
- * no drawing, or in a cab while Holmes is in the street, stays in the text. */
-function castOf(state, entities, cab) {
-  const player = entities[state.player_id], watson = entities[WATSON];
-  const place = e => cab !== null ? e.parent === cab ? 'cab' : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;
+ * he is himself, and who is sitting on him. In a cab or a train there are only the people who sit
+ * in that one: two can be in the same room. Whoever is inside something that has
+ * no drawing, or in a cab or a train while Holmes is outside, stays in the text. */
+function castOf(state, entities, vehicle, at) {
+  const player = entities[state.player_id], watson = entities[WATSON], lestrade = entities[LESTRADE];
+  const place = e => vehicle !== null ? e.parent === vehicle ? at : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;
   const here = place(player), there = watson.rooms.includes(state.room) ? place(watson) : null, together = ARMCHAIRS.includes(here) && here === there, cast = [];
   if (here !== null) cast.push({ who: state.player_id, at: here, pose: together ? 'under' : 'alone' });
   if (there !== null && (together || !state.dark)) cast.push({ who: WATSON, at: there, pose: together ? 'lap' : 'alone', paper: entities[CHRONICLE].parent === WATSON });
+  const third = lestrade.rooms.includes(state.room) ? place(lestrade) : null; if (['standing', 'cab', 'train'].includes(third) && !state.dark) cast.push({ who: LESTRADE, at: third, pose: 'alone' });
   return cast;
 }
 
@@ -58,16 +62,18 @@ export function holdTrains(trains, held, time) {
  * dark without a lamp: the place is still described, only the things in it are
  * not. So the night picture stays, without them. */
 export function stageOf(state, entities, scenes) {
-  // Whoever has got into a cab sees its inside, also while it stands in the street.
-  const { parent } = entities[state.player_id], cab = CABS.includes(parent) ? parent : null;
-  const scene = scenes.find(s => s.room === (cab === null ? state.room : TRAVELLING)) ?? null, cast = castOf(state, entities, cab);
+  // Whoever has got into a cab or a train sees its inside, also while it stands still.
+  const { parent } = entities[state.player_id], cab = CABS.includes(parent) ? parent : null, line = lineOf(parent), moving = [TRAVELLING, UNDERGROUND, COUNTRY, SHUNTED].includes(state.room);
+  const scene = scenes.find(s => s.room === (cab !== null ? TRAVELLING : line ?? state.room)) ?? null, cast = castOf(state, entities, cab ?? (line && parent), cab === null ? 'train' : 'cab');
   return {
     key: scene?.key ?? null, name: state.name, light: lightOf(state.clock),
     hour: state.clock.hour, minute: state.clock.minute,
     cast,
     // The cab Holmes is in, whether it is on its way, and the ones that wait in this street.
-    cab, moving: state.room === TRAVELLING, cabs: cab === null ? CABS.filter(id => entities[id].parent === null && entities[id].rooms.includes(state.room)) : [],
+    cab, moving, cabs: cab === null && line === null ? CABS.filter(id => entities[id].parent === null && entities[id].rooms.includes(state.room)) : [],
     trains: trainsOf(state),
+    // What goes past the windows of the cab or the train he is in.
+    ride: state.room === SHUNTED ? 'shunting' : moving ? 'moving' : 'still',
     // A thing is in its place only while nobody carries or wears it. A chair can be felt in the dark by who sits in it.
     present: id => { const e = entities[id]; return Boolean(e) && (!state.dark || cast.some(c => c.at === id)) && e.parent === null && e.rooms.includes(state.room); },
     open: id => Boolean(entities[id].attributes & PASSABLE),

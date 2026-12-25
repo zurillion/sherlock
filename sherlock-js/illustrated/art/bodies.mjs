@@ -2,10 +2,10 @@
 // Feet at the origin when they stand; the middle of the armchair when they sit.
 import { INK } from './kit.mjs';
 import { edges } from './figure.mjs';
-import { holmesHead, chineseHead, oldHead, stoutHead, thinHead, watsonHead } from './heads.mjs';
+import { holmesHead, chineseHead, lestradeHead, oldHead, stoutHead, thinHead, watsonHead } from './heads.mjs';
 
 const SKIN = '#e9bd94', RUDDY = '#e6b08a', LINEN = '#f3ead6', GOLD = '#d8b04c', BLACK = '#1b181f';
-const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a58a5e', TWEED = '#8a5e3a', MUSTARD = '#c39a3d', NAVY = '#2b3654', SILK = '#274b86', ULSTER = '#6f6148';
+const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a58a5e', TWEED = '#8a5e3a', MUSTARD = '#c39a3d', NAVY = '#2b3654', SILK = '#274b86', ULSTER = '#6f6148', DUST = '#c3ad87', SERGE = '#3b3b46', SALLOW = '#dfb583';
 
 /** A sleeve, a trouser leg: the left side of it in shade. A sleeve grows out of the
  *  shoulder without a seam: its inner edge is drawn only from the armpit down. */
@@ -193,6 +193,31 @@ function watsonStreet(f, paper) {
   f.put({ x: 0, y: 148.5 }, () => watsonHead(f, { hat: true }));
 }
 
+/** Lestrade's light dustcoat, open over the dark suit of Scotland Yard; from the neck down to the hem. */
+function dustcoat(f, hem = 50) {
+  f.shape([[-13, 142], [13, 142], [14, 118], [12, 92], [-13, 92]], SERGE, { sw: 0 }); f.shape([[-6.4, 146], [6.4, 146], [3, 128], [.4, 125], [-3, 128]], LINEN, { sw: .5 }); neck(f, 0, 148, SALLOW, 5.2); collar(f, 0, 147, '#5e2a48');
+  f.shape([[5, 144], [9.4, 138], [8, 126], [1.6, 117, 1], [2.6, 127]], '#4a4a58', { sw: .5 }); f.shape([[-5.4, 144], [-9.6, 138], [-8, 126], [1.6, 117, 1], [-2.4, 128]], '#4a4a58', { sw: .5 }); f.line([[1.6, 117], [2.4, 104], [2, 92]], { sw: .5 }); for (const y of [112, 104, 96]) f.dot(4.4, y, .85, '#15131a', .3);
+  f.line([[4, 108], [8, 104.6], [11.6, 107]], { sw: 1.2 }).line([[4, 108], [8, 104.6], [11.6, 107]], { sw: .7, stroke: '#c9c7c2' });
+  const right = f.shape([[6, 148.6], [13, 145], [19.4, 138.6], [19.4, 120], [17.4, 100], [19, 74], [20.6, hem, 1], [9.6, hem - 2.4, 1], [10, 80], [10.6, 104], [9.4, 124], [6, 138]], DUST); f.hatch(right, { angle: 72, gap: 2, sw: .22, op: .5 });
+  const left = f.shape([[-6, 148.6], [-14, 145], [-21, 138.4], [-21.4, 120], [-19.4, 100], [-21.4, 74], [-23, hem, 1], [-11, hem - 3, 1], [-10.6, 80], [-11, 104], [-9.6, 124], [-6, 138]], DUST); f.shade(left, [[-28, 150], [-14.6, 146], [-14.6, 120], [-13, 96], [-15, hem - 8], [-30, hem - 8]], { gap: 1.8 });
+  f.lines([[[-14, 96], [-15.6, 72], [-15, hem + 3]], [[15, 96], [16, 72], [16, hem + 4]]], { sw: .4, op: .8 }); for (const y of [118, 104, 90]) f.dot(12.4, y, 1.1, '#6b5233', .35);
+  f.shape([[5.6, 149.4], [9.8, 146.6], [13.6, 137], [11, 133.6], [12, 129.6], [8.4, 118, 1], [6, 132], [4.8, 142]], '#d2be9a', { sw: .52 }); f.shape([[-6, 149.4], [-11, 146.6], [-14.6, 137], [-11.6, 133.4], [-12.8, 129.4], [-8.6, 117, 1], [-6, 132], [-5, 142]], '#b59d75', { sw: .52 });
+}
+/** Lestrade on his feet, small and straight: the notebook ready, the pencil behind it. */
+function lestradeStanding(f) {
+  f.put({ size: .945 }, () => {
+    // Dark trousers into leather leggings, as for a day in the country; the left foot turns in.
+    shoe(f, 9.6, 9.4, { fill: '#2b1d17', size: .95 }); shoe(f, -9.4, 8.4, { fill: '#2b1d17', size: .95, turn: 7 });
+    for (const [x, w, k] of [[9.4, 7.6, 1], [-9.6, 8, 0]]) { tube(f, [[x - .6, 84, w + 1], [x, 58, w], [x, 34, w - .6]], SERGE); const g = tube(f, [[x, 38, w - .6], [x + .2, 24, w - .2], [x + (k ? .6 : 0), 6.4, w - 1.4]], '#7b5232'); f.inside(g, () => f.lines([[[x + 3.4, 40], [x + 3.8, 22], [x + 3.4, 6]]], { sw: .5 })); for (const y of [32, 26, 20, 14]) f.dot(x + 4.8, y, .6, GOLD, .25); }
+    f.shape([[-17, 96], [16, 96], [16.4, 82], [1, 72], [-17.6, 82]], SERGE, { sw: 0 });
+    dustcoat(f);
+    // The far arm holds the notebook up, where he can read it.
+    tube(f, [[12.6, 139, 5], [19.4, 124, 6.8], [21.6, 111, 6.4], [15.6, 103, 5.6]], DUST, { sleeve: true }); f.put({ x: 9, y: 106, turn: 12 }, () => { f.shape([[-6.4, -6, 1], [5.6, -6, 1], [5.6, 8.6, 1], [-6.4, 8.6, 1]], '#1c1a20', { sw: .6 }); f.shape([[-5.4, -5, 1], [5.4, -5, 1], [5.4, 9.4, 1], [-5.4, 9.4, 1]], '#ece3cb', { sw: .5 }); f.lines([6.6, 4.2, 1.8, -.6].map(y => [[-4, y], [3.6 - (y < 0 ? 3 : 0), y]]), { sw: .42, op: .75 }); f.line([[-5.8, 9.4], [5.8, 9.4]], { sw: 1.4, stroke: '#8c2434' }); }); fist(f, 12.4, 99, { turn: 150, skin: SALLOW });
+    tube(f, [[-13.8, 140, 5.4], [-20, 126, 7.2], [-22.4, 107, 6.8], [-20, 93, 6]], DUST, { sleeve: true }); f.shape([[-26, 94.6], [-14.6, 95.4], [-14.8, 91.6], [-25.8, 90.6]], LINEN, { sw: .45 }); fist(f, -19.8, 86, { turn: -84, skin: SALLOW }); f.line([[-27.4, 112], [-22.6, 109.4], [-19.6, 110.4]], { sw: .42 });
+    f.put({ x: 0, y: 148.4 }, () => lestradeHead(f));
+  });
+}
+
 // ---------------------------------------------------------------- seated
 // Seen almost from the front, as the armchair is. What a seated figure needs is
 // returned in two parts: `base` goes before the near arm of the chair, `front` after it.
@@ -345,7 +370,7 @@ const ON_LAP = {
 export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man': UNDER('china-man'), 'old-man': UNDER('old-man') }, lap: ON_LAP };
 
 
-export const STANDING = { holmes: { home: holmesHome, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet } };
+export const STANDING = { holmes: { home: holmesHome, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding } };
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
@@ -374,5 +399,64 @@ export const RIDING = {
     arm([[13.4, -9, 5.6], [23, -23, 8], [25, -33, 7.4], [22, -40, 6.4]]); arm([[-16, -8, 6.2], [-26, -22, 8.2], [-27, -33, 7.6], [-22, -40, 6.6]]);
     f.put({ x: -1, y: -73, size: .62 }, () => newspaper(f, false)); for (const k of [-1, 1]) f.put({ x: k * 22.6, y: -29, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], '#6d4a30', { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
     f.put({ y: .4 }, () => watsonHead(f, { hat: true, down: true }));
+  },
+  lestrade(f) {
+    f.put({ size: .945 }, () => { f.put({ y: -148 }, () => dustcoat(f, 40)); const arm = l => tube(f, l, DUST, { sleeve: true }); arm([[12.6, -9, 5], [20, -24, 6.8], [22.4, -40, 6.6], [19, -60, 6.4]]); arm([[-13.8, -8, 5.4], [-21, -23, 7.2], [-24, -40, 7], [-21, -60, 6.8]]); f.put({ y: .4 }, () => lestradeHead(f)); });
+  },
+};
+
+// ---------------------------------------------------------------- in a train
+/** A shoe from its side, toe to the right; origin at the ankle. */
+function sideShoe(f, x, y, fill) {
+  f.put({ x, y }, () => { f.shape([[-5.4, 4, 1], [5.2, 4, 1], [6.4, .4], [11, -3], [17.6, -5], [20, -8], [19, -10.4, 1], [-5.6, -10.4, 1], [-6.6, -4]], fill); f.line([[-5.8, -8.6], [6, -8.8], [19.4, -8.8]], { sw: .45, stroke: '#8b8f9c' }).lines([[[2.6, -.4], [6, -1.4]], [[4.6, -2.6], [8, -3]]], { sw: .45, stroke: '#8b8f9c' }); });
+}
+/** Legs of somebody on a bench that faces to the right: both thighs go that way, the far one first. */
+function sideLegs(f, cloth, shoeFill, { gaiter } = {}) {
+  sideShoe(f, 33, 9, shoeFill); f.shade(f.shape([[-2, 63], [18, 65], [32, 62], [39.6, 54], [40, 40], [38.4, 10, 1], [26.4, 10, 1], [25, 38], [20, 46], [-2, 46]], cloth), [[20, 48], [31, 50], [33, 38], [32, 6], [20, 6]], { op: .35 });
+  sideShoe(f, 21.4, 2, shoeFill); const s = f.shape([[-14, 60], [8, 61], [23, 57], [30.6, 48], [30.6, 34], [28.4, 3, 1], [15.4, 3, 1], [14.6, 32], [10, 42.6], [-14, 42.6]], cloth);
+  f.shade(s, [[-16, 46], [10, 47], [20, 43], [21, 30], [20, 0], [10, 0], [10, 36], [-16, 36]], { op: .4 }); f.lines([[[14, 42], [20, 47], [28, 48]], [[17, 38], [22, 41]]], { sw: .4, op: .8 });
+  if (gaiter) f.inside(s, () => { f.shape([[12, 27, 1], [32, 29, 1], [31, 0, 1], [12, 0, 1]], gaiter, { sw: .6 }); f.line([[24.6, 28], [24.8, 14], [23.8, 2]], { sw: .5 }); for (const y of [24, 18, 12, 6]) f.dot(26.6, y, .6, GOLD, .25); });
+}
+/** The skirt of a coat over the near thigh, falling from the knee. */
+function sideSkirt(f, fill, { low = 20, back = -24, pattern } = {}) {
+  const s = f.shape([[-20, 74], [4, 72], [18, 64], [28, 59], [33.4, 49], [33.6, 36], [32, low + 2, 1], [20, low - 1], [12, low + 3, 1], [11, 34], [2, 40], [-10, 39], [back, 41, 1], [back, 58]], fill); if (pattern) pattern(s);
+  f.shade(s, [[-28, 52], [2, 50], [18, 48], [22, 38], [21, low - 4], [8, low - 4], [6, 36], [-28, 36]], { op: .4 }); f.lines([[[12, 58], [22, 54], [27, 44]], [[2, 62], [12, 56], [18, 47]], [[27, 40], [26.6, low + 6]]], { sw: .45, op: .8 }); return s;
+}
+const waist = (f, y, draw) => { const s = f.shape([[-60, y, 1], [60, y, 1], [60, 190, 1], [-60, 190, 1]], 'none', { sw: 0 }); f.inside(s, draw, { sw: 0 }); };
+
+/** On a bench, turned three quarters towards us and facing right; origin on the floor, under the hips. */
+export const PASSENGER = {
+  holmes(f) {
+    const plaid = s => checks(f, s); sideLegs(f, '#4a4148', BLACK); f.put({ x: -3, y: 112 }, () => { const s = f.shape([[-12, -14], [-20, -34], [-21, -60], [16, -60], [16, -34], [10, -14]], CAPE); plaid(s); f.shade(s, [[-28, 0], [-12, 0], [-12, -60], [-28, -60]], { op: .4 }); });
+    sideSkirt(f, CAPE, { low: 17, pattern: plaid });
+    // The cane between the knees, both gloves on it.
+    f.line([[36.4, 70], [38, 36], [40, -3]], { sw: 2.5 }).line([[36.4, 70], [38, 36], [40, -1.6]], { sw: 1.4, stroke: '#6d4122' });
+    tube(f, [[14, 66, 6], [24, 64, 5.8], [32, 66, 5.2]], CAPE); f.shape([[33.4, 71], [39.4, 71], [40, 74.6], [36.4, 76.6], [33, 74.6]], GOLD, { sw: .5 }); fist(f, 36.4, 67.4, { skin: '#4a3024' });
+    tube(f, [[8, 60, 6.4], [20, 58, 6.2], [30, 60, 5.4]], CAPE); f.put({ x: -3, y: -46 }, () => caped(f)); fist(f, 33.6, 60.4, { skin: '#4a3024' });
+  },
+  'china-man'(f) {
+    sideLegs(f, '#2d3140', BLACK); f.put({ x: -3, y: 112 }, () => TORSO['china-man'](f)); sideSkirt(f, SILK, { low: 10, pattern: q => MEDAL(f, q, 0) }); gold(f, [[12, 14.4], [20, 10.6], [31.8, 13.4]], 2);
+    SLEEVE['china-man'](f, [[8, 101, 5], [18, 88, 6.8], [22, 74, 7.4], [15, 66, 7.8], [6, 66, 8.2]]); SLEEVE['china-man'](f, [[-16, 101.4, 5.2], [-23, 87, 7.2], [-23, 73, 8], [-12, 65, 8.4], [3, 66, 8.6]]); gold(f, [[3, 57.6], [5, 66], [2.8, 74.6]], 2.2); f.put({ x: -3, y: 112 }, () => chineseHead(f));
+  },
+  'old-man'(f) {
+    const plaid = s => checks(f, s, { gap: 4.4, op: .5 }); sideLegs(f, LEGS['old-man'], '#3a2a20'); f.put({ x: 0, y: 105 }, () => TORSO['old-man'](f)); sideSkirt(f, ULSTER, { low: 15, pattern: plaid }); patches(f, [[24, 40, 3.6, 4.6, -12, '#8a5a3a']]);
+    knotty(f, [36, 72], [41, -3]); f.shape([[32, 71], [39, 71], [40, 74.6], [36, 76.4], [31.6, 74.6]], '#7a5a34', { sw: .5 });
+    SLEEVE['old-man'](f, [[12, 93.6, 4.8], [22, 82, 6.2], [25, 73, 6], [31, 69, 5.4]]); fist(f, 35.6, 68.4); SLEEVE['old-man'](f, [[-13, 95, 5.4], [-21, 80, 7], [-14, 67, 7], [6, 61, 6.4], [25, 61.6, 5.6]]); fist(f, 31, 62); patches(f, [[-20, 76, 3.4, 4.2, 10, '#4e5a48']]); f.put({ x: 1, y: 106 }, () => oldHead(f));
+  },
+  watson(f, paper) {
+    sideLegs(f, TWEED, '#3a2218'); waist(f, 52, () => f.put({ x: -2, y: -36.5 }, () => overcoat(f))); sideSkirt(f, NAVY, { low: 18, back: -29 }); const arm = l => tube(f, l, NAVY, { tone: .34, sleeve: true }), GLOVE = '#6d4a30';
+    if (!paper) { arm([[11.4, 103, 5.6], [22, 87, 7.8], [25, 73, 7.2], [27, 64, 6.2]]); fist(f, 29.4, 58.6, { turn: -40, skin: GLOVE }); arm([[-18, 104, 6.2], [-27, 88, 8.2], [-24, 73, 8], [-10, 63, 7], [4, 60, 6.2]]); fist(f, 9.6, 59.4, { turn: -8, skin: GLOVE }); f.put({ x: -2, y: 112.4 }, () => watsonHead(f, { hat: true })); return; }
+    arm([[11.4, 103, 5.6], [23, 89, 7.8], [29, 80, 7], [32, 76, 6.2]]); arm([[-18, 104, 6.2], [-28, 89, 8.2], [-28, 78, 7.6], [-20, 73, 6.6]]);
+    f.put({ x: 6, y: 33, size: .7 }, () => newspaper(f, false)); for (const [x, flip] of [[-20.4, false], [32.6, true]]) f.put({ x, y: 84, flip }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], GLOVE, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+    f.put({ x: -2, y: 112.4 }, () => watsonHead(f, { hat: true, down: true }));
+  },
+  lestrade(f) {
+    f.put({ size: .945 }, () => {
+      sideLegs(f, SERGE, '#2b1d17', { gaiter: '#7b5232' }); waist(f, 54, () => f.put({ x: -3, y: -36 }, () => dustcoat(f, 40))); sideSkirt(f, DUST, { low: 31 });
+      // The notebook on his knee, and the pencil over it.
+      f.put({ x: 24, y: 68, turn: -16 }, () => { f.shape([[-9, -3.4, 1], [8, -3.4, 1], [10.6, 5.6, 1], [-6.4, 5.6, 1]], '#1c1a20', { sw: .6 }); f.shape([[-8, -2.6, 1], [7.6, -2.6, 1], [10, 5.8, 1], [-5.6, 5.8, 1]], '#ece3cb', { sw: .5 }); f.lines([[[-3.4, 3.4], [6.4, 3.4]], [[-4.2, 1.2], [4, 1.2]]], { sw: .4, op: .75 }); f.line([[-5.8, 5.8], [10, 5.8]], { sw: 1.4, stroke: '#8c2434' }); });
+      const arm = l => tube(f, l, DUST, { sleeve: true }); arm([[10, 103, 5], [19, 88, 6.6], [24, 76, 6], [29, 71, 5.2]]); fist(f, 32.6, 68, { turn: -30, skin: SALLOW }); arm([[-16.8, 104, 5.4], [-24, 89, 7.2], [-21, 76, 7], [-6, 70, 6.2], [9, 72, 5.4]]); f.line([[19, 71], [25, 82]], { sw: 1.5 }).line([[19.4, 71.6], [25, 82]], { sw: .9, stroke: GOLD }); fist(f, 14.6, 73, { turn: 6, skin: SALLOW });
+      f.put({ x: -3, y: 112.4 }, () => lestradeHead(f));
+    });
   },
 };

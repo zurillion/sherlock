@@ -1,7 +1,7 @@
 # I personaggi: descrizioni
 
-Per ora Holmes, nelle sue tre identità, e Watson, nei cinque luoghi di Baker
-Street, nei sei di King’s Cross e dentro il cab. I due cabbie sono descritti con [la loro
+Per ora Holmes, nelle sue tre identità, Watson e l’ispettore Lestrade, nei luoghi di Baker
+Street e di King’s Cross, dentro il cab e dentro i treni. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
 ## Che cosa dice il gioco
@@ -12,6 +12,7 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | Travestirsi toglie l’abito dalla parete dello sgabuzzino | L’abito indossato è quello appeso: stessi colori, stessi dettagli |
 | Ci si siede solo nelle due poltrone (23 e 24) | Una posa seduta, specchiata secondo la poltrona |
 | **Una poltrona accetta due persone.** Se Watson segue Holmes e Holmes si siede, Watson si siede nella stessa poltrona | Watson sta sulle ginocchia di Holmes, chiunque dei due sia arrivato prima: lo stato del gioco non ricorda l’ordine |
+| In un treno si sta seduti uno di fronte all’altro | Una quarta posa, di tre quarti, con cappotto e cappello. Vedi [Dentro i treni](locations/trains.md) |
 | In un cab si sta seduti fianco a fianco, dietro le mezze porte | Una terza posa, dalla vita in su: Holmes a sinistra, Watson a destra |
 | Watson ha in mano il *Daily Chronicle* (25) finché non lo cede | Seduto lo legge aperto, in piedi lo tiene ripiegato in mano |
 | Holmes può raccogliere oggetti, per esempio la lampada (22) | Non si vede: l’oggetto lascia la stanza, ma resta solo nel testo |
@@ -66,6 +67,30 @@ baffi (*Charles Augustus Milverton*).
 - **In strada**: lo stesso completo sotto un cappotto blu scuro, bombetta nera.
 - **Seduto**: dritto e comodo, il giornale aperto davanti. Senza giornale, le
   mani sulle ginocchia.
+
+## Lestrade (2)
+
+**Doyle** ne parla in più racconti, sempre allo stesso modo: piccolo, asciutto, giallognolo,
+con gli occhi scuri e un muso da topo (*A Study in Scarlet*), da furetto (*The Boscombe
+Valley Mystery*). In *The Cardboard Box* è asciutto e curato come sempre. In campagna,
+a Boscombe, porta uno spolverino chiaro e gambali di cuoio. **Paget** lo disegna con
+la bombetta, l’abito scuro, il colletto bianco, le basette corte e senza baffi. Vedi
+[la tavola di *The Cardboard Box*](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg),
+[quella di *Boscombe Valley*](https://commons.wikimedia.org/wiki/File:Bosc-04.jpg) e
+[la voce di Wikipedia](https://en.wikipedia.org/wiki/Inspector_Lestrade).
+
+- **Che cosa dice il gioco**: il lunedì mattina lascia Parliament Street, prende un cab
+  fino a King’s Cross e il treno delle 9.25 per Leatherhead. È una giornata in campagna:
+  perciò l’abito è quello di Boscombe.
+- **Corpo**: 165 cm, sottile, dritto. Arriva al mento di Holmes. La testa è poco più grande
+  del vero, perché la faccia si legga.
+- **Viso**: carnagione giallastra; naso lungo e appuntito, poco mento; occhi scuri e
+  vicini che guardano di lato; capelli e basette quasi neri; bombetta bruna.
+- **Abito**: spolverino chiaro aperto su un completo antracite; cravatta prugna;
+  gambali di cuoio con i bottoni.
+- **In mano**: il taccuino. *Invenzione*, come i colori.
+- **Dove**: in piedi nelle strade, nella stazione e sui binari; seduto nel cab e nei
+  treni. A Baker Street, in casa, non l’abbiamo mai visto arrivare.
 
 ## Uno in braccio all’altro
 

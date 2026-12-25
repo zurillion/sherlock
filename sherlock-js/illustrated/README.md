@@ -30,8 +30,9 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 
-- **Personaggi**: Holmes, con l’identità del momento, e Watson: in piedi, seduti in
-  una poltrona, o uno in braccio all’altro se la dividono. Al buio si vedono solo
+- **Personaggi**: Holmes, con l’identità del momento, Watson e Lestrade: in piedi,
+  seduti in un cab o in un treno; Holmes e Watson anche in una poltrona, uno in braccio
+  all’altro se la dividono. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
 - **Treni**: ai quattro binari di King’s Cross si vedono finché prendono passeggeri,
@@ -39,6 +40,9 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
   un treno che arriva e riparte in uno solo resta comunque in vista tre secondi, poi
   si dissolve. Può quindi essere già partito, come dice il testo. Con TURBO, che salta
   molti minuti alla volta, può non vedersi. Vedi [King’s Cross](locations/kings-cross.md).
+- **Dentro i treni**: appena Holmes sale vede lo scompartimento, quello della
+  metropolitana o quello del treno per Leatherhead: decide il treno, non il binario. Dietro i vetri c’è una
+  stazione finché è fermo, poi la galleria, la campagna o lo scalo merci. Vedi [Dentro i treni](locations/trains.md).
 - **Cab**: i due hansom del gioco, ciascuno col suo cabbie. In Baker Street e in King’s
   Cross Road il primo
   che arriva sta davanti, il secondo dietro; se uno riparte l’altro resta dov’è.
@@ -47,7 +51,8 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 
 Gli altri personaggi, gli oggetti senza un livello e ciò che Holmes ha in mano
 compaiono solo nel testo. Lo stesso vale per chi è dentro un cab che Holmes vede da
-fuori, per il cab della polizia e per l’interno dei treni, non ancora disegnato.
+fuori, per chi è sul treno mentre lui è sul binario, e per il cab della polizia, non ancora
+disegnato.
 
 I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
 ricaricamento è in comune fra motore JavaScript e versione illustrata della
@@ -97,7 +102,8 @@ a tratto nero sopra colori piatti e pieni.
   un livello per stato (`data-gate`, `data-state`).
 - **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
   `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
-  finestrini è `data-ride`: `still` o `moving`.
+  finestrini, qui e nei treni, è `data-ride`: `still`, `moving` o, per il treno di campagna,
+  `shunting`.
 - **I treni sono livelli** (`data-train`: `near`, `far`), con la luce dei loro fanali e
   dei finestrini.
 - **Quello che è dipinto nello sfondo non è un oggetto del gioco**: se non si

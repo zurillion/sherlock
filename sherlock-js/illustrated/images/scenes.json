@@ -69,6 +69,16 @@
    "key": "kings-cross-platform-four",
    "room": 23,
    "name": "Platform four"
+  },
+  {
+   "key": "underground-train",
+   "room": 2,
+   "name": "Underground train"
+  },
+  {
+   "key": "country-train",
+   "room": 3,
+   "name": "Country train"
   }
  ]
 }

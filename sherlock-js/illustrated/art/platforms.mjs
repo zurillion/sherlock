@@ -35,7 +35,7 @@ export const platform = number => light => {
     const [x, y] = seen.near.chimney, [a, b] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([x - m * (i * i * 2.1 + r.range(-6, 14)), y - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([a - m * r.range(-10, 60), b + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8);
   });
   floor(v); sideWall(v, true); furniture(v);
-  const at = (x, y, flip = false) => [X(x), y, met ? flip : !flip]; standing(s, 'street', { holmes: at(-.75, 4.7), watson: at(.75, 5.15, true) });
+  const at = (x, y, flip = false) => [X(x), y, met ? flip : !flip]; standing(s, 'street', { holmes: at(-.75, 4.7), watson: at(.75, 5.15, true), lestrade: at(.12, 6.6) });
   shine(v, seen);
   return s.svg(`King's Cross, platform ${['', 'one', 'two', 'three', 'four'][number]}`);
 };

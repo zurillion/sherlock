@@ -16,7 +16,7 @@ export function cab(light) {
   s.raw(`<rect width="1600" height="720" fill="#1a1012"/>`);
   for (const m of [-1, 1]) side(s, m, night, r);
   back(s); roof(s, night);
-  riders(s, { holmes: [-.31, .88, 1.52], watson: [.32, .86, 1.5] });
+  riders(s, { holmes: [-.31, .88, 1.52], watson: [.32, .86, 1.5], lestrade: [.01, .97, 1.44] });
   doors(s);
 
   // Light.
@@ -38,7 +38,7 @@ export function cab(light) {
 }
 
 /** Buttoned leather: diamonds, each one full in the middle and sunk at its corners. */
-function quilt(s, p, a, b, w, h, cell, color) {
+export function quilt(s, p, a, b, w, h, cell, color) {
   p.rect(a, b, w, h, { fill: color, stroke: INK, sw: 1.2 }); const H = cell * 1.25;
   s.clip2(box2(a, b, w, h).map(q => p.screen(...q)), () => {
     const low = [], high = [], fold = [], knob = [];

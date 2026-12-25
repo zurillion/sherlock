@@ -1,6 +1,7 @@
 // Every drawn location: the game's room number, the file key and the drawing.
 import { cab } from './cab.mjs';
 import { closet } from './closet.mjs';
+import { compartment } from './compartment.mjs';
 import { hallway } from './hallway.mjs';
 import { hall, road } from './kings-cross.mjs';
 import { landing } from './landing.mjs';
@@ -18,4 +19,6 @@ export const SCENES = [
   { key: 'kings-cross-road', room: 18, name: 'King’s Cross Road', draw: road },
   { key: 'kings-cross-station', room: 19, name: 'King’s Cross Station', draw: hall },
   ...['one', 'two', 'three', 'four'].map((n, i) => ({ key: `kings-cross-platform-${n}`, room: 20 + i, name: `Platform ${n}`, draw: platform(i + 1) })),
+  { key: 'underground-train', room: 2, name: 'Underground train', draw: compartment('met') },
+  { key: 'country-train', room: 3, name: 'Country train', draw: compartment('gnr') },
 ];
