@@ -64,10 +64,10 @@ function brick(v, p, map, y0, y1, z0, z1, color) {
 
 /** The wall behind a platform, with its blind arches: ours, or the one across the rails. */
 function sideWall(v, ours) {
-  const { s, g, m, X, night, met, number } = v, x = ours ? g.wall : g.other, side = ours ? m : -m, p = s.plane([X(x), 0, 0], [0, side, 0]), map = list => list.map(([y, z]) => [y * side, z]), top = g.spring + .2, q = p.shift(0, 0, .02);
+  const { s, g, m, X, night, met, number } = v, x = ours ? g.wall : g.other, side = ours ? m : -m, p = s.plane([X(x), 0, 0], [0, side, 0]), map = list => list.map(([y, z]) => [y * side, z]), top = g.spring, q = p.shift(0, 0, .02);
   const near = ours ? .3 : 3; brick(v, p, map, near, g.depth, 0, top, met ? mix(BRICK, SOOT, .25) : BRICK);
   const step = 4.4, first = ours ? 3.1 : 2; for (let y = first + step * Math.floor((g.depth - first) / step); y >= near - step; y -= step) {
-    const a = y + .7, w = 3, z = met ? 2.5 : 3, hole = [[a, 0], [a + w, 0], [a + w, z], ...arc(a + w / 2, z, w / 2, 1.15, 0, 180, 14), [a, z]], way = ours && Math.abs(y - (first + step)) < .1; if (a + w < near + .2) continue;
+    const a = y + .7, w = 3, z = met ? 2.5 : 3, hole = [[a, 0], [a + w, 0], [a + w, z], ...arc(a + w / 2, z, w / 2, 1.15, 0, 180, 14), [a, z]], way = ours && Math.abs(y - (first + step)) < .1; if (a + w < near + .2 || a + w > g.depth - .3) continue;
     q.polys([map([[a - .22, 0], [a + w + .22, 0], [a + w + .22, z], ...arc(a + w / 2, z, w / 2 + .22, 1.37, 0, 180, 14), [a - .22, z]])], { fill: pale(BRICK, .22), stroke: INK, sw: 1 });
     q.poly(map(hole), { fill: way ? '#120d10' : dark(BRICK, met ? .42 : .3), stroke: INK, sw: 1.1 }); if (!way) q.hatch(map(hole), { angle: 90, gap: .12, op: .3 }); if (way) passage(v, a, w, z);
     if (!way && ours && y > 4 && y < 26) poster(v, q, map, a + .45, .75, y);
@@ -77,12 +77,16 @@ function sideWall(v, ours) {
     const f = s.floor(0); f.poly([[X(ACROSS), near], [X(g.other), near], [X(g.other), g.depth], [X(ACROSS), g.depth]], { fill: SLAB, stroke: INK }); const e = s.plane([X(ACROSS), 0, 0], [0, -m, 0]); e.poly([[-near * m, RAIL - .15], [-g.depth * m, RAIL - .15], [-g.depth * m, 0], [-near * m, 0]], { fill: '#8a7452', stroke: INK }); f.poly([[X(ACROSS), near], [X(ACROSS + .35), near], [X(ACROSS + .35), g.depth], [X(ACROSS), g.depth]], { fill: WHITE, stroke: INK, sw: .8 });
     if (met) for (const y of [11.5, 24]) { const b = q.shift(0, 0, .05), t = `KING’S CROSS`; b.poly(map(box2(y - 1.7, 1.75, 3.4, .55)), { fill: WHITE, stroke: INK, sw: 1.4 }).text(t, y * side, 1.91, .34, { 'font-weight': 700, 'text-anchor': 'middle' }); }
   }
+  // Every rib of the roof comes down on a corbel of stone.
+  for (let y = g.depth - g.bay; y > .2; y -= g.bay) if (y < g.depth - .5 && y > near) { const d = (ours ? 1 : -1) * (g.other - g.wall) / 2 * .045, H = met ? .46 : .7, a = X(x), b = X(x + d); s.poly([[a, y, g.spring], [b, y, g.spring], [b, y, g.spring - .16], [a + (b - a) * .3, y, g.spring - H], [a, y, g.spring - H]], { fill: pale(BRICK, .4), stroke: INK }); }
   // Gas: a globe on a bracket in every pier.
   for (let y = ours ? 11.9 : 9; y < g.depth - 6; y += 8.8) globe(v, [X(x + (ours ? .75 : -.75)), y, 3.25], [X(x), y, 3.25], ours);
 }
 function globe({ s, night, lamps }, at, from, over) {
-  const [x, y] = s.project(at), k = s.scale(at); if (k < 9) return; s.line([from, at], { sw: Math.max(1.6, k * .05) }); if (k > 25) s.line([[from[0], from[1], from[2] - .4], [(from[0] + at[0]) / 2, at[1], at[2]]], { sw: Math.max(1, k * .03) });
+  const [x, y] = s.project(at), k = s.scale(at); if (k < 9) return; s.stand(at, () => {
+    s.line([from, at], { sw: Math.max(1.6, k * .05) }); if (k > 25) s.line([[from[0], from[1], from[2] - .4], [(from[0] + at[0]) / 2, at[1], at[2]]], { sw: Math.max(1, k * .03) });
   s.poly2(ring(x, y - .22 * k, .2 * k, .2 * k, 22), { fill: night ? '#fff0b8' : '#e8e4d0', stroke: INK, sw: 1.1 }).poly2([[x - .08 * k, y], [x + .08 * k, y], [x + .05 * k, y - .06 * k], [x - .05 * k, y - .06 * k]], { fill: IRON, stroke: INK, sw: .8 }); if (k > 25) s.path(`M${x - .11 * k} ${y - .3 * k}q${.03 * k} ${-.08 * k} ${.1 * k} ${-.08 * k}`, { stroke: '#fff', sw: 2, op: .7, cap: 'round' });
+  });
   lamps.push({ at: [x, y - .22 * k], k, over });
 }
 const ADS = [['TEA', '#8c2f28'], ['COCOA', '#27406b'], ['SOAP', '#2f5a44'], ['MUSTARD', '#c49a2e'], ['STOUT', '#3a2c2a']];
@@ -117,7 +121,7 @@ const WOOD_ = '#6d3f26';
 function outside({ s, g, X, night }) {
   const y = g.depth + 50, c = night ? '#4c62b2' : '#cdb98a', at = (x, z) => [X(x), y, z]; for (const [a, w, h] of [[-26, 14, 9], [-10, 9, 6], [20, 12, 8], [34, 16, 12]]) s.poly([at(a, -3), at(a + w, -3), at(a + w, h), at(a, h)], { fill: c, stroke: dark(c, .2), sw: .7 }); for (const x of [-22, -16, 24, 38, 44]) s.poly([at(x, 0), at(x + 1.2, 0), at(x + 1, 17), at(x + .2, 17)], { fill: c, stroke: dark(c, .2), sw: .7 });
   const h = [at(2, 0), at(16, 0), at(16, 13), at(2, 13)]; s.poly(h, { fill: mix(c, '#7a6a58', .3), stroke: dark(c, .3), sw: .8 }); for (let x = 2; x <= 16; x += 2) s.line([at(x, 0), at(x, 18)], { stroke: dark(c, .3), sw: 1.2 }); s.line([at(2, 18), at(16, 18)], { stroke: dark(c, .3), sw: 1.4 });
-  s.poly([[X(-60), 60, RAIL - .15], [X(90), 60, RAIL - .15], [X(90), 220, RAIL - .15], [X(-60), 220, RAIL - .15]], { fill: night ? '#39477f' : '#b7a67e' });
+  s.poly([[X(-60), 60, RAIL - .15], [X(90), 60, RAIL - .15], [X(90), g.depth + 50, RAIL - .15], [X(-60), g.depth + 50, RAIL - .15]], { fill: night ? '#39477f' : '#b7a67e' });
   // A gantry of semaphores just outside.
   const d = g.depth + 8; s.line([[X(2.5), d, 0], [X(2.5), d, 9]], { sw: 3 }).line([[X(11), d, 0], [X(11), d, 9]], { sw: 3 }).line([[X(2.5), d, 7], [X(11), d, 7]], { sw: 3.4 }); for (const [x, up] of [[4.6, 1], [8.4, 0]]) { s.line([[X(x), d, 7], [X(x), d, 9.6]], { sw: 2 }); s.poly([[X(x), d, 9.1], [X(x) + 1.7, d, 9.1 - up], [X(x) + 1.7, d, 9.45 - up], [X(x), d, 9.45]], { fill: '#b8342a', stroke: INK, sw: .8 }); if (night) s.pool(s.project([X(x) - .2, d, 9.2]), 9, 9, up ? '#8fe08a' : '#ff7a5a', 1); }
 }
@@ -136,7 +140,7 @@ export function floor({ s, g, X, m }) {
 
 /** The iron footbridge between platforms one and two, with its stair along our wall. */
 function bridge({ s, g, X, night }) {
-  const y = 27, z = 4.55, x0 = g.wall, x1 = g.other, p = s.plane([0, y, 0]); p.rect(x0, z - .35, x1 - x0, .35, { fill: IRON, stroke: INK, sw: 1.1 }); const l = []; for (let x = x0; x < x1 - .1; x += 1.1) l.push([[x, z], [x + 1.1, z + 1.15]], [[x + 1.1, z], [x, z + 1.15]], [[x, z], [x, z + 1.15]]); p.lines(l, { sw: 1.5, stroke: IRON }); p.rect(x0, z + 1.1, x1 - x0, .12, { fill: IRON, stroke: INK });
+  const y = 27, z = 4.55, x0 = g.wall, x1 = g.other, p = s.plane([0, y, 0]); p.rect(x0, z - .35, x1 - x0, .35, { fill: IRON, stroke: INK, sw: 1.1 }); const l = []; for (let x = x0 + .5, d = (x1 - x0 - 1) / 15; x < x1 - .6; x += d) l.push([[x, z], [x + d, z + 1.15]], [[x + d, z], [x, z + 1.15]], [[x, z], [x, z + 1.15]]); p.lines(l, { sw: 1.5, stroke: IRON }); p.rect(x0 + .5, z + 1.1, x1 - x0 - 1, .12, { fill: IRON, stroke: INK });
   for (const x of [EDGE - .8, ACROSS + .8]) p.rect(x - .12, 0, .24, z - .35, { fill: IRON, stroke: INK }); const w = g.bridge.length * .31 + .7, a = 6.6 - w / 2; p.shift(0, 0, .05).rect(a, z + .12, w, .85, { fill: '#1f2f4a', stroke: INK, sw: 1.2 }).text(g.bridge, 6.6, z + .38, .46, { fill: WHITE, 'font-weight': 700, 'text-anchor': 'middle' });
 }
 
@@ -146,9 +150,9 @@ function furniture(v) {
   if (met) { const y = 21; for (let i = 17; i >= 0; i--) { const h = (i + 1) * 4.2 / 18, b = y + i * .33; s.poly([[X(W), b, h - .23], [X(W + 1.5), b, h - .23], [X(W + 1.5), b, h], [X(W), b, h]], { fill: '#8d7b5c', stroke: INK, sw: .8 }).poly([[X(W), b, h], [X(W + 1.5), b, h], [X(W + 1.5), b + .33, h], [X(W), b + .33, h]], { fill: WHITE, stroke: INK, sw: .6 }); } s.line([[X(W + 1.5), y, 1.1], [X(W + 1.5), y + 5.9, 5.3]], { sw: 3 }); for (let i = 0; i < 18; i += 2) s.line([[X(W + 1.5), y + i * .33, i * 4.2 / 18], [X(W + 1.5), y + i * .33, 1.1 + i * 4.2 / 18]], { sw: 1.2 }); }
   { const W = g.wall;
   // The board over it, square to the platform so that it can be read.
-  const len = g.exit.replace('&amp;', '+').length * .2 + .5, x0 = m > 0 ? W : -W - len, b = s.plane([x0, 8.0, 0]); b.rect(0, 3.55, len, .5, { fill: '#1f2f4a', stroke: INK, sw: 1.5 }).rect(.05, 3.6, len - .1, .4, { stroke: WHITE, sw: 1.2 }).text(g.exit, len / 2, 3.7, .28, { fill: WHITE, 'font-weight': 700, 'text-anchor': 'middle' }); }
+  const len = g.exit.replace('&amp;', '+').length * .2 + .5, x0 = m > 0 ? W : -W - len, b = s.plane([x0, 8.0, 0]); b.line([[0, 4.24], [len, 4.24]], { sw: 5, stroke: IRON }).lines([[[.25, 4.24], [.25, 4.05]], [[len - .25, 4.24], [len - .25, 4.05]]], { sw: 3.5, stroke: IRON }); b.rect(0, 3.55, len, .5, { fill: '#1f2f4a', stroke: INK, sw: 1.5 }).rect(.05, 3.6, len - .1, .4, { stroke: WHITE, sw: 1.2 }).text(g.exit, len / 2, 3.7, .28, { fill: WHITE, 'font-weight': 700, 'text-anchor': 'middle' }); }
   // The clock hangs over the platform, square to it.
-  const cy = 12.5, c = [X(W + 2.4), cy, 3.9], k = s.scale(c), [px, py] = s.project(c); s.line([[X(W), cy, 4.5], [X(W + 2.4), cy, 4.5]], { sw: k * .07 }).line([[X(W + 2.4), cy, 4.5], c], { sw: k * .06 }).poly2(ring(px, py, .56 * k, .56 * k, 34), { fill: WOOD_, stroke: INK, sw: 1.6 }).poly2(ring(px, py, .47 * k, .47 * k, 34), { fill: '#f8f1de', stroke: INK, sw: 1.1 }); const face = s.plane([0, cy, 0]), marks = []; for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6; marks.push([[c[0] + Math.cos(t) * .36, 3.9 + Math.sin(t) * .36], [c[0] + Math.cos(t) * .43, 3.9 + Math.sin(t) * .43]]); } face.lines(marks, { sw: 2 }).hands(c[0], 3.9, .44, 9, 5);
+  const cy = 12.5, c = [X(W + 2.4), cy, 3.9], k = s.scale(c), [px, py] = s.project(c); s.line([[X(W), cy, 4.35], [X(W + 2.4), cy, 4.35]], { sw: k * .07 }).line([[X(W + 2.4), cy, 4.35], c], { sw: k * .06 }).poly2(ring(px, py, .56 * k, .56 * k, 34), { fill: WOOD_, stroke: INK, sw: 1.6 }).poly2(ring(px, py, .47 * k, .47 * k, 34), { fill: '#f8f1de', stroke: INK, sw: 1.1 }); const face = s.plane([0, cy, 0]), marks = []; for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6; marks.push([[c[0] + Math.cos(t) * .36, 3.9 + Math.sin(t) * .36], [c[0] + Math.cos(t) * .43, 3.9 + Math.sin(t) * .43]]); } face.lines(marks, { sw: 2 }).hands(c[0], 3.9, .44, 9, 5);
   // Bench of iron and slats, back to the wall.
   const b0 = 5.1, b1 = 7.1, seat = [W + .25, W + .8]; for (const y of [b1 - .1, b0 + .1]) { s.line([[X(seat[0]), y, 0], [X(seat[0]), y, .95]], { sw: 5 }).line([[X(seat[1]), y, 0], [X(seat[1]), y, .46]], { sw: 5 }).line([[X(seat[0]), y, .44], [X(seat[1]), y, .44]], { sw: 4 }); }
   for (const h of [.92, .78, .64]) s.poly([[X(seat[0]), b0, h], [X(seat[0]), b1, h], [X(seat[0]), b1, h - .1], [X(seat[0]), b0, h - .1]], { fill: '#9a6a3a', stroke: INK }); for (let i = 0; i < 4; i++) { const a = seat[0] + .02 + i * .14; s.poly([[X(a), b0, .47], [X(a + .11), b0, .47], [X(a + .11), b1, .47], [X(a), b1, .47]], { fill: '#a87642', stroke: INK }); }

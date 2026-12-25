@@ -107,6 +107,8 @@ export class Scene {
   poly(points, style) { return this.path(Scene.d(this.cut(points, true), true), { join: 'round', ...style }); }
   line(points, style) { return this.line2(this.cut(points, false), style); }
   group(attrs, draw) { this.raw(`<g${Scene.attrs(attrs)}>`); draw(); return this.raw('</g>'); }
+  /** What is drawn flat on the screen, but stands at a place: `check.mjs` then knows how far it is. */
+  stand(at, draw) { draw(); return this; }
   clip2(points, draw) {
     const id = this.id('c'); this.defs.push(`<clipPath id="${id}"><path d="${Scene.d(points, true)}"/></clipPath>`);
     return this.group({ 'clip-path': `url(#${id})` }, draw);

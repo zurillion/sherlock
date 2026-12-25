@@ -87,6 +87,8 @@ con la lampada azzurra sopra la porta; poi le case basse di High Street.
 **In mezzo** il palo indicatore: EPSOM a est, GUILDFORD a ovest, STATION a nord.
 **Per terra** terra battuta, solchi e marciapiedi di mattoni.
 **Luci.** *Notte*: due lampioni a gas, le finestre dell’albergo, la lampada azzurra.
+Tra il posto di polizia e il negozio accanto c’è un passaggio con il cancello: i due tetti
+non si toccano.
 
 ## 4. Il posto di polizia (104)
 

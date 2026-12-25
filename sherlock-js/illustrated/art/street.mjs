@@ -81,16 +81,18 @@ function house(s, x, i, night, r, glows) {
   const p = s.plane([x, 0, 0]), near = i < 3, mid = i < 6, own = i === 0, brick = mix(BRICK, ['#8a5a3a', '#6f5a3e', '#b9965e'][i % 3], own ? 0 : .3), stucco = mix(STUCCO, ['#c9b48a', '#d8d2c0', '#bfae92'][i % 3], own ? 0 : .55);
   // Chimneys stand on the party walls, already the colour of the fog that covers them.
   const veiled = c => mix(c, night ? '#5d74bd' : '#ead9ab', Math.min(.93, Math.max(0, (-x - 7) / 62) ** .72));
-  for (const [a, w] of [[.2, 1.1], [HOUSE - 1.3, 1.1]]) { s.box([x + a, .3, TOP - .4], [w, .6, 1.7], veiled(brick), { hatch: near }); if (mid) for (let k = 0; k < 4; k++) s.turned([[.09, 0], [.08, .4], [.1, .45]], [x + a + .16 + k * .26, .6, TOP + 1.3], veiled('#b5623a'), { hatch: false, line: .8 }); }
-  p.rect(0, 0, HOUSE, TOP, { fill: brick, stroke: INK, sw: 1.2 });
+  for (const [a, w] of [[.2, 1.1], [HOUSE - 1.3, 1.1]]) { if (mid) for (let k = 0; k < 4; k++) s.turned([[.09, 0], [.08, .4], [.1, .45]], [x + a + .16 + k * .26, .6, TOP + 1.3], veiled('#b5623a'), { hatch: false, line: .8 }); s.box([x + a, .3, TOP - .4], [w, .6, 1.7], veiled(brick), { hatch: near }); }
+  p.rect(0, .14, HOUSE, TOP - .14, { fill: brick, stroke: INK, sw: 1.2 });
   if (mid) { const l = []; for (let z = GROUND + .3; z < (near ? 9.5 : TOP); z += near ? .15 : .4) l.push([[0, z], [HOUSE, z]]); p.lines(l, { sw: near ? .7 : .5, op: near ? .38 : .3 }); }
   if (near) { const l = [], tint = []; for (let z = GROUND + .3, n = 0; z < 8; z += .15, n++) for (let a = (n % 2) * .11; a < HOUSE - .2; a += .225) { l.push([[a, z], [a, z + .15]]); if (r() < .07) tint.push(box2(a, z, .225, .15)); } p.lines(l, { sw: .5, op: own ? .3 : .22 }).polys(tint, { fill: '#5a3a24', op: .35 }); }
   p.rect(-.02, TOP - .5, HOUSE + .04, .5, { fill: stucco, stroke: INK }); if (mid) p.lines([[[0, TOP - .15], [HOUSE, TOP - .15]], [[0, TOP - .35], [HOUSE, TOP - .35]]]);
   // Windows: tall on the first floor, smaller above.
   const wx = [.95, 3.75]; for (const [n, a] of wx.entries()) { const on = night && !own && (i * 7 + n * 3) % 5 === 0; sash(p, a, 4.12, 1.25, 2.45, { night, lit: on || own && night, detail: mid, rows: 4, blind: own ? 0 : [.2, 0, .5][(i + n) % 3] }); if (!own) p.poly(box2(a - .1, 6.7, 1.45, .22), { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); else p.poly([[a - .2, 6.69], [a + 1.45, 6.69], [a + 1.55, 7], [a - .3, 7]], { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); sash(p, a, 7.75, 1.15, 1.75, { night, lit: night && (i + n) % 4 === 1 && !own, detail: near, blind: .3 }); sash(p, a, 10.35, 1.15, 1.25, { night, detail: near, rows: 2 }); }
   // Ground floor in channelled stucco.
-  p.shift(0, 0, .06).rect(0, 0, HOUSE, GROUND, { fill: stucco, stroke: INK, sw: 1.2 }); const g = p.shift(0, 0, .07); if (mid) { const l = []; for (let z = .5, n = 0; z < GROUND - .2; z += .42, n++) { l.push([[0, z], [HOUSE, z]]); if (near) for (let a = (n % 2) * .45; a < HOUSE; a += .9) l.push([[a, z], [a, z + .42]]); } g.lines(l, { sw: 1.3, op: .5 }).lines(l.map(q => q.map(([a, b]) => [a + .015, b - .02])), { stroke: '#fff6dc', sw: .8, op: .5 }); }
+  p.shift(0, 0, .06).rect(0, .14, HOUSE, GROUND - .14, { fill: stucco, stroke: INK, sw: 1.2 }); const g = p.shift(0, 0, .07); if (mid) { const l = []; for (let z = .5, n = 0; z < GROUND - .2; z += .42, n++) { l.push([[0, z], [HOUSE, z]]); if (near) for (let a = (n % 2) * .45; a < HOUSE; a += .9) l.push([[a, z], [a, z + .42]]); } g.lines(l, { sw: 1.3, op: .5 }).lines(l.map(q => q.map(([a, b]) => [a + .015, b - .02])), { stroke: '#fff6dc', sw: .8, op: .5 }); }
   if (near) { g.hatch([[0, 0], [HOUSE, 0], [HOUSE, .5], [4, .9], [2, .55], [0, .8]], { angle: 90, gap: .05, op: .3 }); const soot = []; for (let k = 0; k < 40; k++) { const a = r() * HOUSE; soot.push([[a, GROUND - .1], [a, GROUND - r.range(.2, .9)]]); } g.lines(soot, { sw: 1.1, op: .28 }); }
+  // The areas in front of the basement, on the two sides of the steps.
+  if (near) s.floor(.142).rect(x + 2.4, AREA + .06, HOUSE - 2.4, -AREA - .12, { fill: '#15110f', stroke: INK }).rect(x, AREA + .06, .72, -AREA - .12, { fill: '#15110f', stroke: INK });
   if (near) sideRail(s, x + .72);
   door(s, g, x, i, night, near, own, glows); if (near) sideRail(s, x + 2.4);
   sash(g, 3.55, 1.05, 1.6, 2.1, { night, lit: night && i % 3 === 1, detail: mid, rows: 2, cols: 2, blind: own ? .35 : .2 });
@@ -139,7 +141,7 @@ function door(s, g, x, i, night, near, own, glows) {
 
 function railings(s, x, i, near, mid, own) {
   const p = s.plane([x, AREA, .14]), gap = [.72, 2.4], h = 1.12, l = [], tip = [], runs = [[0, gap[0]], [gap[1], HOUSE]];
-  if (near) { s.floor(.142).rect(x + gap[1], AREA + .06, HOUSE - gap[1], -AREA - .12, { fill: '#15110f', stroke: INK }).rect(x, AREA + .06, gap[0], -AREA - .12, { fill: '#15110f', stroke: INK }); for (const [a, b] of runs) p.rect(a, 0, b - a, .1, { fill: '#b3a78e', stroke: INK }); }
+  if (near) { for (const [a, b] of runs) p.rect(a, 0, b - a, .1, { fill: '#b3a78e', stroke: INK }); }
   for (const [a, b] of runs) for (let u = a + .04; u < b; u += mid ? .15 : .3) { l.push([[u, .08], [u, h]]); if (near) tip.push([[u - .028, h], [u, h + .13], [u + .028, h], [u, h - .03]]); }
   p.lines(l, { stroke: IRON, sw: near ? (own ? 3.6 : 2.6) : 1.4 }); if (near) p.polys(tip, { fill: IRON, stroke: INK, sw: .6 }); for (const [a, b] of runs) p.lines([[[a, h - .1], [b, h - .1]], [[a, .2], [b, .2]]], { stroke: IRON, sw: near ? 4 : 1.8 });
   if (near) for (const a of [gap[0], gap[1]]) s.turned([[.05, 0], [.06, .05], [.035, .1], [.035, h - .05], [.06, h], [.03, h + .05], [.055, h + .12], [0, h + .24]], [x + a, AREA, .14], '#2a2628', { shine: .2 });

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
 import { Scene } from '../illustrated/art/kit.mjs';
+import { audit } from '../illustrated/check.mjs';
 import { Stock } from '../illustrated/art/stock.mjs';
 import { carriages } from '../illustrated/art/carriages.mjs';
 import { metropolitan } from '../illustrated/art/metropolitan.mjs';
@@ -22,6 +23,13 @@ for (const scene of SCENES) test(`${scene.name}: the published pictures are the 
     for (const kind of ['object', 'gate']) assert.deepEqual(marks(svg, kind), LAYERS[scene.room][kind]);
     for (const id of LAYERS[scene.room].gate) for (const state of ['closed', 'open']) assert(svg.includes(`data-gate="${id}" data-state="${state}"`));
   }
+});
+
+test('every picture is possible: nothing covers what stands nearer, no hidden edge shows', () => {
+  for (const scene of SCENES) for (const light of LIGHTS) assert.deepEqual(audit(scene.draw, light.key).filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key}`);
+  // The check does see a mistake: a far box painted over a near one.
+  const pair = order => () => { const s = new Scene({ camera: { at: [0, 0, 1.6], f: 800, hy: 360, cx: 800 }, seed: 1 }); for (const y of order) s.box([-.5, y, 0], [1, 1, 1.5], '#888888'); };
+  assert.deepEqual(audit(pair([7, 4])), []); assert(audit(pair([4, 7])).some(f => f.kind === 'covers'));
 });
 
 /** The figures of a picture, as who/at/pose with the newspaper; all of them must start hidden. */

@@ -36,13 +36,15 @@ export function zigzag(p, a, b, w, h, step = .42) { p.rect(a, b, w, h, { fill: B
 export function tower(s, [x, y], r, night, { size = 3.2, H = 7.7, k = true, lit = true } = {}) {
   const w = size, tile = night ? mix(TILE, NIGHT, .15) : TILE;
   const face = window => (f, a, h) => { if (k) courses(f, box2(0, 0, a, h), r, { gap: .2, tints: 40 }); f.rect(0, 3.57, a, .2, { fill: STONE, stroke: INK, sw: .8 }); zigzag(f, 0, h - 1, a, .8); if (window) { voussoirs(f, a / 2, .42, 5.6, .24, { n: 9, line: .6 }); sash(f, a / 2, .42, 4.4, 5.6, night, { lit, bars: 0 }); } };
-  s.box([x, y, 0], [w, w, H], BRICK, { hatch: false, line: 1.3, faces: { front: face(true), left: face(true), right: face(false) } });
-  s.box([x - .12, y - .12, H - .05], [w + .24, w + .24, .3], STONE, { hatch: false, line: .9 }); s.box([x - .05, y - .05, H + .25], [w + .1, w + .1, .4], CREAM, { hatch: false, line: .9 });
-  for (let i = 0; i < 8; i++) { const a = i * (w - .12) / 7; s.box([x + a - .05, y - .3, H + .38], [.16, .3, .26], CREAM, { hatch: false, line: .7 }); s.box([x + w, y + a, H + .38], [.3, .16, .26], CREAM, { hatch: false, line: .7 }); s.box([x - .3, y + a, H + .38], [.3, .16, .26], CREAM, { hatch: false, line: .7 }); }
-  const o = .3, z = H + .65, q = [[x - o, y - o], [x + w + o, y - o], [x + w + o, y + w + o], [x - o, y + w + o]], c = [x + w / 2, y + w / 2], top = H + 4; s.box([x - o, y - o, z], [w + 2 * o, w + 2 * o, .12], CREAM, { hatch: false, line: 1 });
-  s.loft([q.map(p => [...p, z + .12]), q.map(p => [c[0] + (p[0] - c[0]) * .02, c[1] + (p[1] - c[1]) * .02, top])], tile, { gap: k ? .16 : 9, line: 1.2, open: true });
-  const seen = q.map((p, i) => [[...p, z + .12], [...c, top], i]).filter(([a]) => s.view(a)[1] < s.view([...c, 0])[1] + w * .6); for (const [a, b] of seen) s.line([a, b], { sw: k ? 4 : 2 }).line([a, b], { sw: k ? 2.4 : 1, stroke: LEAD });
+  // The eye is below: point, tiles, eaves, frieze, and last the shaft.
+  const o = .3, z = H + .65, q = [[x - o, y - o], [x + w + o, y - o], [x + w + o, y + w + o], [x - o, y + w + o]], c = [x + w / 2, y + w / 2], top = H + 4, eye = s.camera.at, tip = p => [c[0] + (p[0] - c[0]) * .02, c[1] + (p[1] - c[1]) * .02, top];
   s.line([[...c, top - .1], [...c, top + 1.4]], { sw: k ? 2.6 : 1.4 }); const v = s.plane([c[0], c[1], 0]); v.lines([[[-.32, top + .75], [.32, top + .75]], ring(0, top + .42, .13, .13, 10), [[-.16, top + 1.05], [0, top + 1.4], [.16, top + 1.05]]], { sw: k ? 1.8 : .9 });
+  s.loft([q.map(p => [...p, z + .12]), q.map(tip)], tile, { gap: k ? .16 : 9, line: 1.2, open: true });
+  const steep = (w / 2 + o) / (top - z - .12), away = [[0, -1], [1, 0], [0, 1], [-1, 0]], shows = away.map(([a, b]) => (eye[0] - c[0]) * a + (eye[1] - c[1]) * b + (eye[2] - top) * steep > 0); q.forEach((p, i) => { if (!shows[i] && !shows[(i + 3) % 4]) return; const l = [[...p, z + .12], [...c, top]]; s.line(l, { sw: k ? 4 : 2 }).line(l, { sw: k ? 2.4 : 1, stroke: LEAD }); });
+  s.box([x - o, y - o, z], [w + 2 * o, w + 2 * o, .12], CREAM, { hatch: false, line: 1 });
+  const brackets = near => { for (const [on, at, size] of [[eye[1] < y, a => [x + a, y - .28], [.16, .28, .24]], [eye[0] < x, a => [x - .28, y + a], [.28, .16, .24]], [eye[0] > x + w, a => [x + w, y + a], [.28, .16, .24]]]) if (on === near) for (let i = 7; i >= 0; i--) s.box([...at(i * (w - .16) / 7), H + .4], size, CREAM, { hatch: false, line: .7 }); };
+  brackets(false); s.box([x - .05, y - .05, H + .25], [w + .1, w + .1, .4], CREAM, { hatch: false, line: .9 }); brackets(true); s.box([x - .12, y - .12, H - .05], [w + .24, w + .24, .3], STONE, { hatch: false, line: .9 });
+  s.box([x, y, 0], [w, w, H], BRICK, { hatch: false, line: 1.3, faces: { front: face(true), left: face(true), right: face(false) } });
 }
 
 /** A fretted board that hangs from the edge of a roof. `out`: how each point of it is laid on the plane. */
@@ -57,15 +59,49 @@ export function column(s, [x, y, z], top, { u = [1, 0, 0], v = [0, 1, 0], reach 
   const p = s.plane([x, y, z], u), draw = (p, m, R) => { const X = a => m * a * R, outer = trace(`M.06 ${h - .95} C.12 ${h - .5} .5 ${h - .3} 1 ${h - .08}`, 9).map(([a, b]) => [X(a), b]); p.poly([...outer, [X(1), h], [X(.06), h]], { fill: color, op: .32 }); p.lines([outer, [[X(.06), h - .03], [X(1), h - .03]]], { stroke: INK, sw: near ? 4 : 2 }).lines([outer, [[X(.06), h - .03], [X(1), h - .03]]], { stroke: color, sw: near ? 2.6 : 1.2 }); if (near) p.lines([ring(X(.22), h - .27, .13, .13, 12), ring(X(.47), h - .17, .08, .08, 10), ring(X(.67), h - .12, .05, .05, 8), trace(`M${X(.1)} ${h - .7} C${X(.2)} ${h - .6} ${X(.2)} ${h - .5} ${X(.1)} ${h - .45}`, 6)], { stroke: color, sw: 2 }); };
   for (const m of sides) draw(p, m, reach); if (v) draw(s.plane([x, y, z], v), 1, reach * .9);
 }
-/** A chimney of the station: brick, a stone band, two or three pots. */
-export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK) { s.box([x, y, z], [w, d, h], brick, { hatch: false }); s.box([x - .08, y - .08, z + h], [w + .16, d + .16, .18], BUFF, { hatch: false }); s.box([x - .02, y - .02, z + h + .18], [w + .04, d + .04, .16], brick, { hatch: false }); for (let i = 0; i < pots; i++) s.turned([[.12, 0], [.1, .4], [.13, .46]], [x + (i + .5) * w / pots, y + d / 2, z + h + .34], '#bb6a40', { hatch: false, line: .8 }); }
+/**
+ * A chimney: a shaft of brick, a stone band, a crown, two or three pots. It comes out of a
+ * slope: `roof(x, y)` is the height of the tiles there, and what is under them is not drawn.
+ * The eye is below, so what stands higher is painted first and the lower part covers it.
+ */
+export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK, roof = null) {
+  const top = z + h, eye = s.camera.at; for (let i = 0; i < pots; i++) { const a = w >= d ? [x + (i + .5) * w / pots, y + d / 2] : [x + w / 2, y + (pots - i - .5) * d / pots]; s.turned([[.12, 0], [.1, .4], [.13, .46]], [...a, top + .34], '#bb6a40', { hatch: false, line: .8 }); }
+  s.box([x - .02, y - .02, top + .18], [w + .04, d + .04, .16], brick, { hatch: false }); s.box([x - .08, y - .08, top], [w + .16, d + .16, .18], BUFF, { hatch: false });
+  const side = (a, b, on, tone) => { // One face, from the tiles up, with the strip of lead where they meet.
+    if (!on) return; const low = p => roof ? Math.min(top, roof(...p)) : z, at = (t, q) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, q]; s.poly([at(0, low(a)), at(1, low(b)), at(1, top), at(0, top)], { fill: dark(brick, tone), stroke: INK });
+    for (let q = top - .22; q > Math.min(low(a), low(b)); q -= .22) { const k0 = low(a), k1 = low(b), t = k0 === k1 ? 0 : (q - k0) / (k1 - k0); if (q > Math.max(k0, k1)) s.line([at(0, q), at(1, q)], { sw: .5, op: .4 }); else if (k0 !== k1) s.line([at(k0 < k1 ? 0 : t, q), at(k0 < k1 ? t : 1, q)], { sw: .5, op: .4 }); }
+    if (roof) s.poly([at(0, low(a)), at(1, low(b)), at(1, low(b) + .14), at(0, low(a) + .14)], { fill: LEAD, stroke: INK, sw: .7 });
+  };
+  side([x, y + d], [x + w, y + d], eye[1] > y + d, .3); side([x, y], [x, y + d], eye[0] < x, .26); side([x + w, y], [x + w, y + d], eye[0] > x + w, .26); side([x, y], [x + w, y], eye[1] < y, .06);
+}
+/**
+ * A building with a roof of two slopes, seen from the side of its gable. `at` is the foot of
+ * the gable on the left, `u` runs along it, `n` goes into the building. What shows is worked
+ * out from the eye: the tiles from above, or the boards under them. Returns the height of the
+ * tiles on each slope, for the chimneys.
+ */
+export function gabled(s, { at: [x, y], u, n, w, depth, eaves, top, base = 0, over = .3, eave = over, wall = BRICK, roof = TILE, gap = .36, front, side }) {
+  const P = (a, b, z) => [x + u[0] * a + n[0] * b, y + u[1] * a + n[1] * b, z], m = w / 2, k = (top - eaves) / m, T = .1, eye = s.camera.at, ea = (eye[0] - x) * u[0] + (eye[1] - y) * u[1];
+  const slopes = [-1, 1].map(g => { const wallAt = g < 0 ? 0 : w, e = g < 0 ? -eave : w + eave, Z = a => top + T - (a - m) * g * k, F = (X, Y) => Z((X - x) * u[0] + (Y - y) * u[1]); return { g, wallAt, e, Z, F, above: eye[2] > Z(ea), face: g < 0 ? ea < 0 : ea > w }; });
+  for (const q of slopes) if (q.face) { const p = s.plane(P(q.wallAt, 0, 0), n); p.rect(0, base, depth, eaves - base, { fill: dark(wall, .24), stroke: INK }); side?.(p); }
+  const p = s.plane(P(0, 0, 0), u); p.poly([[0, base], [w, base], [w, eaves], [m, top], [0, eaves]], { fill: wall, stroke: INK, sw: 1.3 }); front?.(p);
+  for (const q of slopes) if (!q.above) { const { e, Z, wallAt: a } = q; s.poly([P(e, -over, Z(e) - T), P(m, -over, top), P(m, 0, top), P(a, 0, Z(a) - T), P(e, 0, Z(e) - T)], { fill: dark(roof, .68), stroke: INK, sw: .7 }); if (q.face && eave > .06) s.poly([P(e, -over, Z(e) - T), P(a, -over, Z(a) - T), P(a, depth, Z(a) - T), P(e, depth, Z(e) - T)], { fill: dark(roof, .68), stroke: INK, sw: .7 }); }
+  for (const q of slopes) if (q.above) { const { e, Z } = q; s.poly([P(e, -over, Z(e)), P(e, depth, Z(e)), P(m, depth, top + T), P(m, -over, top + T)], { fill: roof, stroke: INK, sw: 1.2 }); const c = Math.round((m + eave) / gap); for (let i = 1; i < c; i++) { const a = e + (m - e) * i / c; s.line([P(a, -over, Z(a)), P(a, depth, Z(a))], { sw: .6, op: .45 }); } }
+  for (const q of slopes) if (q.face) s.poly([P(q.e, -over, q.Z(q.e)), P(q.e, depth, q.Z(q.e)), P(q.e, depth, q.Z(q.e) - T - .06), P(q.e, -over, q.Z(q.e) - T - .06)], { fill: dark(roof, .5), stroke: INK, sw: .8 });
+  for (const { e, Z } of slopes) s.poly([P(m, -over, top + T), P(e, -over, Z(e)), P(e, -over, Z(e) - .3), P(m, -over, top + T - .36)], { fill: dark(roof, .45), stroke: INK, sw: 1.1 });
+  return { left: slopes[0].F, right: slopes[1].F };
+}
 
 /** A tree in leaf: three masses, each darker below, on a trunk. */
 export function tree(s, [x, y], h, night, r, { color = '#7f8a52', wide = .34, fog = 0, veil = '#e9dfb8' } = {}) {
+  s.stand([x, y, 0], () => {
   const k = s.scale([x, y, 0]), [px, py] = s.project([x, y, 0]), H = h * k, c = q => mix(night ? mix(q, '#33457f', .45) : q, night ? '#5468a8' : veil, fog); s.poly2([[px - H * .03, py], [px + H * .03, py], [px + H * .016, py - H * .55], [px - H * .016, py - H * .55]], { fill: c('#5b4634'), stroke: c(INK), sw: .8 });
   const mass = (cx, cy, rx, ry, tone) => { const n = 22, pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, q = i % 2 ? 1.05 + r() * .07 : .9 + r() * .06; pts.push([cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q]); } const f = pts.flatMap((p, i) => { const b = pts[(i + 1) % n], m = [(p[0] + b[0]) / 2 + (p[0] - cx) * .06, (p[1] + b[1]) / 2 + (p[1] - cy) * .06]; return [p, m]; }); s.poly2(f, { fill: c(tone), stroke: c('#2c2a18'), sw: Math.min(1.1, .5 + H / 500), join: 'round' }); if (H > 60) { let d = ''; for (let i = 0; i < H / 7; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * .85, X = cx + Math.cos(a) * rx * q, Y = cy + Math.sin(a) * ry * q, t = 2 + H * .012; d += `M${X.toFixed(1)} ${Y.toFixed(1)}q${(t / 2).toFixed(1)} ${(-t * .7).toFixed(1)} ${t.toFixed(1)} 0`; } s.path(d, { stroke: c('#2c2a18'), sw: .8, op: .55, cap: 'round' }); } };
   mass(px - H * wide * .5, py - H * .5, H * wide * .72, H * .2, dark(color, .28)); mass(px + H * wide * .5, py - H * .54, H * wide * .7, H * .21, dark(color, .18)); mass(px, py - H * .74, H * wide * .8, H * .25, color);
+  });
 }
+/** Trees of a scene, the farthest first. Each is [x, y, height]. */
+export const grove = (s, list, night, r, look = () => ({})) => { for (const [x, y, h] of [...list].sort((a, b) => s.view([b[0], b[1], 0])[1] - s.view([a[0], a[1], 0])[1])) tree(s, [x, y], h, night, r, look(x, y)); };
 /** The air of the country: clearer than in London, with a few clouds; stars at night. */
 export function sky(s, night, r, horizon) {
   s.raw(`<rect width="1600" height="720" fill="${night ? s.down([0, '#0e1a52'], [horizon * .6, '#2a4196'], [horizon, '#7f92cf']) : s.down([0, '#8fb0c0'], [horizon * .6, '#dcdcc6'], [horizon, '#f8ebc6'])}"/>`); if (night) { for (let i = 0; i < 110; i++) s.path(`M${Math.round(r.range(0, 1600))} ${Math.round(r.range(0, horizon * 560))}h.01`, { stroke: '#e6ecff', sw: r.range(1, 2.5).toFixed(1), cap: 'round', op: r.range(.3, .9).toFixed(2) }); return; }
@@ -73,7 +109,7 @@ export function sky(s, night, r, horizon) {
 }
 export const halo = (s, { at, k }) => { s.pool(at, k * 1.3, k * 1.3, '#ffdf9a', .6); s.pool(at, k * .34, k * .34, '#fffbe2', .95); };
 /** A gas globe that hangs from a roof by a rod. */
-export function hanging(s, at, top, night, lamps) { const [x, y] = s.project(at), k = s.scale(at); s.line([at, [at[0], at[1], top]], { sw: Math.max(1.6, k * .035) }).poly2(ring(x, y + .1 * k, .17 * k, .17 * k, 20), { fill: night ? '#fff0b8' : '#e8e4d0', stroke: INK, sw: 1 }).poly2([[x - .12 * k, y - .03 * k], [x + .12 * k, y - .03 * k], [x + .05 * k, y - .12 * k], [x - .05 * k, y - .12 * k]], { fill: IRON, stroke: INK, sw: .8 }); lamps.push({ at: [x, y + .1 * k], k: k * .8, foot: [x, y + k * 2.6] }); }
+export function hanging(s, at, top, night, lamps) { const [x, y] = s.project(at), k = s.scale(at); s.stand(at, () => s.line([at, [at[0], at[1], top]], { sw: Math.max(1.6, k * .035) }).poly2(ring(x, y + .1 * k, .17 * k, .17 * k, 20), { fill: night ? '#fff0b8' : '#e8e4d0', stroke: INK, sw: 1 }).poly2([[x - .12 * k, y - .03 * k], [x + .12 * k, y - .03 * k], [x + .05 * k, y - .12 * k], [x - .05 * k, y - .12 * k]], { fill: IRON, stroke: INK, sw: .8 })); lamps.push({ at: [x, y + .1 * k], k: k * .8, foot: [x, y + k * 2.6] }); }
 /** A churn of milk for the early train. */
 export const churn = (s, at) => { s.turned([[.2, 0], [.21, .04], [.19, .1], [.17, .46], [.1, .58], [.1, .64], [.14, .66], [.14, .71]], at, '#a9adb0', { shine: .5 }); const [x, y] = s.project([at[0], at[1], at[2] + .5]), k = s.scale(at); s.line2([[x - .2 * k, y - .02 * k], [x - .24 * k, y + .08 * k], [x - .19 * k, y + .14 * k]], { sw: 2 }); };
 
@@ -81,12 +117,12 @@ export const churn = (s, at) => { s.turned([[.2, 0], [.21, .04], [.19, .1], [.17
 const X0 = -14.4, X1 = 2.5, STEP = .45, EDGE = -3.7, DECK = 4.5, BAY = (X1 - X0) / 5;
 export function station(light) {
   const night = light === 'night', s = new Scene({ camera: { at: [4, -13, 1.62], yaw: -28, f: 720, hy: 486, cx: 800 }, seed: 53 }), r = s.random, lamps = [];
-  sky(s, night, r, .68); country(s, night, r); forecourt(s, night, r); house(s, night, r); hall(s, night, r); tower(s, [-17.9, -1.2], r, night); porch(s, night); wing(s, night, r);
+  // Every part before the one that can hide it: from the far end to the wing beside the eye.
+  sky(s, night, r, .68); forecourt(s, night, r); country(s, night, r); house(s, night, r); tower(s, [-17.9, -1.2], r, night); s.box([-26, -4.9, 0], [26 + X0, 1.7, .14], '#b9a06c', { hatch: false }); porch(s, night); hall(s, night, r);
   // The covered pavement: its floor and steps, then what stands on it, then the roof.
   s.box([X0, EDGE - .5, 0], [X1 - X0, .5 - EDGE, STEP], '#cdbd95', { hatch: false }); for (const [i, h] of [[1, .3], [2, .15]]) s.box([X0, EDGE - .5 - i * .34, 0], [X1 - X0, .34, h], '#cdbd95', { hatch: false });
   { const f = s.floor(STEP + .002), l = []; for (let x = X0; x < X1; x += .9) l.push([[x, EDGE - .5], [x, 0]]); for (const y of [-3, -2, -1]) l.push([[X0, y], [X1, y]]); f.lines(l, { sw: .8, op: .5 }); }
-  bench(s, -5.9); for (const x of [-11.2, -5.4, -1.1]) hanging(s, [x, -1.9, 3.35], DECK - .2, night, lamps);
-  roof(s, night); lamp(s, [-9.1, -7.5], night, 0, '#e9dfb8', lamps);
+  bench(s, -5.9); roof(s, night, lamps); wing(s, night, r); s.box([X1, -4.9, 0], [7, 3.4, .14], '#b9a06c', { hatch: false }); lamp(s, [-9.1, -7.5], night, 0, '#e9dfb8', lamps);
   churn(s, [1.7, -4.8 - .7, 0]); churn(s, [2.15, -5.3 - .6, 0]); churn(s, [2.5, -5.5 + .1, 0]); trunk(s, [-6.9, -6.3, 0], [1.15, .65, .5], '#6a3f28'); trunk(s, [-6.75, -6.25, .5], [.75, .5, .32], '#4c5a48');
   standing(s, 'street', { holmes: [-1.1, -7.6], watson: [-2.75, -7.15], lestrade: [1.05, -7.05], straker: [2.05, -7.75, true] });
   if (night) {
@@ -97,25 +133,18 @@ export function station(light) {
 
 function country(s, night, r) {
   const c = night ? '#4a5fae' : '#a9b592', f = [[0, 452], [120, 440], [260, 452], [420, 446], [600, 470], [600, 520], [0, 520]]; s.poly2(f, { fill: c, stroke: dark(c, .2), sw: .8 });
-  for (const [x, y, h] of [[-66, 9, 11], [-58, 5, 9], [-52, 2.6, 9.5], [-47, 0, 8], [-41, -1, 7], [-45, 12, 9]]) tree(s, [x, y], h, night, r, { fog: Math.min(.6, -x / 95) });
+  grove(s, [[-66, 9, 11], [-58, 5, 9], [-52, 2.6, 9.5], [-47, 0, 8], [-41, -1, 7], [-45, 12, 9]], night, r, x => ({ fog: Math.min(.6, -x / 95) }));
 }
 function forecourt(s, night, r) {
   const f = s.floor(), g = '#bfa878'; f.rect(-70, -14, 100, 40, { fill: g }); const st = [], pebbles = []; for (let i = 0; i < 900; i++) { const y = -12.6 + r() ** 1.7 * 12, x = r.range(-22, 12), w = r.range(.03, .09); (i % 2 ? st : pebbles).push([[x, y], [x + w, y], [x + w * .8, y + w]]); } f.polys(st, { fill: '#7f6a48', op: .7 }).polys(pebbles, { fill: '#ece0bc', op: .9 });
   // The way the carts turn before the steps.
   for (const k of [0, .3, 1.5, 1.8]) f.line(trace(`M-40 ${-6.6 - k * .3} C-20 ${-6.8 - k * .6} -8 ${-7.2 - k} 0 ${-8.6 - k} C4 ${-9.4 - k} 6 ${-11 - k} 7 -13`, 16), { stroke: '#8d7852', sw: 3, op: .6 });
-  s.box([X1, -4.9, 0], [7, 3.4, .14], '#b9a06c', { hatch: false }); s.box([-26, -4.9, 0], [26 + X0, 3.4, .14], '#b9a06c', { hatch: false });
 }
 
-/** A gabled wing: what is seen of its roof, then its front. */
-function gable(s, [x0, x1], y, back, eaves, top, r, { over = .3, roof = TILE } = {}) {
-  const m = (x0 + x1) / 2, eye = s.camera.at[0], slope = (eaves - top) / (x1 - m), z = x => top + Math.abs(x - m) * slope; for (const [e, on] of [[x0 - over, eye < x0], [x1 + over, eye > x1]]) if (on) { s.poly([[e, y - over, z(e)], [e, back, z(e)], [m, back, top], [m, y - over, top]], { fill: roof, stroke: INK, sw: 1.2 }); for (let i = 1; i < 14; i++) { const q = m + (e - m) * i / 14; s.line([[q, y - over, z(q)], [q, back, z(q)]], { sw: .6, op: .45 }); } }
-  if (eye > x1) { const p = s.plane([x1, y, 0], [0, 1, 0]); p.rect(0, 0, back - y, eaves, { fill: dark(BRICK, .25), stroke: INK }); courses(p, box2(0, 0, back - y, eaves), r, { gap: .2, tints: 30 }); }
-  const p = s.plane([0, y, 0]), wall = [[x0, 0], [x1, 0], [x1, eaves], [m, top], [x0, eaves]]; p.poly(wall, { fill: BRICK, stroke: INK, sw: 1.3 }); courses(p, wall, r, { gap: .15, tints: 170 });
-  // The boards along the slopes, in front of the wall, with a shadow under them.
-  const board = o => { const q = p.shift(0, 0, o); for (const e of [x0 - over, x1 + over]) q.poly([[m, top + .1], [e, z(e) + .1], [e, z(e) - .2], [m, top - .24]], { fill: dark(roof, .45), stroke: INK, sw: 1.1 }); }; for (const e of [x0, x1]) p.poly([[m, top - .24], [e, eaves - .24], [e, eaves - .62], [m, top - .66]], { fill: '#1a0f1c', op: .3 }); for (const [e, on] of [[x0 - over, 1], [x1 + over, 1]]) if (on) s.poly([[m, y, top - .1], [e, y, z(e) - .1], [e, y - over, z(e) - .1], [m, y - over, top - .1]], { fill: dark(roof, .62) }); board(over); return p;
-}
 function house(s, night, r) {
-  const x0 = -24.4, x1 = -17.9, y = -2.4; stack(s, [-19.4, 5.4, 7.2], [1.2, .7, 2], 3); const p = gable(s, [x0, x1], y, 8, 5.9, 8.7, r), c = (x0 + x1) / 2; p.rect(x0, 0, x1 - x0, .5, { fill: SOOT, stroke: INK, sw: .8 }).rect(x0, 3.35, x1 - x0, .22, { fill: STONE, stroke: INK, sw: .8 }).rect(x0, 3.57, x1 - x0, .12, { fill: BUFF, stroke: INK, sw: .6 });
+  const x0 = -24.4, x1 = -17.9, y = -2.4, wall = [[x0, 0], [x1, 0], [x1, 5.9], [(x0 + x1) / 2, 8.7], [x0, 5.9]], p = s.plane([0, y, 0]), c = (x0 + x1) / 2;
+  const tiles = gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 10.4, eaves: 5.9, top: 8.7, front: () => courses(p, wall, r, { gap: .15, tints: 170 }), side: q => courses(q, box2(0, 0, 10.4, 5.9), r, { gap: .2, tints: 30 }) }); stack(s, [-20.9, 1.2, 0], [.75, 1.3, 10.3], 3, BRICK, tiles.right);
+  p.rect(x0, 0, x1 - x0, .5, { fill: SOOT, stroke: INK, sw: .8 }).rect(x0, 3.35, x1 - x0, .22, { fill: STONE, stroke: INK, sw: .8 }).rect(x0, 3.57, x1 - x0, .12, { fill: BUFF, stroke: INK, sw: .6 });
   for (const m of [-1, 1]) { voussoirs(p, c + m * .85, .62, 2.05, .28, { n: 9, line: .6 }); sash(p, c + m * .85, .62, .95, 2.05, night, { lit: true }); } p.rect(c - .13, .95, .26, 1.1, { fill: STONE, stroke: INK, sw: .7 }); voussoirs(p, c, .72, 5.35, .3, { n: 11, line: .6 }); sash(p, c, .72, 4.1, 5.35, night, { lit: false });
   { const q = p.shift(0, 0, .3); q.rect(c - 1, 4, 2, .08, { fill: STONE, stroke: INK, sw: .7 }); const l = []; for (let a = -.9; a < .95; a += .15) l.push([[c + a, 4.08], [c + a, 4.5]]); q.lines(l, { sw: 1.4 }).line([[c - .95, 4.5], [c + .95, 4.5]], { sw: 2 }); }
   cresting(s, [c, y - .2, 8.8], [0, 1, 0]);
@@ -133,7 +162,7 @@ function porch(s, night) {
 
 /** The booking hall: five arches, the last of them open on the trains. */
 function hall(s, night, r) {
-  stack(s, [-12.6, 4.6, 6.2], [1.3, .7, 1.8]); stack(s, [-3.4, 4.6, 6.2], [1.3, .7, 1.8]);
+  stack(s, [-12.6, 4.6, 6.2], [1.3, .7, 2.2]); stack(s, [-3.4, 4.6, 6.2], [1.3, .7, 2.2]);
   s.poly([[X0, -.3, 4.9], [X1, -.3, 4.9], [X1, 4.6, 7.4], [X0, 4.6, 7.4]], { fill: TILE, stroke: INK }); for (let i = 1; i < 14; i++) { const t = i / 14; s.line([[X0, -.3 + 4.9 * t, 4.9 + 2.5 * t], [X1, -.3 + 4.9 * t, 4.9 + 2.5 * t]], { sw: .6, op: .45 }); }
   const p = s.plane([0, 0, 0]), wall = box2(X0, 0, X1 - X0, 4.95), z = STEP; p.poly(wall, { fill: BRICK, stroke: INK }); courses(p, wall, r, { tints: 220 }); p.rect(X0, z, X1 - X0, .55, { fill: SOOT, stroke: INK, sw: .8 });
   for (let i = 0; i < 5; i++) {
@@ -149,11 +178,12 @@ function hall(s, night, r) {
 }
 function bench(s, x) { const p = s.plane([x, -.65, STEP]); for (const a of [.1, 1.8]) s.line([[x + a, -.65, STEP], [x + a, -.65, STEP + .45]], { sw: 3.4 }).line([[x + a, -.2, STEP], [x + a, -.2, STEP + .95]], { sw: 3.4 }); s.plane([x, -.2, STEP]).rect(0, .55, 1.9, .14, { fill: '#a87642', stroke: INK, sw: .8 }).rect(0, .78, 1.9, .14, { fill: '#a87642', stroke: INK, sw: .8 }); s.poly([[x, -.65, STEP + .45], [x + 1.9, -.65, STEP + .45], [x + 1.9, -.2, STEP + .45], [x, -.2, STEP + .45]], { fill: '#b9834c', stroke: INK }); p.rect(0, .4, 1.9, .07, { fill: '#7c5230', stroke: INK, sw: .7 }); }
 
-/** The flat roof of iron and glass over the pavement, on six columns, with its fringe. */
-function roof(s, night) {
+/** The flat roof of iron and glass over the pavement, on five columns, with its fringe. */
+function roof(s, night, lamps) {
   const x0 = X0 + .3, x1 = X1 - .2, under = DECK - .12; s.poly([[x0, EDGE, under], [x1, EDGE, under], [x1, 0, under], [x0, 0, under]], { fill: night ? '#c7a468' : '#e6e6cc', stroke: INK });
   for (let x = x0; x <= x1 + .01; x += (x1 - x0) / 25) s.line([[x, EDGE, under], [x, 0, under]], { sw: 1.4, op: .7 }); for (const y of [-2.5, -1.25]) s.line([[x0, y, under], [x1, y, under]], { sw: 3 }).line([[x0, y, under], [x1, y, under]], { sw: 1.8, stroke: CREAM });
   const xs = [-12.5, -8.9, -5.3, -1.7, 1.9]; for (const x of xs) s.box([x - .05, EDGE + .3, under - .1], [.1, -EDGE - .3, .1], CREAM, { hatch: false, line: .7 });
+  for (const x of [-11.2, -5.4, -1.1]) hanging(s, [x, -1.9, 3.35], DECK - .2, night, lamps);
   for (const x of xs) column(s, [x, EDGE + .35, STEP], under - .08, { sides: [-1, 1] });
   // The station clock, under the fringe.
   { const c = [-3.5, EDGE - .05, 3.32], p = s.plane([c[0], c[1], c[2]]); s.line([[c[0], c[1], 3.7], [c[0], c[1], 4]], { sw: 5 }); p.poly(ring(0, 0, .42, .42, 30), { fill: IRON, stroke: INK, sw: 1.3 }).poly(ring(0, 0, .35, .35, 30), { fill: night ? '#fff0c0' : '#f8f1de', stroke: INK }).lines(Array.from({ length: 12 }, (_, i) => { const t = i * Math.PI / 6; return [[Math.cos(t) * .28, Math.sin(t) * .28], [Math.cos(t) * .32, Math.sin(t) * .32]]; }), { sw: 1.6 }).hands(0, 0, .33, 9, 5); }
@@ -162,7 +192,8 @@ function roof(s, night) {
 
 /** The wing on the right: two windows under one great arch. */
 function wing(s, night, r) {
-  const x0 = X1, x1 = 9, y = -1.5; stack(s, [2.9, 2, 5.4], [1.3, .8, 1.7]); const p = gable(s, [x0, x1], y, 6, 4.5, 7.1, r), c = (x0 + x1) / 2, h = 2.75; p.rect(x0, 0, x1 - x0, .6, { fill: SOOT, stroke: INK }).rect(x0, .6, x1 - x0, .13, { fill: STONE, stroke: INK, sw: .8 });
+  const x0 = X1, x1 = 9, y = -1.5, c = (x0 + x1) / 2, h = 2.75, p = s.plane([0, y, 0]); stack(s, [2.9, 2, 4.4], [1.3, .8, 2.9]);
+  gabled(s, { at: [x0, y], u: [1, 0, 0], n: [0, 1, 0], w: x1 - x0, depth: 7.5, eaves: 4.5, top: 7.1, front: () => courses(p, [[x0, 0], [x1, 0], [x1, 4.5], [c, 7.1], [x0, 4.5]], r, { gap: .15, tints: 170 }) }); p.rect(x0, 0, x1 - x0, .6, { fill: SOOT, stroke: INK }).rect(x0, .6, x1 - x0, .13, { fill: STONE, stroke: INK, sw: .8 });
   const big = [...arc(c, h + .15, 2.5, 2.9, 0, 180, 30)]; p.poly([...arc(c, h + .15, 2.86, 3.26, 0, 180, 30), ...[...big].reverse()], { fill: '#8c3a22', stroke: INK, sw: 1 }); { const l = []; for (let i = 0; i <= 30; i++) { const t = i * Math.PI / 30; l.push([[c + Math.cos(t) * 2.5, h + .15 + Math.sin(t) * 2.9], [c + Math.cos(t) * 2.86, h + .15 + Math.sin(t) * 3.26]]); } p.lines(l, { sw: .8 }); } p.lines([arc(c, h + .15, 2.68, 3.08, 0, 180, 30)], { stroke: BUFF, sw: 3 });
   // Herringbone between the arches.
   s.clip2([...arc(c, h + 1.55, 1.75, 1.2, 0, 180, 20)].map(q => p.screen(...q)), () => { p.poly(box2(c - 2, h + 1.4, 4, 1.6), { fill: BUFF }); const l = []; for (let x = -2.2; x < 2.2; x += .24) for (const m of [0, .24, .48, .72, .96]) l.push([[c + x, h + 1.5 + m], [c + x + .12, h + 1.62 + m]], [[c + x + .12, h + 1.62 + m], [c + x + .24, h + 1.5 + m]]); p.lines(l, { stroke: '#7a2f1e', sw: 3 }); }); p.lines([arc(c, h + 1.55, 1.75, 1.2, 0, 180, 20), [[c - 1.75, h + 1.55], [c + 1.75, h + 1.55]]], { sw: 1.1 });

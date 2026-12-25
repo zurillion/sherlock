@@ -6,7 +6,7 @@
 import { carriages } from './carriages.mjs';
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring } from './kit.mjs';
-import { BRICK, BUFF, CREAM, DOOR, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, churn, column, courses, halo, hanging, mid, sash, sky, stack, tower, tree, valance, voussoirs } from './leatherhead.mjs';
+import { BRICK, BUFF, CREAM, DOOR, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, churn, column, courses, gabled, halo, hanging, mid, sash, sky, stack, tower, grove, valance, voussoirs } from './leatherhead.mjs';
 import { floor, rails, trunk } from './platforms.mjs';
 import { single } from './single.mjs';
 import { steam } from './stock.mjs';
@@ -33,7 +33,7 @@ function beyond({ s, r, night, one }) {
   const c = q => night ? mix(q, '#4a5fae', .72) : q, hills = one ? [['#b7bf9d', [[0, 408], [300, 398], [700, 410], [1100, 402], [1600, 410]]]] : [['#a9b7a6', [[0, 352], [170, 326], [380, 318], [560, 334], [720, 366], [900, 384], [1100, 392], [1600, 400]]], ['#9eac83', [[0, 398], [260, 384], [520, 378], [760, 398], [1000, 406], [1600, 410]]]];
   for (const [color, l] of hills) { s.poly2([...l, [1600, 470], [0, 470]], { fill: c(color), stroke: c(dark(color, .3)), sw: 1 }); if (!one && !night) for (let i = 0; i < 26; i++) { const x = r.range(40, 900), k = l.findIndex(q => q[0] > x), [a, b] = [l[k - 1], l[k]], y = a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) + r.range(6, 34); s.path(`M${x.toFixed(0)} ${y.toFixed(0)}q4 -5 8 0q4 -4 7 0`, { stroke: dark(color, .35), sw: .8, op: .6 }); } }
   s.poly([[-160, 18, RAIL - .16], [60, 18, RAIL - .16], [60, 900, RAIL - .16], [-160, 900, RAIL - .16]], { fill: c('#a8b27a') }); s.line([[-160, 260, RAIL], [40, 260, RAIL]], { stroke: c('#66704a'), sw: 2.4 }).line([[-160, 170, RAIL], [40, 170, RAIL]], { stroke: c('#66704a'), sw: 2.8 });
-  for (const [x, y, h] of one ? [[-70, 200, 16], [-52, 190, 18], [-32, 210, 15], [-20, 230, 14], [14, 200, 16], [-46, 120, 17], [-30, 104, 15], [-38, 72, 13]] : [[-60, 210, 15], [-34, 190, 16], [10, 200, 17], [-42, 110, 14], [-27, 96, 12]]) tree(s, [x, y], h, night, r, { fog: Math.min(.5, y / 420), veil: '#dfe0bd' });
+  grove(s, (one ? [[-70, 200, 16], [-52, 190, 18], [-32, 210, 15], [-20, 230, 14], [14, 200, 16], [-46, 120, 17], [-30, 104, 15], [-38, 72, 13]] : [[-60, 210, 15], [-34, 190, 16], [10, 200, 17], [-42, 110, 14], [-27, 96, 12]]), night, r, (x, y) => ({ fog: Math.min(.5, y / 420), veil: '#dfe0bd' }));
 }
 
 /** The line of the wall and the platform across the rails, up to its edge. */
@@ -48,31 +48,28 @@ function acrossDeck({ s }) {
 /** The covered way across the rails, its columns and its fringe, with the name of the place. */
 function acrossRoof({ s, night, lamps }, y0, y1, name) {
   const lip = -10.9, z = 3.75; s.poly([[OTHER, y0, z + .1], [lip, y0, z], [lip, y1, z], [OTHER, y1, z + .1]], { fill: night ? '#a88a5c' : dark(CREAM, .22), stroke: INK });
-  for (let y = y1 - .6; y > y0; y -= 3.6) { s.line([[OTHER, y, z + .05], [lip, y, z - .05]], { sw: 1.6 }); if (y < 34) { hanging(s, [-13, y - 1.8, 2.95], z, night, lamps); column(s, [lip + -.3, y, 0], z - .02, { u: [0, 1, 0], v: null, reach: .8 }); } else s.line([[lip - .3, y, 0], [lip - .3, y, z]], { sw: 2.4, stroke: dark(IRON, .3) }); }
-  const p = s.plane([lip, 0, 0], [0, 1, 0]); valance(p, y0, y1, 3.42, .62, { step: .3 }); const q = p.shift(0, 0, .06); q.rect(name - 2.3, 3.52, 4.6, .46, { fill: SIGN, stroke: INK, sw: 1.1 }).text('LEATHERHEAD', name, 3.63, .34, { fill: CREAM, ...mid });
+  for (let y = y1 - .6; y > y0; y -= 3.6) { s.line([[OTHER, y, z + .05], [lip, y, z - .05]], { sw: 1.6 }); if (y < 34) { hanging(s, [-13, y, 2.95], z, night, lamps); column(s, [lip + -.3, y, 0], z - .02, { u: [0, 1, 0], v: null, reach: .8 }); } else s.line([[lip - .3, y, 0], [lip - .3, y, z]], { sw: 2.4, stroke: dark(IRON, .3) }); }
+  valance(s.plane([0, y0, 0]), OTHER, lip, 3.3, .5, { step: .3, color: dark(CREAM, .1) }); const p = s.plane([lip, 0, 0], [0, 1, 0]); valance(p, y0, y1, 3.3, .5, { step: .3 }); const q = p.shift(0, 0, .06); q.rect(name - 2.3, 3.36, 4.6, .42, { fill: SIGN, stroke: INK, sw: 1.1 }).text('LEATHERHEAD', name, 3.46, .32, { fill: CREAM, ...mid });
 }
 /** Platform two from platform one: the waiting room with its four tall doors, and the wall of blind arches. */
 function waiting(v) {
-  const { s, night } = v, y0 = 11, y1 = 24; for (const [x, y, h] of [[-23, 34, 10], [-21, 44, 9], [-24, 56, 11], [-20, 68, 9]]) tree(s, [x, y], h, night, v.r); acrossWall(v, null, 6, 110, 2.9, [y0 - 1, y1 + 1]); acrossDeck(v);
-  s.box([-19.4, y0, 0], [4.4, y1 - y0, 4], BRICK, { hatch: false, faces: { right: p => {
+  const { s, night } = v, y0 = 11, y1 = 24; grove(s, [[-23, 34, 10], [-21, 44, 9], [-24, 56, 11], [-20, 68, 9]], night, v.r); acrossWall(v, null, y1, 110, 2.9); acrossDeck(v);
+  const tiles = gabled(s, { at: [OTHER - 4.4, y0], u: [1, 0, 0], n: [0, 1, 0], w: 4.4, depth: y1 - y0, eaves: 4, top: 6.1, gap: .24, front: p => courses(p, [[0, 0], [4.4, 0], [4.4, 4], [2.2, 6.1], [0, 4]], v.r, { tints: 40, sw: .45 }), side: p => {
     courses(p, box2(0, 0, y1 - y0, 4), v.r, { tints: 90, sw: .45 }); p.rect(0, 0, y1 - y0, .5, { fill: SOOT, stroke: INK, sw: .8 }).rect(0, 1.95, y1 - y0, .3, { fill: STONE, stroke: INK, sw: .8 });
     for (let i = 0; i < 4; i++) { const c = 1.7 + i * 3.2; voussoirs(p, c, .82, 2.3, .3, { n: 11, line: .6 }); p.poly(arched(c, .82, .02, 2.3), { fill: STONE, stroke: INK }).poly(arched(c, .72, .02, 2.3), { fill: night ? LIT : '#59615f', stroke: INK }).rect(c - .72, .02, 1.44, 1, { fill: DOOR, stroke: INK }).lines([[[c, .02], [c, 3]], [[c - .72, 2.3], [c + .72, 2.3]]], { stroke: STONE, sw: 2.2 }); }
-  } } });
-  s.extrude([[-.4, 3.85], [2.2, 6.1], [4.8, 3.85]], [OTHER, y0 - .3, 0], y1 - y0 + .6, TILE, { yaw: 90, gap: .14 }); stack(s, [-17.6, 14, 5.6], [.7, 1.2, 1.5]); stack(s, [-17.6, 20.4, 5.6], [.7, 1.2, 1.5]);
+  } }); for (const y of [20.4, 14]) stack(s, [OTHER - 2.55, y, 0], [.7, 1.2, 7.3], 2, BRICK, tiles.right); acrossWall(v, null, 6, y0, 2.9);
   acrossRoof(v, y0 - .6, y1 + .6, 17);
 }
 /** The station from platform two: house, tower, hall, all of them behind the covered way. */
 function building(v) {
-  const { s, r, night } = v; for (const [x, y, h] of [[-26, 44, 10], [-23, 58, 9], [-28, 74, 12]]) tree(s, [x, y], h, night, r); acrossWall(v, null, 36, 110, 2.9);
-  // The stationmaster's house, its gable towards the rails.
-  s.box([-23.4, 27.9, 0], [7.4, 6.5, 5.9], BRICK, { hatch: false, faces: { front: (p, a, h) => { courses(p, box2(0, 0, a, h), r, { gap: .2, tints: 30, sw: .45 }); } } });
-  s.extrude([[-.3, 5.7], [3.25, 8.7], [6.8, 5.7]], [-23.7, 27.9, 0], 8, TILE, { gap: .14, side: -.2 }); { const p = s.plane([-15.95, 0, 0], [0, 1, 0]); p.poly([[27.9, 5.8], [34.4, 5.8], [31.15, 8.5]], { fill: BRICK, stroke: INK }).poly([[27.9, 0], [34.4, 0], [34.4, 5.85], [27.9, 5.85]], { fill: BRICK, stroke: INK }).rect(27.9, 5.6, 6.5, .2, { fill: STONE, stroke: INK, sw: .8 }); sash(p, 31.15, .6, 5.9, 7, night, { lit: true }); }
-  stack(s, [-19, 33, 7], [1, .7, 2.6], 2);
-  tower(s, [-22.2, 24.6], r, night, { lit: true });
+  const { s, r, night } = v; grove(s, [[-26, 44, 10], [-23, 58, 9], [-28, 74, 12]], night, r); acrossWall(v, null, 36, 110, 2.9);
+  // The stationmaster's house, its gable towards the rails; before it the tower, then the hall.
+  const tiles = gabled(s, { at: [OTHER, 27.9], u: [0, 1, 0], n: [-1, 0, 0], w: 6.5, depth: 8, eaves: 5.9, top: 8.7, front: p => { courses(p, [[0, 0], [6.5, 0], [6.5, 5.9], [3.25, 8.7], [0, 5.9]], r, { gap: .2, tints: 40, sw: .45 }); p.rect(0, 5.6, 6.5, .2, { fill: STONE, stroke: INK, sw: .8 }); sash(p, 3.25, .6, 5.95, 7, night, { lit: true }); }, side: p => courses(p, box2(0, 0, 8, 5.9), r, { gap: .2, tints: 30, sw: .45 }) });
+  stack(s, [-19.4, 30.6, 0], [.75, 1.1, 10.3], 2, BRICK, tiles.left); tower(s, [-22.2, 24.6], r, night, { lit: true });
   // The booking hall under its long roof.
-  acrossWall(v, null, 2, 36, 4.4, [0, 99]); s.poly([[-14.7, 2, 4.4], [-14.7, 24.4, 4.4], [-18, 24.4, 6.8], [-18, 2, 6.8]], { fill: TILE, stroke: INK }); for (let i = 1; i < 13; i++) { const t = i / 13; s.line([[-14.7 - 3.3 * t, 2, 4.4 + 2.4 * t], [-14.7 - 3.3 * t, 24.4, 4.4 + 2.4 * t]], { sw: .6, op: .45 }); }
-  for (const y of [16.6, 13]) stack(s, [-17.7, y, 6.1], [.8, 1.2, 1.7]); acrossDeck(v);
-  const p = s.plane([OTHER, 0, 0], [0, 1, 0]).shift(0, 0, .02); for (let i = 0; i < 9; i++) { const y = 8 + i * 3.1, w = .95; voussoirs(p, y, w, 2.1, .3, { n: 11, line: .6 }); if (i === 4) p.poly(arched(y, w, .02, 2.1), { fill: night ? '#ffdf9a' : '#3a2a20', stroke: INK }); else sash(p, y, w, .75, 2.1, night, { lit: i % 3 !== 2 }); } p.rect(2, 0, 34, .5, { fill: SOOT, stroke: INK, sw: .8 }); { const w = [20.4 - .95, 20.4 + .95]; p.rect(w[0], .02, 1.9, .5, { fill: night ? '#ffdf9a' : '#3a2a20' }); }
+  acrossWall(v, null, 2, 27.9, 4.4, [0, 99]); s.poly([[-14.7, 2, 4.4], [-14.7, 24.4, 4.4], [-18, 24.4, 6.8], [-18, 2, 6.8]], { fill: TILE, stroke: INK }); for (let i = 1; i < 13; i++) { const t = i / 13; s.line([[-14.7 - 3.3 * t, 2, 4.4 + 2.4 * t], [-14.7 - 3.3 * t, 24.4, 4.4 + 2.4 * t]], { sw: .6, op: .45 }); }
+  for (const y of [18.6, 13]) stack(s, [-18.2, y, 0], [.8, 1.2, 8.3], 2, BRICK, x => 4.4 + (-14.7 - x) * 2.4 / 3.3); acrossDeck(v);
+  const p = s.plane([OTHER, 0, 0], [0, 1, 0]).shift(0, 0, .02); for (let i = 0; i < 9; i++) { const y = 8 + i * 3.1, w = .95; voussoirs(p, y, w, 2.1, .3, { n: 11, line: .6 }); if (i === 4) p.poly(arched(y, w, .02, 2.1), { fill: night ? '#ffdf9a' : '#3a2a20', stroke: INK }); else sash(p, y, w, .75, 2.1, night, { lit: i % 3 !== 2 }); } p.rect(2, 0, 32.4, .5, { fill: SOOT, stroke: INK, sw: .8 }); { const w = [20.4 - .95, 20.4 + .95]; p.rect(w[0], .02, 1.9, .5, { fill: night ? '#ffdf9a' : '#3a2a20' }); }
   acrossRoof(v, 2, 40, 17);
 }
 /** A semaphore: the arm at danger, or lowered. */
@@ -104,19 +101,19 @@ const COLUMNS = [31.6, 27.2, 22.8, 18.4, 14, 9.6, 5.2];
 function canopy({ s, night }) {
   const y0 = .3, pane = night ? '#8f7a56' : '#dfe3cf'; s.poly([[LIP, y0, EAVE], [WALL, y0, EAVE + .2], [WALL, END, EAVE + .2], [LIP, END, EAVE]], { fill: pane, stroke: INK });
   const l = []; for (let y = 1; y < END; y += .74) l.push([[LIP, y, EAVE], [WALL, y, EAVE + .2]]); for (const q of l) s.line(q, { sw: 1, op: .55 }); for (const x of [0, 2.5]) s.line([[x, y0, EAVE + .1], [x, END, EAVE + .1]], { sw: 5 }).line([[x, y0, EAVE + .1], [x, END, EAVE + .1]], { sw: 3, stroke: CREAM });
-  const e = s.plane([0, END, 0]); valance(e, LIP, WALL, 3.6, .5, { near: false });
+  const e = s.plane([0, END, 0]); valance(e, LIP, WALL, 3.52, .42, { near: false });
+  valance(s.plane([LIP, 0, 0], [0, -1, 0]), -END, -.6, 3.45, .49, { step: .3, color: dark(CREAM, .2) });
   for (const y of COLUMNS) { s.box([LIP, y - .07, EAVE - .16], [WALL - LIP, .14, .17], CREAM, { hatch: false, line: .8 }); }
-  valance(s.plane([LIP, 0, 0], [0, -1, 0]), -END, -.6, 3.6, .55, { step: .3, color: dark(CREAM, .2) });
-  for (const y of COLUMNS) column(s, [LIP + .35, y, 0], EAVE - .1, { u: [0, 1, 0], v: [1, 0, 0], reach: 1.05 });
+  for (const y of COLUMNS) column(s, [LIP + .35, y, 0], EAVE - .16, { u: [0, 1, 0], v: [1, 0, 0], reach: 1.05 });
 }
 
 function furniture(v, own) {
-  const { s, night, one, r } = v; for (const y of [26, 18.4, 13.6, 8.8]) hanging(s, [1.9, y, 3.05], EAVE, night, own);
+  const { s, night, one, r } = v; /* Everything hangs from a beam. */ const beam = EAVE - .16; for (const y of [27.2, 18.4, 14, 9.6]) hanging(s, [1.9, y, 3.05], beam, night, own);
   // The clock, square to the platform.
-  { const y = 12.6, c = [.6, y, 3.05], k = s.scale(c), [px, py] = s.project(c), face = s.plane([0, y, 0]); s.line([[.6, y, 3.4], [.6, y, EAVE + .1]], { sw: k * .07 }); s.poly2(ring(px, py, .52 * k, .52 * k, 34), { fill: IRON, stroke: INK, sw: 1.6 }).poly2(ring(px, py, .44 * k, .44 * k, 34), { fill: night ? '#fff0c0' : '#f8f1de', stroke: INK, sw: 1.1 }); face.lines(Array.from({ length: 12 }, (_, i) => { const t = i * Math.PI / 6; return [[.6 + Math.cos(t) * .34, 3.05 + Math.sin(t) * .34], [.6 + Math.cos(t) * .4, 3.05 + Math.sin(t) * .4]]; }), { sw: 1.8 }).hands(.6, 3.05, .41, 9, 5); }
+  { const y = 13.9, c = [.6, y, 3.05], k = s.scale(c), [px, py] = s.project(c), face = s.plane([0, y, 0]); s.line([[.6, y, 3.4], [.6, y, beam]], { sw: k * .07 }); s.poly2(ring(px, py, .52 * k, .52 * k, 34), { fill: IRON, stroke: INK, sw: 1.6 }).poly2(ring(px, py, .44 * k, .44 * k, 34), { fill: night ? '#fff0c0' : '#f8f1de', stroke: INK, sw: 1.1 }); face.lines(Array.from({ length: 12 }, (_, i) => { const t = i * Math.PI / 6; return [[.6 + Math.cos(t) * .34, 3.05 + Math.sin(t) * .34], [.6 + Math.cos(t) * .4, 3.05 + Math.sin(t) * .4]]; }), { sw: 1.8 }).hands(.6, 3.05, .41, 9, 5); }
   // The buckets of sand against fire, and a bill or two.
   const p = s.plane([WALL, 0, 0], [0, -1, 0]).shift(0, 0, .05); p.rect(-10.05, 1.42, .74, .06, { fill: '#5a3a26', stroke: INK, sw: .7 }); for (const a of [-9.9, -9.68, -9.46]) p.poly([[a - .09, 1.38], [a + .09, 1.38], [a + .07, 1.12], [a - .07, 1.12]], { fill: '#b3342a', stroke: INK, sw: .9 });
-  { const y = FIRST; const name = one ? 'WAY OUT' : 'SUBWAY TO PLATFORM 1', len = name.length * .19 + .5, b = s.plane([WALL - len, y - .7, 0]); s.line([[WALL - len + .3, y - .7, 3.62], [WALL - len + .3, y - .7, EAVE]], { sw: 3 }); b.rect(0, 3.14, len, .48, { fill: SIGN, stroke: INK, sw: 1.5 }).rect(.05, 3.19, len - .1, .38, { stroke: CREAM, sw: 1.2 }).text(name, len / 2, 3.29, .27, { fill: CREAM, ...mid }); }
+  { const y = FIRST; const name = one ? 'WAY OUT' : 'SUBWAY TO PLATFORM 1', len = name.length * .19 + .5, b = s.plane([WALL - len, y - .7, 0]); const bar = [[0, y - .7, EAVE + .02], [WALL, y - .7, EAVE + .02]]; s.line(bar, { sw: 7 }).line(bar, { sw: 4, stroke: IRON }); for (const x of [WALL - len + .25, WALL - .25]) s.line([[x, y - .7, 3.62], [x, y - .7, EAVE + .02]], { sw: 3 }); b.rect(0, 3.14, len, .48, { fill: SIGN, stroke: INK, sw: 1.5 }).rect(.05, 3.19, len - .1, .38, { stroke: CREAM, sw: 1.2 }).text(name, len / 2, 3.29, .27, { fill: CREAM, ...mid }); }
   bench(s, 11.2);
   // Flowers in a half barrel: the porters were proud of them.
   for (const y of one ? [9.45] : [9.45, 16.4]) { const at = [WALL - .45, y, 0]; s.turned([[.27, 0], [.33, .22], [.31, .44]], at, '#8a5a34', { hatch: false }); const k = s.scale(at), [x, z] = s.project([at[0], at[1], .46]); for (let i = 0; i < 46; i++) { const a = r() * 6.28, q = Math.sqrt(r()), X = x + Math.cos(a) * q * .36 * k, Y = z - .14 * k + Math.sin(a) * q * .2 * k; s.poly2(ring(X, Y, .05 * k, .04 * k, 6), { fill: i < 20 ? '#4f6b36' : r() < .6 ? '#c8402f' : '#efe3cf', stroke: INK, sw: .5 }); } }

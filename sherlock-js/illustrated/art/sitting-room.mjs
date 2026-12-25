@@ -34,8 +34,8 @@ export function sittingRoom(light) {
   s.group({ 'data-gate': 21, 'data-state': 'open', display: 'none' }, () => right.door(1.62, 0, .84, 2.12, WOOD, { open: p => beyond(p, 1.62, .84, 2.12, { depth: 4, look: HALL, more: rail }) }));
 
   // East wall: chimney breast.
-  const fire = fireplace(s, r, night); if (night) glow.push(gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24, true)); else gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24);
   corner(s, r);
+  const fire = fireplace(s, r, night); if (night) glow.push(gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24, true)); else gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24);
   couch(s);
   stool(s, r);
   bookcase(s, r);
@@ -229,7 +229,9 @@ function fireplace(s, r, night) {
   const blade = [[X + .27, 3.845, 1.232], [X + .33, 3.86, 1.275]], haft = [blade[1], [X + .42, 3.882, 1.34]]; s.line(blade, { sw: 5 }).line(blade, { sw: 2.8, stroke: '#c9c9c4' }).line(haft, { sw: 8 }).line(haft, { sw: 5.4, stroke: '#4a2415' });
   const sl = m.shift(3.26, .74, .02); sl.poly(ring(0, .3, .01, .01, 8), { fill: INK }).line([[-.03, .2], [0, .3], [.03, .2]], { sw: 1 }); sl.poly(trace('M-.05 .2 L.05 .2 C.06 .06 .08 -.02 .12 -.08 C.1 -.14 .02 -.14 -.03 -.06 C-.06 .04 -.06 .12 -.05 .2 Z', 8), { fill: '#b7862f', stroke: INK, sw: 1.1 }); sl.lines([trace('M-.04 .14 C0 .1 .02 .1 .05 .14'), trace('M-.04 .02 C0 -.02 .03 -.02 .06 .02')], { stroke: '#7a1f2a', sw: 1.6 });
   // Coal scuttle, with the cigars.
-  const c = [-1.8, 2.86, 0]; s.turned([[.11, 0], [.09, .04], [.15, .12], [.17, .3]], c, '#8a5a26', { shine: .45 }); s.poly(arc(c[0], c[1], .17, .17, 0, 360, 18).map(q => [...q, .3]), { fill: '#1a1210', stroke: INK }); for (const k of [-.07, 0, .06]) s.line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 5 }).line([[c[0] + k, c[1], .27], [c[0] + k * 1.7, c[1] + .02, .42]], { sw: 3, stroke: '#7a4a22' }); s.line(arc(0, 0, .17, .24, 0, 180, 10).map(([a, z]) => [c[0] + a, c[1], .3 + z]), { sw: 2.2 });
+  const c = [-1.8, 2.86, 0]; s.turned([[.11, 0], [.09, .04], [.15, .12], [.17, .3]], c, '#8a5a26', { shine: .45 }); s.poly(arc(c[0], c[1], .17, .17, 0, 360, 18).map(q => [...q, .3]), { fill: '#1a1210', stroke: INK }); // The cigars stand in the coal: the near lip hides their feet.
+  const lip = arc(c[0], c[1], .17, .17, 180, 360, 14).map(q => s.project([...q, .3])), [from, to] = [lip[0], lip.at(-1)]; s.clip2([...lip, [to[0] + 30, 0], [from[0] - 30, 0]], () => { for (const k of [-.07, 0, .06]) { const cigar = [[c[0] + k * .5, c[1] - .02, .08], [c[0] + k * 1.7, c[1] + .02, .42]]; s.line(cigar, { sw: 5 }).line(cigar, { sw: 3, stroke: '#7a4a22' }); } });
+  s.line(arc(0, 0, .17, .24, 0, 180, 10).map(([a, z]) => [c[0] + a, c[1], .3 + z]), { sw: 2.2 });
   return s.project([X + .1, 3.83, .3]);
 }
 

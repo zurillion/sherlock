@@ -13,6 +13,8 @@ export function hallway(light) {
     p.rect(a, .9, w, H - .9, { fill: i ? dark(HALL.paper, .1) : HALL.paper, stroke: INK, sw: 1.1 }).paper(box2(a, .97, w, H - 1.25), PALMETTE, { size: .3, fill: HALL.ink, op: .75 }); if (i) p.hatch(box2(a, .95, w, H - 1.2), { angle: 90, gap: .055, op: .25 });
     p.dado(a, w, .97, HALL.dado, WOOD, { panel: .5 }); if (i === 1) cornice(p, a, OPEN - a, H); else cornice(p, i ? a : STAIR + .1, i ? w : W1 - STAIR - .1, H);
   }
+  // The trimmer beam of the opening, in front of the wall that goes on behind it.
+  s.plane([0, OPEN, 0]).rect(W0, H - .16, STAIR + .1 - W0, .16, { fill: '#cdb88f', stroke: INK });
   // Mrs Hudson's kitchen door: shut, with an etched pane.
   north.door(.1, 0, .86, 2.1, WOOD, { panels: [[.12, .08, .76, .3]] }); north.rect(.21, .98, .64, .96, { fill: night ? '#4a3a34' : '#b9b08c', stroke: INK, sw: 1.2 }).hatch(box2(.21, .98, .64, .96), { angle: 45, gap: .05, op: .3 }).poly(ring(.53, 1.46, .16, .26, 20), { stroke: INK, sw: 1, fill: night ? '#7a5a3a' : '#d8cfa8' });
   // East wall, from the far end towards the eye.
@@ -40,7 +42,7 @@ function upstairs(s, night) {
     for (const [f, a, w] of [[q, W0, 2], [p, OPEN - 1, N - OPEN + 1]]) f.rect(a, H - .2, w, top - H, { fill: dark(HALL.paper, .2), stroke: INK }).paper(box2(a, H - .1, w, top - H - .1), PALMETTE, { size: .3, fill: HALL.ink, op: .75 }).hatch(box2(a, H - .2, w, top - H), { angle: 90, gap: .05, op: .4 });
     s.poly([[W0, OPEN, top], [1, OPEN, top], [1, N, top], [W0, N, top]], { fill: '#b59d78', stroke: INK });
   });
-  s.poly2(hole, { stroke: INK, sw: 2 }); s.plane([0, OPEN, 0]).rect(W0, H - .16, STAIR + .1 - W0, .16, { fill: '#cdb88f', stroke: INK }); s.plane([STAIR + .1, N, 0], [0, -1, 0]).rect(0, H, N - OPEN, .25, { fill: dark(WOOD, .3), stroke: INK });
+  s.poly2(hole, { stroke: INK, sw: 2 });
 }
 
 function tiles(s, S) {
@@ -66,8 +68,15 @@ function staircase(s, r) {
   const string = []; for (let i = 0; i <= steps; i++) { const [y, z] = at(i); string.push([y, z], [y, z + RISE]); } side.shift(0, 0, .012).poly([...string, [end + RUN, top + RISE], [end + RUN, top - .05], [Y0 + .2, -.02]], { fill: WOOD, stroke: INK, sw: 1.3 });
   for (let i = 0; i < steps; i++) { const [y, z] = at(i); side.shift(0, 0, .02).line(trace(`M${y + .05} ${z + .03} C${y + .12} ${z + .15} ${y + .2} ${z + .15} ${y + .2} ${z + .08}`), { stroke: '#c79a4a', sw: 1.4 }); }
   // Balusters, far to near; rail; newel.
-  for (let i = steps; i >= 0; i--) { const [y, z] = at(i); for (const k of [.72, .22]) if (i || k > .5) baluster(s, [STAIR + .01, y + RUN * k, z + RISE], .8 + (k > .5 ? .045 : -.045)); }
-  const lo = [Y0 - .02, 1.0], hi = [end + RUN, 1.0 + top + RISE * 1.1], X = STAIR + .05; s.poly([[X, lo[0], lo[1]], [X, hi[0], hi[1]], [X, hi[0], hi[1] + .07], [X, lo[0], lo[1] + .07]], { fill: WOOD, stroke: INK, sw: 1.2 }).poly([[X - .1, lo[0], lo[1] + .07], [X - .1, hi[0], hi[1] + .07], [X, hi[0], hi[1] + .07], [X, lo[0], lo[1] + .07]], { fill: pale(WOOD, .2), stroke: INK });
+  // What is higher than the ceiling shows only through the opening.
+  const hole = box2(W0, OPEN, STAIR + .1 - W0, N - OPEN).map(([x, y]) => s.project([x, y, H]));
+  for (let i = steps; i >= 0; i--) { const [y, z] = at(i); for (const k of [.72, .22]) if (i || k > .5) {
+    const foot = [STAIR + .01, y + RUN * k, z + RISE], tall = .8 + (k > .5 ? .045 : -.045), draw = () => baluster(s, foot, tall); if (foot[2] + tall < H) { draw(); continue; }
+    s.clip2(hole, draw); const [, cut] = s.project([foot[0], foot[1], H]); s.clip2([[0, cut], [1600, cut], [1600, 720], [0, 720]], draw);
+  } }
+  const lo = [Y0 - .02, 1.0], hi = [end + RUN, 1.0 + top + RISE * 1.1], X = STAIR + .05, m = (H - lo[1]) / (hi[1] - lo[1]), [, cut] = s.project([X, lo[0] + (hi[0] - lo[0]) * m, H]);
+  const rail = () => s.poly([[X, lo[0], lo[1]], [X, hi[0], hi[1]], [X, hi[0], hi[1] + .07], [X, lo[0], lo[1] + .07]], { fill: WOOD, stroke: INK, sw: 1.2 }).poly([[X - .1, lo[0], lo[1] + .07], [X - .1, hi[0], hi[1] + .07], [X, hi[0], hi[1] + .07], [X, lo[0], lo[1] + .07]], { fill: pale(WOOD, .2), stroke: INK });
+  s.clip2(hole, rail); s.clip2([[0, cut], [1600, cut], [1600, 720], [0, 720]], rail);
   newel(s, [STAIR + .02, Y0 - .06, 0], 1.28, WOOD, .19);
 }
 

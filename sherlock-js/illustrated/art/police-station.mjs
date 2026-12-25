@@ -9,7 +9,7 @@ const W0 = -3.5, W1 = 3.9, BACK = 6.6, TOP = 3.3, CREAM = '#e2d3a4', GREEN = '#3
 
 export function policeStation(light) {
   const night = light === 'night', s = new Scene({ camera: { at: [0, 0, 1.58], f: 720, hy: 338, cx: 790 }, seed: 104 }), r = s.random, v = { s, r, night };
-  s.raw(`<rect width="1600" height="720" fill="#120d0c"/>`); shell(v); street(v); back(v); right(v); counter(v);
+  s.raw(`<rect width="1600" height="720" fill="#120d0c"/>`); shell(v); street(v); back(v); beams(s); right(v); counter(v);
   standing(s, 'street', { holmes: [-.45, 4.2], watson: [-1.7, 4.55], lestrade: [.45, 5.1, true], straker: [1.52, 3.95, true] });
   if (night) { s.light('#2b3570', () => { s.pool([1000, 436], 330, 200, '#ff9a4a', .85); s.pool([1010, 570], 420, 110, '#e07f3a', .6); s.pool(v.glass, 330, 260, '#7f9cf0', .7); s.pool([420, 640], 420, 120, '#6f8ce6', .6); }); s.pool([1000, 436], 60, 34, '#ff8a3a', .7); s.pool(v.blue, 46, 60, '#7ea8ff', .8); }
   else s.light('#8f8480', () => { s.pool(v.glass, 640, 520, '#fff2cf', 1); s.pool([700, 320], 720, 380, '#f7e6bd', .8); s.pool([640, 640], 700, 160, '#f3dfb0', .8); s.pool([1000, 436], 170, 110, '#ffb35a', .7); s.pool([1320, 260], 320, 260, '#e9d5a6', .5); });
@@ -19,9 +19,11 @@ export function policeStation(light) {
 const paint = (p, a, w) => { p.rect(a, 0, w, TOP, { fill: CREAM, stroke: INK, sw: 1.2 }).rect(a, 0, w, 1.32, { fill: GREEN, stroke: INK }).rect(a, 1.32, w, .06, { fill: '#1d2a22', stroke: INK, sw: .7 }).rect(a, 0, w, .2, { fill: dark(GREEN, .4), stroke: INK, sw: .8 }); const l = []; for (let x = a + .16; x < a + w; x += .16) l.push([[x, .2], [x, 1.32]]); p.lines(l, { sw: .8, op: .55 }); };
 function shell({ s, r }) {
   const f = s.floor(); f.rect(W0, .4, W1 - W0, BACK - .4, { fill: SLATE, stroke: INK }); const l = []; for (let y = BACK, n = 0; y > .8; y -= .72, n++) { l.push([[W0, y], [W1, y]]); for (let x = W0 + (n % 2) * .5; x < W1; x += 1.02) l.push([[x, y], [x, y - .72]]); } f.lines(l, { sw: 1, op: .6 }); const st = []; for (let i = 0; i < 16; i++) { const x = W0 + Math.floor(r() * 7) * 1.02, y = BACK - Math.floor(r() * 5) * .72; st.push(box2(x + .02, y - .7, .98, .68)); } f.polys(st, { fill: SLATE_, op: .22 });
-  s.poly([[W0, .4, TOP], [W1, .4, TOP], [W1, BACK, TOP], [W0, BACK, TOP]], { fill: '#cdbf98', stroke: INK }); for (let y = BACK - .9; y > .5; y -= 1.5) s.box([W0, y - .16, TOP - .22], [W1 - W0, .2, .22], '#6b4a34', { hatch: false });
+  s.poly([[W0, .4, TOP], [W1, .4, TOP], [W1, BACK, TOP], [W0, BACK, TOP]], { fill: '#cdbf98', stroke: INK });
   paint(s.plane([0, BACK, 0]), W0, W1 - W0); paint(s.plane([W0, 0, 0], [0, 1, 0]), .4, BACK - .4); paint(s.plane([W1, 0, 0], [0, -1, 0]), -BACK, BACK - .4);
 }
+/** The beams of the ceiling: they hide what is high on the wall behind them. */
+function beams(s) { for (let y = BACK - .9; y > .5; y -= 1.5) s.box([W0, y - .16, TOP - .22], [W1 - W0, .2, .22], '#6b4a34', { hatch: false }); }
 /** The left wall: the door on the street, and the window with the blue lamp outside. */
 function street(v) {
   const { s, night } = v, p = s.plane([W0, 0, 0], [0, 1, 0]), a = 4.95, w = 1.2, b = 1.12, h = 1.55; p.door(3.32, 0, .98, 2.16, '#1f3560', { frame: .1, split: false, knob: 'left', panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] });

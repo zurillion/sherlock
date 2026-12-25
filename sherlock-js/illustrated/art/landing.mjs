@@ -75,15 +75,17 @@ function coloured(s, wx, ww, wz, wh, glass) {
 }
 
 function clock(s, night) {
-  const x = -.98, w = .28, y = N - w, d = .46, c = '#5b2c1a'; s.box([x, y, 0], [d, w, .5], c); s.box([x + .05, y + .04, .5], [d - .1, w - .04, 1.05], c); s.box([x, y, 1.55], [d, w, .5], c); s.box([x - .03, y - .03, 2.05], [d + .06, w + .03, .06], pale(c, .1));
-  const p = s.plane([x, y, 0]); s.loft([y + .1, y + .01].map(b => [[x, b, 2.11], [x + d, b, 2.11], [x + d / 2 + .03, b, 2.3], [x + d / 2 - .03, b, 2.3]]), c, { line: 1.2, gap: 9 });
+  const x = -.98, w = .28, y = N - w, d = .46, c = '#5b2c1a'; s.box([x, y, 0], [d, w, .5], c); s.box([x + .05, y + .04, .5], [d - .1, w - .04, 1.05], c); s.box([x, y, 1.55], [d, w, .5], c);
+  const p = s.plane([x, y, 0]); // From below, the moulding hides the foot of the hood.
+  s.loft([y + .1, y + .01].map(b => [[x, b, 2.11], [x + d, b, 2.11], [x + d / 2 + .03, b, 2.3], [x + d / 2 - .03, b, 2.3]]), c, { line: 1.2, gap: 9 }); s.box([x - .03, y - .03, 2.05], [d + .06, w + .03, .06], pale(c, .1));
   p.poly(ring(d / 2, 1.8, .19, .19, 28), { fill: BRASS, stroke: INK, sw: 1.2 }).poly(ring(d / 2, 1.8, .165, .165, 28), { fill: '#f0e4c2', stroke: INK, sw: .8 }); const t = []; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; t.push([[d / 2 + Math.cos(a) * .13, 1.8 + Math.sin(a) * .13], [d / 2 + Math.cos(a) * .155, 1.8 + Math.sin(a) * .155]]); } p.lines(t, { sw: 1.8 }); p.hands(d / 2, 1.8, .165, night ? 11 : 8, night ? 10 : 5);
   const q = p.shift(0, 0, -.04); q.poly(trace(`M.1 .62 L.36 .62 L.36 1.36 C.34 1.48 .12 1.48 .1 1.36 Z`, 14), { fill: '#1a0e0b', stroke: BRASS, sw: 1.8 }).lines([[[d / 2, 1.42], [d / 2 + .02, .86]], [[.17, 1.4], [.17, 1.05]], [[.29, 1.4], [.29, .98]]], { stroke: BRASS, sw: 1.6 }).poly(ring(d / 2 + .02, .82, .055), { fill: BRASS, stroke: INK }); for (const [a, z] of [[.17, .95], [.29, .88]]) q.rect(a - .022, z, .044, .12, { fill: BRASS, stroke: INK, sw: .8 }); p.panel(.08, .1, d - .16, .3, c);
 }
 
 /** The opening of the stair, its last steps going down, and the balustrade around it. */
 function stairwell(s) {
-  const y0 = .1, y1 = 3.55, x0 = WEST, x1 = RAIL, f = s.floor(.004), run = .27, rise = .185; f.rect(x0, y0, x1 - x0, y1 - y0, { fill: '#0c0707', stroke: INK, sw: 1.5 });
+  const y0 = .1, y1 = 3.55, x0 = WEST, x1 = RAIL, run = .27, rise = .185, well = s.cut(box2(x0, y0, x1 - x0, y1 - y0).map(p => [...p, 0]), true);
+  s.poly2(well, { fill: '#0c0707', stroke: INK, sw: 1.5 }); s.clip2(well, () => {
   // Far side of the well first, then the steps from the lowest up.
   s.plane([x0, 0, -3], [0, 1, 0]).rect(y0, 0, y1 - y0, 3, { fill: s.down([0, dark(HALL.dado, .1)], [.45, '#120a09']), stroke: INK });
   for (let i = 9; i >= 0; i--) {
@@ -91,6 +93,7 @@ function stairwell(s) {
     s.poly([[x0, y + run, z + rise], [x1, y + run, z + rise], [x1, y + run, z], [x0, y + run, z]], { fill: dark(c, .3), stroke: INK });
     s.poly([[x0, y, z], [x1, y, z], [x1, y + run, z], [x0, y + run, z]], { fill: c, stroke: INK }).poly([[x0 + .25, y, z + .004], [x1 - .25, y, z + .004], [x1 - .25, y + run, z + .004], [x0 + .25, y + run, z + .004]], { fill: red, stroke: INK, sw: .8 }).line([[x0 + .22, y + run - .01, z + .02], [x1 - .22, y + run - .01, z + .02]], { stroke: mix(BRASS, '#0c0707', t), sw: 2.4 });
   }
+  }); s.poly2(well, { stroke: INK, sw: 2 });
   // Edge of the floor over the well, balusters and rail.
   const p = s.plane([x1, y0, 0], [0, 1, 0]), len = y1 - y0; s.box([x1 - .05, y0, -.02], [.12, len, .05], WOOD);
   // The newel is the farthest; the rail ends against its block.

@@ -120,5 +120,15 @@ a tratto nero sopra colori piatti e pieni.
   poggia, ciò che è appeso ha il suo gancio, niente si attraversa. Ciò che è tondo
   (`Scene.turned`) mostra il cerchio di sopra o di sotto secondo l’altezza
   dell’occhio.
+- **Controllo obbligatorio di struttura e prospettiva.** Prima di pubblicare
+  un’immagine si passa `node illustrated/check.mjs [scena]`: ridipinge la scena con le
+  distanze vere ed elenca ciò che copre qualcosa di più vicino all’occhio e gli
+  spigoli che si vedono attraverso una superficie. `--under` elenca anche le facce
+  di sotto visibili, per scoprire ciò che galleggia. La prova automatica rifiuta
+  una scena con un difetto di oltre 20 caselle da 4 × 4 pixel. Poi si guarda l’immagine da vicino, perché il
+  controllo non sa se le parti hanno senso: un camino esce dalla falda ed è
+  tagliato dalla sua pendenza (`stack`), un tetto a capanna mostra solo i lati
+  che l’occhio può vedere (`gabled`), le travi arrivano ai muri, ciò che pende
+  pende da una trave.
 - **La pianta del gioco comanda.** Le uscite stanno sulla parete giusta; quelle
   alle spalle di chi guarda si dichiarano nella descrizione.
