@@ -14,8 +14,9 @@ rimasti sul disco; sono stati tolti dall’indice Git. La cronologia preesistent
 non è stata riscritta.
 
 Il workflow `.github/workflows/pages.yml` pubblica tramite GitHub Actions dopo
-un push su `main` o un avvio manuale. Prima esegue tutti i test su Node.js 24;
-poi `npm run build:pages` copia `index.html`, `style.css`, `src`, `data`
+un push su `main` o un avvio manuale, subito e senza eseguire i test: questi hanno un
+workflow a parte, `.github/workflows/tests.yml`, che parte solo su richiesta (vedi
+sotto). `npm run build:pages` copia `index.html`, `style.css`, `src`, `data`
 e `images` alla radice di `_site/` per il gioco. Inoltre pubblica sotto
 `archivio/` tutti i file tracciati da Git, esclusi `.github/` e `.gitignore`,
 con gli stessi percorsi del repository. Sono compresi analisi, disassemblati,
@@ -40,6 +41,15 @@ il browser può mostrarli o scaricarli secondo il formato.
 ```sh
 git push origin main
 ```
+
+La suite completa si avvia dalla scheda Actions, «Verify the reconstruction», oppure con:
+
+```sh
+gh workflow run tests.yml
+```
+
+Va avviata dopo un gruppo di correzioni, e sempre dopo una modifica alle regole in
+`sherlock-js/src`. Un errore non ritira la versione già online: va corretto con un altro push.
 
 È possibile seguire il deploy dalla scheda Actions del repository. Il server
 locale sulla porta 8768 rimane indipendente e non richiede riavvio per pubblicare.

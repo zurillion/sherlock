@@ -67,5 +67,5 @@ La suite completa richiede una decina di minuti. Il secondo comando genera
 tracciati sotto `archivio/`, elencati nel
 [manifest](https://zurillion.github.io/sherlock/archivio/manifest.json).
 
-Ogni push su `main` esegue i test e pubblica su GitHub Pages
-(`.github/workflows/pages.yml`).
+Ogni push su `main` pubblica subito su GitHub Pages (`.github/workflows/pages.yml`).
+I test su GitHub partono solo su richiesta: `gh workflow run tests.yml`.
