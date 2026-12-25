@@ -62,7 +62,8 @@ export function column(s, [x, y, z], top, { u = [1, 0, 0], v = [0, 1, 0], reach 
 /**
  * A chimney. On a roof it stands astride the `ridge`: { axis: the coordinate that is the same
  * all along it, at, z, k: the fall of the tiles for a metre }. The half towards the eye goes down
- * to the tiles, with a strip of lead; the other half is hidden by the ridge itself.
+ * to the tiles, with a strip of lead; the strip folds over the ridge and goes down the other
+ * slope, where the ridge soon hides it with the rest of that half.
  * The eye is below, so what stands higher is painted first and the lower part covers it.
  */
 export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK, ridge = null) {
@@ -73,13 +74,19 @@ export function stack(s, [x, y, z], [w, d, h], pots = 2, brick = BRICK, ridge = 
   const piece = (a, b, t0, t1, low, tone) => { // A part of a face, from its foot up, with its courses and the corners of the whole face.
     const at = (t, q) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, q], k0 = low(at(t0)), k1 = low(at(t1)); s.poly([at(t0, k0), at(t1, k1), at(t1, top), at(t0, top)], { fill: dark(brick, tone) });
     for (let q = top - .22; q > Math.min(k0, k1); q -= .22) { const t = k0 === k1 ? t0 : t0 + (t1 - t0) * (q - k0) / (k1 - k0), over = q > Math.max(k0, k1); s.line([at(over || k0 < k1 ? t0 : t, q), at(over || k0 >= k1 ? t1 : t, q)], { sw: .5, op: .4 }); }
-    if (t0 === 0) s.line([at(0, k0), at(0, top)], { sw: 1.2 }); if (t1 === 1) s.line([at(1, k1), at(1, top)], { sw: 1.2 }); return [at(t0, k0), at(t1, k1)];
+    if (t0 === 0) s.line([at(0, k0), at(0, top)], { sw: 1.2 }); if (t1 === 1) s.line([at(1, k1), at(1, top)], { sw: 1.2 });
+  };
+  const lead = (a, b, t0, t1) => { // The strip along the foot of a part of a face; it has an edge only at the corners of the stack.
+    const at = (t, up) => { const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; return [...p, tiles(p) + up]; }; s.poly([at(t0, 0), at(t1, 0), at(t1, .14), at(t0, .14)], { fill: LEAD, stroke: LEAD, sw: .5 });
+    for (const l of [[at(t0, 0), at(t1, 0)], [at(t0, .14), at(t1, .14)], ...[t0, t1].filter(t => t === 0 || t === 1).map(t => [at(t, 0), at(t, .14)])]) s.line(l, { sw: .9 });
   };
   const side = (a, b, on, tone) => {
     if (!on) return; if (!ridge) { piece(a, b, 0, 1, () => z, tone); return; }
     const cut = (ridge.at - a[i]) / (b[i] - a[i]), ends = cut > 0 && cut < 1 ? [0, cut, 1] : [0, 1], parts = ends.slice(1).map((t1, n) => [ends[n], t1]), near = ([t0, t1]) => ((a[i] + (b[i] - a[i]) * (t0 + t1) / 2) - ridge.at) * (eye[i] - ridge.at) >= 0;
-    for (const q of parts) if (!near(q)) s.clip2(sky, () => piece(a, b, q[0] && q[0] - .06, q[1] === 1 ? 1 : q[1] + .06, () => ridge.z - 1.5, tone));
-    for (const q of parts) if (near(q)) { const [p0, p1] = piece(a, b, ...q, tiles, tone); s.poly([p0, p1, [p1[0], p1[1], p1[2] + .14], [p0[0], p0[1], p0[2] + .14]], { fill: LEAD, stroke: INK, sw: .7 }); }
+    for (const q of parts) if (!near(q)) s.clip2(sky, () => { piece(a, b, q[0] && q[0] - .06, q[1] === 1 ? 1 : q[1] + .06, () => ridge.z - 1.5, tone); lead(a, b, ...q); });
+    for (const q of parts) if (near(q)) { piece(a, b, ...q, tiles, tone); lead(a, b, ...q); }
+    // The ridge passes in front of the hidden half, on its way to the eye.
+    if (ends.length > 2) { const p = [...a]; p[i] = ridge.at; const q = [...p]; q[1 - i] += .8 * Math.sign(eye[1 - i] - p[1 - i]); s.line([[...p, ridge.z], [...q, ridge.z]], { sw: 1.2 }); }
   };
   side([x, y + d], [x + w, y + d], eye[1] > y + d, .3); side([x, y], [x, y + d], eye[0] < x, .26); side([x + w, y], [x + w, y + d], eye[0] > x + w, .26); side([x, y], [x + w, y], eye[1] < y, .06);
 }
