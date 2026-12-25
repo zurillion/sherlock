@@ -1,7 +1,8 @@
 # I personaggi: descrizioni
 
-Per ora Holmes, nelle sue tre identità, Watson e l’ispettore Lestrade, nei luoghi di Baker
-Street e di King’s Cross, dentro il cab e dentro i treni. I due cabbie sono descritti con [la loro
+Per ora Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade e Straker, il capo della
+polizia di Leatherhead, nei luoghi di Baker Street, di King’s Cross e di Leatherhead, dentro
+il cab e dentro i treni. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
 ## Che cosa dice il gioco
@@ -96,6 +97,33 @@ la bombetta, l’abito scuro, il colletto bianco, le basette corte e senza baffi
 - **In mano**: il taccuino. *Invenzione*, come i colori.
 - **Dove**: in piedi nelle strade, nella stazione e sui binari; seduto nel cab e nei
   treni. A Baker Street, in casa, non l’abbiamo mai visto arrivare.
+
+## Straker (4)
+
+Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioco.
+
+- **Che cosa dice il gioco**: il lunedì alle 8 è già alla stazione di Leatherhead, ad
+  aspettare Lestrade. È in servizio lì da molti anni e non ha mai visto un caso così brutto.
+  Parla spiccio, senza cerimonie, e racconta i fatti in ordine. Ha dovuto forzare una porta
+  e trovare la vittima lo ha scosso. Alle domande che non lo riguardano risponde di
+  non poter aiutare.
+- **Un modello vero**: la polizia del Surrey ebbe un solo capo dal 1851 al 1899, il
+  [capitano Hastings](https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/captain-howard-c-hastings),
+  ex ufficiale di marina. Straker non è lui e non gli somiglia: ne prende gli anni di
+  servizio e il passato in mare.
+- **Corpo**: 172 cm, massiccio, sui sessantacinque anni. Sta dritto, il petto in fuori e una mano
+  dietro la schiena, come su un ponte di comando. È il contrario di Lestrade.
+- **Viso**: rosso di vento, quadrato; favoriti bianchi che si uniscono ai baffi, mento
+  rasato; occhi chiari e stretti; naso corto e largo.
+- **Abito**: la giacca da ufficiale blu scuro con gli alamari di treccia nera, il colletto
+  alto, la cintura con la fibbia; berretto basso con la visiera e la stella. È quello degli
+  ufficiali in [una fotografia del 1890](https://commons.wikimedia.org/wiki/File:Hull_City_Police_officers_with_Chief_Constable_(presumed)_1890_(archive_ref_POL-4-10-2-3)_(31980138251).jpg)
+  della polizia di Hull; dell’uniforme del Surrey non abbiamo trovato immagini. Nella stessa
+  fotografia l’uomo al centro, forse il capo, è in borghese: qui vince l’uniforme, perché
+  lo si riconosca subito.
+- **In mano**: i guanti bianchi. *Invenzione*, come la catenella del fischietto e i colori.
+- **Dove**: in piedi, nelle cinque locazioni di Leatherhead. Nelle case dei Brown e dei
+  Jones arriverà con i loro disegni.
 
 ## Uno in braccio all’altro
 

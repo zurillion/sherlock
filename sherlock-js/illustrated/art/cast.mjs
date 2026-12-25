@@ -1,7 +1,7 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
-//              2 Lestrade
+//              2 Lestrade, 4 Straker
 //   data-at    "standing", the entity of the armchair, "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees) or "lap" (on somebody's knees)
 //   data-paper Watson with the Daily Chronicle in his hands, or without
@@ -9,7 +9,7 @@ import { Figure } from './figure.mjs';
 import { PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade' }, HOLMES = [0, 1, 100], WATSON = 3, LESTRADE = 2;
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker' }, HOLMES = [0, 1, 100], WATSON = 3, LESTRADE = 2, STRAKER = 4;
 
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
@@ -18,10 +18,10 @@ function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
 
-const spotOf = ({ holmes, watson, lestrade }) => who => who === WATSON ? watson : who === LESTRADE ? lestrade : holmes;
-const people = ({ lestrade }) => [...HOLMES, WATSON, ...(lestrade ? [LESTRADE] : [])];
+const spotOf = ({ holmes, watson, lestrade, straker }) => who => who === WATSON ? watson : who === LESTRADE ? lestrade : who === STRAKER ? straker : holmes;
+const people = ({ lestrade, straker }) => [...HOLMES, WATSON, ...(lestrade ? [LESTRADE] : []), ...(straker ? [STRAKER] : [])];
 
-/** Holmes, whoever he is today, Watson and, where he can come, Lestrade on their feet: [x, y, turned to the left]. */
+/** Holmes, whoever he is today, Watson and, where they can come, Lestrade and Straker on their feet: [x, y, turned to the left]. */
 export function standing(s, dress, { z = 0, ...spots }) {
   const spot = spotOf(spots), far = who => s.view([...spot(who).slice(0, 2), z])[1];
   for (const who of people(spots).sort((a, b) => far(b) - far(a))) papers(who, paper => {

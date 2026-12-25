@@ -19,6 +19,9 @@
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
   #cast { margin: 14px 0 0; align-items: center; }
   #cast select { font: inherit; font-size: 16px; color: var(--cream); background: var(--paper); border: 1px solid #8d7355; min-height: 40px; padding: 4px 8px; max-width: 100%; }
+  #all { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+  .all #all { display: grid; } .all figure, .all #cast, .all #layers { display: none; }
+  #all button { padding: 0; text-align: left; background: var(--cream); color: var(--ink); border: 6px solid var(--cream); } #all button:hover { border-color: #e0a83a; } #all img { display: block; width: 100%; aspect-ratio: 1600 / 720; background: var(--ink); } #all span { display: block; padding: 6px 4px 2px; }
   #layers { margin: 14px 0 0; gap: 4px 22px; min-height: 40px; align-items: center; }
   label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
   input { width: 18px; height: 18px; accent-color: #a8402c; }
@@ -32,6 +35,7 @@
   <nav id="scenes" aria-label="Locazione"></nav>
   <nav id="lights" aria-label="Luce"></nav>
   <figure><div id="picture" role="img"></div></figure>
+  <div id="all"></div>
   <nav id="cast" aria-label="Personaggi"></nav>
   <fieldset id="layers" aria-label="Oggetti e porte"></fieldset>
   <p id="status" role="status"></p>
@@ -44,20 +48,21 @@ const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Polt
 const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
 const { scenes, lights } = await (await fetch('images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
-let scene = pick(scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
+const ALL = { key: 'all', name: 'Tutte insieme' }, places = [ALL, ...scenes];
+let scene = pick(query.get('scene') === ALL.key ? places : scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
 const WHO = [['', 'Nessuno'], ['0', 'Sherlock Holmes'], ['1', 'Travestito da cinese'], ['100', 'Travestito da vecchio']], AT = [['standing', 'in piedi'], ['23', 'nella poltrona di Holmes'], ['24', 'nella poltrona di Watson']];
-const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', lestrade: query.get('lestrade') ?? '', paper: query.get('paper') !== 'no', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still', trains: query.get('trains') ?? '' };
+const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', lestrade: query.get('lestrade') ?? '', straker: query.get('straker') ?? '', paper: query.get('paper') !== 'no', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still', trains: query.get('trains') ?? '' };
 const CABS = [['', 'Nessuno'], ['30', 'Uno: verde, cavallo baio'], ['33', 'Uno: rosso, cavallo grigio'], ['30-33', 'Due: davanti il verde'], ['33-30', 'Due: davanti il rosso']], RIDE = [['still', 'fermo'], ['moving', 'in viaggio'], ['shunting', 'in manovra (solo il treno di campagna)']], TRAINS = [['', 'Nessuno'], ['near', 'A questo binario'], ['far', 'Al binario di fronte'], ['near-far', 'A tutti e due']];
 /** The same rule as in the game: two in one armchair, and Watson is on the other's knees. */
 function cast() {
   const drawn = at => $('picture').querySelector(`[data-at="${at}"]`), place = at => at && (drawn('cab') ? 'cab' : drawn('train') ? 'train' : drawn(at) ? at : 'standing'), list = [], at = place(pose.at), there = place(pose.watson), together = pose.holmes && pose.watson && at === there && !['standing', 'cab', 'train'].includes(at);
-  if (pose.holmes) list.push({ who: pose.holmes, at, pose: together ? 'under' : 'alone' }); if (pose.watson) list.push({ who: 3, at: there, pose: together ? 'lap' : 'alone', paper: pose.paper }); if (pose.lestrade) list.push({ who: 2, at: place('standing'), pose: 'alone' }); return list;
+  if (pose.holmes) list.push({ who: pose.holmes, at, pose: together ? 'under' : 'alone' }); if (pose.watson) list.push({ who: 3, at: there, pose: together ? 'lap' : 'alone', paper: pose.paper }); if (pose.lestrade) list.push({ who: 2, at: place('standing'), pose: 'alone' }); if (pose.straker) list.push({ who: 4, at: 'standing', pose: 'alone' }); return list;
 }
 function choice(name, key, list) {
   const label = document.createElement('label'), box = document.createElement('select'); box.append(...list.map(([value, text]) => new Option(text, value, false, value === pose[key])));
   box.onchange = () => { pose[key] = box.value; remember(); apply(); }; label.append(name, box); return label;
 }
-function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }), ...(pose.lestrade && { lestrade: pose.lestrade }), ...(pose.cabs && { cabs: pose.cabs }), ...(pose.ride !== 'still' && { ride: pose.ride }), ...(pose.trains && { trains: pose.trains }) })); }
+function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }), ...(pose.lestrade && { lestrade: pose.lestrade }), ...(pose.straker && { straker: pose.straker }), ...(pose.cabs && { cabs: pose.cabs }), ...(pose.ride !== 'still' && { ride: pose.ride }), ...(pose.trains && { trains: pose.trains }) })); }
 const hidden = new Set(), open = new Set();
 
 function buttons(box, list, current, choose) {
@@ -79,7 +84,7 @@ function apply() {
 }
 async function show() {
   const mine = ++turn, url = `images/${scene.key}-${light.key}.svg`;
-  remember();
+  remember(); document.body.classList.toggle('all', scene === ALL); if (scene === ALL) return overview();
   try {
     const answer = await fetch(url); if (!answer.ok) throw Error(answer.status); const svg = await answer.text(); if (mine !== turn) return;
     $('picture').innerHTML = svg; $('picture').setAttribute('aria-label', `${scene.name}, ${light.name.toLowerCase()}`); $('status').textContent = '';
@@ -90,10 +95,18 @@ async function show() {
     ...ids('gate').map(id => toggle(GATES[id], open.has(id), on => on ? open.add(id) : open.delete(id))));
   apply();
 }
+/** Every place at once, in the light that is chosen; a click opens it. */
+function overview() {
+  $('status').textContent = ''; $('all').replaceChildren(...scenes.map(item => {
+    const b = document.createElement('button'), image = new Image(), name = document.createElement('span'); b.type = 'button'; image.loading = 'lazy'; image.src = `images/${item.key}-${light.key}.svg`; image.alt = ''; name.textContent = item.name;
+    b.append(image, name); b.onclick = () => { scene = item; list(); show(); scrollTo(0, 0); }; return b;
+  }));
+}
+const list = () => buttons($('scenes'), places, () => scene, x => { scene = x; });
 const paper = toggle('con il giornale', pose.paper, on => { pose.paper = on; remember(); });
-$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Lestrade:', 'lestrade', [['', 'Assente'], ['yes', 'Presente']]), choice('Cab:', 'cabs', CABS), choice('Dal finestrino:', 'ride', RIDE), choice('Treno:', 'trains', TRAINS));
+$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Lestrade:', 'lestrade', [['', 'Assente'], ['yes', 'Presente']]), choice('Straker:', 'straker', [['', 'Assente'], ['yes', 'Presente, a Leatherhead']]), choice('Cab:', 'cabs', CABS), choice('Dal finestrino:', 'ride', RIDE), choice('Treno:', 'trains', TRAINS));
 $('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes');
-buttons($('scenes'), scenes, () => scene, x => { scene = x; }); buttons($('lights'), lights, () => light, x => { light = x; }); show();
+list(); buttons($('lights'), lights, () => light, x => { light = x; }); show();
 </script>
 </body>
 </html>

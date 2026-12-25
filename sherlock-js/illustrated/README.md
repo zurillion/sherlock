@@ -6,7 +6,8 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 - **Giocare con la mappa a fianco**: `npm start`, poi **Nuovo · JavaScript
   illustrato** nel menu Motore della pagina generale (`/?engine=illustrated`).
 - **Giocare a schermo intero**: `/illustrated/`.
-- **Guardare solo le immagini**: `/illustrated/gallery.html`.
+- **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
+  pagina sola, di giorno o di notte (`?scene=all&light=night`).
 
 ## Come la pagina sceglie l’immagine
 
@@ -30,16 +31,17 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 
-- **Personaggi**: Holmes, con l’identità del momento, Watson e Lestrade: in piedi,
+- **Personaggi**: Holmes, con l’identità del momento, Watson, Lestrade e Straker: in piedi,
   seduti in un cab o in un treno; Holmes e Watson anche in una poltrona, uno in braccio
   all’altro se la dividono. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
-- **Treni**: ai quattro binari di King’s Cross si vedono finché prendono passeggeri,
+- **Treni**: ai quattro binari di King’s Cross e ai due di Leatherhead si vedono finché prendono passeggeri,
   a questo binario e a quello di fronte. Un WAIT passa i suoi minuti in un attimo:
   un treno che arriva e riparte in uno solo resta comunque in vista tre secondi, poi
   si dissolve. Può quindi essere già partito, come dice il testo. Con TURBO, che salta
-  molti minuti alla volta, può non vedersi. Vedi [King’s Cross](locations/kings-cross.md).
+  molti minuti alla volta, può non vedersi. Vedi [King’s Cross](locations/kings-cross.md)
+  e [Leatherhead](locations/leatherhead.md).
 - **Dentro i treni**: appena Holmes sale vede lo scompartimento, quello della
   metropolitana o quello del treno per Leatherhead: decide il treno, non il binario. Dietro i vetri c’è una
   stazione finché è fermo, poi la galleria, la campagna o lo scalo merci. Vedi [Dentro i treni](locations/trains.md).

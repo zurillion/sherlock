@@ -79,6 +79,31 @@
    "key": "country-train",
    "room": 3,
    "name": "Country train"
+  },
+  {
+   "key": "leatherhead-platform-one",
+   "room": 54,
+   "name": "Leatherhead, platform one"
+  },
+  {
+   "key": "leatherhead-platform-two",
+   "room": 55,
+   "name": "Leatherhead, platform two"
+  },
+  {
+   "key": "leatherhead-station",
+   "room": 53,
+   "name": "Leatherhead Station"
+  },
+  {
+   "key": "leatherhead-main-street",
+   "room": 50,
+   "name": "Main Street"
+  },
+  {
+   "key": "leatherhead-police-station",
+   "room": 104,
+   "name": "Leatherhead Police Station"
   }
  ]
 }

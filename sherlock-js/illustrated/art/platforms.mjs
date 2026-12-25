@@ -122,13 +122,13 @@ function outside({ s, g, X, night }) {
   const d = g.depth + 8; s.line([[X(2.5), d, 0], [X(2.5), d, 9]], { sw: 3 }).line([[X(11), d, 0], [X(11), d, 9]], { sw: 3 }).line([[X(2.5), d, 7], [X(11), d, 7]], { sw: 3.4 }); for (const [x, up] of [[4.6, 1], [8.4, 0]]) { s.line([[X(x), d, 7], [X(x), d, 9.6]], { sw: 2 }); s.poly([[X(x), d, 9.1], [X(x) + 1.7, d, 9.1 - up], [X(x) + 1.7, d, 9.45 - up], [X(x), d, 9.45]], { fill: '#b8342a', stroke: INK, sw: .8 }); if (night) s.pool(s.project([X(x) - .2, d, 9.2]), 9, 9, up ? '#8fe08a' : '#ff7a5a', 1); }
 }
 
-function rails({ s, X, g, r, night }) {
+export function rails({ s, X, g, r, night }) {
   const f = s.floor(RAIL - .15), y0 = 1.2; f.poly([[X(EDGE), y0], [X(ACROSS), y0], [X(ACROSS), g.depth + (g.depth > 80 ? 60 : 0)], [X(EDGE), g.depth + (g.depth > 80 ? 60 : 0)]], { fill: '#6b6054', stroke: INK }); const stones = [];
   for (let i = 0; i < 420; i++) { const y = 1.4 + r() ** 2 * 26, x = r.range(EDGE, ACROSS); stones.push([[X(x), y], [X(x + .12), y], [X(x + .08), y + .1]]); } f.polys(stones, { fill: '#a3957f', op: .55 });
   for (const c of [NEAR, FAR]) { const ties = [], end = g.depth - (g.depth === 51 ? 6 : 0); for (let y = Math.min(end, 44); y > 1.2; y -= .8) ties.push([[X(c - 1.3), y], [X(c + 1.3), y], [X(c + 1.3), y + .26], [X(c - 1.3), y + .26]]); f.polys(ties, { fill: '#46372b', stroke: INK, sw: .8 }); for (const m of [-.72, .72]) s.floor(RAIL).poly([[X(c + m - .04), 1.2], [X(c + m + .04), 1.2], [X(c + m + .04), end], [X(c + m - .04), end]], { fill: night ? '#c7cde0' : '#d9d4c6', stroke: INK, sw: .9 }); }
 }
 
-function floor({ s, g, X, m }) {
+export function floor({ s, g, X, m }) {
   const f = s.floor(0), y0 = .35, r = s.random; f.poly([[X(g.wall), y0], [X(EDGE), y0], [X(EDGE), g.depth], [X(g.wall), g.depth]], { fill: SLAB, stroke: INK, sw: 1.2 });
   const l = []; for (let y = 1.2, n = 0; y < g.depth; y += y < 14 ? 1.05 : 2.4, n++) { l.push([[X(g.wall), y], [X(EDGE - .45), y]]); if (y < 26) for (let x = g.wall + (n % 2) * .7; x < EDGE - .45; x += 1.4) l.push([[X(x), y], [X(x), y + (y < 14 ? 1.05 : 2.4)]]); } f.lines(l, { sw: .9, op: .5 }); const st = []; for (let i = 0; i < 24; i++) { const x = r.range(g.wall, EDGE - 1.5), y = r.range(2.5, 16); st.push([[X(x), y], [X(x + r.range(.4, 1.1)), y], [X(x + r.range(.4, 1.1)), y + .7], [X(x), y + .5]]); } f.polys(st, { fill: '#6f604a', op: .2 });
   f.poly([[X(EDGE - .45), y0], [X(EDGE), y0], [X(EDGE), g.depth], [X(EDGE - .45), g.depth]], { fill: WHITE, stroke: INK, sw: 1.1 }); const e = []; for (let y = 1; y < 40; y += 1.4) e.push([[X(EDGE - .45), y], [X(EDGE), y]]); f.lines(e, { sw: .8, op: .7 });

@@ -140,3 +140,13 @@ test('Quotation marks lose the blanks of the original', () => {
   assert.equal(tidy('He says " Yes. " and "No."\nThen leaves.'), 'He says "Yes." and "No."\nThen leaves.');
   assert.equal(tidy('WHICH DOOR ?'), 'WHICH DOOR?');
 });
+
+test('Straker waits at Leatherhead station, and the train from London stands at platform one before it leaves from two', () => {
+  const { session, stage, play } = game(), straker = { who: 4, at: 'standing', pose: 'alone' }, seen = [], clock = () => { const { hour, minute, period } = session.request('state').clock; return `${hour % 12 + (period === 'pm' ? 12 : 0)}.${String(minute).padStart(2, '0')}`; };
+  session.game.teleport(53); assert.equal(stage().key, 'leatherhead-station'); assert.deepEqual(stage().cast, [holmes('standing'), straker]);
+  session.game.teleport(54); assert.equal(stage().key, 'leatherhead-platform-one'); let before = { near: false, far: false };
+  for (let i = 0; i < 48 && seen.length < 4; i++) { const { trains } = play('WAIT'); assert(!(trains.near && trains.far), 'it is one train, shunted'); for (const at of ['near', 'far']) if (trains[at] !== before[at]) seen.push(`${at} ${trains[at]} ${clock()}`); before = trains; }
+  assert.deepEqual(seen, ['near true 9.00', 'near false 9.10', 'far true 9.15', 'far false 9.25']);
+  while (!stage().trains.far) play('WAIT'); session.game.teleport(55); assert.equal(stage().key, 'leatherhead-platform-two'); assert.deepEqual(stage().trains, { near: true, far: false });
+  for (const [room, key] of [[50, 'leatherhead-main-street'], [104, 'leatherhead-police-station']]) { session.game.teleport(room); assert.equal(stage().key, key); }
+});

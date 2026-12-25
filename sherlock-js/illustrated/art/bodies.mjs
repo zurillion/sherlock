@@ -2,7 +2,7 @@
 // Feet at the origin when they stand; the middle of the armchair when they sit.
 import { INK } from './kit.mjs';
 import { edges } from './figure.mjs';
-import { holmesHead, chineseHead, lestradeHead, oldHead, stoutHead, thinHead, watsonHead } from './heads.mjs';
+import { holmesHead, chineseHead, lestradeHead, oldHead, stoutHead, strakerHead, thinHead, watsonHead } from './heads.mjs';
 
 const SKIN = '#e9bd94', RUDDY = '#e6b08a', LINEN = '#f3ead6', GOLD = '#d8b04c', BLACK = '#1b181f';
 const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a58a5e', TWEED = '#8a5e3a', MUSTARD = '#c39a3d', NAVY = '#2b3654', SILK = '#274b86', ULSTER = '#6f6148', DUST = '#c3ad87', SERGE = '#3b3b46', SALLOW = '#dfb583';
@@ -283,6 +283,32 @@ function lestradeStanding(f) {
   });
 }
 
+const BRAID = '#0d0f18', SHEEN = '#66739f', FLUSH = '#dd9a78';
+/** A cord of black braid with the light on it. */
+const cord = (f, list, w = 1.5) => f.lines(list, { sw: w, stroke: BRAID }).lines(list.map(l => l.map(([x, y]) => [x - .1, y + .28])), { sw: .32, stroke: SHEEN });
+/** Straker on his feet, square as on a quarterdeck: chest out, one hand behind his back, the
+ *  gloves in the other. The patrol jacket of the officers, with its frogs of braid. */
+function strakerStanding(f) {
+  shoe(f, 11.4, 9.4, { size: 1.04 }); shoe(f, -11, 8.4, { size: 1.04 }); f.shape([[-20, 96], [19, 96], [19, 80], [6, 66], [-4, 66], [-20.4, 80]], '#20263c', { sw: 0 });
+  tube(f, [[10, 82, 10.4], [11, 46, 9], [11.6, 7, 8]], '#20263c'); tube(f, [[-10.4, 82, 11], [-11, 46, 9.6], [-11.2, 6, 8.6]], '#20263c'); f.line([[18.8, 78], [19.4, 46], [19, 10]], { sw: 1.3, stroke: BRAID }).line([[-3, 74], [-4.2, 44], [-4.6, 10]], { sw: .4, stroke: SHEEN, op: .7 });
+  // The far arm goes behind the back.
+  tube(f, [[15, 139.6, 6], [24.6, 126, 8], [27.4, 111, 7.6], [20, 98, 7]], NAVY, { tone: .3, sleeve: true }); f.lines([[[31, 118], [27, 113.4], [22, 112]], [[31.6, 111.4], [27, 109]]], { sw: .45, stroke: SHEEN, op: .9 });
+  const coat = f.shape([[-7, 150], [-17, 146], [-26.4, 138.6], [-27, 120], [-24.6, 104], [-25, 92], [-26.6, 77, 1], [-12, 74.4], [4, 74], [16, 74.6], [26, 77.4, 1], [24.6, 92], [25.8, 104], [25.6, 118], [24.4, 138.6], [16, 146], [7, 150]], NAVY);
+  f.shade(coat, [[-36, 154], [-17, 148], [-16, 122], [-14.4, 100], [-16, 70], [-36, 70]], { tone: .34 }); f.lines([[[21.4, 116], [22.6, 107], [22, 98]], [[-15, 92], [-17, 78]], [[15.4, 92], [17, 78]]], { sw: .5, stroke: SHEEN, op: .7 });
+  // The edge in the middle, and the frogs on both sides of it: shorter as they go down.
+  cord(f, [[[4.4, 147], [6, 126], [6.4, 106], [5.4, 92], [5.8, 74.6]]], 1.7);
+  for (let i = 0; i < 6; i++) { const y = 139 - i * 6.7, x = 5 + Math.min(i, 2) * .5, R = 15.4 - i * .85, L = 21 - i * 1.3; cord(f, [[[x, y], [x + R * .5, y + .7], [x + R, y + 1.8]], [[x, y - 1.9], [x + R * .5, y - 1.2], [x + R, y + 1.8]], [[x, y], [x - L * .5, y + .6], [x - L, y + 1.6]], [[x, y - 1.9], [x - L * .5, y - 1.3], [x - L, y + 1.6]]], 1.05); for (const [a, b] of [[x + R + .8, y + 1.9], [x - L - .9, y + 1.7]]) { f.dot(a, b, 1.5, BRAID); f.dot(a, b, .6, NAVY); } f.shape([[x - 2, y - .2], [x, y + .8], [x + 2, y - .2], [x, y - 1.9]], BRAID, { sw: .3 }); f.line([[x - 1.2, y + .1], [x + .8, y + .2]], { sw: .3, stroke: SHEEN }); }
+  // The belt with its clasp, the chain of the whistle.
+  const belt = f.shape([[-25.2, 101.6], [-8, 98.4], [8, 98], [25.6, 101], [25.4, 95.4], [8, 92.2], [-8, 92.6], [-25, 95.8]], '#17151a', { sw: .6 }); f.inside(belt, () => f.line([[-25, 100], [-8, 97], [8, 96.6], [25, 99.4]], { sw: .4, stroke: '#7a7d8e' })); f.shape([[1.4, 98.6, 1], [10, 98.6, 1], [10, 91.6, 1], [1.4, 91.6, 1]], '#cfccc2', { sw: .55 }); f.dot(5.7, 95.1, 2.1, '#a9a69c', .4); f.dot(5.7, 95.1, .8, '#e9e6da', .25);
+  f.line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: 1.3 }).line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: .7, stroke: '#d6d5cf' });
+  // The stand collar holds the chin up.
+  neck(f, 0, 149, FLUSH, 6.4); const c = f.shape([[-8.6, 150.6], [-7.8, 144], [0, 140.8], [5, 141.6], [8.4, 144.6], [8.6, 150], [4.6, 146.6], [-1, 146.2]], NAVY); f.shade(c, [[-12, 153], [-4, 149], [-3.6, 139], [-12, 139]], { tone: .34, op: 0 }); cord(f, [[[-8, 149], [-1, 144.9], [4.6, 145.3], [8.3, 148.6]]], 1);
+  // The near arm, with the knot of braid on its cuff, and the gloves.
+  tube(f, [[-16.4, 140.8, 6.4], [-25.4, 126, 8.6], [-29.6, 106, 8], [-29, 86, 7.2]], NAVY, { tone: .34, sleeve: true }); f.line([[-35.6, 112], [-31, 109], [-27.6, 110]], { sw: .5, stroke: SHEEN }); cord(f, [[[-35.8, 90.4], [-29, 91.8], [-22.2, 91.2]], [[-34, 91], [-29.6, 98], [-28.6, 104], [-30.4, 106.6], [-31.6, 104], [-29.4, 98], [-24, 91.6]]], 1.1);
+  f.shape([[-31.6, 78], [-26, 78.4], [-24.4, 72], [-24.8, 63], [-26.2, 60.6], [-27.4, 63.4], [-28.4, 59.6], [-30, 62.6], [-31.6, 60.8], [-32.6, 66], [-32.2, 72]], '#efe9da', { sw: .5 }); f.lines([[[-27.4, 63.6], [-27, 70]], [[-30, 63], [-29.6, 70.4]], [[-31.8, 74], [-25.4, 74.4]]], { sw: .34 }); hand(f, -28.8, 85.6, { skin: FLUSH, curl: 1, turn: 2, size: 1.06 });
+  f.put({ x: 0, y: 149.4 }, () => strakerHead(f));
+}
+
 // ---------------------------------------------------------------- seated
 // Seen almost from the front, as the armchair is. What a seated figure needs is
 // returned in two parts: `base` goes before the near arm of the chair, `front` after it.
@@ -481,7 +507,7 @@ const ON_LAP = { base(f) { watsonSeated(f, LAP); }, front(f, options) { watsonAr
 export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man': UNDER('china-man'), 'old-man': UNDER('old-man') }, lap: ON_LAP };
 
 
-export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding } };
+export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding }, straker: { home: strakerStanding, street: strakerStanding } };
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */

@@ -1,13 +1,13 @@
 // What the picture must show for a state of the game. Presentation only: it
 // reads the state and the entities, and never changes them.
 const PASSABLE = 32; // The attribute that opening a door sets.
-const WATSON = 3, LESTRADE = 2, CHRONICLE = 25, ARMCHAIRS = [23, 24];
+const WATSON = 3, LESTRADE = 2, STRAKER = 4, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
 // The trains, by the line they run on, and the room each line travels through; the ones for
 // Leatherhead also have a room where they are shunted from one platform to the other.
 const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <= 41 ? UNDERGROUND : id === 42 || id === 43 ? COUNTRY : null;
 
-const ACROSS = { 20: 21, 21: 20, 22: 23, 23: 22 }; // The platforms of King's Cross, in pairs with the rails between.
+const ACROSS = { 20: 21, 21: 20, 22: 23, 23: 22, 54: 55, 55: 54 }; // The platforms of King's Cross and Leatherhead, in pairs with the rails between.
 
 /** Night begins and ends when the rules say it gets dark (World.timeClass). */
 export function lightOf({ hour, period }) {
@@ -15,8 +15,8 @@ export function lightOf({ hour, period }) {
   return h >= 20 || h < 6 ? 'night' : 'morning';
 }
 
-/** Who is in the picture, and how: Holmes under the identity of the moment, Watson and Lestrade.
- * An armchair of the game holds two people, and forgets who sat down first: then
+/** Who is in the picture, and how: Holmes under the identity of the moment, Watson, Lestrade
+ * and Straker, who is drawn only on his feet. An armchair of the game holds two people, and forgets who sat down first: then
  * Watson is always the one on the other's knees. In the dark Holmes still knows where
  * he is himself, and who is sitting on him. In a cab or a train there are only the people who sit
  * in that one: two can be in the same room. Whoever is inside something that has
@@ -28,6 +28,7 @@ function castOf(state, entities, vehicle, at) {
   if (here !== null) cast.push({ who: state.player_id, at: here, pose: together ? 'under' : 'alone' });
   if (there !== null && (together || !state.dark)) cast.push({ who: WATSON, at: there, pose: together ? 'lap' : 'alone', paper: entities[CHRONICLE].parent === WATSON });
   const third = lestrade.rooms.includes(state.room) ? place(lestrade) : null; if (['standing', 'cab', 'train'].includes(third) && !state.dark) cast.push({ who: LESTRADE, at: third, pose: 'alone' });
+  const straker = entities[STRAKER]; if (straker.rooms.includes(state.room) && place(straker) === 'standing' && !state.dark) cast.push({ who: STRAKER, at: 'standing', pose: 'alone' });
   return cast;
 }
 
