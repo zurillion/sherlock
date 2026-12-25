@@ -1,6 +1,7 @@
 // Room 5, Baker Street: from the carriageway, looking north-west. The front of
 // 221B lies on y = 0; x runs east, the terrace runs away to the west.
 import { standing } from './cast.mjs';
+import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
 
@@ -25,21 +26,24 @@ export function street(light) {
     if (i % 2 === 1) { const lx = x + 4.7; lamp(s, [lx, KERB + .4], night, i === 1 ? 0 : Math.min(.85, (-lx - 6) / 70 + .1), fog, glows); }
   }
   const lit = holmes(s, night);
+  // The far fog and the far lamps on the wet road lie behind whatever stops at the kerb.
+  const behind = g => g.foot[0] < 480; mist(s, night, fog, true); if (night) reflections(s, glows.filter(behind), r, 1.5);
+  const waiting = cabs(s, { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }, night);
   standing(s, 'street', { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95] });
 
   // Light.
   if (night) {
     s.light('#4d5fb0', () => {
       for (const g of glows) s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); for (const g of glows) s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7);
-      for (const p of lit) s.pool(p, 210, 190, '#ffcf80', .95); s.pool([1010, 330], 300, 260, '#ffd9a0', .55);
+      for (const p of lit) s.pool(p, 210, 190, '#ffcf80', .95); s.pool([1010, 330], 300, 260, '#ffd9a0', .55); cabLights(s, waiting, false);
     });
     for (const g of glows) { s.pool(g.at, g.k * 1.5, g.k * 1.5, '#ffdf9a', .62); s.pool(g.at, g.k * .4, g.k * .4, '#fffbe2', .95); }
-    reflections(s, glows, r);
+    cabLights(s, waiting, true); reflections(s, glows.filter(g => !behind(g)), r);
   } else {
     const p = s.plane([0, 0, 0]), sun = [[-80, 5.2], [-7, 5.1], [-6, 4.4], [EAST + 1, 4.2], [EAST + 1, TOP], [-80, TOP]], soft = s.soft(6);
     s.light('#a79fae', () => { s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly(sun.map(([a, b]) => p.at(a, b)), { fill: '#ffeec2' })); s.pool([220, 420], 760, 460, '#ffedbf', .95); s.pool([900, 640], 1100, 260, '#e6cda2', .55); s.pool([1200, 420], 520, 330, '#dcc6a2', .5); });
   }
-  mist(s, night, fog);
+  mist(s, night, fog, false);
   return s.svg('Baker Street, outside number 221B');
 }
 
@@ -163,10 +167,10 @@ function holmes(s, night) {
   balcony(s, s.plane([EAST - HOUSE, 0, 0]), true, true); return out;
 }
 
-function reflections(s, glows, r) {
-  s.group({ style: 'mix-blend-mode:screen' }, () => { for (const g of glows) { if (g.k < 12) continue; const [x, y] = g.foot, n = Math.min(16, 5 + g.k / 8); for (let i = 0; i < n; i++) { const w = g.k * r.range(.1, .5), yy = y + 8 + i * (680 - y) / n * .9; if (yy > 715) continue; s.path(`M${Math.round(x - w + r.range(-4, 4))} ${Math.round(yy)}h${Math.round(2 * w)}`, { stroke: '#ffcf80', sw: r.range(1.5, 4).toFixed(1), cap: 'round', op: (.5 * (1 - i / n) + .06).toFixed(2) }); } } });
+function reflections(s, glows, r, more = 1) {
+  s.group({ style: 'mix-blend-mode:screen' }, () => { for (const g of glows) { if (g.k < 12) continue; const [x, y] = g.foot, n = Math.min(16, 5 + g.k / 8); for (let i = 0; i < n; i++) { const w = g.k * r.range(.1, .5), yy = y + 8 + i * (680 - y) / n * .9; if (yy > 715) continue; s.path(`M${Math.round(x - w + r.range(-4, 4))} ${Math.round(yy)}h${Math.round(2 * w)}`, { stroke: '#ffcf80', sw: r.range(1.5, 4).toFixed(1), cap: 'round', op: Math.min(1, more * (.5 * (1 - i / n) + .06)).toFixed(2) }); } } });
 }
 
-function mist(s, night, fog) {
-  const f = s.soft(26); s.group({ filter: f, op: night ? .55 : .5 }, () => { for (const [x, y, rx, ry, o] of [[180, 486, 420, 60, .9], [520, 520, 460, 34, .5], [60, 420, 260, 120, .6], [980, 610, 520, 22, .35]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
+function mist(s, night, fog, far) {
+  const f = s.soft(26); s.group({ filter: f, op: night ? .55 : .5 }, () => { for (const [x, y, rx, ry, o] of far ? [[180, 486, 420, 60, .9], [60, 420, 260, 120, .6]] : [[520, 520, 460, 34, .5], [980, 610, 520, 22, .35]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
 }

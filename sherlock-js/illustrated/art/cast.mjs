@@ -1,11 +1,11 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson
-//   data-at    "standing", or the entity of the armchair
+//   data-at    "standing", the entity of the armchair, or "cab"
 //   data-pose  "alone", "under" (somebody on the knees) or "lap" (on somebody's knees)
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 import { Figure } from './figure.mjs';
-import { STANDING, SITTING } from './bodies.mjs';
+import { RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
 const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson' }, HOLMES = [0, 1, 100], WATSON = 3;
@@ -33,4 +33,9 @@ export function sitters(s, chair, [x, y], flip, part) {
   const at = [x, y, 0], layer = (who, pose, set, options, paper) => place(s, `c${chair}${part[0]}${pose[0]}${who}${paper ? 'p' : ''}`, at, flip, { 'data-who': who, 'data-at': chair, 'data-pose': pose, ...sheet(paper) }, f => set[part]?.(f, options));
   for (const who of HOLMES) { layer(who, 'alone', SITTING[WHO[who]]); layer(who, 'under', SITTING.under[WHO[who]]); }
   for (const [pose, set] of [['alone', SITTING.watson], ['lap', SITTING.lap]]) if (part === 'base') layer(WATSON, pose, set); else papers(WATSON, paper => layer(WATSON, pose, set, { paper }, paper));
+}
+
+/** Side by side in a cab: where each neck is, in the scene. Watson looks at Holmes. */
+export function riders(s, { holmes, watson }) {
+  for (const who of [...HOLMES, WATSON]) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, who === WATSON ? watson : holmes, who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
 }

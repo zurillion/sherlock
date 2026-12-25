@@ -2,7 +2,7 @@
 // Feet at the origin when they stand; the middle of the armchair when they sit.
 import { INK } from './kit.mjs';
 import { edges } from './figure.mjs';
-import { holmesHead, chineseHead, oldHead, watsonHead } from './heads.mjs';
+import { holmesHead, chineseHead, oldHead, stoutHead, thinHead, watsonHead } from './heads.mjs';
 
 const SKIN = '#e9bd94', RUDDY = '#e6b08a', LINEN = '#f3ead6', GOLD = '#d8b04c', BLACK = '#1b181f';
 const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a58a5e', TWEED = '#8a5e3a', MUSTARD = '#c39a3d', NAVY = '#2b3654', SILK = '#274b86', ULSTER = '#6f6148';
@@ -98,7 +98,10 @@ function holmesStreet(f) {
   // Cane, and the hand that holds it, under the edge of the cape.
   f.line([[-26, 93], [-27.4, 48], [-28.6, 1]], { sw: 2.5 }).line([[-26, 93], [-27.4, 48], [-28.6, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-28.5, 3], [-28.6, .6]], { sw: 2, stroke: GOLD });
   tube(f, [[-19, 120, 6.6], [-23, 107, 6.4], [-25, 98.6, 5.8]], CAPE); fist(f, -25.6, 93, { turn: -86, skin: '#4a3024' }); f.shape([[-28, 98.6], [-23.6, 98.4], [-23, 101], [-25.6, 103], [-28.6, 101.4]], GOLD, { sw: .45 });
-  // The cape: its hem hides the arms down to the elbow.
+  caped(f);
+}
+/** The cape, whose hem hides the arms down to the elbow, with the scarf and the head. */
+function caped(f) {
   const cape = f.shape([[-6, 157], [-15, 153], [-22, 146], [-27, 128], [-30.6, 106, 1], [-22, 101.6], [-10, 100], [2, 101], [4, 102, 1], [12, 101], [20.6, 102], [27.4, 105, 1], [24, 126], [18.6, 145], [12, 152.6], [5, 157]], CAPE);
   checks(f, cape); f.shade(cape, [[-32, 158], [-16, 154], [-17, 130], [-18.6, 96], [-36, 96]], { op: .4 });
   f.lines([[[3.4, 152], [4, 128], [3.8, 102]], [[-9, 148], [-12, 126], [-12.6, 103]], [[13, 147], [15.6, 126], [16.4, 104]], [[-17, 146], [-21, 126], [-23, 105]]], { sw: .5, op: .85 }); f.dot(6, 144, 1.2, '#3b2414', .4); f.dot(6.6, 134, 1.2, '#3b2414', .4);
@@ -173,13 +176,17 @@ function watsonHome(f, paper) {
   tube(f, [[-15.6, 140.4, 5.8], [-23.4, 126, 7.8], [-27, 106, 7.4], [-26.6, 86, 6.8]], TWEED, { sleeve: true }); f.shape([[-32.6, 87], [-20.4, 88], [-20.6, 84], [-32.4, 82.8]], LINEN, { sw: .45 }); fist(f, -26, 78.4, { turn: -84, skin: RUDDY }); f.lines([[[-33, 112], [-28, 109], [-25, 110]], [[-29, 96], [-23, 98]]], { sw: .42 });
   f.put({ x: 0, y: 148.5 }, () => watsonHead(f));
 }
-function watsonStreet(f, paper) {
-  suitLegs(f); tube(f, [[13.4, 139.4, 5.6], [21.4, 124, 8], [24.6, 106, 7.8], [20.4, 92, 7.2]], NAVY, { sleeve: true });
+/** Double-breasted, down to the knee, without its sleeves. */
+function overcoat(f) {
   const coat = f.shape([[-7, 149], [-17, 145.4], [-26, 138], [-26.4, 118], [-24, 98], [-26, 70], [-28, 44, 1], [-14, 40.6], [2, 40.6], [12, 41], [24, 44, 1], [22.4, 70], [20.6, 98], [23, 118], [23, 138], [15, 145.4], [7, 149]], NAVY);
   f.shade(coat, [[-34, 152], [-17, 147], [-16, 118], [-14, 96], [-16, 34], [-36, 34]], { tone: .34 }); f.lines([[[9, 124], [9.6, 90], [10, 41]], [[-10, 92], [-13, 66], [-14, 44]], [[16, 90], [18, 64], [18, 46]]], { sw: .55 }); f.lines([[[-6, 92], [-8, 66]], [[14, 84], [15, 62]]], { sw: .5, stroke: '#6b7ba6', op: .8 });
   for (const y of [112, 97, 82]) { f.dot(5, y, 1.4, GOLD, .4); f.dot(-7, y + .4, 1.4, GOLD, .4); }
   neck(f, 0, 148, RUDDY, 6.4); f.shape([[-7, 146], [6.6, 146], [3, 126], [-1, 124], [-4, 129]], LINEN, { sw: .5 }); collar(f, 0, 147, '#3f5a3a');
   f.shape([[6.4, 150.4], [11, 147], [16.4, 137], [12.6, 133], [14.4, 128.6], [9, 118, 1], [3, 124], [5.8, 140]], '#1d2438', { sw: .55 }); f.shape([[-7, 150.4], [-13, 147], [-17, 137], [-13.4, 132.6], [-15, 128], [-1, 119], [9, 118, 1], [-2, 127], [-6, 140]], '#1d2438', { sw: .55 });
+}
+function watsonStreet(f, paper) {
+  suitLegs(f); tube(f, [[13.4, 139.4, 5.6], [21.4, 124, 8], [24.6, 106, 7.8], [20.4, 92, 7.2]], NAVY, { sleeve: true });
+  overcoat(f);
   f.shape([[13, 90.4], [23, 92], [23, 87], [13, 85.6]], '#1d2438', { sw: .5 });
   if (paper) folded(f, -27.4, 75);
   tube(f, [[-16, 140.4, 6.2], [-24, 126, 8.4], [-28.4, 106, 8], [-28.2, 85, 7.6]], NAVY, { tone: .34, sleeve: true }); f.shape([[-35, 90], [-21.4, 91], [-21.6, 84.4], [-35, 83]], '#1d2438', { sw: .5 }); fist(f, -27.8, 77.4, { turn: -84, skin: '#6d4a30' }); f.line([[-34, 112], [-29, 109], [-26, 110]], { sw: .5, stroke: '#6b7ba6' });
@@ -300,7 +307,7 @@ function nearArm(f, who, x, y) {
   SLEEVE[who](f, [[x, y, 5.2], [x - 9, y - 15, 6.8], [-30.6, 70, 7], [-34, 61, 6.4]]); cuff(f, who, -34, 62, -104); palm(f, -35, 55, { turn: -98 });
 }
 /** The open Daily Chronicle, held in both hands. */
-function newspaper(f) {
+function newspaper(f, hands = true) {
   const PAPER = '#ece3cb', far = f.shape([[1, 100, 1], [38, 104, 1], [39, 52, 1], [1, 46, 1]], PAPER), near = f.shape([[1, 100, 1], [-36, 104, 1], [-37, 52, 1], [1, 46, 1]], '#e2d7bb');
   // Lines that follow each page, which leans back from the fold.
   const at = (side, u, v) => side > 0 ? [1 + 37.4 * u, 100 - 54 * v + u * (4 + 2 * v)] : [1 - 37.4 * u, 100 - 54 * v + u * (4 + 2 * v)], rows = (side, u0, u1, v0, v1, step) => { for (let v = v0, i = 0; v < v1; v += step, i++) f.line([at(side, u0, v), at(side, u1 - (i % 5 === 4 ? .08 : 0), v)], { sw: .42, op: .62 }); };
@@ -311,7 +318,7 @@ function newspaper(f) {
   });
   f.inside(near, () => { for (const [a, b] of [[.06, .32], [.37, .63], [.68, .94]]) { f.line([at(-1, a, .08), at(-1, b, .08)], { sw: 1.1 }); rows(-1, a, b, .13, .95, .045); } f.shape([[1, 101], [-5, 101], [-4, 45], [1, 45]], '#1a0f1c', { sw: 0, op: .2 }); });
   f.line([[1, 100], [1, 46]], { sw: .7 });
-  for (const k of [-1, 1]) f.put({ x: k * 37.6 + .8, y: 74, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], RUDDY, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+  if (hands) for (const k of [-1, 1]) f.put({ x: k * 37.6 + .8, y: 74, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], RUDDY, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
 }
 
 /** With a friend on the knees: pressed against the back, looking over a shoulder. */
@@ -339,3 +346,33 @@ export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man
 
 
 export const STANDING = { holmes: { home: holmesHome, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet } };
+
+// ---------------------------------------------------------------- the drivers, and who is seen inside a cab
+/** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
+const cabman = (head, coat, scarf, wide) => f => {
+  const w = wide, body = f.shape([[-7, 96], [-15 - w, 92], [-22 - w, 84], [-25 - w, 64], [-25 - w, 34, 1], [25 + w, 34, 1], [25 + w, 64], [21 + w, 84], [14 + w, 92], [7, 96]], coat); f.shade(body, [[-40, 98], [-14, 94], [-13, 64], [-14, 30], [-40, 30]], { op: .4 });
+  f.line([[4, 84], [5, 60], [5, 34]], { sw: .6 }); for (const y of [70, 56, 42]) f.dot(8.6, y, 1.5, GOLD, .4);
+  // The whip, upright in the near hand, and the reins in the other.
+  f.line([[-25 - w, 50], [-30 - w, 92], [-32 - w, 134]], { sw: 1.9 }).line([[-25 - w, 50], [-30 - w, 92], [-32 - w, 134]], { sw: 1, stroke: '#8a5a34' }).line([[-32 - w, 134], [-36 - w, 142], [-44 - w, 138], [-46 - w, 122]], { sw: .7 });
+  tube(f, [[13 + w, 88, 5], [20 + w, 72, 7], [18 + w, 56, 7], [8, 50, 6.4]], coat, { sleeve: true }); tube(f, [[-14 - w, 88, 5.4], [-22 - w, 72, 7.4], [-24 - w, 60, 7], [-25 - w, 54, 6.4]], coat, { sleeve: true });
+  fist(f, 3, 48, { turn: 176, skin: '#6d4a30' }); fist(f, -26 - w, 50, { turn: 60, skin: '#6d4a30' });
+  for (const [low, out] of [[66, 27], [74, 23], [82, 18]]) { const c = f.shape([[-6, 96], [-13 - w, 92], [-out + 2 - w, 84], [-out - 1 - w, low, 1], [-10, low - 3], [4, low - 2], [out - w * .2 + w, low, 1], [out - 3 + w, 84], [13 + w, 92], [6, 96]], coat); f.shade(c, [[-40, 98], [-13, 94], [-13, low - 8], [-40, low - 8]], { op: .35 }); }
+  f.shape([[-9, 98], [-10, 91], [-3, 87], [5, 87.6], [10, 92], [8, 98], [0, 95]], scarf); f.lines([[[-7, 94], [0, 90], [7, 94]]], { sw: .4 }); f.put({ x: 0, y: 97 }, () => head(f));
+};
+export const DRIVER = { 31: cabman(stoutHead, '#6b4a34', '#8c2434', 4), 34: cabman(thinHead, '#5a6250', '#c39a3d', 0) };
+
+/** Side by side on the seat of a cab: the half doors hide them from the waist down. Origin at the neck. */
+export const RIDING = {
+  holmes(f) {
+    f.put({ y: -158 }, () => { const s = f.shape([[-19, 112], [-24, 84], [-24, 60], [22, 60], [22, 84], [17, 112]], CAPE); checks(f, s); f.shade(s, [[-30, 114], [-12, 112], [-12, 56], [-32, 56]], { op: .4 }); caped(f); });
+  },
+  'china-man'(f) { TORSO['china-man'](f); SLEEVE['china-man'](f, [[10, -11, 5], [17, -25, 6.8], [20, -40, 7.4], [18, -58, 7.6]]); SLEEVE['china-man'](f, [[-13, -10.6, 5.2], [-21, -25, 7.2], [-24, -40, 7.8], [-22, -58, 8]]); chineseHead(f); },
+  'old-man'(f) { TORSO['old-man'](f); SLEEVE['old-man'](f, [[12, -11.4, 4.8], [19, -24, 6.4], [20, -40, 6.8], [18, -58, 7]]); SLEEVE['old-man'](f, [[-13, -10, 5.4], [-22, -23, 7], [-23, -40, 7.2], [-20, -58, 7.4]]); patches(f, [[-23, -30, 3.4, 4.2, 10, '#4e5a48']]); f.put({ x: 1, y: 1 }, () => oldHead(f)); },
+  watson(f, paper) {
+    f.put({ y: -148.5 }, () => overcoat(f)); const arm = l => tube(f, l, NAVY, { tone: .34, sleeve: true });
+    if (!paper) { arm([[13.4, -9, 5.6], [22, -24, 8], [24.6, -42, 7.8], [22, -60, 7.4]]); arm([[-16, -8, 6.2], [-24.6, -23, 8.2], [-27, -42, 8], [-24, -60, 7.6]]); f.put({ y: .4 }, () => watsonHead(f, { hat: true })); return; }
+    arm([[13.4, -9, 5.6], [23, -23, 8], [25, -33, 7.4], [22, -40, 6.4]]); arm([[-16, -8, 6.2], [-26, -22, 8.2], [-27, -33, 7.6], [-22, -40, 6.6]]);
+    f.put({ x: -1, y: -73, size: .62 }, () => newspaper(f, false)); for (const k of [-1, 1]) f.put({ x: k * 22.6, y: -29, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], '#6d4a30', { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+    f.put({ y: .4 }, () => watsonHead(f, { hat: true, down: true }));
+  },
+};

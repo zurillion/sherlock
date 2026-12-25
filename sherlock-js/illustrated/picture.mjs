@@ -1,6 +1,6 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
-import { stageOf } from './stage.mjs';
+import { parkCabs, stageOf } from './stage.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
@@ -30,19 +30,28 @@ export function showCast(root, cast) {
   }
 }
 
+/** Shows the cabs where they are: `at` says which one is in "front", at the "back" or
+ *  drawn from "inside"; and what goes past the windows of the one we are in. */
+export function showCabs(root, at, moving = false) {
+  for (const g of root.querySelectorAll('[data-cab]')) g.setAttribute('display', at[g.dataset.slot] === +g.dataset.cab ? 'inline' : 'none');
+  for (const g of root.querySelectorAll('[data-ride]')) g.setAttribute('display', (g.dataset.ride === 'moving') === moving ? 'inline' : 'none');
+}
+
 /** `box` is an element of class "picture"; the result draws a state of the game in it. */
 export function createPicture(box, scenes) {
-  let shown = '', turn = 0, now;
+  let shown = '', turn = 0, now, parked = {}, street = null;
   function dress() {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, stage.cast);
+    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }, stage.moving);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
   }
   return async function draw(state, entities) {
     now = { state, entities };
-    const stage = stageOf(state, entities, scenes), want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
+    const stage = stageOf(state, entities, scenes);
+    if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
+    const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
     box.setAttribute('aria-label', stage.name);
     if (want === shown) { dress(); return; }
     const mine = ++turn; shown = want; let layer;
@@ -53,6 +62,7 @@ export function createPicture(box, scenes) {
     if (mine !== turn) return;
     // The state may have moved on while the file was loading: dress it as it is now.
     const old = [...box.querySelectorAll('.scene')]; box.append(layer); dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
-    for (const e of state.exits) { const next = scenes.find(s => s.room === e.target); if (next) picture(next.key, stage.light).catch(() => {}); }
+    // What may come next: the places beyond the exits, and the inside of a cab that waits.
+    for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
   };
 }

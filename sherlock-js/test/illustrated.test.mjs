@@ -6,7 +6,7 @@ import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
 const image = (scene, light) => readFile(new URL(`../illustrated/images/${scene.key}-${light.key}.svg`, import.meta.url), 'utf8');
 const marks = (svg, name) => [...new Set([...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map(m => +m[1]))].sort((a, b) => a - b);
 // Things and doors of the game that each picture must keep apart from its background.
-const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101], gate: [] }, 7: { object: [], gate: [21] }, 6: { object: [], gate: [] }, 5: { object: [], gate: [19] } };
+const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101], gate: [] }, 7: { object: [], gate: [21] }, 6: { object: [], gate: [] }, 5: { object: [], gate: [19] }, 1: { object: [], gate: [] } };
 
 for (const scene of SCENES) test(`${scene.name}: the published pictures are the ones the drawing makes`, async () => {
   for (const light of LIGHTS) {
@@ -23,12 +23,22 @@ for (const scene of SCENES) test(`${scene.name}: the published pictures are the 
 const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g)].map(([, tag]) => {
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
+const RIDING = STANDING.map(figure => figure.replace('standing', 'cab'));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
 test('Every scene holds Holmes under each identity and Watson, hidden until the game needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
-    const svg = await image(scene, light); assert.deepEqual(figures(svg), [...STANDING, ...(scene.room === 8 ? SEATED : [])].sort(), scene.key);
+    const svg = await image(scene, light); assert.deepEqual(figures(svg), (scene.room === 1 ? RIDING : [...STANDING, ...(scene.room === 8 ? SEATED : [])]).sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
+  }
+});
+
+test('Either cab can wait in front or behind, and either driver looks in through the roof', async () => {
+  for (const scene of SCENES) for (const light of LIGHTS) {
+    const svg = await image(scene, light), found = new Set([...svg.matchAll(/<g ([^>]*data-cab=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-cab="(\d+)" data-slot="(\w+)"/).slice(1).join('/'); }));
+    assert.deepEqual([...found].sort(), { 5: ['30/back', '30/front', '33/back', '33/front'], 1: ['30/inside', '33/inside'] }[scene.room] ?? [], scene.key);
+    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, { 5: ['31', '31', '34', '34'], 1: ['31', '34'] }[scene.room] ?? []);
+    for (const ride of ['still', 'moving']) assert.equal(svg.includes(`data-ride="${ride}"`), scene.room === 1);
   }
 });
 

@@ -1,7 +1,8 @@
 # I personaggi: descrizioni
 
 Per ora Holmes, nelle sue tre identità, e Watson, nei cinque luoghi di Baker
-Street. Gli altri personaggi compaiono solo nel testo.
+Street e dentro il cab. I due cabbie sono descritti con [la loro
+carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
 ## Che cosa dice il gioco
 
@@ -11,6 +12,7 @@ Street. Gli altri personaggi compaiono solo nel testo.
 | Travestirsi toglie l’abito dalla parete dello sgabuzzino | L’abito indossato è quello appeso: stessi colori, stessi dettagli |
 | Ci si siede solo nelle due poltrone (23 e 24) | Una posa seduta, specchiata secondo la poltrona |
 | **Una poltrona accetta due persone.** Se Watson segue Holmes e Holmes si siede, Watson si siede nella stessa poltrona | Watson sta sulle ginocchia di Holmes, chiunque dei due sia arrivato prima: lo stato del gioco non ricorda l’ordine |
+| In un cab si sta seduti fianco a fianco, dietro le mezze porte | Una terza posa, dalla vita in su: Holmes a sinistra, Watson a destra |
 | Watson ha in mano il *Daily Chronicle* (25) finché non lo cede | Seduto lo legge aperto, in piedi lo tiene ripiegato in mano |
 | Holmes può raccogliere oggetti, per esempio la lampada (22) | Non si vede: l’oggetto lascia la stanza, ma resta solo nel testo |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |

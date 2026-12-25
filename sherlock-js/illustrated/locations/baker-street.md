@@ -228,7 +228,8 @@ nera a punte lungo il fossato del seminterrato, passaggio a scacchi.
 distanza regolare, in ghisa verde scuro come nell’illustrazione originale: il
 primo in primo piano, gli altri sempre più pallidi. Marciapiede di lastre,
 cordolo, carreggiata di blocchetti lucidi di pioggia. Sul fondo la sagoma di un
-campanile. La carreggiata a sinistra resta vuota: è il posto delle carrozze.
+campanile. La carreggiata a sinistra è il posto dei cab: due
+posizioni, una vicina e una più indietro lungo il cordolo.
 
 **Luci.** *Mattina*: foschia dorata; il sole basso, alle spalle di chi guarda,
 scalda i mattoni e lascia in ombra il piano terra; lampioni spenti. *Notte*: blu cobalto sfumato come nella pubblicità,
@@ -237,5 +238,5 @@ Holmes accese.
 
 **Uscite.** Nord, portone: a destra.
 
-**Livelli.** Portone (19), chiuso o aperto. La carrozza e i personaggi verranno
-dopo.
+**Livelli.** Portone (19), chiuso o aperto; i due cab (30 e 33), ciascuno nelle due
+posizioni: vedi [L’hansom cab](hansom-cab.md).

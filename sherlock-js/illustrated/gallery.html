@@ -38,7 +38,7 @@
   <p><a href="./">Gioca la versione illustrata</a></p>
 </main>
 <script type="module">
-import { showCast } from './picture.mjs';
+import { showCabs, showCast } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio' };
 const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
@@ -46,17 +46,18 @@ const { scenes, lights } = await (await fetch('images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
 let scene = pick(scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
 const WHO = [['', 'Nessuno'], ['0', 'Sherlock Holmes'], ['1', 'Travestito da cinese'], ['100', 'Travestito da vecchio']], AT = [['standing', 'in piedi'], ['23', 'nella poltrona di Holmes'], ['24', 'nella poltrona di Watson']];
-const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', paper: query.get('paper') !== 'no' };
+const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', paper: query.get('paper') !== 'no', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still' };
+const CABS = [['', 'Nessuno'], ['30', 'Uno: verde, cavallo baio'], ['33', 'Uno: rosso, cavallo grigio'], ['30-33', 'Due: davanti il verde'], ['33-30', 'Due: davanti il rosso']], RIDE = [['still', 'fermo'], ['moving', 'in viaggio']];
 /** The same rule as in the game: two in one armchair, and Watson is on the other's knees. */
 function cast() {
-  const place = at => $('picture').querySelector(`[data-at="${at}"]`) ? at : 'standing', list = [], at = place(pose.at), there = place(pose.watson), together = pose.holmes && pose.watson && at === there && at !== 'standing';
+  const drawn = at => $('picture').querySelector(`[data-at="${at}"]`), place = at => at && (drawn('cab') ? 'cab' : drawn(at) ? at : 'standing'), list = [], at = place(pose.at), there = place(pose.watson), together = pose.holmes && pose.watson && at === there && !['standing', 'cab'].includes(at);
   if (pose.holmes) list.push({ who: pose.holmes, at, pose: together ? 'under' : 'alone' }); if (pose.watson) list.push({ who: 3, at: there, pose: together ? 'lap' : 'alone', paper: pose.paper }); return list;
 }
 function choice(name, key, list) {
   const label = document.createElement('label'), box = document.createElement('select'); box.append(...list.map(([value, text]) => new Option(text, value, false, value === pose[key])));
   box.onchange = () => { pose[key] = box.value; remember(); apply(); }; label.append(name, box); return label;
 }
-function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }) })); }
+function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }), ...(pose.cabs && { cabs: pose.cabs }), ...(pose.ride === 'moving' && { ride: pose.ride }) })); }
 const hidden = new Set(), open = new Set();
 
 function buttons(box, list, current, choose) {
@@ -72,7 +73,7 @@ function toggle(text, checked, change) {
 }
 function apply() {
   for (const g of $('picture').querySelectorAll('[data-object]')) g.style.display = hidden.has(g.dataset.object) ? 'none' : '';
-  showCast($('picture'), cast());
+  const [front, back] = pose.cabs.split('-').map(Number); showCast($('picture'), cast()); showCabs($('picture'), { front, back, inside: front || 30 }, pose.ride === 'moving');
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }
 async function show() {
@@ -89,8 +90,8 @@ async function show() {
   apply();
 }
 const paper = toggle('con il giornale', pose.paper, on => { pose.paper = on; remember(); });
-$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper);
-$('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes');
+$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Cab:', 'cabs', CABS), choice('', 'ride', RIDE));
+$('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes'); $('cast').lastChild.lastChild.setAttribute('aria-label', 'Il cab, visto da dentro');
 buttons($('scenes'), scenes, () => scene, x => { scene = x; }); buttons($('lights'), lights, () => light, x => { light = x; }); show();
 </script>
 </body>

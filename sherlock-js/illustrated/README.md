@@ -34,8 +34,14 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
   una poltrona, o uno in braccio all’altro se la dividono. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
+- **Cab**: i due hansom del gioco, ciascuno col suo cabbie. In Baker Street il primo
+  che arriva sta davanti, il secondo dietro; se uno riparte l’altro resta dov’è.
+  Appena Holmes sale si vede l’interno, in qualunque strada: fermo, o in viaggio
+  nella stanza 1. Vedi [L’hansom cab](locations/hansom-cab.md).
+
 Gli altri personaggi, gli oggetti senza un livello e ciò che Holmes ha in mano
-compaiono solo nel testo. Lo stesso vale per chi è dentro una carrozza.
+compaiono solo nel testo. Lo stesso vale per chi è dentro un cab che Holmes vede da
+fuori, e per il cab della polizia.
 
 I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
 ricaricamento è in comune fra motore JavaScript e versione illustrata della
@@ -77,10 +83,13 @@ a tratto nero sopra colori piatti e pieni.
 
 - **Nessun personaggio nello sfondo.** I personaggi sono livelli separati, nascosti
   finché il gioco non dice che sono lì: `data-who` (l’entità), `data-at`
-  (`standing` o la poltrona), `data-pose` (`alone`, `under`, `lap`), `data-paper`.
+  (`standing`, la poltrona o `cab`), `data-pose` (`alone`, `under`, `lap`), `data-paper`.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).
+- **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
+  `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
+  finestrini è `data-ride`: `still` o `moving`.
 - **Quello che è dipinto nello sfondo non è un oggetto del gioco**: se non si
   può prendere né nominare, può stare nello sfondo; se si può, è un livello.
 - **Una luce, una mappa.** Il disegno è lo stesso a ogni ora: cambiano la mappa

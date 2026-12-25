@@ -34,6 +34,11 @@
    "key": "baker-street",
    "room": 5,
    "name": "Baker Street"
+  },
+  {
+   "key": "hansom-cab",
+   "room": 1,
+   "name": "Hansom cab"
   }
  ]
 }
