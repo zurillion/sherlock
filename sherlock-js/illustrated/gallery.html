@@ -46,7 +46,7 @@ import { showCabs, showCast, showRide, showTrains } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio' };
 const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
-const { scenes, lights } = await (await fetch('images/scenes.json')).json();
+const { scenes, lights } = await (await fetch('./images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
 const ALL = { key: 'all', name: 'Tutte insieme' }, places = [ALL, ...scenes];
 let scene = pick(query.get('scene') === ALL.key ? places : scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
@@ -83,7 +83,7 @@ function apply() {
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }
 async function show() {
-  const mine = ++turn, url = `images/${scene.key}-${light.key}.svg`;
+  const mine = ++turn, url = `./images/${scene.key}-${light.key}.svg`;
   remember(); document.body.classList.toggle('all', scene === ALL); if (scene === ALL) return overview();
   try {
     const answer = await fetch(url); if (!answer.ok) throw Error(answer.status); const svg = await answer.text(); if (mine !== turn) return;
@@ -98,7 +98,7 @@ async function show() {
 /** Every place at once, in the light that is chosen; a click opens it. */
 function overview() {
   $('status').textContent = ''; $('all').replaceChildren(...scenes.map(item => {
-    const b = document.createElement('button'), image = new Image(), name = document.createElement('span'); b.type = 'button'; image.loading = 'lazy'; image.src = `images/${item.key}-${light.key}.svg`; image.alt = ''; name.textContent = item.name;
+    const b = document.createElement('button'), image = new Image(), name = document.createElement('span'); b.type = 'button'; image.loading = 'lazy'; image.src = `./images/${item.key}-${light.key}.svg`; image.alt = ''; name.textContent = item.name;
     b.append(image, name); b.onclick = () => { scene = item; list(); show(); scrollTo(0, 0); }; return b;
   }));
 }

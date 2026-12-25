@@ -24,7 +24,7 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
   altrimenti mattina, l’unica luce diurna disegnata finora. Nella pagina generale il
-  pulsante «Debug: notte», accanto all’ora, mostra le immagini notturne anche di giorno:
+  pulsante «Debug: notte», sotto le opzioni in alto, mostra le immagini notturne anche di giorno:
   cambia solo l’immagine, non l’ora né le regole, e resta acceso finché la scheda è aperta.
 - **Oggetti**: visibili finché nessuno li porta o li indossa.
 - **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco. La porta

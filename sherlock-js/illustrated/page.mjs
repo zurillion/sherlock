@@ -21,14 +21,14 @@ function arrange() {
   return picture;
 }
 
-/** For whoever checks the pictures: the night one of every place, also by day. The clock and the
- *  rules stay as they are. The choice lasts as long as the tab. */
+/** For whoever checks the pictures: the night one of every place, also by day. It has a row of
+ *  its own under the options. The clock and the rules stay as they are. The choice lasts as long as the tab. */
 function nightSwitch(show) {
   const KEY = 'sherlock-debug-night', button = make('button', { id: 'debug-night', type: 'button', textContent: 'Debug: notte', title: 'Mostra le immagini notturne anche di giorno. Ora e regole del gioco non cambiano.' });
   const set = on => { button.setAttribute('aria-pressed', on); try { sessionStorage.setItem(KEY, on ? '1' : ''); } catch { /* It just will not survive a reload. */ } return show.night(on); };
   let kept = false; try { kept = Boolean(sessionStorage.getItem(KEY)); } catch { /* No storage. */ }
   button.onclick = () => { set(button.getAttribute('aria-pressed') !== 'true'); $('command').focus({ preventScroll: true }); };
-  document.querySelector('.location-heading').append(button); set(kept);
+  const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(button); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(kept);
 }
 
 /** An answer is shown from its beginning; what does not fit waits for More. */
@@ -59,7 +59,7 @@ function follow() {
 
 try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
-  const show = createPicture(arrange(), scenes); follow(); nightSwitch(show);
+  const show = createPicture(arrange(), scenes); nightSwitch(show); follow();
   globalThis.sherlockStage = { show, text: tidy };
   await import('../src/app.mjs');
 } catch (error) {
