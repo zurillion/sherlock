@@ -59,7 +59,9 @@ pagina generale; quella a schermo intero ne ha una sua.
    arredi, luci, uscite, oggetti separati. È la fonte: se si cambia idea, si
    cambia prima lei.
 2. **Disegno** in `art/<luogo>.mjs`: la scena costruita in metri, con una
-   prospettiva vera, usando gli strumenti di `art/kit.mjs`.
+   prospettiva vera, usando gli strumenti di `art/kit.mjs`. I treni hanno strumenti loro in
+   `art/stock.mjs`: ogni pezzo dichiara lo spazio che occupa e il programma ricava chi
+   copre chi; se due pezzi si coprono a vicenda, la prova automatica lo dice.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
 

@@ -5,14 +5,17 @@
 // in three and four: `m` turns the plan over.
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
-import { carriages, metropolitan, single, steam } from './train.mjs';
+import { carriages } from './carriages.mjs';
+import { metropolitan } from './metropolitan.mjs';
+import { single } from './single.mjs';
+import { steam } from './stock.mjs';
 
 const EDGE = 3.3, RAIL = -.62, NEAR = 4.85, FAR = 8.35, ACROSS = 9.9, IRON = '#2c3a36', BRICK = '#b08a56', SOOT = '#5d4a38', SLAB = '#b9ab8c', WHITE = '#efe6cc';
 const PLAN = {
-  1: { m: 1, wall: -4, other: 13.4, spring: 4.4, rise: 4.8, glass: [52, 128], bay: 4, depth: 62, exit: "WAY OUT", bridge: 'TO PLATFORM 2', train: { round: true, length: 12, doors: 6 } },
-  2: { m: 1, wall: -4, other: 13.4, spring: 4.4, rise: 4.8, glass: [52, 128], bay: 4, depth: 62, exit: 'PLATFORMS 3 &amp; 4', bridge: 'TO PLATFORM 1', train: { round: true, length: 12, doors: 6 } },
-  3: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 50, exit: 'PLATFORMS 1 &amp; 2', train: { length: 9.2, doors: 5, initials: 'G N R', count: 2 } },
-  4: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 84, exit: 'WAITING ROOM', train: { length: 9.2, doors: 5, initials: 'G N R', count: 5 } },
+  1: { m: 1, wall: -4, other: 13.4, spring: 4.4, rise: 4.8, glass: [52, 128], bay: 4, depth: 62, exit: "WAY OUT", bridge: 'TO PLATFORM 2', train: { kind: 'met', near: 4, far: 5 } },
+  2: { m: 1, wall: -4, other: 13.4, spring: 4.4, rise: 4.8, glass: [52, 128], bay: 4, depth: 62, exit: 'PLATFORMS 3 &amp; 4', bridge: 'TO PLATFORM 1', train: { kind: 'met', near: 4, far: 5 } },
+  3: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 51, exit: 'PLATFORMS 1 &amp; 2', train: { kind: 'gnr', near: 2, far: 2 } },
+  4: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 84, exit: 'WAITING ROOM', train: { kind: 'gnr', near: 5, far: 6 } },
 };
 
 export const platform = number => light => {
@@ -26,9 +29,9 @@ export const platform = number => light => {
   // The trains: across the rails only the carriages, for they run the other way.
   const place = (x, y) => ({ x: X(x), y, z: RAIL, side: m }), engine = met ? metropolitan : single, seen = {};
   const shadow = (x, y0, y1) => s.poly([[X(x - 1.5), y0, RAIL - .1], [X(x + 1.5), y0, RAIL - .1], [X(x + 1.5), y1, RAIL - .1], [X(x - 1.5), y1, RAIL - .1]], { fill: '#08060a', op: .55 });
-  s.group({ 'data-train': 'far', display: 'none' }, () => { shadow(FAR, 8.6, g.depth - 8); seen.far = carriages(s, place(FAR, 9), 0, { ...g.train, count: g.train.count ? g.train.count + 1 : 4, night, tail: true }); });
+  s.group({ 'data-train': 'far', display: 'none' }, () => { shadow(FAR, 8.6, g.depth - 8); seen.far = carriages(s, place(FAR, 9), 0, { kind: g.train.kind, count: g.train.far, night, tail: true }); if (night) { s.pool(seen.far.lamp, 60, 60, '#ff5a3a', .85); s.pool(seen.far.lamp, 14, 14, '#ffd0b0', .9); } });
   s.group({ 'data-train': 'near', display: 'none' }, () => {
-    shadow(NEAR, 4.6, g.depth - 8); const from = met ? -9.6 : -15.2; seen.coaches = carriages(s, place(NEAR, 4.9), from, { ...g.train, count: g.train.count ?? 3, night }); seen.near = engine(s, place(NEAR, 4.9), night);
+    shadow(NEAR, 4.6, g.depth - 8); seen.coaches = carriages(s, place(NEAR, 4.9), met ? -9.75 : -15.29, { kind: g.train.kind, count: g.train.near, night }); seen.near = engine(s, place(NEAR, 4.9), night);
     const [x, y] = seen.near.chimney, [a, b] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([x - m * (i * i * 2.1 + r.range(-6, 14)), y - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([a - m * r.range(-10, 60), b + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8);
   });
   floor(v); sideWall(v, true); furniture(v);
@@ -122,7 +125,7 @@ function outside({ s, g, X, night }) {
 function rails({ s, X, g, r, night }) {
   const f = s.floor(RAIL - .15), y0 = 1.2; f.poly([[X(EDGE), y0], [X(ACROSS), y0], [X(ACROSS), g.depth + (g.depth > 80 ? 60 : 0)], [X(EDGE), g.depth + (g.depth > 80 ? 60 : 0)]], { fill: '#6b6054', stroke: INK }); const stones = [];
   for (let i = 0; i < 420; i++) { const y = 1.4 + r() ** 2 * 26, x = r.range(EDGE, ACROSS); stones.push([[X(x), y], [X(x + .12), y], [X(x + .08), y + .1]]); } f.polys(stones, { fill: '#a3957f', op: .55 });
-  for (const c of [NEAR, FAR]) { const ties = [], end = g.depth - (g.depth === 50 ? 6 : 0); for (let y = Math.min(end, 44); y > 1.2; y -= .8) ties.push([[X(c - 1.3), y], [X(c + 1.3), y], [X(c + 1.3), y + .26], [X(c - 1.3), y + .26]]); f.polys(ties, { fill: '#46372b', stroke: INK, sw: .8 }); for (const m of [-.72, .72]) s.floor(RAIL).poly([[X(c + m - .04), 1.2], [X(c + m + .04), 1.2], [X(c + m + .04), end], [X(c + m - .04), end]], { fill: night ? '#c7cde0' : '#d9d4c6', stroke: INK, sw: .9 }); }
+  for (const c of [NEAR, FAR]) { const ties = [], end = g.depth - (g.depth === 51 ? 6 : 0); for (let y = Math.min(end, 44); y > 1.2; y -= .8) ties.push([[X(c - 1.3), y], [X(c + 1.3), y], [X(c + 1.3), y + .26], [X(c - 1.3), y + .26]]); f.polys(ties, { fill: '#46372b', stroke: INK, sw: .8 }); for (const m of [-.72, .72]) s.floor(RAIL).poly([[X(c + m - .04), 1.2], [X(c + m + .04), 1.2], [X(c + m + .04), end], [X(c + m - .04), end]], { fill: night ? '#c7cde0' : '#d9d4c6', stroke: INK, sw: .9 }); }
 }
 
 function floor({ s, g, X, m }) {
@@ -169,8 +172,9 @@ function shine({ s, met, m, night, lamps }, { near, far, coaches }) {
   s.light('#434c86', () => {
     for (const l of lamps) s.pool(l.at, l.k * 4.4, l.k * 3.8, '#ffd08a', Math.min(1, .55 + l.k / 160)); s.pool([cx - m * 70, 620], 560, 230, '#d9a566', .75); s.pool([cx - m * 20, 470], 420, 260, '#d9a566', .55);
     train('near', () => { for (const p of near.lamps) s.pool(p, 170, 140, '#ffdf9a', .9); for (const c of coaches.glow) s.pool(c.at, c.k * 4, c.k * 2, '#ffcf80', .8); s.pool([near.chimney[0], near.chimney[1] + 160], 420, 300, '#c08a62', .6); });
-    train('far', () => { for (const c of far.glow) s.pool(c.at, c.k * 4, c.k * 1.6, '#ffcf80', .8); s.pool(far.lamp, 90, 80, '#ff8a6a', .9); });
+    train('far', () => { for (const c of far.glow) s.pool(c.at, c.k * 4, c.k * 1.6, '#ffcf80', .8); s.pool(far.lamp, 64, 64, '#ffb09a', .9); });
   });
   for (const l of lamps) if (l.over) halo(s, l);
-  train('far', () => s.pool(far.lamp, 34, 34, '#ff6a4a', .9)); train('near', () => { for (const p of near.lamps) { s.pool(p, 60, 60, '#ffdf9a', .6); s.pool(p, 16, 16, '#fffbe2', .95); } });
+  // The tail lamp across the rails has its halo already, behind the train on this side.
+  train('near', () => { for (const p of near.lamps) { s.pool(p, 60, 60, '#ffdf9a', .6); s.pool(p, 16, 16, '#fffbe2', .95); } });
 }

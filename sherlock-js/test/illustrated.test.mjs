@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
+import { Scene } from '../illustrated/art/kit.mjs';
+import { Stock } from '../illustrated/art/stock.mjs';
+import { carriages } from '../illustrated/art/carriages.mjs';
+import { metropolitan } from '../illustrated/art/metropolitan.mjs';
+import { single } from '../illustrated/art/single.mjs';
 
 const image = (scene, light) => readFile(new URL(`../illustrated/images/${scene.key}-${light.key}.svg`, import.meta.url), 'utf8');
 const marks = (svg, name) => [...new Set([...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map(m => +m[1]))].sort((a, b) => a - b);
@@ -46,6 +51,16 @@ test('Only the platforms have trains, near and far, and none shows before the ga
   for (const scene of SCENES) for (const light of LIGHTS) {
     const found = [...(await image(scene, light)).matchAll(/<g ([^>]*data-train=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-train="(\w+)"/)[1]; });
     assert.deepEqual([...new Set(found)].sort(), scene.room >= 20 && scene.room <= 23 ? ['far', 'near'] : [], scene.key);
+  }
+});
+
+test('The trains are solid: no piece hides another in a circle, and every axle has a wheel at each end', t => {
+  const wheels = t.mock.method(Stock.prototype, 'wheel'), count = () => { const l = wheels.mock.calls.map(c => [c.arguments[0].toFixed(2), c.arguments[2]]); wheels.mock.resetCalls(); return l; };
+  const TRAINS = { metropolitan: [4, 1, 4.85, metropolitan], single: [7, -1, 4.85, single], 'Metropolitan carriages': [2, 1, 8.35, (s, place) => carriages(s, place, 0, { kind: 'met', count: 1, tail: true })], 'Great Northern carriages': [3, -1, 8.35, (s, place) => carriages(s, place, 0, { kind: 'gnr', count: 1, tail: true })] };
+  for (const [name, [axles, side, x, draw]] of Object.entries(TRAINS)) {
+    const s = new Scene({ camera: { at: [0, 0, 1.6], f: 720, hy: 424, cx: side > 0 ? 590 : 1010 } }), { knots } = draw(s, { x: side * x, y: x > 5 ? 9 : 4.9, z: -.62, side });
+    assert.deepEqual(knots, [], name); const seen = count(), at = near => seen.filter(w => w[1] === near).map(w => w[0]).sort();
+    assert.equal(seen.length, 2 * axles, name); assert.deepEqual(at(true), at(false), name);
   }
 });
 

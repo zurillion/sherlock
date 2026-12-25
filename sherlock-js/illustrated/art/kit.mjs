@@ -174,8 +174,8 @@ export class Scene {
   }
   /** A solid through a row of closed outlines with the same number of points (world
    *  metres). Faces, folds and ends come from the shape itself, so parts that rest on
-   *  each other look so. caps: drawn on the first and on the last end, when seen. */
-  loft(rings, color, { light = [-.4, -.5, .8], line = 1, gap = .02, crease = .6, caps = [], capShade = .12 } = {}) {
+   *  each other look so. caps: drawn on the first and on the last end, when seen. open: no ends, for a sleeve on another solid. */
+  loft(rings, color, { light = [-.4, -.5, .8], line = 1, gap = .02, crease = .6, caps = [], capShade = .12, open = false } = {}) {
     const L = unit(light), eye = this.camera.at, m = rings[0].length, faces = [];
     const mean = list => list.reduce((a, b) => add(a, b), [0, 0, 0]).map(v => v / list.length);
     const tri = (a, b, c) => dot(a, cross(b, c)), fan = (r, sign) => r.reduce((v, p, i) => v + (i > 1 ? sign * tri(r[0], r[i - 1], p) : 0), 0);
@@ -186,7 +186,7 @@ export class Scene {
       faces.push({ i, j, pts, n: unit(cross(sub(pts[2], pts[0]), sub(pts[3], pts[1]))), mid: mean(pts) });
     }
     const turn = Math.sign(volume) || 1, ends = [rings[0], rings.at(-1)].map((r, e) => {
-      let n = [0, 0, 0]; r.forEach((p, i) => { n = add(n, cross(p, r[(i + 1) % m])); }); n = unit(n).map(v => v * (e ? turn : -turn)); return { pts: r, n, mid: mean(r), on: dot(n, sub(eye, mean(r))) > 0 };
+      let n = [0, 0, 0]; r.forEach((p, i) => { n = add(n, cross(p, r[(i + 1) % m])); }); n = unit(n).map(v => v * (e ? turn : -turn)); return { pts: r, n, mid: mean(r), on: !open && dot(n, sub(eye, mean(r))) > 0 };
     });
     for (const f of faces) { f.n = f.n.map(v => v * turn); f.on = dot(f.n, sub(eye, f.mid)) > 0; f.far = this.view(f.mid)[1]; f.edges = []; }
     const get = (i, j) => i < 0 ? ends[0] : i > rings.length - 2 ? ends[1] : faces[i * m + (j + m) % m];
