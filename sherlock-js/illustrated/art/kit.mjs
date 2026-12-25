@@ -172,6 +172,44 @@ export class Scene {
     this.path(edge, { stroke: INK, sw: line, cap: 'round' });
     return this;
   }
+  /** A solid through a row of closed outlines with the same number of points (world
+   *  metres). Faces, folds and ends come from the shape itself, so parts that rest on
+   *  each other look so. caps: drawn on the first and on the last end, when seen. */
+  loft(rings, color, { light = [-.4, -.5, .8], line = 1, gap = .02, crease = .6, caps = [], capShade = .12 } = {}) {
+    const L = unit(light), eye = this.camera.at, m = rings[0].length, faces = [];
+    const mean = list => list.reduce((a, b) => add(a, b), [0, 0, 0]).map(v => v / list.length);
+    const tri = (a, b, c) => dot(a, cross(b, c)), fan = (r, sign) => r.reduce((v, p, i) => v + (i > 1 ? sign * tri(r[0], r[i - 1], p) : 0), 0);
+    let volume = -fan(rings[0], 1) + fan(rings.at(-1), 1);
+    for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < m; j++) {
+      const k = (j + 1) % m, pts = [rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j]];
+      volume += tri(pts[0], pts[1], pts[2]) + tri(pts[0], pts[2], pts[3]);
+      faces.push({ i, j, pts, n: unit(cross(sub(pts[2], pts[0]), sub(pts[3], pts[1]))), mid: mean(pts) });
+    }
+    const turn = Math.sign(volume) || 1, ends = [rings[0], rings.at(-1)].map((r, e) => {
+      let n = [0, 0, 0]; r.forEach((p, i) => { n = add(n, cross(p, r[(i + 1) % m])); }); n = unit(n).map(v => v * (e ? turn : -turn)); return { pts: r, n, mid: mean(r), on: dot(n, sub(eye, mean(r))) > 0 };
+    });
+    for (const f of faces) { f.n = f.n.map(v => v * turn); f.on = dot(f.n, sub(eye, f.mid)) > 0; f.far = this.view(f.mid)[1]; f.edges = []; }
+    const get = (i, j) => i < 0 ? ends[0] : i > rings.length - 2 ? ends[1] : faces[i * m + (j + m) % m];
+    const tone = n => { const k = Math.max(0, dot(n, L)); return [k, k > .55 ? pale(color, (k - .55) * .5) : dark(color, (.55 - k) * .85)]; };
+    // An edge is drawn where the solid turns away or folds, with the nearer of its two faces.
+    const edge = (a, b, p, q) => {
+      if (!a.on && !b.on || a.on && b.on && dot(a.n, b.n) > crease) return;
+      const f = !a.edges ? b : !b.edges ? a : !a.on ? b : !b.on ? a : a.far < b.far ? a : b; (f.on || !f.edges ? f : f === a ? b : a).edges?.push([p, q]);
+    };
+    for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < m; j++) edge(get(i, j - 1), get(i, j), rings[i][j], rings[i + 1][j]);
+    for (let i = 0; i < rings.length; i++) for (let j = 0; j < m; j++) edge(get(i - 1, j), get(i, j), rings[i][j], rings[i][(j + 1) % m]);
+    for (const f of faces.filter(f => f.on).sort((a, b) => b.far - a.far)) {
+      const [k, c] = tone(f.n); this.poly(f.pts, { fill: c, stroke: c, sw: .8 });
+      if (k < .5) {
+        const [a, b, e, g] = f.pts, count = Math.round(Math.hypot(...sub(b, a)) / gap * (1 - k)); let d = '';
+        for (let q = 0; q < count; q++) { const t = (q + .5) / count; d += Scene.d(this.cut([add(a, sub(b, a), t), add(g, sub(e, g), t)], false)); }
+        this.path(d, { stroke: INK, sw: .7, op: .35 });
+      }
+      this.path(f.edges.map(e => Scene.d(this.cut(e, false))).join(''), { stroke: INK, sw: line, cap: 'round' });
+    }
+    ends.forEach((e, i) => { if (!e.on) return; this.poly(e.pts, { fill: dark(tone(e.n)[1], capShade), stroke: INK, sw: line }); caps[i]?.(); });
+    return this;
+  }
   /** Turned work: a silhouette facing the eye. profile in (radius, height), bottom up. */
   turned(profile, at, color, { line = 1, shine = .25, hatch = true, tilt = 0, fill } = {}) {
     const k = this.scale(at), [cx, cy] = this.project(at), t = tilt * Math.PI / 180;

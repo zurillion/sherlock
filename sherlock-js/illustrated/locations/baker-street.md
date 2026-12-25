@@ -112,6 +112,11 @@ tondo tra le due, che fa parte dello sfondo; tolta la lampada, sparisce anche la
 sua luce. Porta di Holmes (21), chiusa o aperta: aperta, mostra il pianerottolo
 con la balaustra e resta ripiegata contro il muro, fuori campo.
 
+**Come è fatta una poltrona.** Due braccioli interi, dalle gambe al rotolo in
+cima; tra loro il telaio della seduta con un cuscino staccato e lo schienale
+inclinato, trapuntato a rombi; due orecchie che poggiano sui braccioli e si
+attaccano allo schienale. Quattro gambe tornite, una sotto ogni angolo.
+
 ## 9. Lo sgabuzzino
 
 **Chi guarda** è sulla soglia, nella camera, e guarda a nord: gli stipiti della
@@ -183,8 +188,11 @@ si apre il vano verso il primo piano. Sotto la scala, la porticina del ripostigl
 **Al centro** il corridoio stretto, fino alla porta a vetri della cucina della
 signora Hudson, che nel gioco non è un’uscita: è chiusa e in ombra.
 
-**A destra** l’attaccapanni di mogano con specchio, un cappello, bastoni e
-ombrelli; una stampa con una barca; un braccio a gas; la porta chiusa del salotto di sotto.
+**A destra** l’attaccapanni di mogano: un’alta spalliera con specchio e quattro
+ganci, su una base; al centro un tavolino con cassetto, biglietti da visita e una
+bombetta; ai due lati un vano per bastoni e ombrelli, che stanno in una vaschetta
+di ferro e si appoggiano a una barra d’ottone tra la colonnina e la spalliera.
+Poi una stampa con una barca; un braccio a gas; la porta chiusa del salotto di sotto.
 
 **Pavimento.** Mattonelle a encausto verdi, crema, rosse e nere: il verde è quello
 dell’illustrazione originale.

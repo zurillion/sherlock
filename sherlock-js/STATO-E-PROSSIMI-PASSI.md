@@ -50,9 +50,9 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 **Da fare:**
 
-- correggere gli oggetti costruiti male: le due poltrone e il portaombrelli
-  dell’ingresso sono strutturalmente impossibili; ricontrollare anche gli altri
-  arredi (rimandato);
+- ricontrollare gli altri arredi, a cominciare dal divano, che non ha una gamba
+  sotto il bracciolo destro; le due poltrone e il portaombrelli dell’ingresso
+  sono stati ridisegnati;
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
 - i personaggi;

@@ -49,7 +49,7 @@ export function sittingRoom(light) {
   s.floor(.69).hatch(ring(...T, .33), { angle: 12, gap: .045, op: .35 });
 
   s.group({ 'data-object': 23 }, () => armchair(s, [-1.42, 3.98], 34, '#6d1f2b'));
-  s.group({ 'data-object': 24 }, () => armchair(s, [1.12, 3.5], -44, '#3f5a3a', { wings: true }));
+  s.group({ 'data-object': 24 }, () => armchair(s, [1.12, 3.5], -44, '#3f5a3a'));
   const lamp = [T[0], T[1], .69];
   s.group({ 'data-object': 22 }, () => oilLamp(s, lamp, night));
 

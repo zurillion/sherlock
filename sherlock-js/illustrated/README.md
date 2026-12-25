@@ -66,5 +66,8 @@ a tratto nero sopra colori piatti e pieni.
   oggetti e, in futuro, personaggi.
 - **Coerenza di un edificio**: i materiali della casa sono definiti una volta
   sola, all’inizio della descrizione, e valgono per tutte le sue stanze.
+- **Ogni oggetto si deve poter costruire.** I mobili si disegnano dai loro pezzi
+  veri (`Scene.loft`), dal più lontano al più vicino: ciò che sta su qualcosa vi
+  poggia, ciò che è appeso ha il suo gancio, niente si attraversa.
 - **La pianta del gioco comanda.** Le uscite stanno sulla parete giusta; quelle
   alle spalle di chi guarda si dichiarano nella descrizione.

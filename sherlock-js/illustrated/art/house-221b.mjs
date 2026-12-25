@@ -1,6 +1,6 @@
 // Materials and furniture shared by every room of 221B Baker Street.
 // See locations/baker-street.md: change the description first.
-import { INK, PALMETTE, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 
 export const WOOD = '#6b3420', BRASS = '#d9a441', CEILING = '#e3cfa4', PLASTER = '#efdfba';
 export const HALL = { paper: '#a8402c', ink: '#7d2a1e', dado: '#7a3322' };
@@ -57,29 +57,56 @@ export function newel(s, [x, y, z], height, color = WOOD, size = .15) {
   s.turned([...arc(0, .1, .085, .085, -70, 90, 8)].map(([r, h]) => [Math.max(0, r), h]), [x, y, z + height * .96 + .03], color);
 }
 
-export function armchair(s, [x, y], yaw, color, { wings = true, trim = '#d8b26a' } = {}) {
-  const a = yaw * Math.PI / 180, U = [Math.cos(a), Math.sin(a)], V = [-Math.sin(a), Math.cos(a)], w = .82;
-  const put = (u, v) => [x + U[0] * (u - w / 2) + V[0] * (v - .4), y + U[1] * (u - w / 2) + V[1] * (v - .4), 0], near = Math.sin(a) >= 0 ? 0 : 1;
-  const part = (u, v, width, profile, opt) => s.extrude(profile, put(u, v), width, color, { yaw, light: [.35, -.55, .75], ...opt });
-  s.poly(ring(x, y + .02, .62, .5).map(p => [...p, .002]), { fill: '#120a0c', op: .45 });
-  for (const [u, v] of [[.06, .74], [w - .06, .74], [.06, .06], [w - .06, .06]]) s.turned([[.025, 0], [.02, .03], [.035, .07], [.03, .13]], put(u, v), WOOD, { hatch: false });
-  const back = trace('M.6 .2 L.8 .2 L.94 .95 C.98 1.1 .9 1.18 .82 1.12 C.78 1.05 .76 .95 .72 .8 Z', 6);
-  part(.06, 0, w - .12, back);
-  const rake = h => .6 + (h - .2) * .2, inner = (u, h) => { const p = put(u, rake(h) - .01); return [p[0], p[1], h]; };
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4 - r % 2; c++) {
-    const p = s.project(inner(.2 + (c + (r % 2) / 2) * .14, .56 + r * .14)), k = s.scale(inner(.4, .8));
-    s.poly2(ring(...p, .011 * k, .011 * k, 8), { fill: trim, stroke: INK, sw: .8 });
-    s.path(`M${p.map(Math.round).join(' ')}l${Math.round(.06 * k)} ${Math.round(-.11 * k)}M${p.map(Math.round).join(' ')}l${Math.round(-.06 * k)} ${Math.round(-.11 * k)}`, { stroke: INK, sw: .8, op: .55 });
-  }
-  const wing = trace('M.42 .6 L.72 .56 L.84 1.1 C.72 1.12 .62 1.06 .58 .92 C.54 .78 .44 .74 .42 .6 Z', 6);
-  const arm = trace('M.02 .13 L.74 .13 L.74 .64 L.14 .66 C.03 .72 -.05 .62 .02 .54 Z', 6), side = i => (i ? w - .15 : 0);
-  if (wings) part(side(1 - near) + .03, 0, .08, wing);
-  part(side(1 - near), 0, .15, arm);
-  part(.13, 0, w - .26, trace('M0 .14 L.66 .14 L.66 .42 L.06 .42 L0 .38 Z', 4)); part(.14, 0, w - .28, trace('M.02 .4 L.64 .38 L.64 .48 C.4 .54 .2 .54 .06 .52 C-.03 .5 -.03 .42 .02 .4 Z', 6));
-  if (wings) part(side(near) + .04, 0, .08, wing);
-  part(side(near), 0, .15, arm);
-  // Front scrolls of the arms.
-  for (const i of [0, 1]) { const c = put(side(i) + .075, -.03), k = s.scale(c), [px, py] = s.project([c[0], c[1], .61]); s.poly2(ring(px, py, .075 * k * Math.abs(Math.cos(a)) + 2, .07 * k), { fill: pale(color, .12), stroke: INK, sw: 1 }); s.poly2(ring(px, py, .03 * k * Math.abs(Math.cos(a)) + 1, .03 * k), { fill: dark(color, .3), stroke: INK, sw: .7 }); }
+/** Wing chair with rolled arms, built from the parts of a real one: two arms from the
+ *  legs up, a raked back between them, two wings that stand on the arms and lean on the
+ *  back, a seat rail and a loose cushion. u across, v from the front to the back. */
+export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a' } = {}) {
+  const a = yaw * Math.PI / 180, U = [Math.cos(a), Math.sin(a), 0], V = [-Math.sin(a), Math.cos(a), 0], near = Math.sin(a) >= 0 ? -1 : 1;
+  const at = (u, v, z) => [x + U[0] * u + V[0] * (v - .4), y + U[1] * u + V[1] * (v - .4), z], look = { light: [.35, -.55, .75], line: 1.1 };
+  const ARM = .345, ROLL = .07, SEAT = .275, LOW = .15, FRONT = .03;
+  s.poly(trace('M-.46 .02 C-.5 -.06 .5 -.06 .46 .02 L.46 .84 C.46 .94 -.46 .94 -.46 .84 Z').map(([u, v]) => at(u, v, .002)), { fill: '#120a0c', op: .45 });
+  for (const [u, v] of [[-near * .33, .74], [near * .33, .74], [-near * .33, .09], [near * .33, .09]]) s.turned([[.012, 0], [.02, .012], [.02, .03], [.012, .04], [.026, .055], [.038, .1], [.034, LOW + .01]], at(u, v, 0), WOOD, { hatch: false });
+
+  const arm = side => {
+    const cut = [[SEAT, LOW], [SEAT, .36], ...arc(ARM, .58, ROLL, ROLL, 180, -55, 14), [.374, .49], [.372, LOW]];
+    const face = s.plane(at(0, FRONT, 0), U, [0, 0, 1]), m = list => list.map(([u, z]) => [u * side, z]);
+    const front = () => {
+      const curl = Array.from({ length: 31 }, (_, i) => { const t = (200 - i * 17) * Math.PI / 180, r = .056 - i * .0013; return [ARM + r * Math.cos(t), .58 + r * Math.sin(t)]; });
+      face.line(m([[SEAT + .014, LOW + .02], [SEAT + .014, .56], ...curl]), { sw: 1, op: .85 }).line(m([[.358, LOW + .02], [.36, .49], [.378, .53]]), { sw: 1, op: .85 });
+      face.poly(m(ring(ARM, .58, .013, .013, 10)), { fill: trim, stroke: INK, sw: .7 });
+    };
+    s.loft([FRONT, .3, .56, .82].map(v => cut.map(([u, z]) => at(u * side, v, z))), color, { ...look, caps: [front] });
+  };
+  const wing = side => {
+    const shape = trace('M.3 .642 C.42 .66 .5 .72 .5 .84 C.5 .92 .47 .95 .48 1 C.5 1.1 .62 1.115 .74 1.09 L.87 1.06 L.81 .63 Z', 7), c = [.65, .87];
+    const layer = (u, k) => shape.map(([v, z]) => { const p = [c[0] + (v - c[0]) * k, z < .66 ? z : c[1] + (z - c[1]) * k]; return at(side * (u + .035 * Math.max(0, (z - .64) / .46) * Math.max(0, .85 - v)), ...p); });
+    const seam = u => () => s.line([...layer(u, .9).slice(1, -4)], { sw: .9, op: .6 });
+    s.loft([layer(.318, .96), layer(.33, 1), layer(.366, 1), layer(.378, .96)], color, { ...look, crease: .3, caps: [seam(.317), seam(.379)], capShade: .02 });
+  };
+  const face = (u, z) => .635 + (z - .4) * .17 - .03 * Math.cos(Math.PI * u / .66) * Math.sin(Math.PI * Math.min(1, Math.max(0, (z - .3) / .85))), top = u => 1.055 + .06 * Math.cos(Math.PI * u / .66);
+  const back = () => {
+    const stations = Array.from({ length: 11 }, (_, i) => -.325 + i * .065);
+    s.loft(stations.map(u => {
+      const h = top(u), f = face(u, h - .05); return [...[.3, .45, .6, .75, .9].map(z => [face(u, z), z]), [f, h - .05], [f + .012, h - .02], [f + .035, h - .004], [f + .06, h], [f + .09, h - .015], [f + .105, h - .05], [.8, LOW]].map(([v, z]) => at(u, v, z));
+    }), color, { ...look, crease: .3 });
+    // Buttons in quincunx: every fold runs from one to the next, the outer ones to the border.
+    const P = (u, z) => at(u, face(u, z) - .004, z), folds = [], buttons = [], du = .13, dz = .115, z0 = .56;
+    for (let r = 0; r < 5; r++) for (let c = -2; c <= 2; c++) {
+      const u = (c + (r % 2 ? .5 : 0)) * du, z = z0 + r * dz; if (Math.abs(u) > .27 || z > top(u) - .08) continue;
+      buttons.push([u, z]); for (const [i, j] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const p = [Math.max(-.32, Math.min(.32, u + i * du / 2)), Math.max(.47, Math.min(top(u) - .035, z + j * dz))]; folds.push([[u, z], [(u + p[0]) / 2 + i * .006, (z + p[1]) / 2 - .006], p]); }
+    }
+    s.path(folds.map(l => Scene.d(l.map(p => s.project(P(...p))))).join(''), { stroke: INK, sw: .9, op: .55, cap: 'round' });
+    for (const b of buttons) { const p = s.project(P(...b)), k = s.scale(P(...b)); s.poly2(ring(...p, .009 * k, .009 * k, 8), { fill: trim, stroke: INK, sw: .8 }); }
+  };
+  const seat = () => {
+    s.loft([-SEAT, SEAT].map(u => [[.055, LOW], [.055, .345], [.7, .345], [.7, LOW]].map(([v, z]) => at(u, v, z))), color, look);
+    s.line([at(-SEAT, .054, LOW + .02), at(SEAT, .054, LOW + .02)], { sw: .9, op: .6 });
+    const round = (c, p) => Math.sign(c) * Math.abs(c) ** p, cushion = (u, k) => Array.from({ length: 28 }, (_, i) => { const t = i * Math.PI / 14, z = round(Math.sin(t), .5) * .066 * k; return at(u, .35 + round(Math.cos(t), .35) * .33 * (k * .1 + .9), .412 + z + (z > 0 ? .022 * Math.cos(Math.PI * u / .6) : 0)); });
+    s.loft([[-.273, .8], [-.26, 1], [-.15, 1], [0, 1], [.15, 1], [.26, 1], [.273, .8]].map(l => cushion(...l)), color, { ...look, crease: .2, gap: .03 });
+    for (const z of [.37, .452]) s.line([-.27, -.14, 0, .14, .27].map(u => at(u, .021, z + (z > .4 ? .014 * Math.cos(Math.PI * u / .6) : 0))), { sw: .9, op: .7 });
+  };
+  // From the far side to the near one: each part covers what is behind it.
+  arm(-near); wing(-near); back(); seat(); arm(near); wing(near);
 }
 
 export function books(face, a, b, w, h, r, { lean = true } = {}) {
