@@ -151,7 +151,7 @@ export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a', sitter = () 
     for (const z of [.37, .452]) s.line([-.27, -.14, 0, .14, .27].map(u => at(u, .021, z + (z > .4 ? .014 * Math.cos(Math.PI * u / .6) : 0))), { sw: .9, op: .7 });
   };
   // From the far side to the near one: each part covers what is behind it, and the near arm whoever sits.
-  arm(-near); wing(-near); back(); seat(); sitter(); arm(near); wing(near);
+  const frame = (n, v, z) => at(n * near, v, z); arm(-near); wing(-near); back(); seat(); sitter('base', frame); arm(near); wing(near); return () => sitter('front', frame);
 }
 
 export function books(face, a, b, w, h, r, { lean = true } = {}) {

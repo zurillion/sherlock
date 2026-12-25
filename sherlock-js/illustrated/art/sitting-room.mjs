@@ -49,7 +49,7 @@ export function sittingRoom(light) {
   s.loft([.655, .69].map(z => ring(T[0], T[1], .36, .36, 36).map(p => [...p, z])), WOOD, { gap: 9 }); s.floor(.691).hatch(ring(...T, .33), { angle: 12, gap: .045, op: .35 });
 
   for (const [id, at, yaw, color] of [[23, [-1.42, 3.98], 34, '#6d1f2b'], [24, [1.12, 3.5], -44, '#3f5a3a']]) {
-    s.group({ 'data-object': id }, () => armchair(s, at, yaw, color, { sitter: () => sitters(s, id, at, yaw < 0, 'base') })); sitters(s, id, at, yaw < 0, 'front');
+    let over; s.group({ 'data-object': id }, () => { over = armchair(s, at, yaw, color, { sitter: (part, frame) => sitters(s, id, at, yaw < 0, part, frame) }); }); over();
   }
   const lamp = [T[0], T[1], .69];
   s.group({ 'data-object': 22 }, () => oilLamp(s, lamp, night));

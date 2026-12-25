@@ -24,6 +24,30 @@ function fist(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
     f.lines([[[1.2, 1.9], [3.4, 1.7], [4.9, 1.6]], [[1, -.3], [3.4, -.5], [5, -.5]], [[1, -2.3], [3, -2.5], [4.4, -2.7]]], { sw: .36 }).line([[-2.4, 3.6], [.6, 2.6], [2.6, 3]], { sw: .36 });
   });
 }
+/** A hand that hangs, or lies over the end of an armrest: the back of it, the fingers down and
+ *  the thumb to the right. Origin at the wrist; about 17 long, less with the fingers curled. */
+function hand(f, x, y, { turn = 0, flip = false, skin = SKIN, curl = 0, size = 1 } = {}) {
+  f.put({ x, y, turn, flip, size }, () => {
+    const L = 1 - curl * .3, back = [[-3.1, 1.6, 1], [3, 1.6, 1], [3.9, -3], [4.5, -8.6], [2, -9.8], [-2.6, -9.6], [-4.5, -8], [-3.9, -3]];
+    const s = f.shape(back, skin, { sw: .5 }); f.shade(s, [[-6, 2], [-1.8, 2], [-2.6, -10], [-6, -10]], { op: 0, tone: .14, sw: .5 });
+    for (const [a, w, l, k] of [[-3.3, 1.12, 5.4, -.5], [3.3, 1.22, 6.6, .3], [-1.2, 1.2, 7, -.2], [1.1, 1.25, 7.6, 0]]) {
+      const e = -8.2 - l * L, m = -8.2 - l * L * .5, o = [[a - w, -7.6, 1], [a - w * 1.04 + k * .4, m], [a - w * .8 + k, e + .6], [a + k, e], [a + w * .8 + k, e + .6], [a + w * 1.04 + k * .4, m], [a + w, -7.6, 1]];
+      f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .44 }); f.line([[a - w * .6 + k * .4, m + .3], [a + w * .6 + k * .4, m + .3]], { sw: .26, op: .7 });
+    }
+    f.shape([[2.2, -.6], [4.8, -2.6], [6.5, -6], [6.7, -9.4], [5.4, -10.4], [4.2, -8.6], [3.4, -5.6]], skin, { sw: .46 }); f.shape([[1.9, 0], [3.4, -1.6], [3.5, -5], [1.4, -4]], skin, { sw: 0 });
+    f.lines([[[-3, -7.4], [-2.4, -6.7], [-1.8, -7.4]], [[-.6, -7.5], [0, -6.8], [.6, -7.5]], [[1.7, -7.4], [2.3, -6.8], [2.9, -7.4]]], { sw: .28, op: .75 });
+  });
+}
+/** A hand closed round something upright, a pipe or a stick: the forefinger on top, the back of
+ *  the hand to the right, the wrist at (wx, wy). Origin on the thing itself, between the fingers. */
+function grip(f, x, y, { wx = 4, wy = -13, turn = 0, flip = false, skin = SKIN, size = 1, thumb = true } = {}) {
+  f.put({ x, y, turn, flip, size }, () => {
+    const up = wy > 0; if (thumb) f.shape([[1, 2.4], [-1.4, 5.4], [-2.6, 8], [-1.4, 9.2], [.6, 8], [3.6, 5]], skin, { sw: .46 });
+    const s = f.shape(up ? [[wx - 3, wy, 1], [wx + 3, wy, 1], [7.4, 4], [7.2, -2], [5.4, -5], [1.4, -5], [1, 3]] : [[1.4, 4.8], [4.8, 5.2], [7.2, 2.4], [7.6, -3], [wx + 3, wy, 1], [wx - 3, wy, 1], [1, -5.4]], skin, { sw: .5 });
+    f.shade(s, up ? [[5.4, wy], [4.8, 4], [5, -6], [10, -6], [10, wy]] : [[5, 6], [5.4, 0], [wx + 1, wy - 1], [12, wy], [12, 6]], { op: 0, tone: .14, sw: .5 });
+    for (const [i, l] of [6.2, 6.9, 6.5, 5.3].entries()) { const b = 3.7 - i * 2.45, r = 4.9 - i * .15; const o = [[r, b + 1.2, 1], [r - l * .5, b + 1.35], [r - l - 1.4, b + .95], [r - l - 2.1, b - .1], [r - l - 1.3, b - 1.1], [r - l * .5, b - 1.2], [r, b - 1.15, 1]]; f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .44 }); f.line([[r - l * .62, b + .8], [r - l * .58, b - .7]], { sw: .26, op: .7 }); }
+  });
+}
 /** An open hand lying on something, fingers to the right. */
 function palm(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
   f.put({ x, y, turn, flip }, () => {
@@ -43,11 +67,15 @@ function shoe(f, x, y, { fill = BLACK, flip = false, turn = 0, size = 1 } = {}) 
 function slipper(f, x, y, fill, sock = LINEN) {
   f.put({ x, y }, () => { f.shape([[-4.4, 6, 1], [4.4, 6, 1], [5, -3], [2, -6], [-5, -5]], sock, { sw: .5 }); f.shape([[-5.2, -1.6], [-5.8, -7.4], [-2, -8.6], [4, -10.4], [10, -11.6], [13.4, -10], [12.6, -7], [8, -4.6], [4, -4], [-1, -3]], fill); f.line([[-5.6, -6.8], [-1.6, -7.8], [5, -9.6], [10, -10.6], [13.2, -9.4]], { sw: .4, stroke: '#9aa3b4' }); });
 }
-function neck(f, x, y, skin, w = 5.4) { f.shape([[x - w - .4, y + 8], [x + w - .6, y + 4], [x + w - 1, y - 6], [x - w, y - 6]], skin, { sw: .5 }); f.shape([[x - w, y + 5], [x + w - 1, y + 2.4], [x + w - 1.4, y - 2], [x - w, y - 4]], '#1a0f1c', { sw: 0, op: .28 }); }
+/** The neck, narrower than the jaw, its nape hollow under the hair; origin at the point of the chin. */
+function neck(f, x, y, skin, w = 5.4) {
+  const k = w / 5.4, s = f.shape([[x - 4.5 * k, y + 8], [x - 4.1 * k, y + 3], [x - 4.3 * k, y - 2], [x - 5.8 * k, y - 6.4], [x + 4.4 * k, y - 6.4], [x + 3.1 * k, y - 2], [x + 3 * k, y + 2], [x + 4 * k, y + 5]], skin, { sw: .5 });
+  f.inside(s, () => f.shape([[x - 7, y + 9], [x + 6, y + 6], [x + 5, y + 1.4], [x, y - .6], [x - 2.4, y - 3], [x - 3, y - 7], [x - 8, y - 7]], '#1a0f1c', { sw: 0, op: .28 }), { sw: .5 });
+}
 /** Standing collar and tie; origin at the neck. */
 function collar(f, x, y, tie) {
   f.put({ x, y }, () => {
-    f.shape([[-6.4, 1.6], [-6.6, -3.6], [-1.6, -7.4], [1.4, -5.4], [5.4, -6.6], [5.4, -.4], [2, -2.6], [-2, -1.8]], LINEN, { sw: .5 });
+    f.shape([[-5, 1.8], [-5.8, -3.6], [-1.6, -7.4], [1.4, -5.4], [5, -6.6], [4.2, -.2], [1.8, -2.4], [-1.8, -1.4]], LINEN, { sw: .5 });
     f.shape([[-1.2, -3.8], [2.4, -3.8], [3, -7], [4.6, -15], [1, -19], [-2, -15], [-1, -7]], tie, { sw: .5 }); f.line([[-1, -7], [1.2, -6.4], [3, -7]], { sw: .4 }); f.dot(1.4, -11, .7, GOLD, .3);
   });
 }
@@ -82,11 +110,30 @@ function holmesHome(f) {
   f.line([[-18, 103], [-8, 100.6], [3, 100.4], [13.4, 102.6]], { sw: 2.9 }).line([[-18, 103], [-8, 100.6], [3, 100.4], [13.4, 102.6]], { sw: 1.9, stroke: GOLD });
   for (const l of [[[2.6, 100], [.4, 90], [1, 76]], [[4, 100], [6.6, 88], [6, 71]]]) { f.line(l, { sw: 2.3 }).line(l, { sw: 1.4, stroke: GOLD }); const [x, y] = l[2]; f.shape([[x - 1.2, y], [x + 1.2, y], [x + 2, y - 8, 1], [x - 2, y - 8, 1]], GOLD, { sw: .45 }); f.lines([[[x - .5, y - 2], [x - .8, y - 7.6]], [[x + .5, y - 2], [x + .8, y - 7.6]]], { sw: .25 }); }
   f.shape([[1, 102.6], [5.4, 102.4], [6, 98.6], [3, 97], [.6, 98.8]], GOLD, { sw: .5 });
-  // The near arm, its hand in the pocket.
-  f.shape([[-17, 92], [-7, 91], [-7.4, 87.6], [-17.4, 88.6]], QUILT, { sw: .5 });
-  tube(f, [[-13, 147.6, 5.2], [-19, 136, 6.6], [-22.8, 118, 6.6], [-21, 106, 6.4], [-15.4, 95.4, 6]], GOWN, { sleeve: true }); f.shape([[-23, 101], [-16, 106.6], [-10.4, 97.6], [-12.4, 91], [-17, 91]], QUILT, { sw: .5 }); f.lines([[[-26, 124], [-20, 121], [-18.6, 117]], [[-25.4, 113], [-20, 114.6]]], { sw: .4 });
-  // The far hand and the pipe.
-  tube(f, [[22.6, 134, 6.2], [20.4, 143, 6], [19.4, 147.6, 5.8]], QUILT, { op: 0 }); pipe(f, 5.6, 163); fist(f, 18, 152.6, { turn: 100, flip: true }); smoke(f, 18, 165);
+  // The near arm: the hand goes into the pocket up to its knuckles, the thumb stays out.
+  hand(f, -17.4, 99.6, { turn: 14 }); const pocket = f.shape([[-20, 91.4, 1], [-5.6, 90, 1], [-5.4, 74], [-8, 71.4], [-17.6, 72.4], [-20, 75]], GOWN, { sw: .5 }); f.shade(pocket, [[-24, 94], [-13, 92], [-13.6, 70], [-24, 70]], { op: .4, sw: .5 }); f.shape([[-20.6, 93, 1], [-5.2, 91.6, 1], [-5.4, 87.4, 1], [-20.4, 88.6, 1]], QUILT, { sw: .5 });
+  f.shape([[-14.2, 98.2], [-11.8, 95.2], [-10.4, 90.4], [-11, 86.4], [-12.6, 86.4], [-13.6, 90], [-15, 94]], SKIN, { sw: .46 });
+  tube(f, [[-13, 147.6, 5.2], [-19, 136, 6.6], [-22.8, 118, 6.6], [-20.4, 106, 6.2], [-18.4, 101, 5.8]], GOWN, { sleeve: true }); f.shape([[-26, 107.6, 1], [-13.6, 109.6, 1], [-11.4, 100, 1], [-23.6, 97.4, 1]], QUILT, { sw: .55 }); f.lines([[[-26, 124], [-20, 121], [-18.6, 117]]], { sw: .4 });
+  // The far hand round the bowl of the pipe.
+  tube(f, [[22.6, 134, 6.2], [21.4, 141, 6], [21, 145, 5.8]], QUILT, { op: 0 }); pipe(f, 5.6, 163); grip(f, 17, 155.4, { wx: 3.8, wy: -10.6, size: .94, thumb: false }); smoke(f, 18, 165);
+  f.put({ x: 0, y: 158 }, () => holmesHead(f));
+}
+
+/** Dressed to go out, but for the cape and the cap that hang by the front door: a black frock
+ *  coat over a grey waistcoat, one hand on the lapel. */
+function holmesIndoors(f) {
+  const COAT = '#2b2831', FACING = '#1c1a22', TROUSERS = '#5d5861';
+  shoe(f, 10, 9.4); shoe(f, -9.8, 8.4); tube(f, [[8, 80, 9], [9, 40, 8], [9.6, 7.4, 7.4]], TROUSERS); tube(f, [[-8.4, 80, 9.4], [-9.4, 40, 8.4], [-9.8, 6.4, 7.8]], TROUSERS); f.shape([[-16, 98, 1], [12, 98, 1], [15, 78, 1], [1.4, 74, 1], [-1, 74, 1], [-17.6, 78, 1]], TROUSERS, { sw: 0 }); f.line([[0, 96], [.6, 84], [.2, 72]], { sw: .5 }).line([[.4, 76], [-5, 72]], { sw: .4 });
+  f.shape([[-13, 150], [9, 150], [9, 92], [-13, 92]], '#77747c', { sw: 0 }); const vest = f.shape([[-9, 146], [8, 146], [9.6, 118], [9, 96], [4.6, 91, 1], [2, 94, 1], [-2, 90.6, 1], [-10, 95], [-11, 118]], '#77747c'); f.hatch(vest, { angle: 60, gap: 2.4, sw: .22, op: .5 });
+  neck(f, 0, 158, SKIN); f.shape([[-6, 154], [5, 154], [6.4, 144], [2.4, 129], [-4, 142]], LINEN, { sw: .5 }); collar(f, 0, 157, '#8c2434'); f.line([[2.2, 129], [3, 112], [2.2, 94]], { sw: .5 }); for (const y of [124, 116, 108, 100]) f.dot(4.6, y, .8, '#1d1a20', .3);
+  f.line([[4.4, 112], [7.4, 108.6], [10.4, 110.6]], { sw: 1.3 }).line([[4.4, 112], [7.4, 108.6], [10.4, 110.6]], { sw: .7, stroke: GOLD });
+  const right = f.shape([[5, 156.4], [11, 152.4], [17, 147], [17.6, 136], [15.4, 118], [13.8, 103], [17, 80], [19.6, 53, 1], [9.4, 51, 1], [8.4, 78], [8.4, 100], [9.4, 122], [6.4, 140]], COAT); f.hatch(right, { angle: 70, gap: 1.8, sw: .22, op: .5 });
+  const left = f.shape([[-5.4, 157], [-14, 152.6], [-20.6, 147], [-22, 134], [-19.4, 116], [-17.6, 102], [-20.4, 78], [-23, 52, 1], [-9, 49.6, 1], [-8, 78], [-8.6, 100], [-8.4, 120], [-5, 140]], COAT); f.shade(left, [[-26, 156], [-15, 153], [-14, 128], [-12.6, 101], [-15, 44], [-32, 44]], { tone: .34, gap: 1.7 });
+  f.lines([[[-17.4, 102], [-12, 100], [-8.6, 100.6]], [[8.4, 100.6], [11, 100.2], [13.8, 102]], [[-13, 98], [-15, 74], [-15.6, 54]], [[12, 98], [13.6, 74], [14.4, 54]]], { sw: .5, stroke: '#6f7488', op: .9 });
+  f.shape([[4.6, 157], [8.4, 154.6], [12.4, 144], [10, 140.6], [11.6, 137], [8.6, 118, 1], [5.8, 136], [4.8, 148]], FACING, { sw: .55 }); f.shape([[-5, 157.6], [-10, 154.6], [-13.4, 144], [-10.8, 140.4], [-12.4, 136], [-8, 117, 1], [-4.6, 138], [-4.6, 150]], FACING, { sw: .55 });
+  // The far hand holds the lapel, the near one hangs.
+  tube(f, [[10.6, 148, 5], [18.8, 134, 6.4], [22.6, 119, 6.2], [18.6, 114.4, 5.4]], COAT, { sleeve: true }); tube(f, [[21, 113, 5.8], [16.6, 119.6, 5.4], [13.4, 126, 4.8]], COAT, { sleeve: true }); f.put({ x: 13.4, y: 126, turn: 28 }, () => f.shape([[-5, 1.8], [5, 1.8], [4.8, -1.6], [-4.8, -1.6]], LINEN, { sw: .45 })); grip(f, 9, 132.6, { wx: 3.6, wy: -8, turn: 12, size: .9, thumb: false });
+  tube(f, [[-13.4, 148, 5.2], [-20, 135, 6.6], [-23, 116, 6.2], [-22.6, 97, 5.6]], COAT, { tone: .34, sleeve: true }); f.shape([[-27.8, 98.4], [-17.4, 98.8], [-17.6, 95.2], [-27.6, 94.6]], LINEN, { sw: .45 }); hand(f, -22.6, 95.6, { curl: .5, turn: 4 }); f.lines([[[-28.6, 121], [-24, 118], [-21, 119]]], { sw: .5, stroke: '#6f7488' });
   f.put({ x: 0, y: 158 }, () => holmesHead(f));
 }
 
@@ -97,7 +144,7 @@ function holmesStreet(f) {
   f.line([[3, 106], [3.4, 66], [3.8, 28]], { sw: .7 }).lines([[[-9, 90], [-11, 60], [-12, 34]], [[9.6, 90], [12, 60], [13, 34]]], { sw: .45, op: .8 }); for (const y of [92, 78, 64]) f.dot(6.4, y, 1.1, '#3b2414', .4);
   // Cane, and the hand that holds it, under the edge of the cape.
   f.line([[-26, 93], [-27.4, 48], [-28.6, 1]], { sw: 2.5 }).line([[-26, 93], [-27.4, 48], [-28.6, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-28.5, 3], [-28.6, .6]], { sw: 2, stroke: GOLD });
-  tube(f, [[-19, 120, 6.6], [-23, 107, 6.4], [-25, 98.6, 5.8]], CAPE); fist(f, -25.6, 93, { turn: -86, skin: '#4a3024' }); f.shape([[-28, 98.6], [-23.6, 98.4], [-23, 101], [-25.6, 103], [-28.6, 101.4]], GOLD, { sw: .45 });
+  f.shape([[-28.4, 94], [-23.4, 94], [-23, 97.6], [-25.8, 99.6], [-28.8, 97.6]], GOLD, { sw: .45 }); grip(f, -26, 90, { wx: 4.4, wy: 11, skin: '#4a3024', thumb: false }); tube(f, [[-18.6, 120, 6.6], [-21, 107, 6.4], [-21.6, 98.6, 5.8]], CAPE);
   caped(f);
 }
 /** The cape, whose hem hides the arms down to the elbow, with the scarf and the head. */
@@ -142,8 +189,8 @@ function oldStanding(f) {
   patches(f, [[-8, 58, 5, 6, 6, '#8a5a3a'], [12.6, 44, 3.6, 4.6, -5, '#4e5a48']]);
   f.shape([[-2, 145], [-9.6, 141], [-8, 126], [6, 111, 1], [15, 124], [18, 136], [16, 143], [10, 134], [4, 130]], '#83744f'); f.line([[-2, 145], [3, 128], [6, 111.6]], { sw: .5 }).line([[16.4, 143], [10, 128], [6, 111.6]], { sw: .5 });
   neck(f, 9, 146, SKIN);
-  tube(f, [[12.4, 136, 4.8], [18.6, 122, 6.2], [24, 108, 6.4], [28.6, 95, 6]], ULSTER, { op: .3, sleeve: true, pattern: s => checks(f, s, WORN) }); fist(f, 31, 89, { turn: -10 }); f.shape([[29, 93], [33.4, 93], [34, 95.6], [30.6, 97], [28.4, 95.6]], '#7a5a34', { sw: .5 });
-  tube(f, [[-12.2, 139, 5.4], [-20, 126, 7], [-24, 108, 7], [-23, 89, 6.4]], ULSTER, { op: .35, sleeve: true, pattern: s => checks(f, s, WORN) }); patches(f, [[-26, 107, 3.6, 4.6, 8, '#4e5a48']]); fist(f, -23.4, 82.6, { turn: -84 });
+  tube(f, [[12.4, 136, 4.8], [18.6, 122, 6.2], [24, 108, 6.4], [28.6, 95, 6]], ULSTER, { op: .3, sleeve: true, pattern: s => checks(f, s, WORN) }); f.shape([[28, 92], [34, 92], [35, 95.6], [31, 97.6], [27.4, 95.6]], '#7a5a34', { sw: .5 }); grip(f, 31.4, 87.6, { wx: 3, wy: 7, flip: true, thumb: false });
+  tube(f, [[-12.2, 139, 5.4], [-20, 126, 7], [-24, 108, 7], [-23, 89, 6.4]], ULSTER, { op: .35, sleeve: true, pattern: s => checks(f, s, WORN) }); patches(f, [[-26, 107, 3.6, 4.6, 8, '#4e5a48']]); hand(f, -23, 90, { curl: .7, turn: 4 });
   f.put({ x: 10, y: 148 }, () => oldHead(f));
 }
 
@@ -163,17 +210,17 @@ function waistcoat(f, x, y, h) {
 }
 function watsonHome(f, paper) {
   suitLegs(f); waistcoat(f, 0, 146, 58);
-  f.shape([[-7, 148], [7, 148], [3, 128], [.6, 126], [-3, 129]], LINEN, { sw: .5 }); neck(f, 0, 148, RUDDY, 6.4); collar(f, 0, 147, '#3f5a3a');
+  f.shape([[-7, 148], [7, 148], [3, 128], [.6, 126], [-3, 129]], LINEN, { sw: .5 }); neck(f, 0, 148, RUDDY, 6); collar(f, 0, 147, '#3f5a3a');
   f.line([[-8.6, 107], [-3, 103], [2.4, 107]], { sw: 1.4 }).line([[-8.6, 107], [-3, 103], [2.4, 107]], { sw: .8, stroke: GOLD });
   // The jacket, open.
-  tube(f, [[13.4, 139.4, 5.4], [20.6, 124, 7.4], [23.6, 106, 7.2], [20, 92, 6.8]], TWEED, { sleeve: true });
+  tube(f, [[13.4, 139.4, 5.4], [20.6, 124, 7.4], [23.4, 108, 7], [20.4, 96.6, 6.4]], TWEED, { sleeve: true });
   const right = f.shape([[7, 149], [15, 145], [22.6, 138], [22, 118], [19.4, 98], [20.4, 80], [18, 73], [11, 74], [9.4, 88], [10.4, 104], [8, 120], [6.6, 136]], TWEED); f.hatch(right, { angle: 70, gap: 1.8, sw: .22, op: .5 });
   const left = f.shape([[-7, 149], [-17, 145], [-25, 138], [-25, 118], [-22.4, 98], [-23.6, 79], [-20, 71.6], [-10, 72], [-7, 82], [-8, 102], [-6.4, 118], [-7, 136]], TWEED); f.shade(left, [[-30, 150], [-17, 146], [-16, 118], [-14, 96], [-15, 66], [-32, 66]], { gap: 1.7 });
   f.shape([[6.6, 149.6], [10.6, 146], [13.6, 136], [11, 132.6], [12.6, 129.4], [8.6, 114, 1], [6.4, 130], [5.6, 142]], '#9a6b43', { sw: .5 }); f.shape([[-7, 149.6], [-12.4, 146], [-14.6, 136], [-11.6, 132.6], [-13, 129], [-6.6, 113, 1], [-5, 130], [-5.8, 142]], '#9a6b43', { sw: .5 });
   // One hand in the pocket, the other hanging.
-  f.shape([[12, 93], [21, 94], [21, 90.6], [12, 89.6]], '#7a5030', { sw: .5 }); f.shape([[12.6, 97], [24, 100], [25, 95], [13.6, 91]], '#9a6b43', { sw: .5 });
+  hand(f, 19.4, 95.6, { flip: true, turn: -12, skin: RUDDY }); const flap = f.shape([[11.4, 87.4, 1], [22.4, 88.6, 1], [21, 75], [17.6, 73.4], [11.6, 74.4]], TWEED, { sw: .5 }); f.hatch(flap, { angle: 70, gap: 1.8, sw: .22, op: .5 }); f.shape([[11.2, 88.6, 1], [22.8, 89.8, 1], [22.6, 86.4, 1], [11.2, 85.2, 1]], '#9a6b43', { sw: .5 }); f.shape([[16.6, 94], [14.4, 91], [13.4, 86.4], [14.4, 83.4], [15.8, 84], [16.8, 88], [18, 91.4]], RUDDY, { sw: .46 }); f.shape([[13.6, 98.4], [26, 96.8], [25.6, 92.8], [13.6, 94.4]], LINEN, { sw: .45 });
   if (paper) folded(f, -25.4, 76);
-  tube(f, [[-15.6, 140.4, 5.8], [-23.4, 126, 7.8], [-27, 106, 7.4], [-26.6, 86, 6.8]], TWEED, { sleeve: true }); f.shape([[-32.6, 87], [-20.4, 88], [-20.6, 84], [-32.4, 82.8]], LINEN, { sw: .45 }); fist(f, -26, 78.4, { turn: -84, skin: RUDDY }); f.lines([[[-33, 112], [-28, 109], [-25, 110]], [[-29, 96], [-23, 98]]], { sw: .42 });
+  tube(f, [[-15.6, 140.4, 5.8], [-23.4, 126, 7.8], [-27, 106, 7.4], [-26.6, 86, 6.8]], TWEED, { sleeve: true }); f.shape([[-32.6, 87], [-20.4, 88], [-20.6, 84], [-32.4, 82.8]], LINEN, { sw: .45 }); hand(f, -26.4, 84.6, { skin: RUDDY, curl: .5, turn: 4 }); f.lines([[[-33, 112], [-28, 109], [-25, 110]], [[-29, 96], [-23, 98]]], { sw: .42 });
   f.put({ x: 0, y: 148.5 }, () => watsonHead(f));
 }
 /** Double-breasted, down to the knee, without its sleeves. */
@@ -181,7 +228,7 @@ function overcoat(f) {
   const coat = f.shape([[-7, 149], [-17, 145.4], [-26, 138], [-26.4, 118], [-24, 98], [-26, 70], [-28, 44, 1], [-14, 40.6], [2, 40.6], [12, 41], [24, 44, 1], [22.4, 70], [20.6, 98], [23, 118], [23, 138], [15, 145.4], [7, 149]], NAVY);
   f.shade(coat, [[-34, 152], [-17, 147], [-16, 118], [-14, 96], [-16, 34], [-36, 34]], { tone: .34 }); f.lines([[[9, 124], [9.6, 90], [10, 41]], [[-10, 92], [-13, 66], [-14, 44]], [[16, 90], [18, 64], [18, 46]]], { sw: .55 }); f.lines([[[-6, 92], [-8, 66]], [[14, 84], [15, 62]]], { sw: .5, stroke: '#6b7ba6', op: .8 });
   for (const y of [112, 97, 82]) { f.dot(5, y, 1.4, GOLD, .4); f.dot(-7, y + .4, 1.4, GOLD, .4); }
-  neck(f, 0, 148, RUDDY, 6.4); f.shape([[-7, 146], [6.6, 146], [3, 126], [-1, 124], [-4, 129]], LINEN, { sw: .5 }); collar(f, 0, 147, '#3f5a3a');
+  neck(f, 0, 148, RUDDY, 6); f.shape([[-7, 146], [6.6, 146], [3, 126], [-1, 124], [-4, 129]], LINEN, { sw: .5 }); collar(f, 0, 147, '#3f5a3a');
   f.shape([[6.4, 150.4], [11, 147], [16.4, 137], [12.6, 133], [14.4, 128.6], [9, 118, 1], [3, 124], [5.8, 140]], '#1d2438', { sw: .55 }); f.shape([[-7, 150.4], [-13, 147], [-17, 137], [-13.4, 132.6], [-15, 128], [-1, 119], [9, 118, 1], [-2, 127], [-6, 140]], '#1d2438', { sw: .55 });
 }
 function watsonStreet(f, paper) {
@@ -189,7 +236,7 @@ function watsonStreet(f, paper) {
   overcoat(f);
   f.shape([[13, 90.4], [23, 92], [23, 87], [13, 85.6]], '#1d2438', { sw: .5 });
   if (paper) folded(f, -27.4, 75);
-  tube(f, [[-16, 140.4, 6.2], [-24, 126, 8.4], [-28.4, 106, 8], [-28.2, 85, 7.6]], NAVY, { tone: .34, sleeve: true }); f.shape([[-35, 90], [-21.4, 91], [-21.6, 84.4], [-35, 83]], '#1d2438', { sw: .5 }); fist(f, -27.8, 77.4, { turn: -84, skin: '#6d4a30' }); f.line([[-34, 112], [-29, 109], [-26, 110]], { sw: .5, stroke: '#6b7ba6' });
+  tube(f, [[-16, 140.4, 6.2], [-24, 126, 8.4], [-28.4, 106, 8], [-28.2, 85, 7.6]], NAVY, { tone: .34, sleeve: true }); f.shape([[-35, 90], [-21.4, 91], [-21.6, 84.4], [-35, 83]], '#1d2438', { sw: .5 }); hand(f, -28, 84.6, { skin: '#6d4a30', curl: .5, turn: 4 }); f.line([[-34, 112], [-29, 109], [-26, 110]], { sw: .5, stroke: '#6b7ba6' });
   f.put({ x: 0, y: 148.5 }, () => watsonHead(f, { hat: true }));
 }
 
@@ -213,7 +260,7 @@ function lestradeStanding(f) {
     dustcoat(f);
     // The far arm holds the notebook up, where he can read it.
     tube(f, [[12.6, 139, 5], [19.4, 124, 6.8], [21.6, 111, 6.4], [15.6, 103, 5.6]], DUST, { sleeve: true }); f.put({ x: 9, y: 106, turn: 12 }, () => { f.shape([[-6.4, -6, 1], [5.6, -6, 1], [5.6, 8.6, 1], [-6.4, 8.6, 1]], '#1c1a20', { sw: .6 }); f.shape([[-5.4, -5, 1], [5.4, -5, 1], [5.4, 9.4, 1], [-5.4, 9.4, 1]], '#ece3cb', { sw: .5 }); f.lines([6.6, 4.2, 1.8, -.6].map(y => [[-4, y], [3.6 - (y < 0 ? 3 : 0), y]]), { sw: .42, op: .75 }); f.line([[-5.8, 9.4], [5.8, 9.4]], { sw: 1.4, stroke: '#8c2434' }); }); fist(f, 12.4, 99, { turn: 150, skin: SALLOW });
-    tube(f, [[-13.8, 140, 5.4], [-20, 126, 7.2], [-22.4, 107, 6.8], [-20, 93, 6]], DUST, { sleeve: true }); f.shape([[-26, 94.6], [-14.6, 95.4], [-14.8, 91.6], [-25.8, 90.6]], LINEN, { sw: .45 }); fist(f, -19.8, 86, { turn: -84, skin: SALLOW }); f.line([[-27.4, 112], [-22.6, 109.4], [-19.6, 110.4]], { sw: .42 });
+    tube(f, [[-13.8, 140, 5.4], [-20, 126, 7.2], [-22.4, 107, 6.8], [-20, 93, 6]], DUST, { sleeve: true }); f.shape([[-26, 94.6], [-14.6, 95.4], [-14.8, 91.6], [-25.8, 90.6]], LINEN, { sw: .45 }); hand(f, -20.2, 92.4, { skin: SALLOW, curl: .5, turn: 4, size: .94 }); f.line([[-27.4, 112], [-22.6, 109.4], [-19.6, 110.4]], { sw: .42 });
     f.put({ x: 0, y: 148.4 }, () => lestradeHead(f));
   });
 }
@@ -240,7 +287,7 @@ const TORSO = {
     f.shape([[-5, -2], [-12, -7], [-10, -22], [3, -37, 1], [12, -24], [15, -12], [12, -5], [6, -12], [1, -16]], '#83744f'); f.line([[-5, -2], [0, -20], [3, -36.6]], { sw: .5 }).line([[12.6, -5], [7, -20], [3, -36.6]], { sw: .5 }); f.dot(6, -46, 1.4, '#2c1c12', .4); neck(f, -1, 0, SKIN);
   },
   watson(f) {
-    f.shape([[-20, -60], [-21, -40], [-10, -10], [10, -10], [19, -40], [18, -60]], TWEED, { sw: 0 }); waistcoat(f, 0, -2, 58); f.shape([[-7, 0], [7, 0], [3, -20], [.6, -22], [-3, -19]], LINEN, { sw: .5 }); neck(f, 0, 0, RUDDY, 6.4); collar(f, 0, -1, '#3f5a3a');
+    f.shape([[-20, -60], [-21, -40], [-10, -10], [10, -10], [19, -40], [18, -60]], TWEED, { sw: 0 }); waistcoat(f, 0, -2, 58); f.shape([[-7, 0], [7, 0], [3, -20], [.6, -22], [-3, -19]], LINEN, { sw: .5 }); neck(f, 0, 0, RUDDY, 6); collar(f, 0, -1, '#3f5a3a');
     f.line([[-8.6, -41], [-3, -45], [2.4, -41]], { sw: 1.4 }).line([[-8.6, -41], [-3, -45], [2.4, -41]], { sw: .8, stroke: GOLD });
     const r = f.shape([[7, 1], [15, -3], [22.6, -10], [22, -30], [21, -50], [22, -62], [13, -62], [10.4, -44], [8, -28], [6.6, -12]], TWEED); f.hatch(r, { angle: 70, gap: 1.8, sw: .22, op: .5 }); const l = f.shape([[-7, 1], [-17, -3], [-25, -10], [-25, -30], [-23.4, -50], [-24, -62], [-12, -62], [-8, -46], [-6.4, -30], [-7, -12]], TWEED); f.shade(l, [[-30, 2], [-17, -2], [-16, -30], [-14, -66], [-32, -66]], { gap: 1.7 });
     f.shape([[6.6, 1.6], [10.6, -2], [13.6, -12], [11, -15.4], [12.6, -18.6], [8.6, -34, 1], [6.4, -18], [5.6, -6]], '#9a6b43', { sw: .5 }); f.shape([[-7, 1.6], [-12.4, -2], [-14.6, -12], [-11.6, -15.4], [-13, -19], [-6.6, -35, 1], [-5, -18], [-5.8, -6]], '#9a6b43', { sw: .5 });
@@ -259,30 +306,69 @@ function cuff(f, who, x, y, turn) {
   });
 }
 const LEGS = { holmes: CLOTH, 'china-man': '#2d3140', 'old-man': '#4a4038', watson: TWEED };
-/** Both feet on the floor, knees apart, seen from the front: the shins, and then the
- *  thighs, which come towards us from the lap and hide the top of the shins. */
-function shins(f, who, { wide = 0 } = {}) {
-  const L = -13 - wide, R = 15 + wide, foot = (x, y) => who === 'holmes' ? slipper(f, x, y, '#7a2430', '#2c2935') : who === 'china-man' ? slipper(f, x, y, BLACK) : shoe(f, x, y, { fill: '#3a2218', size: 1.06 });
-  const hem = who === 'china-man' ? -4 : -10; foot(R + 1, -8); foot(L, -9);
-  for (const [x, w, y] of [[R, 9, hem], [L, 9.4, hem - 1]]) { const s = tube(f, [[x, 40, w + .6], [x, 24, w], [x + .4, y, w - .8]], LEGS[who]); f.inside(s, () => f.shape([[x - 13, 42], [x + 13, 42], [x + 12, 24], [x, 19], [x - 12, 24]], '#1a0f1c', { sw: 0, op: .26 })); }
+/** The joints of somebody who sits in the chair, where its own perspective puts them. `f.at(n, v, z)`
+ *  is a point of the chair in metres: n towards its near arm, v from the front to the back, z up.
+ *  `ahead` and `up` are for who sits on somebody's knees, `wide` for who is underneath. */
+function joints(f, { wide = 0, ahead = 0, up = 0 } = {}) {
+  const at = (n, v, z) => f.at(n, v - ahead, z + up), side = k => ({ hip: at(k * .1, .46, .575), knee: at(k * (.13 + wide), 0, .555), ankle: at(k * (.12 + wide), -.03, .085), toe: at(k * (.14 + wide), -.25, 0), heel: at(k * (.12 + wide), .02, 0) });
+  return { at, near: side(1), far: side(-1) };
 }
-function thighs(f, who, { wide = 0 } = {}) {
-  const fill = LEGS[who], L = -13 - wide, R = 15 + wide;
-  f.shape([[4, 65], [18 + wide * .4, 64], [R + 10, 50], [R + 10.6, 38], [R + 5, 29], [R - 5, 28.6], [R - 10.6, 36], [2, 54]], fill);
-  const s = f.shape([[0, 65], [-17 - wide * .4, 64], [L - 10, 50], [L - 11, 38], [L - 5, 28.4], [L + 5, 28], [L + 11, 36], [0, 55]], fill); f.shade(s, [[L - 16, 68], [-12 - wide * .4, 66], [L - 4, 50], [L - 5, 38], [L - 1, 26], [L - 16, 24]]);
-  f.lines([[[L - 7, 38], [L, 34.6], [L + 7, 37]], [[R - 7, 38], [R, 35], [R + 7, 38]], [[-6, 60], [-9, 54]], [[8, 60], [11, 54]]], { sw: .4, op: .8 });
+/** One leg, bent at the knee: the thigh comes forward along the seat, the shin goes down to the floor. */
+function leg(f, { hip: h, knee: k, ankle: a, heel, toe }, fill, foot) {
+  const l = Math.hypot(k[0] - h[0], k[1] - h[1]), t = [(k[0] - h[0]) / l, (k[1] - h[1]) / l], u = [-t[1], t[0]], up = (p, w, o = 0) => [p[0] + u[0] * w + t[0] * o, p[1] + u[1] * w + t[1] * o];
+  foot(a, Math.atan2(toe[1] - heel[1], toe[0] - heel[0]) * 57.3);
+  const s = f.shape([up(h, 9), up(h, 9.2, l * .5), up(k, 7.8, -1), [k[0] + 8, k[1] + 2.4], [k[0] + 8.6, k[1] - 8], [(k[0] + a[0]) / 2 + 7.6, (k[1] + a[1]) / 2], [a[0] + 7.4, a[1] + 1.4, 1], [a[0], a[1] - .6], [a[0] - 6.8, a[1] + 2.4, 1], [(k[0] + a[0]) / 2 - 7.4, (k[1] + a[1]) / 2], [k[0] - 7.6, k[1] - 14], up(k, -8.6, -l * .4), up(h, -9)], fill);
+  // The shin is in the shade of the knee, the calf and the underside of the thigh are dark.
+  f.shade(s, [up(h, -2), up(k, -2.6, -4), [k[0] - 1, k[1] - 6], [k[0] - 1.6, k[1] - 24], [a[0] - 1.6, a[1] - 4], [a[0] - 14, a[1] - 4], [k[0] - 16, k[1] - 14], up(h, -14)], { op: .45 });
+  f.lines([[[k[0] - 6.6, k[1] - 8], [k[0] - 1, k[1] - 6.6], [k[0] + 5, k[1] - 7.4]], [[k[0] - 6.4, k[1] - 11], [k[0] - 2, k[1] - 10.6]], [[a[0] - 5.4, a[1] + 8], [a[0], a[1] + 6.4], [a[0] + 5.4, a[1] + 7.4]]], { sw: .42, op: .8 });
 }
+/** A shoe seen from in front and above, pointing `turn` degrees from the right; origin at the ankle. */
+function footing(f, who) {
+  const [fill, sock] = who === 'holmes' ? ['#7a2430', '#2c2935'] : who === 'china-man' ? [BLACK, LINEN] : ['#3a2218', '#2c2935'];
+  return ([x, y], turn) => f.put({ x, y, turn: turn + 40 }, () => {
+    f.shape([[-4.4, 5, 1], [4.8, 5, 1], [5, -3], [-4, -4]], sock, { sw: .5 }); const s = f.shape([[-5, 1], [-6, -4], [-5.4, -8.6], [-1, -11.4], [5, -16], [10.6, -19], [14.4, -17.6], [14.6, -13.6], [11, -8], [7, -2.6], [4.8, .4], [0, -2]], fill);
+    f.shade(s, [[-8, 0], [-3, -5], [3, -10], [9, -15], [15, -20], [0, -20], [-8, -12]], { op: 0, tone: .25 }); f.line([[-5.6, -7.4], [-1, -10.2], [5, -14.8], [10.4, -17.8], [14, -16.4]], { sw: .42, stroke: '#8b8f9c' });
+    if (sock !== LINEN && who !== 'holmes') f.lines([[[2.6, -3.6], [6, -3]], [[4, -5.6], [7.4, -5]], [[5.6, -7.6], [9, -7]]], { sw: .42, stroke: '#8b8f9c' });
+  });
+}
+/** The skirts of a gown or a coat, over the thighs and down on either side of the shins. */
+function coatLap(f, { at, near, far }, fill, { low = .2, pattern } = {}) {
+  for (const [k, { knee }] of [[-1, far], [1, near]]) {
+    const n = v => (k < 0 ? -v : v), s = f.shape([at(n(.0), .5, .66), at(n(.05), .2, .66), [knee[0] + 1, knee[1] + 9], [knee[0] + 9, knee[1] + 3], [knee[0] + 9.8, knee[1] - 9], [knee[0] + 9.4, knee[1] - 25, 1], [knee[0] + 2, knee[1] - 28], ...(k < 0 ? [[knee[0] - 8.6, knee[1] - 26, 1], [knee[0] - 8.8, knee[1] - 12], [knee[0] - 16, knee[1] - 4], at(-.02, .3, .54)] : [[knee[0] - 7, knee[1] - 32], [...at(.25, .08, low), 1], at(.25, .1, .42), at(.22, .46, .52), at(.16, .5, .66)])], fill, { sw: .62 });
+    if (pattern) pattern(s); f.shade(s, [at(k * .3, .5, .56), at(k * .14, .2, .54), [knee[0] - 2, knee[1] - 4], [knee[0] - 3, knee[1] - 60], [knee[0] - 30, knee[1] - 60], at(k * .5, .5, .4)], { op: .4 }); f.line([[knee[0] - 5, knee[1] - 3], [knee[0] + 1, knee[1] - 1.4], [knee[0] + 7, knee[1] - 3]], { sw: .42, op: .8 });
+  }
+}
+/** The silk robe, stretched from one knee to the other and falling to the shins. */
+function silkLap(f, { at, near, far }) {
+  const s = f.shape([at(.14, .5, .68), at(.24, .4, .52), at(.25, .05, .42), at(.25, .02, .13), at(.1, -.04, .11), at(-.1, -.04, .11), at(-.24, -.02, .13), at(-.25, -.03, .42), [far.knee[0] + 4, far.knee[1] + 7], at(-.14, .3, .66), at(-.12, .5, .68), at(0, .3, .6)], SILK); MEDAL(f, s);
+  const [a, b] = [near.knee, far.knee]; f.shade(s, [[a[0] + 9, a[1]], [a[0] + 8, a[1] - 24], [a[0] + 9, a[1] - 50], [b[0] - 9, b[1] - 50], [b[0] - 9, b[1] - 20], [b[0] - 8, b[1] - 2], at(0, .25, .58)], { op: 0, tone: .26 }); f.shade(s, [at(.3, .5, .6), at(.14, .1, .52), at(.15, 0, .3), at(.15, 0, 0), at(.5, 0, 0), at(.5, .3, .5)], { op: .4 });
+  f.lines([[[a[0] - 8, a[1] - 5], [a[0], a[1] - 2.6], [a[0] + 8, a[1] - 4]], [[b[0] - 8, b[1] - 4], [b[0], b[1] - 2], [b[0] + 6, b[1] - 4]], [[a[0] + 6, a[1] - 10], [a[0] + 7, a[1] - 26], [a[0] + 5, a[1] - 38]], [[b[0] - 6, b[1] - 10], [b[0] - 5, b[1] - 26], [b[0] - 6, b[1] - 38]]], { sw: .45, op: .8 });
+  gold(f, [at(.245, .015, .16), at(.1, -.04, .14), at(-.1, -.04, .14), at(-.235, -.02, .16)], 2.2);
+}
+const legs = (f, who, j) => { leg(f, j.far, LEGS[who], footing(f, who)); leg(f, j.near, LEGS[who], footing(f, who)); };
+/** Watson from the neck to the shoes: the jacket opens on the thighs, and its corners lie on the seat. */
+function watsonSeated(f, options) {
+  const j = joints(f, options), [x, y] = j.at(0, .53, 1.105); f.put({ x, y }, () => TORSO.watson(f)); leg(f, j.far, TWEED, footing(f, 'watson'));
+  f.shape([[x + 21, y - 40], [x + 23, y - 50], j.at(-.24, .36, .6), j.at(-.2, .24, .6), j.at(-.12, .34, .64), [x + 11, y - 46]], TWEED); leg(f, j.near, TWEED, footing(f, 'watson'));
+  const s = f.shape([[x - 23, y - 38], [x - 25, y - 52], j.at(.23, .34, .5), j.at(.18, .2, .55), j.at(.1, .3, .65), [x - 9, y - 46]], TWEED); f.shade(s, [[x - 30, y - 36], [x - 17, y - 40], [x - 14, y - 54], [x - 12, y - 80], [x - 34, y - 80]], { op: .4 });
+}
+function watsonArms(f, { paper }, options) {
+  const { at, far } = joints(f, options), [x, y] = at(0, .53, 1.105);
+  if (paper) {
+    const pages = PAGES((n, v, z) => at(n, v, z)), [nx, ny] = pages(-1, 1, .52), [fx, fy] = pages(1, 1, .5);
+    SLEEVE.watson(f, [[x + 14, y - 9, 5.4], [x + 27, y - 19, 7], [fx + 1, fy - 3, 6]]); SLEEVE.watson(f, [[x - 16, y - 8, 5.8], [x - 28, y - 24, 7.6], [nx - 6, ny - 9, 6.6], [nx - 1, ny - 3, 6]]); newspaper(f, { pages }); f.put({ x, y: y + 1 }, () => watsonHead(f, { down: true })); return;
+  }
+  // One hand on the thigh, the other along the arm of the chair, or on the other thigh when there is no room for it.
+  const k = far.knee; SLEEVE.watson(f, [[x + 14, y - 9, 5.4], [x + 24, y - 27, 7.2], [x + 25, y - 40, 6.8], [k[0] - 12, k[1] + 15, 6]]); f.put({ x: k[0] - 11, y: k[1] + 14.4, turn: 52 }, () => f.shape([[-6, 2], [6, 2], [5.6, -1.6], [-5.6, -1.6]], LINEN, { sw: .45 })); hand(f, k[0] - 10, k[1] + 13.4, { turn: 52, flip: true, skin: RUDDY, curl: .2, size: .95 });
+  if (options) { const q = joints(f, options).near.knee; SLEEVE.watson(f, [[x - 16, y - 8, 5.8], [x - 26, y - 25, 7.6], [x - 24, y - 40, 7.2], [q[0] - 11, q[1] + 15, 6.2]]); f.put({ x: q[0] - 10, y: q[1] + 14, turn: 46 }, () => f.shape([[-6.4, 2], [6.4, 2], [6, -1.6], [-6, -1.6]], LINEN, { sw: .45 })); hand(f, q[0] - 9.4, q[1] + 13, { turn: 46, skin: RUDDY, curl: .2, size: .95 }); }
+  else nearArm(f, 'watson', x - 16, y - 8, RUDDY);
+  f.put({ x, y: y + 1 }, () => watsonHead(f));
+}
+
 /** Skirts of a gown or coat: behind the legs, down the front of the seat. */
 function skirts(f, fill, { wide = 0, low = 0, pattern } = {}) {
   for (const s of [f.shape([[-16, 62], [-25 - wide, 50], [-27 - wide, 26], [-28 - wide, low, 1], [-20 - wide, low - 3], [-8, low, 1], [-4, 40]], fill), f.shape([[14, 62], [26 + wide, 50], [28 + wide, 26], [28 + wide, low + 1, 1], [20 + wide, low - 2], [10, low + 1, 1], [8, 40]], fill)]) { if (pattern) pattern(s); f.hatch(s, { angle: 80, gap: 2, sw: .3, op: .5 }); }
 }
-function silkLap(f, wide) {
-  const s = f.shape([[-18, 64], [-25 - wide, 50], [-27 - wide, 34], [-27 - wide, 5, 1], [-14, 2], [2, 3.6], [16, 3], [29 + wide, 6, 1], [29 + wide, 34], [26 + wide, 50], [16, 64], [-1, 60]], SILK); MEDAL(f, s);
-  f.shade(s, [[-3, 52], [2, 40], [1, 6], [8, 6], [7, 40]], { op: 0, tone: .28 }); f.shade(s, [[-32 - wide, 60], [-21 - wide, 50], [-20 - wide, 30], [-21 - wide, 4], [-34 - wide, 4]], { op: .4 }); f.lines([[[-24 - wide, 36], [-14, 31], [-4, 37]], [[6, 37], [16, 31.6], [26 + wide, 37]], [[-7, 32], [-5, 18], [-6, 5]], [[9, 32], [11, 18], [10, 6]]], { sw: .45, op: .8 }); gold(f, [[-26.4 - wide, 7.4], [-14, 4.8], [2, 6.2], [16, 5.6], [28.4 + wide, 8.2]], 2.2);
-}
-
-/** The corners of a jacket, fallen open on either side of the thighs. */
-function tails(f) { f.shape([[-24, 70], [-26.6, 58], [-26, 47], [-21, 44], [-17, 54], [-11, 64]], TWEED); f.shape([[22, 70], [25, 58], [25.6, 47], [21, 44], [16, 54], [11, 64]], TWEED); }
 
 const SEATED = {
   holmes: {
@@ -295,82 +381,74 @@ const SEATED = {
       f.line([[-14, 45], [0, 49], [12, 54]], { sw: .45, op: .8 }).line([[16, 52], [22, 50], [26, 46]], { sw: .4, op: .8 });
       f.shape([[-20, 68], [-26, 54], [-27, 38], [-20, 36], [-16, 46], [-8, 56], [-1, 60], [-4, 64]], GOWN); f.lines([[[-23, 44], [-17, 54], [-9, 60]]], { sw: .4 });
       // The pipe, the elbow on the far arm of the chair.
-      SLEEVE.holmes(f, [[9.6, 101, 5], [18, 88, 6.4], [25.6, 76, 6.2]]); f.shape([[14, 95, 1], [16.4, 82], [20, 71.6], [25, 66.4], [30.6, 67.6], [32.6, 73], [29.4, 84], [24.6, 97, 1]], GOWN); f.shape([[13.4, 101, 1], [14.8, 91.6, 1], [26.8, 93.4, 1], [24, 103, 1]], QUILT, { sw: .5 }); pipe(f, 3.6, 117); fist(f, 16.2, 106.6, { turn: 100, flip: true }); smoke(f, 16, 119);
+      SLEEVE.holmes(f, [[9.6, 101, 5], [18, 88, 6.4], [25.6, 76, 6.2]]); f.shape([[14, 95, 1], [16.4, 82], [20, 71.6], [25, 66.4], [30.6, 67.6], [32.6, 73], [29.4, 84], [24.6, 97, 1]], GOWN); f.shape([[13.4, 101, 1], [14.8, 91.6, 1], [26.8, 93.4, 1], [24, 103, 1]], QUILT, { sw: .5 }); pipe(f, 3.6, 117); grip(f, 15, 109.4, { wx: 4, wy: -9.6, size: .94, thumb: false }); smoke(f, 16, 119);
       f.put({ x: -2, y: 112 }, () => holmesHead(f));
     },
-    front(f) { nearArm(f, 'holmes', -14.6, 101.6); },
+    front(f) { nearArm(f, 'holmes', -15, 101.6); },
   },
   'china-man': {
     base(f) {
-      slipper(f, 16, -8, BLACK); slipper(f, -13, -9, BLACK); tube(f, [[15, 30, 9], [16, -4, 8.4]], '#2d3140'); tube(f, [[-13, 30, 9.4], [-13.4, -5, 8.8]], '#2d3140'); f.put({ x: -2, y: 112 }, () => TORSO['china-man'](f)); silkLap(f, 0);
-      SLEEVE['china-man'](f, [[8, 100.6, 5], [16, 87, 6.8], [19, 73, 7.6], [11, 65, 8], [1, 64, 8.6]]); gold(f, [[-.6, 56], [-3, 64], [-1, 72]], 2.2);
-      SLEEVE['china-man'](f, [[-15, 101.4, 5.2], [-22, 87, 7.2], [-24, 72, 8], [-15, 63.6, 8.6], [-3.4, 64.6, 9]]); gold(f, [[-3.6, 55.6], [-1.2, 64.6], [-3.6, 73.6]], 2.2); f.put({ x: -2, y: 112 }, () => chineseHead(f));
+      const j = joints(f); legs(f, 'china-man', j); f.put({ x: -4, y: 112 }, () => TORSO['china-man'](f)); silkLap(f, j);
+      SLEEVE['china-man'](f, [[7, 100.6, 5], [15, 88, 6.8], [18, 76, 7.4], [11, 69, 7.8], [1, 68, 8.4]]); gold(f, [[-.6, 60], [-3, 68], [-1, 76]], 2.2);
+      SLEEVE['china-man'](f, [[-17, 101.4, 5.2], [-24, 88, 7.2], [-25, 75, 8], [-15, 67.6, 8.4], [-3.4, 68.6, 8.8]]); gold(f, [[-3.6, 59.8], [-1.2, 68.6], [-3.6, 77.4]], 2.2); f.put({ x: -4, y: 112 }, () => chineseHead(f));
     },
   },
   'old-man': {
     base(f) {
-      skirts(f, ULSTER, { low: -4, pattern: s => checks(f, s, { gap: 4.4, op: .5 }) }); shins(f, 'old-man'); f.put({ x: 1, y: 105 }, () => TORSO['old-man'](f)); thighs(f, 'old-man');
-      for (const q of [[[-20, 68], [-26, 52], [-27, 36], [-19, 33], [-12, 44], [-4, 54], [1, 62], [-4, 66]], [[21, 68], [27, 52], [28.6, 36], [21, 33], [14, 44], [7, 54], [1, 62], [8, 66]]]) { const s = f.shape(q, ULSTER); checks(f, s, { gap: 4.4, op: .5 }); } patches(f, [[21.6, 48, 3.4, 4.4, -18, '#8a5a3a']]);
-      knotty(f, [5, 66], [8, -15]); f.shape([[2, 65], [8, 65], [9, 68.6], [5, 70.4], [1.4, 68.6]], '#7a5a34', { sw: .5 });
-      SLEEVE['old-man'](f, [[13, 93.6, 4.8], [20, 81, 6.4], [19, 70, 6.6], [12, 65, 6]]); fist(f, 7.6, 63.6, { turn: 172 }); SLEEVE['old-man'](f, [[-12, 95, 5.4], [-21, 82, 7], [-19, 70, 7], [-8, 66, 6.2]]); fist(f, -2, 66.4, { turn: 4 });
-      patches(f, [[-23, 78, 3.4, 4.2, 10, '#4e5a48']]); f.put({ x: 2, y: 106 }, () => oldHead(f));
+      const j = joints(f), plaid = s => checks(f, s, { gap: 4.4, op: .5 }), [cx, cy] = j.at(0, -.1, .74), foot = j.at(0, -.2, 0); legs(f, 'old-man', j); f.put({ x: -2, y: 106 }, () => TORSO['old-man'](f)); coatLap(f, j, ULSTER, { pattern: plaid });
+      patches(f, [[j.near.knee[0] + 2, j.near.knee[1] - 10, 3.2, 4.2, -8, '#8a5a3a']]); knotty(f, [cx, cy], foot); f.shape([[cx - 4, cy - 1], [cx + 3.4, cy - 1], [cx + 4.4, cy + 2.6], [cx, cy + 4.4], [cx - 4.6, cy + 2.6]], '#7a5a34', { sw: .5 });
+      SLEEVE['old-man'](f, [[10, 94.6, 4.8], [20, 82, 6.2], [23, 71, 6], [cx + 6, cy - 2, 5.4]]); grip(f, cx, cy - 4, { wx: 7, wy: 6, size: .95, thumb: false }); SLEEVE['old-man'](f, [[-15, 96, 5.4], [-23, 81, 7], [-16, 68, 7], [cx - 11, cy - 11, 5.8]]); hand(f, cx - 7, cy - 10.4, { turn: 84, curl: .6, size: .95 });
+      patches(f, [[-23, 78, 3.4, 4.2, 10, '#4e5a48']]); f.put({ x: -1, y: 107 }, () => oldHead(f));
     },
   },
-  watson: {
-    base(f) { shins(f, 'watson'); f.put({ x: -1, y: 111 }, () => TORSO.watson(f)); thighs(f, 'watson'); tails(f); },
-    front(f, { paper }) {
-      if (paper) {
-        SLEEVE.watson(f, [[13, 102, 5.4], [25, 88, 7.4], [34, 74, 6.4]]); SLEEVE.watson(f, [[-16.6, 103, 5.8], [-28, 88, 7.8], [-34, 73, 6.6]]); newspaper(f); f.put({ x: -1, y: 112 }, () => watsonHead(f, { down: true })); return;
-      }
-      SLEEVE.watson(f, [[13, 102, 5.4], [22, 84, 7.2], [23, 68, 7], [19, 52, 6]]); cuff(f, 'watson', 18.4, 50.6, -110); palm(f, 16.4, 45, { turn: -106, skin: RUDDY });
-      SLEEVE.watson(f, [[-16.6, 103, 5.8], [-25, 86, 7.6], [-25, 68, 7.2], [-17.6, 52, 6.2]]); cuff(f, 'watson', -16.6, 50.4, -66); palm(f, -14.4, 44.6, { turn: -70, skin: RUDDY }); f.put({ x: -1, y: 112 }, () => watsonHead(f));
-    },
-  },
+  watson: { base(f) { watsonSeated(f); }, front(f, options) { watsonArms(f, options); } },
 };
 /** The near arm along the arm of the chair, the hand over its end. */
-function nearArm(f, who, x, y) {
-  SLEEVE[who](f, [[x, y, 5.2], [x - 9, y - 15, 6.8], [-30.6, 70, 7], [-34, 61, 6.4]]); cuff(f, who, -34, 62, -104); palm(f, -35, 55, { turn: -98 });
-}
-/** The open Daily Chronicle, held in both hands. */
-function newspaper(f, hands = true) {
-  const PAPER = '#ece3cb', far = f.shape([[1, 100, 1], [38, 104, 1], [39, 52, 1], [1, 46, 1]], PAPER), near = f.shape([[1, 100, 1], [-36, 104, 1], [-37, 52, 1], [1, 46, 1]], '#e2d7bb');
-  // Lines that follow each page, which leans back from the fold.
-  const at = (side, u, v) => side > 0 ? [1 + 37.4 * u, 100 - 54 * v + u * (4 + 2 * v)] : [1 - 37.4 * u, 100 - 54 * v + u * (4 + 2 * v)], rows = (side, u0, u1, v0, v1, step) => { for (let v = v0, i = 0; v < v1; v += step, i++) f.line([at(side, u0, v), at(side, u1 - (i % 5 === 4 ? .08 : 0), v)], { sw: .42, op: .62 }); };
-  f.inside(far, () => {
-    f.raw(`<g transform="translate(${f.back ? 37 : 3.4} -94.6) rotate(${f.back ? 6 : -6})${f.back ? ' scale(-1 1)' : ''}"><text font-size="3.3" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" font-family="Georgia,'Times New Roman',serif" fill="${INK}">DAILY CHRONICLE</text></g>`);
-    f.line([at(1, .05, .13), at(1, .95, .13)], { sw: .5 }).line([at(1, .05, .16), at(1, .95, .16)], { sw: .3 });
-    for (const [a, b] of [[.06, .32], [.37, .63], [.68, .94]]) { f.line([at(1, a, .21), at(1, b, .21)], { sw: 1.3 }); rows(1, a, b, .26, a > .3 && a < .6 ? .52 : .95, .045); } f.shape([at(1, .37, .56), at(1, .63, .56), at(1, .63, .8), at(1, .37, .8)].map(p => [...p, 1]), '#b9ac8d', { sw: .35 }); rows(1, .37, .63, .85, .95, .045);
+function nearArm(f, who, x, y, skin = SKIN) {
+  const elbow = f.at(.34, .44, .72), wrist = f.at(.35, .13, .7), end = f.at(.35, .055, .685); SLEEVE[who](f, [[x, y, 5.2], [(x + elbow[0]) / 2 - 3, (y + elbow[1]) / 2 + 2, 6.8], [elbow[0], elbow[1], 7], [wrist[0], wrist[1], 6]]);
+  hand(f, end[0] - .6, end[1] + 1, { turn: 4, skin, curl: .35, size: .98 }); f.put({ x: wrist[0], y: wrist[1], turn: Math.atan2(end[1] - elbow[1], end[0] - elbow[0]) * 57.3 }, () => {
+    if (who === 'watson') f.shape([[-1, 6.2], [3, 6], [3, -5.8], [-1, -6]], LINEN, { sw: .45 }); else if (who !== 'old-man') f.shape([[-7, 7.4], [2.4, 7], [2.8, -6.4], [-6.6, -7]], who === 'holmes' ? QUILT : GOLD, { sw: .5 });
   });
-  f.inside(near, () => { for (const [a, b] of [[.06, .32], [.37, .63], [.68, .94]]) { f.line([at(-1, a, .08), at(-1, b, .08)], { sw: 1.1 }); rows(-1, a, b, .13, .95, .045); } f.shape([[1, 101], [-5, 101], [-4, 45], [1, 45]], '#1a0f1c', { sw: 0, op: .2 }); });
-  f.line([[1, 100], [1, 46]], { sw: .7 });
-  if (hands) for (const k of [-1, 1]) f.put({ x: k * 37.6 + .8, y: 74, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], RUDDY, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+}
+/** The four corners of an open paper, in the space of who holds it (n towards us, v away from him): two
+ *  pages that bend back from the fold. Gives a point of a page: which side, how far from the fold, how far down. */
+const PAGES = at => { const pair = (n, v) => [at(n, v, 1.05), at(n, v, .57)], fold = pair(0, 0), sides = { '-1': pair(.34, .15), 1: pair(-.34, .15) };
+  return (side, u, v) => [0, 1].map(i => { const a = fold[0][i] + (fold[1][i] - fold[0][i]) * v, b = sides[side][0][i] + (sides[side][1][i] - sides[side][0][i]) * v; return a + (b - a) * u; }); };
+const HELD = { fold: [[14, 103], [14, 51]], near: [[-27, 102], [-27, 48]], far: [[42, 108], [42, 61]] };
+const FLAT = PAGES((n, v, z) => (n ? n > 0 ? HELD.near : HELD.far : HELD.fold)[z > .8 ? 0 : 1]);
+/** The open Daily Chronicle, in both hands. From outside the front page is always the one on our right. */
+function newspaper(f, { pages: at = FLAT, skin = RUDDY, size = 1 } = {}) {
+  const front = f.back ? -1 : 1, rows = (side, u0, u1, v0, v1, step) => { for (let v = v0, i = 0; v < v1; v += step, i++) f.line([at(side, u0, v), at(side, u1 - (i % 5 === 4 ? .08 : 0), v)], { sw: .42, op: .62 }); };
+  const page = side => f.shape([at(side, 0, 0), at(side, 1, 0), at(side, 1, 1), at(side, 0, 1)].map(p => [...p, 1]), side > 0 ? '#ddd2b4' : '#ece3cb'), columns = [[.06, .32], [.37, .63], [.68, .94]];
+  f.inside(page(-front), () => { for (const [a, b] of columns) { f.line([at(-front, a, .06), at(-front, b, .06)], { sw: 1.1 }); rows(-front, a, b, .11, .96, .045); } });
+  f.inside(page(front), () => {
+    // The title lies on the page: along its upper edge, and as foreshortened as it is.
+    const o = at(front, .06, .105), e = at(front, .94, .105), d = at(front, .06, .205), m = [(e[0] - o[0]) / 100, -(e[1] - o[1]) / 100, (d[0] - o[0]) / 14, -(d[1] - o[1]) / 14, o[0], -o[1]].map(v => v.toFixed(4)).join(' ');
+    f.raw(`<text transform="matrix(${m})" font-size="9.6" font-weight="700" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Georgia,'Times New Roman',serif" fill="${INK}">DAILY CHRONICLE</text>`);
+    for (const [v, sw] of [[.13, .5], [.155, .3]]) f.line([at(front, .05, v), at(front, .95, v)], { sw });
+    for (const [a, b] of columns) { f.line([at(front, a, .2), at(front, b, .2)], { sw: 1.2 }); rows(front, a, b, .25, a > .3 && a < .6 ? .5 : .96, .045); } f.shape([[.37, .55], [.63, .55], [.63, .8], [.37, .8]].map(([u, v]) => [...at(front, u, v), 1]), '#b9ac8d', { sw: .35 }); rows(front, .37, .63, .85, .96, .045);
+  });
+  f.line([at(1, 0, 0), at(1, 0, 1)], { sw: .7 });
+  for (const k of [-1, 1]) { const [x, y] = at(k, 1, k < 0 ? .52 : .5); f.put({ x: x - k * .4, y, flip: k > 0, size }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], skin, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); }); }
 }
 
 /** With a friend on the knees: pressed against the back, looking over a shoulder. */
 const UNDER = who => ({
   base(f) {
-    if (who === 'china-man') { slipper(f, 24, -8, BLACK); slipper(f, -21, -9, BLACK); tube(f, [[23, 30, 9], [24, -4, 8.4]], '#2d3140'); tube(f, [[-21, 30, 9.4], [-21.4, -5, 8.8]], '#2d3140'); }
-    else { skirts(f, who === 'holmes' ? GOWN : ULSTER, { wide: 5, low: -3, pattern: who === 'holmes' ? undefined : s => checks(f, s, { gap: 4.4, op: .5 }) }); shins(f, who, { wide: 9 }); }
-    f.put({ x: -13, y: 113 }, () => TORSO[who](f)); if (who === 'china-man') silkLap(f, 7); else thighs(f, who, { wide: 9 }); SLEEVE[who](f, [[0, 101, 5], [14, 90, 6.4], [27, 76, 6.6], [34, 66, 6.2]]); cuff(f, who, 34, 67, -56); palm(f, 37, 61.4, { turn: -62 });
+    const j = joints(f, { wide: .09 }), wrist = j.at(-.335, .14, .7); legs(f, who, j); f.put({ x: -13, y: 113 }, () => TORSO[who](f));
+    if (who === 'china-man') silkLap(f, j); else coatLap(f, j, who === 'holmes' ? GOWN : ULSTER, { low: .13, pattern: who === 'holmes' ? undefined : s => checks(f, s, { gap: 4.4, op: .5 }) });
+    SLEEVE[who](f, [[0, 101, 5], [14, 90, 6.4], [wrist[0] - 9, wrist[1] + 8, 6.4], [wrist[0] - 2, wrist[1] + 1.6, 6]]); hand(f, wrist[0], wrist[1], { turn: 40, flip: true, curl: .4, size: .92 });
     f.put({ x: -20, y: 121, turn: 5 }, () => HEAD[who](f, { brow: 1.5, gaze: .35 }));
   },
   front(f) { nearArm(f, who, -25, 101); },
 });
 /** Watson on somebody's knees: higher, nearer, his feet off the floor. */
-const ON_LAP = {
-  base(f) {
-    f.put({ x: 9, y: 15, size: 1.04 }, () => {
-      for (const [x, y, t] of [[15, 3, -20], [-12, 1, -16]]) shoe(f, x, y, { fill: '#3a2218', turn: t, size: 1.06 });
-      for (const [x, w, y] of [[15, 9, 2], [-13, 9.4, 0]]) { const s = tube(f, [[x, 40, w + .6], [x, 24, w], [x + .4, y, w - .8]], TWEED); f.inside(s, () => f.shape([[x - 13, 42], [x + 13, 42], [x + 12, 24], [x, 19], [x - 12, 24]], '#1a0f1c', { sw: 0, op: .26 })); }
-      f.put({ x: -1, y: 111 }, () => TORSO.watson(f)); thighs(f, 'watson'); tails(f);
-    });
-  },
-  front(f, options) { f.put({ x: 9, y: 15, size: 1.04 }, () => SEATED.watson.front(f, options)); },
-};
+const LAP = { ahead: .17, up: .14 };
+const ON_LAP = { base(f) { watsonSeated(f, LAP); }, front(f, options) { watsonArms(f, options, LAP); } };
 export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man': UNDER('china-man'), 'old-man': UNDER('old-man') }, lap: ON_LAP };
 
 
-export const STANDING = { holmes: { home: holmesHome, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding } };
+export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding } };
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
@@ -397,7 +475,7 @@ export const RIDING = {
     f.put({ y: -148.5 }, () => overcoat(f)); const arm = l => tube(f, l, NAVY, { tone: .34, sleeve: true });
     if (!paper) { arm([[13.4, -9, 5.6], [22, -24, 8], [24.6, -42, 7.8], [22, -60, 7.4]]); arm([[-16, -8, 6.2], [-24.6, -23, 8.2], [-27, -42, 8], [-24, -60, 7.6]]); f.put({ y: .4 }, () => watsonHead(f, { hat: true })); return; }
     arm([[13.4, -9, 5.6], [23, -23, 8], [25, -33, 7.4], [22, -40, 6.4]]); arm([[-16, -8, 6.2], [-26, -22, 8.2], [-27, -33, 7.6], [-22, -40, 6.6]]);
-    f.put({ x: -1, y: -73, size: .62 }, () => newspaper(f, false)); for (const k of [-1, 1]) f.put({ x: k * 22.6, y: -29, flip: k > 0 }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], '#6d4a30', { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+    f.put({ x: -4, y: -75, size: .64 }, () => newspaper(f, { skin: '#6d4a30', size: 1.5 }));
     f.put({ y: .4 }, () => watsonHead(f, { hat: true, down: true }));
   },
   lestrade(f) {
@@ -447,7 +525,7 @@ export const PASSENGER = {
     sideLegs(f, TWEED, '#3a2218'); waist(f, 52, () => f.put({ x: -2, y: -36.5 }, () => overcoat(f))); sideSkirt(f, NAVY, { low: 18, back: -29 }); const arm = l => tube(f, l, NAVY, { tone: .34, sleeve: true }), GLOVE = '#6d4a30';
     if (!paper) { arm([[11.4, 103, 5.6], [22, 87, 7.8], [25, 73, 7.2], [27, 64, 6.2]]); fist(f, 29.4, 58.6, { turn: -40, skin: GLOVE }); arm([[-18, 104, 6.2], [-27, 88, 8.2], [-24, 73, 8], [-10, 63, 7], [4, 60, 6.2]]); fist(f, 9.6, 59.4, { turn: -8, skin: GLOVE }); f.put({ x: -2, y: 112.4 }, () => watsonHead(f, { hat: true })); return; }
     arm([[11.4, 103, 5.6], [23, 89, 7.8], [29, 80, 7], [32, 76, 6.2]]); arm([[-18, 104, 6.2], [-28, 89, 8.2], [-28, 78, 7.6], [-20, 73, 6.6]]);
-    f.put({ x: 6, y: 33, size: .7 }, () => newspaper(f, false)); for (const [x, flip] of [[-20.4, false], [32.6, true]]) f.put({ x, y: 84, flip }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], GLOVE, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); });
+    f.put({ x: 2, y: 33, size: .72 }, () => newspaper(f, { skin: GLOVE, size: 1.35 }));
     f.put({ x: -2, y: 112.4 }, () => watsonHead(f, { hat: true, down: true }));
   },
   lestrade(f) {

@@ -49,7 +49,7 @@ export function landing(light) {
   const f = s.floor(.006); f.rect(.85, S, 1.0, N - S - .5, { fill: '#22365e', stroke: INK }).rect(.91, S, .88, N - S - .56, { fill: '#c79a4a' }).rect(.94, S, .82, N - S - .59, { fill: '#8c2a2a', stroke: INK, sw: .7 }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z'), trace('M.5 .3 L.65 .5 L.5 .7 L.35 .5 Z')], { size: .23, fill: 'none', stroke: '#c79a4a', sw: 1.2, half: false }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z')], { size: .23, half: false, stroke: '#c79a4a', sw: 1.3 }).hatch(box2(.85, S, 1, N - S - .5), { angle: 0, gap: .05, op: .22 });
   if (!night) coloured(s, wx, ww, wz, wh, glass);
   stairwell(s, r);
-  standing(s, 'home', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true] });
+  standing(s, 'indoors', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true] });
 
   if (night) {
     s.light('#39406e', () => { s.pool(lamp, 720, 560, '#ffd58a', 1); s.pool([lamp[0], lamp[1] + 120], 1300, 760, '#c98f5a', .55); s.pool(north.screen(wx + ww / 2, wz + .8), 330, 330, '#7f97e0', .5); });
