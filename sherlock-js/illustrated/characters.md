@@ -119,6 +119,8 @@ e per entrambe le poltrone.
 - **Collo** più stretto della mandibola, con la nuca incavata sotto i capelli.
 - **Mani** con quattro dita e il pollice dalla parte giusta: verso il corpo se il braccio
   pende, in alto se la mano stringe qualcosa.
+- **In piedi il giornale è piegato sotto il braccio**: il braccio lo tiene contro il fianco,
+  l’avambraccio viene avanti e la mano ne regge il bordo, con la testata in vista.
 - **Il giornale** ha due pagine che si piegano dalla costola. La prima pagina, vista da fuori,
   è sempre quella alla nostra destra; la testata segue il bordo superiore.
 - Chi siede è disegnato **fra lo schienale e il bracciolo vicino**, che gli passa
