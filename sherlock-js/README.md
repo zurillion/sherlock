@@ -75,6 +75,10 @@ massima velocità: ore di gioco in una frazione di secondo, con gli stessi event
 e gli stessi messaggi. È un’aggiunta di questa versione: la parola viene tolta
 prima di arrivare al gioco, e nel programma originale non esiste.
 
+Con l’opzione «Tab completa le parole», fra quelle in alto, il tasto Tab finisce la
+parola che si sta scrivendo con il dizionario del gioco: vedi
+[La finestra dei comandi](FINESTRA-COMANDI.md).
+
 `OPEN DOOR` chiede quale porta: si risponde con `YOUR` oppure `ALL`. Un percorso
 completo fino alla vittoria è in [PERCORSO-VITTORIA.md](PERCORSO-VITTORIA.md):
 **rivela la soluzione**.

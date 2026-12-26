@@ -3,6 +3,7 @@
 import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
 import { isQuestion } from '../src/command-window.mjs';
+import { commandWords, completeField } from '../src/completion.mjs';
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { speaker } from './area/live.mjs';
@@ -11,7 +12,7 @@ const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1'
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
 const voice = speaker(); // For the model of Leatherhead, in a window of its own.
-let session, draw, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false;
+let session, draw, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [];
 
 // --- Text ----------------------------------------------------------------
 function print(kind, text, keep = true) {
@@ -99,14 +100,18 @@ $('form').onsubmit = event => {
   run(command);
 };
 $('command').onkeydown = event => {
+  if ($('tab').checked && !$('command').readOnly) completeField(event, words, { first: ['turbo'] });
   if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return; event.preventDefault();
   at = Math.max(0, Math.min(history.length, at + (event.key === 'ArrowUp' ? -1 : 1))); $('command').value = history[at] ?? '';
 };
 addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repeat && waiting) { event.preventDefault(); interrupt = true; } }, true);
+// The same choice as in the general page.
+const TAB = 'sherlock-tab-completion'; try { $('tab').checked = localStorage.getItem(TAB) === 'true'; } catch { /* No storage. */ }
+$('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').checked)); } catch { /* It just will not be remembered. */ } focus(); };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
-  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes);
+  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes); words = commandWords(data.dictionary);
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');

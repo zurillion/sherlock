@@ -5,6 +5,7 @@ import {ClientSession,engineStatus,gameStatus} from './session.mjs';
 import {splitTurbo} from './turbo.mjs';
 import {installSplitter} from './split.mjs';
 import {typedLine,enteredLine,isQuestion} from './command-window.mjs';
+import {commandWords,completion,completeField,isCompletionKey} from './completion.mjs';
 import {rememberTab,recallTab,TAB_SESSION_KEY,capturePresentation,lastResponse} from './tab-session.mjs';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)throw Error('Dati del gioco non disponibili');return response.json();});
@@ -292,6 +293,17 @@ $('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='Arrow
 $('command').addEventListener('input',e=>{
  if(e.isComposing)return;const field=$('command'),options={question:Boolean(question)},line=typedLine(field.value,options);if(line===field.value)return;
  const caret=typedLine(field.value.slice(0,field.selectionStart),options).length;field.value=line;field.setSelectionRange(caret,caret);
+});
+// Tab finishes a word, if the option is on. TURBO is a word of this page, and
+// only the JavaScript engine takes it.
+const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};
+$('tab-completion').checked=preference('sherlock-tab-completion','false')==='true';
+$('tab-completion').onchange=()=>{savePreference('sherlock-tab-completion',$('tab-completion').checked);focusCommand();};
+$('command').addEventListener('keydown',e=>{if($('tab-completion').checked)completeField(e,WORDS,tabWords);});
+// The virtual screen has its own line editor: the letters go through its keys.
+$('spectrum-input').addEventListener('keydown',e=>{
+ if(!$('tab-completion').checked||!isCompletionKey(e)||spectrum.busy||spectrum.waiting)return;
+ const rest=completion(spectrum.editor.text,WORDS,tabWords);if(rest===null)return;e.preventDefault();spectrum.type(rest);
 });
 for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>command(b.dataset.command);
 $('reset').onclick=async()=>{

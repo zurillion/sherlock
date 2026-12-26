@@ -30,6 +30,8 @@ La finestra resta collegata anche quando la pagina del gioco viene ricaricata.
 treni; non cambia nessuna regola e niente esce dal browser. Il motore JavaScript senza immagini e
 l’originale Z80 non sono collegati.
 
+- **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
+  [La finestra dei comandi](../FINESTRA-COMANDI.md).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;

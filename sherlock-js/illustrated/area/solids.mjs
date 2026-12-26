@@ -204,7 +204,7 @@ FURNITURE.urnW = FURNITURE.urnE = FURNITURE.urn;
 /** Flowers and rushes: each a few leaves and a spot of colour. */
 const BLOOM = {
   rose(b, x, y, z, t) { b.box([x - .02, y - .02, z], [x + .02, y + .02, z + 1.1], '#6b5340', plain); ball(b, x, y, z + 1.25, .3, .26, GREEN, 6); for (let i = 0; i < 4; i++) b.box([x + Math.cos(i * 1.57 + t * 6) * .24 - .05, y + Math.sin(i * 1.57 + t * 6) * .24 - .05, z + 1.22 + .05 * i], [x + Math.cos(i * 1.57 + t * 6) * .24 + .05, y + Math.sin(i * 1.57 + t * 6) * .24 + .05, z + 1.32 + .05 * i], t < .6 ? PINK : '#efe2c8', plain); },
-  hollyhock(b, x, y, z, t) { ball(b, x, y, z + .2, .34, .24, GREEN, 6); b.box([x - .05, y - .05, z + .3], [x + .05, y + .05, z + 1.6], t < .5 ? '#b0486a' : '#efe2c8', plain); }, lavender(b, x, y, z) { ball(b, x, y, z + .18, .32, .22, '#8fa08a', 6); b.box([x - .2, y - .2, z + .36], [x + .2, y + .2, z + .5], '#7a6aa8', plain); },
+  hollyhock(b, x, y, z, t) { ball(b, x, y, z + .14, .24, .16, GREEN, 6); b.box([x - .04, y - .04, z + .2], [x + .04, y + .04, z + .95], t < .5 ? '#b0486a' : '#c65a72', plain); }, lavender(b, x, y, z) { ball(b, x, y, z + .18, .32, .22, '#8fa08a', 6); b.box([x - .2, y - .2, z + .36], [x + .2, y + .2, z + .5], '#7a6aa8', plain); },
   border(b, x, y, z, t) { ball(b, x, y, z + .16, .3, .2, GREEN, 6); b.box([x - .16, y - .16, z + .32], [x + .16, y + .16, z + .44], ['#c8542f', '#e0a838', '#7a6ab0'][Math.floor(t * 3)], plain); },
   rush(b, x, y, z, t) { for (let i = 0; i < 4; i++) { const a = i * 1.6 + t * 6, u = x + Math.cos(a) * .16, v = y + Math.sin(a) * .16, h = .8 + .5 * ((t * 7 + i * .37) % 1); b.face([[u - .04, v, z - .1], [u + .04, v, z - .1], [u + Math.cos(a) * .12, v + Math.sin(a) * .12, z + h]], i % 2 ? '#6b7f3a' : '#54692f'); } },
 };

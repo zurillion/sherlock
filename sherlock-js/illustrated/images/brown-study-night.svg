@@ -8,14 +8,14 @@
 <linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#807b90"/><stop offset="0.1" stop-color="#9e8880"/><stop offset="0.45" stop-color="#9c7762"/><stop offset="1" stop-color="#95725e"/></linearGradient>
 <linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#888996"/><stop offset="0.1" stop-color="#aca08a"/><stop offset="0.45" stop-color="#b3976c"/><stop offset="1" stop-color="#aa9167"/></linearGradient>
 <linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#7c768d"/><stop offset="0.1" stop-color="#977f7a"/><stop offset="0.45" stop-color="#957262"/><stop offset="1" stop-color="#8f6c5e"/></linearGradient>
-<clipPath id="c10"><path d="M689.9 328.4L707.9 328.4L706.9 434.4L690.9 434.4Z"/></clipPath>
-<clipPath id="c11"><path d="M674.8 314.3L708.8 314.3L707.8 443.9L675.8 443.9Z"/></clipPath>
-<clipPath id="c12"><path d="M595.8 266.2L669.8 266.2L668.8 448.4L596.8 449Z"/></clipPath>
-<clipPath id="c13"><path d="M545.8 307.4L707.8 307.4L706.8 503L546.8 504.6Z"/></clipPath>
-<clipPath id="c14"><path d="M638.4 422.6L712.4 422.6L711.4 539.7L639.4 540.4Z"/></clipPath>
-<clipPath id="c15"><path d="M548.2 419.3L582.2 419.3L581.2 549.8L549.2 550.1Z"/></clipPath>
+<clipPath id="c10"><path d="M682.9 328.4L708.9 328.4L707.9 434.4L683.9 434.4Z"/></clipPath>
+<clipPath id="c11"><path d="M667 314.3L709 314.3L708 443.9L668 443.9Z"/></clipPath>
+<clipPath id="c12"><path d="M587.6 266.2L677.6 266.2L676.6 448.4L588.6 449.1Z"/></clipPath>
+<clipPath id="c13"><path d="M535 307.4L713 307.4L712 502.9L536 504.7Z"/></clipPath>
+<clipPath id="c14"><path d="M624.5 422.6L706.5 422.6L705.5 539.7L625.5 540.6Z"/></clipPath>
+<clipPath id="c15"><path d="M535 419.3L601 419.3L600 549.6L536 550.2Z"/></clipPath>
 <linearGradient id="g16" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#625a4f"/><stop offset="0.3" stop-color="#c9bea7"/><stop offset="0.62" stop-color="#b7ac95"/><stop offset="1" stop-color="#595247"/></linearGradient>
-<clipPath id="c17"><path d="M625.9 414L659.9 414L658.9 540.2L626.9 540.5Z"/></clipPath>
+<clipPath id="c17"><path d="M611.8 414L669.8 414L668.8 540.1L612.8 540.7Z"/></clipPath>
 <linearGradient id="g18" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#615a4f"/><stop offset="0.3" stop-color="#c8bea7"/><stop offset="0.62" stop-color="#b6ac95"/><stop offset="1" stop-color="#585247"/></linearGradient>
 <clipPath id="c19"><path d="M535 -32980L713 -32980L712 4888L536 4888Z"/></clipPath>
 <clipPath id="c20"><path d="M1480 679.9L1745.4 748.2L1745.4 253.9L1480 282.5Z"/></clipPath>
@@ -30,7 +30,7 @@
 <linearGradient id="g29" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#807b90"/><stop offset="0.1" stop-color="#9e8880"/><stop offset="0.45" stop-color="#9c7762"/><stop offset="1" stop-color="#95725e"/></linearGradient>
 <linearGradient id="g30" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#888996"/><stop offset="0.1" stop-color="#aca08a"/><stop offset="0.45" stop-color="#b3976c"/><stop offset="1" stop-color="#aa9167"/></linearGradient>
 <linearGradient id="g31" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="720"><stop offset="0" stop-color="#7c768d"/><stop offset="0.1" stop-color="#977f7a"/><stop offset="0.45" stop-color="#957262"/><stop offset="1" stop-color="#8f6c5e"/></linearGradient>
-<clipPath id="c32"><path d="M855 326.7L873 326.7L872 437.9L856 437.9Z"/></clipPath>
+<clipPath id="c32"><path d="M855 326.7L881 326.7L880 437.9L856 437.9Z"/></clipPath>
 <clipPath id="c33"><path d="M855 256.2L913 256.2L912 482.8L856 482.8Z"/></clipPath>
 <clipPath id="c34"><path d="M855 -32980L913 -32980L912 4888L856 4888Z"/></clipPath>
 <clipPath id="c35"><path d="M-1030.8 2067.4L19.6 836.4L19.6 -174.8L-1030.8 -1796Z"/></clipPath>

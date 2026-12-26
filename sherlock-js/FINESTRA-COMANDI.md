@@ -36,6 +36,28 @@ riga. Lì restano comodità moderne: ↑ e ↓ scorrono la cronologia, `@` vuole
 Invio, Invio a vuoto vale solo per rispondere a una domanda. Le virgolette
 tipografiche inserite da macOS e iOS diventano virgolette semplici.
 
+### Tab completa le parole
+
+È un’opzione, spenta finché non la si sceglie: «Tab completa le parole», fra le
+opzioni in alto, e «Tab completa» nella pagina illustrata a schermo intero. Le
+pagine ricordano la stessa scelta. Il codice è in `src/completion.mjs`; il motore riceve
+una riga di testo come sempre e non sa che è stata completata.
+
+- Le parole sono quelle del **dizionario del gioco** che il parser capisce, 381. Quelle
+  che il gioco usa solo per rispondere (HOLMES, EVIDENCE) non vengono proposte,
+  perché darebbero `I DO NOT KNOW THE WORD`.
+- Tab aggiunge le lettere **certe**: `EXAM` → `EXAMINE`, `LES` → `LESTRADE`. Se
+  le parole possibili sono più di una si ferma dove si dividono: `SOU` → `SOUTH`,
+  che può ancora diventare SOUTHEAST; `WATS` → `WATSON`, anche se esiste WATSONS. Se
+  non c’è una lettera certa non scrive niente.
+- `TURBO` vale solo a inizio riga e solo nel motore JavaScript.
+- Con la riga vuota, e con Maiuscole+Tab, il tasto passa al comando successivo della pagina.
+
+Vale nella vista normale, nella Compatibilità ZX Spectrum e nelle pagine illustrate, con
+il motore JavaScript e con l’originale nel ponte. Non c’è nello Spectrum fedele,
+dove ogni tasto va al programma del 1984. È una comodità nostra, l’originale non l’aveva.
+Le prove sono in `test/completion.test.mjs`.
+
 I messaggi dei due motori portano `lower_text`, i caratteri inviati al
 canale basso. Una domanda è un messaggio senza CR finale. La trascrizione
 scaricata riporta i comandi completati.

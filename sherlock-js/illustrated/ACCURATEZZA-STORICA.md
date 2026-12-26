@@ -269,6 +269,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Capanno rustico, arco di rose, meridiana, carriola, alveari di paglia | Cose comuni nei giardini del tempo, senza un esemplare preciso | Ricostruito |
 | Nessun lampione nei vicoli e in giardino | Il gioco li dice bui; il gas era in strada | Documentato dal gioco |
 | Cancellata di ferro con pilastri e palle di pietra | La cancellata è dell’originale, le palle sono nostre | Ricostruito |
+| Malvarose alte un metro nel giardino dei Jones | Dal vero arrivano spesso a due metri: le abbiamo tenute basse perché si capisca che cosa sono e non coprano il resto | Scelta nostra |
 | Fiori di fine estate, luna, posizione di ogni pianta | — | **Inventato** |
 
 ## 7. Dove il gioco vince sulla storia
@@ -298,6 +299,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 26 dicembre 2026 | Malvarose dei Jones ridisegnate, più basse e con fiori piccoli |
 | 26 dicembre 2026 | Disegnati i 23 luoghi all’aperto di Leatherhead: vicoli, cancelli, giardino, ruscello. Aggiunte le fonti su panchina, aiuole, cortile, tegole e che cosa è scelta nostra |
 | 26 dicembre 2026 | Disegnate le 25 stanze delle case Brown, Basil e Jones: aggiunto che cosa è documentato e che cosa è scelta nostra |
 | 26 dicembre 2026 | Prima stesura: raccoglie la ricerca di Baker Street, cab, King’s Cross, treni, Leatherhead e personaggi. Aggiunta la ricerca per le tre case e il giardino, non ancora disegnati |

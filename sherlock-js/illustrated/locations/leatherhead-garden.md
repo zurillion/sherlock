@@ -118,7 +118,7 @@ lontane casa Brown e la casa di Basil.
 
 ### 92, il cancello
 Come l’originale: il **timpano a graticcio** con il camino rosso, la casa di traverso, il dosso erboso che le copre
-il piede. Un muretto e un cancelletto di legno; malvarose e lavanda lungo il sentiero, due meli.
+il piede. Un muretto e un cancelletto di legno; malvarose basse, di un metro, e lavanda lungo il sentiero, due meli.
 
 ### 93, la porta
 Graticcio nero, riempimento di mattoni e di intonaco, finestre a piombo, la porta (19) con una pietra per gradino.
