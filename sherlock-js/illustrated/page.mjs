@@ -64,12 +64,15 @@ function follow() {
   }).observe(log, { childList: true, subtree: true });
   new MutationObserver(() => { if (!command.disabled) from = null; more(); }).observe(command, { attributes: true, attributeFilter: ['disabled'] });
   text.addEventListener('scroll', more); new ResizeObserver(more).observe(text);
-  // The text takes what the window has left under the picture, prompt included.
+  // The text takes what the window has left under the picture, prompt included,
+  // and goes on for another 30% below the window's edge.
   const fit = () => {
-    const end = atEnd(); text.style.height = `${Math.max(200, Math.min(620, innerHeight - text.getBoundingClientRect().top - scrollY - 14))}px`;
+    const end = atEnd(); text.style.height = `${Math.round(1.3 * Math.max(200, Math.min(620, innerHeight - text.getBoundingClientRect().top - scrollY - 14)))}px`;
     if (end) text.scrollTop = text.scrollHeight; more();
   };
   const above = new ResizeObserver(fit); for (const e of document.querySelectorAll('.session-tools, #picture, #game-status')) above.observe(e); addEventListener('resize', fit);
+  // So a command brings its lower edge, with More and the prompt, into the window.
+  command.addEventListener('keydown', e => { const below = text.getBoundingClientRect().bottom + 14 - innerHeight; if (e.key === 'Enter' && below > 0) scrollBy({ top: below }); });
   button.onclick = () => { page(); command.focus({ preventScroll: true }); };
   // Enter on an empty line turns the page.
   $('command-form').addEventListener('submit', () => { if (!command.value.trim() && !atEnd()) page(); });
