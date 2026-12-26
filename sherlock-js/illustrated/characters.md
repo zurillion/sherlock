@@ -43,7 +43,7 @@ Blaze*.
   la stessa cravatta cremisi; una mano sul risvolto. Si cambia in camera, prima di uscire.
 - **In strada**: mantello inverness di tweed bruno chiaro con mantellina, e
   sciarpa cremisi, il colore della mantella nella pubblicità; berretto da cacciatore con
-  i paraorecchi legati in cima; guanti e bastone.
+  i paraorecchi legati in cima; guanti e bastone. Il braccio lontano pende da sotto la mantellina.
 - **Il bastone**: il palmo sta sul pomo e le dita ci scendono sopra, con il braccio un po’ staccato dal
   corpo; in treno le due mani sono una sull’altra. Una volta su cinque lo impugna sotto il pomo, come
   un’arma. Vale anche per Basil. Lo decide la pagina quando si arriva in un luogo: il gioco non lo sa.
