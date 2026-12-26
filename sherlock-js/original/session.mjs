@@ -3,7 +3,7 @@
 // (rooms, exits, entities, pictures) come from the extracted data bundle; every
 // dynamic fact is read from the emulated memory.
 import { OriginalGame } from './bridge.mjs';
-import { CommandHistory } from '../src/command-history.mjs';
+import { CommandHistory, IDLE_MINUTES } from '../src/command-history.mjs';
 
 export const ORIGINAL_TAB_KEY = 'sherlock-original-tab-v1';
 const BADGES = { 0: 'SH', 1: 'SH', 100: 'SH', 2: 'IL', 3: 'W', 4: 'CS', 5: 'DS', 6: 'BP', 7: 'PF', 8: 'G', 9: 'CK', 10: 'M', 11: 'P1', 12: 'P2', 13: 'TF', 31: 'C1', 34: 'C2', 94: 'MB', 95: 'MJ', 104: 'GA' };
@@ -120,7 +120,7 @@ export class OriginalSession {
       const idle = body.idle === true, text = idle ? '' : body.command, line = text.trim().toUpperCase().replace(/\.$/, '');
       if (line === 'LOAD' && !g.m[0xA01B]) { this.analysis = { input: text, normalised: text, outcome: 'ok', units: [], actions: [], controls: ['load'] }; return { running: false, state: this.state(), messages: [] }; }
       this.state(); this.openingPending = false;
-      this.job = { id: String(++this.serial), text, run: g.run(idle ? null : text), entry: this.history.begin(idle ? 'idle' : 'command', text, this.view) };
+      this.job = { id: String(++this.serial), text, run: idle ? g.run(null, { minutes: body.minutes === undefined ? IDLE_MINUTES : body.minutes }) : g.run(text), entry: this.history.begin(idle ? 'idle' : 'command', text, this.view) };
       let reply = this.advance(false);
       if (operation === 'command') { const messages = [...reply.messages]; while (reply.running) { reply = this.advance(false); messages.push(...reply.messages); } return { ...reply, messages }; }
       return reply;

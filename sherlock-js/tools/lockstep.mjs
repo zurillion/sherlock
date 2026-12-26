@@ -9,7 +9,7 @@ import { OriginalGame, BridgeLimit } from '../original/bridge.mjs';
 import { ClientSession } from '../src/session.mjs';
 import { RecordLists } from '../src/record-arena.mjs';
 import { encodeMoney } from '../src/cab-economy.mjs';
-import { IDLE_LINE } from '../src/command-history.mjs';
+import { IDLE_LINE, IDLE_MINUTES } from '../src/command-history.mjs';
 import { substituteDraw, substituteStream } from '../src/random.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -61,6 +61,7 @@ const plain = (messages, unprinted = false) => {
 // games: texts whose first element was read, actions reaching C4D1 by the player or others.
 export class Lockstep {
   constructor(seed = 0) {
+    this.idleMinutes = IDLE_MINUTES; // null: the original's own five.
     this.seed = seed; this.stream = { seed, stream: substituteStream(seed) }; this.drawn = []; this.commands = [];
     // Where the original writes over its own memory the two engines part for a
     // known reason: the pair stops there and says so in `declared`.
@@ -133,8 +134,9 @@ export class Lockstep {
   }
   playOnce(command) {
     this.commands.push(command); const trace = [], game = this.rebuilt; game.runtimeRandom.observer = e => trace.push(e);
-    const original = this.original.command(command);
-    let out; try { out = this.session.request('command', command === null ? { idle: true } : { command }); } catch (error) { return { crash: String(error.stack).split('\n').slice(0, 3).join(' ') }; }
+    const idle = { idle: true, minutes: this.idleMinutes };
+    const original = this.original.command(command, command === null ? idle : undefined);
+    let out; try { out = this.session.request('command', command === null ? idle : { command }); } catch (error) { return { crash: String(error.stack).split('\n').slice(0, 3).join(' ') }; }
     const messages = [...out.messages]; while (out.running) { out = this.session.request('continue-command', { job: out.job }); messages.push(...out.messages); }
     this.analysis = this.rebuilt.analysis; this.last = { original: original.messages, rebuilt: messages }; this.trace = trace;
     if (this.analysis?.outcome === 'not_translated' && /scrive sopra le proprie variabili/.test(this.analysis.notice ?? '')) this.declared = 'variables overwritten';

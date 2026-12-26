@@ -4,6 +4,7 @@ import {UnsupportedFeature} from './world.mjs';
 import {RandomInputsUnavailable} from './random.mjs';
 import {presentationPackets} from './spectrum.mjs';
 import {seal,verify} from './save.mjs';
+import {IDLE_MINUTES} from './command-history.mjs';
 import {splitTurbo,TURBO_SLICE} from './turbo.mjs';
 
 function packets(text,{leading=false,formatted=false}={}){
@@ -77,9 +78,10 @@ export class ClientSession {
   if(operation==='command'||operation==='start-command'){
    if(this.job)throw Error('Un comando è già in corso.');
    // idle: a turn given up without a line, as when nobody types (Game.idle).
+   // It lasts IDLE_MINUTES, or `minutes`; null is the original's own duration.
    const idle=body.idle===true,{turbo,command}=idle?{turbo:false}:splitTurbo(body.command);
    const liveWait=!idle&&operation==='start-command'&&this.game.canStreamWait(command);
-   const out=idle?this.game.idle():this.game.submit(command,{streamWait:liveWait});
+   const out=idle?this.game.idle(body.minutes===undefined?IDLE_MINUTES:body.minutes):this.game.submit(command,{streamWait:liveWait});
    if(this.game.pendingWait){this.job={id:String(++this.serial),liveWait:true,turbo,sent:0,buffer:{word:''},first:true,canInterrupt:true};return this.continueWait(false);}
    const messages=this.messages(out.messages);
    if(!idle&&this.game.analysis?.outcome!=='lexical_error'&&messages.length){const first=messages.find(m=>m.kind!=='system');if(first)first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];}

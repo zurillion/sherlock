@@ -1,5 +1,6 @@
 // A turn given up without a line (Shift+Enter): what the original does by itself
-// after 3000 readings of the keyboard without a key, at A536 and 9948.
+// after 3000 readings of the keyboard without a key, at A536 and 9948. The page
+// makes it last one minute; the original's own five are checked as well.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -24,10 +25,10 @@ const CASES = {
   'while following somebody': ['SAY TO ME "FOLLOW WATSON AND LOOK"', I, I, 'LOOK'],
   'in the street and in a cab': ['OPEN YOUR DOOR', 'W', 'D', 'OPEN DOOR', 'S', 'HAIL CAB', I, 'CLIMB INTO CAB', I, 'SAY TO CABBIE "GO TO KINGS CROSS ROAD"', I, I, I, I, I, I, 'LOOK'],
   'with a word left waiting': ['OPEN BOOKCASE', I, 'CAREFULLY EXAMINE BOOKCASE', I, 'HELLO', I, 'HELLO', 'LOOK'],
-  'for five hours': Array(60).fill(I),
+  'sixty times': Array(60).fill(I),
 };
 for (const [name, commands] of Object.entries(CASES)) test(`Side by side, a turn given up ${name}`, () => {
-  for (const seed of [1, 137]) { const pair = new Lockstep(seed); assert.equal(pair.opening, null); for (const command of commands) assert.deepEqual([command, pair.play(command)], [command, null]); }
+  for (const [seed, minutes] of [[1, 1], [137, 1], [1, null], [137, null]]) { const pair = new Lockstep(seed); pair.idleMinutes = minutes; assert.equal(pair.opening, null); for (const command of commands) assert.deepEqual([command, pair.play(command)], [command, null]); }
 });
 
 test('One reading without a key leaves the memory as three thousand do', () => {
@@ -49,7 +50,7 @@ test('With the original’s own generator nothing is missing', () => {
   for (const seed of [0, 1, 137]) {
     const session = new ClientSession(data, { npc_profile: 'world-v5', seed }), game = new OriginalGame(image, entry, { seed });
     for (let i = 0; i < 6; i++) {
-      const out = session.request('command', { idle: true }), original = game.command(null), said = list => list.map(m => m.text).join(' ').replace(/\s+/g, '');
+      const out = session.request('command', { idle: true, minutes: null }), original = game.command(null), said = list => list.map(m => m.text).join(' ').replace(/\s+/g, '');
       assert.equal(out.state.analysis.outcome, 'ok'); assert.equal(out.state.clock.label, original.clock.label); assert.equal(said(out.messages), said(original.messages));
     }
   }
@@ -86,11 +87,11 @@ test('Shift+Enter gives the turn up on an empty line only', () => {
 
 test('The minutes go by one at a time, and the history keeps the turn', async () => {
   for (const session of [new ClientSession(data, { npc_profile: 'world-v5', seed: 1 }), new OriginalSession(data, image, entry, { seed: 1 })]) {
-    const clocks = []; let out = session.request('start-command', { idle: true });
-    while (out.running) { assert(!out.can_interrupt); clocks.push(out.clock.label); out = session.request('continue-command', { job: out.job }); }
-    assert.deepEqual(clocks, ['01', '02', '03', '04', '05'].map(m => `Mon 08:${m}am`)); assert.equal(out.state.clock.label, 'Mon 08:05am');
+    const play = body => { const clocks = []; let out = session.request('start-command', body); while (out.running) { assert(!out.can_interrupt); clocks.push(out.clock.label); out = session.request('continue-command', { job: out.job }); } return [clocks, out.state.clock.label]; };
+    assert.deepEqual(play({ idle: true, minutes: null }), [['01', '02', '03', '04', '05'].map(m => `Mon 08:${m}am`), 'Mon 08:05am']);
+    assert.equal(play({ idle: true })[1], 'Mon 08:06am'); assert.equal(play({ idle: true })[1], 'Mon 08:07am'); // What the key does.
     const history = session.history ?? session.game.history; assert(history.format().split('\n').includes(IDLE_LINE));
     assert.equal(CommandHistory.load(history.dump(), history.meta).format(), history.format());
-    if (!session.history) assert.equal(Game.load(data, JSON.parse(JSON.stringify(session.game.dump()))).world.clock().label, 'Mon 08:05am');
+    if (!session.history) assert.equal(Game.load(data, JSON.parse(JSON.stringify(session.game.dump()))).world.clock().label, 'Mon 08:07am');
   }
 });

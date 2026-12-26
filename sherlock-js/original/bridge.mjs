@@ -110,9 +110,10 @@ export class OriginalGame {
   // finally { complete: true }. Pass true to next() to interrupt a WAIT.
   // A text of null is nobody at the keyboard: the editor counts its 3000
   // readings without a key (A536) and the game waits by itself (9948). The
-  // bridge shortens the count to one reading; everything after is the game's.
-  *run(text, { resume = false } = {}) {
-    let idle = text === null; text = (text ?? '').replaceAll('£', '`');
+  // bridge shortens the count to one reading; everything after is the game's,
+  // unless `minutes` gives that wait another cost than its own five.
+  *run(text, { resume = false, minutes = null } = {}) {
+    let idle = text === null, cost = idle ? minutes : null; text = (text ?? '').replaceAll('£', '`');
     if ([...text].some(c => c.charCodeAt(0) < 32 || c.charCodeAt(0) > 126) || text.length > 70) throw new BridgeLimit('Input limit: 70 printable ASCII characters (or £).');
     if (this.ended && !resume) { yield { complete: true, messages: [], gameOver: this.ended }; return; }
     const { cpu, m } = this, backup = { memory: m.slice(), cpu: saveCpu(cpu), inputCpu: this.inputCpu, inputStack: this.inputStack, explored: new Set(this.explored) };
@@ -156,6 +157,8 @@ export class OriginalGame {
             this.ret(this.interruptWait ? 0x8D : 0); this.interruptWait = false; continue;
           } else if (pc === 0xC41F && word(m, cpu.sp) === 0xA53D) { this.ret(0); continue; }
           else if (pc === 0xD6C4) editing = false;
+          // A0B3 reads the cost of the turn; at 994A the row has gone past the WAIT.
+          else if (pc === 0xA0B3 && cost !== null && m[0xA036] === m[0x9860] && word(m, 0x9861) === 0x994A) { put(m, 0xA01F, cost); cost = null; }
           else if (pc === 0xA536 && idle) { idle = false; put(m, 0xA03B, 1); }
           else if (pc === 0xA536) {
             if (!keys.length) {
@@ -204,9 +207,9 @@ export class OriginalGame {
   }
 
   // Runs a line (or null: a turn without one) to completion, collecting every message.
-  command(text) {
+  command(text, options) {
     const messages = []; let last;
-    for (const part of this.run(text)) { messages.push(...part.messages); last = part; }
+    for (const part of this.run(text, options)) { messages.push(...part.messages); last = part; }
     return { ...last, messages, clock: this.clock() };
   }
 

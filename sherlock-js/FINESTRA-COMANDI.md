@@ -44,11 +44,15 @@ prompt e il programma di Holmes prosegue da `$9948` con un’attesa sua. Il cost
 quello di `WAIT`: nel gioco passano **cinque minuti**, con gli altri personaggi che
 vanno avanti.
 
-Con la riga vuota **Maiuscole+Invio** fa la stessa cosa subito, senza aspettare il
-minuto vero. Non è un `WAIT` scritto al posto di chi gioca: nessuna riga viene letta, perciò
+Con la riga vuota **Maiuscole+Invio** segue la stessa strada subito, senza aspettare il
+minuto vero, ma nel gioco passa **un minuto solo**. La durata è una nostra scelta,
+`IDLE_MINUTES` in `src/command-history.mjs`; tutto il resto è dell’originale. Non è
+un `WAIT` scritto al posto di chi gioca: nessuna riga viene letta, perciò
 
 - una domanda in sospeso (`WHICH DOOR ?`) resta in attesa della risposta;
 - `@` ripete ancora l’ultimo comando dato;
+- vale come ogni rifiuto dell’editor: se è il decimo tentativo a vuoto di fila,
+  l’originale fa pagare un minuto in più, e così la pagina;
 - la cronologia lo segna come turno ceduto, e la trascrizione non mostra comandi.
 
 Se nella riga c’è già del testo, Maiuscole+Invio vale come Invio. È una nostra
@@ -60,7 +64,8 @@ tutti e due i motori: `Game.idle()` in quello JavaScript, `run(null)` nel ponte,
 accorcia il conto da 3000 letture a una e lascia fare il resto al programma. Nello
 Spectrum fedele basta non toccare i tasti. Le prove, in
 `test/idle-turn.test.mjs`, confrontano i due motori dopo ogni turno e
-mostrano che una lettura o 3000 lasciano la memoria identica.
+mostrano che una lettura o 3000 lasciano la memoria identica. Lo fanno con un minuto e
+con i cinque dell’originale.
 
 ### Tab completa le parole
 

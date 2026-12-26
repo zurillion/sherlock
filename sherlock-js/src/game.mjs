@@ -371,7 +371,8 @@ export class Game {
  // Nobody at the keyboard: after 3000 readings without a key (A536) the editor
  // gives up, its rule fails and the player's program goes on at 9948 with a WAIT
  // of its own. No line is read, so what the parser holds stays as it is.
- idle(){return this.recorded('idle','',()=>this.idleTurn());}
+ // `minutes` is another duration for that wait; without it, the original's five.
+ idle(minutes=null){return this.recorded('idle','',()=>this.idleTurn(minutes));}
  recorded(kind,text,run,streamWait=false){
   if(this.ended)return {state:this.state(),messages:[]};
   const entry=this.history.begin(kind,text,this.world);this.streamWait=streamWait;
@@ -396,7 +397,7 @@ export class Game {
   const cancel=()=>{this.world.restore(checkpoint.world);for(const key of ['pending','analysis','lastInput','ended','conversation','openingPending'])this[key]=clone(checkpoint[key]);this.lastFrames=[];delete this.pendingWait;};
   this.cancelFailedInput=cancel;return {checkpoint,cancel};
  }
- idleTurn(){
+ idleTurn(minutes){
   const {cancel}=this.rollback(),messages=[],actions=[],npcs=this.world.npcs;this.lastFrames=[];this.openingPending=false;
   this.analysis={input:'',normalised:'',outcome:'ok',idle:true,units:[],actions};
   try{
@@ -405,6 +406,7 @@ export class Game {
    if(npcs){this.npcRuntime.completePlayerStage();this.npcRuntime.ruleResults.invalidate();this.npcRuntime.playerInputFailures(['9948'],messages,actions);}
    if(!this.ended){
     const outcome=this.execute({verb:this.dictionary.lookup('WAIT').value,modifier:0,groups:[],subject:null,resolved:[255,255]}),paragraph=outcome.messages.find(m=>m.kind==='narrative');
+    if(minutes!==null){outcome.cost=minutes;if(npcs)this.npcRuntime.temporaryCost(minutes);}
     if(paragraph)paragraph.paragraph_before=true;messages.push(...outcome.messages);
     if(npcs)this.npcRuntime.annotateArgumentPrefix(outcome,outcome.messages,{player:true});
     this.projectMessages(outcome.messages);if(npcs)npcs.playerProgramCounter='994A';

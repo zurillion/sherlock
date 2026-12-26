@@ -2,6 +2,9 @@
 // No wall-clock timestamps: save/load branches retain identical histories.
 // A turn given up without a command: a comment, since no line was typed.
 export const IDLE_LINE='# Turno ceduto senza scrivere (Maiuscole+Invio)';
+// How long such a turn lasts in the page: our choice. The original's own wait,
+// when nobody types for a minute, takes five.
+export const IDLE_MINUTES=1;
 export class CommandHistory {
  constructor(meta,{complete=true,origin='startup'}={}){this.meta=structuredClone(meta);this.complete=complete;this.origin=origin;this.entries=[];}
  begin(kind,text,world){const entry={number:this.entries.length+1,kind,text,before:{clock:world.clock().label,room:world.roomOf()},after:null,outcome:'running',errors:[]};this.entries.push(entry);return entry;}
