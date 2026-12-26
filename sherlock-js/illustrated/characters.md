@@ -1,7 +1,7 @@
 # I personaggi: descrizioni
 
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
-polizia di Leatherhead, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
+polizia di Leatherhead, Daphne Strachan, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
 King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
@@ -19,6 +19,8 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | Watson ha in mano il *Daily Chronicle* (25) finché non lo cede | Seduto lo legge aperto, in piedi lo tiene ripiegato in mano |
 | Holmes può raccogliere oggetti, per esempio la lampada (22) | Non si vede: l’oggetto lascia la stanza, ma resta solo nel testo |
 | **Basil che dorme non è più una persona**: di notte diventa un oggetto, *sleeping basil phipps* | Nel suo letto c’è una figura a parte, sotto la trapunta. Al buio non si vede |
+| **Anche Daphne, verso le nove di sera, diventa un oggetto**: *sleeping daphne strachan* | Nel suo letto, che per il gioco non esiste, la testa sul cuscino e la trapunta tirata su |
+| Se le si chiede che cosa è successo, il testo dice che Daphne crolla e piange | Per cinque minuti di gioco nasconde la bocca nel fazzoletto. Lo stato del gioco non lo ricorda: l’immagine lo legge dal testo |
 | Un cab ha posto per tre: Holmes, Watson e uno solo in mezzo | Se con loro salgono in due, se ne vede uno |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |
 | Il gioco non dice che cosa indossano fuori dai travestimenti | In casa la veste da camera (stanze 8 e 9); sul pianerottolo (7) Holmes è già vestito, senza mantella e berretto; all’ingresso (6), dove c’è l’attaccapanni, e fuori, abiti da strada. *Invenzione* |
@@ -146,6 +148,32 @@ Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioc
   lo si riconosca subito.
 - **In mano**: i guanti bianchi. *Invenzione*, come la catenella del fischietto e i colori.
 - **Dove**: in piedi, in tutte le locazioni di Leatherhead, comprese le case.
+
+## Daphne Strachan (5)
+
+È un’invenzione del gioco. L’idea è di chi gioca: molto bella e fragile, rossa di capelli, magra ed
+esile, molto alta, pallida, eburnea.
+
+- **Che cosa dice il gioco**: vive in casa Brown ed è in lutto. Sta nel salotto (67), smarrita e in
+  lacrime; in alcune partite il lunedì pomeriggio si siede sul divano (60) e non si alza più fino a sera. Se le
+  si chiede che cosa è successo, o dov’era, crolla. Verso le nove di sera va in camera sua (74) e diventa un oggetto,
+  *sleeping daphne strachan*. La cuoca l’ha sentita litigare con Basil per il testamento.
+- **Corpo**: 180 cm, quasi quanto Holmes; spalle strette, vita alta, polsi sottili. La testa pende un poco da un lato.
+- **Viso**: ovale lungo, pelle d’avorio appena rosata intorno agli occhi; occhi verdi grandi e lucidi,
+  sopracciglia chiare che salgono al centro, bocca piccola. Una lacrima.
+- **Capelli**: rosso rame, con la riga in mezzo, raccolti in un nodo basso da cui sfuggono delle ciocche. **La sera sono
+  sciolti**, lunghi fino alla vita.
+- **Di giorno**: abito da casa di velluto verde scuro, con la vita alta e un piccolo strascico, maniche
+  arricciate di seta dorata, bordi ricamati. Al collo un nastro nero con una pietra di giaietto: è il lutto delle prime
+  ore, quando l’abito nero non c’è ancora. Torce un fazzoletto.
+- **Quando crolla**: gli occhi chiusi, il fazzoletto sulla bocca, l’altro braccio intorno a sé.
+- **La sera**, dalle otto: vestaglia grigio-azzurra sulla camicia da notte bianca, una ciocca fra le dita e la
+  spazzola dimenticata nell’altra mano.
+- **Sul divano**: noi siamo dietro. È seduta di traverso, le braccia sullo schienale e il viso chino sopra; il
+  fazzoletto pende dalla nostra parte. Di sera i capelli sciolti cadono sul velluto.
+- **Addormentata**: supina, su un secondo cuscino, i capelli tutti intorno e una mano sulla trapunta.
+- **Dove**: salotto dei Brown (67) e camera sua (74). Il gioco non la porta altrove.
+- **Invenzioni**: tutto l’aspetto, gli abiti e l’ora in cui si cambia. Che cosa indossa il gioco non lo dice.
 
 ## Basil Phipps (6)
 

@@ -23,7 +23,7 @@ function ask(row) { question = row; $('prompt').textContent = row ?? PROMPT; }
 function show(messages) {
   for (const m of messages) {
     // The question of an incomplete command becomes the prompt of its answer.
-    if (isQuestion(m)) ask(tidy(m.text).trim()); else print(m.kind, m.kind === 'system' ? m.text : tidy(m.text));
+    if (isQuestion(m)) ask(tidy(m.text).trim()); else { print(m.kind, m.kind === 'system' ? m.text : tidy(m.text)); draw.hear(m.text); }
   }
 }
 const text = $('text'), atEnd = () => text.scrollHeight - text.scrollTop - text.clientHeight < 12;

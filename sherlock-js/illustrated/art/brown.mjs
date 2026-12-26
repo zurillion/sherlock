@@ -1,9 +1,10 @@
 // The house of the Browns: a rich Gothic villa of the sixties. What each room looks like and what
 // stands in it; walls, doors, windows and chimney breasts come from the plan. See
 // locations/leatherhead-houses.md.
-import { BLUE, BRASS, BUST, COPPER, IRON, MAHOGANY, MARBLE, OAK, PINE, WALNUT, PICTURES, bed, bookcase, books, bottle, bucket, candle, chair, chest, couch, desk, drawer, dresser, flowers, frame, globe, hanging, hearth, ink, jar, jug, lamp, longcase, mantelClock, mirror, bench, pedestal, pegs, plant, range, rod, rug, sack, scuttle, sheets, sideboard, sink, stool, table, tea, toilet, wardrobe, washstand, wing } from './furniture.mjs';
+import { BLUE, BRASS, BUST, COPPER, IRON, MAHOGANY, MARBLE, OAK, PINE, WALNUT, PICTURES, bed, bookcase, books, bottle, bucket, candle, chair, chest, couch, desk, drawer, dresser, flowers, frame, globe, hanging, hearth, ink, jar, jug, lamp, longcase, mantelClock, mirror, bench, pad, pedestal, pegs, plant, range, rod, rug, sack, scuttle, sheets, sideboard, sink, stool, table, tea, toilet, wardrobe, washstand, wing } from './furniture.mjs';
+import { asleep, lounging } from './cast.mjs';
 import { DRESS, LOOKS, breast, stand } from './interior.mjs';
-import { INK, arc, box2, dark, pale, ring, trace } from './kit.mjs';
+import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 
 const hang = (v, side, c, z, w, h, what, o) => v.hang(side, c, (p, t) => frame(p, t(c) - w / 2, z, w, h, PICTURES[what], o));
 
@@ -53,7 +54,7 @@ Object.assign(DRESS, {
   67: v => {
     breast(v, [5.6, -1.75, 7.1, -.15], 'S', { over: (p, w) => mirror(p, w / 2 - .5, 1.32, 1, 1.25) }); hearth(v, [6.35, -1.75], 0, { style: 'marble', w: 1.36, h: 1.16, tile: '#4a6a86', screen: true, on: (q, z, o) => { mantelClock(q, [0, -.12, z]); for (const x of [-.42, .42]) q.turned([[.04, 0], [.045, .01], [.075, .13], [.03, .22], [.05, .27]], [x, -.11, z], BLUE); void o; } });
     v.rug(f => rug(f, [4.6, -6, 8.9, -2.6], { ground: '#7d3a52', border: '#3c4a34', motif: 'rose', size: .42 }));
-    couch(v, [6.5, -4.7], 180, { w: 2.1, color: '#6d2c4e', object: 60 }); wing(v, [8.35, -3.05], -52, '#5d7350'); pedestal(v, [8.2, -4.55], { r: .42, color: MAHOGANY }); v.put('tea', [8.2, -4.55, .72], 0, ring(0, 0, .3, .3, 10), .5, (q, o) => { tea(q, [.02, -.12, 0]); lamp(o, [-.1, .18, 0], q, { shade: '#e6b7a0', k: .9 }); });
+    couch(v, [6.5, -4.7], 180, { w: 2.1, color: '#6d2c4e', object: 60, more: q => q.add([-.3, .372, .3, .41], [.9, 1.3], s => lounging(s, 5, 60, [-.08, .33, .945])) }); wing(v, [8.35, -3.05], -52, '#5d7350'); pedestal(v, [8.2, -4.55], { r: .42, color: MAHOGANY }); v.put('tea', [8.2, -4.55, .72], 0, ring(0, 0, .3, .3, 10), .5, (q, o) => { tea(q, [.02, -.12, 0]); lamp(o, [-.1, .18, 0], q, { shade: '#e6b7a0', k: .9 }); });
     chest(v, [3.45, -5.2], 90, { w: 1.1, h: .9, rows: 3, color: WALNUT }); v.put('ornaments', [3.4, -5.2, .9], 90, [-.5, -.4, .5, 0], .5, (q, o) => { flowers(q, [-.3, -.2, 0], o.r, { pot: '#a5c0c8' }); BUST(q, [.25, -.2, 0]); }); hang(v, 'W', -5.2, 1.6, .9, .66, 'hills'); hang(v, 'W', -1.4, 1.6, .46, .6, 'lady'); hang(v, 'N', 10.3, 1.55, .5, .66, 'roses');
     plant(v, [4.6, -.55], { kind: 'palm', h: 1.35, stand: .55 }); stool(v, [5.4, -3], 10, { seat: '#5d7350' });
   },
@@ -113,7 +114,7 @@ Object.assign(DRESS, {
   },
   74: v => {
     breast(v, [-4.9, -12.3, -4.05, -11], 'E', { over: (p, w) => mirror(p, w / 2 - .3, 1.22, .6, .8, { color: '#efe4c4' }) }); hearth(v, [-4.05, -11.65], 90, { w: 1.1, h: 1.02, style: 'wood', color: '#efe4c4', tile: '#2f5aa0', lit: v.night, on: (q, z, o) => { flowers(q, [-.32, -.12, z], o.r, { h: .14 }); q.box([.18, -.1, z], [.16, .02, .2], BRASS, { faces: { front: (f, a, b) => f.rect(.02, .02, a - .04, b - .04, { fill: '#cbb58a', stroke: INK, sw: .6 }).poly(ring(a / 2, b * .6, .025, .03, 10), { fill: '#6b5238' }) } }); } });
-    bed(v, [-.62, -14.47], 180, { w: 1.2, l: 2, kind: 'wood', tall: 1.45, foot: .75, color: '#e2b63c', quilt: '#b03a78', frill: '#f2e8cc' }); hang(v, 'S', -1.65, 1.6, .34, .44, 'roses', { color: '#e2b63c' });
+    bed(v, [-.62, -14.47], 180, { w: 1.2, l: 2, kind: 'wood', tall: 1.45, foot: .75, color: '#e2b63c', quilt: '#b03a78', frill: '#f2e8cc', sleeper }); hang(v, 'S', -1.65, 1.6, .34, .44, 'roses', { color: '#e2b63c' });
     toilet(v, [-3.75, -13.75], 128, { w: .95, cloth: '#f2e8cc', color: '#e2b63c' }); stool(v, [-3.05, -13.15], 128, { seat: '#b03a78', color: '#e2b63c', w: .42, d: .34 });
     v.rug(f => rug(f, [-3, -12.9, -1.5, -11], { ground: '#e9dcb8', border: '#b03a78', ink: '#2f5aa0', motif: 'rose' })); chair(v, [-3.4, -10.6], 25, { seat: '#2f5aa0', color: '#e2b63c' }); bookcase(v, [.46, -11.6], -90, { w: .9, d: .26, h: 1.1, base: 0, shelves: 3, color: '#e2b63c' });
     v.put('night table', [-1.55, -14.45], 180, [-.2, -.38, .2, 0], .7, (q, o) => { for (const x of [-.16, .16]) for (const y of [-.34, -.04]) q.box([x - .015, y - .015, 0], [.03, .03, .64], '#e2b63c'); q.box([-.2, -.38, .56], [.4, .38, .1], '#e2b63c'); q.box([-.22, -.4, .66], [.44, .4, .02], pale('#e2b63c', .3)); candle(o, [.05, -.2, .68], q, { reach: 3.2 }); books(q, [-.08, -.2, .68], ['#26334f'], .14, .1); });
@@ -125,6 +126,12 @@ Object.assign(DRESS, {
 });
 
 // ------------------------------------------------------------------ pieces of this house
+/** Daphne in her bed, from nine in the evening: on a second pillow, the quilt drawn up over her. */
+function sleeper(p, h, l, { quilt, sheet }) {
+  const s = p.s, r = dice(74), n = 15, EDGE = -.74, along = Y => { const t = Math.min(1, Math.max(0, (Y + l - .1) / (l - .84))); return t * t * (3 - 2 * t); }, over = (x, y) => .6 + (.09 + .13 * along(y)) * Math.exp(-((x / (.2 + .06 * along(y))) ** 2)) + .008 * Math.sin(x * 19 + y * 9);
+  const rows = (from, to, m, low, lift = 0) => Array.from({ length: m }, (_, i) => { const y = from + (to - from) * i / (m - 1); return [[-h - .045, y, low], ...Array.from({ length: n }, (_, j) => { const u = j / (n - 1); return [-h - .04 + (2 * h + .08) * u, y + (r() - .5) * .02, (u < .05 || u > .95 ? .53 : over((u - .5) * 2 * h, y)) + lift]; }), [h + .045, y, low]]; });
+  const at = [0, -.36, .8]; asleep(s, 5, 'bed', at, 0, () => { s.loft(rows(EDGE - .06, EDGE + .1, 3, .36, .014), sheet, { gap: 9, line: .9 }); s.loft(rows(-l + .046, EDGE, 13, .2), quilt, { gap: .06, crease: .8, line: .9 }); }, () => { pad(p, [-h + .1, h - .1], [-.4, -.08], .62, .17, sheet, { swell: .35 }); p.paint(); });
+}
 const candleSticks = (q, at, o) => o ? candle(o, at, q) : candle({ night: false, glow() {} }, at, q, { lit: false });
 /** Shelves of the pantry, with all that keeps. */
 function shelves(v, at, turn, { w, d, h, n }) { v.put('shelves', at, turn, [-w / 2, -d, w / 2, 0], h, (q, o) => q.add([-w / 2, -d, w / 2, 0], [0, h], s => {
@@ -144,5 +151,5 @@ function writing(v, at) {
 function tester(v, at, turn, w) { const c = '#7d3f5c', h = w / 2; v.put('half tester', [at[0], at[1], 0], turn, [-h - .06, -.62, h + .06, 0], [.4, 2.75], q => { q.add([-h, -.6, h, 0], [2.45, 2.72], s => s.box([-h - .04, -.64, 2.6], [w + .08, .64, .05], pale(MAHOGANY, .1), { hatch: false }).box([-h, -.6, 2.5], [w, .6, .1], MAHOGANY, { hatch: false })); q.add([-h, -.6, h, 0], [2.24, 2.5], s => { for (const [o, u, L] of [[[h, 0], [0, -1, 0], .6], [[-h, -.6], [0, 1, 0], .6], [[-h, -.6], [1, 0, 0], w]].slice(s.camera.at[0] > h ? 0 : 1)) { const f = s.plane([o[0], o[1], 2.24], u), n = Math.round(L / .2), l = [[0, .27]]; for (let i = 0; i < n; i++) l.push(...arc((i + .5) * L / n, .08, L / n / 2, .08, 180, 360, 6)); l.push([L, .27]); f.poly(l, { fill: c, stroke: INK, sw: 1.1 }).lines([l.slice(1, -1)], { stroke: '#d9b56a', sw: 2.2 }); } }); for (const m of [-1, 1]) q.add([Math.min(m * h, m * (h - .1)), -.5, Math.max(m * h, m * (h - .1)), -.02], [.45, 2.24], s => { const x = m * h, low = s.camera.at[0] * m < h ? .6 : .45, l = trace(`M-.5 2.3 C-.5 1.9 -.42 1.6 -.14 1.35 L-.16 1.28 C-.3 1 -.3 .7 -.28 ${low} L-.02 ${low} L-.02 2.3 Z`, 7), f = s.plane([x, 0, 0], [0, 1, 0]); f.poly(l, { fill: dark(c, m > 0 ? .05 : .2), stroke: INK, sw: 1.2 }).lines([[[-.36, 2.28], [-.3, 1.75], [-.1, 1.36]], [[-.2, 2.28], [-.17, 1.8], [-.06, 1.36]], [[-.2, 1.24], [-.22, low + .02]], [[-.1, 1.24], [-.12, low + .02]]], { op: .7 }).poly([[-.17, 1.38], [-.01, 1.4], [-.01, 1.3], [-.17, 1.28]], { fill: '#d9b56a', stroke: INK, sw: .8 }); }); }, { shade: 0 }); }
 
 // Holmes, Watson, Lestrade, Straker.
-stand(64, [.9, -3.9], [-.1, -4.2], [1.8, -3.6], [-.9, -4.7]); stand(65, [-1, -9.8], [.2, -9.4], [-2, -9.2], [1, -12.2]); stand(66, [-7.1, -9.4], [-6.5, -8.1], [-6.8, -8.8], [-8, -9.7]); stand(67, [8.3, -3.8], [6.9, -5.6], [9.2, -4.5], [6.3, -6.4], { who: 6, at: [7.78, -5.05], dress: 'home' }); stand(68, [8.6, -10.2], [7.2, -8.8], [9.4, -9.6], [4.7, -11.5]); stand(69, [-3.4, -9], [-2.7, -8.4], [-2.5, -9.6], [-3.9, -8.4]); stand(70, [4.3, -9.1], [3.8, -8.4], [4.8, -9.6], [2.8, -8.4]);
+stand(64, [.9, -3.9], [-.1, -4.2], [1.8, -3.6], [-.9, -4.7]); stand(65, [-1, -9.8], [.2, -9.4], [-2, -9.2], [1, -12.2]); stand(66, [-7.1, -9.4], [-6.5, -8.1], [-6.8, -8.8], [-8, -9.7]); stand(67, [8.3, -3.8], [6.9, -5.6], [9.2, -4.5], [6.3, -6.4], { who: 6, at: [7.78, -5.05], dress: 'home' }, { who: 5, at: [5.78, -6.05], dress: 'home' }); stand(68, [8.6, -10.2], [7.2, -8.8], [9.4, -9.6], [4.7, -11.5]); stand(69, [-3.4, -9], [-2.7, -8.4], [-2.5, -9.6], [-3.9, -8.4]); stand(70, [4.3, -9.1], [3.8, -8.4], [4.8, -9.6], [2.8, -8.4]);
 stand(71, [8.2, -10.9], [7.2, -11], [10.25, -11.4], [8.3, -11.9]); stand(72, [-7.6, -7.2], [-8.6, -6.6], [-6.8, -7.7], [-6.1, -8.3]); stand(73, [2.6, -4.5], [4.1, -3.7], [3.4, -4.1], [4.9, -3.6]); stand(74, [-2.1, -13.5], [-3.1, -12.5], [-2.9, -11.6], [-2.5, -12.9]); stand(75, [2.4, -12.4], [1.6, -11.6], [2.9, -13.3], [1.9, -12]);

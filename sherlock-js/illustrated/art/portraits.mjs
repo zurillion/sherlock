@@ -2,6 +2,7 @@
 // alone on the paper. The drawings are the ones of the scenes: nothing is drawn twice.
 // The words are those of `characters.md`, made short.
 import './basil.mjs';
+import './brown.mjs';
 import { DRIVER, PASSENGER, RIDING, STANDING } from './bodies.mjs';
 import { sitters } from './cast.mjs';
 import { Figure } from './figure.mjs';
@@ -39,11 +40,12 @@ const chair = (id, ...wanted) => {
   const [at, yaw, color] = id === 23 ? [[-1.42, 3.98], 34, '#6d1f2b'] : [[1.12, 3.5], -44, '#3f5a3a'], s = staged({ camera: { at: [0, 0, 1.55], f: 700, hy: 326 }, seed: 8 }, wanted), over = armchair(s, at, yaw, color, { sitter: (part, frame) => sitters(s, id, at, yaw < 0, part, frame) }); over();
   const [x, y] = s.project([...at, 0]), k = s.scale([...at, 0]); return svg([x - .72 * k, y - 1.72 * k, 1.44 * k, 2.1 * k].map(Math.round), s.out.join(''), s.defs.join(''));
 };
-/** In his own bed, which is all that stays of the room. */
-const abed = () => {
-  const s = staged({ camera: cameraOf(61), seed: 61 }, [[6, 'asleep']]), v = new Interior(s, 61), put = v.put; v.hang = v.rug = () => v; v.put = (name, ...rest) => name === 'bed' ? put.call(v, name, ...rest) : v;
-  DRESS[61](v); for (const g of v.shadows) g(); v.pile.paint(); const at = [6.12, -5.2, .7], p = s.project(at), k = s.scale(at); return svg([p[0] - 1.12 * k, p[1] - 1 * k, 2.78 * k, 1.95 * k].map(Math.round), s.out.join(''), s.defs.join(''));
+/** On a piece of furniture, which is all that stays of the room; `box` is what to show round the point `at`, in metres. */
+const alone = (room, piece, wanted, at, box) => {
+  const s = staged({ camera: cameraOf(room), seed: room }, [wanted]), v = new Interior(s, room), put = v.put; v.hang = v.rug = () => v; v.put = (name, ...rest) => name === piece ? put.call(v, name, ...rest) : v;
+  DRESS[room](v); for (const g of v.shadows) g(); v.pile.paint(); const p = s.project(at), k = s.scale(at), [x, y, w, h] = box; return svg([p[0] + x * k, p[1] + y * k, w * k, h * k].map(Math.round), s.out.join(''), s.defs.join(''));
 };
+const lounge = pose => alone(67, 'couch', [5, pose], [6.58, -5.03, .945], [-.75, -.7, 2.3, 2.05]);
 
 const S = STANDING, STREET = 'baker-street', sherlock = (who, extra) => ({ holmes: who, ...extra });
 const feet = (key, name, draw, see) => ({ key, name, see, feet: true, draw: () => standing(draw) }), cab = (key, draw, see) => ({ key: 'cab', name: 'Dentro un cab', see: { scene: 'hansom-cab', ...see }, draw: () => riding(draw) }), train = (key, draw, see, scene = 'underground-train') => ({ key: 'train', name: 'In treno', see: { scene, ...see }, draw: () => seated(draw) });
@@ -72,8 +74,12 @@ export const PORTRAITS = [
   { key: 'straker', who: 4, name: 'Straker, capo della polizia', short: 'Straker', game: 'chief constable straker', cm: 172, line: 'Aspetta Lestrade alla stazione di Leatherhead.',
     poses: [feet('street', 'In piedi', S.straker.street, { scene: 'leatherhead-station', straker: 'yes' })],
     facts: [['Aspetto', 'Massiccio, rosso di vento, favoriti bianchi; sta dritto come su un ponte di comando.'], ['Nel gioco', 'Parla spiccio e racconta i fatti in ordine. Alle domande che non lo riguardano non risponde.'], ['Da dove viene', 'È un’invenzione del gioco. L’uniforme è quella degli ufficiali in una fotografia di Hull del 1890.'], ['Nostro', 'Il viso, i guanti bianchi, la catenella del fischietto.']] },
+  { key: 'daphne', who: 5, name: 'Daphne Strachan', short: 'Daphne', game: 'daphne strachan', cm: 180, line: 'Altissima, pallida, e sola con il suo dolore.',
+    poses: [feet('home', 'In piedi', S.daphne.home, { scene: 'brown-sitting-room', daphne: 'yes' }), feet('sobbing', 'Quando crolla', S.daphne.sobbing, { scene: 'brown-sitting-room', daphne: 'sobbing' }), feet('night', 'La sera', S.daphne.night, { scene: 'brown-sitting-room', light: 'night', daphne: 'yes' }),
+      { key: 'sofa', name: 'Sul divano', see: { scene: 'brown-sitting-room', daphne: 'sofa' }, draw: () => lounge('alone') }, { key: 'sofanight', name: 'Sul divano, la sera', see: { scene: 'brown-sitting-room', light: 'night', daphne: 'sofa' }, draw: () => lounge('night') }, { key: 'asleep', name: 'Addormentata', see: { scene: 'brown-daphnes-room', light: 'night', daphne: 'asleep' }, draw: () => alone(74, 'bed', [5, 'asleep'], [-.62, -14.11, .8], [-1, -1, 2.3, 1.8]) }],
+    facts: [['Aspetto', 'Molto alta, sottile e fragile. Pelle eburnea, occhi chiari, capelli rosso rame: raccolti di giorno, sciolti la sera. Abito di velluto verde con le maniche di seta dorata.'], ['Nel gioco', 'Sta nel salotto dei Brown, in piedi o sul divano, e piange piano. Se le si chiede che cosa è successo, crolla. Verso le nove di sera va a letto, e diventa un oggetto: «sleeping daphne strachan».'], ['Da dove viene', 'L’altezza, il pallore e i capelli sono un’idea di chi gioca, e ricordano Elizabeth Siddal. L’abito riprende un modello di Liberty del 1894 circa, al Victoria and Albert Museum.'], ['Nostro', 'Tutto l’aspetto, il nastro nero del lutto, la vestaglia della sera: il gioco non dice com’è fatta.']] },
   { key: 'basil', who: 6, name: 'Basil Phipps', game: 'basil phipps', cm: 168, line: 'Un dandy dai nervi tesi.',
-    poses: [feet('street', 'Fuori casa', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), rare(feet('street', '', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), 'Fuori casa', S.basil.street, standing), feet('home', 'In casa', S.basil.home, { scene: 'brown-sitting-room', basil: 'yes' }), { key: 'asleep', name: 'Addormentato', see: { scene: 'basil-bedroom', basil: 'asleep' }, draw: abed }, cab('basil', RIDING.basil, { basil: 'yes' }), train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), rare(train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), 'In treno', PASSENGER.basil, seated)],
+    poses: [feet('street', 'Fuori casa', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), rare(feet('street', '', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), 'Fuori casa', S.basil.street, standing), feet('home', 'In casa', S.basil.home, { scene: 'brown-sitting-room', basil: 'yes' }), { key: 'asleep', name: 'Addormentato', see: { scene: 'basil-bedroom', basil: 'asleep' }, draw: () => alone(61, 'bed', [6, 'asleep'], [6.12, -5.2, .7], [-1.12, -1, 2.78, 1.95]) }, cab('basil', RIDING.basil, { basil: 'yes' }), train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), rare(train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), 'In treno', PASSENGER.basil, seated)],
     facts: [['Aspetto', 'Magro, minuto e atletico. Capelli neri lucidi, occhi pesanti, un sopracciglio sempre alzato; giacca di velluto in casa, collo di pelliccia e cilindro fuori.'], ['Nel gioco', 'Quando dorme non è più una persona: il gioco lo tratta come un oggetto, «sleeping basil phipps», e non risponde. Succede il lunedì notte, fino alle sette.'], ['Da dove viene', 'Il carattere è un’idea di chi gioca; il taglio del viso guarda ai ritratti maschili di Tamara de Lempicka, di trent’anni dopo.'], ['Nostro', 'Tutto l’aspetto: gardenia, sigaretta, bastone d’argento, pigiama di seta.']] },
   { key: 'major', who: 7, name: 'Il maggiore Ffoulkes', short: 'Ffoulkes', game: 'major percival ffoulkes', cm: 178, line: 'Rumoroso, colorito, e con un bastone pesante.',
     poses: [feet('street', 'In piedi', S.major.street, { scene: 'jones-gate', major: 'yes' }), feet('shaken', 'Nella biblioteca di Mrs Jones', S.major.shaken, { scene: 'jones-library', major: 'yes' }), cab('major', RIDING.major, { major: 'yes' })],
@@ -86,7 +92,7 @@ export const PORTRAITS = [
     facts: [['Aspetto', 'Magro e anziano, bombetta, baffi grigi spioventi, pastrano grigio-verde, sciarpa gialla.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca.']] },
 ];
 /** Who the game moves about and nobody has drawn yet. */
-export const UNDRAWN = ['Daphne Strachan', 'Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'i due poliziotti di Leatherhead', 'l’agente tedesco'];
+export const UNDRAWN = ['Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'i due poliziotti di Leatherhead', 'l’agente tedesco'];
 
 
 /** The files of the catalogue, in `images/`: a picture for each pose, and what the page has to know. */

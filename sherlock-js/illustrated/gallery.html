@@ -44,29 +44,31 @@
 <script type="module">
 import { showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
 const $ = id => document.getElementById(id);
-const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio' };
-const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta' };
+const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio',
+  46: 'Corpo di donna', 47: 'Biglietto accartocciato', 60: 'Divano di felpa', 61: 'Scrivania', 64: 'Libretto di banca', 65: 'Biglietto', 67: 'Vestiti insanguinati', 71: 'Divano insanguinato', 72: 'Corpo', 76: 'Letto di Basil', 77: 'Pianoforte di Basil', 78: 'Grammofono', 90: 'Lettere' };
+const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta', 45: 'Portone di quercia aperto', 48: 'Porta di quercia aperta', 49: 'Porta della sala da pranzo aperta', 50: 'Porta semplice aperta', 51: 'Porta decorata aperta', 52: 'Porta di Daphne aperta', 53: 'Porta della camera aperta', 54: 'Porta di legno aperta', 55: 'Porta massiccia aperta', 56: 'Porta laterale aperta',
+  62: 'Cassetto aperto', 66: 'Libreria aperta', 68: 'Porta robusta aperta', 69: 'Porta del salotto aperta', 70: 'Porta nord aperta', 73: 'Cancello posteriore aperto', 74: 'Porta sul retro aperta', 75: 'Passaggio nella siepe aperto', 89: 'Cassaforte aperta', 102: 'Finestra aperta' };
 const { scenes, lights } = await (await fetch('./images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
 const ALL = { key: 'all', name: 'Tutte insieme' }, places = [ALL, ...scenes];
 let scene = pick(query.get('scene') === ALL.key ? places : scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
 const WHO = [['', 'Nessuno'], ['0', 'Sherlock Holmes'], ['1', 'Travestito da cinese'], ['100', 'Travestito da vecchio']], AT = [['standing', 'in piedi'], ['23', 'nella poltrona di Holmes'], ['24', 'nella poltrona di Watson']];
-const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', lestrade: query.get('lestrade') ?? '', straker: query.get('straker') ?? '', basil: query.get('basil') ?? '', major: query.get('major') ?? '', paper: query.get('paper') !== 'no', cane: query.get('cane') ?? 'knob', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still', trains: query.get('trains') ?? '' };
+const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', lestrade: query.get('lestrade') ?? '', straker: query.get('straker') ?? '', basil: query.get('basil') ?? '', major: query.get('major') ?? '', daphne: query.get('daphne') ?? '', paper: query.get('paper') !== 'no', cane: query.get('cane') ?? 'knob', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still', trains: query.get('trains') ?? '' };
 const CABS = [['', 'Nessuno'], ['30', 'Uno: verde, cavallo baio'], ['33', 'Uno: rosso, cavallo grigio'], ['30-33', 'Due: davanti il verde'], ['33-30', 'Due: davanti il rosso']], RIDE = [['still', 'fermo'], ['moving', 'in viaggio'], ['shunting', 'in manovra (solo il treno di campagna)']], TRAINS = [['', 'Nessuno'], ['near', 'A questo binario'], ['far', 'Al binario di fronte'], ['near-far', 'A tutti e due']];
-const BED = '76';
+const BED = { 5: 'bed', 6: '76' }, SOFA = '60';
 /** The same rule as in the game: two in one armchair, and Watson is on the other's knees. */
 function cast() {
   const drawn = at => $('picture').querySelector(`[data-at="${at}"]`), place = at => at && (drawn('cab') ? 'cab' : drawn('train') ? 'train' : drawn(at) ? at : 'standing'), list = [], at = place(pose.at), there = place(pose.watson), together = pose.holmes && pose.watson && at === there && !['standing', 'cab', 'train'].includes(at);
   if (pose.holmes) list.push({ who: pose.holmes, at, pose: together ? 'under' : 'alone' }); if (pose.watson) list.push({ who: 3, at: there, pose: together ? 'lap' : 'alone', paper: pose.paper }); 
   // Between Holmes and Watson, in a cab, there is room for one.
-  const others = [[2, pose.lestrade], [4, pose.straker], [6, pose.basil], [7, pose.major]].filter(([, on]) => on).map(([who, on]) => on === 'asleep' && drawn(BED) ? { who, at: BED, pose: 'asleep' } : { who, at: place('standing'), pose: 'alone' }), shown = others.filter(({ who, at }) => $('picture').querySelector(`[data-who="${who}"][data-at="${at}"]`));
+  const others = [[2, pose.lestrade], [4, pose.straker], [5, pose.daphne], [6, pose.basil], [7, pose.major]].filter(([, on]) => on).map(([who, on]) => on === 'asleep' && drawn(BED[who]) ? { who, at: BED[who], pose: 'asleep' } : who === 5 && drawn('standing') ? { who, at: on === 'sofa' ? SOFA : 'standing', pose: on === 'sobbing' ? on : light.key === 'night' ? 'night' : 'alone' } : { who, at: place('standing'), pose: 'alone' }), shown = others.filter(({ who, at }) => $('picture').querySelector(`[data-who="${who}"][data-at="${at}"]`));
   return [...list, ...(drawn('cab') ? shown.slice(0, 1) : shown)];
 }
 function choice(name, key, list) {
   const label = document.createElement('label'), box = document.createElement('select'); box.append(...list.map(([value, text]) => new Option(text, value, false, value === pose[key])));
   box.onchange = () => { pose[key] = box.value; remember(); apply(); }; label.append(name, box); return label;
 }
-function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }), ...(pose.lestrade && { lestrade: pose.lestrade }), ...(pose.straker && { straker: pose.straker }), ...(pose.basil && { basil: pose.basil }), ...(pose.major && { major: pose.major }), ...(pose.cane !== 'knob' && { cane: pose.cane }), ...(pose.cabs && { cabs: pose.cabs }), ...(pose.ride !== 'still' && { ride: pose.ride }), ...(pose.trains && { trains: pose.trains }) })); }
+function remember() { history.replaceState(null, '', '?' + new URLSearchParams({ scene: scene.key, light: light.key, ...(pose.holmes && { holmes: pose.holmes, at: pose.at }), ...(pose.watson && { watson: pose.watson, paper: pose.paper ? 'yes' : 'no' }), ...(pose.lestrade && { lestrade: pose.lestrade }), ...(pose.straker && { straker: pose.straker }), ...(pose.daphne && { daphne: pose.daphne }), ...(pose.basil && { basil: pose.basil }), ...(pose.major && { major: pose.major }), ...(pose.cane !== 'knob' && { cane: pose.cane }), ...(pose.cabs && { cabs: pose.cabs }), ...(pose.ride !== 'still' && { ride: pose.ride }), ...(pose.trains && { trains: pose.trains }) })); }
 const hidden = new Set(), open = new Set(), straight = location.hash === '#picture'; // The catalogue of the characters asks for the picture itself.
 
 function buttons(box, list, current, choose) {
@@ -108,7 +110,7 @@ function overview() {
 }
 const list = () => buttons($('scenes'), places, () => scene, x => { scene = x; });
 const paper = toggle('con il giornale', pose.paper, on => { pose.paper = on; remember(); });
-$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Lestrade:', 'lestrade', [['', 'Assente'], ['yes', 'Presente']]), choice('Straker:', 'straker', [['', 'Assente'], ['yes', 'Presente, a Leatherhead']]), choice('Basil:', 'basil', [['', 'Assente'], ['yes', 'Presente'], ['asleep', 'Addormentato, nella sua camera']]), choice('Ffoulkes:', 'major', [['', 'Assente'], ['yes', 'Presente, dai Jones o in un cab']]), choice('Bastone di Holmes e di Basil:', 'cane', [['knob', 'mano sul pomo'], ['shaft', 'mano sotto il pomo, una volta su cinque']]), choice('Cab:', 'cabs', CABS), choice('Dal finestrino:', 'ride', RIDE), choice('Treno:', 'trains', TRAINS));
+$('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Lestrade:', 'lestrade', [['', 'Assente'], ['yes', 'Presente']]), choice('Straker:', 'straker', [['', 'Assente'], ['yes', 'Presente, a Leatherhead']]), choice('Daphne:', 'daphne', [['', 'Assente'], ['yes', 'Presente, in casa Brown'], ['sobbing', 'Quando crolla'], ['sofa', 'Sul divano del salotto'], ['asleep', 'Addormentata, nella sua camera']]), choice('Basil:', 'basil', [['', 'Assente'], ['yes', 'Presente'], ['asleep', 'Addormentato, nella sua camera']]), choice('Ffoulkes:', 'major', [['', 'Assente'], ['yes', 'Presente, dai Jones o in un cab']]), choice('Bastone di Holmes e di Basil:', 'cane', [['knob', 'mano sul pomo'], ['shaft', 'mano sotto il pomo, una volta su cinque']]), choice('Cab:', 'cabs', CABS), choice('Dal finestrino:', 'ride', RIDE), choice('Treno:', 'trains', TRAINS));
 $('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes');
 list(); buttons($('lights'), lights, () => light, x => { light = x; }); await show(); if (straight) $('picture').scrollIntoView({ block: 'center' });
 </script>

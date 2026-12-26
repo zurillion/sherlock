@@ -42,6 +42,7 @@ Dall’angolo opposto al camino. **Camino di marmo bianco** con lo specchio dora
 **divano di felpa (60)**, color prugna, davanti al fuoco; una poltrona, un tavolino rotondo con il tè, un
 cassettone con un busto. Carta verde salvia chiara a rose, fregio, tende color crema; tappeto grande.
 Il salotto è la stanza chiara. A sinistra la porta della hall (48). Di notte: lampada sul tavolino e fuoco.
+Il divano lo vediamo da dietro: quando Daphne ci si siede, appoggia le braccia sullo schienale.
 
 ### 68, sala da pranzo
 La stanza scura e ricca. Tavolo lungo di mogano con la tovaglia bianca, sei sedie, la **lampada appesa con
@@ -88,6 +89,7 @@ porta dello studio (56).
 Dall’originale: carta a **righe gialle e bianche** sopra uno zoccolo **rosso**, letto con la **testata
 gialla** e la coperta **magenta**, **finestre d’angolo con le tende blu**, moquette **verde**. Aggiungiamo
 il caminetto, una toeletta con la gonna di stoffa, una sedia, un libro sul comodino e una fotografia sul camino.
+Dalle nove di sera Daphne dorme nel letto, su un secondo cuscino.
 
 ### 75, camera degli ospiti
 Ordinata e senza vita: letto di ferro nero con i pomelli di ottone, lavabo con brocca e catino, cassettone,

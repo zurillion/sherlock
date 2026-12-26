@@ -1,6 +1,6 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
-import { holdTrains, LEAVE, parkCabs, stageOf } from './stage.mjs';
+import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
@@ -61,15 +61,17 @@ export function showTrains(root, trains) {
 
 /** `box` is an element of class "picture"; the result draws a state of the game in it.
  *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. Nor does it
- *  know of the canes: `chance` is drawn here, once for each person in each place we come to. */
+ *  know of the canes: `chance` is drawn here, once for each person in each place we come to. Its `hear(text)`
+ *  is for what the text tells and the state does not keep: that Daphne has broken down. */
 export function createPicture(box, scenes, { chance = Math.random } = {}) {
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false;
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false, tears = null;
+  const stageNow = () => stageOf(now.state, now.entities, scenes, night ? 'night' : undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
   function dress() {
-    const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
+    const stage = stageNow(), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
+    showCast(root, weeping() ? inTears(stage.cast) : stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
   }
   function dressTrains(root, trains) {
@@ -79,7 +81,7 @@ export function createPicture(box, scenes, { chance = Math.random } = {}) {
   }
   async function draw(state, entities) {
     now = { state, entities };
-    const stage = stageOf(state, entities, scenes); if (night) stage.light = 'night';
+    const stage = stageNow();
     if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
     const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
     box.setAttribute('aria-label', stage.name);
@@ -95,6 +97,7 @@ export function createPicture(box, scenes, { chance = Math.random } = {}) {
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
     for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : []), ...(stage.trains.near ? [state.room < 22 ? 2 : 3] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
   }
+  draw.hear = text => { if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
   draw.night = on => { night = on; return now && draw(now.state, now.entities); };
   return draw;
 }

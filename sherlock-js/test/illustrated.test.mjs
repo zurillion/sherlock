@@ -53,7 +53,7 @@ const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}
 test('Every scene holds Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const svg = await image(scene, light); const at = { 1: 'cab', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
-    assert.deepEqual(figures(svg), [...guests, ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
+    assert.deepEqual(figures(svg), [...guests, ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
   }
 });
@@ -90,7 +90,7 @@ test('In the houses nothing hides another in a circle, nobody stands in the furn
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of Object.keys(HOUSES).map(Number)) {
     KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, [...BASIL, ...MAJOR].includes(id) ? 5 : 4, `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, id === 67 ? 6 : [...BASIL, ...MAJOR].includes(id) ? 5 : 4, `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
@@ -119,6 +119,12 @@ test('Holmes and Basil have two ways to hold a cane, on their feet and in a trai
   assert.deepEqual(await ways('baker-street-room'), {});
 });
 
+test('The preview has a name for everything that can be hidden or opened', async () => {
+  const page = await readFile(new URL('../illustrated/gallery.html', import.meta.url), 'utf8'), names = list => new Set([...page.match(new RegExp(`const ${list} = \\{([^}]*)\\}`))[1].matchAll(/(\d+): '/g)].map(m => m[1])), found = { OBJECTS: new Set(), GATES: new Set() };
+  for (const scene of SCENES) { const svg = await image(scene, LIGHTS[0]); for (const [list, name] of [['OBJECTS', 'object'], ['GATES', 'gate']]) for (const [, id] of svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))) found[list].add(id); }
+  for (const [list, ids] of Object.entries(found)) assert.deepEqual([...ids].filter(id => !names(list).has(id)), [], list);
+});
+
 test('The preview knows every scene and light', async () => {
   const list = JSON.parse(await readFile(new URL('../illustrated/images/scenes.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.scenes.map(s => s.key), SCENES.map(s => s.key)); assert.deepEqual(list.lights, LIGHTS);
@@ -128,7 +134,7 @@ test('The catalogue shows every character of the pictures in each of its poses, 
   const file = name => readFile(new URL(`../illustrated/images/${name}`, import.meta.url), 'utf8'), listed = new Set(), drawn = new Set();
   for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
   for (const { key, who, poses } of PORTRAITS) for (const { key: name, see } of poses) {
-    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, LIGHTS[0]); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: '76' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep' }[pose] ?? 'alone';
+    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, LIGHTS[0]); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night' }[pose] ?? 'alone';
     if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
     assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
   }

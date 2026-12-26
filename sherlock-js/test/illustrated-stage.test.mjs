@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { holdTrains, LEAVE, parkCabs, STAY, stageOf, lightOf, tidy } from '../illustrated/stage.mjs';
+import { holdTrains, LEAVE, minutesOf, parkCabs, STAY, stageOf, TEARS, lightOf, tidy } from '../illustrated/stage.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const data = await read('../data/game.json'), { scenes } = await read('../illustrated/images/scenes.json');
-function game() {
-  const session = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' });
+function game(seed = 1) {
+  const session = new ClientSession(data, { npc_profile: 'world-v5', seed, random_model: 'substitute' });
   const stage = () => stageOf(session.request('state'), session.game.world.entities, scenes);
   const play = (...commands) => { for (const command of commands) { let r = session.request('start-command', { command }); while (r.running) r = session.request('continue-command', { job: r.job, interrupt: false }); } return stage(); };
   return { session, stage, play };
@@ -162,10 +162,36 @@ test('Straker waits at Leatherhead station, and the train from London stands at 
 
 test('Basil is where the game takes him, and at night he sleeps in his own bed: the rules make a thing of him', () => {
   const { session, stage } = game(), basil = (at = 'standing', pose = 'alone') => ({ who: 6, at, pose }), entities = session.game.world.entities;
-  session.game.teleport(67); assert.equal(stage().key, 'brown-sitting-room'); assert.deepEqual(stage().cast, [holmes('standing'), basil()]);
+  session.game.teleport(67); assert.equal(stage().key, 'brown-sitting-room'); assert.deepEqual(stage().cast, [holmes('standing'), { who: 5, at: 'standing', pose: 'alone' }, basil()]);
   // His own program turns him into "sleeping basil phipps", and back: seen with a light, or when the day begins.
   const view = (change, state = {}) => stageOf({ ...session.request('state'), room: 61, dark: false, ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes), here = { rooms: [61], parent: null };
   assert.deepEqual(view({ 0: here, 6: here }).cast, [holmes('standing'), basil()]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }).cast, [holmes('standing'), basil(76, 'asleep')]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }, { dark: true }).cast, [holmes('standing')]);
+});
+
+test('Daphne stands or sits on the sofa of the sitting room, in the evening in her wrapper, and at night she sleeps in her bed', () => {
+  const { session } = game(), entities = session.game.world.entities, daphne = (at, pose = 'alone') => ({ who: 5, at, pose });
+  const view = (room, change, clock = {}, light) => { const state = session.request('state'); return stageOf({ ...state, room, dark: false, clock: { ...state.clock, ...clock } }, entities.map(e => ({ ...e, ...change[e.id] })), scenes, light).cast.filter(c => c.who === 5); }, at = (room, parent = null) => ({ 0: { rooms: [room], parent: null }, 5: { rooms: [room], parent } }), evening = { hour: 8, minute: 10, period: 'pm' };
+  assert.deepEqual(view(67, at(67)), [daphne('standing')]); assert.deepEqual(view(67, at(67, 60)), [daphne(60)]);
+  assert.deepEqual(view(67, at(67), evening), [daphne('standing', 'night')]); assert.deepEqual(view(67, at(67, 60), evening), [daphne(60, 'night')]); assert.deepEqual(view(67, at(67), {}, 'night'), [daphne('standing', 'night')], 'the debug switch');
+  assert.deepEqual(view(74, { ...at(74), 5: { rooms: [74], parent: null, person: false } }, evening), [daphne('bed', 'asleep')]);
+});
+
+test('In some games Daphne sits down on Monday afternoon, by her own program', () => {
+  const { session, stage, play } = game(4), at = () => stage().cast.find(c => c.who === 5)?.at; session.game.teleport(67); assert.equal(at(), 'standing');
+  for (let i = 0; i < 120 && at() === 'standing'; i++) play('WAIT'); assert.equal(at(), 60); assert.equal(stage().key, 'brown-sitting-room');
+});
+
+test('When the text says that Daphne breaks down, the picture shows it for a few minutes, and the game does not notice', async () => {
+  const { createPicture } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], poses = ['alone', 'sobbing', 'night'].map(pose => ({ dataset: { who: '5', at: 'standing', pose }, setAttribute(name, value) { this[name] = value; } }));
+  const layer = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: what => what === '[data-who]' ? poses : [] }); globalThis.fetch = async () => ({ ok: true, text: async () => '<svg/>' }); globalThis.document = { createElement: layer };
+  try {
+    const { session } = game(), box = { ...layer(), querySelectorAll: () => [layer()] }, draw = createPicture(box, scenes), shown = () => poses.filter(g => g.display === 'inline').map(g => g.dataset.pose); session.game.teleport(67);
+    const r = session.request('start-command', { command: 'SAY TO DAPHNE "TELL ME WHAT HAPPENED"' }), state = { ...session.request('state'), exits: [] }, was = JSON.stringify(session.request('state')), entities = session.game.world.entities.map(e => e.id === 5 ? { ...e, parent: null, rooms: [67] } : e);
+    const later = minutes => { const m = minutesOf(state.clock) + minutes; return { ...state, clock: { ...state.clock, hour: Math.floor(m % 1440 / 60) % 12 || 12, minute: m % 60, day: Math.floor(m / 1440), period: m % 1440 < 720 ? 'am' : 'pm' } }; };
+    await draw(state, entities); assert.deepEqual(shown(), ['alone']); draw.hear('You talk to Daphne Strachan.'); assert.deepEqual(shown(), ['alone']);
+    for (const m of r.messages) draw.hear(m.text); assert.deepEqual(shown(), ['sobbing'], 'the words of the game have changed'); assert.equal(JSON.stringify(session.request('state')), was);
+    await draw(later(TEARS - 1), entities); assert.deepEqual(shown(), ['sobbing']); await draw(later(TEARS), entities); assert.deepEqual(shown(), ['alone']); await draw(later(-1), entities); assert.deepEqual(shown(), ['alone'], 'an older game was loaded');
+  } finally { [globalThis.fetch, globalThis.document] = before; }
 });
 
 test('In a cab there is one place between Holmes and Watson, and the Major never needs a train', () => {

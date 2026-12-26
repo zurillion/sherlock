@@ -83,7 +83,7 @@ try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   const show = createPicture(arrange(), scenes); nightSwitch(show); follow();
   const voice = speaker({ go }); modelSwitch(voice.id);
-  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return show(state, entities); }, text: tidy };
+  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return show(state, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;

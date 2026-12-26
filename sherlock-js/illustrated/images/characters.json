@@ -384,6 +384,89 @@
    ]
   },
   {
+   "key": "daphne",
+   "who": 5,
+   "name": "Daphne Strachan",
+   "short": "Daphne",
+   "game": "daphne strachan",
+   "cm": 180,
+   "line": "Altissima, pallida, e sola con il suo dolore.",
+   "poses": [
+    {
+     "key": "home",
+     "name": "In piedi",
+     "see": {
+      "scene": "brown-sitting-room",
+      "daphne": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "sobbing",
+     "name": "Quando crolla",
+     "see": {
+      "scene": "brown-sitting-room",
+      "daphne": "sobbing"
+     },
+     "feet": true
+    },
+    {
+     "key": "night",
+     "name": "La sera",
+     "see": {
+      "scene": "brown-sitting-room",
+      "light": "night",
+      "daphne": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "sofa",
+     "name": "Sul divano",
+     "see": {
+      "scene": "brown-sitting-room",
+      "daphne": "sofa"
+     }
+    },
+    {
+     "key": "sofanight",
+     "name": "Sul divano, la sera",
+     "see": {
+      "scene": "brown-sitting-room",
+      "light": "night",
+      "daphne": "sofa"
+     }
+    },
+    {
+     "key": "asleep",
+     "name": "Addormentata",
+     "see": {
+      "scene": "brown-daphnes-room",
+      "light": "night",
+      "daphne": "asleep"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Molto alta, sottile e fragile. Pelle eburnea, occhi chiari, capelli rosso rame: raccolti di giorno, sciolti la sera. Abito di velluto verde con le maniche di seta dorata."
+    ],
+    [
+     "Nel gioco",
+     "Sta nel salotto dei Brown, in piedi o sul divano, e piange piano. Se le si chiede che cosa è successo, crolla. Verso le nove di sera va a letto, e diventa un oggetto: «sleeping daphne strachan»."
+    ],
+    [
+     "Da dove viene",
+     "L’altezza, il pallore e i capelli sono un’idea di chi gioca, e ricordano Elizabeth Siddal. L’abito riprende un modello di Liberty del 1894 circa, al Victoria and Albert Museum."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto, il nastro nero del lutto, la vestaglia della sera: il gioco non dice com’è fatta."
+    ]
+   ]
+  },
+  {
    "key": "basil",
    "who": 6,
    "name": "Basil Phipps",
@@ -593,7 +676,6 @@
   }
  ],
  "undrawn": [
-  "Daphne Strachan",
   "Tricia Fender",
   "il giardiniere",
   "la cuoca",

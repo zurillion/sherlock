@@ -3,6 +3,7 @@
 import { INK } from './kit.mjs';
 import { SKIN, RUDDY, LINEN, GOLD, BLACK, GOWN, QUILT, CLOTH, CAPE, TWEED, MUSTARD, NAVY, SILK, ULSTER, DUST, SERGE, SALLOW, tube, fist, hand, grip, atop, resting, palm, shoe, slipper, neck, collar, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
 import { holmesHead, chineseHead, lestradeHead, stoutHead, strakerHead, thinHead, watsonHead } from './heads.mjs';
+import { daphneAsleep, daphneNight, daphneOnSofa, daphneSobbing, daphneStanding } from './daphne.mjs';
 import { basilAsleep, basilHome, basilPassenger, basilRiding, basilStreet, majorRiding, majorShaken, majorStanding } from './suspects.mjs';
 import { edges } from './figure.mjs';
 import { lapChecks, lapPatch, oldHead, oldPassenger, oldRiding, oldSeated, oldStanding, plaid, sleeve as oldSleeve, trunk } from './old-man.mjs';
@@ -427,7 +428,8 @@ export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man
 
 
 export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding }, straker: { home: strakerStanding, street: strakerStanding },
-  basil: { home: basilHome, street: basilStreet }, major: { home: majorStanding, street: majorStanding, shaken: majorShaken } };
+  basil: { home: basilHome, street: basilStreet }, major: { home: majorStanding, street: majorStanding, shaken: majorShaken },
+  daphne: { home: daphneStanding, sobbing: daphneSobbing, night: daphneNight } };
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
@@ -532,4 +534,6 @@ export const PASSENGER = {
 };
 
 /** In bed, the head to the right: first what the covers hide in part, then what lies over them. Origin at the neck. */
-export const ASLEEP = { basil: basilAsleep };
+export const ASLEEP = { basil: basilAsleep, daphne: daphneAsleep };
+/** With the arms on the back of a sofa that we see from behind: by day and by night. */
+export const LOUNGING = { daphne: { alone: f => daphneOnSofa(f), night: f => daphneOnSofa(f, { night: true }) } };

@@ -1,15 +1,19 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
-//              2 Lestrade, 4 Straker, 6 Basil Phipps, 7 Major Ffoulkes
-//   data-at    "standing", the entity of the armchair or of the bed, "cab" or "train"
-//   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees) or "asleep"
+//              2 Lestrade, 4 Straker, 5 Daphne Strachan, 6 Basil Phipps, 7 Major Ffoulkes
+//   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
+//              has none, "cab" or "train"
+//   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
+//              and for Daphne "sobbing" and, in the evening, "night"
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 import { Figure } from './figure.mjs';
-import { ASLEEP, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
+import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 6: 'basil', 7: 'major' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
+/** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
+const MOODS = { 5: ['sobbing', 'night'] };
 
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
@@ -29,8 +33,8 @@ export function standing(s, dress, { z = 0, ...spots }) {
 }
 /** One of them, on their feet at a point: [x, y, turned to the left]. */
 export function person(s, dress, who, [x, y, flip = false], z = 0) {
-  papers(who, paper => {
-    place(s, `w${who}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'alone', ...sheet(paper) }, f => (STANDING[WHO[who]][dress] ?? STANDING[WHO[who]].home)(f, paper),
+  for (const pose of ['alone', ...MOODS[who] ?? []]) papers(who, paper => {
+    const set = STANDING[WHO[who]]; place(s, `w${who}${pose === 'alone' ? '' : pose[0]}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': pose, ...sheet(paper) }, f => (set[pose] ?? set[dress] ?? set.home)(f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
   });
 }
@@ -57,10 +61,13 @@ export function passengers(s, spots) {
   });
 }
 
-/** Somebody in bed, the head on the pillow at a point: `covers` draws what is pulled over them. */
-export function asleep(s, who, bed, at, turn, covers) {
+/** Somebody sitting sideways on a sofa that we see from behind, with the arms on the top of its back, at a point. */
+export function lounging(s, who, sofa, at) { for (const [pose, draw] of Object.entries(LOUNGING[WHO[who]])) place(s, `s${who}${pose[0]}`, at, false, { 'data-who': who, 'data-at': sofa, 'data-pose': pose }, draw); }
+
+/** Somebody in bed, the head on the pillow at a point: `covers` draws what is pulled over them, `under` what they lie on. */
+export function asleep(s, who, bed, at, turn, covers, under = () => {}) {
   s.group({ 'data-who': who, 'data-at': bed, 'data-pose': 'asleep', display: 'none' }, () => {
     const [x, y] = s.project(at), k = s.scale(at) / 100, part = (name, options) => { const f = new Figure(`b${who}${name}`); ASLEEP[WHO[who]](f, options); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
-    part('u', { over: false }); covers(); part('o', { over: true });
+    under(); part('u', { over: false }); covers(); part('o', { over: true });
   });
 }
