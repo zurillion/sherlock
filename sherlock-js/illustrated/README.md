@@ -51,6 +51,9 @@ l’originale Z80 non sono collegati.
 - **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
   mostra la stanza accanto; ciò che sta in un cassetto, in una cassaforte o sotto un lenzuolo si vede quando
   lo si può vedere nel gioco. Vedi [Dentro le tre case](locations/leatherhead-houses.md).
+- **Leatherhead all’aperto**: vicoli, cancelli, i nove sentieri del giardino dei Brown, il ponte e il ruscello. Con le
+  stazioni e la strada sono disegnate tutte le locazioni della zona. Vedi
+  [Vicoli, cancelli, giardino e ruscello](locations/leatherhead-garden.md).
 - **Treni**: ai quattro binari di King’s Cross e ai due di Leatherhead si vedono finché prendono passeggeri,
   a questo binario e a quello di fronte. Un WAIT passa i suoi minuti in un attimo:
   un treno che arriva e riparte in uno solo resta comunque in vista tre secondi, poi
@@ -88,7 +91,8 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
    `art/stock.mjs`: ogni pezzo dichiara lo spazio che occupa e il programma ricava chi
    copre chi; se due pezzi si coprono a vicenda, la prova automatica lo dice. Le stanze di Leatherhead
    fanno lo stesso con `art/pile.mjs`: `art/interior.mjs` legge muri, porte e finestre dal plastico,
-   `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case.
+   `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case. Per i
+   luoghi all’aperto `art/country.mjs` legge dal plastico terreno, case, piante e arredi.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
 

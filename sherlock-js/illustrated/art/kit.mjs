@@ -27,7 +27,7 @@ export function dice(seed) {
 
 /** Points along an SVG-like path (M L C Q Z, absolute), for curves on surfaces. */
 export function trace(d, steps = 7) {
-  const t = d.match(/[MLCQZ]|-?\d*\.?\d+/g), out = []; let i = 0, cmd = 'M', p = [0, 0];
+  const t = d.match(/[MLCQZ]|-?\d*\.?\d+(?:e[-+]?\d+)?/g), out = []; let i = 0, cmd = 'M', p = [0, 0];
   const num = () => Number(t[i++]), pt = () => [num(), num()];
   while (i < t.length) {
     if (/[A-Z]/.test(t[i])) cmd = t[i++];
@@ -129,6 +129,7 @@ export class Scene {
   group(attrs, draw) { this.raw(`<g${Scene.attrs(attrs)}>`); draw(); return this.raw('</g>'); }
   /** What is drawn flat on the screen, but stands at a place: `check.mjs` then knows how far it is. */
   stand(at, draw) { draw(); return this; }
+  /** Draws inside an outline. `check.mjs` takes it for an opening on what is beyond, unless a third argument says that it only trims what is drawn. */
   clip2(points, draw) {
     const id = this.id('c'); this.defs.push(`<clipPath id="${id}"><path d="${Scene.d(points, true)}"/></clipPath>`);
     const old = this.pane; if (old) { const x = points.map(p => p[0]), y = points.map(p => p[1]); this.pane = [Math.max(old[0], Math.min(...x) - 2), Math.max(old[1], Math.min(...y) - 2), Math.min(old[2], Math.max(...x) + 2), Math.min(old[3], Math.max(...y) + 2)]; }

@@ -11,6 +11,9 @@ export class Pile {
   /** foot: [x0, y0, x1, y1], or the corners of a convex outline, or the two ends of a wall;
    *  z: how low and how high. Where two pieces share the same room, the first comes first. */
   add(foot, z, draw, name = '') {
+    if (foot[0]?.foot) { // A thing of several solids, painted in one go: it is behind another when all of them are.
+      const all = foot.map(q => new Pile(this.s).add(q.foot, q.z, null).parts[0]), pts = all.flatMap(q => q.foot); this.parts.push({ all, foot: pts, z: [Math.min(...all.map(q => q.z[0])), Math.max(...all.map(q => q.z[1]))], draw, name }); return this;
+    }
     let f = typeof foot[0] === 'number' ? box2(foot[0], foot[1], foot[2] - foot[0], foot[3] - foot[1]) : foot;
     if (f.length > 2 && f.reduce((a, p, i) => { const q = f[(i + 1) % f.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) < 0) f = [...f].reverse();
     this.parts.push({ foot: f, z, draw, name }); return this;
@@ -32,7 +35,7 @@ export class Pile {
       const c = v.map(q => s.flat([q[0], Math.max(q[1], .05), q[2]])), x = c.map(q => q[0]), y = c.map(q => q[1]), seen = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)];
       if (seen[1] < win[0] || seen[0] > win[2] || seen[3] < win[1] || seen[2] > win[3]) continue; list.push({ ...p, i, seen, after: new Set() });
     }
-    list.forEach((p, i) => { for (let j = i + 1; j < list.length; j++) { const q = list[j]; if (p.seen[0] > q.seen[1] || q.seen[0] > p.seen[1] || p.seen[2] > q.seen[3] || q.seen[2] > p.seen[3]) continue; const a = behind(p, q, eye), b = behind(q, p, eye); if (a && b) continue; if (a || !b) q.after.add(p); else p.after.add(q); } });
+    list.forEach((p, i) => { for (let j = i + 1; j < list.length; j++) { const q = list[j]; if (p.seen[0] > q.seen[1] || q.seen[0] > p.seen[1] || p.seen[2] > q.seen[3] || q.seen[2] > p.seen[3]) continue; let a = rests(p, q, eye), b = rests(q, p, eye); if (!a && !b && (p.core || q.core)) { const m = p.core ?? p, n = q.core ?? q; a = rests(m, n, eye); b = rests(n, m, eye); } if (a && b) continue; if (a || !b) q.after.add(p); else p.after.add(q); } });
     const left = [...list]; while (left.length) {
       let k = left.findIndex(p => !p.after.size); if (k < 0) { const walk = [left[0]]; for (;;) { const next = [...walk.at(-1).after][0], i = walk.indexOf(next); if (i >= 0) { KNOTS.push(`${this.name}: ${walk.slice(i).map(p => p.name || p.foot.flat().map(v => +v.toFixed(2)).join(' ')).join(' | ')}`); break; } walk.push(next); } k = left.reduce((b, p, i) => p.after.size < left[b].after.size ? i : b, 0); }
       const [p] = left.splice(k, 1); p.draw(s); for (const q of left) q.after.delete(p);
@@ -42,6 +45,8 @@ export class Pile {
 }
 const room = pts => { const r = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity]; for (const p of pts) for (let k = 0; k < 3; k++) { r[2 * k] = Math.min(r[2 * k], p[k]); r[2 * k + 1] = Math.max(r[2 * k + 1], p[k]); } return r; };
 
+/** p cannot hide q. */
+export const rests = (p, q, eye) => (p.all ?? [p]).every(a => (q.all ?? [q]).every(b => behind(a, b, eye)));
 /** True when a flat surface parts the two and the eye is on q's side of it: then p cannot hide q. */
 function behind(p, q, eye) {
   if (p.z[1] <= q.z[0] + EPS && eye[2] >= p.z[1] - EPS || p.z[0] >= q.z[1] - EPS && eye[2] <= p.z[0] + EPS) return true;

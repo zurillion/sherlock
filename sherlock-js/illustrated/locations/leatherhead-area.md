@@ -11,8 +11,10 @@ cosa** prima di disegnare le immagini, perché da molti posti se ne vedono altri
 - **La pianta** è in `area/leatherhead.mjs`, in metri: x verso est, y verso nord, origine
   all’incrocio di Main Street già disegnato. È solo un elenco di misure.
 - **I punti di vista** sono già nel formato delle scene: `eye(62)` dà la camera da passare a
-  `new Scene({ camera })`. Il disegno definitivo parte da lì: le stanze sono già disegnate così,
-  vedi [dentro le tre case](leatherhead-houses.md).
+  `new Scene({ camera })`. Tutte le immagini partono da lì: vedi [dentro le tre case](leatherhead-houses.md) e
+  [vicoli, cancelli, giardino e ruscello](leatherhead-garden.md).
+- **Alberi, aiuole e arredi del giardino** sono in `area/garden.mjs`, la forma del ponte in `area/bridge.mjs`: il
+  plastico e le immagini leggono gli stessi elenchi, quindi mostrano le stesse cose negli stessi punti.
 - **Il controllo** è `test/leatherhead-area.test.mjs`: confronta la pianta con le uscite del gioco.
   `test/leatherhead-live.test.mjs` controlla personaggi e oggetti.
 
@@ -169,8 +171,7 @@ Restano fuori la 102 (il cortile davanti alla casa di Basil a Londra) e la 103 (
 - Alcune porte sono la stessa cosa in case diverse, e si aprono insieme: la porta d’ingresso di Basil
   e dei Jones (con Baker Street), quella del soggiorno (Basil e Jones), della sala da pranzo (Brown e
   Jones), la «plain door» di tutte e tre. Vedi [Porte condivise](../../PORTE-E-NOTIFICHE.md).
-- Il modellino è fatto di volumi: mattoni, cornici, arredi e piante si decidono nelle descrizioni delle
-  singole locazioni.
+- Il modellino è fatto di volumi: mattoni, cornici e arredi delle stanze stanno nelle descrizioni e nelle immagini.
 
 ## Riferimenti
 

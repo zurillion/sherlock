@@ -21,7 +21,8 @@ Regole comuni:
 - le scale salgono davvero da un piano all’altro: il buco nel soffitto è quello del plastico;
 - la notte ha due luci nella stessa immagine: con le lampade accese e come quando il gioco dice che è buio,
   con il solo chiarore dei vetri e della brace. Quale si vede lo decide il gioco;
-- le finestre mostrano per ora un vetro chiaro: ci metteremo il giardino vero, quando sarà disegnato.
+- le finestre mostrano il giardino vero, con le piante e le case al loro posto: lo disegna lo stesso programma dei
+  [luoghi all’aperto](leatherhead-garden.md), dall’occhio della stanza.
 
 ## Casa Brown
 

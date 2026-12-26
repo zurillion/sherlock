@@ -229,6 +229,121 @@
    "key": "jones-bedroom",
    "room": 101,
    "name": "Mrs Jones’ room"
+  },
+  {
+   "key": "cobden-lane",
+   "room": 51,
+   "name": "Cobden Lane"
+  },
+  {
+   "key": "small-lane",
+   "room": 52,
+   "name": "Small Lane"
+  },
+  {
+   "key": "basil-yard",
+   "room": 60,
+   "name": "Basil’s small yard"
+  },
+  {
+   "key": "brown-gate",
+   "room": 62,
+   "name": "The Browns’ front gate"
+  },
+  {
+   "key": "brown-door",
+   "room": 63,
+   "name": "The Browns’ front door"
+  },
+  {
+   "key": "garden-path",
+   "room": 76,
+   "name": "Garden path"
+  },
+  {
+   "key": "garden-west-side",
+   "room": 77,
+   "name": "Winding garden path, west side"
+  },
+  {
+   "key": "garden-fork",
+   "room": 78,
+   "name": "Winding garden path, the hut"
+  },
+  {
+   "key": "garden-pool",
+   "room": 79,
+   "name": "Winding garden path, the pool"
+  },
+  {
+   "key": "garden-beech",
+   "room": 80,
+   "name": "Winding garden path, the beech"
+  },
+  {
+   "key": "garden-hedge",
+   "room": 81,
+   "name": "Winding garden path, the hedge"
+  },
+  {
+   "key": "garden-sundial",
+   "room": 82,
+   "name": "Winding garden path, the sundial"
+  },
+  {
+   "key": "garden-seat",
+   "room": 83,
+   "name": "Winding garden path, the seat"
+  },
+  {
+   "key": "garden-arch",
+   "room": 84,
+   "name": "Winding garden path, the arch"
+  },
+  {
+   "key": "garden-roses",
+   "room": 85,
+   "name": "Winding garden path, the roses"
+  },
+  {
+   "key": "garden-east-drive",
+   "room": 86,
+   "name": "Winding garden path, the drive"
+  },
+  {
+   "key": "garden-island",
+   "room": 87,
+   "name": "Winding garden path, the stream"
+  },
+  {
+   "key": "bridge-east",
+   "room": 88,
+   "name": "East side of the bridge"
+  },
+  {
+   "key": "bridge-west",
+   "room": 89,
+   "name": "West side of the bridge"
+  },
+  {
+   "key": "footbridge-south",
+   "room": 90,
+   "name": "South side of the footbridge"
+  },
+  {
+   "key": "footbridge-north",
+   "room": 91,
+   "name": "North side of the footbridge"
+  },
+  {
+   "key": "jones-gate",
+   "room": 92,
+   "name": "Mrs Jones’ front gate"
+  },
+  {
+   "key": "jones-door",
+   "room": 93,
+   "name": "Mrs Jones’ front door"
   }
  ]
 }

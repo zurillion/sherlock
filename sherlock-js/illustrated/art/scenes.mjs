@@ -4,6 +4,7 @@ import './brown.mjs';
 import { cab } from './cab.mjs';
 import { closet } from './closet.mjs';
 import { compartment } from './compartment.mjs';
+import { outdoors } from './country.mjs';
 import { hallway } from './hallway.mjs';
 import { roomScene } from './interior.mjs';
 import './jones.mjs';
@@ -59,4 +60,27 @@ export const SCENES = [
   { key: 'jones-dining-room', room: 99, name: 'Mrs Jones’ dining room', draw: roomScene(99, 'Mrs Jones’ dining room') },
   { key: 'jones-passage', room: 100, name: 'Mrs Jones’ small passage', draw: roomScene(100, 'Mrs Jones’ small passage') },
   { key: 'jones-bedroom', room: 101, name: 'Mrs Jones’ room', draw: roomScene(101, 'Mrs Jones’ room') },
+  { key: 'cobden-lane', room: 51, name: 'Cobden Lane', draw: outdoors(51, 'Cobden Lane') },
+  { key: 'small-lane', room: 52, name: 'Small Lane', draw: outdoors(52, 'Small Lane') },
+  { key: 'basil-yard', room: 60, name: 'Basil’s small yard', draw: outdoors(60, 'Basil’s small yard') },
+  { key: 'brown-gate', room: 62, name: 'The Browns’ front gate', draw: outdoors(62, 'The Browns’ front gate') },
+  { key: 'brown-door', room: 63, name: 'The Browns’ front door', draw: outdoors(63, 'The Browns’ front door') },
+  { key: 'garden-path', room: 76, name: 'Garden path', draw: outdoors(76, 'Garden path') },
+  { key: 'garden-west-side', room: 77, name: 'Winding garden path, west side', draw: outdoors(77, 'Winding garden path, west side') },
+  { key: 'garden-fork', room: 78, name: 'Winding garden path, the hut', draw: outdoors(78, 'Winding garden path, the hut') },
+  { key: 'garden-pool', room: 79, name: 'Winding garden path, the pool', draw: outdoors(79, 'Winding garden path, the pool') },
+  { key: 'garden-beech', room: 80, name: 'Winding garden path, the beech', draw: outdoors(80, 'Winding garden path, the beech') },
+  { key: 'garden-hedge', room: 81, name: 'Winding garden path, the hedge', draw: outdoors(81, 'Winding garden path, the hedge') },
+  { key: 'garden-sundial', room: 82, name: 'Winding garden path, the sundial', draw: outdoors(82, 'Winding garden path, the sundial') },
+  { key: 'garden-seat', room: 83, name: 'Winding garden path, the seat', draw: outdoors(83, 'Winding garden path, the seat') },
+  { key: 'garden-arch', room: 84, name: 'Winding garden path, the arch', draw: outdoors(84, 'Winding garden path, the arch') },
+  { key: 'garden-roses', room: 85, name: 'Winding garden path, the roses', draw: outdoors(85, 'Winding garden path, the roses') },
+  { key: 'garden-east-drive', room: 86, name: 'Winding garden path, the drive', draw: outdoors(86, 'Winding garden path, the drive') },
+  { key: 'garden-island', room: 87, name: 'Winding garden path, the stream', draw: outdoors(87, 'Winding garden path, the stream') },
+  { key: 'bridge-east', room: 88, name: 'East side of the bridge', draw: outdoors(88, 'East side of the bridge') },
+  { key: 'bridge-west', room: 89, name: 'West side of the bridge', draw: outdoors(89, 'West side of the bridge') },
+  { key: 'footbridge-south', room: 90, name: 'South side of the footbridge', draw: outdoors(90, 'South side of the footbridge') },
+  { key: 'footbridge-north', room: 91, name: 'North side of the footbridge', draw: outdoors(91, 'North side of the footbridge') },
+  { key: 'jones-gate', room: 92, name: 'Mrs Jones’ front gate', draw: outdoors(92, 'Mrs Jones’ front gate') },
+  { key: 'jones-door', room: 93, name: 'Mrs Jones’ front door', draw: outdoors(93, 'Mrs Jones’ front door') },
 ];

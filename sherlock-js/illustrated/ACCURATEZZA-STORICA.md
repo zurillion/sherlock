@@ -50,8 +50,8 @@ niente reticelle del gas rivolte in giù (dal 1897) e niente automobili.
 
 ## 3. Le locazioni già disegnate
 
-Quarantaquattro, in due versioni, giorno e notte: le diciannove di questa sezione e le venticinque stanze delle tre
-case di Leatherhead, nella sezione 6.
+Sessantasette, in due versioni, giorno e notte: le diciannove di questa sezione e, nella sezione 6, le venticinque
+stanze delle tre case di Leatherhead e i ventitré luoghi all’aperto.
 
 ### Baker Street (5 locazioni)
 
@@ -144,8 +144,9 @@ lo si riconosca: è una licenza.
 ## 6. Le tre case di Leatherhead e il loro giardino
 
 Le locazioni dalla 51 alla 101, senza le stazioni, sono nel [plastico](locations/leatherhead-area.md) con misure,
-porte e finestre. Qui c’è la ricerca che decide materiali e arredi. **Le venticinque stanze sono disegnate** e
-descritte una per una in [dentro le tre case](locations/leatherhead-houses.md); i ventitré luoghi all’aperto non ancora.
+porte e finestre. Qui c’è la ricerca che decide materiali e arredi. **Sono tutte disegnate**: le venticinque stanze,
+descritte in [dentro le tre case](locations/leatherhead-houses.md), e i ventitré luoghi all’aperto, descritti in
+[vicoli, cancelli, giardino e ruscello](locations/leatherhead-garden.md).
 
 ### Che cosa chiede il gioco
 
@@ -253,6 +254,23 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 - **Il ruscello** è inventato; il fiume [Mole](https://en.wikipedia.org/wiki/River_Mole) no. A Leatherhead il fiume
   lascia il gesso per l’argilla e riceve sorgenti dal letto: rive basse, prati, boscaglia.
 
+### All’aperto: che cosa abbiamo disegnato, e che cosa è scelta nostra
+
+| Nel disegno | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Panchina di ghisa con le felci (83) | Il modello «Fern and Blackberry», attribuito a Coalbrookdale, seconda metà del secolo: [National Trust](https://www.nationaltrustcollections.org.uk/object/608394.2), [Johnston Collection](https://explore.johnstoncollection.org/objects/1401). La registrazione del 1858 la dice solo [un antiquario](https://www.1stdibs.com/furniture/building-garden/garden-furniture/cast-iron-fern-blackberry-bench/id-f_703929) | Documentato il modello, semplificato il disegno |
+| Davanti alla villa quasi solo prato, con poche aiuole di forma semplice | Frank J. Scott, riassunto dalla [Mississippi State University](https://extension.msstate.edu/publications/landscape-design-for-homes-the-late-victorian-era-1860-1900) (fonte americana); ville inglesi: [English Heritage](https://www.english-heritage.org.uk/learn/story-of-england/victorian/victorians-landscape), [Sunnycroft](https://www.nationaltrust.org.uk/visit/shropshire-staffordshire/sunnycroft/the-garden-at-sunnycroft) | Documentato il gusto |
+| Cortile di Basil: pompa vicino alla porta, gabinetto in fondo, carbone, tinozza di zinco appesa | [Case prima del 1900](https://www.1900s.org.uk/pre-1900s-properties.htm), [la scullery](https://1900s.org.uk/1900s-scullery.htm): ricordi di case di città, un po’ più tarde | Documentato altrove |
+| I mattoni per terra e i fili del bucato nel cortile | Non abbiamo trovato una fonte | Ricostruito |
+| Tetto dei Jones ripido, con tegole piane d’argilla | [Tegole del Surrey e del Sussex](https://buildingconservation.com/articles/hangingtiles/hangingtiles.htm), [consigli del comune di Spelthorne](https://www.spelthorne.gov.uk/sites/default/files/migration/media/2306/Roof-Repairs-to-Historic-Buildings/pdf/advisory_leaflet_5_roof_repairs_to_historic_buildings.pdf) | Documentato |
+| Nessun campo da croquet | Era la moda di prima: [passa alla fine degli anni Settanta](https://www.english-heritage.org.uk/members-area/members-magazine/enjoying-the-outdoors-the-victorian-way/) | Documentato |
+| Araucaria e sequoia ancora giovani; rododendri, allori, cedro, faggio rosso, salice piangente | Le piante da esposizione qui sopra; quali fossero, e dove, lo decidiamo noi | Ricostruito |
+| Giunchi, salcerella e salici capitozzati lungo il ruscello | Le piante delle rive del Mole non le abbiamo trovate | Ricostruito |
+| Capanno rustico, arco di rose, meridiana, carriola, alveari di paglia | Cose comuni nei giardini del tempo, senza un esemplare preciso | Ricostruito |
+| Nessun lampione nei vicoli e in giardino | Il gioco li dice bui; il gas era in strada | Documentato dal gioco |
+| Cancellata di ferro con pilastri e palle di pietra | La cancellata è dell’originale, le palle sono nostre | Ricostruito |
+| Fiori di fine estate, luna, posizione di ogni pianta | — | **Inventato** |
+
 ## 7. Dove il gioco vince sulla storia
 
 | Nel gioco | In realtà |
@@ -272,6 +290,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 - La facciata dello Swan Hotel, il primo posto di polizia, l’uniforme della polizia del Surrey.
 - La data dell’officina del gas di Leatherhead.
 - Una fonte buona sulle camere da letto e sulle casseforti a muro.
+- Le piante delle rive del Mole, i cortili di servizio delle ville in affitto, le ringhiere delle passerelle private.
 - Le schede di Historic England delle due case a graticcio di Leatherhead e di Town Bridge: il sito non si lascia
   leggere dai nostri strumenti, quindi restano come collegamenti da guardare a mano.
 
@@ -279,5 +298,6 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 26 dicembre 2026 | Disegnati i 23 luoghi all’aperto di Leatherhead: vicoli, cancelli, giardino, ruscello. Aggiunte le fonti su panchina, aiuole, cortile, tegole e che cosa è scelta nostra |
 | 26 dicembre 2026 | Disegnate le 25 stanze delle case Brown, Basil e Jones: aggiunto che cosa è documentato e che cosa è scelta nostra |
 | 26 dicembre 2026 | Prima stesura: raccoglie la ricerca di Baker Street, cab, King’s Cross, treni, Leatherhead e personaggi. Aggiunta la ricerca per le tre case e il giardino, non ancora disegnati |
