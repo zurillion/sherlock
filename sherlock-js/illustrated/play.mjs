@@ -102,13 +102,13 @@ $('form').onsubmit = event => {
 };
 $('command').onkeydown = event => {
   if (event.key === 'Enter' && event.shiftKey && !event.isComposing && !$('command').value.trim()) { event.preventDefault(); if (!event.repeat) run(null); return; }
-  if ($('tab').checked && !$('command').readOnly) completeField(event, words, { first: ['turbo'] });
+  if ($('tab').checked) completeField(event, words, { first: ['turbo'] });
   if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return; event.preventDefault();
   at = Math.max(0, Math.min(history.length, at + (event.key === 'ArrowUp' ? -1 : 1))); $('command').value = history[at] ?? '';
 };
 addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repeat && waiting) { event.preventDefault(); interrupt = true; } }, true);
 // The same choice as in the general page.
-const TAB = 'sherlock-tab-completion'; try { $('tab').checked = localStorage.getItem(TAB) === 'true'; } catch { /* No storage. */ }
+const TAB = 'sherlock-tab-completion'; try { $('tab').checked = localStorage.getItem(TAB) !== 'false'; } catch { /* No storage. */ }
 $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').checked)); } catch { /* It just will not be remembered. */ } focus(); };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 

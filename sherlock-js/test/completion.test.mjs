@@ -22,7 +22,7 @@ test('Tab adds the letters that are certain, and no others',()=>{
  for(const [line,rest] of [['EXAM','INE'],['les','trade'],['OPEN DOO','R'],['SAY TO WATS','ON'],['SAY TO WATSON "FOLL','OW'],['LOOK.NORTHW','EST'],['UNLOC','K'],['SOU','TH']])assert.equal(tab(line),rest,line);
  // Several words and no letter in common, a whole word, a word that does not exist, a time, a space.
  for(const line of ['G','OP','SOUTH','WATSON','ZZ','HOLM','WAIT UNTIL 8.30A','OPEN ','8'])assert.equal(tab(line),'',line);
- assert.equal(completion('MOR',words),'NING');assert.equal(tab(''),null);assert.equal(tab('  '),null);
+ assert.equal(completion('MOR',words),'NING');assert.equal(tab(''),'');assert.equal(tab('  '),'');
 });
 
 test('TURBO is a word only at the start, and only where the page takes it',()=>{
@@ -35,11 +35,13 @@ function field(value,at=value.length,maxLength=128){
 }
 function press(target,event={}){const e={key:'Tab',target,prevented:false,preventDefault(){e.prevented=true;},...event};completeField(e,words,{first});return e;}
 
-test('In the field the word is finished at the cursor, and Tab keeps its use on an empty line',()=>{
+test('In the field the word is finished at the cursor, and only Shift+Tab leaves it',()=>{
  let f=field('OPEN DOO');assert(press(f).prevented);assert.deepEqual([f.value,f.selectionStart,f.inputs],['OPEN DOOR',9,1]);
  f=field('EXAM LAMP',4);assert(press(f).prevented);assert.deepEqual([f.value,f.selectionStart],['EXAMINE LAMP',7]);
  f=field('EXAMINE',4);assert(press(f).prevented);assert.equal(f.value,'EXAMINE');
- f=field('');assert(!press(f).prevented);f=field('OPEN DOO');assert(!press(f,{shiftKey:true}).prevented);assert(!press(f,{key:'a'}).prevented);assert.equal(f.value,'OPEN DOO');
+ f=field('');assert(press(f).prevented);assert.deepEqual([f.value,f.inputs],['',0]);
+ f=field('OPEN DOO');f.readOnly=true;assert(press(f).prevented);assert.equal(f.value,'OPEN DOO'); // A command still running.
+ f=field('OPEN DOO');assert(!press(f,{shiftKey:true}).prevented);assert(!press(f,{key:'a'}).prevented);assert.equal(f.value,'OPEN DOO');
  f=field('G');assert(press(f).prevented);assert.deepEqual([f.value,f.inputs],['G',0]);
  f=field('OPEN DOO',8,8);assert(press(f).prevented);assert.equal(f.value,'OPEN DOO');
 });
@@ -48,7 +50,7 @@ test('On the virtual screen the letters go through the keys of the line editor',
  const editor=new LineEditor();editor.type('SAY TO WATSON "FOLL');editor.type(tab(editor.text));assert.equal(editor.text,'SAY TO WATSON "FOLLOW');editor.type(' ME"');assert.equal(editor.text,'SAY TO WATSON "FOLLOW ME."');
 });
 
-test('The three pages have the option, off until somebody chooses it',async()=>{
+test('The three pages have the option, on until somebody takes it away',async()=>{
  const read=path=>readFile(new URL(path,import.meta.url),'utf8'),[page,full,app,play]=await Promise.all(['../index.html','../illustrated/index.html','../src/app.mjs','../illustrated/play.mjs'].map(read));
- assert.match(page,/<input id="tab-completion" type="checkbox">/);assert.match(full,/<input type="checkbox" id="tab">/);for(const code of [app,play])assert.match(code,/sherlock-tab-completion/);
+ assert.match(page,/<input id="tab-completion" type="checkbox" checked>/);assert.match(full,/<input type="checkbox" id="tab" checked>/);for(const code of [app,play])assert.match(code,/sherlock-tab-completion/);
 });

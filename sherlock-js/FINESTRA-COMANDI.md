@@ -71,7 +71,7 @@ con i cinque dell’originale.
 
 ### Tab completa le parole
 
-È un’opzione, spenta finché non la si sceglie: «Tab completa le parole», fra le
+È un’opzione, accesa finché non la si toglie: «Tab completa le parole», fra le
 opzioni in alto, e «Tab completa» nella pagina illustrata a schermo intero. Le
 pagine ricordano la stessa scelta. Il codice è in `src/completion.mjs`; il motore riceve
 una riga di testo come sempre e non sa che è stata completata.
@@ -84,7 +84,9 @@ una riga di testo come sempre e non sa che è stata completata.
   che può ancora diventare SOUTHEAST; `WATS` → `WATSON`, anche se esiste WATSONS. Se
   non c’è una lettera certa non scrive niente.
 - `TURBO` vale solo a inizio riga e solo nel motore JavaScript.
-- Con la riga vuota, e con Maiuscole+Tab, il tasto passa al comando successivo della pagina.
+- Con l’opzione accesa Tab non lascia mai la riga dei comandi, nemmeno se è vuota o se
+  non c’è niente da aggiungere. Per uscirne con la tastiera c’è Maiuscole+Tab; a
+  opzione spenta Tab passa, come sempre, al comando successivo della pagina.
 
 Vale nella vista normale, nella Compatibilità ZX Spectrum e nelle pagine illustrate, con
 il motore JavaScript e con l’originale nel ponte. Non c’è nello Spectrum fedele,

@@ -23,9 +23,8 @@ export function commandWords(words){
 // The letters that are certain: those that follow in every word that begins
 // like this one. WATS gives ON, though WATSON and WATSONS both exist; SOU
 // gives TH, and stops there, since SOUTHEAST is as good as SOUTH. '' when
-// nothing is certain, null when there is no line yet and Tab keeps its use.
+// nothing is certain.
 export function completion(line,words,{first=[]}={}){
- if(!line.trim())return null;
  const begun=/(?<![A-Za-z0-9])[A-Za-z]+$/.exec(line);if(!begun)return '';
  const start=begun[0].toLowerCase(),likely=(line.slice(0,begun.index).trim()?words:[...words,...first]).filter(word=>word.startsWith(start));
  if(!likely.length)return '';
@@ -36,11 +35,11 @@ export function completion(line,words,{first=[]}={}){
 /** Whether this key asks for a word. Shift+Tab always leaves the field. */
 export const isCompletionKey=event=>event.key==='Tab'&&!event.shiftKey&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.isComposing;
 
-/** Tab in a normal text field. Inside a word it does nothing: only an end can be finished. */
+/** Tab in a normal text field. It never leaves the field, even when it has
+    nothing to add; inside a word it does nothing: only an end can be finished. */
 export function completeField(event,words,options){
- if(!isCompletionKey(event))return;
- const field=event.target,at=field.selectionStart,rest=completion(field.value.slice(0,at),words,options);if(rest===null)return;
- event.preventDefault();
- if(!rest||at!==field.selectionEnd||/^[A-Za-z0-9]/.test(field.value.slice(at))||field.value.length+rest.length>field.maxLength)return;
+ if(!isCompletionKey(event))return;event.preventDefault();
+ const field=event.target,at=field.selectionStart,rest=completion(field.value.slice(0,at),words,options);
+ if(!rest||field.readOnly||at!==field.selectionEnd||/^[A-Za-z0-9]/.test(field.value.slice(at))||field.value.length+rest.length>field.maxLength)return;
  field.setRangeText(rest,at,at,'end');field.dispatchEvent(new Event('input',{bubbles:true}));
 }

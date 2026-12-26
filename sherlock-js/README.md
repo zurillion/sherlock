@@ -79,8 +79,8 @@ prima di arrivare al gioco, e nel programma originale non esiste.
 scrivere niente. L’originale lo fa da solo dopo circa un minuto vero senza tasti, ma
 con un’attesa di cinque.
 
-Con l’opzione «Tab completa le parole», fra quelle in alto, il tasto Tab finisce la
-parola che si sta scrivendo con il dizionario del gioco: vedi
+Con l’opzione «Tab completa le parole», accesa fra quelle in alto, il tasto Tab finisce
+la parola che si sta scrivendo con il dizionario del gioco: vedi
 [La finestra dei comandi](FINESTRA-COMANDI.md).
 
 `OPEN DOOR` chiede quale porta: si risponde con `YOUR` oppure `ALL`. Un percorso

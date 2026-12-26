@@ -302,13 +302,13 @@ $('command').addEventListener('input',e=>{
 // Tab finishes a word, if the option is on. TURBO is a word of this page, and
 // only the JavaScript engine takes it.
 const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};
-$('tab-completion').checked=preference('sherlock-tab-completion','false')==='true';
+$('tab-completion').checked=preference('sherlock-tab-completion','true')==='true';
 $('tab-completion').onchange=()=>{savePreference('sherlock-tab-completion',$('tab-completion').checked);focusCommand();};
 $('command').addEventListener('keydown',e=>{if($('tab-completion').checked)completeField(e,WORDS,tabWords);});
 // The virtual screen has its own line editor: the letters go through its keys.
 $('spectrum-input').addEventListener('keydown',e=>{
- if(!$('tab-completion').checked||!isCompletionKey(e)||spectrum.busy||spectrum.waiting)return;
- const rest=completion(spectrum.editor.text,WORDS,tabWords);if(rest===null)return;e.preventDefault();spectrum.type(rest);
+ if(!$('tab-completion').checked||!isCompletionKey(e))return;e.preventDefault();
+ if(!spectrum.busy&&!spectrum.waiting)spectrum.type(completion(spectrum.editor.text,WORDS,tabWords));
 });
 for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>command(b.dataset.command);
 $('reset').onclick=async()=>{
