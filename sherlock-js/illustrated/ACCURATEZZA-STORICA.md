@@ -1,0 +1,264 @@
+# Accuratezza storica
+
+Da dove vengono le immagini della versione illustrata: che cosa abbiamo cercato, che cosa abbiamo
+trovato, che cosa abbiamo inventato. Vale per locazioni, oggetti e personaggi.
+
+**Questo documento cresce con i disegni.** Ogni scena, oggetto o personaggio nuovo aggiunge qui le sue
+fonti nello stesso commit. In fondo c’è il [registro](#registro). Le descrizioni complete, da cui
+nascono i disegni, restano in [locations/](locations/) e in [characters.md](characters.md).
+
+## 1. Il metodo
+
+Quando due fonti non vanno d’accordo, vince la prima di questa lista:
+
+1. **Il gioco**: stanze, uscite, porte, orari, testi e le 14 illustrazioni originali. Se il gioco dice
+   una cosa falsa, la disegniamo e lo scriviamo ([le licenze](#7-dove-il-gioco-vince-sulla-storia)).
+2. **Doyle**: il canone, per Baker Street e per i personaggi.
+3. **Un modello vero**: un edificio, una macchina o una persona che è esistita, con fotografie o
+   una scheda di tutela.
+4. **Le tavole di Sidney Paget** per lo *Strand Magazine*: volti, abiti, inquadrature.
+5. **L’uso dell’epoca**: com’era di solito una cosa di quel tipo.
+6. **Noi**, quando le fonti tacciono. Nelle descrizioni è segnato come *invenzione* o *nostro*.
+
+Tre gradi di certezza, usati in tutto il documento:
+
+| Grado | Significato |
+| --- | --- |
+| **Documentato** | Il disegno segue una fonte precisa, con il collegamento |
+| **Ricostruito** | La fonte dice com’era quel tipo di cosa, non quella cosa: misure prese a occhio dalle fotografie, colori verosimili |
+| **Inventato** | Nessuna fonte: scelta nostra, dichiarata |
+
+Le fotografie e le tavole servono a ricavare fatti (forme, misure, materiali). Nessuna è copiata: ogni
+immagine è costruita da zero, in metri, con una prospettiva calcolata.
+
+## 2. L’anno
+
+Il gioco dice il giorno della settimana, non l’anno. Lo ricaviamo dagli oggetti: **i primi anni Novanta
+dell’Ottocento, dal 1892 in poi**.
+
+| Oggetto | Data | Che cosa fissa |
+| --- | --- | --- |
+| Carrozza 353 della Metropolitan | 1892 | La data più tarda fra i nostri modelli veri: non si può essere prima |
+| Tavola di Paget dei due sul treno | 1892 | L’inquadratura dello scompartimento |
+| Carrozza del Great Northern | 1888 | È già in servizio |
+| Grammofono a disco di Berliner | circa 1890, a manovella | Il gioco ne mette uno in casa di Basil: prima non c’era |
+| Colore rosso scuro delle locomotive della Metropolitan | dal 1885 | Prima erano verde oliva |
+| Stazione di Leatherhead, birreria Swan | 1867, 1874 | Ci sono già |
+
+Regola per i disegni nuovi: niente che sia comparso dopo il 1895 circa. Quindi niente luce elettrica in casa,
+niente reticelle del gas rivolte in giù (dal 1897) e niente automobili.
+
+## 3. Le locazioni già disegnate
+
+Diciannove, in due versioni, giorno e notte.
+
+### Baker Street (5 locazioni)
+
+| Che cosa | Fonte | Grado |
+| --- | --- | --- |
+| Soggiorno arioso con due finestre ampie | *A Study in Scarlet* e il testo del gioco | Documentato |
+| Sigari nel secchio del carbone, tabacco nella pantofola persiana, lettere fissate col coltello, «V.R.» a colpi di pistola, manoscritti negli angoli, cassa di latta | *The Musgrave Ritual* | Documentato |
+| Tavolo della chimica macchiato, diagrammi, violino, portapipe | *The Empty House* e il testo del gioco | Documentato |
+| Facciata: base bianca a bugne, porta ad arco con lunetta, balcone di ferro, cancellata | Fotografie del museo di Baker Street, solo l’esterno | Documentato |
+| Mattone bruno-giallo delle schiere georgiane | [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1217884) | Documentato |
+| Lampioni a gas accesi a mano | [Londonist](https://londonist.com/2013/12/romancing-the-dark-lamplights-of-victorian-london) | Documentato |
+| Mattonelle a encausto e zoccoli di lincrusta (dal 1877) all’ingresso | Building Conservation, [mattonelle](https://buildingconservation.com/articles/tiles/tiles.htm) e [lincrusta](https://buildingconservation.com/articles/lincrusta-walton/lincrusta-walton.html) | Ricostruito |
+| Lo sgabuzzino come camerino d’attore | Le abitudini di Holmes, non un testo | Inventato |
+
+Delle stanze del museo non abbiamo trovato fotografie utili, perciò l’interno viene da Doyle, non dal museo.
+L’insegna e la vetrina verde del museo sono moderne e non ci sono. Vedi [baker-street.md](locations/baker-street.md).
+
+### L’hansom cab (1)
+
+La carrozza brevettata nel 1834 da Joseph Hansom e rifatta da John Chapman: due ruote, cocchiere dietro e
+in alto, botola nel tetto per parlargli. **Documentato** il tipo; **ricostruite** le misure; **inventati** i
+colori e i due cocchieri, diversi perché nel gioco i cab sono due. Vedi [hansom-cab.md](locations/hansom-cab.md).
+
+### King’s Cross (6) e l’interno dei treni (2)
+
+| Che cosa | Modello vero | Grado |
+| --- | --- | --- |
+| Facciata: due lunette da 32 metri e torre di 34 | Lewis Cubitt, 1852: [Wikipedia](https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station), [incisione del 1852](https://commons.wikimedia.org/wiki/File:Kings_Cross_ILN_1852.jpg) | Documentato |
+| Binari 1 e 2: volta di ferro e vetro, muri ad arcate | Metropolitan Railway, 1863 | Ricostruito |
+| Locomotiva di campagna | [«Single» n. 1 di Stirling](https://en.wikipedia.org/wiki/GNR_Stirling_4-2-2), 1870 | Documentato |
+| Locomotiva della metropolitana | [Classe A n. 23](https://en.wikipedia.org/wiki/Metropolitan_Railway_A_Class), 1866, con i tubi che portano il vapore nelle casse d’acqua | Documentato |
+| Carrozza di campagna, da fuori | [Brake third del 1888](https://www.vintagecarriagestrust.org/rolling-stock/six-wheeled-brake-third-carriage/) | Documentato; il disco di legno delle ruote è ricostruito |
+| Scompartimento della metropolitana | [Prima classe della 353](https://commons.wikimedia.org/wiki/File:Metropolitan_First_353_interior.jpg), 1892 | Documentato |
+| Scompartimento di campagna | Sedili trapuntati e gas: Vintage Carriages Trust | Ricostruito: nessuna fotografia d’epoca |
+| Inquadratura | [Paget, *Silver Blaze*](https://commons.wikimedia.org/wiki/File:Strand_paget.jpg), 1892 | Documentato |
+| Insegne, atrio, edicola | — | Inventato |
+
+Vedi [kings-cross.md](locations/kings-cross.md) e [trains.md](locations/trains.md).
+
+### Leatherhead: stazione, binari, Main Street, polizia (5)
+
+| Che cosa | Fonte | Grado |
+| --- | --- | --- |
+| Stazione: mattoni di più colori, torretta a piramide, pensilina traforata, casa del capostazione | Charles Henry Driver, 1867; esiste ancora: [scheda di tutela](https://britishlistedbuildings.co.uk/101191033-leatherhead-station-mole-valley-leatherhead-north-ward), [fotografia](https://commons.wikimedia.org/wiki/File:Leatherhead_Railway_Station,_Main_Entrance.jpg) | Documentato |
+| Pensiline dei binari, segnali, insegne | Quelle di oggi sono rifatte | Ricostruito |
+| Incrocio dello Swan; il cigno sul portico, il cortile delle carrozze | [Società storica di Leatherhead](https://www.leatherheadlocalhistory.org.uk/miscellany/Leatherhead-High-Street.htm) | Documentato il cigno, ricostruita la facciata |
+| Birreria Swan | [Brewery History](https://breweryhistory.com/wiki/index.php/Swan_Brewery_(Leatherhead)_Ltd), 1874 | Documentata l’esistenza, ricostruito l’aspetto |
+| Case basse di intonaco e assi nere | [High Street](https://commons.wikimedia.org/wiki/File:Looking_down_High_Street,_Leatherhead,_2024.jpg) | Documentato |
+| Posto di polizia | C’era, [nel Fairfield](https://www.leatherheadlocalhistory.org.uk/miscellany/Leatherhead-Kingston-Road.htm); nessuna immagine | Ricostruito |
+| Attraversamento di granito | [Lee Jackson](https://yalebooks.yale.edu/2014/11/26/victorian-fashion-and-filth-on-the-streets-of-dirty-old-london/): larghi da 6 a 9 piedi, ma a Londra | Ricostruito |
+| Lampioni a gas in strada | Una Leatherhead Gas Company lavorava [già prima del 1888](https://eehe.org.uk/33281/); la data di fondazione non l’abbiamo trovata | Documentato che il gas c’era, ricostruiti i lampioni |
+
+Vedi [leatherhead.md](locations/leatherhead.md).
+
+## 4. Gli oggetti
+
+| Oggetto | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Poltrone e sofà di Baker Street | Come sono costruite davvero: telaio, braccioli a rotolo, orecchie, trapunta a rombi | Ricostruito; colori inventati |
+| Lampada a olio (22) | Uso dell’epoca: tubo di vetro, aria dal basso | Ricostruito |
+| Camino a cesto, parafuoco d’ottone | Uso dell’epoca | Ricostruito |
+| Bracci e globi a gas | Fiamma rivolta **in su**: fino al 1897 è quasi sempre così | Documentato ([Building Conservation](https://buildingconservation.com/articles/lighting/lighting.htm)) |
+| Attaccapanni con specchio e vaschette per ombrelli | Mobile tipico degli ingressi | Ricostruito |
+| Travestimenti nello sgabuzzino | Il gioco dice solo che ci sono | Inventato |
+| *Daily Chronicle* | Il giornale del gioco | Impaginazione inventata |
+| Tabellone di King’s Cross | Gli orari veri del gioco, letti dal motore | Documentato dal gioco |
+| Lampada azzurra della polizia | Uso dell’epoca | Ricostruito |
+
+Ogni mobile è fatto dei suoi pezzi, non della sua sagoma: è una regola di disegno, ma aiuta anche
+la storia, perché obbliga a sapere come stava insieme.
+
+## 5. I personaggi
+
+Descrizioni complete in [characters.md](characters.md).
+
+| Chi | Da dove viene | Che cosa è nostro |
+| --- | --- | --- |
+| **Holmes** | Doyle: più di un metro e ottanta, magro, naso da falco, mento squadrato (*A Study in Scarlet*); veste da camera (*The Empty House*); mantello e berretto da viaggio (*The Boscombe Valley Mystery*, *Silver Blaze*) | I colori; la sciarpa cremisi viene dalla pubblicità del gioco |
+| **Watson** | Doyle: statura media, robusto, mascella quadrata, baffi (*Charles Augustus Milverton*) | Tweed, panciotto senape, bombetta |
+| **Lestrade** | Doyle: piccolo, asciutto, viso da furetto, spolverino e gambali in campagna (*The Boscombe Valley Mystery*). [Paget](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg): bombetta, senza baffi | Il taccuino, i colori |
+| **Straker** | È un personaggio del gioco. Prende gli anni di servizio e il passato in mare da un capo vero della polizia del Surrey, [Hastings](https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/captain-howard-c-hastings), in carica dal 1851 al 1899. Uniforme da [una fotografia di Hull del 1890](https://commons.wikimedia.org/wiki/File:Hull_City_Police_officers_with_Chief_Constable_(presumed)_1890_(archive_ref_POL-4-10-2-3)_(31980138251).jpg) | Il viso, i guanti, la catenella. L’uniforme del Surrey non l’abbiamo trovata |
+| **Il vecchio** | Il libraio curvo di *The Empty House* | Il cappotto rattoppato |
+| **Il cinese** | Solo il gioco. Il viso resta quello di Holmes: è un travestimento, non una caricatura | L’abito, senza una fonte precisa |
+| **I due cabbie** | Uso dell’epoca | Tutto il resto |
+
+Le tavole di Paget, uscite dal 1891, fissano l’aspetto più noto: berretto con i paraorecchi e mantello
+**solo in viaggio e in campagna**. In città Paget veste Holmes da città. Noi gli lasciamo il mantello in tutte le strade, anche a Londra, perché
+lo si riconosca: è una licenza.
+
+## 6. Le case di Leatherhead: ricerca per i prossimi disegni
+
+Le 48 locazioni che mancano (dalla 51 alla 101, senza le stazioni) sono già nel
+[plastico](locations/leatherhead-area.md) con misure, porte e finestre. Qui c’è la ricerca che decide
+materiali e arredi. **Niente di questa sezione è ancora disegnato.**
+
+### Che cosa chiede il gioco
+
+Otto di queste locazioni hanno un’illustrazione originale. Ciò che mostra va rispettato:
+
+| Locazione | Nell’originale |
+| --- | --- |
+| 61, camera di Basil | Pianoforte **a coda** a sinistra, grammofono con la tromba a destra, finestra larga, mobile rosso; il testo dice «lavishly decorated» |
+| 62, cancello dei Brown | Notte; due torri a punta, camino alto, una finestra accesa, luce ad arco |
+| 71, biblioteca dei Brown | Scrivania rossa, lampada con il **paralume verde**, tavolo bianco a più lati, poltrona nera |
+| 74, stanza di Daphne | Carta a **righe gialle e bianche**, letto rosa, finestra d’angolo con tende blu |
+| 88 e 89, il ponte | Tre archi a punta; pietra chiara |
+| 92, cancello dei Jones | Timpano a graticcio, camino grande |
+| 95, lo stanzino | Buio, senza finestre, uno scaffale, i vestiti per terra |
+
+### Tre case, tre età
+
+- **Casa Brown**: villa neogotica di mattoni rossi, degli anni Sessanta o Settanta. Il neogotico
+  domina a metà secolo e [passa di moda negli anni Ottanta](https://en.wikipedia.org/wiki/Gothic_Revival_architecture):
+  nel 1892 è una casa ricca di vent’anni prima, con finestre a punta e torri. Dentro, quercia e colori pieni.
+- **Casa di Basil**: villetta intonacata, in affitto. I muri sono del padrone di casa, l’arredo è suo: semplice
+  al piano terra, sfarzoso di sopra, dove il gioco lo vuole. Modello: il gusto dell’
+  [Aesthetic Movement](https://www.vam.ac.uk/articles/furnishing-the-aesthetic-home), cioè piume di pavone,
+  porcellana bianca e blu, mobili neri, cose giapponesi.
+- **Casa Jones**: cottage a graticcio, il più vecchio dei tre. Nel Surrey il riempimento era di
+  canne e argilla o, come a [Howards Farm](https://historicengland.org.uk/listing/the-list/list-entry/1236804),
+  di mattoni, con tegole piane sul tetto. Per gli interni il riferimento è
+  [Oakhurst Cottage](https://www.nationaltrust.org.uk/visit/surrey/oakhurst-cottage/the-history-of-oakhurst-cottage):
+  focolare al centro della vita, cesto per il fuoco fatto dal fabbro, coperte a toppe, mobili semplici.
+  Era però la casa di un bracciante: Mrs Jones è più agiata.
+
+### Come si illumina una casa di campagna
+
+È la domanda più importante per le versioni notturne. Nelle città il gas è comune;
+nei centri piccoli la luce in casa resta quasi tutta di
+[candele e lampade a paraffina](https://buildingconservation.com/articles/lighting/lighting.htm) fino al Novecento.
+Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candele. Quindi:
+
+- **nelle tre case niente gas**: lampade a olio, candelabri sulla mensola davanti allo specchio, candelieri;
+- lampada appesa con il **contrappeso** sul tavolo da pranzo, che si abbassa e si alza;
+- candele con il paralume nelle stanze buone; una candela sola nelle camere e nei passaggi;
+- il gas resta in strada, alla stazione e alla polizia.
+
+È anche quello che mostra l’originale nella biblioteca dei Brown: una lampada da tavolo, non un braccio a gas.
+
+### Le stanze
+
+| Stanza | Che cosa abbiamo trovato | Fonte |
+| --- | --- | --- |
+| Pareti | Tre fasce: zoccolo, campo, fregio. Lo zoccolo, resistente, serve soprattutto in ingressi e scale; il campo è il più semplice, perché ci si appendono i quadri | [V&A](https://collections.vam.ac.uk/item/O15918), [Victorian Emporium](https://www.thevictorianemporium.com/publications/advice/article/whats_the_right_type_of_wallpaper_to_use_in_a_victorian_house) |
+| Altezza dello zoccolo | Nessuna misura fissa: segue lo schienale delle sedie e, sulle scale, il corrimano | [Victorian Society](https://www.victoriansociety.org.uk/advice/plaster-mouldings-and-dado-rails) |
+| Rosoni e cornici ricche | Solo nelle stanze di rappresentanza; camere e servizi restano semplici | [Victorian Society](https://www.victoriansociety.org.uk/advice/plaster-mouldings-and-dado-rails) |
+| Sala da pranzo e soggiorno | Contrasto voluto: la prima scura e ricca, il secondo chiaro e delicato. Lo ripete una rivista del 1892 | [Southern Architect, 1892](https://fromthepage.lib.utexas.edu/katiepiercemeyer/southern-architect-and-building-news-6960d4ac-279f-462e-bcfa-c2e5f0739c93/txu-oclc-8955273-03-08-1892-ac/display/21208) (americana) |
+| Cucina grande | Cucina economica di ghisa, nelle case grandi anche doppia (Cragside), con un piano che scalda di più da una parte; muri a calce azzurra, che si credeva tenesse lontane le mosche (Tredegar) | [National Trust](https://www.nationaltrust.org.uk/visit/houses-buildings/the-best-historic-kitchens), [Wikipedia](https://en.wikipedia.org/wiki/Kitchen_stove) |
+| Dispensa | Ripiani a stecche, prese d’aria in alto e in basso, la bassa verso il fresco; ripiani di ardesia per la carne a Penrhyn | [Wikipedia](https://en.wikipedia.org/wiki/Pantry), [National Trust](https://www.nationaltrust.org.uk/visit/houses-buildings/the-best-historic-kitchens) |
+| Cucine e passaggi semplici | Carta «sanitaria» verniciata, lavabile, dalla fine degli anni Settanta; imitava spesso le mattonelle | [Wallpaper History Society](https://wallpaperhistorysociety.org.uk/sanitary-wallpaper) |
+| Camere | Letti di ferro e ottone, spesso neri con i pomelli lucidi; lavabo con brocca e catino | Soltanto [cataloghi di antiquari](https://www.1stdibs.com/furniture/more-furniture-collectibles/bedroom-furniture/beds-frames/antique-victorian-brass-iron-double-bed-circa-1890/id-f_35265562): fonte debole |
+
+### Gli oggetti della storia
+
+- **Il grammofono di Basil (78).** Intorno al 1890 ne esisteva uno solo: quello di Emile Berliner, costruito in
+  Germania dai giocattolai Kämmer & Reinhardt ed
+  [esportato anche in Inghilterra](https://en.wikipedia.org/wiki/Berliner_Gramophone). Il
+  [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co117385/berliner-gramophone) ne ha uno: piatto girato
+  **a mano**, tromba di cartone. Niente molla: arriva nel 1896. È piccolo, con dischi da 5 pollici, poi da 7.
+  L’originale mostra una tromba grande: la ingrandiremo un poco, dichiarandolo.
+- **Il disco dei notturni di Chopin.** Un disco di allora durava circa due minuti, su un lato solo. Non abbiamo
+  trovato una prova che quei brani fossero in catalogo: comanda il gioco.
+- **Il pianoforte (77)**: a coda, come nell’originale. Le misure da salotto vanno
+  [da 1,70 a 2,20 metri](https://en.wikipedia.org/wiki/Piano). Lo spartito è di musica barocca, lo dice il gioco.
+- **La cassaforte a muro (58)**: di ferro. Chubb faceva
+  [casseforti a Londra dal 1837](https://en.wikipedia.org/wiki/Chubb_Locks). Com’erano quelle da muro non lo abbiamo trovato.
+- **La scrivania di Brown (72)**: [a due cassettiere](https://en.wikipedia.org/wiki/Pedestal_desk), piano di pelle
+  e un cassetto centrale; il doppio fondo è del gioco.
+
+### Il giardino, il ponte, il ruscello
+
+- **I vialetti curvi** li vuole il gioco («winding»), e sono giusti: le macchie di arbusti con i vialetti di
+  ghiaia entrano nei giardini [all’inizio del secolo](https://en.wikipedia.org/wiki/English_landscape_garden).
+  Il gusto [gardenesque](https://en.wikipedia.org/wiki/Gardenesque) di Loudon, del 1832, vuole piante esotiche isolate, da ammirare una per una.
+- **Gli alberi da esposizione**: l’[araucaria](https://en.wikipedia.org/wiki/Araucaria_araucana), in Gran Bretagna dalla metà del secolo,
+  e la [sequoia gigante](https://en.wikipedia.org/wiki/Sequoiadendron_giganteum), dal 1853; vicino a Camberley, nel Surrey, un viale è
+  del 1865. In un giardino di vent’anni sono alberi giovani, non giganti.
+- **La siepe folta (75)**: [biancospino, prugnolo, agrifoglio](https://en.wikipedia.org/wiki/Hedge).
+- **Il ponte di arenaria (57)**: la pietra del posto è la [Bargate](https://en.wikipedia.org/wiki/Bargate_stone),
+  un’arenaria color miele cavata intorno a Godalming. Che un ponte come questo fosse di Bargate è un’ipotesi nostra;
+  gli archi a punta sono dell’originale, e vanno d’accordo con una villa neogotica.
+- **Il ruscello** è inventato; il fiume [Mole](https://en.wikipedia.org/wiki/River_Mole) no. A Leatherhead il fiume
+  lascia il gesso per l’argilla e riceve sorgenti dal letto: rive basse, prati, boscaglia.
+
+## 7. Dove il gioco vince sulla storia
+
+| Nel gioco | In realtà |
+| --- | --- |
+| Il treno per Leatherhead parte da King’s Cross, con il Great Northern | A Leatherhead arrivavano altre compagnie, da altre stazioni |
+| King’s Cross ha quattro binari in fila, due sotterranei | Le due stazioni erano separate |
+| I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
+| La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
+| Un grammofono suona notturni di Chopin | Il repertorio di quegli anni non lo conferma |
+| I Brown, i Jones e Basil vivono in case con cancello, ponte e ruscello | Case, giardino e ruscello non sono mai esistiti |
+
+## 8. Che cosa non abbiamo trovato
+
+- Fotografie delle stanze del museo di Baker Street.
+- L’interno di una terza classe del Great Northern con fotografie d’epoca.
+- Le pensiline originali di Leatherhead, i colori del ferro, i segnali.
+- La facciata dello Swan Hotel, il primo posto di polizia, l’uniforme della polizia del Surrey.
+- La data dell’officina del gas di Leatherhead.
+- Una fonte buona sulle camere da letto e sulle casseforti a muro.
+- Le schede di Historic England delle due case a graticcio di Leatherhead e di Town Bridge: il sito non si lascia
+  leggere dai nostri strumenti, quindi restano come collegamenti da guardare a mano.
+
+## Registro
+
+| Data | Aggiunta |
+| --- | --- |
+| 26 dicembre 2026 | Prima stesura: raccoglie la ricerca di Baker Street, cab, King’s Cross, treni, Leatherhead e personaggi. Aggiunta la ricerca per le tre case e il giardino, non ancora disegnati |

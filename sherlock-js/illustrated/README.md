@@ -74,6 +74,9 @@ pagina generale; quella a schermo intero ne ha una sua.
 
 ## Come nasce un’immagine
 
+Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, sono raccolte in
+[Accuratezza storica](ACCURATEZZA-STORICA.md): si aggiorna nello stesso commit di ogni disegno nuovo.
+
 1. **Descrizione** in `locations/<luogo>.md`: punto di vista, architettura,
    arredi, luci, uscite, oggetti separati. È la fonte: se si cambia idea, si
    cambia prima lei.
