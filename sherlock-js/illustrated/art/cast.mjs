@@ -1,19 +1,22 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
-//              2 Lestrade, 4 Straker, 5 Daphne Strachan, 6 Basil Phipps, 7 Major Ffoulkes
+//              2 Lestrade, 4 Straker, 5 Daphne Strachan, 6 Basil Phipps, 7 Major Ffoulkes,
+//              11 and 12 the local policemen, of Mrs Jones' gate and of the Browns'
 //   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
-//              has none, "cab" or "train"
+//              has none, "ground", "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
-//              and for Daphne "sobbing" and, in the evening, "night"
+//              for Daphne "sobbing" and, in the evening, "night"; for the policeman 11 "out", on
+//              the ground, and "hurt", when he is on his feet again
 //   data-paper Watson with the Daily Chronicle in his hands, or without
+import { elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 11: 'eleven', 12: 'twelve' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
-const MOODS = { 5: ['sobbing', 'night'] };
+const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt'] };
 
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
@@ -37,6 +40,11 @@ export function person(s, dress, who, [x, y, flip = false], z = 0) {
     const set = STANDING[WHO[who]]; place(s, `w${who}${pose === 'alone' ? '' : pose[0]}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': pose, ...sheet(paper) }, f => (set[pose] ?? set[dress] ?? set.home)(f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
   });
+}
+
+/** The policeman of Mrs Jones' gate after the blow of the Major: on his back, along the picture, the middle of him at a point. */
+export function fallen(s, [x, y], z = 0) {
+  place(s, 'w11o', [x, y, z], false, { 'data-who': 11, 'data-at': 'ground', 'data-pose': 'out' }, elevenOut, () => s.poly(ring(x, y, 1.02, .3, 36).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
 }
 
 /** Everybody who can sit in an armchair. `frame` turns a point of the chair, (towards its near

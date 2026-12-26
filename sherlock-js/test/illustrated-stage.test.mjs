@@ -207,6 +207,15 @@ test('On Monday afternoon the Major comes to Mrs Jones’ library, and Straker i
   assert(seen, 'he never came'); assert.equal(seen.key, 'jones-library'); assert.deepEqual(seen.cast.find(c => c.who === 7), { who: 7, at: 'standing', pose: 'alone' });
 });
 
+test('The two policemen are at their gates; the Major knocks one out, who lies there until Straker comes, and then has a bandage', () => {
+  const { session, stage, play } = game(), eleven = () => session.game.world.entities[11], police = () => stage().cast.filter(c => c.who === 11 || c.who === 12), at = (who, at, pose) => ({ who, at, pose });
+  session.game.teleport(62); assert.equal(stage().key, 'brown-gate'); assert.deepEqual(police(), [at(12, 'standing', 'alone')]); session.game.teleport(92); assert.equal(stage().key, 'jones-gate'); assert.deepEqual(police(), [at(11, 'standing', 'alone')]);
+  play('WAIT UNTIL 2:10pm'); assert.deepEqual(police(), [at(11, 'standing', 'alone')]); for (let i = 0; i < 6 && eleven().person; i++) play('WAIT');
+  assert.equal(eleven().name, 'unconscious police man'); assert.deepEqual(police(), [at(11, 'ground', 'out')]);
+  play('WAIT UNTIL 2:50pm'); assert.deepEqual(police(), [at(11, 'ground', 'out')]); for (let i = 0; i < 6 && !eleven().person; i++) play('WAIT');
+  assert.equal(eleven().name, 'local police man'); assert.deepEqual(stage().cast.filter(c => c.who === 11), []); session.game.teleport(eleven().rooms[0]); assert.deepEqual(police(), [at(11, 'standing', 'hurt')]); assert.match(stage().key, /^jones-/);
+});
+
 test('One time in five a cane is held under its knob: the page draws it once for each person in each place, and the game does not notice', async () => {
   const { createPicture, SHAFT } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], layers = []; assert.equal(SHAFT, .2);
   const layer = () => { const grips = ['0', '6'].flatMap(who => ['knob', 'shaft'].map(grip => ({ dataset: { grip }, closest: () => ({ dataset: { who } }), setAttribute(name, value) { this[name] = value; } }))); return { grips, setAttribute() {}, append() {}, remove() {}, querySelectorAll: what => what === '[data-grip]' ? grips : [] }; };

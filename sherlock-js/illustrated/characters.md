@@ -1,7 +1,7 @@
 # I personaggi: descrizioni
 
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
-polizia di Leatherhead, Daphne Strachan, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
+polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
 King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
@@ -21,6 +21,8 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | **Basil che dorme non è più una persona**: di notte diventa un oggetto, *sleeping basil phipps* | Nel suo letto c’è una figura a parte, sotto la trapunta. Al buio non si vede |
 | **Anche Daphne, verso le nove di sera, diventa un oggetto**: *sleeping daphne strachan* | Nel suo letto, che per il gioco non esiste, la testa sul cuscino e la trapunta tirata su |
 | Se le si chiede che cosa è successo, il testo dice che Daphne crolla e piange | Per cinque minuti di gioco nasconde la bocca nel fazzoletto. Lo stato del gioco non lo ricorda: l’immagine lo legge dal testo |
+| **L’agente stordito dal maggiore diventa un oggetto**: *unconscious police man*, il lunedì dalle due e venti circa alle tre | È steso davanti al cancello dei Jones, con l’elmetto ammaccato accanto. Quando torna una persona ha la testa fasciata: lo stato del gioco non ricorda il colpo, l’immagine lo ricava dall’ora |
+| I due agenti hanno lo stesso nome, *local police man*, e per il gioco **sono i cancelli**: finché restano lì non si passa | Stanno nel varco del cancello, uno diverso dall’altro, con il loro numero sul colletto. Tutti gli altri si fermano davanti al muro, dalla parte della strada |
 | Un cab ha posto per tre: Holmes, Watson e uno solo in mezzo | Se con loro salgono in due, se ne vede uno |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |
 | Il gioco non dice che cosa indossano fuori dai travestimenti | In casa la veste da camera (stanze 8 e 9); sul pianerottolo (7) Holmes è già vestito, senza mantella e berretto; all’ingresso (6), dove c’è l’attaccapanni, e fuori, abiti da strada. *Invenzione* |
@@ -224,6 +226,35 @@ porcino di Carl Barks: qui restano solo lo spunto e il carattere, in un corpo um
 - **Dove**: davanti e dentro la casa dei Jones (92, 93, 94, 96, 97), Main Street, Cobden Lane, Small Lane, e nei cab.
 - **Invenzioni**: tutto l’aspetto e tutti gli oggetti. Le pupille strette sono un accenno
   nostro alla fumeria d’oppio, che nel gioco c’è.
+
+## L’agente 11 (11)
+
+*Local police man*, come il suo collega: il gioco non li descrive e non li distingue. Chi gioca ha chiesto di farli
+diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con cui li conosce il gioco.
+
+- **Che cosa dice il gioco**: sta al cancello dei Jones (92) e non lascia passare. Il lunedì, fra le due e venti e le due
+  e venticinque, il maggiore esce di casa e lo stordisce da dietro. Verso le tre Straker lo rianima: «It was the Major,
+  he came from behind». Gira per la casa dei Jones, torna al cancello, passa dal posto di polizia e se ne va.
+- **Corpo**: 186 cm, magro. L’uniforme è di uno più robusto e più basso: maniche corte, polsi in vista.
+- **Viso**: vent’anni, lentiggini, orecchie grandi, occhi azzurri spalancati, i primi baffi biondi.
+- **Al cancello**: sull’attenti, guanti bianchi, l’elmetto troppo grande calato fino alle sopracciglia.
+- **Svenuto**: sulla schiena, davanti al cancello, le punte delle scarpe in fuori. L’elmetto è rotolato via con
+  un’ammaccatura: era vuoto in cima, ed è quello che gli ha salvato la testa. Il fischietto è uscito dalla tasca, tardi.
+- **Dopo le tre**: la testa fasciata, una mano sul bernoccolo e nell’altra l’elmetto ammaccato.
+- **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), posto di polizia (104).
+- **Invenzioni**: tutto l’aspetto, l’elmetto largo e la fasciatura.
+
+## L’agente 12 (12)
+
+- **Che cosa dice il gioco**: sta al cancello dei Brown (62) e non lascia passare. Il lunedì alle tre va nel giardino, al
+  ponte, davanti alla villa e in Main Street, e poi sparisce.
+- **Corpo**: 172 cm, largo quanto il varco. I bottoni tirano sulla pancia.
+- **Viso**: sulla cinquantina, baffoni grigi spioventi, naso a patata, guance rosse, palpebre a mezz’asta.
+- **Abito**: la stessa uniforme, con il mantello buttato indietro e chiuso da una catena fra due teste di leone. I pollici
+  nella cintura, dove è ancora appesa la lanterna.
+- **Dove**: cancello dei Brown (62), giardino (76, 77), ponte (89), Main Street (50).
+- **Invenzioni**: tutto l’aspetto, e il motivo di mantello e lanterna: è di guardia dalla notte e nessuno gli ha dato il
+  cambio.
 
 ## Uno in braccio all’altro
 

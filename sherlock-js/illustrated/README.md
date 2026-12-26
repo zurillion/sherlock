@@ -55,7 +55,8 @@ l’originale Z80 non sono collegati.
   Basil Phipps e il maggiore Ffoulkes: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
   uno in braccio all’altro se la dividono; Basil e Daphne anche nel loro letto, quando il gioco li trasforma in
   *sleeping basil phipps* e *sleeping daphne strachan*; Daphne anche sul divano, la sera in vestaglia, e in lacrime
-  quando il testo lo dice (`hear` in `picture.mjs`). Al buio si vedono solo
+  quando il testo lo dice (`hear` in `picture.mjs`). I due agenti di Leatherhead, 11 e 12, stanno nei cancelli che
+  sorvegliano; l’11 si vede a terra dopo il colpo del maggiore, e poi con la testa fasciata. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
 - **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
@@ -108,7 +109,7 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
 `art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`, Basil e il maggiore in
-`art/suspects.mjs`, Daphne in `art/daphne.mjs`;
+`art/suspects.mjs`, Daphne in `art/daphne.mjs`, i due agenti in `art/constables.mjs`;
 mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
 strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il

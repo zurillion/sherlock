@@ -611,6 +611,99 @@
    ]
   },
   {
+   "key": "eleven",
+   "who": 11,
+   "name": "L’agente 11, al cancello dei Jones",
+   "short": "Agente 11",
+   "game": "local police man",
+   "cm": 186,
+   "line": "Vent’anni, e un elmetto troppo grande.",
+   "poses": [
+    {
+     "key": "post",
+     "name": "Al cancello",
+     "see": {
+      "scene": "jones-gate",
+      "eleven": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "out",
+     "name": "Dopo il colpo del maggiore",
+     "see": {
+      "scene": "jones-gate",
+      "eleven": "out"
+     }
+    },
+    {
+     "key": "hurt",
+     "name": "Dopo le tre",
+     "see": {
+      "scene": "jones-gate",
+      "eleven": "hurt"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Altissimo e magro, lentiggini, orecchie grandi, i primi baffi. Le maniche sono corte e l’elmetto gli scende sugli occhi. Sta sull’attenti."
+    ],
+    [
+     "Nel gioco",
+     "Ferma chi vuole entrare dai Jones. Il lunedì, verso le due e venti, il maggiore lo stordisce da dietro: fino alle tre, quando Straker lo rianima, è un oggetto, «unconscious police man». Poi gira per la casa e torna al posto di polizia."
+    ],
+    [
+     "Da dove viene",
+     "L’uniforme è quella di due fotografie del 1891. Il gioco conosce i due agenti con i numeri 11 e 12: sono quelli sul colletto e sull’elmetto."
+    ],
+    [
+     "Nostro",
+     "Il viso, l’età, l’elmetto che gli salva la testa, la fasciatura."
+    ]
+   ]
+  },
+  {
+   "key": "twelve",
+   "who": 12,
+   "name": "L’agente 12, al cancello dei Brown",
+   "short": "Agente 12",
+   "game": "local police man",
+   "cm": 172,
+   "line": "È lì da ieri sera, e si vede.",
+   "poses": [
+    {
+     "key": "post",
+     "name": "Al cancello",
+     "see": {
+      "scene": "brown-gate",
+      "twelve": "yes"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Largo quanto il cancello. Baffoni grigi, naso a patata, palpebre pesanti, i pollici nella cintura."
+    ],
+    [
+     "Nel gioco",
+     "Ferma chi vuole entrare dai Brown. Il lunedì alle tre lascia il cancello, passa dal giardino e dal ponte, e se ne va."
+    ],
+    [
+     "Da dove viene",
+     "Il mantello chiuso da due teste di leone è al museo della polizia di Manchester; la lanterna alla cintura è in una fotografia del 1891."
+    ],
+    [
+     "Nostro",
+     "Il viso, e l’idea che nessuno gli abbia dato il cambio dopo la notte: per questo ha ancora il mantello e la lanterna."
+    ]
+   ]
+  },
+  {
    "key": "cabbie-31",
    "who": 31,
    "name": "Il cabbie del cab verde",
@@ -680,7 +773,6 @@
   "il giardiniere",
   "la cuoca",
   "la cameriera",
-  "i due poliziotti di Leatherhead",
   "l’agente tedesco"
  ]
 }

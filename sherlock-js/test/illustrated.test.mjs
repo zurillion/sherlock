@@ -11,7 +11,10 @@ import { metropolitan } from '../illustrated/art/metropolitan.mjs';
 import { single } from '../illustrated/art/single.mjs';
 import { DRESS, Interior, PEOPLE, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
 import { KNOTS } from '../illustrated/art/pile.mjs';
+import { whereabouts } from '../illustrated/art/country.mjs';
+import { POSTS, slots } from '../illustrated/area/cast.mjs';
 import { THINGS, flowers, plants } from '../illustrated/area/garden.mjs';
+import { SPOTS, WALLS, eye } from '../illustrated/area/leatherhead.mjs';
 
 const image = (scene, light) => readFile(new URL(`../illustrated/images/${scene.key}-${light.key}.svg`, import.meta.url), 'utf8');
 const marks = (svg, name) => [...new Set([...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map(m => +m[1]))].sort((a, b) => a - b);
@@ -46,14 +49,14 @@ const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
 // Where the timetable of the game takes the other two.
-const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97];
+const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 89];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
 test('Every scene holds Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
-    const svg = await image(scene, light); const at = { 1: 'cab', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
-    assert.deepEqual(figures(svg), [...guests, ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
+    const svg = await image(scene, light); const at = { 1: 'cab', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR], [11, ELEVEN], [12, TWELVE]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
+    assert.deepEqual(figures(svg), [...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt'] : []), ...(scene.room === 92 ? ['11/ground/out'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
   }
 });
@@ -90,7 +93,7 @@ test('In the houses nothing hides another in a circle, nobody stands in the furn
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of Object.keys(HOUSES).map(Number)) {
     KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, id === 67 ? 6 : [...BASIL, ...MAJOR].includes(id) ? 5 : 4, `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, 4 + [BASIL, MAJOR, ELEVEN, [67]].filter(rooms => rooms.includes(id)).length, `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
@@ -103,6 +106,18 @@ test('The forty-eight places of Leatherhead are all drawn, and in the garden not
   const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), here = data.rooms.map(r => r.id).filter(id => id >= 50 && id <= 101), drawn = new Set(SCENES.map(s => s.room));
   assert.deepEqual(here.filter(id => !drawn.has(id)), []); assert.equal(Object.keys({ ...HOUSES, ...OPEN }).length, 48);
   for (const id of Object.keys(OPEN).map(Number)) { KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `place ${id}`); }
+});
+
+test('Outside, everybody stands on the same side of the walls as the place itself, in the picture and in the model, and in front of the two gates there is room', () => {
+  const cross = (p, q, a, b) => { const side = ([a, b], [c, d], [x, y]) => (c - a) * (y - b) - (d - b) * (x - a); return side(p, q, a) * side(p, q, b) < 0 && side(a, b, p) * side(a, b, q) < 0; };
+  for (const id of Object.keys(OPEN).map(Number)) {
+    const all = Object.entries(whereabouts(id)), here = SPOTS[id]; assert(!WALLS.some(w => cross(here, eye(id).at, w.a, w.b)), `${id}: the eye`);
+    for (const [who, p] of all) for (const w of WALLS) assert(!cross(here, p, w.a, w.b), `${id}: ${who} is across a wall`); for (const { at } of slots(id)) for (const w of WALLS) assert(!cross(here, at, w.a, w.b), `${id}: a place across a wall`);
+    for (const [i, [who, p]] of all.entries()) for (const [other, q] of all.slice(0, i)) assert(Math.hypot(p[0] - q[0], p[1] - q[1]) > .5, `${id}: ${who} is on ${other}`);
+    // Nobody treads on the policeman who lies there, whole and in the frame.
+    const { room, down } = POSTS[11]; if (id !== room) continue; for (const [who, p] of all) if (who !== 'eleven') assert(Math.hypot(Math.max(0, Math.abs(p[0] - down[0]) - 1), p[1] - down[1]) > .5, `${who} is on the policeman`);
+    const s = new Scene({ camera: eye(id) }); for (const m of [-1.1, 1.1]) { const [x, y] = s.project([down[0] + m, down[1], 0]); assert(x > 0 && x < s.width && y < s.height - 40, 'he is in the picture'); }
+  }
 });
 
 test('The gardens are the same in the model and in the pictures: every kind of tree, flower and thing has a body in both', async () => {
@@ -134,7 +149,7 @@ test('The catalogue shows every character of the pictures in each of its poses, 
   const file = name => readFile(new URL(`../illustrated/images/${name}`, import.meta.url), 'utf8'), listed = new Set(), drawn = new Set();
   for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
   for (const { key, who, poses } of PORTRAITS) for (const { key: name, see } of poses) {
-    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, LIGHTS[0]); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night' }[pose] ?? 'alone';
+    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, LIGHTS[0]); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60', out: 'ground' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night', out: 'out', hurt: 'hurt' }[pose] ?? 'alone';
     if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
     assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
   }

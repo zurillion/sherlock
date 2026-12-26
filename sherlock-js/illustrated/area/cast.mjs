@@ -2,14 +2,14 @@
 // stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places inside a
 // room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
 // and so that whoever draws the place from its point of view has them in the frame.
-import { AROUND, HEDGE, HOUSES, PLATFORMS, POOL, SPOTS, WALLS, WATER, distance, eye, flows, foot, ground, place, places } from './leatherhead.mjs';
+import { AROUND, HEDGE, HOUSES, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, eye, flows, foot, ground, place, places } from './leatherhead.mjs';
 import { Body } from './solids.mjs';
 
 const all = places(), rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c';
 export const inArea = id => id in all;
 
-// --- People. h: metres; low: where the coat ends, on a body of 1.75. Holmes, Watson, Lestrade and
-// Straker are dressed as in characters.md; all the others are provisional.
+// --- People. h: metres; low: where the coat ends, on a body of 1.75. Holmes, Watson, Lestrade,
+// Straker, Daphne, Basil, Ffoulkes and the two policemen are dressed as in characters.md; the others are provisional.
 export const PEOPLE = {
   0: { name: 'Holmes', h: 1.85, coat: '#94805e', low: .45, cape: '#8a7655', legs: '#3b3a40', scarf: '#a8261f', hat: 'deerstalker', hatc: '#94805e', hair: '#1f1c20' },
   1: { name: 'Holmes, travestito da cinese', h: 1.85, coat: '#2f5fa8', skirt: '#2f5fa8', hat: 'skull', hatc: BLACK, hair: '#1f1c20' },
@@ -17,16 +17,16 @@ export const PEOPLE = {
   3: { name: 'Watson', h: 1.74, coat: '#2b3757', low: .45, legs: '#7a5b3c', hat: 'bowler', hatc: BLACK, hair: '#6b4528', lip: '#6b4528' },
   2: { name: 'Lestrade', h: 1.65, coat: '#d3c39b', low: .42, legs: '#37353b', hat: 'bowler', hatc: '#5e4230', hair: '#241d1c', skin: '#dcb482' },
   4: { name: 'Straker', h: 1.72, coat: '#26304f', low: .72, legs: '#26304f', belt: BLACK, hat: 'cap', hatc: '#1c2440', hair: '#e9e4d8', beard: '#e9e4d8', skin: '#d99a7c' },
-  5: { name: 'Daphne', h: 1.66, coat: '#b7556b', skirt: '#b7556b', hair: '#6d4a2c' }, 6: { name: 'Basil', h: 1.78, coat: '#6f2d4c', low: .8, legs: '#45414b', hair: '#c39a55' },
-  7: { name: 'Ffoulkes', h: 1.8, coat: '#474b45', low: .48, legs: '#2e2d33', hat: 'top', hatc: BLACK, hair: '#8b7a5c', lip: '#8b7a5c' },
+  5: { name: 'Daphne', h: 1.8, coat: '#3f5c44', skirt: '#3f5c44', hair: '#b4532a', skin: '#f0dcc8' }, 6: { name: 'Basil', h: 1.68, coat: '#232842', low: .5, legs: '#8d8d99', hat: 'top', hatc: BLACK, hair: '#1f1b1f' },
+  7: { name: 'Ffoulkes', h: 1.78, coat: '#a1481f', low: .48, legs: '#77766e', hat: 'bowler', hatc: '#7a6748', hair: '#3d2a20', lip: '#3d2a20', skin: '#cf8d68' },
   8: { name: 'il giardiniere', h: 1.7, coat: '#7a5f3e', low: .8, legs: '#66664a', apron: '#4f6b45', hat: 'straw', hatc: '#dcc07a', hair: '#8b8478', beard: '#8b8478' },
   9: { name: 'la cuoca', h: 1.58, coat: '#8794a6', skirt: '#8794a6', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#8b6a4a' }, 10: { name: 'la cameriera', h: 1.62, coat: '#2a2731', skirt: '#2a2731', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#3d2a20' },
-  11: { name: 'l’agente al cancello dei Jones', h: 1.8, coat: '#222d4d', low: .7, legs: '#222d4d', belt: BLACK, hat: 'helmet', hatc: '#1c2440', hair: '#4a3324', lip: '#4a3324' }, 12: { name: 'l’agente al cancello dei Brown', h: 1.78, coat: '#222d4d', low: .7, legs: '#222d4d', belt: BLACK, hat: 'helmet', hatc: '#1c2440', hair: '#7a3f22' },
+  11: { name: 'l’agente al cancello dei Jones', h: 1.86, coat: '#2a3553', low: .7, legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#d8ad5c' }, 12: { name: 'l’agente al cancello dei Brown', h: 1.72, coat: '#2a3553', low: .7, cape: '#1e2439', legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#8c867c', lip: '#8c867c', skin: '#d69b72' },
   13: { name: 'Tricia', h: 1.64, coat: '#2f6b5c', skirt: '#2f6b5c', hat: 'lady', hatc: '#27453d', hair: '#a2522c' }, 104: { name: 'l’agente tedesco', h: 1.8, coat: '#62675a', low: .42, legs: '#3b3d38', hat: 'bowler', hatc: '#3d4238', hair: '#5a4632', beard: '#5a4632' },
   31: { name: 'un cocchiere', h: 1.7, coat: '#5a4632', low: .4, legs: '#37302b', hat: 'bowler', hatc: BLACK, hair: '#4a3324' }, 34: { name: 'un cocchiere', h: 1.74, coat: '#4a4038', low: .4, legs: '#37302b', hat: 'top', hatc: BLACK, hair: '#8b8478', beard: '#8b8478' },
 };
-/** The two policemen of the gates stand beside them. */
-const POSTS = { 11: { room: 92, at: [60.5, -1.75] }, 12: { room: 62, at: [-44.9, -1.75] } };
+/** The two policemen stand in the openings of the gates, on the side of the street: for the game they are the gates. `down` is where the first one lies after the blow of the Major. */
+export const POSTS = { 11: { room: 92, at: [58, STREET + .4], down: [58.2, -.4] }, 12: { room: 62, at: [-42, STREET + .4] } };
 
 // --- Things. A piece of furniture has a room, a point there (in the plan of its house, or in the big
 // one outside), a turn (0: it faces north) and a size. `in`: what it is in or on at the start.
@@ -56,7 +56,8 @@ const inside = (rects, [x, y], m) => [[0, 0], ...Array.from({ length: 8 }, (_, i
 export function footprint(T) { const q = Math.abs(Math.sin(T.turn * rad)) > .7, [w, d] = q ? [T.size[1], T.size[0]] : T.size; return [T.at[0] - w / 2, T.at[1] - d / 2, T.at[0] + w / 2, T.at[1] + d / 2]; }
 const furniture = room => Object.values(THINGS).filter(t => t.room === room && t.at).map(footprint);
 
-/** If one can stand on a point, and what is wrong with it otherwise. In a house the point is in its plan. */
+const side = ([a, b], [c, d], [x, y]) => (c - a) * (y - b) - (d - b) * (x - a), crosses = (p, q, a, b) => side(p, q, a) * side(p, q, b) < 0 && side(a, b, p) * side(a, b, q) < 0;
+/** If one can stand on a point, and what is wrong with it otherwise: also the wrong side of a wall, which has whoever arrives there out of sight of what the place shows. In a house the point is in its plan. */
 export function obstacle(room, p) {
   const { house, floor } = all[room]; for (const f of furniture(room)) if (off(f, p) < .3) return 'furniture';
   if (house) {
@@ -67,7 +68,7 @@ export function obstacle(room, p) {
   }
   if (room === 54 || room === 55) return inside([PLATFORMS[room - 54]], p, .9) ? null : 'edge of the platform';
   for (const s of flows) if (!(s.culvert && Math.abs(p[1] - s.culvert[1]) < 1) && distance(p, s.line) < s.w / 2 + 1.7) return 'water'; if (Math.hypot((p[0] - POOL.at[0]) / POOL.r[0], (p[1] - POOL.at[1]) / POOL.r[1]) < 1.6) return 'pool';
-  for (const w of WALLS) if (distance(p, [w.a, w.b]) < .7) return 'garden wall'; for (const q of [...AROUND.map(a => a.rect), HEDGE.rect]) if (off(q, p) < .45) return 'house';
+  for (const w of WALLS) { if (distance(p, [w.a, w.b]) < .7) return 'garden wall'; if (crosses(SPOTS[room], p, w.a, w.b)) return 'the other side of a wall'; } for (const q of [...AROUND.map(a => a.rect), HEDGE.rect]) if (off(q, p) < .45) return 'house';
   const [e, w] = [SPOTS[88], SPOTS[89]], f = SPOTS[90][0]; if (off([w[0] + 1.7, e[1] - 2.2, e[0] - 1.5, e[1] + 2.2], p) === 0 || off([f - 1.4, -82, f + 1.4, -72], p) === 0) return 'bridge';
   for (const [key, H] of Object.entries(HOUSES)) { const put = place(key); for (const [x0, y0, x1, y1] of H.floors[0].rooms.flatMap(r => r.rects)) { const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(put); if (distance(p, q) < .5) return 'house'; } } return null;
 }
@@ -76,7 +77,7 @@ const AHEAD = { 50: [2.1, 6.4] }, known = new Map();
 /** Eight places to stand in a room, the best first: near its middle, in the frame, nobody behind another. */
 export function slots(room) {
   if (known.has(room)) return known.get(room); const f = { ...foot(room), ...(AHEAD[room] ? { at: AHEAD[room] } : {}) }, { house } = all[room], put = house ? place(house) : p => p, e = eye(room), list = [], pick = [];
-  const rects = house ? HOUSES[house].floors[all[room].floor].rooms.find(r => r.id === room).rects : [[f.at[0] - 3.4, f.at[1] - 3.4, f.at[0] + 3.4, f.at[1] + 3.4]], posts = Object.values(POSTS).filter(p => p.room === room).map(p => p.at);
+  const rects = house ? HOUSES[house].floors[all[room].floor].rooms.find(r => r.id === room).rects : [[f.at[0] - 3.4, f.at[1] - 3.4, f.at[0] + 3.4, f.at[1] + 3.4]], posts = Object.values(POSTS).filter(p => p.room === room).flatMap(p => p.down ? [-.7, 0, .7].map(m => [p.down[0] + m, p.down[1]]).concat([p.at]) : [p.at]);
   for (const [x0, y0, x1, y1] of rects) for (let x = x0 + .2; x < x1; x += .2) for (let y = y0 + .2; y < y1; y += .2) {
     const p = [x, y], q = put(p); if (obstacle(room, p) || posts.some(a => Math.hypot(a[0] - x, a[1] - y) < 1)) continue; const dx = q[0] - e.at[0], dy = q[1] - e.at[1], d = Math.hypot(dx, dy), turn = ((Math.atan2(dx, dy) / rad - e.yaw + 540) % 360 + 360) % 360 - 180, a = Math.abs(turn);
     list.push({ p, q, turn, cost: Math.hypot(q[0] - f.at[0], q[1] - f.at[1]) + Math.max(0, a - 34) * .12 + Math.max(0, 2.6 - d) * 2.2 });
@@ -92,6 +93,8 @@ export function arrange(shot, before = []) {
   const free = (room, key, first) => { const used = taken[room] ??= new Set(), was = old.get(key); let i = was?.room === room && was.slot !== undefined && !used.has(was.slot) ? was.slot : first; const n = slots(room).length; while (used.has(i) && i < n - 1) i++; used.add(i); return i; };
   for (const t of shot.trains) if (TRAINS[t.room]) out.push({ key: `*${t.id}`, id: t.id, kind: 'train', room: t.room, name: 'Treno', at: [TRAINS[t.room].front + TRAINS[t.room].to * 12, TRAINS[t.room].y, .2], turn: 0, main: true });
   for (const c of [...shot.who].sort((a, b) => b.me - a.me || a.id - b.id)) {
+    // For the rules a man who has been knocked out is a thing, with the name of a character: he lies before his gate.
+    const down = by.has(c.id) && POSTS[c.id]?.room === c.room && POSTS[c.id].down; if (down) { out.push({ key: `*${c.id}`, id: c.id, kind: 'who', room: c.room, name: PEOPLE[c.id].name, badge: c.badge, at: [...down, ground(...down) + .13], turn: -90, pose: 'lie', sub: [] }); continue; }
     if (!inArea(c.room)) continue; const p = { key: `*${c.id}`, id: c.id, kind: 'who', room: c.room, name: PEOPLE[c.id]?.name ?? c.name, badge: c.badge, me: c.me, sub: held(c.id), pose: 'stand' }, train = out.find(q => q.kind === 'train' && q.id === c.parent), T = THINGS[c.parent];
     if (train) Object.assign(p, { pose: 'aboard', at: [train.at[0] + (c.me ? 0 : 3), train.at[1], 1.2], turn: 0 });
     else if (T?.seat && T.room === c.room) { const n = out.filter(q => q.on === c.parent).length, h = place(all[c.room].house), w = T.size[0] / 4 * (n % 2 ? 1 : -1), a = T.turn * rad; Object.assign(p, { pose: 'sit', on: c.parent, at: [...h([T.at[0] + Math.cos(a) * w, T.at[1] + Math.sin(a) * w]), foot(c.room).z], turn: T.turn + HOUSES[all[c.room].house].turn }); }

@@ -21,7 +21,8 @@ Regole comuni:
   e la luce sopra il portone, che sono dell’originale, e qualche finestra delle case di Main Street, lontane;
 - il terreno sale e scende come nel plastico: un argine copre l’acqua che ha dietro, il dosso copre il piede
   della casa dei Jones;
-- le persone stanno nei punti del plastico; davanti a loro il sentiero è sempre libero.
+- le persone stanno nei punti del plastico; davanti a loro il sentiero è sempre libero, e **nessuno sta dall’altra parte
+  di un muro** rispetto al luogo in cui si trova per il gioco.
 
 ## I vicoli e il cortile
 
@@ -47,8 +48,9 @@ mucchio di carbone. Il cancelletto (73) è alle spalle di chi guarda. Oltre il m
 ### 62, il cancello
 Come l’originale: dietro la **cancellata di ferro** su un muretto di mattoni la villa con le due torri a punta di
 altezza diversa e il camino alto; il viale rossiccio che gira. Il cancello è aperto, con due pilastri e le palle di
-pietra. A sinistra, lontana, la casa di Basil; a destra l’**araucaria**. Di notte la casa è una sagoma: una finestra
-accesa in cima alla torre, la luce ad arco sopra la porta.
+pietra. A sinistra, lontana, la casa di Basil; a destra l’**araucaria**. La guardiamo **dalla strada**: in primo piano il
+marciapiede di mattoni, dove si fermano tutti; nel varco del cancello sta l’agente 12, che per il gioco è il cancello.
+Di notte la casa è una sagoma: una finestra accesa in cima alla torre, la luce ad arco sopra la porta.
 
 ### 63, il portone
 Sotto la facciata. Il portico a punta con le colonnine, un gradino basso, il **portone di quercia (45)**; ai lati due
@@ -118,7 +120,8 @@ lontane casa Brown e la casa di Basil.
 
 ### 92, il cancello
 Come l’originale: il **timpano a graticcio** con il camino rosso, la casa di traverso, il dosso erboso che le copre
-il piede. Un muretto e un cancelletto di legno; malvarose basse, di un metro, e lavanda lungo il sentiero, due meli.
+il piede. Anche qui siamo **sulla strada**, con il marciapiede davanti al muro: l’agente 11 sta nel varco e, quando il
+maggiore lo stordisce, resta a terra davanti al cancello, sotto gli occhi di chi arriva. Un muretto e un cancelletto di legno; malvarose basse, di un metro, e lavanda lungo il sentiero, due meli.
 
 ### 93, la porta
 Graticcio nero, riempimento di mattoni e di intonaco, finestre a piombo, la porta (19) con una pietra per gradino.

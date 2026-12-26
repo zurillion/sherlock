@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { eye, places } from '../illustrated/area/leatherhead.mjs';
-import { PEOPLE, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
+import { PEOPLE, POSTS, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
 import { gameId, listener, snapshot, speaker } from '../illustrated/area/live.mjs';
 
 const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), HERE = Object.keys(places()).map(Number);
@@ -43,6 +43,11 @@ test('Who stays in a place stays put, and Holmes has the best spot', () => {
   const { shot, put } = game(), first = arrange(shot()); put(9, 64); put(0, 65); const next = arrange(shot(), first), last = arrange(shot(), next);
   assert.deepEqual(find(next, 10).at, find(first, 10).at); assert.deepEqual(find(next, 0).at.slice(0, 2), slots(65)[0].at); assert.equal(find(next, 9).room, 64); assert.deepEqual(last, next);
   put(9, 65); put(3, 65); const all = arrange(shot(), next).filter(p => p.room === 65 && p.kind === 'who'); assert.equal(new Set(all.map(p => p.at.join())).size, 5);
+});
+
+test('The policemen of the model stand in the gates, and the one the Major knocks out lies before his', () => {
+  const { shot, world } = game(), first = arrange(shot()); for (const id of [11, 12]) assert.deepEqual(find(first, id).at.slice(0, 2), POSTS[id].at); assert.equal(find(first, 11).pose, 'stand');
+  world.entities[11].person = false; const placed = arrange(shot(), first), list = placed.filter(p => p.id === 11); assert.equal(list.length, 1); assert.equal(list[0].pose, 'lie'); assert.deepEqual(list[0].at.slice(0, 2), POSTS[11].down); assert(bodies(list).faces.length > 50);
 });
 
 test('The gun lies in the stream until the rule of the game brings it out, and then Lestrade has it', () => {

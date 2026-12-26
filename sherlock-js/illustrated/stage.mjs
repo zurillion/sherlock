@@ -2,9 +2,12 @@
 // reads the state and the entities, and never changes them.
 const PASSABLE = 32, VISIBLE = 128, REACHED = 32 | 8; // The attribute that opening a door sets; what can be seen; what lets see inside itself.
 const FURNITURE = [60, 61, 71, 76, 77, 78]; // Too large to go away in the dark: sofas, desk, bed, piano and gramophone.
-const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, CHRONICLE = 25, ARMCHAIRS = [23, 24];
+const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, ELEVEN = 11, TWELVE = 12, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const BED = { [BASIL]: 76, [DAPHNE]: 'bed' }, SOFA = { [DAPHNE]: 60 }; // Where each one sleeps, and sits: her bed is not a thing of the game.
-const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR], RIDERS = { cab: [LESTRADE, BASIL, MAJOR], train: [LESTRADE, BASIL] }; // Who is drawn, and who also sitting.
+const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, ELEVEN, TWELVE], RIDERS = { cab: [LESTRADE, BASIL, MAJOR], train: [LESTRADE, BASIL] }; // Who is drawn, and who also sitting.
+/** The Major strikes on Monday, between twenty and twenty-five past two in the afternoon, and Straker comes towards three. The state keeps
+ * nothing of it afterwards: a policeman on his feet later than this has had the blow. */
+const BLOW = 14 * 60 + 30;
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
 // The trains, by the line they run on, and the room each line travels through; the ones for
 // Leatherhead also have a room where they are shunted from one platform to the other.
@@ -25,7 +28,9 @@ export function lightOf({ hour, period }) {
  * in that one: two can be in the same room; a cab has one place between Holmes and Watson. Whoever
  * is inside something that has no drawing, or in a cab or a train while Holmes is outside, stays in
  * the text. At night the rules make of Basil and of Daphne, in their bedrooms, things called "sleeping".
- * In the evening, before that, she is in her wrapper: `light` says so, and the rules know nothing of it. */
+ * In the evening, before that, she is in her wrapper: `light` says so, and the rules know nothing of it.
+ * They make a thing also of the policeman of Mrs Jones' gate, when the Major knocks him out: he lies on the
+ * ground until Straker brings him round, and from then on he has a bandage, which is ours. */
 function castOf(state, entities, vehicle, at, light) {
   const player = entities[state.player_id], watson = entities[WATSON];
   const place = e => vehicle !== null ? e.parent === vehicle ? at : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;
@@ -36,7 +41,8 @@ function castOf(state, entities, vehicle, at, light) {
   for (const who of OTHERS) {
     const e = entities[who], there = !e.rooms.includes(state.room) ? null : vehicle === null && e.parent !== null && e.parent === SOFA[who] ? e.parent : place(e); if (there === null) continue;
     const pose = who === DAPHNE && light === 'night' ? 'night' : 'alone';
-    if (there === 'standing' || there === SOFA[who]) cast.push(e.person || !BED[who] ? { who, at: there, pose } : { who, at: BED[who], pose: 'asleep' });
+    if (who === ELEVEN) { if (there === 'standing') cast.push(e.person ? { who, at: there, pose: minutesOf(state.clock) > BLOW ? 'hurt' : 'alone' } : { who, at: 'ground', pose: 'out' }); }
+    else if (there === 'standing' || there === SOFA[who]) cast.push(e.person || !BED[who] ? { who, at: there, pose } : { who, at: BED[who], pose: 'asleep' });
     else if (RIDERS[there]?.includes(who) && !(there === 'cab' && cast.some(c => OTHERS.includes(c.who)))) cast.push({ who, at: there, pose: 'alone' });
   }
   return cast;

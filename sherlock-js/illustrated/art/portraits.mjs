@@ -5,6 +5,7 @@ import './basil.mjs';
 import './brown.mjs';
 import { DRIVER, PASSENGER, RIDING, STANDING } from './bodies.mjs';
 import { sitters } from './cast.mjs';
+import { elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { LIVERY } from './hansom.mjs';
 import { armchair } from './house-221b.mjs';
@@ -84,6 +85,12 @@ export const PORTRAITS = [
   { key: 'major', who: 7, name: 'Il maggiore Ffoulkes', short: 'Ffoulkes', game: 'major percival ffoulkes', cm: 178, line: 'Rumoroso, colorito, e con un bastone pesante.',
     poses: [feet('street', 'In piedi', S.major.street, { scene: 'jones-gate', major: 'yes' }), feet('shaken', 'Nella biblioteca di Mrs Jones', S.major.shaken, { scene: 'jones-library', major: 'yes' }), cab('major', RIDING.major, { major: 'yes' })],
     facts: [['Aspetto', 'Grosso di collo e di pancia, naso all’insù, orecchie piccole, baffi incerati, un dente d’oro. Quadri vistosi e cravatta a farfalla verde.'], ['Nel gioco', 'Compare a Leatherhead il lunedì, verso l’una e mezza. Nella biblioteca di Mrs Jones ciò che vede lo sconvolge: si toglie il cappello.'], ['Da dove viene', 'Il viso prende lo spunto dai caratteristi di Carl Barks, portato in proporzioni umane. Il bastone appesantito col piombo è in «Silver Blaze».'], ['Nostro', 'Tutto l’aspetto. Nel gioco non prende mai un treno: la posa non c’è.']] },
+  { key: 'eleven', who: 11, name: 'L’agente 11, al cancello dei Jones', short: 'Agente 11', game: 'local police man', cm: 186, line: 'Vent’anni, e un elmetto troppo grande.',
+    poses: [feet('post', 'Al cancello', S.eleven.home, { scene: 'jones-gate', eleven: 'yes' }), { key: 'out', name: 'Dopo il colpo del maggiore', see: { scene: 'jones-gate', eleven: 'out' }, draw: () => svg([-124, -66, 238, 96], `<ellipse cx="0" cy="4" rx="104" ry="13" fill="#100a0c" opacity=".34"/>` + drawn(elevenOut)) }, feet('hurt', 'Dopo le tre', S.eleven.hurt, { scene: 'jones-gate', eleven: 'hurt' })],
+    facts: [['Aspetto', 'Altissimo e magro, lentiggini, orecchie grandi, i primi baffi. Le maniche sono corte e l’elmetto gli scende sugli occhi. Sta sull’attenti.'], ['Nel gioco', 'Ferma chi vuole entrare dai Jones. Il lunedì, verso le due e venti, il maggiore lo stordisce da dietro: fino alle tre, quando Straker lo rianima, è un oggetto, «unconscious police man». Poi gira per la casa e torna al posto di polizia.'], ['Da dove viene', 'L’uniforme è quella di due fotografie del 1891. Il gioco conosce i due agenti con i numeri 11 e 12: sono quelli sul colletto e sull’elmetto.'], ['Nostro', 'Il viso, l’età, l’elmetto che gli salva la testa, la fasciatura.']] },
+  { key: 'twelve', who: 12, name: 'L’agente 12, al cancello dei Brown', short: 'Agente 12', game: 'local police man', cm: 172, line: 'È lì da ieri sera, e si vede.',
+    poses: [feet('post', 'Al cancello', S.twelve.home, { scene: 'brown-gate', twelve: 'yes' })],
+    facts: [['Aspetto', 'Largo quanto il cancello. Baffoni grigi, naso a patata, palpebre pesanti, i pollici nella cintura.'], ['Nel gioco', 'Ferma chi vuole entrare dai Brown. Il lunedì alle tre lascia il cancello, passa dal giardino e dal ponte, e se ne va.'], ['Da dove viene', 'Il mantello chiuso da due teste di leone è al museo della polizia di Manchester; la lanterna alla cintura è in una fotografia del 1891.'], ['Nostro', 'Il viso, e l’idea che nessuno gli abbia dato il cambio dopo la notte: per questo ha ancora il mantello e la lanterna.']] },
   { key: 'cabbie-31', who: 31, name: 'Il cabbie del cab verde', short: 'Cabbie, cab verde', game: 'cabbie', cm: 176, line: 'Guida il cab 30, con il cavallo baio.',
     poses: [{ key: 'box', name: 'A cassetta', feet: true, see: { scene: STREET, cabs: 30 }, draw: () => driver(30, 46) }],
     facts: [['Aspetto', 'Corpulento, cilindro consunto, favoriti rossicci, naso rosso, pastrano bruno a più mantelline.'], ['Nel gioco', 'I due cabbie hanno lo stesso nome. Qui si distinguono.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca. Si vede solo dalla vita in su, dietro il tetto della carrozza.']] },
@@ -92,7 +99,7 @@ export const PORTRAITS = [
     facts: [['Aspetto', 'Magro e anziano, bombetta, baffi grigi spioventi, pastrano grigio-verde, sciarpa gialla.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca.']] },
 ];
 /** Who the game moves about and nobody has drawn yet. */
-export const UNDRAWN = ['Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'i due poliziotti di Leatherhead', 'l’agente tedesco'];
+export const UNDRAWN = ['Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'l’agente tedesco'];
 
 
 /** The files of the catalogue, in `images/`: a picture for each pose, and what the page has to know. */
