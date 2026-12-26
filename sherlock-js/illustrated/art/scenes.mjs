@@ -1,8 +1,12 @@
 // Every drawn location: the game's room number, the file key and the drawing.
+import './basil.mjs';
+import './brown.mjs';
 import { cab } from './cab.mjs';
 import { closet } from './closet.mjs';
 import { compartment } from './compartment.mjs';
 import { hallway } from './hallway.mjs';
+import { roomScene } from './interior.mjs';
+import './jones.mjs';
 import { hall, road } from './kings-cross.mjs';
 import { landing } from './landing.mjs';
 import { station } from './leatherhead.mjs';
@@ -30,4 +34,29 @@ export const SCENES = [
   { key: 'leatherhead-station', room: 53, name: 'Leatherhead Station', draw: station },
   { key: 'leatherhead-main-street', room: 50, name: 'Main Street', draw: mainStreet },
   { key: 'leatherhead-police-station', room: 104, name: 'Leatherhead Police Station', draw: policeStation },
+  { key: 'basil-hall', room: 56, name: 'Basil’s entrance hall', draw: roomScene(56, 'Basil’s entrance hall') },
+  { key: 'basil-lounge', room: 57, name: 'Basil’s lounge room', draw: roomScene(57, 'Basil’s lounge room') },
+  { key: 'basil-library', room: 58, name: 'Basil’s library', draw: roomScene(58, 'Basil’s library') },
+  { key: 'basil-kitchen', room: 59, name: 'Basil’s kitchen', draw: roomScene(59, 'Basil’s kitchen') },
+  { key: 'basil-bedroom', room: 61, name: 'Basil’s bedroom', draw: roomScene(61, 'Basil’s bedroom') },
+  { key: 'brown-hall', room: 64, name: 'The Browns’ entrance hall', draw: roomScene(64, 'The Browns’ entrance hall') },
+  { key: 'brown-kitchen', room: 65, name: 'The Browns’ large kitchen', draw: roomScene(65, 'The Browns’ large kitchen') },
+  { key: 'brown-pantry', room: 66, name: 'The Browns’ pantry', draw: roomScene(66, 'The Browns’ pantry') },
+  { key: 'brown-sitting-room', room: 67, name: 'The Browns’ sitting room', draw: roomScene(67, 'The Browns’ sitting room') },
+  { key: 'brown-dining-room', room: 68, name: 'The Browns’ dining room', draw: roomScene(68, 'The Browns’ dining room') },
+  { key: 'brown-passage-west', room: 69, name: 'Long passage, west', draw: roomScene(69, 'Long passage, west') },
+  { key: 'brown-passage-east', room: 70, name: 'Long passage, east', draw: roomScene(70, 'Long passage, east') },
+  { key: 'brown-library', room: 71, name: 'The Browns’ library', draw: roomScene(71, 'The Browns’ library') },
+  { key: 'brown-study', room: 72, name: 'Major Brown’s study', draw: roomScene(72, 'Major Brown’s study') },
+  { key: 'brown-master-bedroom', room: 73, name: 'Master bed room', draw: roomScene(73, 'Master bed room') },
+  { key: 'brown-daphnes-room', room: 74, name: 'Daphne’s room', draw: roomScene(74, 'Daphne’s room') },
+  { key: 'brown-guest-room', room: 75, name: 'Guest room', draw: roomScene(75, 'Guest room') },
+  { key: 'jones-library', room: 94, name: 'Mrs Jones’ library', draw: roomScene(94, 'Mrs Jones’ library') },
+  { key: 'jones-secret-room', room: 95, name: 'Small secret room', draw: roomScene(95, 'Small secret room') },
+  { key: 'jones-hall', room: 96, name: 'Mrs Jones’ entrance hall', draw: roomScene(96, 'Mrs Jones’ entrance hall') },
+  { key: 'jones-sitting-room', room: 97, name: 'Mrs Jones’ sitting room', draw: roomScene(97, 'Mrs Jones’ sitting room') },
+  { key: 'jones-kitchen', room: 98, name: 'Mrs Jones’ kitchen', draw: roomScene(98, 'Mrs Jones’ kitchen') },
+  { key: 'jones-dining-room', room: 99, name: 'Mrs Jones’ dining room', draw: roomScene(99, 'Mrs Jones’ dining room') },
+  { key: 'jones-passage', room: 100, name: 'Mrs Jones’ small passage', draw: roomScene(100, 'Mrs Jones’ small passage') },
+  { key: 'jones-bedroom', room: 101, name: 'Mrs Jones’ room', draw: roomScene(101, 'Mrs Jones’ room') },
 ];

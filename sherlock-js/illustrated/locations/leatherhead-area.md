@@ -11,7 +11,8 @@ cosa** prima di disegnare le immagini, perché da molti posti se ne vedono altri
 - **La pianta** è in `area/leatherhead.mjs`, in metri: x verso est, y verso nord, origine
   all’incrocio di Main Street già disegnato. È solo un elenco di misure.
 - **I punti di vista** sono già nel formato delle scene: `eye(62)` dà la camera da passare a
-  `new Scene({ camera })`. Il disegno definitivo parte da lì.
+  `new Scene({ camera })`. Il disegno definitivo parte da lì: le stanze sono già disegnate così,
+  vedi [dentro le tre case](leatherhead-houses.md).
 - **Il controllo** è `test/leatherhead-area.test.mjs`: confronta la pianta con le uscite del gioco.
   `test/leatherhead-live.test.mjs` controlla personaggi e oggetti.
 

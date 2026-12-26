@@ -62,6 +62,15 @@ test('In the dark only Holmes is seen, with whoever sits on him; inside the poli
   assert.deepEqual(view({}, { 3: { parent: null, rooms: [40] } }).cast, [holmes(23)]);
 });
 
+test('What lies in a drawer or under a sheet shows when it can be seen, and the furniture stays in the dark', () => {
+  const { session } = game(), entities = session.game.world.entities, at = (room, change = {}, dark = false) => stageOf({ ...session.request('state'), room, dark }, entities.map(e => ({ ...e, ...change[e.id] })), scenes).present;
+  assert.equal(entities[72].parent, 71); assert.equal(at(94)(71), true); assert.equal(at(94)(72), true); assert.equal(at(94, { 72: { parent: 0 } })(72), false, 'somebody carries it'); assert.equal(at(94, { 72: { parent: null, rooms: [97] } })(72), false);
+  // The false bottom of the desk hides the papers until the game shows it; then drawer and all must be open.
+  assert.equal(entities[63].attributes, 0); assert.equal(at(72)(61), true); assert.equal(at(72)(65), false); const seen = { 62: { attributes: 160 }, 63: { attributes: 160 }, 65: { attributes: 128 } }; assert.equal(at(72, seen)(65), true); assert.equal(at(72, { ...seen, 62: { attributes: 128 } })(65), false);
+  assert.equal(at(94, {}, true)(71), true); assert.equal(at(95, {}, true)(67), false); assert.equal(at(95)(67), true);
+  assert.equal(at(64)(60), false); assert.equal(at(64)(60, 67), true, 'the sofa of the next room shows through the door');
+});
+
 test('One cab waits in the street, or two; getting into one shows its inside, there and on the way', () => {
   const { stage, play } = game();
   assert.deepEqual(stage().cabs, []); play('OPEN YOUR DOOR', 'WEST', 'DOWN', 'OPEN FRONT DOOR', 'SOUTH', 'WAIT', 'WAIT', 'WAIT'); assert.deepEqual(stage().cabs, []);

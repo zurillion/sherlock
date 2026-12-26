@@ -24,8 +24,11 @@ const people = ({ lestrade, straker }) => [...HOLMES, WATSON, ...(lestrade ? [LE
 /** Holmes, whoever he is today, Watson and, where they can come, Lestrade and Straker on their feet: [x, y, turned to the left]. */
 export function standing(s, dress, { z = 0, ...spots }) {
   const spot = spotOf(spots), far = who => s.view([...spot(who).slice(0, 2), z])[1];
-  for (const who of people(spots).sort((a, b) => far(b) - far(a))) papers(who, paper => {
-    const [x, y, flip = false] = spot(who);
+  for (const who of people(spots).sort((a, b) => far(b) - far(a))) person(s, dress, who, spot(who), z);
+}
+/** One of them, on their feet at a point: [x, y, turned to the left]. */
+export function person(s, dress, who, [x, y, flip = false], z = 0) {
+  papers(who, paper => {
     place(s, `w${who}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'alone', ...sheet(paper) }, f => (STANDING[WHO[who]][dress] ?? STANDING[WHO[who]].home)(f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
   });

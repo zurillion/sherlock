@@ -50,7 +50,8 @@ niente reticelle del gas rivolte in giù (dal 1897) e niente automobili.
 
 ## 3. Le locazioni già disegnate
 
-Diciannove, in due versioni, giorno e notte.
+Quarantaquattro, in due versioni, giorno e notte: le diciannove di questa sezione e le venticinque stanze delle tre
+case di Leatherhead, nella sezione 6.
 
 ### Baker Street (5 locazioni)
 
@@ -140,11 +141,11 @@ Le tavole di Paget, uscite dal 1891, fissano l’aspetto più noto: berretto con
 **solo in viaggio e in campagna**. In città Paget veste Holmes da città. Noi gli lasciamo il mantello in tutte le strade, anche a Londra, perché
 lo si riconosca: è una licenza.
 
-## 6. Le case di Leatherhead: ricerca per i prossimi disegni
+## 6. Le tre case di Leatherhead e il loro giardino
 
-Le 48 locazioni che mancano (dalla 51 alla 101, senza le stazioni) sono già nel
-[plastico](locations/leatherhead-area.md) con misure, porte e finestre. Qui c’è la ricerca che decide
-materiali e arredi. **Niente di questa sezione è ancora disegnato.**
+Le locazioni dalla 51 alla 101, senza le stazioni, sono nel [plastico](locations/leatherhead-area.md) con misure,
+porte e finestre. Qui c’è la ricerca che decide materiali e arredi. **Le venticinque stanze sono disegnate** e
+descritte una per una in [dentro le tre case](locations/leatherhead-houses.md); i ventitré luoghi all’aperto non ancora.
 
 ### Che cosa chiede il gioco
 
@@ -203,6 +204,23 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Cucine e passaggi semplici | Carta «sanitaria» verniciata, lavabile, dalla fine degli anni Settanta; imitava spesso le mattonelle | [Wallpaper History Society](https://wallpaperhistorysociety.org.uk/sanitary-wallpaper) |
 | Camere | Letti di ferro e ottone, spesso neri con i pomelli lucidi; lavabo con brocca e catino | Soltanto [cataloghi di antiquari](https://www.1stdibs.com/furniture/more-furniture-collectibles/bedroom-furniture/beds-frames/antique-victorian-brass-iron-double-bed-circa-1890/id-f_35265562): fonte debole |
 
+### Che cosa abbiamo disegnato, e che cosa è scelta nostra
+
+| Nel disegno | Perché |
+| --- | --- |
+| Nessun tubo del gas: lampade a olio, candele, fuochi e una lampada con il contrappeso, in sala da pranzo | La ricerca qui sopra |
+| Zoccolo, campo e fregio a casa Brown; una carta sola, o la calce, nelle altre due | Le tre fasce sono di chi può spendere |
+| Dentelli nella cornice solo in hall, salotto, sala da pranzo e biblioteca dei Brown; liscia nelle camere, assente nei servizi e a casa Jones | Le cornici ricche stanno nelle stanze di rappresentanza |
+| Sala da pranzo rossa e scura, salotto verde chiaro | Il contrasto consigliato nel 1892 |
+| Cucina dei Brown azzurra, con la cucina economica nella cappa e la pompa sull’acquaio | L’azzurro delle mosche; l’acqua di pozzo è un’ipotesi nostra |
+| Ripiano di ardesia e mattoni nella dispensa | Penrhyn |
+| Carta a mattonelle nella cucina di Basil | La carta «sanitaria» |
+| Camera di Basil: paravento con le gru, penne di pavone, ventagli, lanterna di carta, mobili neri | Il gusto estetico; i colori forti sono dell’originale |
+| Case Jones: travi, montanti e calce, finestre a piombo, tappeti di stracci, coperta a toppe | Oakhurst, un po’ più agiata |
+| Marca «Broadwood» sul pianoforte | Il costruttore di Londra più noto; che fosse suo lo diciamo noi |
+| Motivi delle carte, quadri, soprammobili, colori dove l’originale tace | **Inventati**, nel gusto del tempo |
+| Il corpo sul divano sotto un lenzuolo, i vestiti sul pavimento | Il gioco dice che ci sono; il modo di mostrarli, senza crudezza, è nostro |
+
 ### Gli oggetti della storia
 
 - **Il grammofono di Basil (78).** Intorno al 1890 ne esisteva uno solo: quello di Emile Berliner, costruito in
@@ -210,7 +228,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
   [esportato anche in Inghilterra](https://en.wikipedia.org/wiki/Berliner_Gramophone). Il
   [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co117385/berliner-gramophone) ne ha uno: piatto girato
   **a mano**, tromba di cartone. Niente molla: arriva nel 1896. È piccolo, con dischi da 5 pollici, poi da 7.
-  L’originale mostra una tromba grande: la ingrandiremo un poco, dichiarandolo.
+  L’originale mostra una tromba grande: nel disegno è **più grande del vero**, con la manovella e un disco piccolo.
 - **Il disco dei notturni di Chopin.** Un disco di allora durava circa due minuti, su un lato solo. Non abbiamo
   trovato una prova che quei brani fossero in catalogo: comanda il gioco.
 - **Il pianoforte (77)**: a coda, come nell’originale. Le misure da salotto vanno
@@ -261,4 +279,5 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 26 dicembre 2026 | Disegnate le 25 stanze delle case Brown, Basil e Jones: aggiunto che cosa è documentato e che cosa è scelta nostra |
 | 26 dicembre 2026 | Prima stesura: raccoglie la ricerca di Baker Street, cab, King’s Cross, treni, Leatherhead e personaggi. Aggiunta la ricerca per le tre case e il giardino, non ancora disegnati |

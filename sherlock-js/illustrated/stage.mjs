@@ -1,6 +1,7 @@
 // What the picture must show for a state of the game. Presentation only: it
 // reads the state and the entities, and never changes them.
-const PASSABLE = 32; // The attribute that opening a door sets.
+const PASSABLE = 32, VISIBLE = 128, REACHED = 32 | 8; // The attribute that opening a door sets; what can be seen; what lets see inside itself.
+const FURNITURE = [60, 61, 71, 76, 77, 78]; // Too large to go away in the dark: sofas, desk, bed, piano and gramophone.
 const WATSON = 3, LESTRADE = 2, STRAKER = 4, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
 // The trains, by the line they run on, and the room each line travels through; the ones for
@@ -75,8 +76,15 @@ export function stageOf(state, entities, scenes) {
     trains: trainsOf(state),
     // What goes past the windows of the cab or the train he is in.
     ride: state.room === SHUNTED ? 'shunting' : moving ? 'moving' : 'still',
-    // A thing is in its place only while nobody carries or wears it. A chair can be felt in the dark by who sits in it.
-    present: id => { const e = entities[id]; return Boolean(e) && (!state.dark || cast.some(c => c.at === id)) && e.parent === null && e.rooms.includes(state.room); },
+    // If the lamps are out, and the game says that it is dark.
+    dark: Boolean(state.dark),
+    // A thing is in its place only while nobody carries or wears it: in the room, or on or in
+    // something of the room that lets see it. `room` is another one when it shows through a door. A chair can be felt in the dark by who sits in it.
+    present: (id, room = state.room) => {
+      let e = entities[id]; if (!e || state.dark && !FURNITURE.includes(id) && !cast.some(c => c.at === id)) return false;
+      while (e.parent !== null) { if (!(e.attributes & VISIBLE)) return false; e = entities[e.parent]; if (e.person || !(e.attributes & REACHED)) return false; }
+      return e.rooms.includes(room);
+    },
     open: id => Boolean(entities[id].attributes & PASSABLE),
   };
 }

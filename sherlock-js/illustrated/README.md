@@ -48,6 +48,9 @@ l’originale Z80 non sono collegati.
   all’altro se la dividono. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
+- **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
+  mostra la stanza accanto; ciò che sta in un cassetto, in una cassaforte o sotto un lenzuolo si vede quando
+  lo si può vedere nel gioco. Vedi [Dentro le tre case](locations/leatherhead-houses.md).
 - **Treni**: ai quattro binari di King’s Cross e ai due di Leatherhead si vedono finché prendono passeggeri,
   a questo binario e a quello di fronte. Un WAIT passa i suoi minuti in un attimo:
   un treno che arriva e riparte in uno solo resta comunque in vista tre secondi, poi
@@ -83,7 +86,9 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
 2. **Disegno** in `art/<luogo>.mjs`: la scena costruita in metri, con una
    prospettiva vera, usando gli strumenti di `art/kit.mjs`. I treni hanno strumenti loro in
    `art/stock.mjs`: ogni pezzo dichiara lo spazio che occupa e il programma ricava chi
-   copre chi; se due pezzi si coprono a vicenda, la prova automatica lo dice.
+   copre chi; se due pezzi si coprono a vicenda, la prova automatica lo dice. Le stanze di Leatherhead
+   fanno lo stesso con `art/pile.mjs`: `art/interior.mjs` legge muri, porte e finestre dal plastico,
+   `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
 
@@ -118,6 +123,9 @@ a tratto nero sopra colori piatti e pieni.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).
+- **La stanza vista da una porta** è un gruppo `data-in`, con il suo numero: i suoi oggetti ci sono se
+  sono in quella stanza. Nelle case la notte ha due luci, `data-dark`: `no` con le lampade accese, `yes`
+  come quando il gioco dice che è buio.
 - **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
   `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
   finestrini, qui e nei treni, è `data-ride`: `still`, `moving` o, per il treno di campagna,

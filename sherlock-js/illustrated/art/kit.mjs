@@ -64,13 +64,28 @@ export function hatching(poly, angle, gap, offset = 0) {
 
 export class Scene {
   /** camera: {at:[x,y,z], yaw (degrees, 0 looks along +y), f, cx, hy} */
-  constructor({ width = 1600, height = 720, camera, seed = 1 }) {
-    Object.assign(this, { width, height, out: [], defs: [], ids: 0, random: dice(seed) });
+  constructor({ width = 1600, height = 720, camera, seed = 1, cull = false }) {
+    // cull: what falls outside the picture, or outside the opening it is seen through, is not written.
+    Object.assign(this, { width, height, out: [], defs: [], ids: 0, random: dice(seed), pane: cull ? [-12, -12, width + 12, height + 12] : null });
     this.look(camera);
   }
   look(camera) {
     this.camera = { yaw: 0, cx: this.width / 2, ...camera };
     const a = this.camera.yaw * Math.PI / 180; this.cos = Math.cos(a); this.sin = Math.sin(a);
+  }
+  /** Draws in the measures of a thing that stands at a point, turned by `turn` degrees
+   *  anticlockwise: it is the eye that moves round it. */
+  frame([x, y, z = 0], turn, draw) {
+    const c = this.camera, a = turn * Math.PI / 180, dx = c.at[0] - x, dy = c.at[1] - y;
+    this.look({ ...c, at: [dx * Math.cos(a) + dy * Math.sin(a), dy * Math.cos(a) - dx * Math.sin(a), c.at[2] - z], yaw: c.yaw + turn, ...(c.lid === undefined ? {} : { lid: c.lid - z }) });
+    try { return draw(); } finally { this.look(c); }
+  }
+  /** Draws only what is lower than z: stairs, under the ceiling that they go through. */
+  under(z, draw) { const c = this.camera; this.look({ ...c, lid: z }); try { return draw(); } finally { this.look(c); } }
+  /** If an outline on the screen is worth writing. */
+  shows(points) {
+    if (!this.pane) return true; const [x0, y0, x1, y1] = this.pane; let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const [x, y] of points) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return c >= x0 && a <= x1 && d >= y0 && b <= y1;
   }
   view(p) {
     const [x, y, z] = sub(p, this.camera.at);
@@ -79,9 +94,14 @@ export class Scene {
   flat([x, d, z]) { const { f, cx, hy } = this.camera; return [cx + f * x / d, hy - f * z / d]; }
   project(p) { const v = this.view(p); return this.flat([v[0], Math.max(v[1], .05), v[2]]); }
   scale(p) { return this.camera.f / Math.max(this.view(p)[1], .05); }
+  /** What `under` leaves of an outline. */
+  lower(points, closed) {
+    const { lid } = this.camera; if (lid === undefined) return points;
+    return points.flatMap((a, i) => { const b = points[i + 1] ?? (closed ? points[0] : null), low = a[2] <= lid, l = low ? [a] : []; if (b && low !== (b[2] <= lid)) { const t = (lid - a[2]) / (b[2] - a[2]); l.push(a.map((q, k) => q + (b[k] - q) * t)); } return l; });
+  }
   /** World points to screen, cut at the plane just in front of the eye. */
   cut(points, closed) {
-    const near = .12, v = points.map(p => this.view(p)), out = [];
+    const near = .12, v = this.lower(points, closed).map(p => this.view(p)), out = [];
     const cross_ = (a, b) => { const t = (near - a[1]) / (b[1] - a[1]); return a.map((q, i) => q + (b[i] - q) * t); };
     v.forEach((a, i) => {
       if (a[1] >= near) out.push(a);
@@ -102,16 +122,17 @@ export class Scene {
     return 'M' + points.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L') + (closed ? 'Z' : '');
   }
   path(d, style) { if (d) this.out.push(`<path d="${d}"${Scene.attrs({ fill: 'none', ...style })}/>`); return this; }
-  poly2(points, style) { return this.path(Scene.d(points, true), style); }
-  line2(points, style) { return this.path(Scene.d(points), { stroke: INK, sw: 1, cap: 'round', join: 'round', ...style }); }
-  poly(points, style) { return this.path(Scene.d(this.cut(points, true), true), { join: 'round', ...style }); }
+  poly2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points, true), style); }
+  line2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points), { stroke: INK, sw: 1, cap: 'round', join: 'round', ...style }); }
+  poly(points, style) { const l = this.cut(points, true); return !this.shows(l) ? this : this.path(Scene.d(l, true), { join: 'round', ...style }); }
   line(points, style) { return this.line2(this.cut(points, false), style); }
   group(attrs, draw) { this.raw(`<g${Scene.attrs(attrs)}>`); draw(); return this.raw('</g>'); }
   /** What is drawn flat on the screen, but stands at a place: `check.mjs` then knows how far it is. */
   stand(at, draw) { draw(); return this; }
   clip2(points, draw) {
     const id = this.id('c'); this.defs.push(`<clipPath id="${id}"><path d="${Scene.d(points, true)}"/></clipPath>`);
-    return this.group({ 'clip-path': `url(#${id})` }, draw);
+    const old = this.pane; if (old) { const x = points.map(p => p[0]), y = points.map(p => p[1]); this.pane = [Math.max(old[0], Math.min(...x) - 2), Math.max(old[1], Math.min(...y) - 2), Math.min(old[2], Math.max(...x) + 2), Math.min(old[3], Math.max(...y) + 2)]; }
+    try { return this.group({ 'clip-path': `url(#${id})` }, draw); } finally { this.pane = old; }
   }
   gradient(kind, stops, attrs = {}) {
     const id = this.id('g');
@@ -260,8 +281,9 @@ export class Plane {
   line(points, style) { this.scene.line(points.map(p => this.at(...p)), style); return this; }
   rect(a, b, w, h, style) { return this.poly(box2(a, b, w, h), style); }
   /** Many strokes as one path. */
-  lines(list, style) { this.scene.path(list.map(l => Scene.d(this.scene.cut(l.map(p => this.at(...p)), false))).join(''), { stroke: INK, sw: .8, cap: 'round', ...style }); return this; }
-  polys(list, style) { this.scene.path(list.map(l => Scene.d(this.scene.cut(l.map(p => this.at(...p)), true), true)).join(''), style); return this; }
+  lines(list, style) { this.scene.path(this.seen(list, false), { stroke: INK, sw: .8, cap: 'round', ...style }); return this; }
+  polys(list, style) { this.scene.path(this.seen(list, true), style); return this; }
+  seen(list, closed) { const s = this.scene; return list.map(l => { const q = s.cut(l.map(p => this.at(...p)), closed); return s.shows(q) ? Scene.d(q, closed) : ''; }).join(''); }
   hatch(poly, { angle = 45, gap = .04, jitter = .15, ...style } = {}) {
     const r = this.scene.random, list = hatching(poly, angle, gap).map(([p, q]) => {
       const a = r() * jitter * .4, b = 1 - r() * jitter; return [[p[0] + (q[0] - p[0]) * a, p[1] + (q[1] - p[1]) * a], [p[0] + (q[0] - p[0]) * b, p[1] + (q[1] - p[1]) * b]];

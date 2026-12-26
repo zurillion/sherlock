@@ -104,6 +104,131 @@
    "key": "leatherhead-police-station",
    "room": 104,
    "name": "Leatherhead Police Station"
+  },
+  {
+   "key": "basil-hall",
+   "room": 56,
+   "name": "Basil’s entrance hall"
+  },
+  {
+   "key": "basil-lounge",
+   "room": 57,
+   "name": "Basil’s lounge room"
+  },
+  {
+   "key": "basil-library",
+   "room": 58,
+   "name": "Basil’s library"
+  },
+  {
+   "key": "basil-kitchen",
+   "room": 59,
+   "name": "Basil’s kitchen"
+  },
+  {
+   "key": "basil-bedroom",
+   "room": 61,
+   "name": "Basil’s bedroom"
+  },
+  {
+   "key": "brown-hall",
+   "room": 64,
+   "name": "The Browns’ entrance hall"
+  },
+  {
+   "key": "brown-kitchen",
+   "room": 65,
+   "name": "The Browns’ large kitchen"
+  },
+  {
+   "key": "brown-pantry",
+   "room": 66,
+   "name": "The Browns’ pantry"
+  },
+  {
+   "key": "brown-sitting-room",
+   "room": 67,
+   "name": "The Browns’ sitting room"
+  },
+  {
+   "key": "brown-dining-room",
+   "room": 68,
+   "name": "The Browns’ dining room"
+  },
+  {
+   "key": "brown-passage-west",
+   "room": 69,
+   "name": "Long passage, west"
+  },
+  {
+   "key": "brown-passage-east",
+   "room": 70,
+   "name": "Long passage, east"
+  },
+  {
+   "key": "brown-library",
+   "room": 71,
+   "name": "The Browns’ library"
+  },
+  {
+   "key": "brown-study",
+   "room": 72,
+   "name": "Major Brown’s study"
+  },
+  {
+   "key": "brown-master-bedroom",
+   "room": 73,
+   "name": "Master bed room"
+  },
+  {
+   "key": "brown-daphnes-room",
+   "room": 74,
+   "name": "Daphne’s room"
+  },
+  {
+   "key": "brown-guest-room",
+   "room": 75,
+   "name": "Guest room"
+  },
+  {
+   "key": "jones-library",
+   "room": 94,
+   "name": "Mrs Jones’ library"
+  },
+  {
+   "key": "jones-secret-room",
+   "room": 95,
+   "name": "Small secret room"
+  },
+  {
+   "key": "jones-hall",
+   "room": 96,
+   "name": "Mrs Jones’ entrance hall"
+  },
+  {
+   "key": "jones-sitting-room",
+   "room": 97,
+   "name": "Mrs Jones’ sitting room"
+  },
+  {
+   "key": "jones-kitchen",
+   "room": 98,
+   "name": "Mrs Jones’ kitchen"
+  },
+  {
+   "key": "jones-dining-room",
+   "room": 99,
+   "name": "Mrs Jones’ dining room"
+  },
+  {
+   "key": "jones-passage",
+   "room": 100,
+   "name": "Mrs Jones’ small passage"
+  },
+  {
+   "key": "jones-bedroom",
+   "room": 101,
+   "name": "Mrs Jones’ room"
   }
  ]
 }

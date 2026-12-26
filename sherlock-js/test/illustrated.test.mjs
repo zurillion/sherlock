@@ -8,11 +8,16 @@ import { Stock } from '../illustrated/art/stock.mjs';
 import { carriages } from '../illustrated/art/carriages.mjs';
 import { metropolitan } from '../illustrated/art/metropolitan.mjs';
 import { single } from '../illustrated/art/single.mjs';
+import { DRESS, Interior, PEOPLE, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
+import { KNOTS } from '../illustrated/art/pile.mjs';
 
 const image = (scene, light) => readFile(new URL(`../illustrated/images/${scene.key}-${light.key}.svg`, import.meta.url), 'utf8');
 const marks = (svg, name) => [...new Set([...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map(m => +m[1]))].sort((a, b) => a - b);
 // Things and doors of the game that each picture must keep apart from its background.
 const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101], gate: [] }, 7: { object: [], gate: [21] }, 6: { object: [], gate: [] }, 5: { object: [], gate: [19] }, 1: { object: [], gate: [] }, ...Object.fromEntries([2, 3, 18, 19, 20, 21, 22, 23, 50, 53, 54, 55, 104].map(room => [room, { object: [], gate: [] }])) };
+// The houses of Leatherhead: also what shows through a door, an opening or the hole of the stairs.
+const HOUSES = { 56: [[76, 77], [19, 69]], 57: [[90], [50, 69, 89]], 58: [[90], [89]], 59: [[], [50, 74]], 61: [[76, 77, 78], [102]], 64: [[60], [45, 48]], 65: [[], [50]], 66: [[], []], 67: [[60], [48, 49]], 68: [[60], [49, 50]], 69: [[61], [52, 54]], 70: [[], [51, 53, 55]], 71: [[], [55]], 72: [[61, 64, 65], [54, 56, 62]], 73: [[61], [51, 56]], 74: [[], [52]], 75: [[], [53]], 94: [[67, 71, 72], [66, 68]], 95: [[67, 71], [66]], 96: [[], [19, 49, 69]], 97: [[71, 72], [68, 69]], 98: [[], [50]], 99: [[], [49, 50]], 100: [[], [70]], 101: [[], [70]] };
+for (const [room, [object, gate]] of Object.entries(HOUSES)) LAYERS[room] = { object, gate };
 
 for (const scene of SCENES) test(`${scene.name}: the published pictures are the ones the drawing makes`, async () => {
   for (const light of LIGHTS) {
@@ -36,7 +41,7 @@ test('every picture is possible: nothing covers what stands nearer, no hidden ed
 const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g)].map(([, tag]) => {
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
-const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
+const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys(HOUSES).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
 test('Every scene holds Holmes under each identity, Watson and, away from Baker Street, Lestrade, and in Leatherhead Straker, hidden until the game needs them', async () => {
@@ -69,6 +74,21 @@ test('The trains are solid: no piece hides another in a circle, and every axle h
     const s = new Scene({ camera: { at: [0, 0, 1.6], f: 720, hy: 424, cx: side > 0 ? 590 : 1010 } }), { knots } = draw(s, { x: side * x, y: x > 5 ? 9 : 4.9, z: -.62, side });
     assert.deepEqual(knots, [], name); const seen = count(), at = near => seen.filter(w => w[1] === near).map(w => w[0]).sort();
     assert.equal(seen.length, 2 * axles, name); assert.deepEqual(at(true), at(false), name);
+  }
+});
+
+test('In the houses nothing hides another in a circle, nobody stands in the furniture, and the doors are those of the game', async () => {
+  const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), rooms = new Map(data.rooms.map(r => [r.id, r]));
+  const inside = (q, p) => { let c = false; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; }); return c; };
+  const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
+  for (const id of Object.keys(HOUSES).map(Number)) {
+    KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, 4, `room ${id}`);
+    who.forEach((p, i) => {
+      for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
+      const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
+    });
+    const [, gates] = HOUSES[id]; for (const e of rooms.get(id).exits) if (e.gate && ![20, 44].includes(e.gate)) assert(gates.includes(e.gate), `room ${id} has no door ${e.gate}`);
   }
 });
 

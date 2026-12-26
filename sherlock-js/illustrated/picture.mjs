@@ -42,6 +42,11 @@ export function showRide(root, ride) {
   for (const g of views) g.setAttribute('display', g.dataset.ride === known ? 'inline' : 'none');
 }
 
+/** Of a room with the lamps lit or put out, shows the one the game describes. */
+export function showDark(root, dark) {
+  for (const g of root.querySelectorAll('[data-dark]')) g.setAttribute('display', (g.dataset.dark === 'yes') === dark ? 'inline' : 'none');
+}
+
 /** Shows the trains that stand at the platform, `near`, and at the one across, `far`. */
 export function showTrains(root, trains) {
   for (const g of root.querySelectorAll('[data-train]')) g.setAttribute('display', trains[g.dataset.train] ? 'inline' : 'none');
@@ -53,9 +58,9 @@ export function createPicture(box, scenes) {
   let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false;
   function dress() {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
-    for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object) ? '' : 'none';
+    for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); dressTrains(root, stage.trains);
+    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
   }
   function dressTrains(root, trains) {

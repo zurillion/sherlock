@@ -58,12 +58,13 @@ export function newel(s, [x, y, z], height, color = WOOD, size = .15) {
 }
 
 /** An upholstered back: `face(u, z)` is the depth of its front, `top(u)` its crest. */
-function tufted(s, at, color, { half, face, top, foot, look, trim, du, dz, z0, low = .3 }) {
+function tufted(s, at, color, { half, face, top, foot, look, trim, du, dz, z0, low = .3, behind }) {
   const n = Math.round(half / .0325), stations = Array.from({ length: n + 1 }, (_, i) => -half + i * 2 * half / n);
   s.loft(stations.map(u => {
     const h = top(u), f = face(u, h - .05), z = [0, .25, .5, .75, 1].map(k => low + (h - .13 - low) * k);
     return [...z.map(z => [face(u, z), z]), [f, h - .05], [f + .012, h - .02], [f + .035, h - .004], [f + .06, h], [f + .09, h - .015], [f + .105, h - .05], foot].map(([v, z]) => at(u, v, z));
   }), color, { ...look, crease: .3 });
+  if (behind) return;
   // Buttons in quincunx: every fold runs from one to the next, the outer ones to the border.
   const P = (u, z) => at(u, face(u, z) - .004, z), folds = [], buttons = [], m = Math.ceil(half / du);
   for (let r = 0; r < 6; r++) for (let c = -m; c <= m; c++) {
@@ -120,9 +121,9 @@ export function stick(s, foot, head, { color, furled, crook = 0, knob }) {
  *  legs up, a raked back between them, two wings that stand on the arms and lean on the
  *  back, a seat rail and a loose cushion. u across, v from the front to the back. */
 export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a', sitter = () => {} } = {}) {
-  const a = yaw * Math.PI / 180, U = [Math.cos(a), Math.sin(a), 0], V = [-Math.sin(a), Math.cos(a), 0], near = Math.sin(a) >= 0 ? -1 : 1;
+  const a = yaw * Math.PI / 180, U = [Math.cos(a), Math.sin(a), 0], V = [-Math.sin(a), Math.cos(a), 0], eye = s.camera.at, side = (eye[0] - x) * U[0] + (eye[1] - y) * U[1], near = side >= 0 ? 1 : -1;
   const at = (u, v, z) => [x + U[0] * u + V[0] * (v - .4), y + U[1] * u + V[1] * (v - .4), z], look = { light: [.35, -.55, .75], line: 1.1 };
-  const ARM = .345, ROLL = .07, SEAT = .275, LOW = .15, FRONT = .03;
+  const ARM = .345, ROLL = .07, SEAT = .275, LOW = .15, FRONT = .03, depth = (eye[0] - x) * V[0] + (eye[1] - y) * V[1] + .4, behind = depth > .8;
   s.poly(trace('M-.46 .02 C-.5 -.06 .5 -.06 .46 .02 L.46 .84 C.46 .94 -.46 .94 -.46 .84 Z').map(([u, v]) => at(u, v, .002)), { fill: '#120a0c', op: .45 });
   for (const [u, v] of [[-near * .33, .74], [near * .33, .74], [-near * .33, .09], [near * .33, .09]]) s.turned([[.012, 0], [.02, .012], [.02, .03], [.012, .04], [.026, .055], [.038, .1], [.034, LOW + .01]], at(u, v, 0), WOOD, { hatch: false });
 
@@ -143,7 +144,7 @@ export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a', sitter = () 
     s.loft([layer(.318, .96), layer(.33, 1), layer(.366, 1), layer(.378, .96)], color, { ...look, crease: .3, caps: [seam(.317), seam(.379)], capShade: .02 });
   };
   const face = (u, z) => .635 + (z - .4) * .17 - .03 * Math.cos(Math.PI * u / .66) * Math.sin(Math.PI * Math.min(1, Math.max(0, (z - .3) / .85))), top = u => 1.055 + .06 * Math.cos(Math.PI * u / .66);
-  const back = () => tufted(s, at, color, { half: .325, face, top, foot: [.8, LOW], look, trim, du: .13, dz: .115, z0: .56 });
+  const back = () => tufted(s, at, color, { half: .325, face, top, foot: [.8, LOW], look, trim, du: .13, dz: .115, z0: .56, behind });
   const seat = () => {
     s.loft([-SEAT, SEAT].map(u => [[.055, LOW], [.055, .345], [.7, .345], [.7, LOW]].map(([v, z]) => at(u, v, z))), color, look);
     s.line([at(-SEAT, .054, LOW + .02), at(SEAT, .054, LOW + .02)], { sw: .9, op: .6 });
@@ -151,7 +152,7 @@ export function armchair(s, [x, y], yaw, color, { trim = '#d8b26a', sitter = () 
     for (const z of [.37, .452]) s.line([-.27, -.14, 0, .14, .27].map(u => at(u, .021, z + (z > .4 ? .014 * Math.cos(Math.PI * u / .6) : 0))), { sw: .9, op: .7 });
   };
   // From the far side to the near one: each part covers what is behind it, and the near arm whoever sits.
-  const frame = (n, v, z) => at(n * near, v, z); arm(-near); wing(-near); back(); seat(); sitter('base', frame); arm(near); wing(near); return () => sitter('front', frame);
+  const frame = (n, v, z) => at(n * near, v, z); arm(-near); wing(-near); if (behind) { seat(); back(); } else { back(); seat(); } sitter('base', frame); arm(near); wing(near); return () => sitter('front', frame);
 }
 
 export function books(face, a, b, w, h, r, { lean = true } = {}) {

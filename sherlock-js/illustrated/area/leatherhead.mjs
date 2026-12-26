@@ -27,7 +27,7 @@ export const HOUSES = {
         { id: 72, rects: [[-10.5, -10.5, -4.5, -2]], paint: '#6f7f62' }, { id: 74, rects: [[-4.5, -14.5, .5, -10]], paint: '#dcc27a' }, { id: 75, rects: [[.5, -14.5, 6, -10]], paint: '#93a9b8' },
         { id: 71, rects: [[6, -14.5, 11, -7.2]], paint: '#8a4f6d' }, { name: 'Vano dello scalone', well: true, rects: [[-4.5, -8, .3, -3.8]], paint: '#c8a878' }],
       doors: [{ x: -2, y: -10, ids: [69, 74], gate: 52 }, { x: -4.5, y: -9, ids: [69, 72], gate: 54 }, { x: .5, y: -9, w: 1.7, ids: [69, 70], open: true }, { x: 3.4, y: -8, w: 1.1, ids: [70, 73], gate: 51 }, { x: 3.2, y: -10, ids: [70, 75], gate: 53 },
-        { x: 6, y: -9, ids: [70, 71], gate: 55 }, { x: -4.5, y: -2.9, ids: [72, 73], gate: 56 }, { x: -3, y: -8, w: 2.4, top: 3, ids: [69, 'well'], open: true }],
+        { x: 6, y: -9, ids: [70, 71], gate: 55 }, { x: -4.5, y: -2.9, ids: [72, 73], gate: 56 }, { x: -3.35, y: -8, w: 2, top: 3, ids: [69, 'well'], open: true }],
       windows: [{ x: 3.15, y: 0, w: 2, sill: .7, top: 2.9 }, { x: -2.1, y: 0, w: 1.1, sill: .9, top: 2.7 }, { x: -7.5, y: -2, w: 1.8, sill: .7, top: 2.8 }, { x: -10.5, y: -8.6, w: 1.1, sill: .8, top: 2.7 }, { x: -3.1, y: -14.5, w: 1.6, sill: .6, top: 2.7 }, { x: -4.5, y: -13.2, w: 1.4, sill: .6, top: 2.7 },
         { x: 3.2, y: -14.5, w: 1.5, sill: .7, top: 2.7 }, { x: 8.5, y: -14.5, w: 1.6, sill: .7, top: 2.7 }, { x: 11, y: -11, w: 1.6, sill: .7, top: 2.7 }] }],
     // The two towers of the original picture: servants' attic over the bedroom, and the staircase.
@@ -36,7 +36,7 @@ export const HOUSES = {
       { rect: [-4.5, -3.8, .3, 0], lean: 'N', low: 7.7, top: 9.5 }, { rect: [6, -7.2, 11, -1.2], lean: 'N', low: 4, top: 7.4 }, { rect: [-12.7, -9, -10.5, -3.6], lean: 'W', low: 2.3, top: 3.6, walls: true }, { rect: [-2.3, 0, .5, 1.5], axis: 'y', low: 3, top: 4.7, porch: true }],
     // Every stack goes up a wall from the ground: the tall one of the original picture in the corner between the tower and the wing, one on the gable by the kitchen range, one on each side wall.
     chimneys: [[5.6, -1.75, 1.5, 1.6, 16.2], [-4.9, -12.3, .85, 1.3, 13.6], [-10.9, -7.2, .9, 1.5, 12.6], [10.3, -9.6, .9, 1.4, 12.4]],
-    stairs: [{ from: [-3, -1.9], to: [-3, -8], w: 2.2, z0: 0, z1: 4.2, ids: [64, 69] }],
+    stairs: [{ from: [-3.4, -1.9], to: [-3.4, -8], w: 2.2, z0: 0, z1: 4.2, open: -1, ids: [64, 69] }],
   },
   basil: {
     name: 'Casa di Basil', at: [4, -34], turn: 0, z: .15, wall: '#e6dcc2', roof: '#6d6a72', trim: '#fbf4e0',
@@ -45,10 +45,10 @@ export const HOUSES = {
         doors: [{ x: 0, y: -3, w: 1.1, top: 2.2, ids: [51, 56], gate: 19 }, { x: 4.2, y: -3.6, ids: [56, 57], gate: 69 }, { x: 10.4, y: -2.6, ids: [57, 59], gate: 50 }, { x: 7.3, y: -6, w: 1.4, ids: [57, 58], open: true }, { x: 12.6, y: -3.4, ids: [59, 60], gate: 74 }],
         windows: [{ x: 0, y: -1.1, w: .9, sill: .8, top: 2.2 }, { x: 0, y: -4.9, w: .9, sill: .8, top: 2.2 }, { x: 7.3, y: 0, w: 1.6, sill: .7, top: 2.3 }, { x: 4.2, y: -8.5, w: 1.4, sill: .8, top: 2.1 }, { x: 14.4, y: -.9, w: 1.1, sill: 1, top: 2 }] },
       { z: 3.05, h: 2.8, rooms: [{ id: 61, rects: [[0, -6, 4.2, -1.3], [4.2, -6, 10.4, 0]], paint: '#b35a9a' }, { name: 'Vano della scala', well: true, rects: [[0, -1.3, 4.2, 0]], paint: '#b9c2a8' }],
-        doors: [{ x: 4.2, y: -.65, w: 1, top: 2.2, ids: [61, 'well'], open: true }],
+        doors: [{ x: 4.2, y: -.62, w: .96, top: 2.2, ids: [61, 'well'], open: true }],
         windows: [{ x: 10.4, y: -4.65, w: 2.2, sill: .45, top: 2.5, gate: 102 }, { x: 0, y: -2.2, w: .9, sill: .8, top: 2.3 }, { x: 0, y: -4.9, w: .9, sill: .8, top: 2.3 }] }],
     roofs: [{ rect: [0, -6, 10.4, 0], hip: 'x', low: 5.85, top: 8.4 }, { rect: [4.2, -11, 10.4, -6], lean: 'S', low: 2.7, top: 3.7 }, { rect: [10.4, -3.4, 14.4, 1.6], lean: 'E', low: 2.6, top: 3.6 }],
-    chimneys: [[10, -1.7, .9, 1.1, 9.4], [9.6, -9.4, .95, 1.1, 5.4]], stairs: [{ from: [.4, -.65], to: [4.2, -.65], w: 1, z0: 0, z1: 3.05, ids: [56, 61] }],
+    chimneys: [[10, -1.7, .9, 1.1, 9.4], [9.6, -9.4, .95, 1.1, 5.4]], stairs: [{ from: [.4, -.55], to: [4.2, -.55], w: 1.1, z0: 0, z1: 3.05, open: 1, ids: [56, 61] }],
   },
   jones: {
     // Seen from the gate the original shows the front and the west side together: the cottage is
@@ -59,10 +59,10 @@ export const HOUSES = {
         doors: [{ x: 2.6, y: 0, w: 1, top: 2.1, ids: [93, 96], gate: 19 }, { x: 4.2, y: -6, w: .9, ids: [96, 99], gate: 49 }, { x: 0, y: -3.6, ids: [96, 97], gate: 69 }, { x: -1.6, y: -6, ids: [97, 94], gate: 68 }, { x: -4, y: -8.4, w: 1, ids: [94, 95], gate: 66 }, { x: 6.8, y: -6, ids: [98, 99], gate: 50 }],
         windows: [{ x: 1, y: 0, w: 1.1, sill: .9, top: 2 }, { x: 6.7, y: 0, w: 1.6, sill: .9, top: 2 }, { x: -3.4, y: -1.4, w: 1.5, sill: .7, top: 2.1 }, { x: -5, y: -3.8, w: 1.3, sill: .8, top: 2 }, { x: .4, y: -11, w: 1.8, sill: .8, top: 2.1 }, { x: 6.4, y: -11, w: 1.8, sill: .8, top: 2.1 }, { x: 8.6, y: -8.5, w: 1.3, sill: .8, top: 2.1 }] },
       { z: 2.85, h: 2.2, rooms: [{ id: 101, rects: [[0, -6, 3.4, 0]], paint: '#c7a0a0' }, { id: 100, rects: [[4.8, -6, 6, 0], [3.4, -1.1, 4.8, 0], [3.4, -6, 4.8, -4.9]], paint: '#cdbb92' }, { name: 'Camera chiusa', rects: [[6, -6, 8.6, 0]], paint: '#a89c88' }, { name: 'Vano della scala', well: true, rects: [[3.4, -4.9, 4.8, -1.1]], paint: '#d8c8a0' }],
-        doors: [{ x: 3.4, y: -.55, w: .85, top: 1.95, ids: [100, 101], gate: 70 }, { x: 4.1, y: -1.1, w: 1, top: 2, ids: [100, 'well'], open: true }],
+        doors: [{ x: 3.4, y: -.55, w: .85, top: 1.95, ids: [100, 101], gate: 70 }, { x: 4.2, y: -1.1, w: 1, top: 2, ids: [100, 'well'], open: true }],
         windows: [{ x: 1.7, y: 0, w: 1.5, sill: .6, top: 1.7 }, { x: 5.4, y: 0, w: .8, sill: .6, top: 1.7 }] }],
     roofs: [{ rect: [0, -6, 8.6, 0], axis: 'y', low: 5.05, top: 9.8 }, { rect: [-4, -11, 8.6, -6], axis: 'x', low: 2.7, top: 6.4 }, { rect: [-7.2, -11, -4, -6], axis: 'y', low: 2.7, top: 5.3 }, { rect: [-5, -6, 0, -1.4], lean: 'W', low: 2.7, top: 4.9 }, { rect: [-4.4, -1.4, -2.4, -.5], axis: 'y', low: 2.3, top: 3.8, porch: true }],
-    chimneys: [[-.6, -6.5, 1.3, 1, 10.6], [4.9, -6.4, .9, .8, 10.5]], stairs: [{ from: [4.1, -4.9], to: [4.1, -1.1], w: 1, z0: 0, z1: 2.85, ids: [96, 100] }],
+    chimneys: [[-.6, -6.5, 1.3, 1, 10.6], [4.9, -6.4, .9, .8, 10.5]], stairs: [{ from: [4.25, -4.9], to: [4.25, -1.1], w: 1.1, z0: 0, z1: 2.85, open: -1, ids: [96, 100] }],
   },
 };
 
@@ -118,12 +118,12 @@ export const PAVEMENTS = [[-90, STREET, -3.4, 1.2], [2.2, STREET, 27.3, 1.2], [3
 // `f` and `hy` are those of the Scene camera in art/kit.mjs. `in` a house: measured in its plan.
 export const EYES = {
   50: { at: [3.5, 0], yaw: -12, f: 655, hy: 470, drawn: 'leatherhead-main-street' }, 51: { at: [-2.3, -26.6], to: [2.4, -39], hy: 430 }, 52: { at: [1.2, -38.6], to: [-1.2, -56], hy: 420 }, 53: { at: [19, 53], yaw: -28, f: 720, hy: 486, drawn: 'leatherhead-station' }, 54: { at: [-4, 76], yaw: 90, f: 720, hy: 424, drawn: 'leatherhead-platform-one' }, 55: { at: [20, 87], yaw: -90, f: 720, hy: 424, drawn: 'leatherhead-platform-two' }, 104: { at: [10.5, 5.6], to: [7.4, 13], hy: 440, drawn: 'leatherhead-police-station' },
-  56: { in: 'basil', at: [.45, -4.9], to: [4.2, -2.4] }, 57: { in: 'basil', at: [4.7, -.6], to: [9, -5] }, 58: { in: 'basil', at: [5, -6.5], to: [8.6, -11] }, 59: { in: 'basil', at: [13.9, 1.1], to: [11, -3] }, 60: { at: [5, -48.8], to: [15, -43.4], hy: 440 }, 61: { in: 'basil', at: [6.9, -5.4], to: [10.4, -3.7], hy: 370 },
-  62: { at: [-47.8, 1.6], to: [-41.6, -25], hy: 470 }, 63: { at: [-46.6, -17], to: [-41.2, -27], hy: 560, f: 600 }, 64: { in: 'brown', at: [1.6, -.6], to: [-2, -7] }, 65: { in: 'brown', at: [2.5, -8.6], to: [-2.6, -12.6] }, 66: { in: 'brown', at: [-5, -7], to: [-9, -9.6] }, 67: { in: 'brown', at: [3.6, -6.6], to: [8.4, -2] }, 68: { in: 'brown', at: [3.6, -7.8], to: [8.6, -12.6] },
-  69: { in: 'brown', at: [.1, -9.2], to: [-4.5, -8.7] }, 70: { in: 'brown', at: [.8, -9.2], to: [6, -8.8] }, 71: { in: 'brown', at: [7.4, -7.7], to: [9.4, -13] }, 72: { in: 'brown', at: [-9.9, -9.9], to: [-6, -3.4] }, 73: { in: 'brown', at: [4.6, -7.4], to: [1.2, -1] }, 74: { in: 'brown', at: [-.1, -10.6], to: [-3.6, -14.2] }, 75: { in: 'brown', at: [5.4, -10.6], to: [2, -14] },
+  56: { in: 'basil', at: [3.8, -5.6], to: [.4, -1.8] }, 57: { in: 'basil', at: [4.7, -.6], to: [9, -5] }, 58: { in: 'basil', at: [5, -6.5], to: [8.6, -11] }, 59: { in: 'basil', at: [13.9, 1.1], to: [11, -3] }, 60: { at: [5, -48.8], to: [15, -43.4], hy: 440 }, 61: { in: 'basil', at: [3.9, -2.3], to: [10.4, -3.95], hy: 370 },
+  62: { at: [-47.8, 1.6], to: [-41.6, -25], hy: 470 }, 63: { at: [-46.6, -17], to: [-41.2, -27], hy: 560, f: 600 }, 64: { in: 'brown', at: [1.5, -7.4], to: [-1, 0] }, 65: { in: 'brown', at: [2.5, -8.6], to: [-2.6, -12.6] }, 66: { in: 'brown', at: [-9.8, -7.05], to: [-5.5, -9.6] }, 67: { in: 'brown', at: [10.5, -6.6], to: [4.6, -2.4] }, 68: { in: 'brown', at: [8.2, -14.1], to: [6.2, -8] },
+  69: { in: 'brown', at: [.1, -9.2], to: [-4.5, -8.7] }, 70: { in: 'brown', at: [.8, -9.2], to: [6, -8.8] }, 71: { in: 'brown', at: [6.8, -14.1], to: [9, -8] }, 72: { in: 'brown', at: [-9.9, -9.9], to: [-6, -3.4] }, 73: { in: 'brown', at: [4.6, -7.4], to: [1.2, -1] }, 74: { in: 'brown', at: [-.1, -10.6], to: [-3.6, -14.2] }, 75: { in: 'brown', at: [5.4, -10.6], to: [2, -14] },
   76: { at: [-46.5, -9.5], to: [-38, -24], hy: 480 }, 77: { at: [-57.5, -24], to: [-58.5, -44], hy: 420 }, 78: { at: [-58, -40], to: [-52, -58], hy: 400 }, 79: { at: [-48, -49.5], to: [-34, -56], hy: 390 }, 80: { at: [-31, -57], to: [-18, -70], hy: 390 }, 81: { at: [-18, -56], to: [-5, -49.5], hy: 420 }, 82: { at: [-22, -49], to: [-36, -39], hy: 500 }, 83: { at: [-11, -38], to: [-28, -30], hy: 500 }, 84: { at: [-10, -27], to: [-24, -15], hy: 440 }, 85: { at: [-17, -13.5], to: [-31, -23], hy: 480 }, 86: { at: [-26, -8.4], to: [-40, -22], hy: 490 },
   87: { at: [-35.5, -83.4], to: [-23, -91.6], hy: 350 }, 88: { at: [-42, -71.5], to: [-58, -69.4], hy: 380 }, 89: { at: [-60.4, -61.6], to: [-56, -71], hy: 330 }, 90: { at: [-18.5, -87], to: [-12, -74], hy: 390 }, 91: { at: [-19, -67], to: [-10.5, -79], hy: 380 },
-  92: { at: [60.8, 1.2], to: [62.6, -24], hy: 450 }, 93: { at: [60.6, -14], to: [64.6, -25], hy: 520 }, 94: { in: 'jones', at: [3, -6.6], to: [-2.6, -9.4] }, 95: { in: 'jones', at: [-5.4, -6.4], to: [-5.2, -11] }, 96: { in: 'jones', at: [.5, -.5], to: [3.6, -5] }, 97: { in: 'jones', at: [-.6, -4.8], to: [-3.8, -2.4] }, 98: { in: 'jones', at: [8.1, -5.4], to: [5.8, -1] }, 99: { in: 'jones', at: [8.1, -10.4], to: [5, -6.6] }, 100: { in: 'jones', at: [5.4, -5.1], to: [4.6, 0] }, 101: { in: 'jones', at: [3, -5.5], to: [1.2, -.6] },
+  92: { at: [60.8, 1.2], to: [62.6, -24], hy: 450 }, 93: { at: [60.6, -14], to: [64.6, -25], hy: 520 }, 94: { in: 'jones', at: [3, -6.6], to: [-2.6, -9.4] }, 95: { in: 'jones', at: [-5.4, -6.4], to: [-5.2, -11] }, 96: { in: 'jones', at: [.5, -5.3], to: [3.2, -.6] }, 97: { in: 'jones', at: [-4.5, -1.9], to: [-1.2, -5.4] }, 98: { in: 'jones', at: [8.1, -.6], to: [5.6, -5.4] }, 99: { in: 'jones', at: [8.1, -10.4], to: [5, -6.6] }, 100: { in: 'jones', at: [5.9, -.96], to: [3.5, -.45], f: 470, hy: 370 }, 101: { in: 'jones', at: [3, -5.5], to: [1.2, -.6] },
 };
 
 // --- Geometry shared by the solids and by the test.
