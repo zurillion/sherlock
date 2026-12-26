@@ -51,8 +51,10 @@ un `WAIT` scritto al posto di chi gioca: nessuna riga viene letta, perciò
 
 - una domanda in sospeso (`WHICH DOOR ?`) resta in attesa della risposta;
 - `@` ripete ancora l’ultimo comando dato;
-- vale come ogni rifiuto dell’editor: se è il decimo tentativo a vuoto di fila,
-  l’originale fa pagare un minuto in più, e così la pagina;
+- entra nel conto dei tentativi falliti che l’originale tiene (`$CEB8`): quando il conto
+  arriva a dieci si paga un minuto in più. Premendo solo il tasto non succede, 24 volte
+  di fila costano 24 minuti; può succedere dopo righe respinte, per esempio nove
+  parole sconosciute, e allora i minuti sono due;
 - la cronologia lo segna come turno ceduto, e la trascrizione non mostra comandi.
 
 Se nella riga c’è già del testo, Maiuscole+Invio vale come Invio. È una nostra
