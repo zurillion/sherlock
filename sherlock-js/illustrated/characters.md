@@ -44,6 +44,9 @@ Blaze*.
 - **In strada**: mantello inverness di tweed bruno chiaro con mantellina, e
   sciarpa cremisi, il colore della mantella nella pubblicità; berretto da cacciatore con
   i paraorecchi legati in cima; guanti e bastone.
+- **Il bastone**: il palmo sta sul pomo e le dita ci scendono sopra, con il braccio un po’ staccato dal
+  corpo; in treno le due mani sono una sull’altra. Una volta su cinque lo impugna sotto il pomo, come
+  un’arma. Vale anche per Basil. Lo decide la pagina quando si arriva in un luogo: il gioco non lo sa.
 - **Seduto**: schiena appoggiata, pipa in mano. Gambe accavallate: la coscia vicina passa
   sopra il ginocchio lontano, lo stinco scende oltre e il piede resta sospeso. La veste si
   apre sulle gambe e cade ai due lati, davanti al sedile.
@@ -158,7 +161,7 @@ dandy, nervoso.
   perla, pantaloni gessati, ghette bianche. Gardenia all’occhiello, sigaretta fra due dita, i guanti
   nell’altra mano.
 - **Fuori**: soprabito blu notte con collo e polsi di pelliccia, cilindro, guanti grigi, bastone
-  con il pomo d’argento.
+  con il pomo d’argento, tenuto come quello di Holmes: di solito il palmo sul pomo, una volta su cinque la mano sotto.
 - **In cab**: stretto fra Holmes e Watson, le spalle raccolte. Fuma con i guanti, per non toccare niente.
 - **In treno**: sull’orlo della panca, la schiena dritta. Tiene il bastone e guarda l’ora: secondo lui
   siamo in ritardo.

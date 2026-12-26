@@ -111,6 +111,14 @@ test('The gardens are the same in the model and in the pictures: every kind of t
   const { MAKE } = await import('../illustrated/art/garden-things.mjs'); assert.deepEqual(Object.keys(THINGS).filter(k => !MAKE[k]), []); assert.match(art.country, /from '\.\.\/area\/garden\.mjs'/);
 });
 
+test('Holmes and Basil have two ways to hold a cane, on their feet and in a train, and a picture starts with the hand over the knob', async () => {
+  const ways = async key => { const svg = await image({ key }, LIGHTS[0]); let who; const found = {};
+    for (const [, tag] of svg.matchAll(/<g ([^>]*data-(?:who|grip)=[^>]*)>/g)) { const grip = tag.match(/data-grip="([^"]*)"/)?.[1]; if (!grip) { who = tag.match(/data-who="([^"]*)"/)[1]; continue; } assert.equal(/display="none"/.test(tag), grip === 'shaft', key); (found[who] ??= new Set()).add(grip); }
+    return Object.fromEntries(Object.entries(found).map(([who, set]) => [who, [...set].sort()])); };
+  const both = ['knob', 'shaft']; for (const key of ['leatherhead-main-street', 'country-train']) assert.deepEqual(await ways(key), { 0: both, 6: both }, key);
+  assert.deepEqual(await ways('baker-street-room'), {});
+});
+
 test('The preview knows every scene and light', async () => {
   const list = JSON.parse(await readFile(new URL('../illustrated/images/scenes.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.scenes.map(s => s.key), SCENES.map(s => s.key)); assert.deepEqual(list.lights, LIGHTS);
@@ -119,8 +127,8 @@ test('The preview knows every scene and light', async () => {
 test('The catalogue shows every character of the pictures in each of its poses, and sends to a place that has it', async () => {
   const file = name => readFile(new URL(`../illustrated/images/${name}`, import.meta.url), 'utf8'), listed = new Set(), drawn = new Set();
   for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
-  for (const { key, who, poses } of PORTRAITS) for (const { key: pose, see } of poses) {
-    const svg = await image({ key: see.scene }, LIGHTS[0]), at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: '76' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep' }[pose] ?? 'alone';
+  for (const { key, who, poses } of PORTRAITS) for (const { key: name, see } of poses) {
+    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, LIGHTS[0]); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: '76' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep' }[pose] ?? 'alone';
     if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
     assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
   }

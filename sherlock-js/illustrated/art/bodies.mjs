@@ -1,7 +1,7 @@
 // The characters from the neck down, one drawing for each pose and dress.
 // Feet at the origin when they stand; the middle of the armchair when they sit.
 import { INK } from './kit.mjs';
-import { SKIN, RUDDY, LINEN, GOLD, BLACK, GOWN, QUILT, CLOTH, CAPE, TWEED, MUSTARD, NAVY, SILK, ULSTER, DUST, SERGE, SALLOW, tube, fist, hand, grip, palm, shoe, slipper, neck, collar, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
+import { SKIN, RUDDY, LINEN, GOLD, BLACK, GOWN, QUILT, CLOTH, CAPE, TWEED, MUSTARD, NAVY, SILK, ULSTER, DUST, SERGE, SALLOW, tube, fist, hand, grip, atop, resting, palm, shoe, slipper, neck, collar, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
 import { holmesHead, chineseHead, lestradeHead, stoutHead, strakerHead, thinHead, watsonHead } from './heads.mjs';
 import { basilAsleep, basilHome, basilPassenger, basilRiding, basilStreet, majorRiding, majorShaken, majorStanding } from './suspects.mjs';
 import { lapChecks, lapPatch, oldHead, oldPassenger, oldRiding, oldSeated, oldStanding, sleeve as oldSleeve, trunk } from './old-man.mjs';
@@ -63,14 +63,23 @@ function holmesIndoors(f) {
   f.put({ x: 0, y: 158 }, () => holmesHead(f));
 }
 
+const GLOVES = '#4a3024';
+/** The palm on the gold knob, the arm a little away from the body: the cane stands by itself under it. */
+function holmesCane(f) {
+  f.line([[-31, 87], [-32.4, 45], [-33.8, 1]], { sw: 2.5 }).line([[-31, 87], [-32.4, 45], [-33.7, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-33.7, 3], [-33.8, .6]], { sw: 2, stroke: GOLD });
+  f.shape([[-33, 83.4, 1], [-29.4, 83.4, 1], [-29.6, 80.6, 1], [-32.9, 80.6, 1]], GOLD, { sw: .45 }); f.shape([[-34.2, 86.6], [-31.1, 83], [-28, 86.6], [-28.6, 90.4], [-33.6, 90.4]], GOLD, { sw: .45 });
+  atop(f, -31, 90, { skin: GLOVES, lean: 2 }); tube(f, [[-19, 122, 6.6], [-24.4, 109, 6.6], [-28.6, 98.4, 5.6]], CAPE);
+}
 function holmesStreet(f) {
   shoe(f, 10, 9.4); shoe(f, -9.8, 8.4); tube(f, [[8, 45, 8.6], [8.8, 27, 7.6], [9.4, 7.6, 7.2]], '#4a4148'); tube(f, [[-8, 45, 9], [-9, 27, 8], [-9.6, 6.6, 7.6]], '#4a4148');
   const coat = f.shape([[-10, 140], [-17, 112], [-18.4, 84], [-22, 52], [-23.6, 30, 1], [-12, 26.6], [0, 26.6], [4, 28, 1], [12, 27], [20, 30, 1], [18.6, 56], [15.4, 86], [14, 112], [10, 140]], CAPE);
   checks(f, coat); f.shade(coat, [[-28, 142], [-10, 142], [-9, 100], [-11, 64], [-12, 20], [-32, 20]], { op: .4 });
   f.line([[3, 106], [3.4, 66], [3.8, 28]], { sw: .7 }).lines([[[-9, 90], [-11, 60], [-12, 34]], [[9.6, 90], [12, 60], [13, 34]]], { sw: .45, op: .8 }); for (const y of [92, 78, 64]) f.dot(6.4, y, 1.1, '#3b2414', .4);
   // Cane, and the hand that holds it, under the edge of the cape.
+  f.grips({ knob: () => holmesCane(f), shaft() {
   f.line([[-26, 93], [-27.4, 48], [-28.6, 1]], { sw: 2.5 }).line([[-26, 93], [-27.4, 48], [-28.6, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-28.5, 3], [-28.6, .6]], { sw: 2, stroke: GOLD });
-  f.shape([[-28.4, 94], [-23.4, 94], [-23, 97.6], [-25.8, 99.6], [-28.8, 97.6]], GOLD, { sw: .45 }); grip(f, -26, 90, { wx: 4.4, wy: 11, skin: '#4a3024', thumb: false }); tube(f, [[-18.6, 120, 6.6], [-21, 107, 6.4], [-21.6, 98.6, 5.8]], CAPE);
+  f.shape([[-28.4, 94], [-23.4, 94], [-23, 97.6], [-25.8, 99.6], [-28.8, 97.6]], GOLD, { sw: .45 }); grip(f, -26, 90, { wx: 4.4, wy: 11, skin: GLOVES, thumb: false }); tube(f, [[-18.6, 120, 6.6], [-21, 107, 6.4], [-21.6, 98.6, 5.8]], CAPE);
+  } });
   caped(f);
 }
 /** The cape, whose hem hides the arms down to the elbow, with the scarf and the head. */
@@ -417,17 +426,23 @@ export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, st
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
-const cabman = (head, coat, scarf, wide) => f => {
+const cabman = (head, coat, scarf, wide, skin, thick) => f => {
   const w = wide, body = f.shape([[-7, 96], [-15 - w, 92], [-22 - w, 84], [-25 - w, 64], [-25 - w, 34, 1], [25 + w, 34, 1], [25 + w, 64], [21 + w, 84], [14 + w, 92], [7, 96]], coat); f.shade(body, [[-40, 98], [-14, 94], [-13, 64], [-14, 30], [-40, 30]], { op: .4 });
   f.line([[4, 84], [5, 60], [5, 34]], { sw: .6 }); for (const y of [70, 56, 42]) f.dot(8.6, y, 1.5, GOLD, .4);
   // The whip, upright in the near hand, and the reins in the other.
-  f.line([[-25 - w, 50], [-30 - w, 92], [-32 - w, 134]], { sw: 1.9 }).line([[-25 - w, 50], [-30 - w, 92], [-32 - w, 134]], { sw: 1, stroke: '#8a5a34' }).line([[-32 - w, 134], [-36 - w, 142], [-44 - w, 138], [-46 - w, 122]], { sw: .7 });
-  tube(f, [[13 + w, 88, 5], [20 + w, 72, 7], [18 + w, 56, 7], [8, 50, 6.4]], coat, { sleeve: true }); tube(f, [[-14 - w, 88, 5.4], [-22 - w, 72, 7.4], [-24 - w, 60, 7], [-25 - w, 54, 6.4]], coat, { sleeve: true });
+  tube(f, [[12 + w, 85, 4.4], [20 + w, 72, 7], [18 + w, 56, 7], [8, 50, 6.4]], coat, { sleeve: true }); tube(f, [[-12.6 - w, 85, 4.6], [-22 - w, 72, 7.4], [-24 - w, 60, 7], [-25 - w, 54, 6.4]], coat, { sleeve: true });
+  const whip = [[-25.4 - w, 45], [-32 - w, 90], [-37 - w, 134]]; f.line(whip, { sw: 1.9 }).line(whip, { sw: 1, stroke: '#8a5a34' }).line([whip[2], [-40 - w, 141], [-47 - w, 138], [-49 - w, 122]], { sw: .7 });
   fist(f, 3, 48, { turn: 176, skin: '#6d4a30' }); fist(f, -26 - w, 50, { turn: 60, skin: '#6d4a30' });
   for (const [low, out] of [[66, 27], [74, 23], [82, 18]]) { const c = f.shape([[-6, 96], [-13 - w, 92], [-out + 2 - w, 84], [-out - 1 - w, low, 1], [-10, low - 3], [4, low - 2], [out - w * .2 + w, low, 1], [out - 3 + w, 84], [13 + w, 92], [6, 96]], coat); f.shade(c, [[-40, 98], [-13, 94], [-13, low - 8], [-40, low - 8]], { op: .35 }); }
-  f.shape([[-9, 98], [-10, 91], [-3, 87], [5, 87.6], [10, 92], [8, 98], [0, 95]], scarf); f.lines([[[-7, 94], [0, 90], [7, 94]]], { sw: .4 }); f.put({ x: 0, y: 97 }, () => head(f));
+  // The scarf goes round the neck: its far turn behind, the neck, then the near turn and the end that hangs from the knot.
+  const k = thick / 5.4, back = f.shape([[-7.4 * k, 96], [-6.4 * k, 100.4], [-2 * k, 101.6], [3 * k, 101], [6 * k, 98.6], [6.4 * k, 94], [0, 92]], scarf); f.shade(back, [[-20, 110], [20, 110], [20, 88], [-20, 88]], { op: .3, tone: .34 });
+  neck(f, -.6, 100, skin, thick);
+  f.shape([[2, 91], [7.4, 91.4], [9.4, 82], [8.6, 73.4, 1], [1.8, 74.4, 1], [2.4, 83]], scarf); f.lines([[[4.2, 88], [4.6, 81], [4, 75.6]], [[6.6, 88], [7.2, 81], [6.6, 75]]], { sw: .36, op: .8 }); f.lines([2.4, 4, 5.6, 7.4].map(x => [[x, 74.2], [x - .2, 71.4]]), { sw: .9, stroke: scarf });
+  const front = f.shape([[-7.8 * k, 98.6], [-8.8 * k, 94.6], [-6.4 * k, 89.4], [-1, 87], [4.4 * k, 88], [7.6 * k, 91.6], [7.4 * k, 96.8], [5 * k, 96], [1.4, 93.8], [-3 * k, 94.6]], scarf); f.shade(front, [[-20, 102], [-4.6 * k, 98], [-4 * k, 84], [-20, 84]], { op: .35, tone: .26 });
+  f.lines([[[-7.2 * k, 95.4], [-3 * k, 91.4], [2, 90.6], [6.4 * k, 93.4]], [[-5 * k, 90.8], [-1, 89], [3, 89]]], { sw: .4, op: .85 }); f.shape([[1.6, 92.8], [6.6, 93], [8, 90.2], [6.4, 87.2], [2, 87.4], [.8, 90]], scarf, { sw: .5 }); f.line([[2.4, 91], [4.6, 90], [6.6, 90.6]], { sw: .34, op: .8 });
+  f.put({ x: 0, y: 100 }, () => head(f));
 };
-export const DRIVER = { 31: cabman(stoutHead, '#6b4a34', '#8c2434', 4), 34: cabman(thinHead, '#5a6250', '#c39a3d', 0) };
+export const DRIVER = { 31: cabman(stoutHead, '#6b4a34', '#8c2434', 4, '#e2a07c', 8), 34: cabman(thinHead, '#5a6250', '#c39a3d', 0, '#dcae88', 5.6) };
 
 /** Side by side on the seat of a cab: the half doors hide them from the waist down. Origin at the neck. */
 export const RIDING = {
@@ -455,10 +470,15 @@ export const PASSENGER = {
   holmes(f) {
     const plaid = s => checks(f, s); sideLegs(f, '#4a4148', BLACK); f.put({ x: -3, y: 112 }, () => { const s = f.shape([[-12, -14], [-20, -34], [-21, -60], [16, -60], [16, -34], [10, -14]], CAPE); plaid(s); f.shade(s, [[-28, 0], [-12, 0], [-12, -60], [-28, -60]], { op: .4 }); });
     sideSkirt(f, CAPE, { low: 17, pattern: plaid });
-    // The cane between the knees, both gloves on it.
-    f.line([[36.4, 70], [38, 36], [40, -3]], { sw: 2.5 }).line([[36.4, 70], [38, 36], [40, -1.6]], { sw: 1.4, stroke: '#6d4122' });
-    tube(f, [[14, 66, 6], [24, 64, 5.8], [32, 66, 5.2]], CAPE); f.shape([[33.4, 71], [39.4, 71], [40, 74.6], [36.4, 76.6], [33, 74.6]], GOLD, { sw: .5 }); fist(f, 36.4, 67.4, { skin: '#4a3024' });
-    tube(f, [[8, 60, 6.4], [20, 58, 6.2], [30, 60, 5.4]], CAPE); f.put({ x: -3, y: -46 }, () => caped(f)); fist(f, 33.6, 60.4, { skin: '#4a3024' });
+    // The cane between the knees: one glove over the other on the knob, or both round the wood.
+    const cane = () => f.line([[36.4, 70], [38, 36], [40, -3]], { sw: 2.5 }).line([[36.4, 70], [38, 36], [40, -1.6]], { sw: 1.4, stroke: '#6d4122' });
+    f.grips({ knob() {
+    cane(); f.shape([[34.6, 70, 1], [38.4, 70, 1], [38.4, 66.6, 1], [34.8, 66.6, 1]], GOLD, { sw: .45 }); f.shape([[33.2, 73], [36.5, 69.4], [39.6, 73], [39, 76.6], [34, 76.6]], GOLD, { sw: .5 });
+    resting(f, 36, 75, { turn: -4, skin: GLOVES, size: .92 }); tube(f, [[8, 68, 6], [18, 71, 5.8], [27.4, 74, 5]], CAPE); resting(f, 35.4, 79, { turn: 4, skin: GLOVES, size: .94 }); tube(f, [[4, 66, 6.8], [15, 72.4, 6.4], [27.6, 78.2, 5.4]], CAPE);
+    }, shaft() {
+    cane(); tube(f, [[14, 66, 6], [24, 64, 5.8], [32, 66, 5.2]], CAPE); f.shape([[33.4, 71], [39.4, 71], [40, 74.6], [36.4, 76.6], [33, 74.6]], GOLD, { sw: .5 }); fist(f, 36.4, 67.4, { skin: GLOVES }); tube(f, [[8, 60, 6.4], [20, 58, 6.2], [30, 60, 5.4]], CAPE);
+    } });
+    f.put({ x: -3, y: -46 }, () => caped(f)); f.grips({ shaft: () => fist(f, 33.6, 60.4, { skin: GLOVES }) });
   },
   'china-man'(f) {
     sideLegs(f, '#2d3140', BLACK); f.put({ x: -3, y: 112 }, () => TORSO['china-man'](f)); sideSkirt(f, SILK, { low: 10, pattern: q => MEDAL(f, q, 0) }); gold(f, [[12, 14.4], [20, 10.6], [31.8, 13.4]], 2);

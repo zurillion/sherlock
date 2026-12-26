@@ -30,6 +30,13 @@ export function showCast(root, cast) {
   }
 }
 
+/** How often a cane is held under its knob, like a weapon, and not with the palm over it: one time in five. */
+export const SHAFT = .2;
+/** Shows the canes as each one holds theirs: `gripOf` turns an entity into "knob" or "shaft". */
+export function showGrips(root, gripOf) {
+  for (const g of root.querySelectorAll('[data-grip]')) g.setAttribute('display', g.dataset.grip === gripOf(g.closest('[data-who]').dataset.who) ? 'inline' : 'none');
+}
+
 /** Shows the cabs where they are: `at` says which one is in "front", at the "back" or
  *  drawn from "inside". */
 export function showCabs(root, at) {
@@ -53,14 +60,16 @@ export function showTrains(root, trains) {
 }
 
 /** `box` is an element of class "picture"; the result draws a state of the game in it.
- *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. */
-export function createPicture(box, scenes) {
+ *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. Nor does it
+ *  know of the canes: `chance` is drawn here, once for each person in each place we come to. */
+export function createPicture(box, scenes, { chance = Math.random } = {}) {
+  let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
   let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false;
   function dress() {
     const stage = stageOf(now.state, now.entities, scenes), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, stage.cast); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
+    showCast(root, stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
   }
   function dressTrains(root, trains) {
@@ -82,7 +91,7 @@ export function createPicture(box, scenes) {
     } else layer = plate(stage, 'Immagine non ancora disegnata');
     if (mine !== turn) return;
     // The state may have moved on while the file was loading: dress it as it is now.
-    const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
+    const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; if (place !== now.state.room) { place = now.state.room; grips = {}; } dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
     for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : []), ...(stage.trains.near ? [state.room < 22 ? 2 : 3] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
   }

@@ -11,19 +11,19 @@ import { DRESS, Interior, cameraOf } from './interior.mjs';
 import { INK, Scene, dark, pale } from './kit.mjs';
 
 const svg = ([x, y, w, h], body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${defs && `<defs>${defs}</defs>`}${body}</svg>\n`;
-const drawn = draw => { const f = new Figure('f'); draw(f); return f.svg(); };
+const drawn = (draw, grip = 'knob') => { const f = new Figure('f'); f.grip = grip; draw(f); return f.svg(); };
 const shadow = (x, w) => `<ellipse cx="${x}" cy="0" rx="${w}" ry="4.6" fill="#100a0c" opacity=".34"/>`;
 const rect = (x, y, w, h, fill, sw = .7) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
 
 /** All those who stand share one measure, in centimetres: side by side they show how tall they are. */
 export const FEET = [-60, -206, 120, 214];
-const standing = draw => svg(FEET, shadow(-2, 34) + drawn(draw));
+const standing = (draw, grip) => svg(FEET, shadow(-2, 34) + drawn(draw, grip));
 /** In a cab: from the waist up, behind the half doors with their padded rail. */
 const riding = draw => svg([-60, -58, 120, 118], drawn(draw) + rect(-62, 44, 124, 20, '#241f27') + rect(-54, 50, 108, 14, '#35303a', .5) + `<rect x="-62" y="39.6" width="124" height="6" rx="3" fill="#5a2a26" stroke="${INK}" stroke-width=".7"/><path d="M-60 41.4H60" stroke="#fff4dc" stroke-width=".7" opacity=".35"/>` + rect(-4, 42, 8, 9, '#c79a3f', .6));
 /** On the bench of a train, the measures of the figure from the floor. */
-const seated = draw => {
+const seated = (draw, grip) => {
   const cloth = '#3f5d43', wood = '#8a4f28', pads = Array.from({ length: 4 }, (_, i) => `<path d="M${-46} ${-62 - i * 17}H-32" stroke="${INK}" stroke-width=".5" opacity=".7"/>`).join('');
-  return svg([-62, -152, 124, 168], shadow(8, 46) + `<path d="M-47 -8V-132Q-47 -138 -41 -138H-36Q-31 -138 -31 -132V-46H14Q20 -46 20 -40V-34H-31V-8Z" fill="${cloth}" stroke="${INK}" stroke-width=".8"/>${pads}<path d="M-31 -34H19V-8H-47V-34Z" fill="${dark(wood, .1)}" stroke="${INK}" stroke-width=".8"/><path d="M-47 -34H19M-47 -14H19M-20 -34V-8M4 -34V-8" stroke="${INK}" stroke-width=".5" opacity=".7"/><path d="M-34 -134V-48" stroke="${pale(cloth, .5)}" stroke-width=".8" opacity=".6"/>` + drawn(draw));
+  return svg([-62, -152, 124, 168], shadow(8, 46) + `<path d="M-47 -8V-132Q-47 -138 -41 -138H-36Q-31 -138 -31 -132V-46H14Q20 -46 20 -40V-34H-31V-8Z" fill="${cloth}" stroke="${INK}" stroke-width=".8"/>${pads}<path d="M-31 -34H19V-8H-47V-34Z" fill="${dark(wood, .1)}" stroke="${INK}" stroke-width=".8"/><path d="M-47 -34H19M-47 -14H19M-20 -34V-8M4 -34V-8" stroke="${INK}" stroke-width=".5" opacity=".7"/><path d="M-34 -134V-48" stroke="${pale(cloth, .5)}" stroke-width=".8" opacity=".6"/>` + drawn(draw, grip));
 };
 /** On the box of his cab, behind a panel in the colour of its livery: as high as he would be on his feet. */
 const driver = (cab, tall) => { const y = 82 - tall, { panel, driver: id } = LIVERY[cab]; return svg(FEET, shadow(0, 46) + `<g transform="translate(0 ${-tall})">${drawn(DRIVER[id])}</g>` + rect(-44, y - 118, 88, 118 - y, '#241f27', .9) + rect(-37, y - 110, 74, 103 - y, panel) + `<path d="M-37 ${y - 108}L-14 ${y - 108}L-37 ${y - 60}Z" fill="#fff4dc" opacity=".1"/><rect x="-47" y="${y - 121}" width="94" height="6" rx="2.6" fill="#5a2a26" stroke="${INK}" stroke-width=".8"/>`); };
@@ -47,12 +47,14 @@ const abed = () => {
 
 const S = STANDING, STREET = 'baker-street', sherlock = (who, extra) => ({ holmes: who, ...extra });
 const feet = (key, name, draw, see) => ({ key, name, see, feet: true, draw: () => standing(draw) }), cab = (key, draw, see) => ({ key: 'cab', name: 'Dentro un cab', see: { scene: 'hansom-cab', ...see }, draw: () => riding(draw) }), train = (key, draw, see, scene = 'underground-train') => ({ key: 'train', name: 'In treno', see: { scene, ...see }, draw: () => seated(draw) });
+/** The same pose with the cane held under its knob, as the page shows it one time in five. */
+const rare = (pose, name, draw, on) => ({ ...pose, key: `${pose.key}-shaft`, name: `${name}, una volta su cinque`, see: { ...pose.see, cane: 'shaft' }, draw: () => on(draw, 'shaft') });
 
 /** `short` is the name on a button, `cm` the height without the hat; `see` is where the gallery of the places shows the same pose. */
 export const PORTRAITS = [
   { key: 'holmes', who: 0, name: 'Sherlock Holmes', short: 'Holmes', game: 'you', cm: 185, line: 'È chi gioca.',
-    poses: [feet('street', 'In strada', S.holmes.street, sherlock(0, { scene: STREET })), feet('home', 'In camera', S.holmes.home, sherlock(0, { scene: 'baker-street-room' })), feet('indoors', 'Sul pianerottolo', S.holmes.indoors, sherlock(0, { scene: 'baker-street-landing' })),
-      { key: 'chair', name: 'In poltrona', see: sherlock(0, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [0, 'alone']) }, cab('holmes', RIDING.holmes, sherlock(0)), train('holmes', PASSENGER.holmes, sherlock(0))],
+    poses: [feet('street', 'In strada', S.holmes.street, sherlock(0, { scene: STREET })), rare(feet('street', '', S.holmes.street, sherlock(0, { scene: STREET })), 'In strada', S.holmes.street, standing), feet('home', 'In camera', S.holmes.home, sherlock(0, { scene: 'baker-street-room' })), feet('indoors', 'Sul pianerottolo', S.holmes.indoors, sherlock(0, { scene: 'baker-street-landing' })),
+      { key: 'chair', name: 'In poltrona', see: sherlock(0, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [0, 'alone']) }, cab('holmes', RIDING.holmes, sherlock(0)), train('holmes', PASSENGER.holmes, sherlock(0)), rare(train('holmes', PASSENGER.holmes, sherlock(0)), 'In treno', PASSENGER.holmes, seated)],
     facts: [['Aspetto', 'Alto e magrissimo, naso da falco, mento squadrato, capelli neri stempiati.'], ['Da dove viene', 'Da Conan Doyle. La sciarpa cremisi è il colore della mantella nella pubblicità del gioco.'], ['Nostro', 'I colori, e gli abiti che cambiano da una stanza all’altra: il gioco non dice che cosa indossa.']] },
   { key: 'china-man', who: 1, name: 'Il cinese', game: 'china man', cm: 185, line: 'È Holmes, travestito.',
     poses: [feet('street', 'In piedi', S['china-man'].street, sherlock(1, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(1, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [1, 'alone']) }, cab('china-man', RIDING['china-man'], sherlock(1)), train('china-man', PASSENGER['china-man'], sherlock(1))],
@@ -71,7 +73,7 @@ export const PORTRAITS = [
     poses: [feet('street', 'In piedi', S.straker.street, { scene: 'leatherhead-station', straker: 'yes' })],
     facts: [['Aspetto', 'Massiccio, rosso di vento, favoriti bianchi; sta dritto come su un ponte di comando.'], ['Nel gioco', 'Parla spiccio e racconta i fatti in ordine. Alle domande che non lo riguardano non risponde.'], ['Da dove viene', 'È un’invenzione del gioco. L’uniforme è quella degli ufficiali in una fotografia di Hull del 1890.'], ['Nostro', 'Il viso, i guanti bianchi, la catenella del fischietto.']] },
   { key: 'basil', who: 6, name: 'Basil Phipps', game: 'basil phipps', cm: 168, line: 'Un dandy dai nervi tesi.',
-    poses: [feet('street', 'Fuori casa', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), feet('home', 'In casa', S.basil.home, { scene: 'brown-sitting-room', basil: 'yes' }), { key: 'asleep', name: 'Addormentato', see: { scene: 'basil-bedroom', basil: 'asleep' }, draw: abed }, cab('basil', RIDING.basil, { basil: 'yes' }), train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train')],
+    poses: [feet('street', 'Fuori casa', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), rare(feet('street', '', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), 'Fuori casa', S.basil.street, standing), feet('home', 'In casa', S.basil.home, { scene: 'brown-sitting-room', basil: 'yes' }), { key: 'asleep', name: 'Addormentato', see: { scene: 'basil-bedroom', basil: 'asleep' }, draw: abed }, cab('basil', RIDING.basil, { basil: 'yes' }), train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), rare(train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train'), 'In treno', PASSENGER.basil, seated)],
     facts: [['Aspetto', 'Magro, minuto e atletico. Capelli neri lucidi, occhi pesanti, un sopracciglio sempre alzato; giacca di velluto in casa, collo di pelliccia e cilindro fuori.'], ['Nel gioco', 'Quando dorme non è più una persona: il gioco lo tratta come un oggetto, «sleeping basil phipps», e non risponde. Succede il lunedì notte, fino alle sette.'], ['Da dove viene', 'Il carattere è un’idea di chi gioca; il taglio del viso guarda ai ritratti maschili di Tamara de Lempicka, di trent’anni dopo.'], ['Nostro', 'Tutto l’aspetto: gardenia, sigaretta, bastone d’argento, pigiama di seta.']] },
   { key: 'major', who: 7, name: 'Il maggiore Ffoulkes', short: 'Ffoulkes', game: 'major percival ffoulkes', cm: 178, line: 'Rumoroso, colorito, e con un bastone pesante.',
     poses: [feet('street', 'In piedi', S.major.street, { scene: 'jones-gate', major: 'yes' }), feet('shaken', 'Nella biblioteca di Mrs Jones', S.major.shaken, { scene: 'jones-library', major: 'yes' }), cab('major', RIDING.major, { major: 'yes' })],

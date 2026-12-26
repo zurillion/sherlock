@@ -139,6 +139,11 @@ Descrizioni complete in [characters.md](characters.md); le figure, una per posa,
 | **Il cinese** | Solo il gioco. Il viso resta quello di Holmes: è un travestimento, non una caricatura | L’abito, senza una fonte precisa |
 | **I due cabbie** | Uso dell’epoca | Tutto il resto |
 
+**Come si tiene il bastone.** Il palmo sta sul pomo, e il bastone regge da solo sotto la mano: così lo tengono
+Holmes, Basil e il vecchio. Impugnato sotto il pomo diventa un’arma: Holmes e Basil lo fanno una volta su cinque, per
+scelta di chi gioca; il maggiore sempre, perché il suo è un bastone da difesa. Un manuale o un’illustrazione
+dell’epoca che mostrino bene la mano non li abbiamo trovati: la presa e la frequenza sono quindi nostre.
+
 Le tavole di Paget, uscite dal 1891, fissano l’aspetto più noto: berretto con i paraorecchi e mantello
 **solo in viaggio e in campagna**. In città Paget veste Holmes da città. Noi gli lasciamo il mantello in tutte le strade, anche a Londra, perché
 lo si riconosca: è una licenza.

@@ -181,6 +181,19 @@ test('On Monday afternoon the Major comes to Mrs Jones’ library, and Straker i
   assert(seen, 'he never came'); assert.equal(seen.key, 'jones-library'); assert.deepEqual(seen.cast.find(c => c.who === 7), { who: 7, at: 'standing', pose: 'alone' });
 });
 
+test('One time in five a cane is held under its knob: the page draws it once for each person in each place, and the game does not notice', async () => {
+  const { createPicture, SHAFT } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], layers = []; assert.equal(SHAFT, .2);
+  const layer = () => { const grips = ['0', '6'].flatMap(who => ['knob', 'shaft'].map(grip => ({ dataset: { grip }, closest: () => ({ dataset: { who } }), setAttribute(name, value) { this[name] = value; } }))); return { grips, setAttribute() {}, append() {}, remove() {}, querySelectorAll: what => what === '[data-grip]' ? grips : [] }; };
+  const box = { setAttribute() {}, append: l => layers.push(l), querySelectorAll: () => layers.slice(-1) }, held = () => layers.at(-1).grips.filter(g => g.display === 'inline').map(g => `${g.closest().dataset.who} ${g.dataset.grip}`);
+  globalThis.fetch = async () => ({ ok: true, text: async () => '<svg/>' }); globalThis.document = { createElement: layer };
+  try {
+    const { session, play } = game(), draws = [.19, .2, .9, 0]; let asked = 0; const draw = createPicture(box, scenes, { chance: () => draws[asked++] }), show = () => draw({ ...session.request('state'), exits: [] }, session.game.world.entities);
+    session.game.teleport(18); const was = JSON.stringify(session.request('state')); await show(); assert.deepEqual(held(), ['0 shaft', '6 knob']); assert.equal(JSON.stringify(session.request('state')), was);
+    play('WAIT'); await show(); await draw.night(true); await draw.night(false); assert.deepEqual(held(), ['0 shaft', '6 knob']); assert.equal(asked, 2);
+    session.game.teleport(19); await show(); assert.deepEqual(held(), ['0 knob', '6 shaft']); assert.equal(asked, 4);
+  } finally { [globalThis.fetch, globalThis.document] = before; }
+});
+
 test('The debug switch shows the night picture by day, and the game does not notice', async () => {
   const { createPicture } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], asked = [];
   const element = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: () => [] });

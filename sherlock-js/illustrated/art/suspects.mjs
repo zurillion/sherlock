@@ -3,7 +3,7 @@
 import { INK } from './kit.mjs';
 import { edges } from './figure.mjs';
 import { ear, bowler, topHat } from './heads.mjs';
-import { GOLD, tube, hand, grip, shoe, neck, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
+import { GOLD, tube, hand, grip, atop, resting, shoe, neck, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
 
 const WHITE = '#f3ead6', DARK = '#1a0f1c';
 
@@ -81,7 +81,7 @@ export function majorHead(f, { shaken = false } = {}) {
     f.lines([[[-6, 21.2], [-1, 22.8], [4.6, 21.6]], [[-6.6, 20.2], [-1.6, 21.9], [3.6, 21.2]], [[-5.4, 21.9], [0, 23], [5.6, 21.2]]], { sw: .5, stroke: TAR });
     for (const [x, y, k] of [[-1.6, 18, 1], [7.2, 19, .8], [-2.4, 8.4, 1], [9.6, 12, .8], [3, 21, .7]]) f.shape([[x, y + 1.6 * k, 1], [x + .8 * k, y], [x, y - .8 * k], [x - .8 * k, y]], '#dfeef0', { sw: .3 });
   } else {
-    const h = f.shape([[-3, 18.4], [-3.4, 14], [-3, 9.8, 1], [-4.8, 9.6, 1], [-5, 13], [-6.8, 13.2], [-6.8, 9], [-6.4, 5.4, 1], [-8.8, 8], [-10.2, 13.6], [-9.4, 18.6]], TAR); f.inside(h, () => f.lines([[[-4.4, 17], [-7, 15], [-8.4, 10]], [[-5.8, 18], [-8.6, 14], [-9.2, 10]]], { sw: .32, stroke: '#8a7364' })); f.put({ x: -.2, y: .2, turn: -5 }, () => majorBowler(f));
+    const h = f.shape([[-3, 18.4], [-3.4, 14], [-3, 9.8, 1], [-4.8, 9.6, 1], [-5, 13], [-6.8, 13.2], [-6.8, 9], [-6.4, 5.4, 1], [-8.8, 8], [-10.2, 13.6], [-9.4, 18.6]], TAR); f.inside(h, () => f.lines([[[-4.4, 17], [-7, 15], [-8.4, 10]], [[-5.8, 18], [-8.6, 14], [-9.2, 10]]], { sw: .32, stroke: '#8a7364' })); f.put({ x: -2.7, y: .2, turn: -5 }, () => majorBowler(f)); // Turned from the chin, it comes forward again to the middle of the skull.
   }
 }
 /** His bowler: fawn, with a striped ribbon round it. */
@@ -162,12 +162,21 @@ export function basilStreet(f) {
     dandyLegs(f, PEARL); basilCoat(f);
     // The far arm, bent, with its hand on the coat; the near one leans on the cane.
     bent(f, [[13.4, 143.4, 5], [21.6, 128, 6.8], [25, 114, 6.4]], [24, 104.6, 5.6], [[14.6, 106.4, 5.2], [7.6, 109, 4.6]], NIGHT, { tone: .34 }); f.put({ x: 3.4, y: 110.4, turn: 160, flip: false }, () => f.shape([[-5, 3], [-1, 4.4], [3, 4], [4.8, 2], [5, -1.4], [3.6, -4], [0, -4.2], [-3.4, -3.4], [-5, -2.4]], GLOVE, { sw: .5 })); f.lines([[[.6, 112.6], [-1.6, 112], [-1.4, 111]], [[.4, 110.2], [-1.8, 109.6]], [[.8, 107.8], [-1.2, 107.4]]], { sw: .36 });
+    f.grips({ knob: () => basilCane(f), shaft() {
     f.line([[-27.6, 92], [-28.8, 48], [-29.8, 1]], { sw: 2.1 }).line([[-27.6, 92], [-28.8, 48], [-29.7, 3]], { sw: 1.1, stroke: '#2f2a35' }); f.line([[-29.7, 4], [-29.8, .8]], { sw: 1.7, stroke: '#d6d5cf' });
     tube(f, [[-15, 142.4, 5.4], [-22.6, 129, 7], [-26, 112, 6.6], [-24.2, 98.6, 5.6]], NIGHT, { tone: .36, sleeve: true }); f.line([[-31, 116], [-26.6, 113.4], [-23.4, 114.6]], { sw: .45, stroke: '#6b7199' });
     fur(f, [[-31, 104, 1], [-18.4, 104.6, 1], [-18, 98.4, 1], [-30.4, 97.4, 1]], [[-33, 106], [-27, 106], [-27, 96], [-33, 96]]);
     grip(f, -27.6, 89.6, { wx: 4, wy: 9.4, skin: GLOVE, thumb: false, size: .92 }); f.shape([[-29.6, 94], [-25.6, 94], [-24.6, 97.4], [-27.6, 100.2], [-30.6, 97.4]], '#d6d5cf', { sw: .5 }); f.line([[-26.8, 98.8], [-25.8, 97.4]], { sw: .4, stroke: WHITE });
+    } });
     f.put({ x: .4, y: 154, turn: -3 }, () => basilHead(f, { hat: true }));
   });
+}
+/** The palm on the silver knob, the elbow a little out: he is posing. */
+function basilCane(f) {
+  f.line([[-35, 88], [-36, 45], [-37, 1]], { sw: 2.1 }).line([[-35, 88], [-36, 45], [-36.9, 3]], { sw: 1.1, stroke: '#2f2a35' }); f.line([[-36.9, 4], [-37, .8]], { sw: 1.7, stroke: '#d6d5cf' });
+  f.shape([[-38, 88], [-36.6, 85], [-33.4, 85], [-32, 88], [-32.6, 92], [-37.4, 92]], '#d6d5cf', { sw: .5 });
+  tube(f, [[-15, 142.4, 5.4], [-24, 130, 7], [-30.4, 114, 6.6], [-32.8, 102, 5.6]], NIGHT, { tone: .36, sleeve: true }); f.line([[-34.6, 118], [-30, 115], [-26.8, 116]], { sw: .45, stroke: '#6b7199' });
+  atop(f, -35, 91.6, { skin: GLOVE, size: .94, lean: 1.4 }); fur(f, [[-39.4, 106, 1], [-27, 107.6, 1], [-27.2, 101.4, 1], [-39.4, 99.6, 1]], [[-42, 108], [-35.6, 108], [-35.6, 98], [-42, 98]]);
 }
 /** The coat with its fur, the collar and the cravat; neck at 154. */
 function basilCoat(f) {
@@ -261,7 +270,9 @@ export function basilPassenger(f) {
     waist(f, 52, () => f.put({ x: -3, y: -36 }, () => basilCoat(f))); sideSkirt(f, NIGHT, { low: 26 });
     upright(f, 35.6, 74, 40.4, -2, 1.3, '#2f2a35'); f.shape([[33.6, 73], [37.6, 73], [38.4, 76.4], [35.4, 79.2], [32.6, 76.4]], '#d6d5cf', { sw: .5 });
     const arm = (...a) => bent(f, ...a, NIGHT, { tone: .34 });
+    f.grips({ knob() { arm([[10.4, 107.4, 5], [16.8, 93, 6.6], [18, 82, 6.2]], [17.4, 73.4, 5.6], [[23.4, 77, 5], [26.4, 78.6, 4.6]]); resting(f, 34.4, 78, { turn: 2, skin: GLOVE, size: .88 }); }, shaft() {
     arm([[10.4, 107.4, 5], [18.6, 92, 6.6], [21.6, 80, 6.2]], [22, 72.6, 5.6], [[29, 71.6, 5], [33, 70.6, 4.4]]); grip(f, 35.4, 68.6, { wx: -5, wy: 2, skin: GLOVE, thumb: false, size: .9 });
+    } });
     // The watch, open on the palm: gold, and always too slow.
     tube(f, [[-18, 106.4, 5.4], [-25.6, 92, 7], [-24, 79, 6.8], [-9, 73.6, 6], [2, 78.6, 5.2]], NIGHT, { tone: .36, sleeve: true }); f.put({ x: 3.4, y: 79.2, turn: -62 }, () => fur(f, [[-5.8, 3, 1], [5.8, 3, 1], [6, -2.4, 1], [-6, -2.4, 1]], [[-8, -1], [8, -1], [8, -5], [-8, -5]]));
     f.shape([[4.4, 85.6], [9.4, 86.6], [15.6, 85.4], [16.4, 82.6], [10.6, 79], [5.8, 77.6]], GLOVE, { sw: .5 }); const chain = [[11, 86], [9, 95], [3, 101], [-3, 104]]; f.line(chain, { sw: 1.2 }).line(chain, { sw: .6, stroke: GOLD });

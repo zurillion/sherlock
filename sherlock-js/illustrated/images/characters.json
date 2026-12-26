@@ -19,6 +19,16 @@
      "feet": true
     },
     {
+     "key": "street-shaft",
+     "name": "In strada, una volta su cinque",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street",
+      "cane": "shaft"
+     },
+     "feet": true
+    },
+    {
      "key": "home",
      "name": "In camera",
      "see": {
@@ -59,6 +69,15 @@
      "see": {
       "scene": "underground-train",
       "holmes": 0
+     }
+    },
+    {
+     "key": "train-shaft",
+     "name": "In treno, una volta su cinque",
+     "see": {
+      "scene": "underground-train",
+      "holmes": 0,
+      "cane": "shaft"
      }
     }
    ],
@@ -382,6 +401,16 @@
      "feet": true
     },
     {
+     "key": "street-shaft",
+     "name": "Fuori casa, una volta su cinque",
+     "see": {
+      "scene": "leatherhead-main-street",
+      "basil": "yes",
+      "cane": "shaft"
+     },
+     "feet": true
+    },
+    {
      "key": "home",
      "name": "In casa",
      "see": {
@@ -412,6 +441,15 @@
      "see": {
       "scene": "country-train",
       "basil": "yes"
+     }
+    },
+    {
+     "key": "train-shaft",
+     "name": "In treno, una volta su cinque",
+     "see": {
+      "scene": "country-train",
+      "basil": "yes",
+      "cane": "shaft"
      }
     }
    ],

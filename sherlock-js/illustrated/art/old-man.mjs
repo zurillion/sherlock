@@ -3,7 +3,7 @@
 // Centimetres, y upwards. The head and the collar have their origin at the point of the chin.
 import { INK } from './kit.mjs';
 import { face } from './heads.mjs';
-import { SKIN, ULSTER, grip, shoe, tube } from './parts.mjs';
+import { SKIN, ULSTER, grip, resting, shoe, tube } from './parts.mjs';
 import { edges } from './figure.mjs';
 
 const HOAR = '#ece4d2', ASH = '#d6cbb4', FELT = '#4a3a2a', FACING = '#83744f', TROUSERS = '#4a4038', BOOT = '#3a2a20', RUST = '#8a5a3a', MOSS = '#4e5a48', WOOD = '#7a5a34', KERCHIEF = '#7d3b34', SHADE = '#1a0f1c';
@@ -32,21 +32,6 @@ export function stick(f, a, b) {
   for (const [k, side] of [[.2, 1], [.42, -1], [.66, 1], [.86, -1]]) { const p = at(k, side * w(k) * .8); f.shape([[p[0] - .5, p[1] + 1.7], [p[0] + side * -1.1, p[1] + .2], [p[0] - .4, p[1] - 1.6], [p[0] + side * -.2, p[1]]], '#5c4124', { sw: .36 }); }
   f.shape([at(.975, 1.5), at(.975, -1.5), at(1.004, -1.3), at(1.004, 1.3)], '#2c2622', { sw: .4 });
 }
-/** The hand that lies over the knob: the wrist to the left, the knuckles in a row that goes away from us,
- *  the four fingers bent down over the wood, the little one nearest. Origin on the knob. */
-export function resting(f, x, y, { turn = 0, size = 1 } = {}) {
-  f.put({ x, y, turn, size }, () => {
-    const s = f.shape([[-11, 3.5, 1], [-6, 4.6], [-1, 6], [4, 6.9], [8, 6.2], [9.6, 4], [8.6, 1], [4, -1.4], [-.4, -2.4], [-4, -3.4], [-11, -3.4, 1]], SKIN, { sw: .5 });
-    f.shade(s, [[-12, -.8], [-5, -1], [-1, .4], [1, -4], [-12, -7]], { op: 0, tone: .16, sw: .5 });
-    for (const [a, b, l, w] of [[8.3, 4.2, 6.6, 1.25], [5.9, 4.1, 8, 1.4], [3.2, 3.1, 7.8, 1.42], [.5, 1.7, 6.4, 1.3]]) {
-      const o = [[a - w, b, 1], [a - w * .72, b - l * .45], [a - w * .5, b - l + .9], [a + w * .3, b - l], [a + w * 1.15, b - l + .9], [a + w * 1.3, b - l * .45], [a + w, b, 1]];
-      const q = f.shape(o, SKIN, { sw: 0 }); f.inside(q, () => f.shape([[a - w * 2, b + 1], [a - w * .3, b + 1], [a + w * .1, b - l * .5], [a + w * .2, b - l - 1], [a - w * 2, b - l - 1]], SHADE, { sw: 0, op: .13 }), { sw: 0 }); f.line(o, { sw: .44 });
-      f.line([[a - w * .4, b - l * .5], [a + w * .7, b - l * .46]], { sw: .26, op: .7 }).line([[a - w * .8, b + .2], [a, b + 1], [a + w * .8, b + .3]], { sw: .3, op: .8 });
-    }
-    f.lines([[[-7, 2.9], [-3, 3.6], [-.4, 3]], [[-6, 1], [-3, 1.2], [-1.2, .9]], [[-3.6, 4.7], [.4, 5.2], [2.6, 4.8]]], { sw: .28, op: .7 });
-  });
-}
-
 /** The stick with both hands on it: the near one over the knob, the far one round the wood below. The near
  *  sleeve comes after, so that the wrist goes into it. */
 export function leaning(f, knob, foot, { below = 17, size = 1 } = {}) {

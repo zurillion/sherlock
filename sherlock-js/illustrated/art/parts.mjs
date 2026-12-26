@@ -46,6 +46,33 @@ export function grip(f, x, y, { wx = 4, wy = -13, turn = 0, flip = false, skin =
     for (const [i, l] of [6.2, 6.9, 6.5, 5.3].entries()) { const b = 3.7 - i * 2.45, r = 4.9 - i * .15; const o = [[r, b + 1.2, 1], [r - l * .5, b + 1.35], [r - l - 1.4, b + .95], [r - l - 2.1, b - .1], [r - l - 1.3, b - 1.1], [r - l * .5, b - 1.2], [r, b - 1.15, 1]]; f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .44 }); f.line([[r - l * .62, b + .8], [r - l * .58, b - .7]], { sw: .26, op: .7 }); }
   });
 }
+/** The hand that lies over the knob: the wrist to the left, the knuckles in a row that goes away from us,
+ *  the four fingers bent down over the wood, the little one nearest. Origin on the knob. */
+export function resting(f, x, y, { turn = 0, size = 1, skin = SKIN } = {}) {
+  f.put({ x, y, turn, size }, () => {
+    const s = f.shape([[-11, 3.5, 1], [-6, 4.6], [-1, 6], [4, 6.9], [8, 6.2], [9.6, 4], [8.6, 1], [4, -1.4], [-.4, -2.4], [-4, -3.4], [-11, -3.4, 1]], skin, { sw: .5 });
+    f.shade(s, [[-12, -.8], [-5, -1], [-1, .4], [1, -4], [-12, -7]], { op: 0, tone: .16, sw: .5 });
+    for (const [a, b, l, w] of [[8.3, 4.2, 6.6, 1.25], [5.9, 4.1, 8, 1.4], [3.2, 3.1, 7.8, 1.42], [.5, 1.7, 6.4, 1.3]]) {
+      const o = [[a - w, b, 1], [a - w * .72, b - l * .45], [a - w * .5, b - l + .9], [a + w * .3, b - l], [a + w * 1.15, b - l + .9], [a + w * 1.3, b - l * .45], [a + w, b, 1]];
+      const q = f.shape(o, skin, { sw: 0 }); f.inside(q, () => f.shape([[a - w * 2, b + 1], [a - w * .3, b + 1], [a + w * .1, b - l * .5], [a + w * .2, b - l - 1], [a - w * 2, b - l - 1]], '#1a0f1c', { sw: 0, op: .13 }), { sw: 0 }); f.line(o, { sw: .44 });
+      f.line([[a - w * .4, b - l * .5], [a + w * .7, b - l * .46]], { sw: .26, op: .7 }).line([[a - w * .8, b + .2], [a, b + 1], [a + w * .8, b + .3]], { sw: .3, op: .8 });
+    }
+    f.lines([[[-7, 2.9], [-3, 3.6], [-.4, 3]], [[-6, 1], [-3, 1.2], [-1.2, .9]], [[-3.6, 4.7], [.4, 5.2], [2.6, 4.8]]], { sw: .28, op: .7 });
+  });
+}
+/** The same hand seen from in front, at the end of an arm that hangs: the palm on the knob, the four fingers
+ *  down over it towards us, the thumb on the side of the body. Origin on the top of the knob; the wrist is 10 above. */
+export function atop(f, x, y, { turn = 0, flip = false, size = 1, skin = SKIN, lean = 0 } = {}) {
+  f.put({ x, y, turn, flip, size }, () => {
+    f.shape([[3, 4.6], [5.4, 2.6], [6.6, -.6], [6.2, -4], [4.8, -5.6], [3.5, -4.6], [3.6, -1.6], [2.4, .6]], skin, { sw: .5 });
+    const s = f.shape([[lean - 3, 10.4, 1], [lean + 3, 10.4, 1], [lean * .4 + 3.9, 6.6], [5, 3], [4.8, .4], [0, -.6], [-4.8, .2], [-5.2, 2.6], [lean * .4 - 4, 6.4]], skin, { sw: .5 }); f.shade(s, [[lean - 6, 11], [lean - 1.2, 11], [-2.2, 5], [-2.4, -2], [-8, -2]], { op: 0, tone: .15, sw: .5 });
+    for (const [a, l, w, k] of [[-3.75, 5.4, 1.12, .7], [3.55, 6.7, 1.25, -.8], [-1.35, 6.9, 1.25, .35], [1.15, 7.5, 1.28, -.2]]) {
+      const b = 2.5 - Math.abs(a) * .12, o = [[a - w, b, 1], [a - w * 1.06, b - l * .45], [a - w * .86 + k, b - l + .9], [a + k, b - l], [a + w * .86 + k, b - l + .9], [a + w * 1.06, b - l * .45], [a + w, b, 1]], q = f.shape(o, skin, { sw: 0 });
+      f.inside(q, () => f.shape([[a - 3, b + 1], [a - w * .3, b + 1], [a - w * .1, b - l * .5], [a + k - w * .1, b - l - 1], [a - 3, b - l - 1]], '#1a0f1c', { sw: 0, op: .13 }), { sw: 0 }); f.line(o, { sw: .44 });
+      f.line([[a - w * .7 + k * .3, b - l * .5], [a + k * .3, b - l * .55], [a + w * .7 + k * .3, b - l * .5]], { sw: .26, op: .7 }).line([[a - w * .7, b + .2], [a, b + 1.1], [a + w * .7, b + .2]], { sw: .3, op: .8 });
+    }
+  });
+}
 /** An open hand lying on something, fingers to the right. */
 export function palm(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
   f.put({ x, y, turn, flip }, () => {

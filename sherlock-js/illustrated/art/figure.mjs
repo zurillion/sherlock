@@ -49,6 +49,13 @@ export class Figure {
   shade(s, points, { tone = .22, angle = 60, gap = 1.5, op = .5, sw } = {}) {
     return this.inside(s, f => { f.shape(points, '#1a0f1c', { sw: 0, op: tone }); if (op) f.hatch(points, { angle, gap, op }); }, { sw });
   }
+  /** Two ways to hold a cane: the hand over its knob, as everybody does, or round the wood under it. The page
+   *  shows one of them; in the catalogue `grip` says which, and the other is not drawn. */
+  grips(ways) {
+    if (this.grip) { ways[this.grip]?.(this); return this; }
+    for (const [name, draw] of Object.entries(ways)) { this.raw(`<g data-grip="${name}"${name === 'shaft' ? ' display="none"' : ''}>`); draw(this); this.raw('</g>'); }
+    return this;
+  }
   svg() { return this.out.join(''); }
 }
 export const mirror = points => points.map(([x, ...rest]) => [-x, ...rest]);

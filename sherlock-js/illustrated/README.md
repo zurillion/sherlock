@@ -10,6 +10,9 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
   pagina sola, di giorno o di notte (`?scene=all&light=night`).
 - **Guardare i personaggi**: `/illustrated/characters.html`. Tutti in fila, con le altezze a confronto, e poi
   uno per uno con ogni posa; da ogni posa si passa al luogo in cui si vede (`?who=basil`).
+  Holmes e Basil hanno due modi di tenere il bastone: nel gioco `picture.mjs` ne sceglie uno per ciascuno a ogni
+  arrivo, quello raro una volta su cinque (`SHAFT`), senza toccare il generatore casuale della partita; nella
+  galleria si sceglie a mano (`cane=shaft`).
 - **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
   le locazioni al loro posto. Serve a preparare le immagini, e segue la partita aperta con i personaggi
   e gli oggetti dove sono in quel momento: vedi [la zona intera](locations/leatherhead-area.md).
