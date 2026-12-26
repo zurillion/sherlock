@@ -50,21 +50,22 @@ function remember() {
   try { sessionStorage.setItem(KEY, JSON.stringify({ game: session.game.dump(), rows, history, question })); }
   catch { /* The game goes on; it just will not survive a reload. */ }
 }
+/** Plays a command, or gives the turn up without one (null): a question then goes on waiting for its answer. */
 async function run(command) {
-  if (busy || state.game_over) return;
-  const first = print('command', `${question ?? PROMPT} ${command}`); if (command) history = [...history, command].slice(-200); at = history.length;
-  ask(null); $('command').value = ''; interrupt = false; setBusy(true); reveal(first);
+  if (busy || state.game_over) return; const idle = command === null, last = $('log').lastElementChild;
+  let first = idle ? null : print('command', `${question ?? PROMPT} ${command}`); if (command) history = [...history, command].slice(-200); at = history.length;
+  if (!idle) ask(null); $('command').value = ''; interrupt = false; setBusy(true); if (first) reveal(first);
   try {
-    let r = await session.request('start-command', { command });
+    let r = await session.request('start-command', idle ? { idle } : { command });
     for (;;) {
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
-      show(r.messages); reveal(first); if (!r.running) break;
+      show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) break;
       waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, r.turbo ? 0 : 100));
       const stop = interrupt; interrupt = false; r = await session.request('continue-command', { job: r.job, interrupt: stop });
     }
     if (state.game_over) print('system', 'Partita terminata. Premi Ricomincia per una nuova partita.');
   } catch (error) { print('system', error.message); }
-  waiting = false; setBusy(false); reveal(first); remember(); focus();
+  waiting = false; setBusy(false); if (first) reveal(first); remember(); focus();
   const controls = state.analysis?.outcome === 'not_translated' ? [] : state.analysis?.controls ?? [];
   if (controls.includes('save')) await save(); if (controls.includes('load')) choose();
 }
@@ -100,6 +101,7 @@ $('form').onsubmit = event => {
   run(command);
 };
 $('command').onkeydown = event => {
+  if (event.key === 'Enter' && event.shiftKey && !event.isComposing && !$('command').value.trim()) { event.preventDefault(); if (!event.repeat) run(null); return; }
   if ($('tab').checked && !$('command').readOnly) completeField(event, words, { first: ['turbo'] });
   if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return; event.preventDefault();
   at = Math.max(0, Math.min(history.length, at + (event.key === 'ArrowUp' ? -1 : 1))); $('command').value = history[at] ?? '';

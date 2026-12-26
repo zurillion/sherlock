@@ -71,8 +71,10 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
    verificati solo su alcuni percorsi. Si può usare lo stesso metodo
    affiancato, confrontando le righe mostrate.
 2. **Il tempo che passa da solo.** Nell’originale, dopo circa un minuto senza
-   tasti, i minuti scorrono (`$A536`–`$A552`); nella pagina no. Da decidere se
-   lasciarlo così o aggiungerlo, magari come opzione.
+   tasti, i minuti scorrono (`$A536`–`$A552`). Nella pagina non accade da solo:
+   dal 26 dicembre 2026 lo chiede chi gioca, con Maiuscole+Invio a riga vuota
+   ([La finestra dei comandi](FINESTRA-COMANDI.md)). Se farlo partire anche da
+   solo resta da decidere.
 3. **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi
    limite che si può riprodurre senza imitare un guasto. Capita di rado.
 

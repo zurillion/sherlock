@@ -36,6 +36,32 @@ riga. Lì restano comodità moderne: ↑ e ↓ scorrono la cronologia, `@` vuole
 Invio, Invio a vuoto vale solo per rispondere a una domanda. Le virgolette
 tipografiche inserite da macOS e iOS diventano virgolette semplici.
 
+### Maiuscole+Invio cede il turno
+
+Nell’originale il tempo passa anche se nessuno scrive. L’editor legge la tastiera
+3000 volte (`$A536`, circa un minuto vero); se non arriva nessun tasto toglie il
+prompt e il programma di Holmes prosegue da `$9948` con un’attesa sua. Il costo è
+quello di `WAIT`: nel gioco passano **cinque minuti**, con gli altri personaggi che
+vanno avanti.
+
+Con la riga vuota **Maiuscole+Invio** fa la stessa cosa subito, senza aspettare il
+minuto vero. Non è un `WAIT` scritto al posto di chi gioca: nessuna riga viene letta, perciò
+
+- una domanda in sospeso (`WHICH DOOR ?`) resta in attesa della risposta;
+- `@` ripete ancora l’ultimo comando dato;
+- la cronologia lo segna come turno ceduto, e la trascrizione non mostra comandi.
+
+Se nella riga c’è già del testo, Maiuscole+Invio vale come Invio. È una nostra
+scelta: chi chiude le virgolette e preme subito Invio ha spesso Maiuscole ancora
+giù. Allo scadere del minuto, invece, l’originale cancella la riga cominciata.
+
+Vale nella vista normale, nella Compatibilità ZX Spectrum e nelle pagine illustrate, con
+tutti e due i motori: `Game.idle()` in quello JavaScript, `run(null)` nel ponte, che
+accorcia il conto da 3000 letture a una e lascia fare il resto al programma. Nello
+Spectrum fedele basta non toccare i tasti. Le prove, in
+`test/idle-turn.test.mjs`, confrontano i due motori dopo ogni turno e
+mostrano che una lettura o 3000 lasciano la memoria identica.
+
 ### Tab completa le parole
 
 È un’opzione, spenta finché non la si sceglie: «Tab completa le parole», fra le

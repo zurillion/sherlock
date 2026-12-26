@@ -9,6 +9,7 @@ import { OriginalGame, BridgeLimit } from '../original/bridge.mjs';
 import { ClientSession } from '../src/session.mjs';
 import { RecordLists } from '../src/record-arena.mjs';
 import { encodeMoney } from '../src/cab-economy.mjs';
+import { IDLE_LINE } from '../src/command-history.mjs';
 import { substituteDraw, substituteStream } from '../src/random.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -115,7 +116,7 @@ export class Lockstep {
   // The same, for what Holmes has seen or examined (bits 7 and 6): the proofs.
   know(id, bits) { const m = this.original.m; m[word(m, 0x8B70 + 3 * id) + 6] |= bits; this.rebuilt.world.entity(id).status |= bits; }
   reveal(id) { const m = this.original.m; m[word(m, 0x8B70 + 3 * id) + 5] |= 128; this.rebuilt.world.entity(id).attributes |= 128; }
-  // Plays one command on both. Returns null, or what differs.
+  // Plays one command on both, or a turn without one (null). Returns null, or what differs.
   // Where the walk for a closing mark stops, once out of the line, hangs on the
   // pixels of the picture. The rebuilt always comes back to the line and may
   // find an older mark there. Most times nothing shows; when something does,
@@ -133,7 +134,7 @@ export class Lockstep {
   playOnce(command) {
     this.commands.push(command); const trace = [], game = this.rebuilt; game.runtimeRandom.observer = e => trace.push(e);
     const original = this.original.command(command);
-    let out; try { out = this.session.request('command', { command }); } catch (error) { return { crash: String(error.stack).split('\n').slice(0, 3).join(' ') }; }
+    let out; try { out = this.session.request('command', command === null ? { idle: true } : { command }); } catch (error) { return { crash: String(error.stack).split('\n').slice(0, 3).join(' ') }; }
     const messages = [...out.messages]; while (out.running) { out = this.session.request('continue-command', { job: out.job }); messages.push(...out.messages); }
     this.analysis = this.rebuilt.analysis; this.last = { original: original.messages, rebuilt: messages }; this.trace = trace;
     if (this.analysis?.outcome === 'not_translated' && /scrive sopra le proprie variabili/.test(this.analysis.notice ?? '')) this.declared = 'variables overwritten';
@@ -147,7 +148,7 @@ export class Lockstep {
     return this.compare(original.messages, messages, trace);
   }
 }
-export const commandsOf = file => readFileSync(file, 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#'));
+export const commandsOf = file => readFileSync(file, 'utf8').split(/\r?\n/).filter(l => l === IDLE_LINE || l && !l.startsWith('#')).map(l => l === IDLE_LINE ? null : l);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), option = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };

@@ -117,10 +117,10 @@ export class OriginalSession {
       return { state: this.state(), presentation: null, seed, messages: [...out.messages.filter(m => m.text), { kind: 'narrative', text: scene.text, screen_events: scene.screen_events, image_room: g.room }] };
     }
     if (operation === 'command' || operation === 'start-command') {
-      const text = body.command, line = text.trim().toUpperCase().replace(/\.$/, '');
+      const idle = body.idle === true, text = idle ? '' : body.command, line = text.trim().toUpperCase().replace(/\.$/, '');
       if (line === 'LOAD' && !g.m[0xA01B]) { this.analysis = { input: text, normalised: text, outcome: 'ok', units: [], actions: [], controls: ['load'] }; return { running: false, state: this.state(), messages: [] }; }
       this.state(); this.openingPending = false;
-      this.job = { id: String(++this.serial), text, run: g.run(text), entry: this.history.begin('command', text, this.view) };
+      this.job = { id: String(++this.serial), text, run: g.run(idle ? null : text), entry: this.history.begin(idle ? 'idle' : 'command', text, this.view) };
       let reply = this.advance(false);
       if (operation === 'command') { const messages = [...reply.messages]; while (reply.running) { reply = this.advance(false); messages.push(...reply.messages); } return { ...reply, messages }; }
       return reply;

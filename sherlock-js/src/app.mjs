@@ -34,7 +34,7 @@ let transcriptRows=[],replayingTranscript=false;
 let textTranscript=new Transcript(),pendingTranscriptCommand=null;
 let data,state,busy=false,history=[],historyAt=0,view=[-15,-15,805,675],drag=null,moved=false;
 const rooms=new Map(),nodes=new Map(),edgeEls=[];
-const spectrum=new SpectrumTerminal({canvas:$('spectrum-screen'),input:$('spectrum-input'),upper:$('spectrum-upper'),lower:$('spectrum-lower'),status:$('spectrum-status'),onCommand:text=>command(text)});
+const spectrum=new SpectrumTerminal({canvas:$('spectrum-screen'),input:$('spectrum-input'),upper:$('spectrum-upper'),lower:$('spectrum-lower'),status:$('spectrum-status'),onCommand:text=>command(text),onIdle:()=>giveTurn()});
 function preference(key,fallback){try{return localStorage.getItem(key)??fallback;}catch{return fallback;}}
 function savePreference(key,value){try{localStorage.setItem(key,String(value));}catch{}}
 function focusCommand(){if(document.querySelector('dialog[open]'))return;if(spectrum.active)spectrum.focus();else $('command').focus({preventScroll:true});}
@@ -159,6 +159,10 @@ async function perform(path,body,focus=true){
 async function command(text){
  if(busy||!text.trim()&&!spectrum.active&&!question)return;if(state?.game_over)return;
  const input=text,shown=enteredLine(text,{question:Boolean(question)});if(text.trim())history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(ORIGINAL?input:splitTurbo(input).command);append('command',shown);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:input});}
+// Shift+Enter on an empty line gives the turn up: the game does what it does
+// by itself on the Spectrum when nobody types. With a line it is a plain Enter.
+async function giveTurn(){
+ if(busy||!state||state.game_over)return;historyAt=history.length;if(spectrum.active)spectrum.idle();await perform('start-command',{idle:true});}
 function notice(text){$('session-notice').textContent=text;}
 async function saveGame(){
  if(busy||!state)return;
@@ -288,6 +292,7 @@ function buildGraph(){
  $('graph-count').textContent=`${nodes.size} luoghi · ${connections.length} collegamenti`;$('map').classList.add('show-labels');centerRoom(8);
 }
 $('command-form').addEventListener('submit',e=>{e.preventDefault();command($('command').value);});
+$('command').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey&&!e.isComposing&&!$('command').value.trim()){e.preventDefault();if(!e.repeat)giveTurn();}});
 $('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyAt=Math.max(0,Math.min(history.length,historyAt+(e.key==='ArrowUp'?-1:1)));$('command').value=typedLine(history[historyAt]||'',{question:Boolean(question)});}});
 // The text field shows the line as the original editor does while it is typed.
 $('command').addEventListener('input',e=>{

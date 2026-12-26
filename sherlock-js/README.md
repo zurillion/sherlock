@@ -75,6 +75,9 @@ massima velocità: ore di gioco in una frazione di secondo, con gli stessi event
 e gli stessi messaggi. È un’aggiunta di questa versione: la parola viene tolta
 prima di arrivare al gioco, e nel programma originale non esiste.
 
+**Maiuscole+Invio** a riga vuota cede il turno: passano cinque minuti senza scrivere
+niente, come fa da solo l’originale dopo circa un minuto senza tasti.
+
 Con l’opzione «Tab completa le parole», fra quelle in alto, il tasto Tab finisce la
 parola che si sta scrivendo con il dizionario del gioco: vedi
 [La finestra dei comandi](FINESTRA-COMANDI.md).

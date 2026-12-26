@@ -108,8 +108,11 @@ export class OriginalGame {
 
   // Runs one typed line. Yields { complete: false } once per game minute and
   // finally { complete: true }. Pass true to next() to interrupt a WAIT.
+  // A text of null is nobody at the keyboard: the editor counts its 3000
+  // readings without a key (A536) and the game waits by itself (9948). The
+  // bridge shortens the count to one reading; everything after is the game's.
   *run(text, { resume = false } = {}) {
-    text = text.replaceAll('£', '`');
+    let idle = text === null; text = (text ?? '').replaceAll('£', '`');
     if ([...text].some(c => c.charCodeAt(0) < 32 || c.charCodeAt(0) > 126) || text.length > 70) throw new BridgeLimit('Input limit: 70 printable ASCII characters (or £).');
     if (this.ended && !resume) { yield { complete: true, messages: [], gameOver: this.ended }; return; }
     const { cpu, m } = this, backup = { memory: m.slice(), cpu: saveCpu(cpu), inputCpu: this.inputCpu, inputStack: this.inputStack, explored: new Set(this.explored) };
@@ -119,7 +122,7 @@ export class OriginalGame {
     // asks for a saved game exactly as the cassette version does.
     if (!resume) { loadCpu(cpu, this.inputCpu); m.set(this.inputStack, 0x5D00); m[0xA027] = 1; }
     const line = text.trim().toUpperCase().replace(/\.$/, ''), loading = resume || line === 'LOAD';
-    const keys = resume ? [] : text.trim() === '@' && !m[0xA01B] ? [64] : [...text.toUpperCase()].map(c => c.charCodeAt(0)).concat(13);
+    const keys = resume || idle ? [] : text.trim() === '@' && !m[0xA01B] ? [64] : [...text.toUpperCase()].map(c => c.charCodeAt(0)).concat(13);
     const screen = new ScreenStream(), actions = [], explored = this.explored;
     let messages = [], buffer = '', channel = null, editing = true, terminal = null, phase = 0, outcome = 'ok', scene = false, listed = [];
     const flush = () => {
@@ -151,7 +154,10 @@ export class OriginalGame {
           } else if (pc === 0xC41F && m[0x9863] === 50) {
             // A07F polls ENTER once per minute; the bridge supplies the answer.
             this.ret(this.interruptWait ? 0x8D : 0); this.interruptWait = false; continue;
-          } else if (pc === 0xA536) {
+          } else if (pc === 0xC41F && word(m, cpu.sp) === 0xA53D) { this.ret(0); continue; }
+          else if (pc === 0xD6C4) editing = false;
+          else if (pc === 0xA536 && idle) { idle = false; put(m, 0xA03B, 1); }
+          else if (pc === 0xA536) {
             if (!keys.length) {
               flush(); this.inputCpu = saveCpu(cpu); this.inputStack = m.slice(0x5D00, 0x5D80);
               if (scene) this.listed = listed;
@@ -197,7 +203,7 @@ export class OriginalGame {
     }
   }
 
-  // Runs a line to completion, collecting every message.
+  // Runs a line (or null: a turn without one) to completion, collecting every message.
   command(text) {
     const messages = []; let last;
     for (const part of this.run(text)) { messages.push(...part.messages); last = part; }

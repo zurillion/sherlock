@@ -367,10 +367,15 @@ export class Game {
   }
  }
 
- submit(input,{streamWait=false}={}){
+ submit(input,{streamWait=false}={}){return this.recorded('command',input,()=>this.submitCommand(input),streamWait);}
+ // Nobody at the keyboard: after 3000 readings without a key (A536) the editor
+ // gives up, its rule fails and the player's program goes on at 9948 with a WAIT
+ // of its own. No line is read, so what the parser holds stays as it is.
+ idle(){return this.recorded('idle','',()=>this.idleTurn());}
+ recorded(kind,text,run,streamWait=false){
   if(this.ended)return {state:this.state(),messages:[]};
-  const entry=this.history.begin('command',input,this.world);this.streamWait=streamWait;
-  try{const out=this.submitCommand(input);this.history.finish(entry,this.world,{outcome:this.pendingWait?'running':out.state.analysis?.outcome??'ok',errors:out.messages.filter(m=>['error','system'].includes(m.kind)).map(m=>m.text)});return out;}
+  const entry=this.history.begin(kind,text,this.world);this.streamWait=streamWait;
+  try{const out=run();this.history.finish(entry,this.world,{outcome:this.pendingWait?'running':out.state.analysis?.outcome??'ok',errors:out.messages.filter(m=>['error','system'].includes(m.kind)).map(m=>m.text)});return out;}
   catch(error){this.cancelFailedInput?.();this.history.finish(entry,this.world,{outcome:'exception',errors:[error.message]});throw error;}
   finally{delete this.cancelFailedInput;delete this.streamWait;delete this.currentInputEnd;}
  }
@@ -385,11 +390,42 @@ export class Game {
   if(!(error instanceof MemoryExhausted))throw error;
   this.ended={entry:'C1D8',reason:'memory'};messages.push(...error.messages,{kind:'error',text:error.message});
  }
- submitCommand(input){
-  if(this.ended)return {state:this.state(),messages:[]};
+ // The state as it is now, and what puts it back if the engine has to give up.
+ rollback(){
   const checkpoint={world:this.world.dump(),pending:clone(this.pending),analysis:clone(this.analysis),lastInput:this.lastInput,ended:clone(this.ended),conversation:clone(this.conversation),openingPending:this.openingPending};
   const cancel=()=>{this.world.restore(checkpoint.world);for(const key of ['pending','analysis','lastInput','ended','conversation','openingPending'])this[key]=clone(checkpoint[key]);this.lastFrames=[];delete this.pendingWait;};
-  this.cancelFailedInput=cancel;
+  this.cancelFailedInput=cancel;return {checkpoint,cancel};
+ }
+ idleTurn(){
+  const {cancel}=this.rollback(),messages=[],actions=[],npcs=this.world.npcs;this.lastFrames=[];this.openingPending=false;
+  this.analysis={input:'',normalised:'',outcome:'ok',idle:true,units:[],actions};
+  try{
+   // D9AC takes the prompt away, as it does for @.
+   if(this.world.display)this.sourceDisplay.repeat();
+   if(npcs){this.npcRuntime.completePlayerStage();this.npcRuntime.ruleResults.invalidate();this.npcRuntime.playerInputFailures(['9948'],messages,actions);}
+   if(!this.ended){
+    const outcome=this.execute({verb:this.dictionary.lookup('WAIT').value,modifier:0,groups:[],subject:null,resolved:[255,255]}),paragraph=outcome.messages.find(m=>m.kind==='narrative');
+    if(paragraph)paragraph.paragraph_before=true;messages.push(...outcome.messages);
+    if(npcs)this.npcRuntime.annotateArgumentPrefix(outcome,outcome.messages,{player:true});
+    this.projectMessages(outcome.messages);if(npcs)npcs.playerProgramCounter='994A';
+    actions.push({actor:this.world.player,id:outcome.action,arguments:outcome.args});
+    // An action written in the program (01 31) leaves the row the words of the last command.
+    const [action,...args]=npcs?.playerRootSaved??[outcome.action,...outcome.args];this.advance(outcome.cost,{action,args,messages,actions,preservePlayerStage:true});
+   }
+   if(!this.ended){if(npcs){this.npcRuntime.playerInputFailures([],messages,actions);this.npcRuntime.ruleResults.invalidate();}if(this.world.display)this.sourceDisplay.prompt();}
+  }catch(error){
+   if(error instanceof MemoryExhausted)this.exhausted(error,messages);
+   else{
+    cancel();if(!(error instanceof UnsupportedFeature||error instanceof RandomInputsUnavailable))throw error;
+    messages.length=actions.length=0;this.analysis={input:'',outcome:'not_translated',notice:error.message,...(error instanceof RandomInputsUnavailable?{recovery:'requires-engine-update',missing_address:error.address??null}:{}),units:[],actions};messages.push({kind:'system',text:error.message});
+   }
+  }
+  if(this.ended)this.analysis.outcome='game_over';else if(this.pending&&this.analysis.outcome==='ok'){this.analysis.outcome='clarification';this.analysis.continuation_slot=this.pending.slot;}
+  return {state:this.state(),messages};
+ }
+ submitCommand(input){
+  if(this.ended)return {state:this.state(),messages:[]};
+  const {checkpoint,cancel}=this.rollback();
   const messages=[],actions=[],units=[],projectedErrors=new Set();this.lastFrames=[];this.openingPending=false;let lexed,index=0,mode=1,lastOutcome=null,emptySentence=true;
   try{
    const repeat=input.trim()==='@'&&!this.pending,ignoredPendingRepeat=input.trim()==='@'&&Boolean(this.pending);

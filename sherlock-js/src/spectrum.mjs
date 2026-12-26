@@ -62,8 +62,8 @@ function presentationPackets(text){
 }
 function spectrumWrap(text,columns=36){const lines=[''];for(const c of text){if(c==='\n'||lines[lines.length-1].length===columns)lines.push('');if(c!=='\n')lines[lines.length-1]+=c;}return lines;}
 class SpectrumTerminal {
- constructor({canvas,input,upper,lower,status,onCommand}){
-  Object.assign(this,{canvas,input,upper,lower,status,onCommand});this.model=new SpectrumBuffer();this.active=false;this.busy=false;this.processing=false;this.waiting=false;this.waitingReason=null;this.startupPending=true;this.epoch=0;this.window=new CommandWindow();this.editor=new LineEditor(c=>this.window.put(c));this.prompted=false;this.question=false;this.clock='Mon 08:00am';this.clockVisible=false;this.promptVisible=false;this.scale=2;this.pictureMode='svg';this.pictures=true;this.picture=null;this.pictureTop=0;this.pictureNarrow=false;this.cache=new Map();this.delay=32.5;
+ constructor({canvas,input,upper,lower,status,onCommand,onIdle}){
+  Object.assign(this,{canvas,input,upper,lower,status,onCommand,onIdle});this.model=new SpectrumBuffer();this.active=false;this.busy=false;this.processing=false;this.waiting=false;this.waitingReason=null;this.startupPending=true;this.epoch=0;this.window=new CommandWindow();this.editor=new LineEditor(c=>this.window.put(c));this.prompted=false;this.question=false;this.clock='Mon 08:00am';this.clockVisible=false;this.promptVisible=false;this.scale=2;this.pictureMode='svg';this.pictures=true;this.picture=null;this.pictureTop=0;this.pictureNarrow=false;this.cache=new Map();this.delay=32.5;
   input.addEventListener('keydown',e=>this.key(e));input.addEventListener('beforeinput',e=>{e.preventDefault();if(this.busy||this.processing||this.waiting||this.ended)return;if(e.inputType==='insertText'&&e.data)for(const c of e.data)this.type(c);else if(e.inputType==='deleteContentBackward')this.backspace();});
   for(const event of ['paste','drop','cut'])input.addEventListener(event,e=>e.preventDefault());
   input.addEventListener('input',()=>{input.value=this.editor.text;});
@@ -132,10 +132,13 @@ class SpectrumTerminal {
   if(e.ctrlKey||e.metaKey){if(['v','x','a'].includes(e.key.toLowerCase()))e.preventDefault();return;}
   e.preventDefault();if(this.busy||this.processing||this.ended||!this.active)return;
   if(e.key==='Backspace')this.backspace();
-  else if(e.key==='Enter'){if(!e.repeat)this.press(KEY.enter);}
+  else if(e.key==='Enter'){if(e.repeat)return;if(e.shiftKey&&this.prompted&&!this.editor.text.trim())this.onIdle?.();else this.press(KEY.enter);}
   else if(e.key.startsWith('Arrow')){if(!e.repeat&&!this.editor.touched)this.press(KEY[e.key.slice(5).toLowerCase()]);else if(e.key==='ArrowLeft')this.backspace();}
   else if(e.key.length===1)this.type(e.key);
  }
+ // A turn given up without a line: the prompt goes away (D9AC). A question stays
+ // on its row, and the next prompt follows it again.
+ idle(){if(!this.prompted)return;this.editor.key(KEY.clear);this.window.write('\b\b');this.prompted=false;this.input.value='';this.render();}
  // Completes the row of an accepted command. Commands from the map or from the
  // history of the page were not typed here: they replace the unfinished line.
  commit(text){

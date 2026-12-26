@@ -76,12 +76,13 @@ export class ClientSession {
   if(operation==='load'){if(this.job)throw Error('Completa il comando prima di caricare.');return verify(body.save).then(document=>{const loaded=Game.load(this.data,document);this.game=loaded;return {state:this.state(),presentation:document.presentation??null,messages:[]};});}
   if(operation==='command'||operation==='start-command'){
    if(this.job)throw Error('Un comando è già in corso.');
-   const {turbo,command}=splitTurbo(body.command);
-   const liveWait=operation==='start-command'&&this.game.canStreamWait(command);
-   const out=this.game.submit(command,{streamWait:liveWait});
+   // idle: a turn given up without a line, as when nobody types (Game.idle).
+   const idle=body.idle===true,{turbo,command}=idle?{turbo:false}:splitTurbo(body.command);
+   const liveWait=!idle&&operation==='start-command'&&this.game.canStreamWait(command);
+   const out=idle?this.game.idle():this.game.submit(command,{streamWait:liveWait});
    if(this.game.pendingWait){this.job={id:String(++this.serial),liveWait:true,turbo,sent:0,buffer:{word:''},first:true,canInterrupt:true};return this.continueWait(false);}
    const messages=this.messages(out.messages);
-   if(this.game.analysis?.outcome!=='lexical_error'&&messages.length){const first=messages.find(m=>m.kind!=='system');if(first)first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];}
+   if(!idle&&this.game.analysis?.outcome!=='lexical_error'&&messages.length){const first=messages.find(m=>m.kind!=='system');if(first)first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];}
    // Domain transitions stay synchronous. Presentation releases their messages
    // in minute order; WAIT UNTIL interruption restores the complete domain state
    // at the displayed minute, including NPCs and pending orders.
