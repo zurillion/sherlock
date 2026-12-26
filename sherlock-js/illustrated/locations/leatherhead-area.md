@@ -13,6 +13,28 @@ cosa** prima di disegnare le immagini, perché da molti posti se ne vedono altri
 - **I punti di vista** sono già nel formato delle scene: `eye(62)` dà la camera da passare a
   `new Scene({ camera })`. Il disegno definitivo parte da lì.
 - **Il controllo** è `test/leatherhead-area.test.mjs`: confronta la pianta con le uscite del gioco.
+  `test/leatherhead-live.test.mjs` controlla personaggi e oggetti.
+
+## Il plastico e la partita
+
+Se nello stesso browser è aperta una partita della versione illustrata, il plastico la segue: l’ora, la
+luce, i treni ai binari, chi sta dove, che cosa ha con sé. Senza partita mostra l’inizio, lunedì alle 8.
+«Segui Holmes» tiene la vista dove è lui; «Porta qui Holmes», nella scheda di una locazione, fa quello
+che fa un clic sul grafo.
+
+- `area/live.mjs` prende lo stato della partita e lo passa al plastico; `area/cast.mjs` ha le tabelle di
+  personaggi e oggetti, decide dove metterli e li costruisce.
+- **Le posizioni nelle stanze sono nostre**: il gioco sa solo in quale locazione è ognuno. Ogni posto ha
+  otto punti liberi, dentro l’inquadratura prevista per il disegno; Holmes ha il migliore, chi resta non si muove.
+- **Che cosa si può seguire**: il cadavere al ponte e il corpo in biblioteca, finché nel pomeriggio di
+  lunedì gli agenti non li portano via; i biglietti, che passano a chi li prende; il cassetto della
+  scrivania e la libreria, che si aprono quando si aprono nel gioco; i vestiti nella stanza nascosta;
+  la cassaforte di Basil.
+- **La pistola** è un caso a parte. Per i dati è legata a una pietra invisibile che Lestrade ha addosso
+  fin dall’inizio; compare solo quando, di martedì, Holmes fruga nel ruscello con Lestrade accanto. Il
+  plastico la mostra dove la trovano, in fondo all’acqua, con un cerchio e la targhetta tratteggiata, e da
+  quel momento in mano a Lestrade.
+- Le targhette tratteggiate, viste con i tetti, indicano chi e che cosa è dentro una casa.
 
 ## Pianta generale
 
@@ -134,7 +156,9 @@ Il gioco dà stanze, porte e direzioni; misure, materiali e tutto il resto sono 
 - la stanza a nord-ovest al piano terra dei Brown e la camera chiusa al primo piano dei Jones: servono
   a riempire i volumi, e restano chiuse;
 - il graticcio e l’età di casa Jones, il tetto a padiglione di Basil;
-- alberi, case del paese, muri e siepi.
+- alberi, case del paese, muri e siepi; vicino al cadavere non ne disegniamo, perché dall’alto lo coprirebbero;
+- la posizione esatta di personaggi, mobili, cadavere e pistola dentro la loro locazione;
+- i vestiti di chi non ha ancora una descrizione in [characters.md](../characters.md): provvisori, fino al disegno.
 
 Restano fuori la 102 (il cortile davanti alla casa di Basil a Londra) e la 103 («old mill road», senza uscite).
 

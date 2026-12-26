@@ -3,6 +3,7 @@
 // text in the left panel. The interface, the map and the saves are src/app.mjs.
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
+import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), make = (tag, props) => Object.assign(document.createElement(tag), props);
 const sheet = name => new Promise((done, fail) => document.head.append(make('link', { rel: 'stylesheet', href: new URL(name, import.meta.url).href, onload: done, onerror: () => fail(Error(name)) })));
@@ -30,6 +31,24 @@ function nightSwitch(show) {
   button.onclick = () => { set(button.getAttribute('aria-pressed') !== 'true'); $('command').focus({ preventScroll: true }); };
   const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(button); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(kept);
 }
+
+/** The right panel shows the graph of the game or the model of Leatherhead, which follows the same
+ *  game. The model is loaded the first time it is asked for; the choice is remembered. */
+function modelSwitch(game) {
+  const KEY = 'sherlock-illustrated-map', atlas = document.querySelector('.atlas'), title = atlas.querySelector('.panel-title'), group = make('div', { className: 'map-choice' }); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Mappa'); let frame = null;
+  const link = make('a', { className: 'model-window', href: './illustrated/leatherhead-3d.html', target: 'sherlock-model', textContent: 'In un’altra finestra', title: 'Il plastico in una finestra sua, sempre collegato a questa partita' });
+  const set = model => {
+    const was = atlas.classList.contains('model');
+    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico di Leatherhead', src: `./illustrated/leatherhead-3d.html?embed&game=${game}` }); title.after(frame); }
+    atlas.classList.toggle('model', model); for (const b of group.children) b.setAttribute('aria-pressed', (b.dataset.map === 'model') === model); try { localStorage.setItem(KEY, model ? 'model' : ''); } catch { /* It just will not be remembered. */ } 
+    // The graph has moved while nobody saw it: it comes back on the place where Holmes is.
+    if (!model && was) { dispatchEvent(new Event('resize')); $('center')?.click(); }
+  };
+  for (const [map, text, hint] of [['graph', 'Grafo', 'Tutte le locazioni del gioco'], ['model', 'Plastico', 'Leatherhead in tre dimensioni, con i personaggi e gli oggetti dove sono adesso']]) { const b = make('button', { type: 'button', textContent: text, title: hint, onclick: () => set(map === 'model') }); b.dataset.map = map; group.append(b); }
+  title.firstElementChild.after(group); group.after(link); let kept = false; try { kept = localStorage.getItem(KEY) === 'model'; } catch { /* No storage. */ } set(kept);
+}
+/** What a key on a place of the graph does. */
+const go = room => document.querySelector(`#nodes [data-room="${room}"]`)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
 
 /** An answer is shown from its beginning; what does not fit waits for More. */
 function follow() {
@@ -60,7 +79,8 @@ function follow() {
 try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   const show = createPicture(arrange(), scenes); nightSwitch(show); follow();
-  globalThis.sherlockStage = { show, text: tidy };
+  const voice = speaker({ go }); modelSwitch(voice.id);
+  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return show(state, entities); }, text: tidy };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;

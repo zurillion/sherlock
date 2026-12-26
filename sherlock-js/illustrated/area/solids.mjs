@@ -1,14 +1,14 @@
 // The plan of leatherhead.mjs made solid: a list of flat faces and of drawn edges, in metres.
 // Every face says what it belongs to (`who`) and in which layer it is, so that roofs and upper
 // floors can be lifted off. No picture is stored: change the plan, and the model follows.
-import { AROUND, EYES, HEDGE, HOUSES, PATHS, PAVEMENTS, PLATFORMS, POOL, RAILS, ROADS, SPOTS, WALLS, WATER, distance, flows, ground, place, places, trail } from './leatherhead.mjs';
+import { AROUND, CLEARING, EYES, HEDGE, HOUSES, PATHS, PAVEMENTS, PLATFORMS, POOL, RAILS, ROADS, SPOTS, WALLS, WATER, distance, flows, foot, ground, place, places, trail } from './leatherhead.mjs';
 
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), blend = (a, b, t) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round((v + (q[i] - v) * t) * 255).toString(16).padStart(2, '0')).join(''); };
 const WOOD = '#6b4a30', OAK = '#5a3a22', GLASS = '#5f7480', CUT = '#3b2b26', STONE = '#d2b98a', IRON = '#2f3038', BRICK = '#9c553c';
 function dice(seed) { let x = seed; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 
 /** A builder with a place to stand: `put` turns the plan of a house into the big one. */
-class Body {
+export class Body {
   constructor(out, { layer, who, put = p => p, z = 0 }) { Object.assign(this, { out, layer, who, put, z }); }
   on(layer) { return new Body(this.out, { ...this, layer }); }
   at([x, y, z]) { const [a, b] = this.put([x, y]); return [a, b, z + this.z]; }
@@ -125,7 +125,7 @@ function land(out) {
   water.face(Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12; return [POOL.at[0] + Math.cos(a) * (POOL.r[0] + .5), POOL.at[1] + Math.sin(a) * (POOL.r[1] + .5), WATER + .01]; }), '#4d86a4', W);
   const road = new Body(out, { layer: 'land', who: 'strada' }), long = l => l.slice(1).flatMap((q, i) => { const p = l[i], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2)); return Array.from({ length: n + (i === l.length - 2 ? 1 : 0) }, (_, k) => [p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n]); }), over = h => (x, y) => ground(x, y) + h;
   ROADS.forEach((q, i) => ribbon(road, long(q.line), q.w, over(.03 + i * .006), '#bca57a')); for (const [x0, y0, x1, y1] of PAVEMENTS) { const X = x1 - x0 > y1 - y0; ribbon(road, long(X ? [[x0, (y0 + y1) / 2], [x1, (y0 + y1) / 2]] : [[(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1]]), X ? y1 - y0 : x1 - x0, over(.12), '#b98a64'); }
-  for (const p of PATHS) if (!p.bridge) ribbon(new Body(out, { layer: 'land', who: 'sentiero' }), trail(p), p.w ?? 1.8, over(.07), '#d3b77e'); for (const id of Object.keys(SPOTS)) if (+id >= 63 && +id <= 91) { const [x, y] = SPOTS[id]; b.face(Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, u = x + Math.cos(a) * 1.7, v = y + Math.sin(a) * 1.7; return [u, v, ground(u, v) + .085]; }), '#d3b77e'); }
+  for (const p of PATHS) if (!p.bridge) ribbon(new Body(out, { layer: 'land', who: 'sentiero' }), trail(p), p.w ?? 1.8, over(.07), '#d3b77e'); for (const id of Object.keys(SPOTS)) if (+id >= 63 && +id <= 91) { const [x, y] = SPOTS[id]; b.face(Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, u = x + Math.cos(a) * 1.7, v = y + Math.sin(a) * 1.7; return [u, v, ground(u, v) + .085]; }), '#d3b77e', { n: Array(16).fill([0, 0, 1]) }); }
   const rail = new Body(out, { layer: 'town', who: 'binari' }); rail.box([-92, 78.6, -.1], [88, 84.4, .06], '#8d8478', { edge: false }); for (const y of RAILS) rail.box([-92, y - .05, .06], [88, y + .05, .2], '#4c4a52', { edge: false }); for (const [x0, y0, x1, y1] of PLATFORMS) rail.box([x0, y0, -.1], [x1, y1, 1], '#b59a78');
   const town = new Body(out, { layer: 'town', who: 'ponte sul Mole' }); town.box([-108, .8, -1.1], [-87, 11.6, -.62], STONE); for (const y of [.5, 11.3]) town.box([-108, y, -1.1], [-87, y + .35, .35], STONE); for (let x = -102; x < -89; x += 2.6) town.box([x, .6, -3.4], [x + .7, 11.5, -1.1], STONE);
 }
@@ -163,17 +163,21 @@ function trees(out) {
   for (const [x0, y0, x1, y1, n, gap] of zones) for (let k = 0, put = 0; k < n * 14 && put < n; k++) {
     const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); if (y < -103 || done.some(q => Math.hypot(q[0] - x, q[1] - y) < gap) || paths.some(p => distance([x, y], p) < 2.4) || flows.some(s => distance([x, y], s.line) < s.w / 2 + 1.6) || Math.hypot((x - POOL.at[0]) / POOL.r[0], (y - POOL.at[1]) / POOL.r[1]) < 1.7) continue;
     if (Object.entries(HOUSES).some(([key, h]) => { const put = place(key), c = put([1, -6]); return Math.hypot(x - c[0], y - c[1]) < (key === 'brown' ? 15.5 : 12); }) || ROADS.some(q => distance([x, y], q.line) < q.w / 2 + 2.5) || x > HEDGE.rect[0] - 1.5 && x < 20 && y > -66 && y < 2 || AROUND.some(q => x > q.rect[0] - 3 && x < q.rect[2] + 3 && y > q.rect[1] - 3 && y < q.rect[3] + 3) || views.some(v => distance([x, y], v) < 3.2) || Object.values(SPOTS).some(s => Math.hypot(s[0] - x, s[1] - y) < 3.4) || (x > -57 && x < -29 && y > -22)) continue;
-    done.push([x, y]); put++; const z = ground(x, y), kind = r(), s = .8 + r() * .5; if (kind < .24) { const c = blend('#3f5a38', '#4c6b3e', r()); b.box([x - .14, y - .14, z - .3], [x + .14, y + .14, z + 1.2], '#5a4030', { edge: false }); for (const [h, w] of [[1, 2.1], [3, 1.6], [5, 1]]) { const p = Array.from({ length: 7 }, (_, i) => { const a = i * 2 * Math.PI / 7; return [x + Math.cos(a) * w * s, y + Math.sin(a) * w * s, z + h * s]; }); p.forEach((q, i) => b.face([q, p[(i + 1) % 7], [x, y, z + (h + 3) * s]], c)); } }
+    done.push([x, y]); put++; const from = [out.faces.length, out.lines.length], z = ground(x, y), kind = r(), s = .8 + r() * .5; if (kind < .24) { const c = blend('#3f5a38', '#4c6b3e', r()); b.box([x - .14, y - .14, z - .3], [x + .14, y + .14, z + 1.2], '#5a4030', { edge: false }); for (const [h, w] of [[1, 2.1], [3, 1.6], [5, 1]]) { const p = Array.from({ length: 7 }, (_, i) => { const a = i * 2 * Math.PI / 7; return [x + Math.cos(a) * w * s, y + Math.sin(a) * w * s, z + h * s]; }); p.forEach((q, i) => b.face([q, p[(i + 1) % 7], [x, y, z + (h + 3) * s]], c)); } }
     else if (kind < .4) ball(x, y, z + .7 * s, 1.1 * s, .9 * s, blend('#5f7f3c', '#7f9148', r())); else { const h = 2.6 * s, c = blend('#6d8a3e', '#8f9a44', r()); b.box([x - .18, y - .18, z - .3], [x + .18, y + .18, z + h + .6], '#5f4632', { edge: false }); ball(x, y, z + h + 1.7 * s, 2.3 * s, 2.1 * s, c); ball(x + 1.1 * s, y + .6 * s, z + h + 1 * s, 1.4 * s, 1.2 * s, blend(c, '#4f6b34', .3)); }
+    // None over the dead woman and the gun by the bridge: from above they would be hidden.
+    if (Math.hypot(x - CLEARING[0], y - CLEARING[1]) < 7) { out.faces.length = from[0]; out.lines.length = from[1]; }
   }
 }
 
-/** A pawn as tall as a person in every place of the game: it gives the scale, and shows who sees what. */
+/** In every place of the game a disc on the ground, and a pawn as tall as a person: the pawn is never
+ *  drawn, and serves to know which places are in sight from another one. */
 export const TONE = id => id === 60 || id >= 56 && id <= 61 ? '#b0419a' : id === 62 || id >= 63 && id <= 75 ? '#c8452f' : id >= 76 && id <= 91 ? '#2f7d4a' : id >= 92 && id <= 101 ? '#2f62b4' : '#b57a1e';
 function pawns(out) {
-  for (const p of Object.values(places())) {
-    if (p.id === 54 || p.id === 55) p.z = 1; const b = new Body(out, { layer: p.house ? `${p.house}/${p.floor}/pawn` : 'pawn', who: `#${p.id}` }), [x, y] = p.at, c = TONE(p.id), n = 9, rows = [[0, .27], [.12, .27], [.2, .17], [1.2, .11], [1.32, .19], [1.38, .1], [1.42, .1], [1.5, .18], [1.62, .19], [1.72, .12], [1.75, .01]].map(([h, k]) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return [x + Math.cos(a) * k, y + Math.sin(a) * k, p.z + .06 + h]; }));
-    for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) b.face([rows[i][k], rows[i][(k + 1) % n], rows[i + 1][(k + 1) % n], rows[i + 1][k]], c, { round: true });
+  for (const { id } of Object.values(places())) {
+    const p = foot(id), b = new Body(out, { layer: p.house ? `${p.house}/${p.floor}/pawn` : 'pawn', who: `#${id}` }), [x, y] = p.at, c = TONE(id), ring = (k, h, n) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return [x + Math.cos(a) * k, y + Math.sin(a) * k, p.z + h]; });
+    const rows = [[0, .27], [.12, .27], [.2, .17], [1.2, .11], [1.32, .19], [1.42, .1], [1.62, .19], [1.75, .01]].map(([h, k]) => ring(k, .06 + h, 9)); for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < 9; k++) b.face([rows[i][k], rows[i][(k + 1) % 9], rows[i + 1][(k + 1) % 9], rows[i + 1][k]], c);
+    const d = b.on(p.house ? `${p.house}/${p.floor}/spot` : 'spot'), high = p.house ? .03 : .16, top = ring(.4, high, 20), low = ring(.4, high - .3, 20); d.face(top, c); if (!p.house) for (let k = 0; k < 20; k++) d.face([low[k], low[(k + 1) % 20], top[(k + 1) % 20], top[k]], c);
   }
 }
 

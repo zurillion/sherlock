@@ -9,8 +9,8 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
   pagina sola, di giorno o di notte (`?scene=all&light=night`).
 - **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
-  le locazioni al loro posto. Serve a preparare le immagini, non al gioco: vedi
-  [la zona intera](locations/leatherhead-area.md).
+  le locazioni al loro posto. Serve a preparare le immagini, e segue la partita aperta con i personaggi
+  e gli oggetti dove sono in quel momento: vedi [la zona intera](locations/leatherhead-area.md).
 
 ## Come la pagina sceglie l’immagine
 
@@ -22,6 +22,12 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
   sono quelli di `src/app.mjs`. Lo schermo «Compatibilità ZX Spectrum» qui non
   c’è: se era acceso, tornando al motore JavaScript va riacceso;
 - `play.mjs` è la pagina a schermo intero, con il suo testo.
+
+Tutte e due raccontano la partita al plastico: nella pagina generale con **Grafo | Plastico** sopra
+l’atlante, in quella a schermo intero con il pulsante «Plastico», che lo apre in un’altra finestra.
+`area/live.mjs` manda a chi ascolta, nello stesso browser, l’ora e il posto di personaggi, oggetti e
+treni; non cambia nessuna regola e niente esce dal browser. Il motore JavaScript senza immagini e
+l’originale Z80 non sono collegati.
 
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.

@@ -90,6 +90,7 @@ export const STREAM = [
 ];
 export const POOL = { at: [-33.5, -53.4], r: [4.6, 2.9] };
 export const WATERS = { 79: 'E', 87: 'S', 88: 'N', 89: 'NW', 90: 'SE', 91: 'NE' }; // Where the game says "a deep stream".
+export const CLEARING = [-48.6, -71]; // By the bridge, where the dead woman lies.
 export const HEDGE = { rect: [-5.8, -64, -3.3, -42], h: 2.3, gap: [-48.1, -46.5] };
 
 // --- What is around, enough to be seen: walls and roofs, taken from the pictures already drawn.
@@ -166,6 +167,10 @@ export function places() {
   for (const [house, h] of Object.entries(HOUSES)) h.floors.forEach((f, floor) => { for (const r of f.rooms) if (r.id) { const area = r.rects.map(([a, b, c, d]) => (c - a) * (d - b)), sum = area.reduce((a, b) => a + b), mid = [0, 1].map(i => r.rects.reduce((t, q, k) => t + (q[i] + q[i + 2]) / 2 * area[k], 0) / sum); all[r.id] = { id: r.id, house, floor, at: place(house)(mid), z: h.z + f.z, area: sum }; } });
   return all;
 }
+/** Where one stands in a place: on the platforms, which are a metre high, and before the door of the
+ *  police station, which is a closed block here. */
+const DOORSTEP = { 54: [...SPOTS[54], 1], 55: [...SPOTS[55], 1], 104: [7.6, 11.95, .13] };
+export function foot(id) { const p = places()[id], d = DOORSTEP[id]; return d ? { ...p, at: d.slice(0, 2), z: d[2] } : p; }
 /** The camera of a place, ready for `new Scene({ camera })`. */
 export function eye(id) {
   const e = EYES[id], put = e.in ? place(e.in) : p => p, at = put(e.at), base = e.in ? HOUSES[e.in].z + HOUSES[e.in].floors[places()[id].floor].z : id === 54 || id === 55 ? 1 : ground(...at);

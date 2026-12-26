@@ -21,16 +21,24 @@
   canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } canvas:active { cursor: grabbing; }
   #tags > * { position: absolute; left: 0; top: 0; } #tags > [hidden] { display: none; }
   .tag { min-height: 0; padding: 1px 6px; border: 1px solid var(--ink); border-radius: 9px; color: #fff; font: 700 13px/1.3 Georgia, serif; } .tag.on { background: #ffe08a !important; color: var(--ink); font-size: 16px; z-index: 2000 !important; }
+  .who, .thing { display: flex; align-items: center; gap: 5px; min-height: 0; padding: 1px 7px; font: 700 13px/1.4 Georgia, serif; white-space: nowrap; border: 1px solid var(--ink); }
+  .who { color: #fff; border-radius: 4px; } .who span, .who i { font-weight: 400; } .who i { padding: 0 5px; margin-right: -4px; font-style: normal; background: var(--cream); color: var(--ink); } .me { box-shadow: 0 0 0 3px #ffd23c; }
+  .thing { background: #fff8e4; color: #6e1713; border-radius: 0; } .ghost { border: 2px dashed #a8261f; } .roofed { border-style: dashed; opacity: .92; } .far .who span { display: none; }
   .sign { padding: 1px 8px; background: var(--cream); color: var(--ink); border: 1px solid var(--ink); font-size: 15px; pointer-events: none; z-index: 1100; white-space: nowrap; }
   #compass { position: absolute; right: 10px; top: 10px; width: 52px; height: 52px; pointer-events: none; z-index: 1200; } #wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); text-align: center; padding: 20px; } #wait[hidden] { display: none; }
   #card { border-top: 1px solid var(--line); padding: 12px 0 16px; } #card .where { margin: 0; color: var(--soft); font-size: 16px; } #card .main { margin-top: 12px; }
+  #card .second { margin: 12px 0 0 8px; } #card i { font: 700 13px/1.5 Georgia, serif; min-width: 32px; padding: 0 5px; text-align: center; border-radius: 4px; color: #fff; } #card li span.wide { min-width: 0; color: inherit; } #card .inner { margin-left: 16px; }
+  #live { margin: 0 8px; padding: 6px 0 0; } #live::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: #8d7355; } #live.on::before { background: #7fc46a; } #live.gone::before { background: #c9502f; }
+  .list button { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; width: 100%; border: 0; text-align: left; padding: 4px 6px; min-height: 36px; } .list button:hover:enabled { background: #3a271e; } .list button:disabled { cursor: default; } .list em { color: var(--soft); } .list i { font: 700 13px/1.5 Georgia, serif; min-width: 32px; text-align: center; border-radius: 4px; color: #fff; }
   #card ul { list-style: none; margin: 0; padding: 0; } #card li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } #card li span { min-width: 84px; color: var(--soft); } #card li button { border: 0; padding: 4px 0; min-height: 32px; text-decoration: underline; text-align: left; } #card li em { color: var(--soft); }
   details { border-top: 1px solid var(--line); padding: 4px 0; } summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
   #places button { display: flex; gap: 10px; align-items: center; width: 100%; border: 0; text-align: left; padding: 3px 6px; min-height: 36px; } #places button:hover { background: #3a271e; } #places button[aria-current=true] { background: var(--cream); color: var(--ink); }
   #places i { font: 700 13px/1.5 Georgia, serif; min-width: 32px; text-align: center; border-radius: 9px; color: #fff; }
   .help { max-width: 80ch; color: var(--soft); }
-  @media (max-width: 900px) { #desk { grid-template-columns: minmax(0, 1fr); } #stage { height: 62vh; } }
+  .embed body { padding: 4px 8px 16px; font-size: 16px; } .embed h1, .embed #elsewhere { display: none; } .embed .bar { gap: 6px 14px; margin-bottom: 6px; } .embed .bar > [aria-label=Inquadratura] { order: 1; } .embed .bar button { font-size: 15px; min-height: 34px; padding: 3px 9px; } .embed #stage { height: max(300px, 58vh); }
+  @media (max-width: 900px) { #desk { grid-template-columns: minmax(0, 1fr); } #stage { height: 62vh; } } @media (max-width: 900px) { .embed #stage { height: max(300px, 60vh); } .embed #stage.eye { height: auto; } }
 </style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <main>
@@ -42,13 +50,14 @@
   </div>
   <div id="desk">
     <div>
+      <p id="live" role="status"></p>
       <div id="stage"><canvas id="model" tabindex="0" aria-label="Modellino tridimensionale di Leatherhead"></canvas><div id="tags"></div>
         <svg id="compass" viewBox="-26 -26 52 52" aria-hidden="true"><circle r="24" fill="#efe3c0" stroke="#17100d" stroke-width="1.5"/><g id="needle"><path d="M0-19L5 0H-5Z" fill="#a8402c"/><path d="M0 19L5 0H-5Z" fill="#17100d"/></g></svg>
         <div id="wait" role="status">Preparo il modellino…</div></div>
-      <div class="bar" style="margin: 14px 8px 0"><div><label><input type="checkbox" id="trees" checked> Alberi</label><label><input type="checkbox" id="town" checked> Case del paese</label><label><input type="checkbox" id="pins" checked> Pedine e numeri</label></div></div>
-      <p class="help" style="margin: 4px 8px 0">Trascina per girare, usa la rotellina o due dita per avvicinarti, tieni premuto Maiuscole mentre trascini per spostarti. Un clic su una pedina o sul pavimento di una stanza sceglie la locazione; «Guarda da qui» mostra l’inquadratura prevista per il disegno.</p>
+      <div class="bar" style="margin: 14px 8px 0"><div><label><input type="checkbox" id="trees" checked> Alberi</label><label><input type="checkbox" id="town" checked> Case del paese</label><label><input type="checkbox" id="pins" checked> Numeri delle locazioni</label><label><input type="checkbox" id="folk" checked> Personaggi e oggetti</label><label><input type="checkbox" id="follow" checked> Segui Holmes</label></div></div>
+      <p class="help" style="margin: 4px 8px 0">Trascina per girare, usa la rotellina o due dita per avvicinarti, tieni premuto Maiuscole mentre trascini per spostarti. Un clic su un numero, su un personaggio, su un oggetto o sul pavimento di una stanza sceglie la locazione; «Guarda da qui» mostra l’inquadratura prevista per il disegno.</p>
     </div>
-    <aside><div id="card"></div><div id="places"></div><p><a href="./gallery.html">Galleria delle locazioni disegnate</a></p></aside>
+    <aside><div id="card"></div><details class="list" open><summary>Personaggi</summary><div id="folk-list"></div></details><details class="list" open><summary>Oggetti importanti</summary><div id="stuff-list"></div></details><div id="places"></div><p id="elsewhere"><a href="./gallery.html">Galleria delle locazioni disegnate</a></p></aside>
   </div>
 </main>
 <script type="module">
