@@ -141,7 +141,8 @@ ricamo «Home sweet home», piatti sulla trave. Le porte 69 e 68.
 ### 94, biblioteca
 Più grande e più scura: scaffali, un tavolo, il camino. Sotto la finestra il **divano insanguinato (71)**
 con il **corpo (72)**, coperto da un lenzuolo fino alle spalle: è un oggetto della scena, disegnato senza dettagli
-crudi. In fondo la **libreria (66)** che gira su un cardine e, aperta, mostra lo stanzino.
+crudi. Il viso è nascosto; si vedono i capelli biondi, gli stessi di Mrs Jones, e una mano senza fede: chi è davvero
+lo dice [la scheda di Tricia Fender](../characters.md). In fondo la **libreria (66)** che gira su un cardine e, aperta, mostra lo stanzino.
 
 ### 95, stanzino
 Senza finestre, come nell’originale: buio, un muro **rosso** a sinistra con uno scaffale, i **vestiti

@@ -54,7 +54,7 @@ export function sittingRoom(light) {
   const lamp = [T[0], T[1], .69];
   s.group({ 'data-object': 22 }, () => oilLamp(s, lamp, night));
 
-  standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true] });
+  standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true], tricia: [1.95, 2.9, true] });
 
   // Light.
   if (night) {

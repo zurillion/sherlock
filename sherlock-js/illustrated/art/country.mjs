@@ -111,7 +111,7 @@ class Country {
 
   // ---------------------------------------------------------------- who and what the game puts here
   people(id) {
-    const spots = whereabouts(id, this.s), spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 11, 12].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
+    const spots = whereabouts(id, this.s), spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
     const { room, down } = POSTS[11]; if (room === id) { const [x, y] = down, z = surface(x, y) + .02; this.put([x - 1.05, y - .3, x + 1.05, y + .3], [z, z + .45], () => fallen(this.s, down, z), 'person 11, down'); } return this;
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */
@@ -180,7 +180,7 @@ const GATES = { 51: [19], 52: [73, 75], 60: [73, 74], 63: [45], 81: [75], 93: [1
  *  the two policemen when they leave their gates. */
 const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 76: ['twelve'], 77: ['twelve'], 89: ['twelve'], 92: ['basil', 'major'], 93: ['major', 'eleven'] };
 /** Where people stand better for the eye than in the places the model gives them: how far across the picture, how far away, and if they look to the left. At the two gates everybody is on the pavement, before the wall, where the policeman of the gate can see them and be seen. */
-const STAND = { 51: { basil: [490, 8], major: [985, 6.2] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 88: { holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1] }, 93: { major: [640, 6.6], eleven: [462, 6.4] } };
+const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 88: { holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
 /** Where everybody stands in a place outside, by name: [x, y, turned to the left]. */
 export function whereabouts(id, s = new Scene({ camera: eye(id) })) {
   // The place on the ground at some width of the picture, so far away.

@@ -28,7 +28,7 @@ export function closet(light) {
   const boots = shelves(s, r), candles = dressing(s, r, night); trunk(s); sticks(s, r);
 
   threshold(s);
-  standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true] });
+  standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true], tricia: [.05, 1.75] });
   if (night) {
     s.light('#2c3260', () => { for (const c of candles) s.pool(c, 760, 560, '#ffcf86', .8); s.pool([800, 700], 800, 330, '#c98a4c', .5); });
     for (const c of candles) s.pool(c, 80, 80, '#ffdc90', .85);

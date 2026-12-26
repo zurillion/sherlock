@@ -2,7 +2,8 @@
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
 //              2 Lestrade, 4 Straker, 5 Daphne Strachan, 6 Basil Phipps, 7 Major Ffoulkes,
-//              11 and 12 the local policemen, of Mrs Jones' gate and of the Browns'
+//              11 and 12 the local policemen, of Mrs Jones' gate and of the Browns', 13 Tricia Fender,
+//              and 95 the same woman, when the game has found out that she is Mrs Jones
 //   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
 //              has none, "ground", "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
@@ -14,7 +15,7 @@ import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 11: 'eleven', 12: 'twelve' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
 const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt'] };
 
@@ -25,8 +26,8 @@ function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
 
-/** The place of each in a list by name: Holmes keeps his whoever he is today. */
-export const spotOf = spots => who => spots[HOLMES.includes(who) ? 'holmes' : WHO[who]];
+/** The place of each in a list by name: Holmes keeps his whoever he is today, and Tricia Fender hers when she becomes Mrs Jones. */
+export const spotOf = spots => who => spots[HOLMES.includes(who) ? 'holmes' : WHO[who] === 'jones' ? 'tricia' : WHO[who]];
 const people = spots => Object.keys(WHO).map(Number).filter(spotOf(spots));
 
 /** Holmes, whoever he is today, Watson and, where they can come, the others on their feet: [x, y, turned to the left]. */

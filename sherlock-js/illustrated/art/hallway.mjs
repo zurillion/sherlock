@@ -23,7 +23,7 @@ export function hallway(light) {
   stand(s);
   if (!night) fan(s);
   staircase(s, r);
-  standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true] });
+  standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true], tricia: [-.95, 2.02] });
 
   if (night) {
     s.light('#363d6c', () => { s.pool(lamp, 700, 560, '#ffd58a', 1); s.pool([lamp[0] - 100, lamp[1] + 160], 1200, 760, '#c98f5a', .55); s.pool([800, 780], 900, 240, '#5a6cb4', .5); });

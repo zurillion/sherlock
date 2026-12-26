@@ -9,7 +9,7 @@ const all = places(), rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', 
 export const inArea = id => id in all;
 
 // --- People. h: metres; low: where the coat ends, on a body of 1.75. Holmes, Watson, Lestrade,
-// Straker, Daphne, Basil, Ffoulkes and the two policemen are dressed as in characters.md; the others are provisional.
+// Straker, Daphne, Basil, Ffoulkes, the two policemen and Tricia Fender are dressed as in characters.md; the others are provisional.
 export const PEOPLE = {
   0: { name: 'Holmes', h: 1.85, coat: '#94805e', low: .45, cape: '#8a7655', legs: '#3b3a40', scarf: '#a8261f', hat: 'deerstalker', hatc: '#94805e', hair: '#1f1c20' },
   1: { name: 'Holmes, travestito da cinese', h: 1.85, coat: '#2f5fa8', skirt: '#2f5fa8', hat: 'skull', hatc: BLACK, hair: '#1f1c20' },
@@ -22,7 +22,7 @@ export const PEOPLE = {
   8: { name: 'il giardiniere', h: 1.7, coat: '#7a5f3e', low: .8, legs: '#66664a', apron: '#4f6b45', hat: 'straw', hatc: '#dcc07a', hair: '#8b8478', beard: '#8b8478' },
   9: { name: 'la cuoca', h: 1.58, coat: '#8794a6', skirt: '#8794a6', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#8b6a4a' }, 10: { name: 'la cameriera', h: 1.62, coat: '#2a2731', skirt: '#2a2731', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#3d2a20' },
   11: { name: 'l’agente al cancello dei Jones', h: 1.86, coat: '#2a3553', low: .7, legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#d8ad5c' }, 12: { name: 'l’agente al cancello dei Brown', h: 1.72, coat: '#2a3553', low: .7, cape: '#1e2439', legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#8c867c', lip: '#8c867c', skin: '#d69b72' },
-  13: { name: 'Tricia', h: 1.64, coat: '#2f6b5c', skirt: '#2f6b5c', hat: 'lady', hatc: '#27453d', hair: '#a2522c' }, 104: { name: 'l’agente tedesco', h: 1.8, coat: '#62675a', low: .42, legs: '#3b3d38', hat: 'bowler', hatc: '#3d4238', hair: '#5a4632', beard: '#5a4632' },
+  13: { name: 'Tricia', h: 1.68, coat: '#8d2f3e', skirt: '#8d2f3e', hat: 'lady', hatc: '#2a2028', hair: '#dcae3f' }, 95: { name: 'Mrs Jones', h: 1.68, coat: '#f3ead6', skirt: '#8d2f3e', hair: '#dcae3f' }, 104: { name: 'l’agente tedesco', h: 1.8, coat: '#62675a', low: .42, legs: '#3b3d38', hat: 'bowler', hatc: '#3d4238', hair: '#5a4632', beard: '#5a4632' },
   31: { name: 'un cocchiere', h: 1.7, coat: '#5a4632', low: .4, legs: '#37302b', hat: 'bowler', hatc: BLACK, hair: '#4a3324' }, 34: { name: 'un cocchiere', h: 1.74, coat: '#4a4038', low: .4, legs: '#37302b', hat: 'top', hatc: BLACK, hair: '#8b8478', beard: '#8b8478' },
 };
 /** The two policemen stand in the openings of the gates, on the side of the street: for the game they are the gates. `down` is where the first one lies after the blow of the Major. */

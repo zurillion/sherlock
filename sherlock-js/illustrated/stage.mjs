@@ -2,9 +2,9 @@
 // reads the state and the entities, and never changes them.
 const PASSABLE = 32, VISIBLE = 128, REACHED = 32 | 8; // The attribute that opening a door sets; what can be seen; what lets see inside itself.
 const FURNITURE = [60, 61, 71, 76, 77, 78]; // Too large to go away in the dark: sofas, desk, bed, piano and gramophone.
-const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, ELEVEN = 11, TWELVE = 12, CHRONICLE = 25, ARMCHAIRS = [23, 24];
+const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, ELEVEN = 11, TWELVE = 12, TRICIA = 13, JONES = 95, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const BED = { [BASIL]: 76, [DAPHNE]: 'bed' }, SOFA = { [DAPHNE]: 60 }; // Where each one sleeps, and sits: her bed is not a thing of the game.
-const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, ELEVEN, TWELVE], RIDERS = { cab: [LESTRADE, BASIL, MAJOR], train: [LESTRADE, BASIL] }; // Who is drawn, and who also sitting.
+const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, ELEVEN, TWELVE, TRICIA, JONES], RIDERS = { cab: [TRICIA, JONES, LESTRADE, BASIL, MAJOR], train: [LESTRADE, BASIL, TRICIA, JONES] }; // Who is drawn, and who also sitting.
 /** The Major strikes on Monday, between twenty and twenty-five past two in the afternoon, and Straker comes towards three. The state keeps
  * nothing of it afterwards: a policeman on his feet later than this has had the blow. */
 const BLOW = 14 * 60 + 30;
@@ -30,7 +30,8 @@ export function lightOf({ hour, period }) {
  * the text. At night the rules make of Basil and of Daphne, in their bedrooms, things called "sleeping".
  * In the evening, before that, she is in her wrapper: `light` says so, and the rules know nothing of it.
  * They make a thing also of the policeman of Mrs Jones' gate, when the Major knocks him out: he lies on the
- * ground until Straker brings him round, and from then on he has a bandage, which is ours. */
+ * ground until Straker brings him round, and from then on he has a bandage, which is ours.
+ * When Tricia Fender confesses that she is Mrs Jones, the rules put another entity in her place: so does the picture. */
 function castOf(state, entities, vehicle, at, light) {
   const player = entities[state.player_id], watson = entities[WATSON];
   const place = e => vehicle !== null ? e.parent === vehicle ? at : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;

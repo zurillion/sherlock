@@ -29,7 +29,7 @@ export function street(light) {
   // The far fog and the far lamps on the wet road lie behind whatever stops at the kerb.
   const behind = g => g.foot[0] < 480; mist(s, night, fog, true); if (night) reflections(s, glows.filter(behind), r, 1.5);
   const waiting = cabs(s, { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }, night);
-  standing(s, 'street', { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95] });
+  standing(s, 'street', { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], tricia: [-4.69, -2.23] });
 
   // Light.
   if (night) {

@@ -11,7 +11,7 @@ import { Pile, build } from './pile.mjs';
 export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null };
 /** Where they stand in a room, in the plan of its house: Holmes, whoever he is today, Watson, Lestrade, Straker
  *  and, where the game brings them, others: { who, at, dress }. */
-export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, { who: 4, at: straker }, ...others]; };
+export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, { who: 4, at: straker }, ...others.flatMap(q => q.who === 13 ? [q, { ...q, who: 95 }] : [q])]; };
 /** Towards the sun of the morning: from the south-east, still low. */
 export const SUN = [.676, -.568, .469];
 

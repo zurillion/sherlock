@@ -28,7 +28,7 @@ export function road(light) {
   const f = s.floor(.14), l = []; for (const y of [3.3, 4.2, 5.1, 6, 6.9]) l.push([[1.05, y], [30, y]]); for (let k = 0; k < 4; k++) for (let x = 1.9 + k * .37; x < 16; x += 1.15) l.push([[x, 3.3 + k * .9], [x, 4.2 + k * .9]]); f.lines(l, { sw: 1, op: .6 }).line([[1.25, 2.6], [1.0, 3.45], [1.1, 6.3], [1.65, 7.05], [2.5, 7.32], [30, 7.32]], { sw: 1.1, op: .8 }); const st = []; for (let i = 0; i < 18; i++) st.push(box2(r.range(1.4, 9), r.range(2.8, 6.6), r.range(.3, .8), r.range(.2, .5))); f.polys(st, { fill: '#7f755f', op: .2 });
   const waiting = cabs(s, { front: { at: [-5.3, 7.7], heading: -20 }, back: { at: [-2.9, 14.4], heading: -20 } }, night);
   lamp(s, [5.2, 7], night, 0, fog, glows);
-  standing(s, 'street', { holmes: [1.75, 5.6], watson: [3.3, 5.2, true], lestrade: [2.62, 6.5], basil: [3.72, 7.4, true], z: .14 });
+  standing(s, 'street', { holmes: [1.75, 5.6], watson: [3.3, 5.2, true], lestrade: [2.62, 6.5], basil: [3.72, 7.4, true], tricia: [4.37, 5.47, true], z: .14 });
   if (night) {
     const p = s.plane([MID, FRONT, 0]), glass = [-15.5, 15.5].map(a => p.screen(a, 11.5));
     s.light('#4d5fb0', () => { for (const g of glows) { s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7); } for (const g of glass) s.pool(g, 250, 210, '#ffcf80', 1); s.pool(p.screen(0, 27.2), 60, 60, '#ffe2a0', 1); s.pool(p.screen(0, 2), 620, 90, '#ffcf80', .7); s.pool([1000, 640], 420, 200, '#ffd9a0', .5); cabLights(s, waiting, false); });
@@ -157,7 +157,7 @@ export function hall(light) {
   const left = s.plane([-SIDE, 0, 0], [0, 1, 0]), right = s.plane([SIDE, BACK, 0], [0, -1, 0]); wall(left, BACK, HIGH, .3); wall(right, BACK - .3, HIGH); trusses(s);
   ground(s, r); booking(s, night); bookstall(s, night, r); board(s); luggage(s);
   for (const y of [13.4, 7.8]) for (const x of [-3.3, 3.3]) gas(s, [x, y, 4.7], night, lamps);
-  standing(s, 'street', { holmes: [-.95, 5.3], watson: [.62, 5.7, true], lestrade: [1.95, 6.3, true], basil: [-2.3, 6.6] });
+  standing(s, 'street', { holmes: [-.95, 5.3], watson: [.62, 5.7, true], lestrade: [1.95, 6.3, true], basil: [-2.3, 6.6], tricia: [-3.1, 5.5] });
   if (night) {
     s.light('#4c528a', () => { for (const l of lamps) s.pool(l.at, l.k * 4.6, l.k * 4.2, '#ffd08a', 1); s.pool([800, 600], 760, 250, '#d9a566', .85); s.pool([800, 400], 260, 200, '#ffcf80', .9); s.pool([330, 400], 260, 170, '#ffcf80', .9); s.pool([1290, 400], 240, 160, '#ffcf80', .8); });
     for (const l of lamps) { s.pool(l.at, l.k * 1.2, l.k * 1.2, '#ffdf9a', .55); for (const q of l.globes) s.pool(q, l.k * .3, l.k * .3, '#fffbe2', .9); }

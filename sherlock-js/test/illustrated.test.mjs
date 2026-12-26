@@ -50,12 +50,14 @@ const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
 // Where the timetable of the game takes the other two.
 const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 89];
+// Where Holmes can take Tricia Fender, also when she is Mrs Jones; her own rooms are not drawn.
+const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 23, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
 test('Every scene holds Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
-    const svg = await image(scene, light); const at = { 1: 'cab', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR], [11, ELEVEN], [12, TWELVE]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
+    const svg = await image(scene, light); const at = { 1: 'cab', 2: 'train', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR], [11, ELEVEN], [12, TWELVE], [13, TRICIA], [95, TRICIA]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
     assert.deepEqual(figures(svg), [...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt'] : []), ...(scene.room === 92 ? ['11/ground/out'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
   }
@@ -93,7 +95,7 @@ test('In the houses nothing hides another in a circle, nobody stands in the furn
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of Object.keys(HOUSES).map(Number)) {
     KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, 4 + [BASIL, MAJOR, ELEVEN, [67]].filter(rooms => rooms.includes(id)).length, `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, 4 + [BASIL, MAJOR, ELEVEN, [67], [95, 98, 99, 101]].filter(rooms => rooms.includes(id)).length, `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);

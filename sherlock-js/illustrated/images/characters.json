@@ -704,6 +704,122 @@
    ]
   },
   {
+   "key": "tricia",
+   "who": 13,
+   "name": "Tricia Fender",
+   "short": "Tricia",
+   "game": "tricia fender",
+   "cm": 168,
+   "line": "Elegante, disinvolta, e con una fede al dito.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "Fuori casa",
+     "see": {
+      "scene": "baker-street",
+      "tricia": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "home",
+     "name": "In casa",
+     "see": {
+      "scene": "baker-street-room",
+      "tricia": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "tricia": "yes"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "country-train",
+      "tricia": "yes"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Non giovanissima e ancora avvenente: bionda, viso largo, occhi azzurri, labbra rosse. Completo color vino, cappello di piume con la veletta, un lungo filo di perle."
+    ],
+    [
+     "Nel gioco",
+     "Il martedì mattina riceve Holmes a Londra, in Portman Street, e alle due del pomeriggio se ne va per sempre. Se Holmes glielo chiede lo segue, anche in cab e in treno."
+    ],
+    [
+     "Da dove viene",
+     "Il viso e i capelli sono un’idea di chi gioca, nata dalla copertina di un libro di avventure del 1985. Il completo a giacca, le maniche ampie e il cappello di piume sono dei primi anni Novanta dell’Ottocento."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto, la veletta, le perle e la fede: il gioco non dice com’è fatta. La sua casa di Londra non è ancora disegnata."
+    ]
+   ]
+  },
+  {
+   "key": "jones",
+   "who": 95,
+   "name": "Mrs Jones",
+   "game": "mrs jones",
+   "cm": 168,
+   "line": "Attenzione: qui c’è la soluzione di un mistero.",
+   "poses": [
+    {
+     "key": "home",
+     "name": "Dopo la confessione",
+     "see": {
+      "scene": "baker-street-room",
+      "tricia": "jones"
+     },
+     "feet": true
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "tricia": "jones"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "country-train",
+      "tricia": "jones"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "È la stessa donna, senza cappello e senza guanti: i capelli sciolti, il trucco colato, la fede in vista. Il viso è quello di Tricia, perché è lei."
+    ],
+    [
+     "Nel gioco",
+     "Se Holmes le parla e ha con sé gli abiti insanguinati, confessa di essere Mrs Jones: il gioco mette questa persona al posto di Tricia. La vera Tricia Fender è la donna uccisa sul divano di casa Jones: si somigliavano molto."
+    ],
+    [
+     "Da dove viene",
+     "La somiglianza è nelle parole del gioco. Il corpo nella biblioteca ha gli stessi capelli biondi, e nessun anello."
+    ],
+    [
+     "Nostro",
+     "I capelli che si sciolgono, le lacrime, il fazzoletto: il gioco racconta la confessione, non come appare."
+    ]
+   ]
+  },
+  {
    "key": "cabbie-31",
    "who": 31,
    "name": "Il cabbie del cab verde",
@@ -769,7 +885,6 @@
   }
  ],
  "undrawn": [
-  "Tricia Fender",
   "il giardiniere",
   "la cuoca",
   "la cameriera",

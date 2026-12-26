@@ -61,8 +61,8 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
-- gli altri personaggi: Daphne, Tricia, il giardiniere, la cuoca, la cameriera, i due poliziotti di Leatherhead,
-  l’agente tedesco;
+- gli altri personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco;
+- la casa di Tricia Fender in Portman Street, dove il gioco la fa vivere;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.
 

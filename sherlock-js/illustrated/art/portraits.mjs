@@ -91,6 +91,12 @@ export const PORTRAITS = [
   { key: 'twelve', who: 12, name: 'L’agente 12, al cancello dei Brown', short: 'Agente 12', game: 'local police man', cm: 172, line: 'È lì da ieri sera, e si vede.',
     poses: [feet('post', 'Al cancello', S.twelve.home, { scene: 'brown-gate', twelve: 'yes' })],
     facts: [['Aspetto', 'Largo quanto il cancello. Baffoni grigi, naso a patata, palpebre pesanti, i pollici nella cintura.'], ['Nel gioco', 'Ferma chi vuole entrare dai Brown. Il lunedì alle tre lascia il cancello, passa dal giardino e dal ponte, e se ne va.'], ['Da dove viene', 'Il mantello chiuso da due teste di leone è al museo della polizia di Manchester; la lanterna alla cintura è in una fotografia del 1891.'], ['Nostro', 'Il viso, e l’idea che nessuno gli abbia dato il cambio dopo la notte: per questo ha ancora il mantello e la lanterna.']] },
+  { key: 'tricia', who: 13, name: 'Tricia Fender', short: 'Tricia', game: 'tricia fender', cm: 168, line: 'Elegante, disinvolta, e con una fede al dito.',
+    poses: [feet('street', 'Fuori casa', S.tricia.street, { scene: STREET, tricia: 'yes' }), feet('home', 'In casa', S.tricia.home, { scene: 'baker-street-room', tricia: 'yes' }), cab('tricia', RIDING.tricia, { tricia: 'yes' }), train('tricia', PASSENGER.tricia, { tricia: 'yes' }, 'country-train')],
+    facts: [['Aspetto', 'Non giovanissima e ancora avvenente: bionda, viso largo, occhi azzurri, labbra rosse. Completo color vino, cappello di piume con la veletta, un lungo filo di perle.'], ['Nel gioco', 'Il martedì mattina riceve Holmes a Londra, in Portman Street, e alle due del pomeriggio se ne va per sempre. Se Holmes glielo chiede lo segue, anche in cab e in treno.'], ['Da dove viene', 'Il viso e i capelli sono un’idea di chi gioca, nata dalla copertina di un libro di avventure del 1985. Il completo a giacca, le maniche ampie e il cappello di piume sono dei primi anni Novanta dell’Ottocento.'], ['Nostro', 'Tutto l’aspetto, la veletta, le perle e la fede: il gioco non dice com’è fatta. La sua casa di Londra non è ancora disegnata.']] },
+  { key: 'jones', who: 95, name: 'Mrs Jones', game: 'mrs jones', cm: 168, line: 'Attenzione: qui c’è la soluzione di un mistero.',
+    poses: [feet('home', 'Dopo la confessione', S.jones.home, { scene: 'baker-street-room', tricia: 'jones' }), cab('jones', RIDING.jones, { tricia: 'jones' }), train('jones', PASSENGER.jones, { tricia: 'jones' }, 'country-train')],
+    facts: [['Aspetto', 'È la stessa donna, senza cappello e senza guanti: i capelli sciolti, il trucco colato, la fede in vista. Il viso è quello di Tricia, perché è lei.'], ['Nel gioco', 'Se Holmes le parla e ha con sé gli abiti insanguinati, confessa di essere Mrs Jones: il gioco mette questa persona al posto di Tricia. La vera Tricia Fender è la donna uccisa sul divano di casa Jones: si somigliavano molto.'], ['Da dove viene', 'La somiglianza è nelle parole del gioco. Il corpo nella biblioteca ha gli stessi capelli biondi, e nessun anello.'], ['Nostro', 'I capelli che si sciolgono, le lacrime, il fazzoletto: il gioco racconta la confessione, non come appare.']] },
   { key: 'cabbie-31', who: 31, name: 'Il cabbie del cab verde', short: 'Cabbie, cab verde', game: 'cabbie', cm: 176, line: 'Guida il cab 30, con il cavallo baio.',
     poses: [{ key: 'box', name: 'A cassetta', feet: true, see: { scene: STREET, cabs: 30 }, draw: () => driver(30, 46) }],
     facts: [['Aspetto', 'Corpulento, cilindro consunto, favoriti rossicci, naso rosso, pastrano bruno a più mantelline.'], ['Nel gioco', 'I due cabbie hanno lo stesso nome. Qui si distinguono.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca. Si vede solo dalla vita in su, dietro il tetto della carrozza.']] },
@@ -99,7 +105,7 @@ export const PORTRAITS = [
     facts: [['Aspetto', 'Magro e anziano, bombetta, baffi grigi spioventi, pastrano grigio-verde, sciarpa gialla.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca.']] },
 ];
 /** Who the game moves about and nobody has drawn yet. */
-export const UNDRAWN = ['Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'l’agente tedesco'];
+export const UNDRAWN = ['il giardiniere', 'la cuoca', 'la cameriera', 'l’agente tedesco'];
 
 
 /** The files of the catalogue, in `images/`: a picture for each pose, and what the page has to know. */

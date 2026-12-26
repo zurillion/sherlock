@@ -4,6 +4,8 @@ import { BLUE, CHINA, IRON, LINEN, OAK, PICTURES, PINE, WALNUT, basket, bed, ben
 import { DRESS, LOOKS, breast, hangings, stand, minus } from './interior.mjs';
 import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 import { build } from './pile.mjs';
+import { Figure } from './figure.mjs';
+import { triciaArm, triciaFallen } from './tricia.mjs';
 
 const hang = (v, side, c, z, w, h, what, o) => v.hang(side, c, (p, t) => frame(p, t(c) - w / 2, z, w, h, PICTURES[what], o)), BEAM = '#5a3a24';
 
@@ -71,7 +73,7 @@ Object.assign(DRESS, {
 });
 const PEW = '#a9adb0';
 // Holmes, Watson, Lestrade, Straker.
-stand(94, [.3, -9.4], [-.7, -8.1], [-1.4, -9.8], [-2.5, -9.5], { who: 7, at: [-1.5, -7], dress: 'shaken' }, { who: 11, at: [1.45, -9.45] }); stand(95, [-5.8, -9.2], [-4.6, -9.5], [-6.4, -8.6], [-5.1, -8.7]); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8]); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9]); stand(100, [4.55, -.42], [3.7, -.78], [4.23, -.86], [3.9, -.3]); stand(101, [2.1, -2.1], [1.1, -1.4], [2.8, -3.3], [.6, -2]);
+stand(94, [.3, -9.4], [-.7, -8.1], [-1.4, -9.8], [-2.5, -9.5], { who: 7, at: [-1.5, -7], dress: 'shaken' }, { who: 11, at: [1.45, -9.45] }, { who: 13, at: [-1.5, -7] }); stand(95, [-5.8, -9.2], [-4.6, -9.5], [-6.4, -8.6], [-5.1, -8.7], { who: 13, at: [-4.38, -8.3] }); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }, { who: 13, at: [3.05, -4.05] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }, { who: 13, at: [-.95, -2.45] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8], { who: 13, at: [5.82, -1.86] }); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9], { who: 13, at: [4.62, -9.02] }); stand(100, [4.55, -.42], [3.7, -.78], [4.23, -.86], [3.9, -.3], { who: 13, at: [3.9, -.3] }); stand(101, [2.1, -2.1], [1.1, -1.4], [2.8, -3.3], [.6, -2], { who: 13, at: [3.06, -.9] });
 
 // ------------------------------------------------------------------ pieces of this house
 /** The bookcase on a hinge: shut, it stands in line with the others; open, it has swung into the library. */
@@ -85,8 +87,9 @@ function stained(q) {
     const blot = (f, x, y, k, seed) => { const r = dice(seed); f.poly(Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, d = k * r.range(.7, 1.25); return [x + Math.cos(a) * d * 1.3, y + Math.sin(a) * d]; }), { fill: '#6d1a1c', stroke: '#3a0d10', sw: .8, op: .9 }); }; blot(s.plane([0, .185, .5]), .52, .14, .1, 4); blot(s.floor(.485), .5, -.1, .13, 9);
     s.group({ 'data-object': 72 }, () => { // Lying on her back, her head on the arm of the sofa, covered to the chin.
       const rows = [[-.84, .05, .05], [-.8, .11, .17], [-.7, .12, .14], [-.4, .13, .13], [-.1, .16, .17], [.12, .15, .16], [.32, .18, .2], [.46, .16, .16], [.53, .08, .1]], sheet = '#e6e2d6', cut = ([x, w, h]) => [[x, -.12 - w - .05, .47], ...arc(-.12, 0, w, h, 180, 0, 8).reverse().reverse().map(([y, z]) => [x, y, .5 + z]), [x, -.12 + w + .05, .47]];
-      const [hx, hy, hk] = [...s.project([.66, -.12, .62]), s.scale([.66, -.12, .62])]; s.poly2(ring(hx, hy + .02 * hk, .15 * hk, .1 * hk, 20), { fill: '#5b3a26', stroke: INK, sw: 1 }).poly2(ring(hx - .01 * hk, hy, .085 * hk, .08 * hk, 18), { fill: '#d9b79c', stroke: INK, sw: 1 }).poly2(ring(hx + .015 * hk, hy - .035 * hk, .1 * hk, .055 * hk, 14), { fill: '#5b3a26', stroke: INK, sw: .8 }); s.loft(rows.map(cut), sheet, { gap: .05, crease: .8 });
-      const arm = [[.2, -.33, .5], [.1, -.44, .42], [.02, -.46, .24], [.05, -.46, .1]]; s.line(arm, { sw: s.scale(arm[1]) * .055 + 2 }).line(arm, { sw: s.scale(arm[1]) * .055, stroke: '#d9b79c' }); });
+      const part = (p, draw, turn = 0) => { const [x, y] = s.project(p), k = s.scale(p) / 100, f = new Figure(s.id('t')); draw(f, q => { const [a, b] = s.project(q); return [(a - x) / k, (y - b) / k]; }); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
+      // They dressed her as Mrs Jones, and her hair is the hair of Mrs Jones. The sheet goes over the shoulder.
+      part([.665, -.12, .595], triciaFallen, 6); part([.1, -.47, .25], (f, at) => triciaArm(f, [[.27, -.28, .56, 5], [.2, -.4, .5, 5], [.13, -.46, .4, 4.4], [.1, -.47, .28, 3.4]].map(([x, y, z, w]) => [...at([x, y, z]), w]))); s.loft(rows.map(cut), sheet, { gap: .05, crease: .8 }); });
   });
 }
 /** The clothes that Tricia Fender wore, thrown on the floor of the hidden room: a red dress with a

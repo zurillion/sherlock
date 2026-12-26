@@ -1,7 +1,7 @@
 # I personaggi: descrizioni
 
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
-polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
+polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Tricia Fender, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
 King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
@@ -23,6 +23,7 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | Se le si chiede che cosa è successo, il testo dice che Daphne crolla e piange | Per cinque minuti di gioco nasconde la bocca nel fazzoletto. Lo stato del gioco non lo ricorda: l’immagine lo legge dal testo |
 | **L’agente stordito dal maggiore diventa un oggetto**: *unconscious police man*, il lunedì dalle due e venti circa alle tre | È steso davanti al cancello dei Jones, con l’elmetto ammaccato accanto. Quando torna una persona ha la testa fasciata: lo stato del gioco non ricorda il colpo, l’immagine lo ricava dall’ora |
 | I due agenti hanno lo stesso nome, *local police man*, e per il gioco **sono i cancelli**: finché restano lì non si passa | Stanno nel varco del cancello, uno diverso dall’altro, con il loro numero sul colletto. Tutti gli altri si fermano davanti al muro, dalla parte della strada |
+| **Tricia Fender confessa di essere Mrs Jones**, se Holmes le parla e ha con sé gli abiti insanguinati (67): il gioco toglie una persona (13) e mette l’altra (95) al suo posto | Lo stesso viso nello stesso punto, ma con i capelli sciolti, in lacrime, senza cappello e senza guanti |
 | Un cab ha posto per tre: Holmes, Watson e uno solo in mezzo | Se con loro salgono in due, se ne vede uno |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |
 | Il gioco non dice che cosa indossano fuori dai travestimenti | In casa la veste da camera (stanze 8 e 9); sul pianerottolo (7) Holmes è già vestito, senza mantella e berretto; all’ingresso (6), dove c’è l’attaccapanni, e fuori, abiti da strada. *Invenzione* |
@@ -226,6 +227,36 @@ porcino di Carl Barks: qui restano solo lo spunto e il carattere, in un corpo um
 - **Dove**: davanti e dentro la casa dei Jones (92, 93, 94, 96, 97), Main Street, Cobden Lane, Small Lane, e nei cab.
 - **Invenzioni**: tutto l’aspetto e tutti gli oggetti. Le pupille strette sono un accenno
   nostro alla fumeria d’oppio, che nel gioco c’è.
+
+## Tricia Fender (13), che poi è Mrs Jones (95)
+
+Sono invenzioni del gioco, ed è il suo mistero più grande: chi si presenta come *Tricia Fender* è Mrs Jones.
+La vera Tricia è la donna uccisa nella biblioteca di casa Jones. L’idea è di chi gioca: bionda, non giovanissima e
+ancora avvenente, con il viso della donna sulla copertina di un libro di avventure del 1985. Da lì vengono anche
+il rosso e bianco dell’abito e il filo di perle; il disegno è nostro e non ne copia la posa né i vestiti.
+
+- **Che cosa dice il gioco**: il martedì dalle otto riceve in casa sua, in Portman Street (45–49), e alle due del pomeriggio
+  se ne va per sempre, a meno che sia a Scotland Yard. Se Holmes le dice di seguirlo lo segue, anche in
+  cab e in treno. Mrs Jones è vedova da circa otto anni; Tricia non si è mai sposata; «si somigliavano molto»,
+  dice chi le conosceva.
+- **Corpo**: 168 cm, busto eretto, vita stretta. Occupa lo spazio con sicurezza.
+- **Viso**: ovale largo, mento tondo, naso corto visto di fronte, occhi azzurri grandi, sopracciglia ad arco, labbra
+  rosse. È voluto diverso da quello di Daphne, che è lungo e sottile.
+- **Capelli**: biondo dorato, un’onda di traverso sulla fronte, raccolti in un nodo da cui scendono due ciocche a punta.
+- **In casa**: camicetta crema con lo jabot e una spilla di granato, gonna color vino, cintura nera, perle agli
+  orecchi e un lungo filo di perle. Una mano sul fianco, l’altra gioca con le perle: **al dito c’è la fede**.
+- **Fuori**: giacca color vino con i risvolti neri e le maniche ampie, cappello nero con due piume, veletta fino al naso,
+  guanti, borsetta, parasole. I guanti coprono la fede: chi la incontra solo per strada non la può vedere.
+- **In cab e in treno**: le mani in grembo, in treno sulla borsetta.
+- **Dopo la confessione** (95): la camicetta di casa, i capelli sciolti sulle spalle, il trucco colato, la mano con la
+  fede sul petto e un fazzoletto nell’altra. Sciolti la sera non li vedremmo mai: alle due è già andata via.
+- **Il corpo (72)**: gli stessi capelli biondi e la stessa corporatura, il viso nascosto, una manica color malva e la mano
+  **senza anello**. È l’indizio che non torna: Mrs Jones la fede la porterebbe.
+- **Dove**: il cab, i due treni, Baker Street, King’s Cross, la stazione, le strade e la polizia di Leatherhead, davanti e dentro
+  la casa dei Jones (92–101): tutti posti in cui arriva solo **se la porta Holmes**. Negli altri resta nel testo. La sua casa
+  di Londra, l’unico luogo in cui va da sé, non è ancora disegnata.
+- **Invenzioni**: tutto l’aspetto, gli abiti, le perle, la fede e l’indizio della mano. In casa di Holmes la vediamo senza
+  cappello e senza giacca, come se li avesse lasciati all’ingresso.
 
 ## L’agente 11 (11)
 
