@@ -25,6 +25,7 @@ disegna. Li usano due pagine, e nessuna cambia le regole:
 
 Tutte e due raccontano la partita al plastico: nella pagina generale con **Grafo | Plastico** sopra
 l’atlante, in quella a schermo intero con il pulsante «Plastico», che lo apre in un’altra finestra.
+La finestra resta collegata anche quando la pagina del gioco viene ricaricata.
 `area/live.mjs` manda a chi ascolta, nello stesso browser, l’ora e il posto di personaggi, oggetti e
 treni; non cambia nessuna regola e niente esce dal browser. Il motore JavaScript senza immagini e
 l’originale Z80 non sono collegati.
@@ -84,7 +85,8 @@ pagina generale; quella a schermo intero ne ha una sua.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
-`art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, misurati in centimetri con gli
+`art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`;
+mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
 strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva.
 

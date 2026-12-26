@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { eye, places } from '../illustrated/area/leatherhead.mjs';
 import { PEOPLE, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
-import { listener, snapshot, speaker } from '../illustrated/area/live.mjs';
+import { gameId, listener, snapshot, speaker } from '../illustrated/area/live.mjs';
 
 const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), HERE = Object.keys(places()).map(Number);
 function game() {
@@ -82,4 +82,11 @@ test('A model hears the game it asks for, and can send Holmes to a place', async
   assert.equal(heard.length, 1); assert.equal(heard[0].shot.room, 8); assert.equal(heard[0].can, true); assert.equal(other.length, 0);
   voice.tell(session.request('state'), world.entities); await wait(); assert.equal(heard.length, 1, 'nothing new, nothing said');
   const late = []; open.push(listener(null, w => late.push(w))); await wait(); assert.equal(late.length >= 1, true); ear.go(53); await wait(); assert.deepEqual(went, [53]);
+});
+
+test('A game keeps its name when its page is loaded again, and a copy of the tab is another game', () => {
+  const kept = new Map(), store = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: k => kept.delete(k) }, first = gameId(store); assert(first.id);
+  const copy = gameId({ ...store, getItem: k => new Map(kept).get(k) ?? null }); assert.notEqual(copy.id, first.id, 'while the page is open nobody else can take its name');
+  first.leave(); assert.equal(gameId(store).id, first.id); assert.notEqual(gameId(store).id, first.id);
+  const none = { getItem() { throw Error('no'); }, setItem() { throw Error('no'); }, removeItem() { throw Error('no'); } }; assert(gameId(none).id); gameId(none).leave();
 });

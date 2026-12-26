@@ -55,11 +55,26 @@ Mani infilate nelle maniche. Nessuna caricatura.
 
 ## Il vecchio (100)
 
-Il precedente è il vecchio libraio curvo di *The Empty House*. Cappotto a quadri
-rattoppato e cappello floscio dello sgabuzzino, barba e basette bianche, occhiali
-tondi. Sta curvo, dieci centimetri più basso, appoggiato a un bastone nodoso; seduto,
-tiene le due mani sul bastone. Il
-naso, che spunta fra gli occhiali e la barba, è quello di Holmes.
+Il precedente è il vecchio libraio curvo di *The Empty House*. Il costume è quello dello
+sgabuzzino: cappotto a quadri rattoppato, cappello floscio, barba bianca.
+
+- **Corpo**: di tre quarti verso destra. La schiena è una curva sola, dalla nuca alle reni: la
+  testa viene avanti, davanti al petto, e il mento sta più in basso della gobba. Le ginocchia
+  cedono un po’. Dieci centimetri più basso di Holmes, che sotto è sempre lui.
+- **Collo**: esce dal bavero e va in avanti; dietro lo coprono i capelli, davanti la barba.
+- **Viso**: il naso è quello di Holmes. Occhiali tondi di metallo, con la stanghetta fino
+  all’orecchio; la lente lontana sta dietro il naso. Sopracciglia folte, borse sotto gli occhi.
+- **Barba e capelli**: finti, bianchi. La basetta scende davanti all’orecchio e diventa barba lungo la
+  mandibola; i baffi la coprono e cadono ai due lati della bocca. I capelli escono da sotto
+  il cappello, dietro l’orecchio, e toccano il bavero.
+- **Cappello**: calato sulla fronte, la tesa larga e molle che scende davanti e dietro.
+- **Cappotto**: un ulster troppo grande, lungo fin sotto il ginocchio. Il bavero gira intorno al collo e
+  continua nei risvolti, che si chiudono sul petto; sotto, un panciotto e un
+  fazzoletto rosso scuro, che stacca la barba dal petto. I quadri seguono
+  la stoffa: girano intorno alla manica e si allargano verso l’orlo. Tre bottoni, una toppa al gomito, due sulle falde.
+- **Braccia**: le maniche partono dalle spalle. Il gomito vicino è piegato e l’avambraccio va avanti.
+- **Mani**: tutte e due sul bastone nodoso, piantato davanti: la vicina copre il pomo, l’altra stringe subito sotto.
+- **Seduto**: la stessa curva della schiena; in poltrona e in treno le due mani restano sul bastone, fra le ginocchia.
 
 ## Watson (3)
 
