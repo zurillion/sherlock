@@ -47,6 +47,8 @@ Blaze*.
 - **Il bastone**: il palmo sta sul pomo e le dita ci scendono sopra, con il braccio un po’ staccato dal
   corpo; in treno le due mani sono una sull’altra. Una volta su cinque lo impugna sotto il pomo, come
   un’arma. Vale anche per Basil. Lo decide la pagina quando si arriva in un luogo: il gioco non lo sa.
+- **In treno**: è girato di lato, e la mantellina con lui: si apre verso chi gli siede di fronte, e il
+  lembo vicino cade dietro il gomito.
 - **Seduto**: schiena appoggiata, pipa in mano. Gambe accavallate: la coscia vicina passa
   sopra il ginocchio lontano, lo stinco scende oltre e il piede resta sospeso. La veste si
   apre sulle gambe e cade ai due lati, davanti al sedile.
