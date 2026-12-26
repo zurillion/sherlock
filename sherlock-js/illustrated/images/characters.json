@@ -1,0 +1,566 @@
+{
+ "characters": [
+  {
+   "key": "holmes",
+   "who": 0,
+   "name": "Sherlock Holmes",
+   "short": "Holmes",
+   "game": "you",
+   "cm": 185,
+   "line": "È chi gioca.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In strada",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street"
+     },
+     "feet": true
+    },
+    {
+     "key": "home",
+     "name": "In camera",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street-room"
+     },
+     "feet": true
+    },
+    {
+     "key": "indoors",
+     "name": "Sul pianerottolo",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street-landing"
+     },
+     "feet": true
+    },
+    {
+     "key": "chair",
+     "name": "In poltrona",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street-room",
+      "at": 23
+     }
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "underground-train",
+      "holmes": 0
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Alto e magrissimo, naso da falco, mento squadrato, capelli neri stempiati."
+    ],
+    [
+     "Da dove viene",
+     "Da Conan Doyle. La sciarpa cremisi è il colore della mantella nella pubblicità del gioco."
+    ],
+    [
+     "Nostro",
+     "I colori, e gli abiti che cambiano da una stanza all’altra: il gioco non dice che cosa indossa."
+    ]
+   ]
+  },
+  {
+   "key": "china-man",
+   "who": 1,
+   "name": "Il cinese",
+   "game": "china man",
+   "cm": 185,
+   "line": "È Holmes, travestito.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "holmes": 1,
+      "scene": "baker-street-closet"
+     },
+     "feet": true
+    },
+    {
+     "key": "chair",
+     "name": "In poltrona",
+     "see": {
+      "holmes": 1,
+      "scene": "baker-street-room",
+      "at": 23
+     }
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 1
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "underground-train",
+      "holmes": 1
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Il viso, il naso e la pelle restano quelli di Holmes: cambia solo il costume, con una treccia finta e due baffi incollati."
+    ],
+    [
+     "Nel gioco",
+     "L’abito è appeso nello sgabuzzino di Baker Street. Quando Holmes lo indossa, sparisce dalla parete."
+    ],
+    [
+     "Nostro",
+     "L’abito, senza una fonte precisa. È un travestimento e si deve capire: nessuna caricatura."
+    ]
+   ]
+  },
+  {
+   "key": "old-man",
+   "who": 100,
+   "name": "Il vecchio",
+   "game": "old man",
+   "cm": 175,
+   "line": "È ancora Holmes, piegato sul bastone.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "holmes": 100,
+      "scene": "baker-street-closet"
+     },
+     "feet": true
+    },
+    {
+     "key": "chair",
+     "name": "In poltrona",
+     "see": {
+      "holmes": 100,
+      "scene": "baker-street-room",
+      "at": 23
+     }
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 100
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "underground-train",
+      "holmes": 100
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Schiena curva, barba e capelli finti, occhiali tondi, un cappotto a quadri rattoppato troppo grande."
+    ],
+    [
+     "Nel gioco",
+     "È il secondo costume dello sgabuzzino."
+    ],
+    [
+     "Da dove viene",
+     "Dal vecchio libraio curvo di «The Empty House»."
+    ]
+   ]
+  },
+  {
+   "key": "watson",
+   "who": 3,
+   "name": "Il dottor Watson",
+   "short": "Watson",
+   "game": "watson",
+   "cm": 174,
+   "line": "Segue Holmes ovunque, tranne quando è travestito.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In strada",
+     "see": {
+      "scene": "baker-street",
+      "watson": "standing",
+      "paper": "no"
+     },
+     "feet": true
+    },
+    {
+     "key": "home",
+     "name": "In casa, con il giornale",
+     "see": {
+      "scene": "baker-street-room",
+      "watson": "standing"
+     },
+     "feet": true
+    },
+    {
+     "key": "chair",
+     "name": "In poltrona",
+     "see": {
+      "scene": "baker-street-room",
+      "watson": 24
+     }
+    },
+    {
+     "key": "lap",
+     "name": "Sulle ginocchia di Holmes",
+     "see": {
+      "scene": "baker-street-room",
+      "holmes": 0,
+      "at": 23,
+      "watson": 23
+     }
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "watson": "standing",
+      "paper": "no"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "underground-train",
+      "watson": "standing"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Robusto, viso pieno, baffi folti. Tweed castano e panciotto senape; fuori, cappotto blu e bombetta."
+    ],
+    [
+     "Nel gioco",
+     "Tiene in mano il «Daily Chronicle» finché non lo cede. Una poltrona accetta due persone: se Holmes è già seduto, Watson gli si siede in braccio."
+    ],
+    [
+     "Da dove viene",
+     "Da Conan Doyle, per corporatura, mascella e baffi. Gli abiti sono nostri."
+    ]
+   ]
+  },
+  {
+   "key": "lestrade",
+   "who": 2,
+   "name": "L’ispettore Lestrade",
+   "short": "Lestrade",
+   "game": "inspector lestrade",
+   "cm": 165,
+   "line": "Scotland Yard, in gita di lavoro a Leatherhead.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "scene": "kings-cross-road",
+      "lestrade": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "lestrade": "yes"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "country-train",
+      "lestrade": "yes"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Piccolo, asciutto, giallognolo, naso appuntito. Spolverino chiaro e gambali di cuoio."
+    ],
+    [
+     "Nel gioco",
+     "Il lunedì mattina va a King’s Cross e prende il treno delle 9.25."
+    ],
+    [
+     "Da dove viene",
+     "Da Conan Doyle, che lo paragona a un topo e a un furetto; la bombetta è di Paget."
+    ],
+    [
+     "Nostro",
+     "Il taccuino e i colori."
+    ]
+   ]
+  },
+  {
+   "key": "straker",
+   "who": 4,
+   "name": "Straker, capo della polizia",
+   "short": "Straker",
+   "game": "chief constable straker",
+   "cm": 172,
+   "line": "Aspetta Lestrade alla stazione di Leatherhead.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "scene": "leatherhead-station",
+      "straker": "yes"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Massiccio, rosso di vento, favoriti bianchi; sta dritto come su un ponte di comando."
+    ],
+    [
+     "Nel gioco",
+     "Parla spiccio e racconta i fatti in ordine. Alle domande che non lo riguardano non risponde."
+    ],
+    [
+     "Da dove viene",
+     "È un’invenzione del gioco. L’uniforme è quella degli ufficiali in una fotografia di Hull del 1890."
+    ],
+    [
+     "Nostro",
+     "Il viso, i guanti bianchi, la catenella del fischietto."
+    ]
+   ]
+  },
+  {
+   "key": "basil",
+   "who": 6,
+   "name": "Basil Phipps",
+   "game": "basil phipps",
+   "cm": 168,
+   "line": "Un dandy dai nervi tesi.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "Fuori casa",
+     "see": {
+      "scene": "leatherhead-main-street",
+      "basil": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "home",
+     "name": "In casa",
+     "see": {
+      "scene": "brown-sitting-room",
+      "basil": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "asleep",
+     "name": "Addormentato",
+     "see": {
+      "scene": "basil-bedroom",
+      "basil": "asleep"
+     }
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "basil": "yes"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "country-train",
+      "basil": "yes"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Magro, minuto e atletico. Capelli neri lucidi, occhi pesanti, un sopracciglio sempre alzato; giacca di velluto in casa, collo di pelliccia e cilindro fuori."
+    ],
+    [
+     "Nel gioco",
+     "Quando dorme non è più una persona: il gioco lo tratta come un oggetto, «sleeping basil phipps», e non risponde. Succede il lunedì notte, fino alle sette."
+    ],
+    [
+     "Da dove viene",
+     "Il carattere è un’idea di chi gioca; il taglio del viso guarda ai ritratti maschili di Tamara de Lempicka, di trent’anni dopo."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto: gardenia, sigaretta, bastone d’argento, pigiama di seta."
+    ]
+   ]
+  },
+  {
+   "key": "major",
+   "who": 7,
+   "name": "Il maggiore Ffoulkes",
+   "short": "Ffoulkes",
+   "game": "major percival ffoulkes",
+   "cm": 178,
+   "line": "Rumoroso, colorito, e con un bastone pesante.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "scene": "jones-gate",
+      "major": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "shaken",
+     "name": "Nella biblioteca di Mrs Jones",
+     "see": {
+      "scene": "jones-library",
+      "major": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "major": "yes"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Grosso di collo e di pancia, naso all’insù, orecchie piccole, baffi incerati, un dente d’oro. Quadri vistosi e cravatta a farfalla verde."
+    ],
+    [
+     "Nel gioco",
+     "Compare a Leatherhead il lunedì, verso l’una e mezza. Nella biblioteca di Mrs Jones ciò che vede lo sconvolge: si toglie il cappello."
+    ],
+    [
+     "Da dove viene",
+     "Il viso prende lo spunto dai caratteristi di Carl Barks, portato in proporzioni umane. Il bastone appesantito col piombo è in «Silver Blaze»."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto. Nel gioco non prende mai un treno: la posa non c’è."
+    ]
+   ]
+  },
+  {
+   "key": "cabbie-31",
+   "who": 31,
+   "name": "Il cabbie del cab verde",
+   "short": "Cabbie, cab verde",
+   "game": "cabbie",
+   "cm": 176,
+   "line": "Guida il cab 30, con il cavallo baio.",
+   "poses": [
+    {
+     "key": "box",
+     "name": "A cassetta",
+     "feet": true,
+     "see": {
+      "scene": "baker-street",
+      "cabs": 30
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Corpulento, cilindro consunto, favoriti rossicci, naso rosso, pastrano bruno a più mantelline."
+    ],
+    [
+     "Nel gioco",
+     "I due cabbie hanno lo stesso nome. Qui si distinguono."
+    ],
+    [
+     "Nostro",
+     "Tutto, secondo l’uso dell’epoca. Si vede solo dalla vita in su, dietro il tetto della carrozza."
+    ]
+   ]
+  },
+  {
+   "key": "cabbie-34",
+   "who": 34,
+   "name": "Il cabbie del cab rosso",
+   "short": "Cabbie, cab rosso",
+   "game": "cabbie",
+   "cm": 178,
+   "line": "Guida il cab 33, con il cavallo grigio.",
+   "poses": [
+    {
+     "key": "box",
+     "name": "A cassetta",
+     "feet": true,
+     "see": {
+      "scene": "baker-street",
+      "cabs": 33
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Magro e anziano, bombetta, baffi grigi spioventi, pastrano grigio-verde, sciarpa gialla."
+    ],
+    [
+     "Nostro",
+     "Tutto, secondo l’uso dell’epoca."
+    ]
+   ]
+  }
+ ],
+ "undrawn": [
+  "Daphne Strachan",
+  "Tricia Fender",
+  "il giardiniere",
+  "la cuoca",
+  "la cameriera",
+  "i due poliziotti di Leatherhead",
+  "l’agente tedesco"
+ ]
+}

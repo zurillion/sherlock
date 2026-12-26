@@ -160,6 +160,27 @@ test('Straker waits at Leatherhead station, and the train from London stands at 
   for (const [room, key] of [[50, 'leatherhead-main-street'], [104, 'leatherhead-police-station']]) { session.game.teleport(room); assert.equal(stage().key, key); }
 });
 
+test('Basil is where the game takes him, and at night he sleeps in his own bed: the rules make a thing of him', () => {
+  const { session, stage } = game(), basil = (at = 'standing', pose = 'alone') => ({ who: 6, at, pose }), entities = session.game.world.entities;
+  session.game.teleport(67); assert.equal(stage().key, 'brown-sitting-room'); assert.deepEqual(stage().cast, [holmes('standing'), basil()]);
+  // His own program turns him into "sleeping basil phipps", and back: seen with a light, or when the day begins.
+  const view = (change, state = {}) => stageOf({ ...session.request('state'), room: 61, dark: false, ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes), here = { rooms: [61], parent: null };
+  assert.deepEqual(view({ 0: here, 6: here }).cast, [holmes('standing'), basil()]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }).cast, [holmes('standing'), basil(76, 'asleep')]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }, { dark: true }).cast, [holmes('standing')]);
+});
+
+test('In a cab there is one place between Holmes and Watson, and the Major never needs a train', () => {
+  const { session } = game(), entities = session.game.world.entities, view = (room, change) => stageOf({ ...session.request('state'), room }, entities.map(e => ({ ...e, ...change[e.id] })), scenes).cast, inside = (parent, room) => ({ parent, rooms: [room] }), alone = (who, at) => ({ who, at, pose: 'alone' });
+  for (const who of [2, 6, 7]) assert.deepEqual(view(1, { 0: inside(30, 1), 3: inside(30, 1), [who]: inside(30, 1) }), [holmes('cab'), watson('cab'), alone(who, 'cab')]);
+  assert.deepEqual(view(1, { 0: inside(30, 1), 6: inside(30, 1), 7: inside(30, 1) }), [holmes('cab'), alone(6, 'cab')]); assert.deepEqual(view(3, { 0: inside(42, 3), 6: inside(42, 3) }), [holmes('train'), alone(6, 'train')]);
+  assert.deepEqual(view(3, { 0: inside(42, 3), 7: inside(42, 3) }), [holmes('train')], 'he stays in the text');
+});
+
+test('On Monday afternoon the Major comes to Mrs Jones’ library, and Straker is there', () => {
+  const { session, stage, play } = game(); session.game.teleport(94); let seen = null;
+  for (let i = 0; i < 420 && !seen; i++) { const { cast, hour, minute, key } = play('WAIT'); if (cast.some(c => c.who === 7)) seen = { key, hour, minute, cast }; }
+  assert(seen, 'he never came'); assert.equal(seen.key, 'jones-library'); assert.deepEqual(seen.cast.find(c => c.who === 7), { who: 7, at: 'standing', pose: 'alone' });
+});
+
 test('The debug switch shows the night picture by day, and the game does not notice', async () => {
   const { createPicture } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], asked = [];
   const element = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: () => [] });

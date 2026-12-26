@@ -25,7 +25,7 @@ export function face(f, { brow = 0, gaze = 0 } = {}) {
   f.line([[3.1, 4.6], [5, 5], [6.7, 4.7]], { sw: .55 }).line([[4.2, 3.6], [5.2, 3.4], [6, 3.6]], { sw: .3, stroke: LIP }).line([[3.7, 2], [4.6, 2.2], [5.3, 1.9]], { sw: .28, op: .7 });
   ear(f, SKIN); return skin;
 }
-function ear(f, skin, x = -4.4, y = 11.6) {
+export function ear(f, skin, x = -4.4, y = 11.6) {
   f.shape([[x - .9, y + 2.4], [x + .7, y + 2.6], [x + 1.2, y + .6], [x + .6, y - 1.6], [x - .3, y - 2.8], [x - 1.1, y - 1.4]], skin, { sw: .45 });
   f.line([[x - .3, y + 1.7], [x + .5, y + 1.2], [x + .2, y - .4], [x - .2, y - 1.2]], { sw: .3 });
 }
@@ -109,7 +109,7 @@ export function stoutHead(f) {
   topHat(f, '#2a262b');
 }
 /** A bowler, made like the top hat: the crown goes down into the brim, that passes in front of it. */
-function bowler(f, cloth, { y = 0, size = 1, shine = true } = {}) {
+export function bowler(f, cloth, { y = 0, size = 1, shine = true } = {}) {
   f.put({ y, size }, () => {
     const bowl = f.shape([[-9.2, 16, 1], [-9.3, 19], [-9, 23.4], [-5.6, 28], [.4, 29.4], [6.2, 27.8], [8.9, 23.4], [9.1, 19.4], [9, 16, 1], [0, 15.4, 1]], cloth); f.shade(bowl, [[-12, 31], [-5, 30], [-4.6, 22], [-4.4, 14], [-12, 14]], { tone: .4, op: 0 });
     if (shine) f.line([[2, 27.4], [5.4, 25.4], [7, 22.6]], { sw: .7, stroke: '#8a8a96' });
@@ -118,7 +118,7 @@ function bowler(f, cloth, { y = 0, size = 1, shine = true } = {}) {
   });
 }
 /** A top hat: the crown goes down into the brim, that turns up at the sides and passes in front of it. */
-function topHat(f, cloth) {
+export function topHat(f, cloth) {
   f.put({ y: 1.6 }, () => {
     const hat = f.shape([[-8.8, 17.4, 1], [-8.8, 21], [-9, 27], [-9.8, 35.6, 1], [0, 37], [9.6, 35.6, 1], [8.8, 27.4], [8.6, 21], [8.6, 17.4, 1], [0, 16, 1]], cloth); f.shade(hat, [[-12, 38], [-4.6, 38], [-4.2, 28], [-4, 14], [-12, 14]], { tone: .4, op: 0 });
     f.line([[3, 34], [2.8, 28], [2.8, 23.6]], { sw: .8, stroke: '#7c8597' }); const band = f.shape([[-8.8, 21.4, 1], [-4, 20.5], [1, 20.3], [8.6, 21.4, 1], [8.6, 17, 1], [-8.8, 17, 1]], '#0f0d12', { sw: 0 }); f.line([[-8.8, 21.4], [-4, 20.5], [1, 20.3], [8.6, 21.4]], { sw: .4, stroke: '#4a4652' });

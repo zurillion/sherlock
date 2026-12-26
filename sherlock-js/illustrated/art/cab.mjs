@@ -16,7 +16,7 @@ export function cab(light) {
   s.raw(`<rect width="1600" height="720" fill="#1a1012"/>`);
   for (const m of [-1, 1]) side(s, m, night, r);
   back(s); roof(s, night);
-  riders(s, { holmes: [-.31, .88, 1.52], watson: [.32, .86, 1.5], lestrade: [.01, .97, 1.44] });
+  riders(s, { holmes: [-.31, .88, 1.52], watson: [.32, .86, 1.5], lestrade: [.01, .97, 1.44], basil: [.01, .97, 1.44], major: [.01, .97, 1.42] });
   doors(s);
 
   // Light.

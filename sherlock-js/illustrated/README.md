@@ -8,6 +8,8 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 - **Giocare a schermo intero**: `/illustrated/`.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
   pagina sola, di giorno o di notte (`?scene=all&light=night`).
+- **Guardare i personaggi**: `/illustrated/characters.html`. Tutti in fila, con le altezze a confronto, e poi
+  uno per uno con ogni posa; da ogni posa si passa al luogo in cui si vede (`?who=basil`).
 - **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
   le locazioni al loro posto. Serve a preparare le immagini, e segue la partita aperta con i personaggi
   e gli oggetti dove sono in quel momento: vedi [la zona intera](locations/leatherhead-area.md).
@@ -46,9 +48,10 @@ l’originale Z80 non sono collegati.
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 
-- **Personaggi**: Holmes, con l’identità del momento, Watson, Lestrade e Straker: in piedi,
-  seduti in un cab o in un treno; Holmes e Watson anche in una poltrona, uno in braccio
-  all’altro se la dividono. Al buio si vedono solo
+- **Personaggi**: Holmes, con l’identità del momento, Watson, Lestrade, Straker, Basil Phipps e il
+  maggiore Ffoulkes: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
+  uno in braccio all’altro se la dividono; Basil anche nel suo letto, quando il gioco lo trasforma in
+  *sleeping basil phipps*. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
 - **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
@@ -97,13 +100,15 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
    `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case. Per i
    luoghi all’aperto `art/country.mjs` legge dal plastico terreno, case, piante e arredi.
 3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
-4. **Controllo**: `npm start`, poi `/illustrated/gallery.html`.
+4. **Controllo**: `npm start`, poi `/illustrated/gallery.html` e, per le figure, `/illustrated/characters.html`.
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
-`art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`;
+`art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`, Basil e il maggiore in
+`art/suspects.mjs`;
 mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
 strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
-scena sceglie, con la grandezza che dà la prospettiva.
+scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il
+catalogo, una per posa: `node illustrated/build.mjs characters` le scrive in `images/characters/`.
 
 Gli SVG non si modificano a mano: si rigenerano.
 
@@ -126,7 +131,7 @@ a tratto nero sopra colori piatti e pieni.
 
 - **Nessun personaggio nello sfondo.** I personaggi sono livelli separati, nascosti
   finché il gioco non dice che sono lì: `data-who` (l’entità), `data-at`
-  (`standing`, la poltrona o `cab`), `data-pose` (`alone`, `under`, `lap`), `data-paper`.
+  (`standing`, la poltrona, il letto, `cab` o `train`), `data-pose` (`alone`, `under`, `lap`, `asleep`), `data-paper`.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).

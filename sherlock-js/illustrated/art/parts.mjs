@@ -78,3 +78,23 @@ export function collar(f, x, y, tie) {
   });
 }
 export const checks = (f, s, { gap = 5, sw = .3, op = .7, edge } = {}) => f.inside(s, () => { f.hatch(s, { angle: 90, gap, sw, op }); f.hatch(s, { angle: 0, gap, sw, op }); }, { sw: edge });
+
+// ---------------------------------------------------------------- somebody on a bench, from the side
+/** A shoe from its side, toe to the right; origin at the ankle. */
+export function sideShoe(f, x, y, fill) {
+  f.put({ x, y }, () => { f.shape([[-5.4, 4, 1], [5.2, 4, 1], [6.4, .4], [11, -3], [17.6, -5], [20, -8], [19, -10.4, 1], [-5.6, -10.4, 1], [-6.6, -4]], fill); f.line([[-5.8, -8.6], [6, -8.8], [19.4, -8.8]], { sw: .45, stroke: '#8b8f9c' }).lines([[[2.6, -.4], [6, -1.4]], [[4.6, -2.6], [8, -3]]], { sw: .45, stroke: '#8b8f9c' }); });
+}
+/** Legs of somebody on a bench that faces to the right: both thighs go that way, the far one first. */
+export function sideLegs(f, cloth, shoeFill, { gaiter } = {}) {
+  sideShoe(f, 33, 9, shoeFill); f.shade(f.shape([[-2, 63], [18, 65], [32, 62], [39.6, 54], [40, 40], [38.4, 10, 1], [26.4, 10, 1], [25, 38], [20, 46], [-2, 46]], cloth), [[20, 48], [31, 50], [33, 38], [32, 6], [20, 6]], { op: .35 });
+  sideShoe(f, 21.4, 2, shoeFill); const s = f.shape([[-14, 60], [8, 61], [23, 57], [30.6, 48], [30.6, 34], [28.4, 3, 1], [15.4, 3, 1], [14.6, 32], [10, 42.6], [-14, 42.6]], cloth);
+  f.shade(s, [[-16, 46], [10, 47], [20, 43], [21, 30], [20, 0], [10, 0], [10, 36], [-16, 36]], { op: .4 }); f.lines([[[14, 42], [20, 47], [28, 48]], [[17, 38], [22, 41]]], { sw: .4, op: .8 });
+  if (gaiter) f.inside(s, () => { f.shape([[12, 27, 1], [32, 29, 1], [31, 0, 1], [12, 0, 1]], gaiter, { sw: .6 }); f.line([[24.6, 28], [24.8, 14], [23.8, 2]], { sw: .5 }); for (const y of [24, 18, 12, 6]) f.dot(26.6, y, .6, GOLD, .25); });
+}
+/** The skirt of a coat over the near thigh, falling from the knee. */
+export function sideSkirt(f, fill, { low = 20, back = -24, pattern } = {}) {
+  const s = f.shape([[-20, 74], [4, 72], [18, 64], [28, 59], [33.4, 49], [33.6, 36], [32, low + 2, 1], [20, low - 1], [12, low + 3, 1], [11, 34], [2, 40], [-10, 39], [back, 41, 1], [back, 58]], fill); if (pattern) pattern(s);
+  f.shade(s, [[-28, 52], [2, 50], [18, 48], [22, 38], [21, low - 4], [8, low - 4], [6, 36], [-28, 36]], { op: .4 }); f.lines([[[12, 58], [22, 54], [27, 44]], [[2, 62], [12, 56], [18, 47]], [[27, 40], [26.6, low + 6]]], { sw: .45, op: .8 }); return s;
+}
+/** Draws only what is above a height. */
+export const waist = (f, y, draw) => { const s = f.shape([[-60, y, 1], [60, y, 1], [60, 190, 1], [-60, 190, 1]], 'none', { sw: 0 }); f.inside(s, draw, { sw: 0 }); };

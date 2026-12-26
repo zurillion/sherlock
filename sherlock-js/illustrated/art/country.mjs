@@ -5,7 +5,7 @@ import { AROUND, HEDGE, HOUSES, WALLS, WATER, eye, ground, place } from '../area
 import { BRIDGE, PLANKS, deck, opening } from '../area/bridge.mjs';
 import { THINGS, flowers, plants } from '../area/garden.mjs';
 import { THINGS as PROPS, slots } from '../area/cast.mjs';
-import { person } from './cast.mjs';
+import { person, spotOf } from './cast.mjs';
 import { brick, facade, paint, townHouse } from './facades.mjs';
 import { MAKE } from './garden-things.mjs';
 import { SUN, land, lightInSky, veilOf } from './ground.mjs';
@@ -113,7 +113,7 @@ class Country {
   /** The place on the ground at some width of the picture, so far away. */
   spot(px, d) { const { s } = this, { at: [x, y], f, cx } = s.camera, u = (px - cx) / f * d; return [x + u * s.cos + d * s.sin, y - u * s.sin + d * s.cos]; }
   people(id, own = {}) {
-    const S = slots(id), flip = p => this.s.project([...p, 0])[0] > 800, at = i => S[i].at, spots = { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries(Object.entries(own).map(([who, q]) => [who, this.spot(...q)])) }; for (const [who, key] of [[0, 'holmes'], [1, 'holmes'], [100, 'holmes'], [3, 'watson'], [2, 'lestrade'], [4, 'straker']]) { const [x, y, f] = spots[key], z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? flip([x, y])], z), `person ${who}`); } return this;
+    const S = slots(id), flip = p => this.s.project([...p, 0])[0] > 800, at = i => S[i].at, guests = Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), spots = { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...guests, ...Object.fromEntries(Object.entries(own).map(([who, q]) => [who, this.spot(...q)])) }, spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? flip([x, y])], z), `person ${who}`); } return this;
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */
   body() {
@@ -177,8 +177,10 @@ const OVER = {
 
 /** The gates of the game that one sees, and how people stand, where the free places do not do. */
 const GATES = { 51: [19], 52: [73, 75], 60: [73, 74], 63: [45], 81: [75], 93: [19] };
+/** Who else passes here, by the programs of the game: Basil between his house, the station and the old mill, the Major between the Joneses' and the lane. */
+const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 92: ['basil', 'major'], 93: ['major'] };
 /** Where people stand better for the eye than in the places the model gives them: how far across the picture, and how far away. */
-const STAND = { 62: { watson: [690, 7.5] }, 88: { holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3] }, 92: { watson: [700, 6], straker: [500, 5.5] } };
+const STAND = { 51: { basil: [490, 8], major: [985, 6.2] }, 62: { watson: [690, 7.5] }, 88: { holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3] }, 92: { watson: [700, 6], straker: [500, 5.5], basil: [255, 6.2], major: [1430, 3.4] }, 93: { major: [640, 6.6] } };
 export function outdoors(id, title) {
   return light => { const night = light === 'night', s = new Scene({ camera: eye(id), seed: id, cull: true }), C = new Country(s, { night, gates: GATES[id] }); C.all(); if (id === 88) C.body(); C.people(id, STAND[id]).paint().light(); return s.svg(title); };
 }

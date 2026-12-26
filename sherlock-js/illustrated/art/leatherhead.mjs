@@ -140,7 +140,7 @@ export function station(light) {
   { const f = s.floor(STEP + .002), l = []; for (let x = X0; x < X1; x += .9) l.push([[x, EDGE - .5], [x, 0]]); for (const y of [-3, -2, -1]) l.push([[X0, y], [X1, y]]); f.lines(l, { sw: .8, op: .5 }); }
   bench(s, -5.9); roof(s, night, lamps); wing(s, night, r); s.box([X1, -4.9, 0], [7, 3.4, .14], '#b9a06c', { hatch: false }); lamp(s, [-9.1, -7.5], night, 0, '#e9dfb8', lamps);
   churn(s, [1.7, -4.8 - .7, 0]); churn(s, [2.15, -5.3 - .6, 0]); churn(s, [2.5, -5.5 + .1, 0]); trunk(s, [-6.9, -6.3, 0], [1.15, .65, .5], '#6a3f28'); trunk(s, [-6.75, -6.25, .5], [.75, .5, .32], '#4c5a48');
-  standing(s, 'street', { holmes: [-1.1, -7.6], watson: [-2.75, -7.15], lestrade: [1.05, -7.05], straker: [2.05, -7.75, true] });
+  standing(s, 'street', { holmes: [-1.1, -7.6], watson: [-2.75, -7.15], lestrade: [1.05, -7.05], straker: [2.05, -7.75, true], basil: [3.25, -7.2, true] });
   if (night) {
     s.light('#4d5fa8', () => { for (const l of lamps) { s.pool(l.at, l.k * 4.6, l.k * 4, '#ffd28a', Math.min(1, .6 + l.k / 160)); s.pool(l.foot, l.k * 3.4, l.k * 1, '#ffcf8a', .75); } s.pool([700, 560], 620, 170, '#ffcf80', .75); s.pool([1330, 380], 230, 200, '#ffcf80', .8); s.pool([190, 330], 130, 110, '#ffcf80', .6); }); for (const l of lamps) halo(s, l);
   } else s.light('#b9b0b2', () => { s.pool([640, 240], 1000, 460, '#fff2cc', 1); s.pool([900, 640], 1000, 240, '#f4e0b0', .85); s.pool([1340, 260], 360, 340, '#ffedc0', .7); });

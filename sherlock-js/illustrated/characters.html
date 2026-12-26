@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sherlock illustrato: i personaggi</title>
+<style>
+  :root { --cream: #efe3c0; --ink: #17100d; --paper: #2a1a14; --k: clamp(1.15px, .108vw, 1.38px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 20px 16px 32px; background: var(--paper); color: var(--cream); font: 17px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 400; margin: 0 0 12px; }
+  h2 { font-size: 28px; font-weight: 400; line-height: 1.2; margin: 24px 0 2px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  nav button { font: inherit; font-size: 16px; color: var(--cream); background: none; border: 1px solid #8d7355; padding: 6px 14px; min-height: 40px; cursor: pointer; }
+  nav button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  button:focus-visible, a:focus-visible { outline: 3px solid #e0a83a; outline-offset: 2px; }
+  p { margin: 8px 0 0; max-width: 70ch; color: #cdb98f; }
+  a { color: #e6b95a; }
+  /* Everybody in a row, against a wall with the heights marked on it. */
+  #row { padding: clamp(8px, 1.4vw, 18px); background: var(--cream); color: var(--ink); }
+  #wall { position: relative; border: 3px solid var(--ink); overflow-x: auto; }
+  #line { position: relative; display: flex; justify-content: space-between; align-items: flex-start; width: max-content; min-width: 100%; padding: 10px 14px 0 56px; }
+  #line i { position: absolute; left: 0; right: 0; border-top: 1px solid #17100d40; font: italic 13px/1 Georgia, serif; color: #17100db0; padding: 3px 0 0 8px; pointer-events: none; }
+  #line button { position: relative; width: calc(76 * var(--k)); padding: 0 0 8px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; line-height: 1.25; cursor: pointer; text-align: center; }
+  #line img { display: block; width: calc(120 * var(--k)); height: calc(214 * var(--k)); margin: 0 calc(-22 * var(--k)) 6px; }
+  #line .wide { width: calc(100 * var(--k)); } #line .wide img { margin: 0 calc(-10 * var(--k)) 6px; }
+  #line button:hover b, #line button:focus-visible b { text-decoration: underline; }
+  #line b { display: block; font-weight: 400; } #line span { color: #17100dc0; font-size: 13px; }
+  #poses { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 0; }
+  #poses figure { display: grid; grid-template-columns: min-content; align-content: start; max-width: 100%; margin: 0; padding: 12px; background: var(--cream); color: var(--ink); }
+  #poses img { display: block; box-sizing: content-box; height: clamp(300px, 31vw, 380px); width: auto; max-width: calc(100vw - 62px); object-fit: contain; border: 3px solid var(--ink); }
+  figcaption { padding: 8px 2px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; } figcaption a { color: #8c2434; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 68ch); gap: 8px 20px; margin: 18px 0 0; } dt { color: #e6b95a; } dd { margin: 0; }
+  @media (max-width: 620px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sherlock illustrato: i personaggi</h1>
+  <nav id="names" aria-label="Personaggio"></nav>
+  <section id="all" aria-label="Tutti insieme">
+    <div id="row"><div id="wall" tabindex="0" role="group" aria-label="I personaggi in fila, con le altezze"><div id="line"></div></div></div>
+    <p>L’altezza è senza cappello. Scegli un personaggio per vedere tutte le sue pose.</p>
+    <p id="undrawn"></p>
+  </section>
+  <section id="one" aria-live="polite" hidden></section>
+  <p id="status" role="status"></p>
+  <p><a href="./">Gioca la versione illustrata</a> · <a href="./gallery.html">La galleria delle locazioni</a></p>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id), make = (tag, text, more = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, more);
+const picture = (who, pose) => `./images/characters/${who.key}-${pose.key}.svg`, metres = cm => `${(cm / 100).toFixed(2).replace('.', ',')} m`;
+const ALL = { key: 'all', name: 'Tutti insieme' };
+try {
+  const answer = await fetch('./images/characters.json'); if (!answer.ok) throw Error(answer.status); const { characters, undrawn } = await answer.json(), list = [ALL, ...characters];
+  const asked = () => list.find(c => c.key === new URLSearchParams(location.search).get('who')) ?? ALL;
+  const link = see => './gallery.html?' + new URLSearchParams({ light: 'morning', ...see }) + '#picture';
+  function show(who) {
+    [...$('names').children].forEach((b, i) => b.setAttribute('aria-pressed', list[i] === who)); $('all').hidden = who !== ALL; $('one').hidden = who === ALL; if (who === ALL) return;
+    const poses = make('div', undefined, { id: 'poses' }), facts = make('dl'); poses.append(...who.poses.map(pose => {
+      const figure = make('figure'), words = make('figcaption', pose.name);
+      words.append(make('a', 'Vedi il luogo', { href: link(pose.see), ariaLabel: `Vedi il luogo: ${who.name}, ${pose.name.toLowerCase()}` })); figure.append(make('img', undefined, { src: picture(who, pose), alt: `${who.name}: ${pose.name.toLowerCase()}` }), words); return figure; }));
+    facts.append(...[['Altezza', metres(who.cm)], ['Nel testo del gioco', who.game], ...who.facts].flatMap(([a, b]) => [make('dt', a), make('dd', b)]));
+    $('one').replaceChildren(make('h2', who.name), make('p', who.line), poses, facts);
+  }
+  const go = who => { history.pushState(null, '', who === ALL ? './characters.html' : `?who=${who.key}`); show(who); scrollTo(0, 0); };
+  $('names').append(...list.map(who => make('button', who.short ?? who.name, { type: 'button', onclick: () => go(who) })));
+  $('line').append(...[200, 190, 180, 170, 160, 150].map(cm => { const i = make('i', cm % 20 ? '' : metres(cm)); i.style.top = `calc(10px + ${206 - cm} * var(--k))`; return i; }), ...characters.map(who => {
+    const b = make('button', undefined, { type: 'button', className: who.game === 'cabbie' ? 'wide' : '', onclick: () => go(who) }); b.append(make('img', undefined, { src: picture(who, who.poses[0]), alt: '' }), make('b', who.short ?? who.name), make('span', metres(who.cm))); return b; }));
+  $('undrawn').textContent = `Ancora da disegnare: ${undrawn.join(', ')}.`;
+  addEventListener('popstate', () => show(asked())); show(asked());
+} catch { $('status').textContent = 'Il catalogo non si è caricato. Ricarica la pagina per riprovare.'; }
+</script>
+</body>
+</html>

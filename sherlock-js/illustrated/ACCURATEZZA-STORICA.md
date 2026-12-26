@@ -125,7 +125,7 @@ la storia, perché obbliga a sapere come stava insieme.
 
 ## 5. I personaggi
 
-Descrizioni complete in [characters.md](characters.md).
+Descrizioni complete in [characters.md](characters.md); le figure, una per posa, nel [catalogo](characters.html).
 
 | Chi | Da dove viene | Che cosa è nostro |
 | --- | --- | --- |
@@ -133,6 +133,8 @@ Descrizioni complete in [characters.md](characters.md).
 | **Watson** | Doyle: statura media, robusto, mascella quadrata, baffi (*Charles Augustus Milverton*) | Tweed, panciotto senape, bombetta |
 | **Lestrade** | Doyle: piccolo, asciutto, viso da furetto, spolverino e gambali in campagna (*The Boscombe Valley Mystery*). [Paget](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg): bombetta, senza baffi | Il taccuino, i colori |
 | **Straker** | È un personaggio del gioco. Prende gli anni di servizio e il passato in mare da un capo vero della polizia del Surrey, [Hastings](https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/captain-howard-c-hastings), in carica dal 1851 al 1899. Uniforme da [una fotografia di Hull del 1890](https://commons.wikimedia.org/wiki/File:Hull_City_Police_officers_with_Chief_Constable_(presumed)_1890_(archive_ref_POL-4-10-2-3)_(31980138251).jpg) | Il viso, i guanti, la catenella. L’uniforme del Surrey non l’abbiamo trovata |
+| **Basil Phipps** | È un personaggio del gioco. Giacca di velluto, gardenia e colori rari vengono dal gusto dell’*Aesthetic Movement*, lo stesso della sua casa. Soprabito con il collo di pelliccia, panciotto diverso dall’abito, colletto alto e ghette sono nella [moda degli anni Novanta](https://en.wikipedia.org/wiki/1890s_in_Western_fashion). Il **pigiama** è una novità del tempo: comincia a sostituire la camicia da notte negli anni Ottanta, giacca e pantaloni di lana o di seta colorata, secondo il [Victoria and Albert Museum](https://collections.vam.ac.uk/item/O63454/nightshirt-unknown). Un dandy lo avrebbe avuto fra i primi | Il viso guarda ai ritratti maschili di Tamara de Lempicka, per esempio [quello di Tadeusz Łempicki](https://www.centrepompidou.fr/en/ressources/oeuvre/c5egAd4) del 1928: è un prestito di stile, fuori epoca. Nostri i colori, la sigaretta, l’orologio, il bastone d’argento, la posa nel sonno |
+| **Il maggiore Ffoulkes** | È un personaggio del gioco. Il bastone è un *Penang lawyer*, di [palma della Malesia](https://en.wikipedia.org/wiki/Penang_lawyer), adatto a chi ha servito in Oriente; appesantito col piombo compare in [*Silver Blaze*](https://www.gutenberg.org/ebooks/834) | Il tipo comico viene dai fumetti di Carl Barks, del Novecento, portato in proporzioni umane e senza copiarne nessuno. Nostri i quadri, la farfalla verde, il dente d’oro, l’artiglio di tigre, le pupille strette da oppio, il servizio in Oriente: il gioco lo chiama solo «maggiore» |
 | **Il vecchio** | Il libraio curvo di *The Empty House* | Il cappotto rattoppato |
 | **Il cinese** | Solo il gioco. Il viso resta quello di Holmes: è un travestimento, non una caricatura | L’abito, senza una fonte precisa |
 | **I due cabbie** | Uso dell’epoca | Tutto il resto |

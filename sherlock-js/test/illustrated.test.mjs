@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
+import { PORTRAITS, catalogue } from '../illustrated/art/portraits.mjs';
 import { Scene } from '../illustrated/art/kit.mjs';
 import { audit } from '../illustrated/check.mjs';
 import { Stock } from '../illustrated/art/stock.mjs';
@@ -44,12 +45,15 @@ test('every picture is possible: nothing covers what stands nearer, no hidden ed
 const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g)].map(([, tag]) => {
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
+// Where the timetable of the game takes the other two.
+const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
-test('Every scene holds Holmes under each identity, Watson and, away from Baker Street, Lestrade, and in Leatherhead Straker, hidden until the game needs them', async () => {
+test('Every scene holds Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
-    const svg = await image(scene, light); assert.deepEqual(figures(svg), (scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])]).sort(), scene.key);
+    const svg = await image(scene, light); const at = { 1: 'cab', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
+    assert.deepEqual(figures(svg), [...guests, ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
   }
 });
@@ -86,7 +90,7 @@ test('In the houses nothing hides another in a circle, nobody stands in the furn
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of Object.keys(HOUSES).map(Number)) {
     KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, 4, `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, [...BASIL, ...MAJOR].includes(id) ? 5 : 4, `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
@@ -110,4 +114,16 @@ test('The gardens are the same in the model and in the pictures: every kind of t
 test('The preview knows every scene and light', async () => {
   const list = JSON.parse(await readFile(new URL('../illustrated/images/scenes.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.scenes.map(s => s.key), SCENES.map(s => s.key)); assert.deepEqual(list.lights, LIGHTS);
+});
+
+test('The catalogue shows every character of the pictures in each of its poses, and sends to a place that has it', async () => {
+  const file = name => readFile(new URL(`../illustrated/images/${name}`, import.meta.url), 'utf8'), listed = new Set(), drawn = new Set();
+  for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
+  for (const { key, who, poses } of PORTRAITS) for (const { key: pose, see } of poses) {
+    const svg = await image({ key: see.scene }, LIGHTS[0]), at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: '76' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep' }[pose] ?? 'alone';
+    if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
+    assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
+  }
+  for (const scene of SCENES) for (const f of figures(await image(scene, LIGHTS[0]))) { const [who, at, how] = f.split('/'); if (how !== 'under') drawn.add(`${who}/${at === '23' || at === '24' ? 'chair' : at}/${how}`); }
+  assert.deepEqual([...listed].sort(), [...drawn].sort());
 });

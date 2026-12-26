@@ -40,6 +40,9 @@ Vincoli già chiari:
 e di notte, con una [galleria](illustrated/gallery.html). Metodo, stile e regole
 delle immagini sono in [`illustrated/`](illustrated/README.md).
 
+**Fatto: i personaggi principali**, compresi Basil Phipps e il maggiore Ffoulkes, con un
+[catalogo](illustrated/characters.html) che li mostra tutti in ogni posa.
+
 **Fatto: la versione illustrata nella pagina generale.** È una voce del menu
 Motore: immagine e testo a sinistra, mappa a destra, stessa partita del motore
 JavaScript. **E a schermo intero:** [`illustrated/index.html`](illustrated/index.html)
@@ -58,7 +61,8 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
-- i personaggi;
+- gli altri personaggi: Daphne, Tricia, il giardiniere, la cuoca, la cameriera, i due poliziotti di Leatherhead,
+  l’agente tedesco;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.
 

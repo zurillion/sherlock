@@ -1,8 +1,9 @@
 # I personaggi: descrizioni
 
-Per ora Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade e Straker, il capo della
-polizia di Leatherhead, nei luoghi di Baker Street, di King’s Cross e di Leatherhead, dentro
-il cab e dentro i treni. I due cabbie sono descritti con [la loro
+Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
+polizia di Leatherhead, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
+King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
+[catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
 ## Che cosa dice il gioco
@@ -17,6 +18,8 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | In un cab si sta seduti fianco a fianco, dietro le mezze porte | Una terza posa, dalla vita in su: Holmes a sinistra, Watson a destra |
 | Watson ha in mano il *Daily Chronicle* (25) finché non lo cede | Seduto lo legge aperto, in piedi lo tiene ripiegato in mano |
 | Holmes può raccogliere oggetti, per esempio la lampada (22) | Non si vede: l’oggetto lascia la stanza, ma resta solo nel testo |
+| **Basil che dorme non è più una persona**: di notte diventa un oggetto, *sleeping basil phipps* | Nel suo letto c’è una figura a parte, sotto la trapunta. Al buio non si vede |
+| Un cab ha posto per tre: Holmes, Watson e uno solo in mezzo | Se con loro salgono in due, se ne vede uno |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |
 | Il gioco non dice che cosa indossano fuori dai travestimenti | In casa la veste da camera (stanze 8 e 9); sul pianerottolo (7) Holmes è già vestito, senza mantella e berretto; all’ingresso (6), dove c’è l’attaccapanni, e fuori, abiti da strada. *Invenzione* |
 
@@ -137,8 +140,57 @@ Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioc
   fotografia l’uomo al centro, forse il capo, è in borghese: qui vince l’uniforme, perché
   lo si riconosca subito.
 - **In mano**: i guanti bianchi. *Invenzione*, come la catenella del fischietto e i colori.
-- **Dove**: in piedi, nelle cinque locazioni di Leatherhead. Nelle case dei Brown e dei
-  Jones arriverà con i loro disegni.
+- **Dove**: in piedi, in tutte le locazioni di Leatherhead, comprese le case.
+
+## Basil Phipps (6)
+
+È un’invenzione del gioco. L’idea del carattere è di chi gioca: magro, minuto ma atletico, snob,
+dandy, nervoso.
+
+- **Che cosa dice il gioco**: il lunedì mattina è nel salotto dei Brown, poi a casa sua, in Cobden Lane.
+  Il martedì prende il treno per Londra, il mercoledì torna. Alle undici di sera va in camera
+  e poco dopo il programma lo trasforma: da persona diventa un oggetto, *sleeping basil phipps*,
+  fino alle sette del mattino. Non risponde e non si muove, ma lo si può esaminare.
+- **Corpo**: 168 cm, sottile, spalle dritte. È snello, non fragile.
+- **Viso**: ovale lungo e olivastro; capelli neri lucidi con la riga; palpebre pesanti, un sopracciglio
+  più alto dell’altro; naso lungo e dritto, labbra piene. Rasato.
+- **In casa**: giacca di velluto verde petrolio, panciotto crema a gocce, cravatta larga viola con la
+  perla, pantaloni gessati, ghette bianche. Gardenia all’occhiello, sigaretta fra due dita, i guanti
+  nell’altra mano.
+- **Fuori**: soprabito blu notte con collo e polsi di pelliccia, cilindro, guanti grigi, bastone
+  con il pomo d’argento.
+- **In cab**: stretto fra Holmes e Watson, le spalle raccolte. Fuma con i guanti, per non toccare niente.
+- **In treno**: sull’orlo della panca, la schiena dritta. Tiene il bastone e guarda l’ora: secondo lui
+  siamo in ritardo.
+- **Addormentato**: nel suo letto (76), di fianco e rivolto verso di noi, le ginocchia raccolte sotto la
+  trapunta. Pigiama di seta rosso vino con il bordo crema, un ciuffo fuori posto, il pugno
+  chiuso sul lenzuolo: è nervoso anche quando dorme. Di notte la camera è buia: per vederlo serve
+  una lampada, oppure si arriva fra le sei e le sette.
+- **Dove**: camera sua e ingresso (61, 56), salotto dei Brown (67), Cobden Lane, Main Street, le stazioni,
+  il treno di campagna, King’s Cross, il cancello dei Jones (92). La sua casa di Londra non è ancora disegnata.
+- **Invenzioni**: tutto l’aspetto e tutti gli oggetti.
+
+## Il maggiore Ffoulkes (7)
+
+*Major Percival Ffoulkes*, un’invenzione del gioco. L’idea di partenza sono i caratteristi dal muso
+porcino di Carl Barks: qui restano solo lo spunto e il carattere, in un corpo umano.
+
+- **Che cosa dice il gioco**: il lunedì, verso l’una e mezza, arriva al cancello dei Jones, entra e si ferma nella
+  biblioteca. Poi se ne va da Main Street e Small Lane. La sera è a Londra. Non prende mai un treno: la
+  posa seduta sulla panca non è disegnata, perché non si vedrebbe mai.
+- **Corpo**: 178 cm, grosso di collo, di spalle e di pancia. Occupa il posto di due.
+- **Viso**: largo e acceso; naso corto all’insù con le narici in vista, orecchie piccole,
+  occhi infossati con le borse e le pupille a punta di spillo, baffi neri incerati. Ride mostrando i denti, uno d’oro.
+- **Abito**: soprabito ruggine aperto, panciotto crema a quadri tirato sui bottoni, pantaloni a quadri
+  verdi, cravatta a farfalla verde a pallini, bombetta chiara. Alla catena dell’orologio un
+  artiglio di tigre.
+- **In mano**: un bastone nodoso con la testa di legno appesantita col piombo.
+- **Sconvolto**: nella biblioteca di Mrs Jones (94) è pallido e sudato, la bombetta in mano, un fazzoletto
+  nell’altra.
+- **In cab**: le due mani sul pomo del bastone, il soprabito che invade il posto degli altri.
+- **Dove**: davanti e dentro la casa dei Jones (92, 93, 94, 96, 97), Main Street, Cobden Lane, Small Lane, e nei cab.
+- **Invenzioni**: tutto l’aspetto e tutti gli oggetti. Le pupille strette sono un accenno
+  nostro alla fumeria d’oppio, che nel gioco c’è.
 
 ## Uno in braccio all’altro
 

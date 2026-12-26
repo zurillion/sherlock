@@ -1,0 +1,94 @@
+// The catalogue of the characters: every figure of the game, in each of its poses,
+// alone on the paper. The drawings are the ones of the scenes: nothing is drawn twice.
+// The words are those of `characters.md`, made short.
+import './basil.mjs';
+import { DRIVER, PASSENGER, RIDING, STANDING } from './bodies.mjs';
+import { sitters } from './cast.mjs';
+import { Figure } from './figure.mjs';
+import { LIVERY } from './hansom.mjs';
+import { armchair } from './house-221b.mjs';
+import { DRESS, Interior, cameraOf } from './interior.mjs';
+import { INK, Scene, dark, pale } from './kit.mjs';
+
+const svg = ([x, y, w, h], body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${defs && `<defs>${defs}</defs>`}${body}</svg>\n`;
+const drawn = draw => { const f = new Figure('f'); draw(f); return f.svg(); };
+const shadow = (x, w) => `<ellipse cx="${x}" cy="0" rx="${w}" ry="4.6" fill="#100a0c" opacity=".34"/>`;
+const rect = (x, y, w, h, fill, sw = .7) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+
+/** All those who stand share one measure, in centimetres: side by side they show how tall they are. */
+export const FEET = [-60, -206, 120, 214];
+const standing = draw => svg(FEET, shadow(-2, 34) + drawn(draw));
+/** In a cab: from the waist up, behind the half doors with their padded rail. */
+const riding = draw => svg([-60, -58, 120, 118], drawn(draw) + rect(-62, 44, 124, 20, '#241f27') + rect(-54, 50, 108, 14, '#35303a', .5) + `<rect x="-62" y="39.6" width="124" height="6" rx="3" fill="#5a2a26" stroke="${INK}" stroke-width=".7"/><path d="M-60 41.4H60" stroke="#fff4dc" stroke-width=".7" opacity=".35"/>` + rect(-4, 42, 8, 9, '#c79a3f', .6));
+/** On the bench of a train, the measures of the figure from the floor. */
+const seated = draw => {
+  const cloth = '#3f5d43', wood = '#8a4f28', pads = Array.from({ length: 4 }, (_, i) => `<path d="M${-46} ${-62 - i * 17}H-32" stroke="${INK}" stroke-width=".5" opacity=".7"/>`).join('');
+  return svg([-62, -152, 124, 168], shadow(8, 46) + `<path d="M-47 -8V-132Q-47 -138 -41 -138H-36Q-31 -138 -31 -132V-46H14Q20 -46 20 -40V-34H-31V-8Z" fill="${cloth}" stroke="${INK}" stroke-width=".8"/>${pads}<path d="M-31 -34H19V-8H-47V-34Z" fill="${dark(wood, .1)}" stroke="${INK}" stroke-width=".8"/><path d="M-47 -34H19M-47 -14H19M-20 -34V-8M4 -34V-8" stroke="${INK}" stroke-width=".5" opacity=".7"/><path d="M-34 -134V-48" stroke="${pale(cloth, .5)}" stroke-width=".8" opacity=".6"/>` + drawn(draw));
+};
+/** On the box of his cab, behind a panel in the colour of its livery: as high as he would be on his feet. */
+const driver = (cab, tall) => { const y = 82 - tall, { panel, driver: id } = LIVERY[cab]; return svg(FEET, shadow(0, 46) + `<g transform="translate(0 ${-tall})">${drawn(DRIVER[id])}</g>` + rect(-44, y - 118, 88, 118 - y, '#241f27', .9) + rect(-37, y - 110, 74, 103 - y, panel) + `<path d="M-37 ${y - 108}L-14 ${y - 108}L-37 ${y - 60}Z" fill="#fff4dc" opacity=".1"/><rect x="-47" y="${y - 121}" width="94" height="6" rx="2.6" fill="#5a2a26" stroke="${INK}" stroke-width=".8"/>`); };
+
+/** A scene that keeps only the figures it is asked for, and shows them. */
+function staged(options, wanted) {
+  const s = new Scene(options), group = s.group;
+  s.group = (attrs, draw) => attrs['data-who'] === undefined ? group.call(s, {}, draw) : wanted.some(([who, pose, paper]) => attrs['data-who'] === who && attrs['data-pose'] === pose && [undefined, paper].includes(attrs['data-paper'])) ? group.call(s, {}, draw) : s;
+  return s;
+}
+/** In an armchair of Baker Street, as the sitting room shows it. */
+const chair = (id, ...wanted) => {
+  const [at, yaw, color] = id === 23 ? [[-1.42, 3.98], 34, '#6d1f2b'] : [[1.12, 3.5], -44, '#3f5a3a'], s = staged({ camera: { at: [0, 0, 1.55], f: 700, hy: 326 }, seed: 8 }, wanted), over = armchair(s, at, yaw, color, { sitter: (part, frame) => sitters(s, id, at, yaw < 0, part, frame) }); over();
+  const [x, y] = s.project([...at, 0]), k = s.scale([...at, 0]); return svg([x - .72 * k, y - 1.72 * k, 1.44 * k, 2.1 * k].map(Math.round), s.out.join(''), s.defs.join(''));
+};
+/** In his own bed, which is all that stays of the room. */
+const abed = () => {
+  const s = staged({ camera: cameraOf(61), seed: 61 }, [[6, 'asleep']]), v = new Interior(s, 61), put = v.put; v.hang = v.rug = () => v; v.put = (name, ...rest) => name === 'bed' ? put.call(v, name, ...rest) : v;
+  DRESS[61](v); for (const g of v.shadows) g(); v.pile.paint(); const at = [6.12, -5.2, .7], p = s.project(at), k = s.scale(at); return svg([p[0] - 1.12 * k, p[1] - 1 * k, 2.78 * k, 1.95 * k].map(Math.round), s.out.join(''), s.defs.join(''));
+};
+
+const S = STANDING, STREET = 'baker-street', sherlock = (who, extra) => ({ holmes: who, ...extra });
+const feet = (key, name, draw, see) => ({ key, name, see, feet: true, draw: () => standing(draw) }), cab = (key, draw, see) => ({ key: 'cab', name: 'Dentro un cab', see: { scene: 'hansom-cab', ...see }, draw: () => riding(draw) }), train = (key, draw, see, scene = 'underground-train') => ({ key: 'train', name: 'In treno', see: { scene, ...see }, draw: () => seated(draw) });
+
+/** `short` is the name on a button, `cm` the height without the hat; `see` is where the gallery of the places shows the same pose. */
+export const PORTRAITS = [
+  { key: 'holmes', who: 0, name: 'Sherlock Holmes', short: 'Holmes', game: 'you', cm: 185, line: 'È chi gioca.',
+    poses: [feet('street', 'In strada', S.holmes.street, sherlock(0, { scene: STREET })), feet('home', 'In camera', S.holmes.home, sherlock(0, { scene: 'baker-street-room' })), feet('indoors', 'Sul pianerottolo', S.holmes.indoors, sherlock(0, { scene: 'baker-street-landing' })),
+      { key: 'chair', name: 'In poltrona', see: sherlock(0, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [0, 'alone']) }, cab('holmes', RIDING.holmes, sherlock(0)), train('holmes', PASSENGER.holmes, sherlock(0))],
+    facts: [['Aspetto', 'Alto e magrissimo, naso da falco, mento squadrato, capelli neri stempiati.'], ['Da dove viene', 'Da Conan Doyle. La sciarpa cremisi è il colore della mantella nella pubblicità del gioco.'], ['Nostro', 'I colori, e gli abiti che cambiano da una stanza all’altra: il gioco non dice che cosa indossa.']] },
+  { key: 'china-man', who: 1, name: 'Il cinese', game: 'china man', cm: 185, line: 'È Holmes, travestito.',
+    poses: [feet('street', 'In piedi', S['china-man'].street, sherlock(1, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(1, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [1, 'alone']) }, cab('china-man', RIDING['china-man'], sherlock(1)), train('china-man', PASSENGER['china-man'], sherlock(1))],
+    facts: [['Aspetto', 'Il viso, il naso e la pelle restano quelli di Holmes: cambia solo il costume, con una treccia finta e due baffi incollati.'], ['Nel gioco', 'L’abito è appeso nello sgabuzzino di Baker Street. Quando Holmes lo indossa, sparisce dalla parete.'], ['Nostro', 'L’abito, senza una fonte precisa. È un travestimento e si deve capire: nessuna caricatura.']] },
+  { key: 'old-man', who: 100, name: 'Il vecchio', game: 'old man', cm: 175, line: 'È ancora Holmes, piegato sul bastone.',
+    poses: [feet('street', 'In piedi', S['old-man'].street, sherlock(100, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(100, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [100, 'alone']) }, cab('old-man', RIDING['old-man'], sherlock(100)), train('old-man', PASSENGER['old-man'], sherlock(100))],
+    facts: [['Aspetto', 'Schiena curva, barba e capelli finti, occhiali tondi, un cappotto a quadri rattoppato troppo grande.'], ['Nel gioco', 'È il secondo costume dello sgabuzzino.'], ['Da dove viene', 'Dal vecchio libraio curvo di «The Empty House».']] },
+  { key: 'watson', who: 3, name: 'Il dottor Watson', short: 'Watson', game: 'watson', cm: 174, line: 'Segue Holmes ovunque, tranne quando è travestito.',
+    poses: [feet('street', 'In strada', f => S.watson.street(f, false), { scene: STREET, watson: 'standing', paper: 'no' }), feet('home', 'In casa, con il giornale', f => S.watson.home(f, true), { scene: 'baker-street-room', watson: 'standing' }), { key: 'chair', name: 'In poltrona', see: { scene: 'baker-street-room', watson: 24 }, draw: () => chair(24, [3, 'alone', 'yes']) },
+      { key: 'lap', name: 'Sulle ginocchia di Holmes', see: { scene: 'baker-street-room', holmes: 0, at: 23, watson: 23 }, draw: () => chair(23, [0, 'under'], [3, 'lap', 'yes']) }, cab('watson', f => RIDING.watson(f, false), { watson: 'standing', paper: 'no' }), train('watson', f => PASSENGER.watson(f, true), { watson: 'standing' })],
+    facts: [['Aspetto', 'Robusto, viso pieno, baffi folti. Tweed castano e panciotto senape; fuori, cappotto blu e bombetta.'], ['Nel gioco', 'Tiene in mano il «Daily Chronicle» finché non lo cede. Una poltrona accetta due persone: se Holmes è già seduto, Watson gli si siede in braccio.'], ['Da dove viene', 'Da Conan Doyle, per corporatura, mascella e baffi. Gli abiti sono nostri.']] },
+  { key: 'lestrade', who: 2, name: 'L’ispettore Lestrade', short: 'Lestrade', game: 'inspector lestrade', cm: 165, line: 'Scotland Yard, in gita di lavoro a Leatherhead.',
+    poses: [feet('street', 'In piedi', S.lestrade.street, { scene: 'kings-cross-road', lestrade: 'yes' }), cab('lestrade', RIDING.lestrade, { lestrade: 'yes' }), train('lestrade', PASSENGER.lestrade, { lestrade: 'yes' }, 'country-train')],
+    facts: [['Aspetto', 'Piccolo, asciutto, giallognolo, naso appuntito. Spolverino chiaro e gambali di cuoio.'], ['Nel gioco', 'Il lunedì mattina va a King’s Cross e prende il treno delle 9.25.'], ['Da dove viene', 'Da Conan Doyle, che lo paragona a un topo e a un furetto; la bombetta è di Paget.'], ['Nostro', 'Il taccuino e i colori.']] },
+  { key: 'straker', who: 4, name: 'Straker, capo della polizia', short: 'Straker', game: 'chief constable straker', cm: 172, line: 'Aspetta Lestrade alla stazione di Leatherhead.',
+    poses: [feet('street', 'In piedi', S.straker.street, { scene: 'leatherhead-station', straker: 'yes' })],
+    facts: [['Aspetto', 'Massiccio, rosso di vento, favoriti bianchi; sta dritto come su un ponte di comando.'], ['Nel gioco', 'Parla spiccio e racconta i fatti in ordine. Alle domande che non lo riguardano non risponde.'], ['Da dove viene', 'È un’invenzione del gioco. L’uniforme è quella degli ufficiali in una fotografia di Hull del 1890.'], ['Nostro', 'Il viso, i guanti bianchi, la catenella del fischietto.']] },
+  { key: 'basil', who: 6, name: 'Basil Phipps', game: 'basil phipps', cm: 168, line: 'Un dandy dai nervi tesi.',
+    poses: [feet('street', 'Fuori casa', S.basil.street, { scene: 'leatherhead-main-street', basil: 'yes' }), feet('home', 'In casa', S.basil.home, { scene: 'brown-sitting-room', basil: 'yes' }), { key: 'asleep', name: 'Addormentato', see: { scene: 'basil-bedroom', basil: 'asleep' }, draw: abed }, cab('basil', RIDING.basil, { basil: 'yes' }), train('basil', PASSENGER.basil, { basil: 'yes' }, 'country-train')],
+    facts: [['Aspetto', 'Magro, minuto e atletico. Capelli neri lucidi, occhi pesanti, un sopracciglio sempre alzato; giacca di velluto in casa, collo di pelliccia e cilindro fuori.'], ['Nel gioco', 'Quando dorme non è più una persona: il gioco lo tratta come un oggetto, «sleeping basil phipps», e non risponde. Succede il lunedì notte, fino alle sette.'], ['Da dove viene', 'Il carattere è un’idea di chi gioca; il taglio del viso guarda ai ritratti maschili di Tamara de Lempicka, di trent’anni dopo.'], ['Nostro', 'Tutto l’aspetto: gardenia, sigaretta, bastone d’argento, pigiama di seta.']] },
+  { key: 'major', who: 7, name: 'Il maggiore Ffoulkes', short: 'Ffoulkes', game: 'major percival ffoulkes', cm: 178, line: 'Rumoroso, colorito, e con un bastone pesante.',
+    poses: [feet('street', 'In piedi', S.major.street, { scene: 'jones-gate', major: 'yes' }), feet('shaken', 'Nella biblioteca di Mrs Jones', S.major.shaken, { scene: 'jones-library', major: 'yes' }), cab('major', RIDING.major, { major: 'yes' })],
+    facts: [['Aspetto', 'Grosso di collo e di pancia, naso all’insù, orecchie piccole, baffi incerati, un dente d’oro. Quadri vistosi e cravatta a farfalla verde.'], ['Nel gioco', 'Compare a Leatherhead il lunedì, verso l’una e mezza. Nella biblioteca di Mrs Jones ciò che vede lo sconvolge: si toglie il cappello.'], ['Da dove viene', 'Il viso prende lo spunto dai caratteristi di Carl Barks, portato in proporzioni umane. Il bastone appesantito col piombo è in «Silver Blaze».'], ['Nostro', 'Tutto l’aspetto. Nel gioco non prende mai un treno: la posa non c’è.']] },
+  { key: 'cabbie-31', who: 31, name: 'Il cabbie del cab verde', short: 'Cabbie, cab verde', game: 'cabbie', cm: 176, line: 'Guida il cab 30, con il cavallo baio.',
+    poses: [{ key: 'box', name: 'A cassetta', feet: true, see: { scene: STREET, cabs: 30 }, draw: () => driver(30, 46) }],
+    facts: [['Aspetto', 'Corpulento, cilindro consunto, favoriti rossicci, naso rosso, pastrano bruno a più mantelline.'], ['Nel gioco', 'I due cabbie hanno lo stesso nome. Qui si distinguono.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca. Si vede solo dalla vita in su, dietro il tetto della carrozza.']] },
+  { key: 'cabbie-34', who: 34, name: 'Il cabbie del cab rosso', short: 'Cabbie, cab rosso', game: 'cabbie', cm: 178, line: 'Guida il cab 33, con il cavallo grigio.',
+    poses: [{ key: 'box', name: 'A cassetta', feet: true, see: { scene: STREET, cabs: 33 }, draw: () => driver(33, 48) }],
+    facts: [['Aspetto', 'Magro e anziano, bombetta, baffi grigi spioventi, pastrano grigio-verde, sciarpa gialla.'], ['Nostro', 'Tutto, secondo l’uso dell’epoca.']] },
+];
+/** Who the game moves about and nobody has drawn yet. */
+export const UNDRAWN = ['Daphne Strachan', 'Tricia Fender', 'il giardiniere', 'la cuoca', 'la cameriera', 'i due poliziotti di Leatherhead', 'l’agente tedesco'];
+
+
+/** The files of the catalogue, in `images/`: a picture for each pose, and what the page has to know. */
+export function* catalogue() {
+  for (const p of PORTRAITS) for (const q of p.poses) yield [`characters/${p.key}-${q.key}.svg`, q.draw()];
+  yield ['characters.json', JSON.stringify({ characters: PORTRAITS.map(p => ({ ...p, poses: p.poses.map(({ draw, ...rest }) => rest) })), undrawn: UNDRAWN }, null, 1) + '\n'];
+}

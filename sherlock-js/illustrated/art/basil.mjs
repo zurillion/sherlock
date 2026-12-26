@@ -1,6 +1,7 @@
 // The house that Basil rents: plain stucco, plain furniture of the landlord on the ground floor and
 // his own things upstairs, where the original shows magenta walls, a grand piano and a gramophone.
 import { BLUE, BRASS, BUST, CHINA, COPPER, IRON, LINEN, OAK, PICTURES, PINE, bed, bookcase, books, bottle, candle, chair, chest, couch, frame, gramophone, grandPiano, hearth, jar, jug, lamp, mantelClock, mirror, pad, pedestal, pegs, plant, plates, range, rod, rug, sheets, stool, table, tea, trunk_, wing } from './furniture.mjs';
+import { asleep } from './cast.mjs';
 import { DRESS, LOOKS, breast, stand } from './interior.mjs';
 import { INK, arc, dark, dice, pale, ring, trace } from './kit.mjs';
 
@@ -58,7 +59,7 @@ Object.assign(DRESS, {
 });
 
 // Holmes, Watson, Lestrade, Straker.
-stand(56, [1.7, -2.6], [.9, -3.5], [2.5, -2.1], [1.1, -1.7]); stand(57, [6.3, -2.3], [8.2, -2.1], [5.7, -4.2], [9.2, -3.7]); stand(58, [7.5, -8.4], [6.1, -10.1], [8.9, -7.6], [6.5, -9.2]); stand(59, [12.1, -2.6], [13.3, -2.8], [11.3, -2.5], [10.9, .1]); stand(61, [7.2, -3.5], [6.2, -2.3], [8.6, -3.9], [8.9, -2.9]);
+stand(56, [1.7, -2.6], [.9, -3.5], [2.5, -2.1], [1.1, -1.7], { who: 6, at: [3.1, -2.4] }); stand(57, [6.3, -2.3], [8.2, -2.1], [5.7, -4.2], [9.2, -3.7]); stand(58, [7.5, -8.4], [6.1, -10.1], [8.9, -7.6], [6.5, -9.2]); stand(59, [12.1, -2.6], [13.3, -2.8], [11.3, -2.5], [10.9, .1]); stand(61, [7.2, -3.5], [6.2, -2.3], [9.5, -3.5], [8.9, -2.9], { who: 6, at: [7.75, -4.35], dress: 'home' });
 
 // ------------------------------------------------------------------ pieces of this house
 /** The safe in the wall, behind a picture that hangs on hinges. Shut, or open with the letters in it. */
@@ -84,4 +85,9 @@ function unmade(p, h, l, { quilt, sheet }) {
   cloth(-h - .02, h + .02, -l + .06, -.12, .3, (x, y, u) => u < .02 || u > .98 ? .47 : lie(x, y) - (u < .1 || u > .9 ? .03 : 0), sheet, 3, 16); const f = s.plane([side * (h + .03), 0, 0], [0, side, 0]), k = y => y * side, hem = [[-1.35, .5], [-1.35, .2], [-1.22, .16], [-1.08, .2], [-.95, .15], [-.8, .19], [-.68, .27], [-.63, .36], [-.56, .31], [-.52, .5]].map(([a, b]) => [k(a), b]); f.poly(hem, { fill: dark(sheet, .08), stroke: INK, sw: 1.1 }).lines([[-1.22, .47, -1.2, .2], [-1.06, .47, -1.09, .23], [-.93, .47, -.94, .19], [-.78, .47, -.78, .23]].map(([a, b, c, d]) => [[k(a), b], [k(c), d]]), { op: .6 });
   pad(p, [-h + .1, .04], [-.5, -.12], .5, .15, sheet, { swell: .3 }); p.paint(); s.frame([h * .48, -.42, .5], 24, () => { pad(p, [-.3, .3], [-.18, .18], 0, .14, pale(sheet, .3), { swell: .3 }); p.paint(); });
   cloth(-h * .25, h + .05, -l + .05, -l + .78, .34, (x, y, u) => .6 + .16 * Math.sin(u * Math.PI) ** .6 * (1 - ((y + l - .42) / .5) ** 2) + .022 * Math.sin(u * 13 + y * 9), quilt, 8, 15, .7);
+  // Monday night, from eleven to seven: he sleeps on the far side, turned to us, the knees drawn up, and the quilt is over him.
+  const along = (l, y) => { let i = 0; while (i < l.length - 2 && y < l[i + 1][0]) i++; const [a, b] = [l[i], l[i + 1]], t = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0]))), u = t * t * (3 - 2 * t); return a.slice(1).map((v, k) => v + (b[k + 1] - v) * u); };
+  const BODY = [[-.6, -.27, .27, .19], [-.9, -.27, .24, .19], [-1.15, -.22, .32, .23], [-1.42, -.04, .24, .24], [-1.7, -.2, .15, .2], [-l + .05, -.2, .05, .2]], over = (x, y) => { const [c, z, w] = along(BODY, y); return .57 + z * Math.exp(-(((x - c) / w) ** 2)) + .012 * Math.sin(x * 17 + y * 11); }, neck = [-.27, -.47, .68], [a, b] = [neck, [neck[0], neck[1] - 1, neck[2]]].map(q => s.project(q)), EDGE = -.86;
+  const fold = () => { const d = dice(10), m = 16, xs = Array.from({ length: m }, (_, i) => -h - .035 + i * (2 * h + .08) / (m - 1)), z = (x, y) => over(x, y) - (Math.abs(x) > h - .03 ? .05 : 0); s.loft([-.17, -.13, -.05, .03].map((o, k) => { const w = xs.map(() => (k ? .012 : .03) * (d() - .5)); return [...xs.map((x, i) => [x, EDGE + o + w[i], z(x, EDGE + o) + [.012, .035, .04, .02][k]]), ...xs.map((x, i) => [x, EDGE + o + w[i], z(x, EDGE + o)]).reverse()]; }), sheet, { gap: .045, crease: .93, line: .9 }); };
+  asleep(s, 6, 76, neck, +(Math.atan2(a[1] - b[1], a[0] - b[0]) * 57.29578).toFixed(1), () => { cloth(-h - .03, h + .05, -l + .06, EDGE, .26, (x, y, u) => over(x, y) - (u < .04 || u > .96 ? .05 : 0), quilt, 9, 18, .7); fold(); });
 }

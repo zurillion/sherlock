@@ -1,15 +1,15 @@
 // Puts the characters in a scene: hidden layers, one for each person, place and
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
-//              2 Lestrade, 4 Straker
-//   data-at    "standing", the entity of the armchair, "cab" or "train"
-//   data-pose  "alone", "under" (somebody on the knees) or "lap" (on somebody's knees)
+//              2 Lestrade, 4 Straker, 6 Basil Phipps, 7 Major Ffoulkes
+//   data-at    "standing", the entity of the armchair or of the bed, "cab" or "train"
+//   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees) or "asleep"
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 import { Figure } from './figure.mjs';
-import { PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
+import { ASLEEP, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker' }, HOLMES = [0, 1, 100], WATSON = 3, LESTRADE = 2, STRAKER = 4;
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 6: 'basil', 7: 'major' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7];
 
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
@@ -18,10 +18,11 @@ function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
 
-const spotOf = ({ holmes, watson, lestrade, straker }) => who => who === WATSON ? watson : who === LESTRADE ? lestrade : who === STRAKER ? straker : holmes;
-const people = ({ lestrade, straker }) => [...HOLMES, WATSON, ...(lestrade ? [LESTRADE] : []), ...(straker ? [STRAKER] : [])];
+/** The place of each in a list by name: Holmes keeps his whoever he is today. */
+export const spotOf = spots => who => spots[HOLMES.includes(who) ? 'holmes' : WHO[who]];
+const people = spots => Object.keys(WHO).map(Number).filter(spotOf(spots));
 
-/** Holmes, whoever he is today, Watson and, where they can come, Lestrade and Straker on their feet: [x, y, turned to the left]. */
+/** Holmes, whoever he is today, Watson and, where they can come, the others on their feet: [x, y, turned to the left]. */
 export function standing(s, dress, { z = 0, ...spots }) {
   const spot = spotOf(spots), far = who => s.view([...spot(who).slice(0, 2), z])[1];
   for (const who of people(spots).sort((a, b) => far(b) - far(a))) person(s, dress, who, spot(who), z);
@@ -46,12 +47,20 @@ export function sitters(s, chair, [x, y], flip, part, frame) {
 /** Side by side in a cab: where each neck is, in the scene. Watson looks at Holmes; a third
  *  person squeezes in between them, a little behind. */
 export function riders(s, spots) {
-  const spot = spotOf(spots); for (const who of [LESTRADE, ...HOLMES, WATSON]) if (spot(who)) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, spot(who), who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
+  const spot = spotOf(spots); for (const who of [...MIDDLE, ...HOLMES, WATSON]) if (spot(who)) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, spot(who), who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
 }
 
 /** On the benches of a train, the farthest first: [x, y, turned to the left]. */
 export function passengers(s, spots) {
   const spot = spotOf(spots); for (const who of people(spots).sort((a, b) => spot(b)[1] - spot(a)[1])) papers(who, paper => {
     const [x, y, flip = false] = spot(who); place(s, `t${who}${paper ? 'p' : ''}`, [x, y, 0], flip, { 'data-who': who, 'data-at': 'train', 'data-pose': 'alone', ...sheet(paper) }, f => PASSENGER[WHO[who]](f, paper));
+  });
+}
+
+/** Somebody in bed, the head on the pillow at a point: `covers` draws what is pulled over them. */
+export function asleep(s, who, bed, at, turn, covers) {
+  s.group({ 'data-who': who, 'data-at': bed, 'data-pose': 'asleep', display: 'none' }, () => {
+    const [x, y] = s.project(at), k = s.scale(at) / 100, part = (name, options) => { const f = new Figure(`b${who}${name}`); ASLEEP[WHO[who]](f, options); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
+    part('u', { over: false }); covers(); part('o', { over: true });
   });
 }
