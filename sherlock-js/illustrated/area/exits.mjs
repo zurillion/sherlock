@@ -1,11 +1,12 @@
 // Where the ways out of a place are in its picture. Nothing is measured on the drawings: a door, a stair, a
 // path or a platform is taken from the plan of its area and seen from the eye of the picture, which is
 // how the drawing itself was made. Only what one can be sure of is here: a way that starts behind the
-// eye, or that something hides, or that one could take for another, is left out.
+// eye, or that something hides, or that one could take for another, is left out. If just one is out of the
+// picture altogether, behind the eye or beside it, there is no mistaking it either: it gets an arrow.
 import { Scene } from '../art/kit.mjs';
 import { wallsOf } from '../art/interior.mjs';
 import { BRIDGE, PLANKS, deck } from './bridge.mjs';
-import { HOUSES, areaOf, eye, place } from './plans.mjs';
+import { HOUSES, eye, foot, place } from './plans.mjs';
 import { climbs } from './railway.mjs';
 import * as aldersgate from './aldersgate.mjs';
 import * as camden from './camden.mjs';
@@ -112,13 +113,30 @@ function outlines(room, w, depth) {
 }
 /** Doors that the picture shows so much from the side that nobody would know them. */
 const FAINT = ['67 68', '100 96', '101 100'];
-/** The ways out of a place that its picture shows. `exits` are those of the game; without `depth` nothing is known of what hides them.
+const known = (room, target) => MORE[`${room} ${target}`]?.() ?? doorway(room, target) ?? flight(room, target) ?? path(room, target);
+const wide = l => { const x = l.map(p => p[0]), y = l.map(p => p[1]); return size(l) > 350 && Math.max(...x) - Math.min(...x) > 15 && Math.max(...y) - Math.min(...y) > 9; };
+/** Where one goes to take a way out: the middle of a door, a path ten metres on, or the place where a road leads. */
+function heading(room, target, way) {
+  const p = way?.strip && PATHS.find(q => both(q.ids, room, target)); if (p) { const l = p.ids[0] === room ? trail(p) : [...trail(p)].reverse(), [x, y] = l.find(q => Math.hypot(q[0] - l[0][0], q[1] - l[0][1]) > 10) ?? l.at(-1); return [x, y, 0]; }
+  if (!way) return [...foot(target).at, 0]; const l = (way.world ?? way.parts[0].world).flat(); return [0, 1, 2].map(k => l.reduce((a, q) => a + q[k], 0) / l.length);
+}
+/** Of the ways that the picture does not show, the one that is out of it, if it is the only one: `behind` are the degrees from where
+ * the eye looks, 90 to the right, -90 to the left, 180 behind it. */
+function unseen(room, exits) {
+  const out = exits.flatMap(e => {
+    const way = known(room, e.target), s = sceneOf(room, way ?? {}), at = heading(room, e.target, way), v = s.view(at), [x] = v[1] > .3 ? s.flat(v) : [-1];
+    if (x > 0 && x < W || way?.world && !way.strip && way.world.map(l => trim(s.cut(l, true))).some(l => l.length > 2 && wide(l))) return [];
+    return [{ direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way?.kind ?? 'road', behind: Math.round(Math.atan2(v[0], v[1]) * 180 / Math.PI) + 0 }]; });
+  return out.length === 1 ? out : [];
+}
+/** The ways out of a place that its picture shows, and after them the one that is out of it. `exits` are those of the game; without `depth` nothing is known of what hides them.
  * `beyond` are the shapes across the rails, which a train hides. */
 export function waysOut(room, exits, depth) {
-  const list = [], used = new Set(); for (const e of exits) { if (!e.target || used.has(e.target) || FAINT.includes(`${room} ${e.target}`)) continue;
-    const way = MORE[`${room} ${e.target}`]?.() ?? doorway(room, e.target) ?? flight(room, e.target) ?? path(room, e.target); if (!way) continue;
-    const wide = l => { const x = l.map(p => p[0]), y = l.map(p => p[1]); return size(l) > 350 && Math.max(...x) - Math.min(...x) > 15 && Math.max(...y) - Math.min(...y) > 9; }, seen = far => (way.parts ?? [way]).filter(p => Boolean(p.across) === far).flatMap(p => outlines(room, p, depth)).filter(wide);
+  const list = [], used = new Set(), missing = new Map(); for (const e of exits) { if (!e.target || used.has(e.target) || FAINT.includes(`${room} ${e.target}`)) continue;
+    const way = known(room, e.target); if (!way) continue;
+    const seen = far => (way.parts ?? [way]).filter(p => Boolean(p.across) === far).flatMap(p => outlines(room, p, depth)).filter(wide);
     const shapes = seen(false), beyond = seen(true); if (!shapes.length && !beyond.length) continue;
     used.add(e.target); list.push({ direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way.kind, ...(shapes.length ? { shapes } : {}), ...(beyond.length ? { beyond } : {}) }); }
-  const largest = w => Math.max(...[...w.shapes ?? [], ...w.beyond ?? []].map(size)); return list.sort((a, b) => largest(b) - largest(a)); // The small ones over the large ones.
+  for (const e of exits) if (e.target && !used.has(e.target) && !missing.has(e.target)) missing.set(e.target, e);
+  const largest = w => Math.max(...[...w.shapes ?? [], ...w.beyond ?? []].map(size)); return [...list.sort((a, b) => largest(b) - largest(a)), ...unseen(room, [...missing.values()])]; // The small ones over the large ones.
 }

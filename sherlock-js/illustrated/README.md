@@ -120,7 +120,8 @@ pagina generale; quella a schermo intero ne ha una sua.
 
 Il mouse è un altro modo di scrivere: il gioco riceve lo stesso testo, e le regole non sanno nulla del clic. È
 un’aggiunta nostra, l’originale non ce l’ha. Le decisioni sono in `pointing.mjs`, comune alle due pagine. Passando
-sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà.
+sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà. Quello di una persona
+resta fermo sopra la sua testa.
 
 - **Uscite**: un clic su una porta, una scala, una strada, un sentiero o il binario di fronte dà il comando per andarci
   (`NORTH`, `UP`…). Se la porta è chiusa il primo clic la apre (`OPEN YOUR DOOR`) e il secondo la attraversa. Il
@@ -132,8 +133,12 @@ sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice 
   cliccare anche i cocchieri e l’agente a cassetta. Se una persona sta davanti a una porta, vince la persona.
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
-  si vede davvero: un’uscita alle spalle di chi guarda, nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I
+  si vede davvero: un’uscita nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I
   contorni stanno in `images/exits.json`, li scrive `node illustrated/build.mjs exits`, e una prova li ricalcola.
+- **L’uscita alle spalle**: passando in basso al centro compare una freccia, se fuori dal quadro c’è una sola uscita: dietro
+  chi guarda o di lato. Il clic fa come per le altre: apre la porta, anche se non si vede, poi la attraversa. La freccia è
+  disegnata come se fosse sul pavimento e punta dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi), mai
+  dentro il quadro. Quando è accesa vince su chi le sta sotto. Con due uscite fuori dal quadro non c’è: sarebbe ambigua.
 - **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
   buia, e da dentro un cab o un treno, non si clicca nessuna uscita. Un treno fermo nasconde il binario di fronte.
 - **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce. Dove c’è una porta

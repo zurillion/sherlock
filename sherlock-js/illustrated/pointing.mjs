@@ -19,7 +19,22 @@ export function commandOf(way, state, entities) {
   return UNNAMED.includes(gate.id) && alone ? 'OPEN DOOR' : `OPEN ${gate.name.toUpperCase()}`;
 }
 /** Of the ways that a picture shows, those that one can take now, with their command. A train at the platforms hides what is across the rails. */
-export const waysNow = (ways, state, entities, train = false) => ways.flatMap(way => { const command = commandOf(way, state, entities), shapes = [...way.shapes ?? [], ...train ? [] : way.beyond ?? []]; return command && shapes.length ? [{ command, shapes }] : []; });
+export const waysNow = (ways, state, entities, train = false) => ways.flatMap(way => { const command = commandOf(way, state, entities), shapes = [...way.shapes ?? [], ...train ? [] : way.beyond ?? []]; return command && ('behind' in way || shapes.length) ? [{ command, shapes, ...('behind' in way ? { behind: way.behind } : {}) }] : []; });
+
+/** The arrow for the way out that is behind us, at the bottom of the picture: it lies on the floor and points to where the way is,
+ * never into the picture. `touch` is where the mouse makes it appear. */
+export const BEHIND = { touch: [[600, 560], [1000, 560], [1000, 720], [600, 720]], top: 570 };
+export function arrow(degrees) {
+  const a = (degrees < 0 ? -1 : 1) * Math.max(90, Math.abs(degrees)) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  return [[-.2, -.75], [.2, -.75], [.2, .05], [.52, .05], [0, .75], [-.52, .05], [-.2, .05]].map(([u, v]) => { const x = u * cos + v * sin, near = 2.6 + v * cos - u * sin; return [Math.round(800 + 300 * x / near), Math.round(431 + 480 / near)]; });
+}
+/** What a figure is made of, without mere lines: a whip and the smoke of a pipe go higher than the head. */
+export const bodyOf = g => [...g.querySelectorAll('path, ellipse, circle, rect, polygon')].filter(e => e.getAttribute('fill') !== 'none' && !e.closest('defs, clipPath, mask'));
+/** The top of the head of a figure, from the boxes of what it is made of: the middle of what is highest. Who lies down has it in the middle. */
+export function headOf(boxes) {
+  const l = boxes.filter(b => b.right > b.left && b.bottom > b.top); if (!l.length) return null; const span = q => [Math.min(...q.map(b => b.left)), Math.max(...q.map(b => b.right))];
+  const top = Math.min(...l.map(b => b.top)), high = Math.max(...l.map(b => b.bottom)) - top, [a, b] = span(l), [c, d] = b - a > high * 1.3 ? [a, b] : span(l.filter(b => b.top < top + high * .06)); return { x: (c + d) / 2, y: top };
+}
 
 /** What the game calls a figure now. Holmes is ME for it, until he wears a disguise: then he is only the person he pretends to be. */
 export const nameOf = (who, entities) => (who === 0 ? 'me' : entities[who].name);
@@ -63,20 +78,27 @@ const SVG = 'http://www.w3.org/2000/svg';
  * a figure. The result is to be called whenever the picture changes, with the ways of the moment and the entities. */
 export function pointAt(box, { ready = () => true, exit = () => {}, person = () => {} }) {
   const label = document.createElement('div'); label.className = 'pointed-name'; label.hidden = true; box.append(label);
-  let ways = [], entities = [], mouse = null, lit = [], frame = 0;
+  let ways = [], entities = [], mouse = null, lit = [], frame = 0, head = null;
   const top = () => [...box.querySelectorAll('.scene')].at(-1);
-  /** What is under the mouse: a person first, though a door is behind; then the smallest way out. */
+  /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind; then the smallest way out. */
   function under({ x, y }) {
-    const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e));
+    const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e)), way = g => ({ command: ways[g.dataset.way].command, behind: 'behind' in ways[g.dataset.way], marks: [g] });
+    const back = here.find(e => e.matches('.behind .show'))?.closest('[data-way]'); if (back && ways[back.dataset.way] && (lit[0] === back || matchMedia('(hover: none)').matches)) return way(back);
     for (const e of here) { const g = e.closest('[data-who], [data-driver]'); if (g) { const who = +(g.dataset.who ?? g.dataset.driver); return { name: nameOf(who, entities), who, marks: g.dataset.who ? [...scene.querySelectorAll(`[data-who="${who}"]`)] : [g] }; } }
-    for (const e of here) { const g = e.closest('[data-way]'), way = ways[g?.dataset.way]; if (way) return { command: way.command, marks: [g] }; }
+    for (const e of here) { const g = e.closest('[data-way]'); if (g && ways[g.dataset.way]) return way(g); }
     return null;
   }
+  /** Where the label goes: over the head of a person, over the arrow, or by the mouse for what the picture shows. */
+  function spot(found, r) {
+    if (found.behind) return { x: box.clientWidth / 2, y: box.clientHeight * BEHIND.top / 720, over: 8 };
+    const at = found.command ? null : head ??= headOf(found.marks.flatMap(bodyOf).map(e => e.getBoundingClientRect()));
+    return at ? { x: at.x - r.left, y: at.y - r.top, over: 8 } : { x: mouse.x - r.left, y: mouse.y - r.top, over: 12 };
+  }
   function light() {
-    frame = 0; const found = mouse && under(mouse); for (const g of lit) g.classList.remove('pointed'); lit = found?.marks ?? []; for (const g of lit) g.classList.add('pointed');
+    frame = 0; const found = mouse && under(mouse); if (found?.marks[0] !== lit[0]) head = null; for (const g of lit) g.classList.remove('pointed'); lit = found?.marks ?? []; for (const g of lit) g.classList.add('pointed');
     box.style.cursor = found ? 'pointer' : ''; label.hidden = !found; if (!found) return;
-    label.textContent = found.command ?? found.name.toUpperCase(); const r = box.getBoundingClientRect(), x = mouse.x - r.left - box.clientLeft, y = mouse.y - r.top - box.clientTop, w = label.offsetWidth, h = label.offsetHeight;
-    label.style.left = `${Math.max(4, Math.min(box.clientWidth - w - 4, x - w / 2))}px`; label.style.top = `${y > h + 18 ? y - h - 12 : y + 24}px`;
+    label.textContent = found.command ?? found.name.toUpperCase(); const r = box.getBoundingClientRect(), w = label.offsetWidth, h = label.offsetHeight, { x, y, over } = spot(found, { left: r.left + box.clientLeft, top: r.top + box.clientTop });
+    label.style.left = `${Math.max(4, Math.min(box.clientWidth - w - 4, x - w / 2))}px`; label.style.top = `${y > h + over + 6 ? y - h - over : over > 8 ? y + 24 : 4}px`;
   }
   const soon = () => { frame ||= requestAnimationFrame(light); };
   // A finger has no place until it touches: it points and clicks at once.
@@ -85,10 +107,12 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
   box.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); }); // The cursor stays in the line.
   box.addEventListener('click', e => { const found = under({ x: e.clientX, y: e.clientY }); if (!found) return; if (found.command) exit(found.command); else person(found.name); soon(); });
   return (next, people) => {
-    ways = next; entities = people; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
+    ways = next; entities = people; head = null; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
     const svg = document.createElementNS(SVG, 'svg'); svg.setAttribute('class', 'ways'); svg.setAttribute('viewBox', '0 0 1600 720'); svg.setAttribute('aria-hidden', 'true');
     // Two outlines: one takes the mouse and never changes, the other is what one sees.
-    ways.forEach((way, i) => { const g = document.createElementNS(SVG, 'g'), d = way.shapes.map(l => `M${l.map(p => p.join(' ')).join('L')}Z`).join(''); g.dataset.way = i; for (const name of ['touch', 'show']) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', name); p.setAttribute('d', d); g.append(p); } svg.append(g); });
+    const line = shapes => shapes.map(l => `M${l.map(p => p.join(' ')).join('L')}Z`).join('');
+    ways.forEach((way, i) => { const g = document.createElementNS(SVG, 'g'), back = 'behind' in way; g.dataset.way = i; if (back) g.setAttribute('class', 'behind');
+      for (const [name, d] of [['touch', line(back ? [BEHIND.touch] : way.shapes)], ['show', line(back ? [arrow(way.behind)] : way.shapes)]]) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', name); p.setAttribute('d', d); g.append(p); } svg.append(g); });
     scene.append(svg); soon();
   };
 }
