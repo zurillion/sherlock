@@ -1,6 +1,7 @@
 // Two doors of the Browns' house cannot be called by their name. The dictionary
 // has SIDE and BEDROOM as nouns, for EAST SIDE and BASILS BEDROOM, and a noun
-// ends its phrase: DOOR is never read, and nothing here is a SIDE.
+// ends its phrase: DOOR is never read, and nothing here is a SIDE. A third door,
+// to Tricia's kitchen, is there on the map, but its own record leaves out both rooms.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -52,4 +53,26 @@ test('With the class of those two words changed in memory, the original opens th
     session.game.m[address] = 0x6F;
     assert.equal(say(session, `OPEN ${name.toUpperCase()}`), `You open the ${name}.`);
   }
+});
+
+test('The door of Tricia’s kitchen cannot be opened from there, in the original and in the rebuilt engine alike', () => {
+  const absent = data.rooms.flatMap(room => room.exits.filter(exit => exit.gate && !data.entities.find(e => e.id === exit.gate).rooms.includes(room.id)).map(exit => [room.id, exit.target, exit.gate]));
+  assert.deepEqual(absent, [[47, 48, 50], [48, 47, 50]], 'no other door is missing from its rooms');
+  for (const make of [original, rebuilt]) {
+    const session = make(47), no = 'I SEE NO PLAIN DOOR THAT YOU CAN ';
+    assert.equal(say(session, 'OPEN PLAIN DOOR'), `${no}OPEN`);
+    assert.equal(say(session, 'OPEN ALL'), 'You open the ornate door. You open the thick heavy door. You open the wall safe.');
+    assert.equal(say(session, 'SOUTH'), 'YOU CANNOT GO SOUTH.');
+    // The same door, opened in Baker Street.
+    session.game.teleport(8); assert.match(say(session, 'OPEN PLAIN DOOR'), /^You open the plain door\./);
+    session.game.teleport(47); assert.equal(say(session, 'CLOSE PLAIN DOOR'), `${no}CLOSE`);
+    assert.match(say(session, 'SOUTH'), /^You go south\./);
+  }
+});
+
+test('With those two rooms written in the record of the door, the original opens it', () => {
+  const session = original(47), m = session.game.m, places = session.game.record(50) + 15, count = m[places - 15];
+  assert.equal(say(session, 'OPEN PLAIN DOOR'), 'I SEE NO PLAIN DOOR THAT YOU CAN OPEN');
+  for (const [from, to] of [[57, 47], [59, 48]]) m[places + m.subarray(places, places + count).indexOf(from)] = to;
+  assert.equal(say(session, 'OPEN PLAIN DOOR'), 'You open the plain door.');
 });

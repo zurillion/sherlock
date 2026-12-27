@@ -68,8 +68,11 @@ Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
 
 ## 5. Il gioco
 
-- [ ] **Opzione «porte separate»**, più in là. Spenta all’inizio: dà a ogni edificio le sue porte e corregge le
-  stranezze elencate in [Porte condivise](PORTE-E-NOTIFICHE.md). Senza l’opzione il gioco resta fedele all’originale.
+- [ ] **Opzione «porte separate»**, più in là. Spenta all’inizio: senza, il gioco resta fedele all’originale. Le cause sono
+  spiegate in [Porte condivise](PORTE-E-NOTIFICHE.md). Corregge tre cose:
+  - [ ] ogni edificio ha le sue porte: aprirne una non ne apre altre altrove;
+  - [ ] in casa Brown `SIDE DOOR` e `BEDROOM DOOR` rispondono al loro nome;
+  - [ ] la porta fra il salotto e la cucina di Tricia si può aprire e chiudere da lì.
 - [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
   imitare un guasto. Capita di rado.
 

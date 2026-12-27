@@ -113,10 +113,17 @@ apre o la chiude in tutti.
 ## La cucina di Tricia non si apre da lì
 
 La `plain door` unisce anche 47 e 48, ma l’elenco dei luoghi in cui l’entità 50 è
-presente non li comprende. Nel salotto di Tricia `OPEN PLAIN DOOR` risponde quindi che
-la porta non si vede, e `SOUTH` funziona solo se la stessa porta è già aperta per un
-altro motivo: per esempio perché Holmes ha aperto lo sgabuzzino di Baker Street prima di
-uscire. L’immagine mostra la porta aperta o chiusa come dice il gioco.
+presente non li comprende: nel record ci sono 65, 68, 98, 99, 34, 36, 8, 9, 57 e 59. L’uscita
+la usa e la descrizione la nomina, ma per il gioco in quelle due stanze la porta non c’è. Nel
+salotto di Tricia `OPEN PLAIN DOOR` risponde quindi `I SEE NO PLAIN DOOR THAT YOU CAN OPEN`, e
+`OPEN ALL` apre le altre due porte e la cassaforte, ma non quella. `SOUTH` funziona solo se la
+stessa porta è già aperta per un altro motivo: per esempio perché Holmes ha aperto lo sgabuzzino
+di Baker Street prima di uscire. Dalla cucina è lo stesso: se la porta è chiusa non si esce.
+L’immagine mostra la porta aperta o chiusa come dice il gioco.
+
+È l’unica porta del gioco che manca dalle stanze in cui serve. Originale e ricostruzione danno
+le stesse risposte. Controprova sul programma originale in memoria: scrivendo 47 e 48 al posto di
+57 e 59 nel record della porta, `OPEN PLAIN DOOR` la apre. Vedi `test/unnamed-doors.test.mjs`.
 
 ## Due porte che non si possono nominare
 
@@ -152,5 +159,6 @@ Holmes può raccoglierlo. Vuotata la cassaforte di Tricia, `PUT SLEEPING BASIL P
 WALL SAFE` lo mette dentro e `CLOSE WALL SAFE` lo chiude: da lì `BASIL` non si vede più.
 Verificato nella ricostruzione il 27 dicembre 2026 e conservato.
 
-Queste stranezze restano come sono. Un’opzione «porte separate», da fare solo se
-richiesta, è annotata in [Cose da fare](COSE-DA-FARE.md).
+Queste stranezze restano come sono. Un’opzione «porte separate», spenta all’inizio, correggerà
+le porte condivise, le due porte senza nome e quella della cucina di Tricia: è annotata in
+[Cose da fare](COSE-DA-FARE.md). Basil nella cassaforte non ne fa parte.
