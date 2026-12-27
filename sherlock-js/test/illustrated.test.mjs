@@ -143,6 +143,10 @@ test('Holmes and Basil have two ways to hold a cane, on their feet and in a trai
   assert.deepEqual(await ways('baker-street-room'), {});
 });
 
+test('Every way of holding a cane belongs to somebody the page can ask for', async () => {
+  for (const scene of SCENES) { const open = []; for (const [tag] of (await image(scene, LIGHTS[0])).matchAll(/<g\b[^>]*>|<\/g>/g)) { if (tag === '</g>') { open.pop(); continue; } if (!tag.endsWith('/>')) open.push(tag); if (tag.includes('data-grip=')) assert(open.some(t => t.includes('data-who=')), `${scene.key}: a cane of nobody`); } }
+});
+
 test('The preview has a name for everything that can be hidden or opened', async () => {
   const page = await readFile(new URL('../illustrated/gallery.html', import.meta.url), 'utf8'), names = list => new Set([...page.match(new RegExp(`const ${list} = \\{([^}]*)\\}`))[1].matchAll(/(\d+): '/g)].map(m => m[1])), found = { OBJECTS: new Set(), GATES: new Set() };
   for (const scene of SCENES) { const svg = await image(scene, LIGHTS[0]); for (const [list, name] of [['OBJECTS', 'object'], ['GATES', 'gate']]) for (const [, id] of svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))) found[list].add(id); }
