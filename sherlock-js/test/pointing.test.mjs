@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { arrow, commandOf, headOf, insertName, keepLine, nameOf, pointAt, waysNow } from '../illustrated/pointing.mjs';
+import { arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, pointAt, waysNow } from '../illustrated/pointing.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const data = await read('../data/game.json'), exits = await read('../illustrated/images/exits.json');
@@ -86,6 +86,13 @@ test('A secret way can be clicked once it is open, and a train hides what is acr
   assert.equal(commandOf(exits[5][0], state(), world.entities), null, 'not an exit of this place');
 });
 
+test('A click on a cab gets Holmes into the one that lights up', () => {
+  const aboard = (cabs, id) => { const { session, world, play } = game(), room = cabs.includes(109) && !cabs.includes(30) ? 50 : 18; session.game.teleport(room); for (const cab of cabs) world.entities[cab].rooms = [room]; const { cab, command } = boarding(id, cabs); assert.match(play(command), /You climb into the (hansom|police) cab/); assert.equal(world.entities[world.player].parent, cab, `${command}, ${cabs}`); return `${command} ${cab}`; };
+  assert.equal(aboard([30], 30), 'CLIMB INTO CAB 30'); assert.equal(aboard([33], 33), 'CLIMB INTO CAB 33'); assert.equal(aboard([109], 109), 'CLIMB INTO CAB 109');
+  assert.equal(aboard([30, 33], 33), 'CLIMB INTO CAB 30', 'the game knows no way to choose the second'); assert.equal(aboard([30, 33], 30), 'CLIMB INTO CAB 30');
+  assert.equal(aboard([30, 109], 109), 'CLIMB INTO POLICE CAB 109'); assert.equal(aboard([30, 109], 30), 'CLIMB INTO CAB 30');
+});
+
 test('A click on a way out keeps the line that was being written', () => {
   const field = { value: 'SAY TO WAT', selectionStart: 10, selectionEnd: 10, setSelectionRange(a, b) { this.selectionStart = a; this.selectionEnd = b; } }, sent = [];
   keepLine(field, () => { field.value = 'NORTH'; sent.push(field.value); field.value = ''; field.selectionStart = field.selectionEnd = 0; }); assert.deepEqual(sent, ['NORTH']); assert.deepEqual([field.value, field.selectionStart, field.selectionEnd], ['SAY TO WAT', 10, 10]);
@@ -99,6 +106,9 @@ test('In the picture a person comes before the door behind, and nothing answers 
     const { world } = game(), show = pointAt(box, { ready: () => ready, exit: c => said.push(`> ${c}`), person: n => said.push(n) }), click = (...l) => { here = l; events.click({ clientX: 1, clientY: 1 }); return said.splice(0); };
     show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities);
     assert.deepEqual(click(door, wall, watson), ['watson']); assert.deepEqual(click(door, wall), ['> NORTH']); assert.deepEqual(click(wall), []); assert.deepEqual(click(outside, door), ['> NORTH'], 'the picture that is fading away does not answer');
+    // A cab hides the door behind it, and has its cabbie on the box; its lamps light the street and are nothing to click.
+    const cab = { ...element({ cab: '30' }), querySelector: () => watson, getAttribute: () => 'inline' }, lamps = element({ cab: '30' }); show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, [30]);
+    assert.deepEqual(click(door, cab), ['> CLIMB INTO CAB']); assert.deepEqual(click(door, element({ driver: '31' }), cab), ['cabbie']); assert.deepEqual(click(lamps, door), ['> NORTH']);
     // The arrow is under the feet of Watson until it shows; then it is over them.
     const back = element({ way: '1' }), tip = { ...element(), matches: what => what === '.behind .show', closest: what => (what === '[data-way]' ? back : null) }, touch = { ...element(), closest: what => (what === '[data-way]' ? back : null) }; box.getBoundingClientRect = () => ({ left: 0, top: 0 });
     show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }, { command: 'SOUTH', shapes: [], behind: 180 }], world.entities);

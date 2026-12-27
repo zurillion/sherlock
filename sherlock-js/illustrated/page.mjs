@@ -20,7 +20,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), e sulle persone per scriverne il nome nel comando; in basso al centro una freccia porta all’uscita che resta alle spalle.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab per salirci e sulle persone per scriverne il nome nel comando; in basso al centro una freccia porta all’uscita che resta alle spalle.';
   return picture;
 }
 
@@ -85,7 +85,7 @@ function follow() {
 
 try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
-  // A click on a way out is worth a command, and one on a person writes the name.
+  // A click on a way out or a cab is worth a command, and one on a person writes the name.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
   const show = createPicture(arrange(), scenes, { point }); nightSwitch(show); follow();
   const voice = speaker({ go }); modelSwitch(voice.id);

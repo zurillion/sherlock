@@ -79,7 +79,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     showCast(root, weeping() ? inTears(stage.cast) : stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
     // From inside a cab or a train, or where the lamps are out, no way shows.
-    const scene = scenes.find(s => s.key === stage.key), blind = scene?.room !== now.state.room || stage.dark && root.querySelector('[data-dark]'); pointed?.(blind ? [] : waysNow(scene.ways ?? [], now.state, now.entities, Boolean(held.near || held.far)), now.entities);
+    const scene = scenes.find(s => s.key === stage.key), blind = scene?.room !== now.state.room || stage.dark && root.querySelector('[data-dark]'); pointed?.(blind ? [] : waysNow(scene.ways ?? [], now.state, now.entities, Boolean(held.near || held.far)), now.entities, stage.cabs);
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);

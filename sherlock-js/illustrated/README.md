@@ -61,7 +61,7 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
-- **Cliccare**: su un’uscita o su una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
+- **Cliccare**: su un’uscita, un cab o una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
@@ -121,7 +121,7 @@ pagina generale; quella a schermo intero ne ha una sua.
 Il mouse è un altro modo di scrivere: il gioco riceve lo stesso testo, e le regole non sanno nulla del clic. È
 un’aggiunta nostra, l’originale non ce l’ha. Le decisioni sono in `pointing.mjs`, comune alle due pagine. Passando
 sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà. Quello di una persona
-resta fermo sopra la sua testa.
+o di un cab resta fermo lì sopra.
 
 - **Uscite**: un clic su una porta, una scala, una strada, un sentiero o il binario di fronte dà il comando per andarci
   (`NORTH`, `UP`…). Se la porta è chiusa il primo clic la apre (`OPEN YOUR DOOR`) e il secondo la attraversa. Il
@@ -131,6 +131,10 @@ resta fermo sopra la sua testa.
   (`SAY TO WAT` → `SAY TO WATSON`), prende il posto di ciò che è selezionato e segue le maiuscole della riga. Holmes è
   `ME`; quando è travestito il gioco non lo riconosce più così, e il clic scrive `CHINA MAN` o `OLD MAN`. Si possono
   cliccare anche i cocchieri e l’agente a cassetta. Se una persona sta davanti a una porta, vince la persona.
+- **Cab**: un clic sulla carrozza o sul cavallo dà `CLIMB INTO CAB`, e Holmes sale; sul cocchiere scrive il nome, come sulle
+  altre persone. Vale anche per il cab della polizia: il comando è lo stesso, tranne quando accanto c’è un hansom, e allora
+  serve `CLIMB INTO POLICE CAB`. Con due hansom nella stessa strada il gioco fa salire sempre sul primo del suo elenco e non
+  ha parole per scegliere l’altro: per questo si illumina quello, anche passando sul secondo.
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
   si vede davvero: un’uscita nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I

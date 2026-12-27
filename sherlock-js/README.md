@@ -42,8 +42,8 @@ l’immagine della locazione con il testo sotto, a destra la stessa mappa. È la
 stessa partita del motore JavaScript autonomo, e passando dall’una all’altro si
 continua da dove si era. A schermo intero, senza mappa e con una partita sua:
 <http://127.0.0.1:8768/illustrated/>. Sono disegnati tutti i luoghi
-del gioco, di giorno e di notte. Nelle immagini si può cliccare su molte uscite, per prenderle, e sulle
-persone, per scriverne il nome nel comando. Come funziona e come si disegnano le immagini: [illustrated/README.md](illustrated/README.md).
+del gioco, di giorno e di notte. Nelle immagini si può cliccare su molte uscite, per prenderle, sui cab,
+per salirci, e sulle persone, per scriverne il nome nel comando. Come funziona e come si disegnano le immagini: [illustrated/README.md](illustrated/README.md).
 
 La barra verticale fra gioco e mappa si trascina per dare più spazio all’uno o
 all’altra; con un doppio clic torna la divisione iniziale. La scelta resta nel

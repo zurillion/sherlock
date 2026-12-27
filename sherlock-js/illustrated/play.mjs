@@ -116,7 +116,7 @@ $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').chec
 const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() }).start();
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
-// A click on a way out is worth a command, and one on a person writes the name.
+// A click on a way out or a cab is worth a command, and one on a person writes the name.
 const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: name => putName($('command'), name) };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 

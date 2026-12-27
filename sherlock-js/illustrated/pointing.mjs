@@ -1,5 +1,5 @@
 // What one can point at in a picture: the ways out, which are worth the command that takes
-// there, and the people, whose name goes into the line that is being written. Presentation
+// there, the cabs, to climb into, and the people, whose name goes into the line that is being written. Presentation
 // only: the game receives the same text that one could type, and knows nothing of the mouse.
 const VISIBLE = 128, PASSABLE = 32 | 8;
 const WORDS = { N: 'NORTH', S: 'SOUTH', E: 'EAST', W: 'WEST', NE: 'NORTHEAST', NW: 'NORTHWEST', SE: 'SOUTHEAST', SW: 'SOUTHWEST', UP: 'UP', DOWN: 'DOWN' };
@@ -35,6 +35,11 @@ export function headOf(boxes) {
   const l = boxes.filter(b => b.right > b.left && b.bottom > b.top); if (!l.length) return null; const span = q => [Math.min(...q.map(b => b.left)), Math.max(...q.map(b => b.right))];
   const top = Math.min(...l.map(b => b.top)), high = Math.max(...l.map(b => b.bottom)) - top, [a, b] = span(l), [c, d] = b - a > high * 1.3 ? [a, b] : span(l.filter(b => b.top < top + high * .06)); return { x: (c + d) / 2, y: top };
 }
+
+/** What a click on a cab is worth, `cabs` being those that wait here, and which one Holmes gets into: with two hansoms the
+ * game always takes the first of its list. The cab of the police needs its whole name only beside a hansom. */
+const POLICE = 109;
+export function boarding(id, cabs) { const hansoms = cabs.filter(c => c !== POLICE); return id === POLICE ? { cab: id, command: hansoms.length ? 'CLIMB INTO POLICE CAB' : 'CLIMB INTO CAB' } : { cab: Math.min(id, ...hansoms), command: 'CLIMB INTO CAB' }; }
 
 /** What the game calls a figure now. Holmes is ME for it, until he wears a disguise: then he is only the person he pretends to be. */
 export const nameOf = (who, entities) => (who === 0 ? 'me' : entities[who].name);
@@ -74,24 +79,26 @@ export function keepLine(field, send) { const { value, selectionStart, selection
 
 // --- The picture ---------------------------------------------------------
 const SVG = 'http://www.w3.org/2000/svg';
-/** Makes a picture answer to the mouse. `ready` says if the game takes a command; `exit` gets the command of a way out, `person` the name of
- * a figure. The result is to be called whenever the picture changes, with the ways of the moment and the entities. */
+/** Makes a picture answer to the mouse. `ready` says if the game takes a command; `exit` gets the command of a way out or of a cab, `person` the name of
+ * a figure. The result is to be called whenever the picture changes, with the ways of the moment, the entities and the cabs that wait. */
 export function pointAt(box, { ready = () => true, exit = () => {}, person = () => {} }) {
   const label = document.createElement('div'); label.className = 'pointed-name'; label.hidden = true; box.append(label);
-  let ways = [], entities = [], mouse = null, lit = [], frame = 0, head = null;
+  let ways = [], entities = [], cabs = [], mouse = null, lit = [], frame = 0, head = null;
   const top = () => [...box.querySelectorAll('.scene')].at(-1);
-  /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind; then the smallest way out. */
+  /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind; then a cab; then the smallest way out. */
   function under({ x, y }) {
     const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e)), way = g => ({ command: ways[g.dataset.way].command, behind: 'behind' in ways[g.dataset.way], marks: [g] });
     const back = here.find(e => e.matches('.behind .show'))?.closest('[data-way]'); if (back && ways[back.dataset.way] && (lit[0] === back || matchMedia('(hover: none)').matches)) return way(back);
-    for (const e of here) { const g = e.closest('[data-who], [data-driver]'); if (g) { const who = +(g.dataset.who ?? g.dataset.driver); return { name: nameOf(who, entities), who, marks: g.dataset.who ? [...scene.querySelectorAll(`[data-who="${who}"]`)] : [g] }; } }
+    for (const e of here) { const g = e.closest('[data-who], [data-driver]'); if (g) { const who = +(g.dataset.who ?? g.dataset.driver); return { name: nameOf(who, entities), figure: true, marks: g.dataset.who ? [...scene.querySelectorAll(`[data-who="${who}"]`)] : [g] }; } }
+    // The light of its lamps is a group of its own: the cab is the one with somebody on the box.
+    for (const e of here) { const g = e.closest('[data-cab]'); if (g?.querySelector('[data-driver]') && cabs.includes(+g.dataset.cab)) { const { cab, command } = boarding(+g.dataset.cab, cabs); return { command, figure: true, marks: [...scene.querySelectorAll(`[data-cab="${cab}"]`)].filter(q => q.querySelector('[data-driver]') && q.getAttribute('display') !== 'none') }; } }
     for (const e of here) { const g = e.closest('[data-way]'); if (g && ways[g.dataset.way]) return way(g); }
     return null;
   }
-  /** Where the label goes: over the head of a person, over the arrow, or by the mouse for what the picture shows. */
+  /** Where the label goes: over the head of a person, over a cab, over the arrow, or by the mouse for the other ways out. */
   function spot(found, r) {
     if (found.behind) return { x: box.clientWidth / 2, y: box.clientHeight * BEHIND.top / 720, over: 8 };
-    const at = found.command ? null : head ??= headOf(found.marks.flatMap(bodyOf).map(e => e.getBoundingClientRect()));
+    const at = !found.figure ? null : head ??= headOf(found.marks.flatMap(bodyOf).map(e => e.getBoundingClientRect()));
     return at ? { x: at.x - r.left, y: at.y - r.top, over: 8 } : { x: mouse.x - r.left, y: mouse.y - r.top, over: 12 };
   }
   function light() {
@@ -106,8 +113,8 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
   box.addEventListener('pointerleave', () => { mouse = null; soon(); });
   box.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); }); // The cursor stays in the line.
   box.addEventListener('click', e => { const found = under({ x: e.clientX, y: e.clientY }); if (!found) return; if (found.command) exit(found.command); else person(found.name); soon(); });
-  return (next, people) => {
-    ways = next; entities = people; head = null; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
+  return (next, people, waiting = []) => {
+    ways = next; entities = people; cabs = waiting; head = null; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
     const svg = document.createElementNS(SVG, 'svg'); svg.setAttribute('class', 'ways'); svg.setAttribute('viewBox', '0 0 1600 720'); svg.setAttribute('aria-hidden', 'true');
     // Two outlines: one takes the mouse and never changes, the other is what one sees.
     const line = shapes => shapes.map(l => `M${l.map(p => p.join(' ')).join('L')}Z`).join('');
