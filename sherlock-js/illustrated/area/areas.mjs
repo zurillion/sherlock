@@ -1,6 +1,7 @@
 // The models there are: what the page (../model-3d.html) needs to know of each area. The areas are
 // not joined to each other: from one to the next one goes by cab or by train, and the game does not
 // say how far. For a new one: its measures in plans.mjs, its bodies and its words here.
+import { ALDERSGATE } from './aldersgate-solids.mjs';
 import { CAMDEN } from './camden-solids.mjs';
 import { eye, foot, places } from './leatherhead.mjs';
 import * as leatherhead from './leatherhead.mjs';
@@ -12,7 +13,8 @@ import { SIDMOUTH } from './sidmouth-solids.mjs';
 import { TONE, solids } from './solids.mjs';
 
 /** `levels`: how much of the houses is cut away, `views`: from where they are seen, each with the word of its button; `boxes`: the
- *  words of what can be hidden; `sun`: where the light comes from; `shade`: the middle and the half width of what throws a shadow. */
+ *  words of what can be hidden; `sun`: where the light comes from; `shade`: the middle and the half width of what throws a shadow;
+ *  `under`: the places in the open air that have a roof over them, seen better without it. */
 const LEATHERHEAD = {
   key: 'leatherhead', name: 'Leatherhead', at: 'a Leatherhead', title: 'Leatherhead in un modellino: dove stanno le locazioni e cosa si vede da ognuna',
   houses: leatherhead.HOUSES, eyes: leatherhead.EYES, eye, all: Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), solids, tone: TONE, notes: NOTES, sun: [.72, .2, .66], shade: [[-10, 0, 0], 128], far: [70, 34],
@@ -26,4 +28,4 @@ const LEATHERHEAD = {
 };
 
 /** In the order of the menu: London, then the country. The first model shown, when nobody says which, is START. */
-export const AREAS = { portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD }, START = 'leatherhead';
+export const AREAS = { portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, aldersgate: ALDERSGATE, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD }, START = 'leatherhead';

@@ -13,7 +13,7 @@ const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are
 // Leatherhead also have a room where they are shunted from one platform to the other.
 const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <= 41 ? UNDERGROUND : id === 42 || id === 43 ? COUNTRY : null;
 
-const ACROSS = { 20: 21, 21: 20, 22: 23, 23: 22, 54: 55, 55: 54 }; // The platforms of King's Cross and Leatherhead, in pairs with the rails between.
+const ACROSS = { 16: 17, 17: 16, 20: 21, 21: 20, 22: 23, 23: 22, 54: 55, 55: 54 }; // The platforms of the stations, in pairs with the rails between.
 
 /** Night begins and ends when the rules say it gets dark (World.timeClass). */
 export function lightOf({ hour, period }) {

@@ -95,7 +95,7 @@ export function createPicture(box, scenes, { chance = Math.random } = {}) {
     // The state may have moved on while the file was loading: dress it as it is now.
     const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; if (place !== now.state.room) { place = now.state.room; grips = {}; } dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
-    for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : []), ...(stage.trains.near ? [state.room < 22 ? 2 : 3] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
+    for (const room of [...state.exits.map(e => e.target), ...(stage.cabs.length ? [1] : []), ...(stage.trains.near ? [state.room >= 22 && ![26, 27, 30, 31].includes(state.room) ? 3 : 2] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
   }
   draw.hear = text => { if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
   draw.night = on => { night = on; return now && draw(now.state, now.entities); };

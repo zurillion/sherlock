@@ -11,6 +11,7 @@ const LONDON = {
   sidmouth: { plan: await import('../illustrated/area/sidmouth.mjs'), art: await import('../illustrated/art/sidmouth-street.mjs'), here: [40, 41, 42, 43, 44] },
   parliament: { plan: await import('../illustrated/area/parliament.mjs'), art: await import('../illustrated/art/parliament-street.mjs'), here: [10, 11] },
   slater: { plan: await import('../illustrated/area/slater.mjs'), art: await import('../illustrated/art/slater-street.mjs'), here: [12, 13] },
+  aldersgate: { plan: await import('../illustrated/area/aldersgate.mjs'), art: await import('../illustrated/art/aldersgate-street.mjs'), here: [14, 15, 16, 17] },
 };
 const WAY = Object.fromEntries(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((d, i) => [d, i * 45])), bearing = ([x, y]) => (Math.atan2(x, y) * 180 / Math.PI + 360) % 360, apart = (a, b) => Math.abs((a - b + 540) % 360 - 180);
 const within = ([a, b, c, d], [x, y], m = 0) => x > a + m && x < c - m && y > b + m && y < d - m, wallOf = ([x0, y0, x1, y1], { x, y }) => y > y0 && y < y1 ? x === x0 ? [-1, 0] : x === x1 ? [1, 0] : null : x > x0 && x < x1 ? y === y0 ? [0, -1] : y === y1 ? [0, 1] : null : null;

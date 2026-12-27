@@ -116,7 +116,7 @@ export function house(out, key, H = HOUSES[key], put = place(key)) {
     const [x0, y0, x1, y1] = r.rect; if (r.walls) { const g = body(0); g.box([x0, y0, -1.1], [x1, y1, r.low - .05], { w: H.wall, e: H.wall, s: H.wall, n: H.wall, top: CUT }); g.box([x0 - .04, (y0 + y1) / 2 - .5, 0], [x0, (y0 + y1) / 2 + .5, 2], OAK); }
     if (r.porch) { const g = body(0); for (const x of [x0 + .1, x1 - .35]) g.box([x, y1 - .3, -.4], [x + .25, y1 - .05, r.low], H.trim); g.box([x0, y0, -.6], [x1, y1, -.03], STONE); }
   }
-  for (const c of H.chimneys) { const cut = H.floors.map(f => f.z); cut.forEach((z, i) => body(i).breast(c, z, cut[i + 1] ?? z + H.floors[i].h, blend(BRICK, H.wall, .3), H.floors[i])); const z = H.floors.at(-1); top.stack(c, z.z + z.h, 99, blend(BRICK, H.wall, .3)); }
+  for (const c of H.chimneys) { const cut = H.floors.map(f => f.z); cut.forEach((z, i) => z >= (c[5] ?? 0) && body(i).breast(c, z, cut[i + 1] ?? z + H.floors[i].h, blend(BRICK, H.wall, .3), H.floors[i])); const z = H.floors.at(-1); top.stack(c, z.z + z.h, 99, blend(BRICK, H.wall, .3)); }
   for (const s of H.stairs) { const n = Math.round((s.z1 - s.z0) / .185), X = s.from[1] === s.to[1], b = body(0); for (let i = 0; i < n; i++) { const p = k => (X ? s.from[0] : s.from[1]) + (X ? s.to[0] - s.from[0] : s.to[1] - s.from[1]) * k / n, u = [p(i), p(i + 1)].sort((a, c) => a - c), z = s.z0 + (s.z1 - s.z0) * (i + 1) / n, c = X ? s.from[1] : s.from[0], h = s.w / 2; b.box(X ? [u[0], c - h, Math.max(0, z - .45)] : [c - h, u[0], Math.max(0, z - .45)], X ? [u[1], c + h, z] : [c + h, u[1], z], { w: '#8a6440', e: '#8a6440', s: '#8a6440', n: '#8a6440', top: '#b0523c', under: '#6b4a30' }); } }
 }
 

@@ -6,7 +6,7 @@ export const HEIGHT = 1.62;
 
 /**
  * The functions that every plan answers with (see plans.mjs).
- * houses: as in portman.mjs, already put in the area (at, turn). eyes: { in | nothing, at, to | yaw, f, hy }, in the frame,
+ * houses: as in portman.mjs, already put in the area (at, turn). eyes: { in | nothing, at, to | yaw, f, hy, cx }, in the frame,
  * or in the plan of the house. spots: the places in the open air, { id: [x, y] } in the frame. grounds: flat pieces, the later over
  * the earlier, { rect, z }. barred(p): why one cannot stand on a point of the frame.
  */
@@ -20,7 +20,7 @@ export function city({ houses = {}, turn = 0, eyes, spots = {}, grounds = [], ba
     for (const { r, f, floor, house, H } of rooms) { const [x0, y0, x1, y1] = r.rects[0]; all[r.id] = { id: r.id, house, floor, at: place(house)([(x0 + x1) / 2, (y0 + y1) / 2]), z: H.z + f.z, area: r.rects.reduce((a, [p, q, m, n]) => a + (m - p) * (n - q), 0) }; } return all;
   }
   /** The camera of a place in the frame of what it is drawn with: the plan of its house, or the street. */
-  function view(id) { const { in: house, at, to, yaw, f = 680, hy = 400, z = HEIGHT } = eyes[id], own = house && rooms.find(q => q.r.id === +id); return { at: [...at, (own ? own.H.z + own.f.z : level(at)) + z], yaw: yaw ?? Math.atan2(to[0] - at[0], to[1] - at[1]) / rad, f, hy, cx: 800 }; }
+  function view(id) { const { in: house, at, to, yaw, f = 680, hy = 400, cx = 800, z = HEIGHT } = eyes[id], own = house && rooms.find(q => q.r.id === +id); return { at: [...at, (own ? own.H.z + own.f.z : level(at)) + z], yaw: yaw ?? Math.atan2(to[0] - at[0], to[1] - at[1]) / rad, f, hy, cx }; }
   /** The same camera on the compass, ready for the model. */
   function eye(id) { const v = view(id), h = eyes[id].in, [x, y] = (h ? place(h) : T)(v.at.slice(0, 2)); return { ...v, at: [x, y, v.at[2]], yaw: v.yaw - (h ? houses[h].turn : turn) }; }
   return { T, back, place, places, view, eye, foot: id => places()[id], ground: (x, y) => level(back([x, y])), level, barred: p => barred(back(p)) };

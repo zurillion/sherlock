@@ -1,0 +1,43 @@
+// What the three underground stations of London have in common, in metres: a cutting between two walls of
+// brick, platforms below the street, a roof of iron and glass from wall to wall. In every plan the rails
+// run along y. A station is a list of data, RAILWAY; here are its grounds, where one can stand, and its
+// solids for the model. art/railway.mjs draws the pictures from the same list.
+import { shade } from './town-solids.mjs';
+
+/** From the platform down to the top of the rails, and to the stones they lie on. */
+export const RAIL = -.62, BED = -.8, THICK = .9;
+/** The two lines of a pair of tracks: how far from the edge of the platform their middle is. */
+export const LINE = 1.55;
+/** Where a stair has its foot and its head: `up` is the side it climbs to. */
+export const climbs = ({ rect: [, y0, , y1], up }) => up === 'N' ? [y0, y1] : [y1, y0];
+/** The outline of the roof from wall to wall, over the platforms: t from 0 to 1. */
+export function curve({ x: [x0, x1], z, roof: { kind, spring, rise } }, t) {
+  if (kind === 'bow') { const u = 2 * t - 1; return [x0 + (x1 - x0) * t, z + spring + rise * (1 - u * u)]; }
+  const a = Math.PI * t; return [(x0 + x1) / 2 - (x1 - x0) / 2 * Math.cos(a), z + spring + rise * Math.sin(a)];
+}
+export const bays = ({ y: [y0, y1], roof: { bay } }) => { const n = Math.round((y1 - y0) / bay); return Array.from({ length: n + 1 }, (_, i) => y0 + (y1 - y0) * i / n); };
+
+export function grounds({ y: [y0, y1], z, decks, beds, tail = 40 }) {
+  return [...beds.map(([a, b]) => ({ kind: 'cinders', rect: [a - .01, y0, b + .01, y1 + tail], z: z + BED, who: 'binari', run: 'y', color: '#6b6054', rail: true })), ...decks.map(d => ({ kind: 'flags', rect: [d.x[0], y0, d.x[1], y1], z, who: 'marciapiedi dei treni', run: 'y', color: '#b9ab8c', rail: true }))];
+}
+/** Why one cannot stand on a point of the station. */
+export function shut(R, [x, y]) {
+  const { x: [x0, x1], y: [y0, y1], decks, stairs = [] } = R; if (x < x0 || x > x1 || y < y0 || y > y1) return 'wall'; const d = decks.find(d => x > d.x[0] && x < d.x[1]); if (!d) return 'tracks'; if (x < d.x[0] + (d.x[0] === x0 ? .25 : .55) || x > d.x[1] - (d.x[1] === x1 ? .25 : .55)) return d.x[0] === x0 && x < x0 + .25 || d.x[1] === x1 && x > x1 - .25 ? 'wall' : 'edge';
+  return stairs.some(({ rect: [a, b, c, e] }) => x > a - .2 && x < c + .2 && y > b - .2 && y < e + .2) ? 'stair' : null;
+}
+
+/** The station made solid. `key`: the house whose upper layers go away with the roofs. */
+export function solids(on, R, key) {
+  const { x: [x0, x1], y: [y0, y1], z, decks, beds, roof, stairs = [], bridges = [], brick = '#b08a56', iron = '#2c3a36', wall = roof.spring, ends = {}, step = roof.bay, tail = 24 } = R, W = on('wall', 'muri della trincea'), top = z + wall, low = shade(brick, .3), P = on('rail', 'stazione');
+  for (const [a, b] of [[x0 - THICK, x0], [x1, x1 + THICK]]) W.box([a, y0, z - 1.2], [b, y1, top], brick).box([a - .05, y0, top], [b + .05, y1, top + .25], '#d6c69c', { edge: false }); if (tail && ends.N?.kind === 'open') for (const [a, b] of [[x0 - THICK, x0], [x1, x1 + THICK]]) W.box([a, y1, z - 1.2], [b, y1 + tail, .5], brick); if (tail && ends.N?.kind === 'open') W.box([x0, y1, z - 1.2], [x1, y1 + tail, z + BED], '#6b6054', { edge: false });
+  for (let y = y0 + step / 2; y < y1; y += step) for (const [x, e] of [[x0, .02], [x1, -.02]]) { const w = step * .32, h = wall * .42, q = [[-w, 0], [w, 0], ...Array.from({ length: 9 }, (_, i) => { const a = i * Math.PI / 8; return [Math.cos(a) * w, h + Math.sin(a) * w]; })].map(([u, v]) => [x + e, y + u, z + v]); W.face(q, low).loop(...q); }
+  for (const d of decks) P.box([d.x[0], y0, z - 1.2], [d.x[1], y1, z], { w: '#8a7452', e: '#8a7452', s: '#8a7452', n: '#8a7452', top: '#b9ab8c' }); for (const d of decks) for (const x of d.x) if (x > x0 && x < x1) P.face([[x - (x === d.x[1] ? .4 : 0), y0, z + .06], [x + (x === d.x[0] ? .4 : 0), y0, z + .06], [x + (x === d.x[0] ? .4 : 0), y1, z + .06], [x - (x === d.x[1] ? .4 : 0), y1, z + .06]], '#efe6cc');
+  for (const [a, b] of beds) for (const c of [a + LINE, b - LINE]) { for (const e of [-.72, .72]) P.box([c + e - .04, y0, z + BED], [c + e + .04, y1 + (ends.N?.kind === 'open' ? tail : 0), z + RAIL], '#cfcabc', { edge: false }); for (let y = y0 + .4; y < y1; y += 1.6) P.box([c - 1.3, y, z + BED], [c + 1.3, y + .26, z + BED + .1], '#46372b', { edge: false }); }
+  for (const s of stairs) { const [y, h] = climbs(s), [a, , c] = s.rect, n = 26, H = s.high; for (let i = 0; i < n; i++) { const u = y + (h - y) * i / n, v = y + (h - y) * (i + 1) / n; P.box([a, Math.min(u, v), z], [c, Math.max(u, v), z + H * (i + 1) / n], '#c9b48a', { edge: i % 4 === 0 }); } for (const x of [a, c]) P.line([x, y, z + .95], [x, h, z + H + .95]); }
+  for (const b of bridges) { const [a, b0, c, b1] = b.rect; P.box([a, b0, b.z - .35], [c, b1, b.z], iron); for (const y of [b0, b1]) { for (let x = a + .4; x < c - .4; x += 1.05) P.line([x, y, b.z], [x + 1.05, y, b.z + 1.15]).line([x + 1.05, y, b.z], [x, y, b.z + 1.15]); P.box([a, y - .04, b.z + 1.1], [c, y + .04, b.z + 1.22], iron, { edge: false }); } }
+  // The ends: a wall under the curve of the roof, with the mouths of the tunnels, or open to the sky.
+  const N = 28, arch = Array.from({ length: N + 1 }, (_, i) => curve(R, i / N)); for (const [side, y] of [['S', y0], ['N', y1]]) { const e = ends[side] ?? {}; if (e.kind !== 'open') { P.face([[x0, y, z + BED], [x1, y, z + BED], ...[...arch].reverse().map(([x, h]) => [x, y, h])], brick); for (const [a, b] of beds) { const c = (a + b) / 2, r = Math.min(3.7, (b - a) / 2 + .1), o = side === 'S' ? .02 : -.02; const q = [[c - r, z + BED], [c + r, z + BED], ...Array.from({ length: 13 }, (_, i) => { const t = i * Math.PI / 12; return [c + Math.cos(t) * r, z + .5 + Math.sin(t) * 3]; })].map(([x, h]) => [x, y + o, h]); P.face(q, '#17120f').loop(...q); } } }
+  // The roof: ribs, and glass between them. It goes away with the roofs of the houses.
+  const G = on(`${key}/9`, 'tetto di vetro'), list = bays(R); for (const y of list) { for (let i = 0; i < N; i++) { const [p, q] = [arch[i], arch[i + 1]]; G.face([[p[0], y, p[1]], [q[0], y, q[1]], [q[0], y, q[1] - .4], [p[0], y, p[1] - .4]], iron); } if (roof.kind === 'bow') G.box([x0, y - .05, z + roof.spring - .1], [x1, y + .05, z + roof.spring + .1], iron, { edge: false }); }
+  for (let j = 0; j + 1 < list.length; j++) for (let i = 0; i < N; i++) { const [p, q] = [arch[i], arch[i + 1]], t = (i + .5) / N, glazed = roof.strips ? j % 2 === 0 && t > .08 && t < .92 : t > roof.glass[0] && t < roof.glass[1]; G.face([[p[0], list[j], p[1]], [p[0], list[j + 1], p[1]], [q[0], list[j + 1], q[1]], [q[0], list[j], q[1]]], glazed ? '#8fa3a4' : '#6d5a44', glazed ? { kind: 'glass' } : {}); if (i % 4 === 0) G.line([p[0], list[j], p[1]], [p[0], list[j + 1], p[1]]); }
+}

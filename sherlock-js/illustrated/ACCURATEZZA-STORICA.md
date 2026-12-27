@@ -187,6 +187,19 @@ Vedi [parliament-street.md](locations/parliament-street.md).
 
 Vedi [slater-street.md](locations/slater-street.md).
 
+### La stazione di Aldersgate (4)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Facciata chiara di tre piani, cornicione su mensole, pietre angolari, ala bassa, pensilina con smerli e globi | [Stampa del 1866](https://www.mediastorehouse.com/p/164/aldersgate-station-14278048.jpg.webp) | Documentata la forma; i colori sono una deduzione |
+| Arco di ferro e vetro di 24,4 metri fra nicchie di mattoni | [Tolto nel 1955](https://diamondgeezer.blogspot.com/2013/06/metropolitan-aldersgate.html); [le mensole ci sono ancora](https://railscot.co.uk/img/71/855) | Documentato |
+| Marciapiede, isola, marciapiede; quattro binari | [Barbican](https://en.wikipedia.org/wiki/Barbican_tube_station); [Widened Lines, 1866](https://en.wikipedia.org/wiki/City_Widened_Lines) | Documentato |
+| Ballatoio e due scale sopra le gallerie | Una passerella e delle scale c’erano, la posizione no | **Nostro** |
+| Manchester Hotel e botteghe con magazzini sopra | [La via](https://alondoninheritance.com/thebombedcity/a-brief-history-of-aldersgate-street/); [isolato del 1879](https://www.archiseek.com/1879-new-shops-offices-warehouses-aldersgate-london/) | Documentati; l’aspetto dell’albergo è nostro |
+| Biglietteria, bilancia, edicola, orari, mappa dell’Inner Circle | L’anello fu chiuso il 6 ottobre 1884 | Arredi del tipo giusto; la disposizione è **nostra** |
+
+Vedi [aldersgate.md](locations/aldersgate.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -381,6 +394,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
 | La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
+| La stazione di Aldersgate è a nord-ovest della sua strada | Aldersgate Street va da nord a sud, e la stazione sta a ovest |
 | C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
@@ -391,6 +405,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 ## 8. Che cosa non abbiamo trovato
 
 - Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
+- Fotografie dell’atrio di Aldersgate in quegli anni, e il posto esatto delle sue scale.
 - Una Slater Street a Londra; il colore dei mattoni di Sclater Street e la forma delle insegne cinesi di Limehouse.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
@@ -408,6 +423,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnata la stazione di Aldersgate: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Slater Street e la fumeria d’oppio, con le loro fonti |
 | 27 dicembre 2026 | Disegnati Parliament Street e il cortile di Scotland Yard, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Camden Street e la casa di Basil a Londra, nove luoghi, con le loro fonti |

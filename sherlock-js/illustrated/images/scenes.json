@@ -391,6 +391,26 @@
    "name": "The opium den"
   },
   {
+   "key": "aldersgate-street",
+   "room": 14,
+   "name": "Aldersgate Street"
+  },
+  {
+   "key": "aldersgate-station",
+   "room": 15,
+   "name": "Aldersgate station"
+  },
+  {
+   "key": "aldersgate-platform-one",
+   "room": 16,
+   "name": "Aldersgate station, platform one"
+  },
+  {
+   "key": "aldersgate-platform-two",
+   "room": 17,
+   "name": "Aldersgate station, platform two"
+  },
+  {
    "key": "camden-street",
    "room": 32,
    "name": "Camden Street"
