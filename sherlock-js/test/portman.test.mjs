@@ -43,5 +43,5 @@ test('The model of the house is made of whole faces, and has a word for every pl
   const { faces, lines } = solids(), who = new Set(faces.map(f => f.who)); assert(faces.length > 1000 && lines.length > 1000);
   for (const f of faces) { assert(f.p.length > 2 && f.p.flat().every(Number.isFinite), f.who); assert.match(f.c, /^#[0-9a-f]{6}$/i); }
   for (const name of ['strada', 'marciapiede', 'inferriata sulla strada', 'cortile', 'case di Portman Street', H.name]) assert(who.has(name), name);
-  assert.deepEqual(Object.keys(PORTMAN.notes).map(Number), [0, ...HERE]); assert.deepEqual(PORTMAN.groups.flatMap(([, ids]) => ids), HERE); assert.equal(PORTMAN.live, false);
+  assert.deepEqual(Object.keys(PORTMAN.notes).map(Number), [0, ...HERE]); assert.deepEqual(PORTMAN.groups.flatMap(([, ids]) => ids), HERE);
 });

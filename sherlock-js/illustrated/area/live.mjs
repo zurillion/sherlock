@@ -1,4 +1,4 @@
-// The thread between a game and the model of Leatherhead, which may be in the same page or in
+// The thread between a game and the models of its places, which may be in the same page or in
 // another window of the same browser. The game tells where everybody and everything is each time
 // something moves; nothing here changes a rule, and nothing leaves the browser.
 import { lightOf } from '../stage.mjs';

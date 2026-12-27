@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { eye, places } from '../illustrated/area/leatherhead.mjs';
+import { AREAS, START } from '../illustrated/area/areas.mjs';
+import { HOUSES, PLACE, PLANS, areaOf, eye } from '../illustrated/area/plans.mjs';
 import { PEOPLE, POSTS, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
 import { gameId, listener, snapshot, speaker } from '../illustrated/area/live.mjs';
 
-const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), HERE = Object.keys(places()).map(Number);
+const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), HERE = Object.keys(PLACE).map(Number);
 function game() {
   const session = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }); session.request('state'); const world = session.game.world;
   const play = command => { let r = session.request('start-command', { command }), text = ''; for (;;) { text += r.messages.map(m => m.text).join(' '); if (!r.running) return text; r = session.request('continue-command', { job: r.job, interrupt: false }); } };
@@ -78,7 +79,25 @@ test('A train is at the platform only while the game says so, with who is in it'
 test('Every body is made of whole faces, wherever it is', () => {
   const { shot, put, world } = game(); const bad = (label, placed) => { const { faces, lines } = bodies(placed); assert(faces.length > 50, label); assert(faces.every(f => f.p.length > 2 && f.p.flat().every(Number.isFinite) && /^#[0-9a-f]{6}$/.test(f.c) && f.layer), label); assert(lines.every(l => l.p.flat().every(Number.isFinite)), label); };
   bad('start', arrange(shot())); for (const id of Object.keys(PEOPLE)) if (world.entities[id]) put(+id, 50); for (const id of Object.keys(THINGS)) { put(+id, 50); world.entities[id].attributes |= 128; } const placed = arrange(shot()); bad('all in the street', placed); assert(placed.filter(p => p.kind === 'thing').length > 20);
-  assert(inArea(104) && !inArea(8));
+  assert(inArea(104) && inArea(47) && !inArea(8));
+});
+
+test('Every area of the menu has its plan, its words and its buttons, and no place is in two', () => {
+  assert.deepEqual(Object.keys(AREAS), Object.keys(PLANS)); assert(START in AREAS); const rooms = new Map(data.rooms.map(r => [r.id, r])), seen = new Set(), houses = [];
+  for (const [key, A] of Object.entries(AREAS)) {
+    assert.equal(A.key, key); for (const word of [A.name, A.at, A.title, ...A.levels.map(l => l[1]), ...Object.values(A.views).map(v => v.text), A.boxes.town]) assert(word?.length > 2, key); assert(A.views.all && A.views.all.level === 2 && A.levels[0][0] === 2);
+    const here = Object.keys(A.all).map(Number); for (const id of here) { assert(!seen.has(id), `${id} twice`); seen.add(id); assert.equal(areaOf(id), key); assert(A.notes[id], `${id} has no words`); assert(rooms.has(id)); } assert(A.notes[0]); assert.deepEqual(A.groups.flatMap(g => g[1]).sort((a, b) => a - b), here); houses.push(...Object.keys(A.houses));
+    // The areas are cut off from each other: no exit of the game goes from one to the next.
+    for (const id of here) for (const e of rooms.get(id).exits) assert(!areaOf(e.target) || areaOf(e.target) === key, `${id} to ${e.target}`);
+  }
+  assert.equal(new Set(houses).size, houses.length); assert.deepEqual(houses.sort(), Object.keys(HOUSES).sort()); assert.equal(areaOf(8), null); assert.equal(areaOf(0), null);
+});
+
+test('In Portman Street too the model has who is there, and the safe opens on what it holds', () => {
+  const { shot, put, play, world } = game(); let placed = arrange(shot()); assert.equal(find(placed, 86).room, 47); assert.equal(find(placed, 86).open, false); assert.deepEqual(find(placed, 86).sub, [87, 88]); for (const id of [87, 88]) assert.equal(find(placed, id), undefined, 'in the safe');
+  put(0, 47); put(13, 47); play('OPEN WALL SAFE'); placed = arrange(shot(), placed); assert.equal(find(placed, 86).open, true); assert.equal(find(placed, 86).papers, true); for (const id of [0, 13]) assert.equal(find(placed, id).room, 47);
+  play('TAKE NOTE'); assert.deepEqual(find(arrange(shot()), 0).sub, [87]); play('TAKE FOLDER'); assert.equal(find(arrange(shot()), 86).papers, false); world.entities[88].parent = null; world.entities[88].rooms = [45]; assert.equal(find(arrange(shot()), 88).room, 45);
+  put(0, 45); const [me] = arrange(shot()).filter(p => p.me), z = me.at[2]; assert(z > .1 && z < .3, 'on the pavement'); const { faces } = bodies(arrange(shot()).filter(p => areaOf(p.room) === 'portman')); assert(faces.length > 100); assert(faces.every(f => f.layer === 'live' || f.layer.startsWith('portman/')));
 });
 
 test('A model hears the game it asks for, and can send Holmes to a place', async t => {

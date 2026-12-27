@@ -1,11 +1,14 @@
-// The people and the things of the game on the model of Leatherhead: how they look, where they
-// stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places inside a
-// room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
+// The people and the things of the game on the models, in every area that has a plan: how they look,
+// where they stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places
+// inside a room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
 // and so that whoever draws the place from its point of view has them in the frame.
-import { AROUND, HEDGE, HOUSES, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, eye, flows, foot, ground, place, places } from './leatherhead.mjs';
+import { AROUND, HEDGE, HOUSES as VILLAGE, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, flows, ground } from './leatherhead.mjs';
+import { HOUSES, PLACE as all, areaOf, eye, foot, groundAt, place } from './plans.mjs';
+import { barred } from './portman.mjs';
 import { Body } from './solids.mjs';
 
-const all = places(), rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c';
+const rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c';
+/** If a place is in some model. */
 export const inArea = id => id in all;
 
 // --- People. h: metres; low: where the coat ends, on a body of 1.75. Holmes, Watson, Lestrade,
@@ -44,9 +47,10 @@ export const THINGS = {
   62: { name: 'Cassetto', in: 61, as: 'nella scrivania', room: 72 }, 63: { name: 'Doppio fondo', in: 62, as: 'nel cassetto', room: 72 }, 64: { name: 'Libretto di banca', in: 63, as: 'nel doppio fondo', room: 72, note: 'È della signora Brown: molti soldi, e prelievi forti e regolari.' }, 65: { name: 'Biglietto di Tricia', in: 63, as: 'nel doppio fondo', room: 72, note: 'Tricia Fender chiede un incontro per una notizia importante.' },
   89: { name: 'Cassaforte', main: true, room: 58, at: [7.9, -10.74], turn: 0, size: [.6, .3], note: 'Nel muro della stanza sul retro. Aprirla di lunedì fa finire la partita.' }, 90: { name: 'Lettere', in: 89, as: 'nella cassaforte', room: 58, note: 'Scritte da Tricia alla signora Brown: sembrano un ricatto.' },
   76: { name: 'Letto di Basil', room: 61, at: [6.12, -4.95], turn: 0, size: [1.4, 2.05], seat: true, note: 'Disfatto. Un angolo del lenzuolo è strappato.' }, 77: { name: 'Pianoforte', room: 61, at: [7.45, -1.45], turn: 217, size: [1.5, 1.9], note: 'A coda, col coperchio alzato. Lo spartito è barocco.' }, 78: { name: 'Grammofono', room: 61, at: [8.55, -5.42], turn: 142, size: [.55, .55], note: 'C’è su un disco dei Notturni di Chopin.' },
+  86: { name: 'Cassaforte', main: true, room: 47, at: [5.34, -8.3], turn: 90, size: [.6, .3], note: 'Nel muro accanto al camino. Si apre con OPEN WALL SAFE.' }, 87: { name: 'Biglietto incompiuto', in: 86, as: 'nella cassaforte', room: 47, note: 'Per la signora Brown: un invito al ponte, interrotto prima dell’ora.' }, 88: { name: 'Cartella Top Secret', in: 86, as: 'nella cassaforte', room: 47, note: 'C’è scritto «Top Secret. Military plans.», ed è vuota.' },
   60: { name: 'Divano di felpa', room: 67, at: [6.5, -4.7], turn: 0, size: [2.1, .9], seat: true, note: 'Nel salotto dei Brown.' },
   // What Holmes and the others can bring from London.
-  14: { name: 'Costume da cinese' }, 101: { name: 'Costume da vecchio' }, 22: { name: 'Lampada a olio' }, 25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato' }, 83: { name: 'Biglietto in codice a pezzi' }, 85: { name: 'Biglietto bruciacchiato' }, 87: { name: 'Biglietto incompiuto' }, 88: { name: 'Cartella Top Secret' },
+  14: { name: 'Costume da cinese' }, 101: { name: 'Costume da vecchio' }, 22: { name: 'Lampada a olio' }, 25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato' }, 83: { name: 'Biglietto in codice a pezzi' }, 85: { name: 'Biglietto bruciacchiato' },
 };
 const TRAINS = { 54: { y: 80.15, front: -14, to: 1 }, 55: { y: 82.85, front: 26, to: -1 } }; // To London, east, from platform two.
 
@@ -66,11 +70,11 @@ export function obstacle(room, p) {
     if (!floor) for (const s of H.stairs) if (off([Math.min(s.from[0], s.to[0]) - s.w / 2 * (s.from[0] === s.to[0]), Math.min(s.from[1], s.to[1]) - s.w / 2 * (s.from[1] === s.to[1]), Math.max(s.from[0], s.to[0]) + s.w / 2 * (s.from[0] === s.to[0]), Math.max(s.from[1], s.to[1]) + s.w / 2 * (s.from[1] === s.to[1])], p) < .25) return 'stairs';
     for (const d of F.doors) if (d.ids.includes(room) && Math.hypot(d.x - p[0], d.y - p[1]) < .6) return 'door'; return null;
   }
-  if (room === 54 || room === 55) return inside([PLATFORMS[room - 54]], p, .9) ? null : 'edge of the platform';
+  if (areaOf(room) === 'portman') return barred(p); if (room === 54 || room === 55) return inside([PLATFORMS[room - 54]], p, .9) ? null : 'edge of the platform';
   for (const s of flows) if (!(s.culvert && Math.abs(p[1] - s.culvert[1]) < 1) && distance(p, s.line) < s.w / 2 + 1.7) return 'water'; if (Math.hypot((p[0] - POOL.at[0]) / POOL.r[0], (p[1] - POOL.at[1]) / POOL.r[1]) < 1.6) return 'pool';
   for (const w of WALLS) { if (distance(p, [w.a, w.b]) < .7) return 'garden wall'; if (crosses(SPOTS[room], p, w.a, w.b)) return 'the other side of a wall'; } for (const q of [...AROUND.map(a => a.rect), HEDGE.rect]) if (off(q, p) < .45) return 'house';
   const [e, w] = [SPOTS[88], SPOTS[89]], f = SPOTS[90][0]; if (off([w[0] + 1.7, e[1] - 2.2, e[0] - 1.5, e[1] + 2.2], p) === 0 || off([f - 1.4, -82, f + 1.4, -72], p) === 0) return 'bridge';
-  for (const [key, H] of Object.entries(HOUSES)) { const put = place(key); for (const [x0, y0, x1, y1] of H.floors[0].rooms.flatMap(r => r.rects)) { const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(put); if (distance(p, q) < .5) return 'house'; } } return null;
+  for (const [key, H] of Object.entries(VILLAGE)) { const put = place(key); for (const [x0, y0, x1, y1] of H.floors[0].rooms.flatMap(r => r.rects)) { const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(put); if (distance(p, q) < .5) return 'house'; } } return null;
 }
 /** At the crossroads the eye is on the spot itself: people stand in front of it, as in the drawing. */
 const AHEAD = { 50: [2.1, 6.4] }, known = new Map();
@@ -83,7 +87,7 @@ export function slots(room) {
     list.push({ p, q, turn, cost: Math.hypot(q[0] - f.at[0], q[1] - f.at[1]) + Math.max(0, a - 34) * .12 + Math.max(0, 2.6 - d) * 2.2 });
   }
   list.sort((a, b) => a.cost - b.cost); for (const [gap, turn, edge] of [[.95, 12, 44], [.95, 7, 44], [.75, 0, 44], [.5, 0, 180]]) for (const c of list) if (pick.length < 8 && pick.every(o => Math.hypot(o.p[0] - c.p[0], o.p[1] - c.p[1]) >= gap && Math.abs(o.turn - c.turn) >= turn) && Math.abs(c.turn) <= edge) pick.push(c);
-  const out = pick.map(c => ({ at: c.q, plan: c.p, z: house ? f.z : [54, 55, 104].includes(room) ? f.z : ground(...c.q) + .06 })); known.set(room, out); return out;
+  const out = pick.map(c => ({ at: c.q, plan: c.p, z: house ? f.z : [54, 55, 104].includes(room) ? f.z : groundAt(room, ...c.q) + .06 })); known.set(room, out); return out;
 }
 const facing = ([x, y], [a, b]) => Math.atan2(-(a - x), b - y) / rad, layerOf = room => all[room].house ? `${all[room].house}/${all[room].floor}/live` : 'live';
 
@@ -107,7 +111,7 @@ export function arrange(shot, before = []) {
     if (T.lair && t.hidden) { out.push({ ...base, room: T.room, ghost: true, at: [...T.lair, WATER + .03], turn: 30, sub: [T.in] }); continue; } if (t.hidden || t.up.length && THINGS[t.up[0]] && +id !== 47 && +id !== 72) continue;
     const room = T.room !== undefined && t.rooms.includes(T.room) ? T.room : t.rooms[0]; if (!inArea(room)) continue; const inIt = shot.things.filter(q => q.id !== +id && q.up.includes(+id) && THINGS[q.id] && ![47, 72].includes(q.id)).map(q => q.id), house = all[room].house;
     if (+id === 47 && t.up[0] === 46 || +id === 72 && t.up[0] === 71) { const h = out.find(p => p.id === t.up[0]); if (h) out.push({ ...base, room, on: h.id, at: h.at, turn: h.turn, sub: [] }); continue; }
-    if (T.at && room === T.room) { const z = house ? foot(room).z : ground(...T.at) + .05; out.push({ ...base, room, at: [...(house ? place(house)(T.at) : T.at), z], turn: T.turn + (house ? HOUSES[house].turn : 0), sub: inIt, ...(+id === 61 ? { drawer: by.get(62).open, papers: by.get(63).open && inIt.some(q => q === 64 || q === 65) } : {}), ...(+id === 89 ? { papers: inIt.includes(90) } : {}) }); continue; }
+    if (T.at && room === T.room) { const z = house ? foot(room).z : groundAt(room, ...T.at) + .05; out.push({ ...base, room, at: [...(house ? place(house)(T.at) : T.at), z], turn: T.turn + (house ? HOUSES[house].turn : 0), sub: inIt, ...(+id === 61 ? { drawer: by.get(62).open, papers: by.get(63).open && inIt.some(q => q === 64 || q === 65) } : {}), ...(+id === 89 || +id === 86 ? { papers: inIt.some(q => q === 90 || q === 87 || q === 88) } : {}) }); continue; }
     const i = free(room, base.key, 4), s = slots(room)[i]; out.push({ ...base, room, slot: i, at: [...s.at, s.z], turn: 20 * (+id % 9), sub: inIt, loose: true });
   }
   return out;
@@ -171,6 +175,7 @@ const BUILD = {
   93(b) { tube(b, [[0, .24, .2], [.14, .34, .28], [.3, .28, .22], [.38, .1]], '#8a8580', 7); }, 22(b) { tube(b, [[0, .1], [.03, .1], [.06, .04], [.14, .1], [.22, .1], [.25, .04]], BRASS); tube(b, [[.25, .05], [.32, .075], [.52, .045]], '#ffe6a0', 8, { kind: 'lit' }); },
   25(b) { b.box([-.22, -.3, 0], [.22, .3, .03], WHITE).box([-.18, .16, .03], [.18, .24, .034], '#3a3640', { edge: false }); }, 88(b) { b.box([-.2, -.27, 0], [.2, .27, .04], '#b58a4c').box([-.12, .02, .04], [.12, .14, .045], '#a8261f', { edge: false }); },
 };
+BUILD[86] = BUILD[89];
 for (const id of [14, 101]) BUILD[id] = b => { const c = id === 14 ? '#2f5fa8' : '#7c6040'; tube(b, [[0, .34, .24], [.12, .32, .22], [.2, .12, .1]], c, 8); tube(b, [[.17, .14], [.2, .13], [.28, .1], [.32, .03]], id === 14 ? BLACK : '#4a4038'); };
 for (const id of [26, 64, 65, 81, 83, 85, 87, 90]) BUILD[id] = b => { if (id === 64) b.box([-.14, -.1, 0], [.14, .1, .04], '#7a2f28'); else paper(b, 0, 0, .02); };
 

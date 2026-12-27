@@ -11,7 +11,7 @@ import { speaker } from './area/live.mjs';
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
-const voice = speaker(); // For the model of Leatherhead, in a window of its own.
+const voice = speaker(); // For the models, in a window of their own.
 let session, draw, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [];
 
 // --- Text ----------------------------------------------------------------
@@ -81,7 +81,7 @@ async function save() {
   setBusy(false); text.scrollTop = text.scrollHeight; focus();
 }
 const choose = () => { if (!busy) { $('file').value = ''; $('file').click(); } };
-$('model').onclick = () => { open(`./leatherhead-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose;
+$('model').onclick = () => { open(`./model-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose;
 $('file').onchange = async () => {
   const file = $('file').files[0]; if (!file || busy) return; setBusy(true);
   try {

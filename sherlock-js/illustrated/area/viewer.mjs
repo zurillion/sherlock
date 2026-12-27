@@ -1,23 +1,14 @@
-// The model of Leatherhead on the screen: WebGL without libraries. The bodies come from
-// solids.mjs, the names and the exits from the data of the game, the words from notes.mjs. Who and
-// what is where comes from the game that is open (live.mjs), and gets its body from cast.mjs.
-import { PEOPLE, THINGS, arrange, bodies, inArea } from './cast.mjs';
-import { EYES, HOUSES, eye, foot, places } from './leatherhead.mjs';
+// The models on the screen, one area at a time: WebGL without libraries. What there is of an area
+// comes from areas.mjs, the names and the exits from the data of the game. Who and what is where
+// comes from the game that is open (live.mjs), and gets its body from cast.mjs. The area is the one
+// where Holmes is, or the one chosen in the menu.
+import { AREAS, START } from './areas.mjs';
+import { PEOPLE, THINGS, arrange, bodies } from './cast.mjs';
 import { listener, snapshot } from './live.mjs';
-import { NOTES } from './notes.mjs';
-import { TONE, solids } from './solids.mjs';
+import { areaOf } from './plans.mjs';
 
 const $ = id => document.getElementById(id), KIND = { glass: 1, lit: 2, water: 3, land: 4, ghost: 5 }, rad = Math.PI / 180;
 const DIR = { N: 'nord', NE: 'nord-est', E: 'est', SE: 'sud-est', S: 'sud', SW: 'sud-ovest', W: 'ovest', NW: 'nord-ovest', UP: 'su', DOWN: 'giù' };
-const GROUPS = [['Paese', [50, 51, 52, 104, 53, 54, 55]], ['Casa Brown: ingresso e piano terra', [62, 63, 64, 67, 68, 65, 66]], ['Casa Brown: primo piano', [69, 70, 71, 72, 73, 74, 75]], ['Giardino dei Brown', [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]], ['Ruscello e ponti', [89, 88, 87, 90, 91]], ['Casa di Basil', [56, 57, 58, 59, 60, 61]], ['Casa Jones', [92, 93, 96, 97, 94, 95, 99, 98, 100, 101]]];
-
-/** What the page needs to know of an area. This is Leatherhead, that follows the game; portman-solids.mjs has the other.
- *  `shade`: the middle and the half width of what throws a shadow. */
-const LEATHERHEAD = {
-  name: 'Leatherhead', houses: HOUSES, eyes: EYES, eye, all: Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), solids, tone: TONE, notes: NOTES, groups: GROUPS, live: true, sun: [.72, .2, .66], shade: [[-10, 0, 0], 128], far: [70, 34],
-  views: { all: { at: [-22, -32, 0], yaw: 28, pitch: 42, far: 150, level: 2 }, top: { at: [-14, -30, 0], yaw: 180, pitch: 89.9, far: 150 }, brown: { at: [-41, -32, 4], yaw: 14, pitch: 24, far: 44 }, stream: { at: [-38, -73, 0], yaw: 222, pitch: 34, far: 66 }, basil: { at: [9, -38, 2], yaw: 236, pitch: 34, far: 40 }, jones: { at: [64, -26, 2], yaw: 348, pitch: 26, far: 38 } },
-  signs: [{ text: 'Main Street', at: [3, 6, 4] }, { text: 'Stazione', at: [8, 68, 13] }, { text: 'Fiume Mole', at: [-97, -20, 2] }],
-};
 
 const VS = `#version 300 es
 in vec3 p; in vec3 n; in vec4 c; in float who; uniform mat4 view, sun; out vec3 vn, vp; out vec3 vc; out vec4 vs; flat out float vk; flat out float vw;
@@ -41,7 +32,7 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 /** Column by column, for a camera with its three axes; fx, fy, oy are those of the screen. */
 function matrix(at, right, up, ahead, fx, fy, oy, near, far) { const a = (far + near) / (far - near), b = -2 * far * near / (far - near), t = v => -dot(v, at), rows = [[...right.map(v => v * fx), t(right) * fx], [...up.map((v, i) => v * fy + ahead[i] * oy), t(up) * fy + t(ahead) * oy], [...ahead.map(v => v * a), t(ahead) * a + b], [...ahead, t(ahead)]]; return new Float32Array([0, 1, 2, 3].flatMap(c => rows.map(r => r[c]))); }
 
-function machine(canvas, model, area) {
+function machine(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true }); if (!gl) throw Error('questo browser non offre WebGL 2');
   const program = (v, f) => { const g = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(g, h); } gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g)); const u = {}; for (let i = 0; i < gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g, i).name; u[n] = gl.getUniformLocation(g, n); } return { g, u }; };
   // One buffer, layer after layer: a hidden layer is a stretch that is not drawn.
@@ -54,12 +45,15 @@ function machine(canvas, model, area) {
     return { layers, spans, lineSpans, faces: faces.v, edges: edges.v, free() { for (const q of [faces, edges]) { gl.deleteVertexArray(q.v); gl.deleteBuffer(q.data); } } };
   };
   const body = program(VS, FS), ink = program(LV, LF), array = (g, bytes, list) => { const v = gl.createVertexArray(), data = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, data); gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW); for (const [name, size, type, norm, stride, off] of list) { const a = gl.getAttribLocation(g, name); if (a >= 0) { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, size, type, norm, stride, off); } } return { v, data }; };
-  const still = pack(model); let live = null, turn = 0; // What moves has a mesh of its own, made again when something moves.
+  // The mesh of an area is made once. What moves has one of its own, made again when something moves.
+  let area = null, still = null, live = null, turn = 0; const made = new Map();
   const depth = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, depth); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 4096, 4096); for (const [a, b] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   const shade = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0); const pick = { w: 0, h: 0, f: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() };
   let mine = -1; const draw = (seen, view, mode) => { gl.useProgram(body.g); gl.uniform1f(body.u.mine, mode === 1 ? -1 : mine); gl.uniformMatrix4fv(body.u.view, false, view); gl.uniform1i(body.u.mode, mode); for (const m of [still, live]) if (m) { gl.bindVertexArray(m.faces); for (const l of m.layers) if (seen(l) && m.spans[l][1]) gl.drawArrays(gl.TRIANGLES, ...m.spans[l]); } };
   let sun = null, last = '';
   return {
+    /** Another area, still empty of people. */
+    enter(next) { area = next; if (!made.has(area)) made.set(area, pack(area.solids())); still = made.get(area); live?.free(); live = null; turn++; },
     /** The people and the things of the moment, in place of those of before. */
     live(model) { live?.free(); live = pack(model); turn++; },
     /** The pawn whose eyes these are is not in the way. */
@@ -80,10 +74,10 @@ function machine(canvas, model, area) {
   };
 }
 
-export async function start(data, area = LEATHERHEAD) {
-  const { houses: HOUSES, eyes: EYES, eye, all, tone: TONE, notes: NOTES, groups: GROUPS, views: VIEWS } = area;
-  const canvas = $('model'), stage = $('stage'), rooms = new Map(data.rooms.map(r => [r.id, r])), things = new Map(data.entities.map(e => [e.id, e])), query = new URLSearchParams(location.search), engine = machine(canvas, area.solids(), area), game = query.get('game'), embed = query.has('embed');
-  const S = { room: null, eye: false, level: 2, night: query.get('light') === 'night', trees: true, town: true, pins: true, folk: true, follow: true, ...VIEWS.all, turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, placed = [], drawn = '', link = null;
+export async function start(data) {
+  let area, HOUSES, EYES, eye, all, TONE, NOTES, GROUPS, VIEWS, tags = [], signs = [];
+  const canvas = $('model'), stage = $('stage'), rooms = new Map(data.rooms.map(r => [r.id, r])), things = new Map(data.entities.map(e => [e.id, e])), query = new URLSearchParams(location.search), engine = machine(canvas), game = query.get('game'), embed = query.has('embed');
+  const S = { room: null, eye: false, level: 2, night: query.get('light') === 'night', trees: true, town: true, pins: true, folk: true, follow: query.get('follow') !== 'no', turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, everybody = [], placed = [], drawn = '', link = null; const aim = view => { const { text, ...v } = VIEWS[view]; Object.assign(S, v); };
   const title = id => { const n = rooms.get(id).name; return n[0].toUpperCase() + n.slice(1); }, name = id => `${id} ${title(id)}`;
   // The pawns are never drawn: they only say which places are in sight from an eye.
   const seen = l => { const [head, floor, what] = l.split('/'); if (l === 'tree') return S.trees; if (l === 'town') return S.town || S.eye; if (l === 'spot') return S.pins; if (l === 'live') return S.folk; if (l === 'pawn' || what === 'pawn') return false; if (head in HOUSES) { if (what === 'spot') return S.pins && (S.eye || S.level < 2 && +floor === S.level); return (what !== 'live' || S.folk) && (S.eye || S.level === 2 || +floor <= S.level); } return true; }, wide = l => /(^|\/)pawn$/.test(l) || seen(l);
@@ -95,7 +89,7 @@ export async function start(data, area = LEATHERHEAD) {
   const project = ([x, y, z]) => { const m = view, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return w < .1 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w + 1) / 2, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w) / 2, w]; };
 
   // The numbers over the pawns, and the names of the houses.
-  const tags = Object.values(all).map(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.textContent = p.id; b.title = name(p.id); b.style.background = TONE(p.id); b.addEventListener('click', () => choose(p.id)); $('tags').append(b); return { p, b }; }), signs = [...Object.values(HOUSES).map(h => ({ text: h.name, at: [h.at[0] + 2, h.at[1] - 6, 17] })), ...area.signs].map(s => { const b = document.createElement('span'); b.className = 'sign'; b.textContent = s.text; $('tags').append(b); return { ...s, b }; });
+  const plates = () => { for (const { b } of [...tags, ...signs]) b.remove(); tags = Object.values(all).map(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.textContent = p.id; b.title = name(p.id); b.style.background = TONE(p.id); b.addEventListener('click', () => choose(p.id)); $('tags').append(b); return { p, b }; }); signs = [...Object.values(HOUSES).map(h => ({ text: h.name, at: [h.at[0] + 2, h.at[1] - 6, 17] })), ...area.signs].map(s => { const b = document.createElement('span'); b.className = 'sign'; b.textContent = s.text; $('tags').append(b); return { ...s, b }; }); };
   // A tag for everybody and everything; where two would cover each other one moves to the nearest free place, rather up than down.
   const SHIFTS = Array.from({ length: 19 * 17 }, (_, n) => [n % 19 - 9, Math.floor(n / 19) - 12]).map(([i, j]) => [i / 2, j]).sort((a, b) => { const far = ([i, j]) => Math.abs(i) * 2.2 + (j > 0 ? j * 1.6 : -j); return far(a) - far(b); });
   const TOP = { 46: .5, 47: .45, 60: 1.05, 61: 1, 66: 2.2, 67: .4, 71: 1, 72: .8, 76: 1.3, 77: 1.4, 78: 1.7, 89: 1.75, 92: .6 }, badges = new Map(), sizes = new Map(), colour = p => p.me ? '#85602d' : `hsl(${(p.id * 67 + 190) % 360} 42% 36%)`, capital = t => t[0].toUpperCase() + t.slice(1);
@@ -124,15 +118,26 @@ export async function start(data, area = LEATHERHEAD) {
     if (S.eye) { const list = inSight(), pawns = Object.entries(sight).filter(([k, v]) => k[0] === '#' && v > .00004 && +k.slice(1) !== id).map(([k]) => +k.slice(1)); add('h3', 'In vista da qui'); add('p', list.length ? list.map(([k]) => k[0].toUpperCase() + k.slice(1)).join(', ') + '.' : 'Niente oltre a questo posto.'); if (pawns.length) add('p', 'Si scorgono anche questi posti: ' + pawns.map(name).join(', ') + '.'); if (EYES[id].drawn) { const a = add('a', 'Il disegno già fatto di questa locazione', add('p')); a.href = `./gallery.html?scene=${EYES[id].drawn}&light=${S.night ? 'night' : 'morning'}`; } }
     add('h3', 'Uscite nel gioco'); const ul = add('ul'); for (const e of rooms.get(id).exits) { const li = add('li', '', ul), gate = e.gate ? things.get(e.gate)?.name : ''; add('span', DIR[e.direction] ?? e.direction, li); if (all[e.target]) { const b = add('button', name(e.target), li); b.type = 'button'; b.addEventListener('click', () => choose(e.target)); } if (gate) add('em', gate, li); }
   };
-  const marks = () => { stage.dataset.night = S.night; for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', !S.eye && +b.dataset.level === S.level); for (const b of document.querySelectorAll('[data-light]')) b.setAttribute('aria-pressed', (b.dataset.light === 'night') === S.night); for (const b of document.querySelectorAll('#places button')) b.setAttribute('aria-current', +b.dataset.room === S.room); stage.classList.toggle('eye', S.eye); const q = new URLSearchParams(); if (game) q.set('game', game); if (embed) q.set('embed', ''); if (S.room !== null) q.set('room', S.room); if (S.eye) q.set('view', 'eye'); else if (S.level < 2) q.set('level', S.level); if (S.night) q.set('light', 'night'); history.replaceState(null, '', `${location.pathname}${q.size ? '?' + q : ''}`); };
+  const marks = () => { stage.dataset.night = S.night; for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', !S.eye && +b.dataset.level === S.level); for (const b of document.querySelectorAll('[data-light]')) b.setAttribute('aria-pressed', (b.dataset.light === 'night') === S.night); for (const b of document.querySelectorAll('#places button')) b.setAttribute('aria-current', +b.dataset.room === S.room); $('area').value = area.key; $('follow').checked = S.follow; stage.classList.toggle('eye', S.eye); const q = new URLSearchParams(); if (game) q.set('game', game); if (embed) q.set('embed', ''); q.set('area', area.key); if (!S.follow) q.set('follow', 'no'); if (S.room !== null) q.set('room', S.room); if (S.eye) q.set('view', 'eye'); else if (S.level < 2) q.set('level', S.level); if (S.night) q.set('light', 'night'); history.replaceState(null, '', `${location.pathname}${q.size ? '?' + q : ''}`); };
   const show = () => { marks(); requestAnimationFrame(() => { card(); refresh(); }); };
   const stand = id => { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); show(); }, leave = () => { S.eye = false; show(); };
-  function choose(id) { const p = all[id], h = p.house; S.room = id; if (S.eye) return stand(id); S.level = h ? p.floor : 2; S.at = [...p.at, p.z]; S.far = h ? area.far[1] : id >= 76 && id <= 91 ? 60 : area.far[0]; if (h) over(); show(); }
+  function choose(id) { if (!(id in all)) { const was = S.eye; enter(areaOf(id)); aim('all'); S.eye = was; } const p = all[id], h = p.house; S.room = id; if (S.eye) return stand(id); S.level = h ? p.floor : 2; S.at = [...p.at, p.z]; S.far = h ? area.far[1] : id >= 76 && id <= 91 ? 60 : area.far[0]; if (h) over(); show(); }
   /** Without the roofs one looks down into the rooms. */
   function over() { if (S.level < 2 && S.pitch < 48) S.pitch = 56; }
-  const list = $('places'); for (const [head, ids] of GROUPS) { const d = document.createElement('details'), s = document.createElement('summary'); s.textContent = head; d.open = innerWidth > 900; d.append(s); for (const id of ids) { const b = document.createElement('button'); b.type = 'button'; b.dataset.room = id; const n = document.createElement('i'); n.textContent = id; n.style.background = TONE(id); b.append(n, title(id)); b.addEventListener('click', () => choose(id)); d.append(b); } list.append(d); }
-  for (const b of document.querySelectorAll('[data-level]')) b.addEventListener('click', () => { S.eye = false; S.level = +b.dataset.level; over(); show(); }); for (const b of document.querySelectorAll('[data-light]')) b.addEventListener('click', () => { S.night = b.dataset.light === 'night'; show(); }); for (const k of ['trees', 'town', 'pins', 'folk', 'follow']) $(k)?.addEventListener('change', e => { S[k] = e.target.checked; if (k === 'follow' && S.follow && shot && inArea(shot.room)) return choose(shot.room); show(); });
-  for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => { Object.assign(S, { eye: false }, VIEWS[b.dataset.view]); over(); show(); });
+  /** Another model on the same table: its buttons, its numbers, its list of places. */
+  function enter(key) {
+    area = AREAS[key]; ({ houses: HOUSES, eyes: EYES, eye, all, tone: TONE, notes: NOTES, groups: GROUPS, views: VIEWS } = area); Object.assign(S, { room: null, eye: false }); sight = {}; engine.enter(area); plates();
+    document.title = `Sherlock illustrato: il modellino di ${area.name}`; $('title').textContent = area.title; canvas.setAttribute('aria-label', `Modellino tridimensionale: ${area.name}`);
+    const button = (text, data, act) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; Object.assign(b.dataset, data); b.addEventListener('click', act); return b; };
+    $('levels').replaceChildren(...area.levels.map(([level, text]) => button(text, { level }, () => { S.eye = false; S.level = level; over(); show(); }))); $('views').replaceChildren(...Object.entries(VIEWS).map(([view, { text }]) => button(text, { view }, () => { S.eye = false; aim(view); over(); show(); })));
+    for (const k of ['trees', 'town']) { const l = $(k).parentElement; l.hidden = !area.boxes[k]; l.lastChild.textContent = ` ${area.boxes[k] ?? ''}`; }
+    $('places').replaceChildren(...GROUPS.map(([head, ids]) => { const d = document.createElement('details'), s = document.createElement('summary'); s.textContent = head; d.open = innerWidth > 900; d.append(s); for (const id of ids) { const b = button('', { room: id }, () => choose(id)), n = document.createElement('i'); n.textContent = id; n.style.background = TONE(id); b.append(n, title(id)); d.append(b); } return d; }));
+    if (shot) stay();
+  }
+  /** An area chosen by hand, or a place in another one. Where Holmes is not he is no longer followed: his next step would take the model away. */
+  function visit(key, id = null) { const his = shot && areaOf(shot.room) === key; if (word?.game && !his) S.follow = false; if (id !== null) return choose(id); if (word?.game && his && S.follow) return choose(shot.room); if (key !== area.key) enter(key); Object.assign(S, { room: null, eye: false }); aim('all'); show(); }
+  $('area').append(...Object.values(AREAS).map(a => Object.assign(document.createElement('option'), { value: a.key, textContent: a.name }))); $('area').addEventListener('change', e => visit(e.target.value));
+  for (const b of document.querySelectorAll('[data-light]')) b.addEventListener('click', () => { S.night = b.dataset.light === 'night'; show(); }); for (const k of ['trees', 'town', 'pins', 'folk', 'follow']) $(k).addEventListener('change', e => { S[k] = e.target.checked; if (k === 'follow' && S.follow && word?.game && areaOf(shot.room)) return choose(shot.room); show(); });
 
   // Drag to turn, Shift or the right button to move, wheel or two fingers for the distance.
   const hands = new Map(); let moved = 0; const pan = (dx, dy) => { const c = camera(), k = S.far / 2.1 * 2 / stage.clientHeight, f = S.pitch > 80 ? c.up : unit([c.ahead[0], c.ahead[1], 0]); S.at = S.at.map((v, i) => i < 2 ? Math.max(-120, Math.min(100, v - c.right[i] * dx * k + f[i] * dy * k / Math.max(.45, Math.sin(S.pitch * rad)))) : v); }, zoom = k => { S.far = Math.max(8, Math.min(300, S.far * k)); };
@@ -144,23 +149,26 @@ export async function start(data, area = LEATHERHEAD) {
   new ResizeObserver(refresh).observe(stage);
 
   // --- The game. Where a thing is, in words; the two lists; and what changes when the game speaks.
-  const place = r => inArea(r) ? name(r) : rooms.get(r) ? `${r < 50 ? 'Londra, ' : ''}${rooms.get(r).name}` : 'fuori scena';
+  const place = r => r in all ? name(r) : areaOf(r) ? `${AREAS[areaOf(r)].name}, ${name(r)}` : rooms.get(r) ? `${r < 50 ? 'Londra, ' : ''}${rooms.get(r).name}` : 'fuori scena';
   const whereabouts = t => { const T = THINGS[t.id]; if (T.lair && t.hidden) return [T.room, `nascosta nel ruscello, ${name(T.room)}`]; const r = t.rooms.includes(T.room) ? T.room : t.rooms[0]; if (t.holder !== null) return [r, `con ${PEOPLE[t.holder]?.name ?? 'qualcuno'}, ${place(r)}`]; return [r, `${T.as && T.in === t.up[0] ? T.as + ', ' : ''}${place(r)}`]; };
   const lists = () => {
-    const row = (box, room, text, where, mark) => { const b = document.createElement('button'), add = (tag, t) => { const e = document.createElement(tag); e.textContent = t; b.append(e); return e; }; b.type = 'button'; if (mark) add('i', mark[0]).style.background = mark[1]; add('span', text); add('em', where); b.disabled = !inArea(room); b.addEventListener('click', () => choose(room)); box.append(b); };
-    const folk = $('folk-list'), stuff = $('stuff-list'); folk.replaceChildren(); stuff.replaceChildren(); for (const c of [...shot.who].sort((a, b) => b.me - a.me || inArea(b.room) - inArea(a.room) || a.id - b.id)) row(folk, c.room, capital(PEOPLE[c.id]?.name ?? c.name), place(c.room) + (shot.trains.some(t => t.id === c.parent) ? ', in treno' : ''), [c.badge, colour(c)]);
-    for (const t of Object.keys(THINGS).map(id => shot.things.find(t => t.id === +id)).filter(Boolean)) { const [r, text] = whereabouts(t); if (THINGS[t.id].room !== undefined || inArea(r) && !t.hidden) row(stuff, r, THINGS[t.id].name, text); }
+    const row = (box, room, text, where, mark) => { const b = document.createElement('button'), add = (tag, t) => { const e = document.createElement(tag); e.textContent = t; b.append(e); return e; }; b.type = 'button'; if (mark) add('i', mark[0]).style.background = mark[1]; add('span', text); add('em', where); b.disabled = !areaOf(room); b.addEventListener('click', () => room in all ? choose(room) : visit(areaOf(room), room)); box.append(b); };
+    const folk = $('folk-list'), stuff = $('stuff-list'); folk.replaceChildren(); stuff.replaceChildren(); for (const c of [...shot.who].sort((a, b) => b.me - a.me || (b.room in all) - (a.room in all) || a.id - b.id)) row(folk, c.room, capital(PEOPLE[c.id]?.name ?? c.name), place(c.room) + (shot.trains.some(t => t.id === c.parent) ? ', in treno' : ''), [c.badge, colour(c)]);
+    for (const t of Object.keys(THINGS).map(id => shot.things.find(t => t.id === +id)).filter(Boolean)) { const [r, text] = whereabouts(t); if (THINGS[t.id].room in all || r in all && !t.hidden) row(stuff, r, THINGS[t.id].name, text); }
   };
-  const status = () => { const p = $('live'); p.replaceChildren(); p.className = !word.game ? 'none' : word.gone ? 'gone' : 'on'; const holmes = `Holmes è qui: ${place(shot.room)}`; if (word.game) p.append(word.gone ? `La partita è stata chiusa. Questa è l’ultima situazione vista: ${shot.clock.label}.` : `Collegato alla partita: ${shot.clock.label}. ${inArea(shot.room) ? holmes : `Holmes non è a Leatherhead: ${place(shot.room)}`}.`); else { p.append('Nessuna partita aperta: si vede la situazione all’inizio, lunedì alle 8. '); const a = document.createElement('a'); a.href = '../?engine=illustrated'; a.target = '_blank'; a.textContent = 'Apri il gioco in un’altra finestra'; p.append(a, ' e il plastico lo segue.'); } };
+  const status = () => { const p = $('live'); p.replaceChildren(); p.className = !word.game ? 'none' : word.gone ? 'gone' : 'on'; const his = areaOf(shot.room), holmes = his === area.key ? `Holmes è qui: ${name(shot.room)}` : his ? `Holmes è ${AREAS[his].at}: ${name(shot.room)}` : `Holmes è in un posto che non ha ancora un plastico: ${place(shot.room)}`; if (word.game) p.append(word.gone ? `La partita è stata chiusa. Questa è l’ultima situazione vista: ${shot.clock.label}.` : `Collegato alla partita: ${shot.clock.label}. ${holmes}.`); else { p.append('Nessuna partita aperta: si vede la situazione all’inizio, lunedì alle 8. '); const a = document.createElement('a'); a.href = '../?engine=illustrated'; a.target = '_blank'; a.textContent = 'Apri il gioco in un’altra finestra'; p.append(a, ' e il plastico lo segue.'); } };
   function hear(next) {
     const was = shot, other = !word || word.game !== next.game; word = next; shot = next.shot; if (was ? was.night !== shot.night : !query.has('light')) S.night = shot.night;
-    placed = arrange(shot, placed); const text = JSON.stringify(placed); if (text !== drawn) { drawn = text; engine.live(bodies(placed)); dress(); } status(); lists();
-    if (S.follow && word.game && inArea(shot.room) && (other ? !(was && query.has('room')) || embed : was.room !== shot.room)) { choose(shot.room); if (!S.eye && !all[shot.room].house) S.far = 40; return; } marks(); card(); refresh();
+    everybody = arrange(shot, everybody); const his = areaOf(shot.room), asked = was && !embed && (query.has('room') || query.has('area'));
+    // A page opened on a place, or on an area, stays there; if Holmes is in another one, he is not followed.
+    if (word.game && other && asked && his && his !== area.key) S.follow = false;
+    if (S.follow && word.game && his && (other ? !asked : was.room !== shot.room)) { if (his === area.key) stay(); choose(shot.room); if (!S.eye && !all[shot.room].house) S.far = Math.min(S.far, 40); return; } stay(); marks(); card(); refresh();
   }
-  const first = +query.get('room'); if (query.get('from') in VIEWS) Object.assign(S, VIEWS[query.get('from')]); if (all[first]) { choose(first); if (query.get('view') === 'eye') S.eye = true; } if (query.has('level')) S.level = Math.min(2, Math.max(0, +query.get('level') || 0)); over(); show();
-  const face = { S, show, now() { dirty = true; paint(); }, places: Object.keys(all).map(Number), look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
-  if (!area.live) return face;
+  /** Who and what is in this area, and the words that tell of it. */
+  function stay() { placed = everybody.filter(p => p.room in all); const text = area.key + JSON.stringify(placed); if (text !== drawn) { drawn = text; engine.live(bodies(placed)); dress(); } for (const o of $('area').options) o.textContent = AREAS[o.value].name + (word.game && !word.gone && o.value === areaOf(shot.room) ? ' (qui c’è Holmes)' : ''); status(); lists(); }
+  const first = +query.get('room'); enter(areaOf(first) ?? (query.get('area') in AREAS ? query.get('area') : START)); aim(query.get('from') in VIEWS ? query.get('from') : 'all'); if (all[first]) { choose(first); if (query.get('view') === 'eye') S.eye = true; } if (query.has('level')) S.level = Math.min(2, Math.max(0, +query.get('level') || 0)); over(); show();
+  const face = { S, show, now() { dirty = true; paint(); }, get places() { return Object.keys(all).map(Number); }, visit, look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
   // With no game open there is still something to show: how things are when it begins.
   const { ClientSession } = await import('../../src/session.mjs'), fresh = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }); hear({ game: null, shot: snapshot(await fresh.request('state'), fresh.game.world.entities) }); link = listener(game, hear);
-  return Object.defineProperty({ ...face, hear }, 'placed', { get: () => placed });
+  return Object.defineProperties(face, { hear: { value: hear }, placed: { get: () => placed }, area: { get: () => area.key } });
 }

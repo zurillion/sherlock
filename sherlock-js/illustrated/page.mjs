@@ -18,7 +18,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, la stazione di King’s Cross, Leatherhead e l’interno del cab e dei treni; gli altri luoghi mostrano un cartello col nome.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, Portman Street, la stazione di King’s Cross, Leatherhead e l’interno del cab e dei treni; gli altri luoghi mostrano un cartello col nome.';
   return picture;
 }
 
@@ -32,19 +32,19 @@ function nightSwitch(show) {
   const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(button); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(kept);
 }
 
-/** The right panel shows the graph of the game or the model of Leatherhead, which follows the same
- *  game. The model is loaded the first time it is asked for; the choice is remembered. */
+/** The right panel shows the graph of the game or the model of the area where Holmes is, which follows
+ *  the same game and has a menu for the other areas. The model is loaded the first time it is asked for; the choice is remembered. */
 function modelSwitch(game) {
   const KEY = 'sherlock-illustrated-map', atlas = document.querySelector('.atlas'), title = atlas.querySelector('.panel-title'), group = make('div', { className: 'map-choice' }); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Mappa'); let frame = null;
-  const link = make('a', { className: 'model-window', href: './illustrated/leatherhead-3d.html', target: 'sherlock-model', textContent: 'In un’altra finestra', title: 'Il plastico in una finestra sua, sempre collegato a questa partita' });
+  const link = make('a', { className: 'model-window', href: './illustrated/model-3d.html', target: 'sherlock-model', textContent: 'In un’altra finestra', title: 'Il plastico in una finestra sua, sempre collegato a questa partita' });
   const set = model => {
     const was = atlas.classList.contains('model');
-    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico di Leatherhead', src: `./illustrated/leatherhead-3d.html?embed&game=${game}` }); title.after(frame); }
+    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico', src: `./illustrated/model-3d.html?embed&game=${game}` }); title.after(frame); }
     atlas.classList.toggle('model', model); for (const b of group.children) b.setAttribute('aria-pressed', (b.dataset.map === 'model') === model); try { localStorage.setItem(KEY, model ? 'model' : ''); } catch { /* It just will not be remembered. */ } 
     // The graph has moved while nobody saw it: it comes back on the place where Holmes is.
     if (!model && was) { dispatchEvent(new Event('resize')); $('center')?.click(); }
   };
-  for (const [map, text, hint] of [['graph', 'Grafo', 'Tutte le locazioni del gioco'], ['model', 'Plastico', 'Leatherhead in tre dimensioni, con i personaggi e gli oggetti dove sono adesso']]) { const b = make('button', { type: 'button', textContent: text, title: hint, onclick: () => set(map === 'model') }); b.dataset.map = map; group.append(b); }
+  for (const [map, text, hint] of [['graph', 'Grafo', 'Tutte le locazioni del gioco'], ['model', 'Plastico', 'L’area dove si trova Holmes in tre dimensioni, con i personaggi e gli oggetti dove sono adesso; un menu mostra le altre']]) { const b = make('button', { type: 'button', textContent: text, title: hint, onclick: () => set(map === 'model') }); b.dataset.map = map; group.append(b); }
   title.firstElementChild.after(group); group.after(link); let kept = false; try { kept = localStorage.getItem(KEY) === 'model'; } catch { /* No storage. */ } set(kept);
 }
 /** What a key on a place of the graph does. */

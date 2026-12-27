@@ -13,12 +13,9 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
   Holmes e Basil hanno due modi di tenere il bastone: nel gioco `picture.mjs` ne sceglie uno per ciascuno a ogni
   arrivo, quello raro una volta su cinque (`SHAFT`), senza toccare il generatore casuale della partita; nella
   galleria si sceglie a mano (`cane=shaft`).
-- **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
-  le locazioni al loro posto. Serve a preparare le immagini, e segue la partita aperta con i personaggi
-  e gli oggetti dove sono in quel momento: vedi [la zona intera](locations/leatherhead-area.md).
-- **Il modellino di Portman Street**: `/illustrated/portman-3d.html`, la casa di Tricia Fender con la strada e il
-  cortile. Serve solo a controllare i disegni: non segue la partita e non mostra i personaggi. Vedi
-  [Portman Street](locations/portman-street.md).
+- **I modellini**: `/illustrated/model-3d.html`, le aree disegnate in tre dimensioni, con le locazioni al loro
+  posto. Servono a preparare le immagini, e seguono la partita aperta con i personaggi e gli oggetti dove
+  sono in quel momento. Vedi [I modellini](#i-modellini).
 
 ## Come la pagina sceglie l’immagine
 
@@ -37,6 +34,22 @@ La finestra resta collegata anche quando la pagina del gioco viene ricaricata.
 `area/live.mjs` manda a chi ascolta, nello stesso browser, l’ora e il posto di personaggi, oggetti e
 treni; non cambia nessuna regola e niente esce dal browser. Il motore JavaScript senza immagini e
 l’originale Z80 non sono collegati.
+
+### I modellini
+
+Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana una dall’altra. Per ora sono due,
+[Leatherhead](locations/leatherhead-area.md) e [Portman Street](locations/portman-street.md), in una pagina sola.
+
+- **«Segui Holmes»** tiene la vista dove è lui, e quando cambia area cambia anche il modellino. Se è in un posto che
+  non ha ancora un modellino, resta quello di prima e una riga dice dove si trova.
+- **Il menu «Area»** ne sceglie uno a mano. Se Holmes non è lì, «Segui Holmes» si spegne: altrimenti il suo prossimo
+  passo porterebbe via il modellino. Riaccendendolo si torna da lui. Lo stesso succede scegliendo, nell’elenco dei
+  personaggi, qualcuno che è in un’altra area.
+- **Indirizzi**: `?area=portman`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
+  indirizzi `leatherhead-3d.html` e `portman-3d.html` portano qui.
+- **Aggiungerne uno**: la pianta in un file suo, elencata in `area/plans.mjs`; volumi, parole, inquadrature e pulsanti
+  in `area/areas.mjs`; dove si può stare e quali oggetti ci sono in `area/cast.mjs`. Il menu si riempie da solo.
+  `test/leatherhead-live.test.mjs` controlla che ogni area sia completa e che nessuna uscita del gioco le unisca.
 
 - **Cedere il turno**: Maiuscole+Invio a riga vuota fa passare un minuto di gioco senza scrivere niente.
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi

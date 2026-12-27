@@ -4,10 +4,10 @@ Casa Brown col giardino e il ruscello, la casa di Basil, la casa Jones e i racco
 Street: 53 locazioni, dalla 50 alla 101 più la 104. Questo documento decide **dove sta ogni
 cosa** prima di disegnare le immagini, perché da molti posti se ne vedono altri.
 
-- **Il modellino**: `/illustrated/leatherhead-3d.html`, cioè
-  [questa pagina](https://zurillion.github.io/sherlock/illustrated/leatherhead-3d.html). Si gira, si
+- **Il modellino**: `/illustrated/model-3d.html?area=leatherhead`, cioè
+  [questa pagina](https://zurillion.github.io/sherlock/illustrated/model-3d.html?area=leatherhead). Si gira, si
   toglie il tetto o il primo piano, si guarda dal punto di vista di ogni locazione, di giorno e di
-  notte. [La pianta dall’alto](https://zurillion.github.io/sherlock/illustrated/leatherhead-3d.html?from=top).
+  notte. [La pianta dall’alto](https://zurillion.github.io/sherlock/illustrated/model-3d.html?area=leatherhead&from=top).
 - **La pianta** è in `area/leatherhead.mjs`, in metri: x verso est, y verso nord, origine
   all’incrocio di Main Street già disegnato. È solo un elenco di misure.
 - **I punti di vista** sono già nel formato delle scene: `eye(62)` dà la camera da passare a
@@ -22,7 +22,7 @@ cosa** prima di disegnare le immagini, perché da molti posti se ne vedono altri
 
 Se nello stesso browser è aperta una partita della versione illustrata, il plastico la segue: l’ora, la
 luce, i treni ai binari, chi sta dove, che cosa ha con sé. Senza partita mostra l’inizio, lunedì alle 8.
-«Segui Holmes» tiene la vista dove è lui; «Porta qui Holmes», nella scheda di una locazione, fa quello
+«Segui Holmes» tiene la vista dove è lui, anche quando passa in un’altra area ([I modellini](../README.md#i-modellini)); «Porta qui Holmes», nella scheda di una locazione, fa quello
 che fa un clic sul grafo.
 
 - `area/live.mjs` prende lo stato della partita e lo passa al plastico; `area/cast.mjs` ha le tabelle di

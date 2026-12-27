@@ -26,6 +26,10 @@ export const YARD = { rect: [0, -25, 9.4, -11], z: .1, wall: 2.1, mews: [-25.5, 
 
 /** The street before the house: the kerbs, how high the pavement is, and where one stands in it before the door. */
 export const STREET = { kerb: 3.9, far: 15.6, wall: 19.4, pave: .14, area: 1.45 }, SPOT = [1.4, 2.7];
+/** The street is flat: the pavement, and the roadway a step lower. The house stands in the plan as it is, so there is nothing to turn. */
+export const ground = (x, y) => y > STREET.kerb && y < STREET.far ? 0 : STREET.pave, place = () => p => p;
+/** Why one cannot stand on a point of the street: one waits on the pavement, clear of the railings, of the steps and of the kerb. */
+export const barred = ([x, y]) => y < STREET.area + .35 ? 'railings' : y > STREET.kerb - .3 ? 'roadway' : null;
 
 /** Where each picture is taken from, in the plan: `f` and `hy` are those of the Scene camera in art/kit.mjs. */
 export const EYES = {
@@ -34,7 +38,8 @@ export const EYES = {
 };
 /** The camera of a room, ready for `new Scene({ camera })`. */
 export function eye(id) { const { in: house, at, to, yaw, f = 680, hy = 400 } = EYES[id]; return { at: [...at, (house ? HOUSES[house].z : 0) + 1.62], yaw: yaw ?? Math.atan2(to[0] - at[0], to[1] - at[1]) * 180 / Math.PI, f, hy, cx: 800 }; }
-/** Every place with a number, and its middle: the house stands in the plan as it is, so there is nothing to turn. */
+/** Every place with a number, and its middle; one stands there. */
 export function places() {
   const H = HOUSES.portman, all = { 45: { id: 45, at: SPOT, z: STREET.pave } }; H.floors.forEach((f, floor) => { for (const r of f.rooms) if (r.id) { const [x0, y0, x1, y1] = r.rects[0]; all[r.id] = { id: r.id, house: 'portman', floor, at: [(x0 + x1) / 2, (y0 + y1) / 2], z: H.z + f.z, area: (x1 - x0) * (y1 - y0) }; } }); return all;
 }
+export const foot = id => places()[id];

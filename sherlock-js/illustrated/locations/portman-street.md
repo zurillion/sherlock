@@ -3,7 +3,8 @@
 Cinque luoghi: la strada (45) e le quattro stanze di Tricia, ingresso (46), salotto (47), cucina (48) e
 camera (49). Li disegnano `art/portman-street.mjs` e `art/portman.mjs`; muri, porte, finestre e camini
 vengono dalla pianta in `area/portman.mjs`, la stessa del
-[modellino](../portman-3d.html). `test/portman.test.mjs` controlla che la pianta dica quello che dice il gioco.
+[modellino](https://zurillion.github.io/sherlock/illustrated/model-3d.html?area=portman) (`/illustrated/model-3d.html?area=portman`), che mostra anche
+chi c’è adesso e la cassaforte, aperta o chiusa. `test/portman.test.mjs` controlla che la pianta dica quello che dice il gioco.
 
 ## Che cosa dice il gioco
 

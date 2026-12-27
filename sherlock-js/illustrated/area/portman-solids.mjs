@@ -27,11 +27,13 @@ function outside(out) {
 
 export function solids() { const out = { faces: [], lines: [] }; outside(out); house(out, 'portman', H, p => p); pawns(out, Object.values(places()), TONE); return out; }
 
-/** What the page asks for: see LEATHERHEAD in viewer.mjs. */
+/** What the page asks for: see areas.mjs. */
 export const PORTMAN = {
-  name: 'Portman Street', houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, live: false, sun: SUN, shade: [[5, -4, 0], 44], far: [40, 24],
+  key: 'portman', name: 'Portman Street', at: 'in Portman Street', title: 'La casa di Portman Street in un modellino: dove stanno le stanze e cosa si vede da ognuna',
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[5, -4, 0], 44], far: [40, 24],
   groups: [['La strada', [45]], ['L’appartamento di Tricia', [46, 47, 48, 49]]],
-  views: { all: { at: [4.6, -6, 3], yaw: 28, pitch: 34, far: 52, level: 2 }, top: { at: [4.6, -7, 0], yaw: 180, pitch: 89.9, far: 34, level: 0 }, street: { at: [4.6, 0, 5], yaw: 24, pitch: 7, far: 18, level: 2 }, yard: { at: [5, -12, 3], yaw: 162, pitch: 30, far: 30, level: 2 }, flat: { at: [4.6, -7, 1], yaw: 28, pitch: 56, far: 24, level: 0 } },
+  levels: [[2, 'Con i tetti'], [0, 'Piano terra']], boxes: { town: 'Case intorno' },
+  views: { all: { text: 'Tutta la casa', at: [4.6, -6, 3], yaw: 28, pitch: 34, far: 52, level: 2 }, top: { text: 'Pianta', at: [4.6, -7, 0], yaw: 180, pitch: 89.9, far: 34, level: 0 }, flat: { text: 'Appartamento', at: [4.6, -7, 1], yaw: 28, pitch: 56, far: 24, level: 0 }, street: { text: 'Strada', at: [4.6, 0, 5], yaw: 24, pitch: 7, far: 18, level: 2 }, yard: { text: 'Cortile', at: [5, -12, 3], yaw: 162, pitch: 30, far: 30, level: 2 } },
   signs: [{ text: 'Portman Street', at: [16, 10, 1.5] }, { text: 'Scuderie', at: [16, -28, 7] }],
   notes: {
     0: 'La casa di Portman Street con la strada davanti e il cortile dietro, in scala: un metro per un metro. Il gioco dice solo da che parte sono le porte; il resto è nostro.',

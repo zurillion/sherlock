@@ -54,8 +54,11 @@ pezzi quelli che non stavano in piedi (poltrone, sofà, tavolini, focolare,
 attaccapanni, scaffali, balcone, lanterne).
 
 **Fatto: Portman Street** e la casa di Tricia Fender (45–49), con un
-[modellino](illustrated/portman-3d.html) che serve a controllarla
+modellino che serve a controllarla
 ([descrizione](illustrated/locations/portman-street.md)).
+
+**Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
+un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
@@ -65,6 +68,8 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
+- i modellini delle aree già disegnate che non ce l’hanno: la casa di Baker Street (5–9) e King’s Cross, con la
+  strada, la stazione e i quattro binari (18–23). Le immagini ci sono già: è il modellino che deve seguirle;
 - gli altri personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.
