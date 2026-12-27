@@ -69,6 +69,29 @@ Spectrum fedele basta non toccare i tasti. Le prove, in
 mostrano che una lettura o 3000 lasciano la memoria identica. Lo fanno con un minuto e
 con i cinque dell’originale.
 
+### Il tempo passa da solo
+
+È un’opzione, **spenta** finché non la si accende: «Il tempo passa da solo», fra le opzioni in alto, e «Il tempo
+passa» nella pagina illustrata a schermo intero. Le pagine ricordano la stessa scelta. Il codice è in
+`src/idle-clock.mjs`.
+
+Accesa, fa quello che l’originale fa sempre: dopo **un minuto vero** senza toccare niente il turno passa da solo e
+nel gioco trascorrono **cinque minuti**, con il suo `You wait.`; poi si ricomincia a contare, finché qualcuno non
+tocca qualcosa. Il turno è quello dell’originale, lo stesso di Maiuscole+Invio con la sua durata vera invece del
+minuto solo. La cronologia lo distingue: «Un minuto senza toccare niente: il tempo è passato da solo».
+
+Le differenze dall’originale sono scelte nostre:
+
+- il minuto è contato dalla pagina, in secondi, e non in 3000 letture della tastiera;
+- oltre ai tasti fanno ripartire il conto i clic, la rotella e chi gira il plastico;
+- il conto si ferma, e riparte da zero, quando si usa un’altra finestra o un’altra scheda, mentre un comando è in
+  corso, con una finestra di dialogo aperta, se c’è ancora testo da leggere («More») e a partita finita. Così il
+  gioco non va avanti per ore da solo;
+- una riga cominciata resta dov’è. Nella Compatibilità ZX Spectrum viene invece cancellata, come nell’originale.
+
+Vale con il motore JavaScript e con l’originale nel ponte. Lo Spectrum fedele lo fa per conto suo e non ha
+l’opzione. Le prove sono in `test/idle-clock.test.mjs`.
+
 ### Tab completa le parole
 
 È un’opzione, accesa finché non la si toglie: «Tab completa le parole», fra le
@@ -109,6 +132,6 @@ nel motore autonomo danno le stesse righe dell'originale e della proiezione
 ## Che cosa resta diverso
 
 Dopo circa un minuto senza tasti l'originale cancella la riga e fa passare
-il tempo (`$A536–$A552`, contatore `$A03B`). Nella pagina il tempo passa solo
-con i comandi, per scelta. Lo Spectrum fedele lo fa già. L'originale nel
+il tempo (`$A536–$A552`, contatore `$A03B`). Nella pagina succede solo se si accende
+«Il tempo passa da solo»; altrimenti il tempo passa con i comandi. Lo Spectrum fedele lo fa già. L'originale nel
 ponte accetta al massimo 70 caratteri per riga, il gioco 128.

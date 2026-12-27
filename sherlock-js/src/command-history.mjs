@@ -2,6 +2,9 @@
 // No wall-clock timestamps: save/load branches retain identical histories.
 // A turn given up without a command: a comment, since no line was typed.
 export const IDLE_LINE='# Turno ceduto senza scrivere (Maiuscole+Invio)';
+// The same, after a minute without a key: the entry says which one it was.
+export const TIME_LINE='# Un minuto senza toccare niente: il tempo è passato da solo';
+export const idleText=minutes=>minutes===null?'time':'';
 // How long such a turn lasts in the page: our choice. The original's own wait,
 // when nobody types for a minute, takes five.
 export const IDLE_MINUTES=1;
@@ -16,7 +19,7 @@ export class CommandHistory {
   lines.push('');
   for(const e of this.entries){
    if(e.kind==='command')lines.push(e.text);
-   else if(e.kind==='idle')lines.push(IDLE_LINE);
+   else if(e.kind==='idle')lines.push(e.text==='time'?TIME_LINE:IDLE_LINE);
    else if(e.kind==='teleport')lines.push(`# Teletrasporto: ${e.text}`);
    else if(e.kind==='interrupt')lines.push(`# Interruzione attesa: ${e.after?.clock??e.text}`);
    if(!['ok','recovered'].includes(e.outcome))lines.push(`# Esito: ${e.outcome}${e.after?' · '+e.after.clock:''}`);

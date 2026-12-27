@@ -11,7 +11,7 @@ import {RuntimeRandom} from './runtime-random.mjs';
 import {RandomInputsUnavailable} from './random.mjs';
 import {RandomDisplay} from './random-display.mjs';
 import {NpcRuntime} from './npc-runtime.mjs';
-import {CommandHistory} from './command-history.mjs';
+import {CommandHistory,idleText} from './command-history.mjs';
 import {characterBadge} from './characters.mjs';
 import {Resolution} from './resolution.mjs';
 import {MemoryExhausted} from './record-arena.mjs';
@@ -372,7 +372,7 @@ export class Game {
  // gives up, its rule fails and the player's program goes on at 9948 with a WAIT
  // of its own. No line is read, so what the parser holds stays as it is.
  // `minutes` is another duration for that wait; without it, the original's five.
- idle(minutes=null){return this.recorded('idle','',()=>this.idleTurn(minutes));}
+ idle(minutes=null){return this.recorded('idle',idleText(minutes),()=>this.idleTurn(minutes));}
  recorded(kind,text,run,streamWait=false){
   if(this.ended)return {state:this.state(),messages:[]};
   const entry=this.history.begin(kind,text,this.world);this.streamWait=streamWait;

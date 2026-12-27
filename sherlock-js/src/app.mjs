@@ -3,6 +3,7 @@ import {Transcript} from './transcript.mjs';
 import {SpectrumTerminal} from './spectrum.mjs';
 import {ClientSession,engineStatus,gameStatus} from './session.mjs';
 import {splitTurbo} from './turbo.mjs';
+import {IdleClock,IDLE_KEY,IDLE_TURN} from './idle-clock.mjs';
 import {installSplitter} from './split.mjs';
 import {typedLine,enteredLine,isQuestion} from './command-window.mjs';
 import {commandWords,completion,completeField,isCompletionKey} from './completion.mjs';
@@ -21,7 +22,7 @@ const ENGINE_NAME=ORIGINAL?'originale Z80':'JavaScript';
 const gameHistory=()=>ORIGINAL?session.history:session.game.history;
 if(ORIGINAL){
  document.title='Sherlock · originale Z80';$('load-file').accept='.tap';$('save-game').textContent='Salva partita (TAP)';$('load-game').textContent='Carica partita (TAP)';
- document.querySelector('.engine-contract').innerHTML='<strong>Programma originale · emulatore Z80 nel browser.</strong> Il gioco del 1984 gira byte per byte in un emulatore Z80 scritto in JavaScript, senza server: ogni risposta è quella del programma di Philip Mitchell. I tasti arrivano al gioco tramite un ponte: MORE viene confermato subito e il tempo passa solo con i comandi. SAVE e LOAD (o i pulsanti) usano le routine di nastro del gioco e producono file TAP che si possono caricare nel gioco su uno ZX Spectrum o in un altro emulatore. Stampante e PAUSE non sono collegati.';
+ document.querySelector('.engine-contract').innerHTML='<strong>Programma originale · emulatore Z80 nel browser.</strong> Il gioco del 1984 gira byte per byte in un emulatore Z80 scritto in JavaScript, senza server: ogni risposta è quella del programma di Philip Mitchell. I tasti arrivano al gioco tramite un ponte: MORE viene confermato subito e il tempo passa solo con i comandi, se non accendi «Il tempo passa da solo». SAVE e LOAD (o i pulsanti) usano le routine di nastro del gioco e producono file TAP che si possono caricare nel gioco su uno ZX Spectrum o in un altro emulatore. Stampante e PAUSE non sono collegati.';
  document.querySelector('footer span').textContent='Programma originale · emulatore Z80 in JavaScript';$('seed-hint').textContent='Seed imposto ad A037 per la prossima partita';
  document.querySelector('#help h2').textContent='Sherlock · originale Z80';
  const helpIntro=document.querySelector('#help p');if(helpIntro)helpIntro.textContent='Stai giocando il programma originale in un emulatore Z80. Riavvia comincia una nuova partita con il seed indicato. SAVE e LOAD, o i pulsanti Salva e Carica, scrivono e leggono un file TAP con le routine di nastro del gioco: SAVE costa un turno e, dopo LOAD, il gioco sceglie un nuovo seed, come sullo Spectrum. I suggerimenti che seguono valgono anche qui.';
@@ -161,8 +162,14 @@ async function command(text){
  const input=text,shown=enteredLine(text,{question:Boolean(question)});if(text.trim())history.push(text);historyAt=history.length;pendingTranscriptCommand=textTranscript.begin(ORIGINAL?input:splitTurbo(input).command);append('command',shown);if(spectrum.active)spectrum.commit(text);$('command').value='';await perform('start-command',{command:input});}
 // Shift+Enter on an empty line gives the turn up: the game does what it does
 // by itself on the Spectrum when nobody types. With a line it is a plain Enter.
-async function giveTurn(){
- if(busy||!state||state.game_over)return;historyAt=history.length;if(spectrum.active)spectrum.idle();await perform('start-command',{idle:true});}
+async function giveTurn(turn={idle:true}){
+ if(busy||!state||state.game_over)return;historyAt=history.length;if(spectrum.active)spectrum.idle();await perform('start-command',turn);}
+// If the option is on, a minute without touching anything does it too. A line
+// half written stays in the text field; the virtual screen drops it, as the original.
+const idleClock=new IdleClock({elapsed:()=>giveTurn(IDLE_TURN),
+ ready:()=>$('idle-time').checked&&Boolean(state)&&!busy&&!restarting&&!persisting&&!state.game_over&&document.hasFocus()&&!document.querySelector('dialog[open]')&&$('stage-more')?.hidden!==false}).start();
+$('idle-time').checked=preference(IDLE_KEY,'false')==='true';
+$('idle-time').onchange=()=>{savePreference(IDLE_KEY,$('idle-time').checked);idleClock.touch();focusCommand();};
 function notice(text){$('session-notice').textContent=text;}
 async function saveGame(){
  if(busy||!state)return;

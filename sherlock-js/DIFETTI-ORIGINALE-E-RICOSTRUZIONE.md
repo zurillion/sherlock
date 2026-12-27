@@ -112,7 +112,9 @@ e si continua a giocare.
 - Originale: dopo circa un minuto senza tasti cancella la riga, scrive
   «You wait.» e fa scorrere il tempo finché non si preme un tasto
   (`$A536`–`$A552`).
-- Ricostruzione: nella pagina il tempo passa solo con i comandi. Lo Spectrum
+- Ricostruzione: nella pagina il tempo passa solo con i comandi, se non si
+  accende l’opzione «Il tempo passa da solo», spenta all’inizio
+  ([La finestra dei comandi](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)). Lo Spectrum
   fedele, che esegue il programma originale, si comporta come l’originale.
 
 ## 4. I sei testi mai comparsi

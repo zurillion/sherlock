@@ -9,9 +9,9 @@ lavoro ne fa nascere una nuova, si aggiunge.
 - [x] **Plastico di Baker Street** (5–9), ricavato dalle immagini, che c’erano già.
 - [x] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23), ricavato dalle immagini, che c’erano già.
 - [x] **Cab della polizia in King’s Cross Road** (18), visto da fuori: ci arriva se Holmes lo ordina all’agente.
-- [ ] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre. Nell’originale, dopo circa
-  un minuto senza tasti, i minuti scorrono (`$A536`–`$A552`); oggi nella pagina lo chiede chi gioca, con
-  Maiuscole+Invio ([La finestra dei comandi](FINESTRA-COMANDI.md)).
+- [x] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre: dopo un minuto senza
+  toccare niente passano cinque minuti di gioco, come nell’originale
+  ([La finestra dei comandi](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)).
 
 ## 2. L’interfaccia
 

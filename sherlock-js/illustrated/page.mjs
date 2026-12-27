@@ -4,6 +4,7 @@
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { speaker } from './area/live.mjs';
+import { TOUCH } from '../src/idle-clock.mjs';
 
 const $ = id => document.getElementById(id), make = (tag, props) => Object.assign(document.createElement(tag), props);
 const sheet = name => new Promise((done, fail) => document.head.append(make('link', { rel: 'stylesheet', href: new URL(name, import.meta.url).href, onload: done, onerror: () => fail(Error(name)) })));
@@ -39,7 +40,9 @@ function modelSwitch(game) {
   const link = make('a', { className: 'model-window', href: './illustrated/model-3d.html', target: 'sherlock-model', textContent: 'In un’altra finestra', title: 'Il plastico in una finestra sua, sempre collegato a questa partita' });
   const set = model => {
     const was = atlas.classList.contains('model');
-    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico', src: `./illustrated/model-3d.html?embed&game=${game}` }); title.after(frame); }
+    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico', src: `./illustrated/model-3d.html?embed&game=${game}` }); title.after(frame);
+      // Whoever turns the model is here: the time that goes by itself starts again.
+      frame.onload = () => { for (const kind of ['keydown', 'pointerdown', 'wheel']) frame.contentWindow.addEventListener(kind, () => dispatchEvent(new Event(TOUCH)), { capture: true, passive: true }); }; }
     atlas.classList.toggle('model', model); for (const b of group.children) b.setAttribute('aria-pressed', (b.dataset.map === 'model') === model); try { localStorage.setItem(KEY, model ? 'model' : ''); } catch { /* It just will not be remembered. */ } 
     // The graph has moved while nobody saw it: it comes back on the place where Holmes is.
     if (!model && was) { dispatchEvent(new Event('resize')); $('center')?.click(); }

@@ -76,6 +76,8 @@ modellino che serve a controllarla
 **Fatto: Old Mill Road e il cab della polizia** (103 e 105), con il modellino della strada ([descrizione](illustrated/locations/old-mill-road.md)).
 Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
 
+**Fatto: «Il tempo passa da solo»**, opzione spenta all’inizio ([come funziona](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)).
+
 **Fatto: il modellino di King’s Cross** (18–23), l’ultimo che mancava, e il cab della polizia visto da fuori in King’s Cross Road ([pianta e stranezze](illustrated/locations/kings-cross.md#la-pianta-e-il-modellino)).
 
 **Fatto: il modellino di Baker Street** (5–9), ricavato dalle immagini, che c’erano già ([pianta e stranezze](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).

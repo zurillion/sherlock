@@ -57,7 +57,8 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   `test/leatherhead-live.test.mjs` controlla che ogni area sia completa e che nessuna uscita del gioco le unisca;
   `test/london-areas.test.mjs` che porte e direzioni siano quelle del gioco, in ogni area di Londra.
 
-- **Cedere il turno**: Maiuscole+Invio a riga vuota fa passare un minuto di gioco senza scrivere niente.
+- **Cedere il turno**: Maiuscole+Invio a riga vuota fa passare un minuto di gioco senza scrivere niente. Con «Il tempo passa
+  da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se

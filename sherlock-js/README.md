@@ -76,7 +76,8 @@ prima di arrivare al gioco, e nel programma originale non esiste.
 
 **Maiuscole+Invio** a riga vuota cede il turno: passa un minuto di gioco senza
 scrivere niente. L’originale lo fa da solo dopo circa un minuto vero senza tasti, ma
-con un’attesa di cinque.
+con un’attesa di cinque: per averlo anche qui si accende «Il tempo passa da solo», fra
+le opzioni in alto ([come funziona](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)).
 
 Con l’opzione «Tab completa le parole», accesa fra quelle in alto, il tasto Tab finisce
 la parola che si sta scrivendo con il dizionario del gioco: vedi

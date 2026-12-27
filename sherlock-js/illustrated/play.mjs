@@ -4,6 +4,7 @@ import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
 import { isQuestion } from '../src/command-window.mjs';
 import { commandWords, completeField } from '../src/completion.mjs';
+import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { speaker } from './area/live.mjs';
@@ -51,12 +52,12 @@ function remember() {
   catch { /* The game goes on; it just will not survive a reload. */ }
 }
 /** Plays a command, or gives the turn up without one (null): a question then goes on waiting for its answer. */
-async function run(command) {
+async function run(command, turn = { idle: true }) {
   if (busy || state.game_over) return; const idle = command === null, last = $('log').lastElementChild;
   let first = idle ? null : print('command', `${question ?? PROMPT} ${command}`); if (command) history = [...history, command].slice(-200); at = history.length;
-  if (!idle) ask(null); $('command').value = ''; interrupt = false; setBusy(true); if (first) reveal(first);
+  if (!idle) { ask(null); $('command').value = ''; } interrupt = false; setBusy(true); if (first) reveal(first);
   try {
-    let r = await session.request('start-command', idle ? { idle } : { command });
+    let r = await session.request('start-command', idle ? turn : { command });
     for (;;) {
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
       show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) break;
@@ -110,6 +111,10 @@ addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repea
 // The same choice as in the general page.
 const TAB = 'sherlock-tab-completion'; try { $('tab').checked = localStorage.getItem(TAB) !== 'false'; } catch { /* No storage. */ }
 $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').checked)); } catch { /* It just will not be remembered. */ } focus(); };
+// A minute without touching anything, if the option is on: a line half written stays. Not while there is text to read.
+const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() }).start();
+try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
+$('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
