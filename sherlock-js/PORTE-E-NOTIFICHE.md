@@ -127,4 +127,4 @@ WALL SAFE` lo mette dentro e `CLOSE WALL SAFE` lo chiude: da lì `BASIL` non si 
 Verificato nella ricostruzione il 27 dicembre 2026 e conservato.
 
 Queste stranezze restano come sono. Un’opzione «porte separate», da fare solo se
-richiesta, è annotata in [Stato e cose da fare](STATO-E-PROSSIMI-PASSI.md).
+richiesta, è annotata in [Cose da fare](COSE-DA-FARE.md).

@@ -109,7 +109,7 @@ che termina martedì alle 23:41.
 
 [Vittoria e diramazione di Victoria](PERCORSO-VITTORIA.md) ·
 [Finale nella camera di Basil](BROWN-FINALE-BASIL.md) ·
-[Verifiche da completare](STATO-E-PROSSIMI-PASSI.md)
+[Verifiche da completare](COSE-DA-FARE.md)
 
 Dati e strumenti:
 

@@ -5,8 +5,8 @@ incarico è concluso; quella resta in Git (`git show d7f5a48:HANDOFF.md`).
 
 ## Da dove ripartire
 
-1. [Stato e cose da fare](sherlock-js/STATO-E-PROSSIMI-PASSI.md): l’unico elenco
-   aggiornato, con il prossimo lavoro in cima.
+1. [Cose da fare](sherlock-js/COSE-DA-FARE.md): l’unico elenco aggiornato, con il
+   lavoro in corso in cima. Che cosa è già fatto: [Stato](sherlock-js/STATO-E-PROSSIMI-PASSI.md).
 2. [README del gioco](sherlock-js/README.md): avvio, struttura, documenti.
 3. [AGENTS.md](sherlock-js/AGENTS.md): il contratto all’inizio, poi le sole note
    dell’area da toccare. Le note riportano lo stato della loro data.
@@ -48,8 +48,9 @@ evolvere il motore ricostruito, a partire da una versione illustrata.
 5. **Aggiornare la mappa della memoria** quando si capisce una zona nuova:
    registrare la fonte in `tools/build-memory-map.py`, rigenerare, e dire al
    proprietario quali intervalli sono nuovi e quali approfonditi.
-6. **Aggiornare lo stato** nello stesso commit: togliere le voci chiuse da
-   STATO-E-PROSSIMI-PASSI.md e aggiungere quelle nate dal lavoro.
+6. **Aggiornare l’elenco** nello stesso commit: spuntare le voci chiuse in
+   COSE-DA-FARE.md, aggiungere quelle nate dal lavoro, e dire in
+   STATO-E-PROSSIMI-PASSI.md che cosa è stato fatto.
 
 Dire sempre che cosa non è stato verificato. Un comando rifiutato dal gioco è
 diverso da una funzione non ancora ricostruita: la seconda va segnalata fuori

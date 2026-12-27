@@ -96,7 +96,7 @@ Il rapporto riproducibile è `results/objects-verification.json`. Restano
 travestimenti e identità alternative, esclusioni/collettivi non coperti,
 regole locali degli indizi e combinazioni non verificate. Non è una prova
 di equivalenza dell'intero gioco. L'ordine complessivo del lavoro è in
-[STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
+[COSE-DA-FARE.md](COSE-DA-FARE.md).
 
 La suite completa conta 331 test passati. Il listato misto
 `results/objects/object-rules.asm` distingue intestazioni e celle di stato

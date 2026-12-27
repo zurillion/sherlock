@@ -1,8 +1,8 @@
-# Stato e cose da fare
+# Stato
 
-Aggiornamento 24 dicembre 2026. Questo è l’unico elenco delle cose da fare: gli
-altri documenti rimandano qui. Le note di avanzamento precedenti sono in
-[STORICO-STATO.md](STORICO-STATO.md).
+Aggiornamento 27 dicembre 2026. Qui c’è quello che è fatto; quello che manca è
+nell’elenco spuntabile delle [cose da fare](COSE-DA-FARE.md). Le note di
+avanzamento precedenti sono in [STORICO-STATO.md](STORICO-STATO.md).
 
 ## Dove siamo
 
@@ -23,7 +23,7 @@ altri documenti rimandano qui. Le note di avanzamento precedenti sono in
 - **Test**: 145 file. L’ultima suite completa, con le immagini di Baker Street,
   ha dato 2.135 test superati su 2.135.
 
-## Prossimo lavoro: la versione illustrata
+## La versione illustrata
 
 Una variante del motore moderno con lo schermo diviso in due: sopra una
 rappresentazione grafica della locazione, sotto il testo e l’inserimento dei
@@ -82,65 +82,3 @@ un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illust
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
 variazioni per i luoghi simili; stile coerente dentro ogni edificio.
-
-**Da fare:**
-
-- le altre ore del giorno, oltre alla mattina e alla notte;
-- il cab della polizia visto da fuori in King’s Cross Road, dove arriva alla fine della partita;
-- i modellini delle aree già disegnate che non ce l’hanno: la casa di Baker Street (5–9) e King’s Cross, con la
-  strada, la stazione e i quattro binari (18–23). Le immagini ci sono già: è il modellino che deve seguirle;
-- i dettagli dei personaggi che chi gioca vorrà correggere, ora che ci sono tutti;
-- le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
-  della locazione e bisogna prima rendere chiaro quale uscita è quale.
-
-## Cose da fare
-
-### A. Ciò che si può notare giocando
-
-1. **Aspetto del testo sullo schermo.** Il confronto delle 875 prove riguarda
-   parole, regole e stato del mondo. Spazi, a capo e scorrimento sono
-   verificati solo su alcuni percorsi. Si può usare lo stesso metodo
-   affiancato, confrontando le righe mostrate.
-2. **Il tempo che passa da solo.** Nell’originale, dopo circa un minuto senza
-   tasti, i minuti scorrono (`$A536`–`$A552`). Nella pagina non accade da solo:
-   dal 26 dicembre 2026 lo chiede chi gioca, con Maiuscole+Invio a riga vuota
-   ([La finestra dei comandi](FINESTRA-COMANDI.md)). Se farlo partire anche da
-   solo resta da decidere.
-3. **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi
-   limite che si può riprodurre senza imitare un guasto. Capita di rado.
-
-**Più in là, solo se richiesta: «porte separate».** Un’opzione della ricostruzione,
-spenta all’inizio, che dà a ogni edificio le sue porte e corregge le stranezze
-elencate in [Porte condivise](PORTE-E-NOTIFICHE.md). Senza l’opzione il gioco resta
-fedele all’originale.
-
-### B. Verifiche
-
-4. **Statistiche del generatore sostitutivo** (`results/substitute-random`):
-   da rimisurare, sono precedenti alle ultime correzioni delle regole.
-5. **Altre partite affiancate** con semi e comandi diversi. L’ultima misura ha
-   trovato ancora due difetti. È un lavoro ripetibile, senza una fine precisa.
-6. **File TAP** mai provato su un altro emulatore o su uno Spectrum vero.
-
-### C. Conoscenza dell’originale
-
-7. **Mappa della memoria**: restano 975 byte sconosciuti in 48 zone (la più
-   grande `$9B0A`–`$9B7E`, 117 byte) e 305 documentati solo in parte. Solo 51
-   dei 975 sono zeri.
-8. **Il minuto del finale anticipato.** Nel percorso di vittoria quel finale
-   può arrivare qualche comando prima o dopo nei due motori; la causa non è
-   stata cercata. [Dossier](BIVI-PERCORSO-VITTORIA.md).
-
-## Chiuso senza farlo
-
-- **Identità byte per byte del generatore casuale.** Sullo Spectrum vero la
-  partita dipende dai tempi dei tasti, quindi quell’identità non ha un
-  bersaglio reale. Decadono anche le tre voci che la inseguivano: Portman
-  Street oltre giovedì alle 13:00, i frame degli annunci di altri veicoli e
-  finestre, altre interazioni e seed nel profilo «Esatto».
-- **Gli altri cinque casi limite**: lì l’originale si guasta, si blocca o
-  risponde per un accidente di memoria. Restano dichiarati, non imitati.
-- **I sei testi mai comparsi**: presenti in entrambi i motori, nessuna strada
-  trovata per farli uscire.
-- **Copia del mondo a ogni minuto** (`driver.clock` in `game.mjs`): circa metà
-  del tempo di un’attesa; serve a mostrarla e interromperla.

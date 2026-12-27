@@ -1,0 +1,78 @@
+# Cose da fare
+
+Aggiornato il 27 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
+lavoro ne fa nascere una nuova, si aggiunge.
+
+## 1. In corso
+
+- [ ] **Plastico di Baker Street** (5–9). Le immagini ci sono già: è il plastico che deve seguirle.
+- [ ] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23). Vale lo stesso.
+- [ ] **Cab della polizia in King’s Cross Road** (18), visto da fuori: ci arriva alla fine della partita.
+- [ ] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre. Nell’originale, dopo circa
+  un minuto senza tasti, i minuti scorrono (`$A536`–`$A552`); oggi nella pagina lo chiede chi gioca, con
+  Maiuscole+Invio ([La finestra dei comandi](FINESTRA-COMANDI.md)).
+
+## 2. L’interfaccia
+
+Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché toccano le stesse parti della pagina.
+
+- [ ] **Ridisegnare l’interfaccia**: togliere le scritte inutili o dannose e capire come usare bene tutti i pannelli.
+- [ ] **Riordinare le opzioni**, in modo più razionale e facile da capire. Un gruppo raccoglie gli aspetti che si
+  allontanano dall’originale o lo migliorano, ciascuno selezionabile: per esempio TURBO, Tab che completa le parole,
+  Maiuscole+Invio, il tempo che passa da solo e, quando ci saranno, le «porte separate».
+- [ ] **Modalità «no spoiler»**:
+  - [ ] i plastici non sono accessibili;
+  - [ ] la mappa c’è, ma ogni locazione appare solo dopo che è stata visitata;
+  - [ ] la posizione dei personaggi non si vede;
+  - [ ] non si vede nessun’altra informazione sullo stato interno del gioco.
+- [ ] **Senza «no spoiler», scegliere voce per voce** che cosa vedere e che cosa no.
+- [ ] **Uscite cliccabili** nelle immagini. Rimandate: ogni immagine mostra solo una parte della locazione, e bisogna
+  prima rendere chiaro quale uscita è quale.
+
+## 3. Le immagini
+
+- [ ] **Anello di Daphne**: aspetta una decisione. Il gioco non ne parla. Dice però che Basil è il suo fidanzato
+  (Straker, `$7371`) e che per quel legame Mrs Brown l’ha tolta dal testamento (la cuoca, `$79C4`).
+- [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
+- [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
+- [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
+- [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
+- [x] **Tutti i personaggi**, con il [catalogo](illustrated/characters.html).
+
+## 4. Il gioco
+
+- [ ] **Opzione «porte separate»**, più in là. Spenta all’inizio: dà a ogni edificio le sue porte e corregge le
+  stranezze elencate in [Porte condivise](PORTE-E-NOTIFICHE.md). Senza l’opzione il gioco resta fedele all’originale.
+- [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
+  imitare un guasto. Capita di rado.
+
+## 5. Le verifiche
+
+- [ ] **La serie completa delle prove su GitHub.** Da quando è a richiesta, dal 25 dicembre, non è mai partita.
+- [ ] **Aspetto del testo sullo schermo.** Il confronto delle 875 prove riguarda parole, regole e stato del mondo.
+  Spazi, a capo e scorrimento sono verificati solo su alcuni percorsi. Si può usare lo stesso metodo affiancato,
+  confrontando le righe mostrate.
+- [ ] **Statistiche del generatore sostitutivo** (`results/substitute-random`): da rimisurare, sono precedenti alle
+  ultime correzioni delle regole.
+- [ ] **Altre partite affiancate** con semi e comandi diversi. L’ultima misura ha trovato ancora due difetti. È un
+  lavoro ripetibile, senza una fine precisa.
+- [ ] **File TAP**: mai provato su un altro emulatore o su uno Spectrum vero.
+
+## 6. La conoscenza dell’originale
+
+- [ ] **Mappa della memoria**: restano 975 byte sconosciuti in 48 zone (la più grande `$9B0A`–`$9B7E`, 117 byte) e 305
+  documentati solo in parte. Solo 51 dei 975 sono zeri.
+- [ ] **Il minuto del finale anticipato.** Nel percorso di vittoria quel finale può arrivare qualche comando prima o
+  dopo nei due motori; la causa non è stata cercata. [Dossier](BIVI-PERCORSO-VITTORIA.md).
+
+## Chiuso senza farlo
+
+- **Identità byte per byte del generatore casuale.** Sullo Spectrum vero la partita dipende dai tempi dei tasti, quindi
+  quell’identità non ha un bersaglio reale. Decadono anche le tre voci che la inseguivano: Portman Street oltre giovedì
+  alle 13:00, i frame degli annunci di altri veicoli e finestre, altre interazioni e seed nel profilo «Esatto».
+- **Gli altri cinque casi limite**: lì l’originale si guasta, si blocca o risponde per un accidente di memoria. Restano
+  dichiarati, non imitati.
+- **I sei testi mai comparsi**: presenti in entrambi i motori, nessuna strada trovata per farli uscire.
+- **Copia del mondo a ogni minuto** (`driver.clock` in `game.mjs`): circa metà del tempo di un’attesa; serve a mostrarla
+  e interromperla.

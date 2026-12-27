@@ -4,7 +4,7 @@ La ricostruzione di Sherlock: regole, dati e testi del gioco originale riscritti
 in JavaScript, senza eseguire codice Z80. Nella stessa pagina si può scegliere
 anche il programma originale, che gira in un emulatore.
 
-Stato attuale e cose da fare: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md).
+Stato attuale: [STATO-E-PROSSIMI-PASSI.md](STATO-E-PROSSIMI-PASSI.md). Che cosa manca: [COSE-DA-FARE.md](COSE-DA-FARE.md).
 
 ## Avvio
 

@@ -164,7 +164,8 @@ esile, molto alta, pallida, eburnea; poi, a vederla, un filo meno bianca.
 - **Che cosa dice il gioco**: vive in casa Brown ed è in lutto. Sta nel salotto (67), smarrita e in
   lacrime; in alcune partite il lunedì pomeriggio si siede sul divano (60) e non si alza più fino a sera. Se le
   si chiede che cosa è successo, o dov’era, crolla. Verso le nove di sera va in camera sua (74) e diventa un oggetto,
-  *sleeping daphne strachan*. La cuoca l’ha sentita litigare con Basil per il testamento.
+  *sleeping daphne strachan*. Per Straker è la nipote di Mrs Brown e Basil è il suo fidanzato. La cuoca l’ha sentita
+  litigare con lui per il testamento: per quel legame Mrs Brown l’aveva diseredata. Di un anello il gioco non parla.
 - **Corpo**: 180 cm, quasi quanto Holmes; spalle strette, vita alta, polsi sottili. La testa pende un poco da un lato.
 - **Viso**: ovale lungo, pelle chiarissima con una sfumatura rosata, più viva sul naso e intorno agli occhi; occhi verdi grandi e lucidi,
   sopracciglia chiare che salgono al centro, bocca piccola. Una lacrima.
@@ -253,7 +254,8 @@ il rosso e bianco dell’abito e il filo di perle; il disegno è nostro e non ne
   guanti, borsetta, parasole. I guanti coprono la fede: chi la incontra solo per strada non la può vedere.
 - **In cab e in treno**: le mani in grembo, in treno sulla borsetta.
 - **Dopo la confessione** (95): la camicetta di casa, i capelli sciolti sulle spalle, il trucco colato, la mano con la
-  fede sul petto e un fazzoletto nell’altra. Sciolti la sera non li vedremmo mai: alle due è già andata via.
+  fede sul petto e un fazzoletto nell’altra. Sciolti la sera non li vedremmo mai: alle due è già andata via. L’idea è
+  nostra; chi gioca l’ha approvata.
 - **Il corpo (72)**: gli stessi capelli biondi e la stessa corporatura, il viso nascosto, una manica color malva e la mano
   **senza anello**. È l’indizio che non torna: Mrs Jones la fede la porterebbe.
 - **Dove**: [casa sua, in Portman Street](locations/portman-street.md) (45–49), l’unico luogo in cui sta da sé; e poi il cab, i due
