@@ -37,6 +37,12 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).
 - [x] **Tende di Portman Street e di Baker Street**: ora stanno dietro i listelli dei vetri, come si vedono da fuori.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
+- [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
+  2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
+  locazione.
+  - Da decidere insieme, prima di disegnare: come distinguerle dai personaggi del gioco, che il testo nomina e a cui si
+    può parlare; quante ce ne sono di giorno e di notte. Il loro caso va tenuto separato da quello del gioco, perché le
+    partite non cambino.
 - [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
 - [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
