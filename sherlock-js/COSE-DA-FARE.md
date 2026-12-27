@@ -48,14 +48,23 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
 - [x] **Tutti i personaggi**, con il [catalogo](illustrated/characters.html).
 
-## 4. Il gioco
+## 4. Il suono
+
+Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
+
+- [ ] **Colonna sonora**, partendo dalla musica della versione per Commodore 64, nel formato SID.
+  - Da vedere prima: come suonarla nella pagina, e di chi sono i diritti, perché il sito è pubblico.
+- [ ] **Rumori ambientali e di fondo**, luogo per luogo.
+- [ ] **Rumori per eventi particolari**, per esempio un colpo di pistola.
+
+## 5. Il gioco
 
 - [ ] **Opzione «porte separate»**, più in là. Spenta all’inizio: dà a ogni edificio le sue porte e corregge le
   stranezze elencate in [Porte condivise](PORTE-E-NOTIFICHE.md). Senza l’opzione il gioco resta fedele all’originale.
 - [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
   imitare un guasto. Capita di rado.
 
-## 5. Le verifiche
+## 6. Le verifiche
 
 - [ ] **La serie completa delle prove su GitHub.** Da quando è a richiesta, dal 25 dicembre, non è mai partita.
 - [ ] **Aspetto del testo sullo schermo.** Il confronto delle 875 prove riguarda parole, regole e stato del mondo.
@@ -67,7 +76,7 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   lavoro ripetibile, senza una fine precisa.
 - [ ] **File TAP**: mai provato su un altro emulatore o su uno Spectrum vero.
 
-## 6. La conoscenza dell’originale
+## 7. La conoscenza dell’originale
 
 - [ ] **Mappa della memoria**: restano 975 byte sconosciuti in 48 zone (la più grande `$9B0A`–`$9B7E`, 117 byte) e 305
   documentati solo in parte. Solo 51 dei 975 sono zeri.
