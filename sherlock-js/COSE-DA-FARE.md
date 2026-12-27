@@ -35,8 +35,7 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **Anello di Daphne**: deciso il 27 dicembre di non disegnarlo. Il gioco non ne parla.
 - [x] **La finestra sopra il portone del 221B**: ora è quella del pianerottolo, senza le tende verdi di Holmes
   ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).
-- [ ] **Tende di Portman Street**: nelle case vicine sono disegnate davanti ai listelli dei vetri, mentre da fuori
-  devono stare dietro. A Baker Street è già corretto.
+- [x] **Tende di Portman Street e di Baker Street**: ora stanno dietro i listelli dei vetri, come si vedono da fuori.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
 - [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.

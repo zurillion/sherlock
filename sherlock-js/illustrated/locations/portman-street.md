@@ -41,6 +41,7 @@ Dalla carreggiata verso sud-ovest. A sinistra la casa: stucco chiaro, inferriata
 lunotto, due gradini e lo zerbino. Accanto le case vicine, mattoni e stucco, fino agli alberi della piazza. Lampioni, una
 buca delle lettere rossa, i tombini del carbone davanti a ogni casa. Il cab si ferma davanti, o più in fondo se ce n’è già uno.
 Di notte: il lampione, qualche finestra accesa, una sola di chi abita sopra. **Il pianterreno è buio.**
+Le tende si vedono dietro i vetri: i listelli delle finestre passano davanti.
 
 ### 46, ingresso
 Dalla porta di strada verso il fondo. Carta grigio-azzurra a grandi foglie, zoccolo blu, in fondo la **porta pesante (55)** di quercia

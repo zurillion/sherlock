@@ -478,6 +478,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Portman Street: anche qui le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Baker Street: la finestra sopra il portone è del pianerottolo e non più di Holmes; le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Pianta e modellino di Baker Street, ricavati dalle immagini: la pianta è nostra |
 | 27 dicembre 2026 | Modellino di King’s Cross, ricavato dalle immagini: la grande tettoia è di traverso alla facciata, perché così dice il gioco; quella vera le sta dietro. Il cab della polizia si vede anche in King’s Cross Road |
