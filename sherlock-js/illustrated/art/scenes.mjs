@@ -7,6 +7,8 @@ import { aldersgate1, aldersgate2, aldersgateStreet } from './aldersgate-street.
 import './camden.mjs';
 import './paddington.mjs';
 import { bishopsRoad, paddington1, paddington2 } from './paddington-street.mjs';
+import './victoria.mjs';
+import { palaceRoad, victoria1, victoria2 } from './victoria-street.mjs';
 import './sidmouth.mjs';
 import { parliamentStreet, scotlandYard } from './parliament-street.mjs';
 import './den.mjs';
@@ -113,6 +115,10 @@ export const SCENES = [
   { key: 'paddington-station', room: 25, name: 'Paddington station', draw: roomScene(25, 'Paddington station, the booking hall') },
   { key: 'paddington-platform-one', room: 26, name: 'Paddington station, platform one', draw: paddington1 },
   { key: 'paddington-platform-two', room: 27, name: 'Paddington station, platform two', draw: paddington2 },
+  { key: 'buckingham-palace-road', room: 28, name: 'Buckingham Palace Road', draw: palaceRoad },
+  { key: 'victoria-station', room: 29, name: 'Victoria station', draw: roomScene(29, 'Victoria station, the booking hall') },
+  { key: 'victoria-platform-one', room: 30, name: 'Victoria station, platform one', draw: victoria1 },
+  { key: 'victoria-platform-two', room: 31, name: 'Victoria station, platform two', draw: victoria2 },
   { key: 'camden-street', room: 32, name: 'Camden Street', draw: camdenStreet },
   { key: 'camden-front-yard', room: 102, name: 'Basil’s front yard', draw: frontYard },
   { key: 'camden-back-yard', room: 39, name: 'Basil’s back yard', draw: backYard },

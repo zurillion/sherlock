@@ -214,6 +214,20 @@ Vedi [aldersgate.md](locations/aldersgate.md).
 
 Vedi [paddington.md](locations/paddington.md).
 
+### La stazione di Victoria (4)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| La stazione è quella della District Railway, del 1868 | Il gioco vi fa passare la sotterranea | Deduzione |
+| Due binari fra due marciapiedi | [Pianta del 1888](https://commons.wikimedia.org/wiki/Special:FilePath/DISTRICT(1888)_p142_-_Victoria_Station_(plan).jpg) | Documentato |
+| Facciata bassa di mattone chiaro, finestre ad arco, balaustra con vasi, pensilina curva | [Gloucester Road](https://www.british-history.ac.uk/sites/default/files/publications/pubid-366/images/figure0366-131-a.gif), sua sorella | Deduzione: della sua non abbiamo trovato immagini |
+| Costole a mezza ellisse, fasce di vetro e di assi, archi a coppie, passerella | [High Street Kensington](https://www.british-history.ac.uk/sites/default/files/publications/pubid-366/images/figure0366-131-b.gif), sua sorella | Deduzione |
+| Grosvenor Hotel: cinque piani, diciannove finestre, mattone giallo e pietra, balconi, teste scolpite, tetti alti ai capi | [Scheda dell’edificio](https://www.thewrennreport.co.uk/building/E60000201-f297afd0-cd8b-4b60-9cf5-842bb5d53467/grosvenor-hotel) | Documentato; misure e disegno delle finestre sono una deduzione |
+| La stazione accanto all’albergo, sulla stessa strada | Il gioco vuole che si entri da Buckingham Palace Road | **Nostra** |
+| Biglietteria, colonne, edicola, bauli, orari | Come ad Aldersgate | Arredi del tipo giusto; la disposizione è **nostra** |
+
+Vedi [victoria.md](locations/victoria.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -410,6 +424,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
 | La stazione di Aldersgate è a nord-ovest della sua strada | Aldersgate Street va da nord a sud, e la stazione sta a ovest |
 | «Paddington Station» sta in Bishops Road, e vi passano i treni della sotterranea | Bishop’s Road era la stazione della Metropolitan accanto al capolinea |
+| A Victoria la sotterranea ha l’ingresso in Buckingham Palace Road | La stazione della District dava sul piazzale lì vicino |
 | C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
@@ -422,6 +437,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 - Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
 - Fotografie dell’atrio di Aldersgate in quegli anni, e il posto esatto delle sue scale.
 - Quanti binari aveva Bishop’s Road negli anni Ottanta, e com’era dentro.
+- Un’immagine della stazione della District a Victoria, com’era dal 1868 in poi.
 - Una Slater Street a Londra; il colore dei mattoni di Sclater Street e la forma delle insegne cinesi di Limehouse.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
@@ -439,6 +455,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnata la stazione di Victoria della District Railway, con il Grosvenor Hotel: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Paddington, cioè Bishop’s Road: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Aldersgate: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Slater Street e la fumeria d’oppio, con le loro fonti |

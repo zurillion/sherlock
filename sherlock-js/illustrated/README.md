@@ -41,14 +41,14 @@ Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana u
 [Leatherhead](locations/leatherhead-area.md), [Portman Street](locations/portman-street.md),
 [Camden Street](locations/camden-street.md), [Sidmouth Street](locations/sidmouth-street.md),
 [Parliament Street](locations/parliament-street.md), [Slater Street](locations/slater-street.md),
-[Aldersgate](locations/aldersgate.md) e [Paddington](locations/paddington.md), in una pagina sola.
+[Aldersgate](locations/aldersgate.md), [Paddington](locations/paddington.md) e [Victoria](locations/victoria.md), in una pagina sola.
 
 - **«Segui Holmes»** tiene la vista dove è lui, e quando cambia area cambia anche il modellino. Se è in un posto che
   non ha ancora un modellino, resta quello di prima e una riga dice dove si trova.
 - **Il menu «Area»** ne sceglie uno a mano. Se Holmes non è lì, «Segui Holmes» si spegne: altrimenti il suo prossimo
   passo porterebbe via il modellino. Riaccendendolo si torna da lui. Lo stesso succede scegliendo, nell’elenco dei
   personaggi, qualcuno che è in un’altra area.
-- **Indirizzi**: `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
+- **Indirizzi**: `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=victoria`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
   indirizzi `leatherhead-3d.html` e `portman-3d.html` portano qui.
 - **Aggiungerne uno**: la pianta in un file suo, elencata in `area/plans.mjs` (per Londra basta dare case, strade e punti di
   vista a `area/city.mjs`, e i volumi a `area/town-solids.mjs`); volumi, parole, inquadrature e pulsanti

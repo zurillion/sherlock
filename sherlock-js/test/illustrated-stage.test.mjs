@@ -78,7 +78,7 @@ test('One cab waits in the street, or two; getting into one shows its inside, th
   while (stage().cabs.length) play('WAIT');
   const parked = play('HAIL CAB', 'GET INTO CAB'); assert.equal(parked.key, 'hansom-cab'); assert.equal(parked.name, 'baker street'); assert.equal(parked.cab, 30); assert.equal(parked.moving, false); assert.deepEqual(parked.cast, [holmes('cab')]); assert.deepEqual(parked.cabs, []);
   const away = play('SAY TO CABBIE "GO TO BUCKINGHAM PALACE ROAD"'); assert.equal(away.key, 'hansom-cab'); assert.equal(away.moving, true); assert.equal(away.cab, 30);
-  while (stage().moving) play('WAIT'); assert.equal(stage().key, 'hansom-cab'); assert.equal(stage().name, 'buckingham palace road'); assert.equal(play('GET OUT').key, null); assert.deepEqual(stage().cabs, [30]);
+  while (stage().moving) play('WAIT'); assert.equal(stage().key, 'hansom-cab'); assert.equal(stage().name, 'buckingham palace road'); assert.equal(play('GET OUT').key, 'buckingham-palace-road'); assert.deepEqual(stage().cabs, [30]);
 });
 
 test('Two cabs can travel at once: Holmes sees only who shares his, under any identity', () => {

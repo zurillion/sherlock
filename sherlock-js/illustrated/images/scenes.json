@@ -431,6 +431,26 @@
    "name": "Paddington station, platform two"
   },
   {
+   "key": "buckingham-palace-road",
+   "room": 28,
+   "name": "Buckingham Palace Road"
+  },
+  {
+   "key": "victoria-station",
+   "room": 29,
+   "name": "Victoria station"
+  },
+  {
+   "key": "victoria-platform-one",
+   "room": 30,
+   "name": "Victoria station, platform one"
+  },
+  {
+   "key": "victoria-platform-two",
+   "room": 31,
+   "name": "Victoria station, platform two"
+  },
+  {
    "key": "camden-street",
    "room": 32,
    "name": "Camden Street"
