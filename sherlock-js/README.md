@@ -42,7 +42,7 @@ l’immagine della locazione con il testo sotto, a destra la stessa mappa. È la
 stessa partita del motore JavaScript autonomo, e passando dall’una all’altro si
 continua da dove si era. A schermo intero, senza mappa e con una partita sua:
 <http://127.0.0.1:8768/illustrated/>. Sono disegnati Baker Street, King’s Cross, Portman Street,
-Camden Street, Sidmouth Street, Leatherhead e gli interni del cab e dei treni; gli altri luoghi mostrano un cartello col nome. Come funziona e come si disegnano le immagini: [illustrated/README.md](illustrated/README.md).
+Camden Street, Sidmouth Street, Parliament Street con Scotland Yard, Leatherhead e gli interni del cab e dei treni; gli altri luoghi mostrano un cartello col nome. Come funziona e come si disegnano le immagini: [illustrated/README.md](illustrated/README.md).
 
 La barra verticale fra gioco e mappa si trascina per dare più spazio all’uno o
 all’altra; con un doppio clic torna la divisione iniziale. La scelta resta nel

@@ -28,7 +28,7 @@ const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [74]], 62: [[], []],
 // Portman Street, and the rooms of Tricia Fender.
 const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] };
 // The other streets and stations of London, and the houses that open on them.
-const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]] }, CITY = [32, 39, 40, 45, 102], RANKS = [5, 18, 32, 40, 45];
+const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]], 10: [[], []], 11: [[], []] }, CITY = [10, 11, 32, 39, 40, 45, 102], RANKS = [5, 10, 18, 32, 40, 45];
 const ROOMS = Object.keys({ ...HOUSES, ...PORTMAN, ...LONDON }).map(Number).filter(id => !CITY.includes(id));
 for (const [room, [object, gate]] of Object.entries({ ...HOUSES, ...OPEN, ...PORTMAN, ...LONDON })) LAYERS[room] = { object, gate };
 
@@ -57,17 +57,17 @@ const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
 // Where the timetable of the game takes the others.
-const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 40, 41, 42, 43, 44, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [50, 92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 78, 88, 89, 104];
+const BASIL = [1, 3, 10, 11, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 10, 11, 40, 41, 42, 43, 44, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [50, 92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 78, 88, 89, 104];
 const GARDENER = [63, 64, 65, 67, 68, ...Array.from({ length: 16 }, (_, i) => 76 + i)], COOK = [65, 66, 68], MAID = [65], GERMAN = [1, 3, 18, 19, 20, 21, 22, 23, 50, 53, 54, 55];
 // Her own rooms, and where Holmes can take Tricia Fender, also when she is Mrs Jones.
-const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
+const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
 test('Every scene holds Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const svg = await image(scene, light); const at = { 1: 'cab', 2: 'train', 3: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR], [8, GARDENER], [9, COOK], [10, MAID], [11, ELEVEN], [12, TWELVE], [13, TRICIA], [95, TRICIA], [104, GERMAN]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
-    assert.deepEqual(figures(svg), [...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt'] : []), ...(scene.room === 92 ? ['11/ground/out'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 18 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
+    assert.deepEqual(figures(svg), [...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt'] : []), ...(scene.room === 92 ? ['11/ground/out'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? aboard('cab') : scene.room < 4 ? aboard('train') : [...STANDING, ...(scene.room === 8 ? SEATED : []), ...(scene.room >= 10 ? [LESTRADE] : []), ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
   }
 });

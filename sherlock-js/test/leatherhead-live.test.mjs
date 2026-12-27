@@ -18,7 +18,7 @@ const find = (placed, id) => placed.find(p => p.id === id);
 test('At the start of the game people and things are where the data say', () => {
   const { shot, world } = game(), s = shot(), placed = arrange(s), before = JSON.stringify(world.entities);
   assert.equal(s.clock.label, 'Mon 08:00am'); assert.equal(s.night, false); assert.equal(s.room, 8);
-  assert.deepEqual(Object.fromEntries(placed.filter(p => p.kind === 'who').map(p => [p.badge, p.room])), { CS: 53, DS: 67, BP: 67, G: 65, CK: 65, MD: 65, P1: 92, P2: 62 });
+  assert.deepEqual(Object.fromEntries(placed.filter(p => p.kind === 'who').map(p => [p.badge, p.room])), { IL: 10, CS: 53, DS: 67, BP: 67, G: 65, CK: 65, MD: 65, P1: 92, P2: 62 });
   for (const [id, T] of Object.entries(THINGS)) if (T.at) assert.equal(find(placed, +id)?.room, data.entities[id].rooms[0], T.name);
   assert.equal(find(placed, 46).room, 88); assert.equal(find(placed, 47).on, 46); assert.equal(find(placed, 72).on, 71); assert.deepEqual(find(placed, 61).sub, [62, 63, 64, 65]); assert.deepEqual(find(placed, 89).sub, [90]);
   assert.equal(JSON.stringify(world.entities), before, 'the model changes nothing in the game');

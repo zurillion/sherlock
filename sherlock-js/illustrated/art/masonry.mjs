@@ -19,17 +19,17 @@ export class Masonry {
   /** sun: towards it, in the measures of this building; veil: what the air does to a colour. */
   constructor(s, { name = 'house', sun = [.676, -.568, .469], night = false, veil = c => c } = {}) { Object.assign(this, { s, name, sun, night, veil, solids: [], details: [], r: s.random }); }
   /** faces: [corners, seen from outside anticlockwise, look, key]. A face without a look only closes the block. */
-  solid(faces, { ghost = false } = {}) {
+  solid(faces, { ghost = false, soft = false } = {}) {
     const i = this.solids.length, list = faces.map(([p, look, key]) => { const n = unit(p.reduce((n, a, k) => { const b = p[(k + 1) % p.length]; return [n[0] + (a[1] - b[1]) * (a[2] + b[2]), n[1] + (a[2] - b[2]) * (a[0] + b[0]), n[2] + (a[0] - b[0]) * (a[1] + b[1])]; }, [0, 0, 0])); const c = dot(n, p[0]), u = Math.abs(n[2]) > .999 ? unit([1 - n[0] * n[0], -n[0] * n[1], -n[0] * n[2]]) : unit(cross([0, 0, 1], n)), v = cross(n, u), o = n.map(q => q * c); return { n, c, u, v, o, look, key, solid: i, q: p.map(a => { const d = a.map((q, k) => q - o[k]); return [dot(d, u), dot(d, v)]; }) }; });
-    this.solids.push({ faces: list, ghost, lo: [0, 1, 2].map(k => Math.min(...faces.flatMap(f => f[0].map(a => a[k])))), hi: [0, 1, 2].map(k => Math.max(...faces.flatMap(f => f[0].map(a => a[k])))) }); return this;
+    this.solids.push({ faces: list, ghost, soft, lo: [0, 1, 2].map(k => Math.min(...faces.flatMap(f => f[0].map(a => a[k])))), hi: [0, 1, 2].map(k => Math.max(...faces.flatMap(f => f[0].map(a => a[k])))) }); return this;
   }
   /** An upright outline (anticlockwise from above) from z0 to z1. looks: one, or one for each side; top and under. */
   prism(foot, z0, z1, looks, top, under, keys = []) { const n = foot.length, look = i => Array.isArray(looks) ? looks[i] : looks; return this.solid([...foot.map((a, i) => { const b = foot[(i + 1) % n]; return [[[...a, z0], [...b, z0], [...b, z1], [...a, z1]], look(i), keys[i]]; }), [foot.map(a => [...a, z1]), top], [foot.map(a => [...a, z0]).reverse(), under]]); }
   box([x0, y0, z0], [x1, y1, z1], looks, top = looks, under, keys) { return this.prism([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, looks, top, under, keys); }
   /** A section carried along x or y from a to b: the section is [across, height], anticlockwise seen from the end of larger x (or smaller y).  */
-  carried(axis, section, a, b, looks, ends) {
+  carried(axis, section, a, b, looks, ends, options) {
     const at = axis === 'x' ? (t, [p, z]) => [t, p, z] : (t, [p, z]) => [p, t, z], n = section.length, list = section.map((p, i) => { const q = section[(i + 1) % n]; return [axis === 'x' ? [at(b, p), at(b, q), at(a, q), at(a, p)].reverse() : [at(a, p), at(a, q), at(b, q), at(b, p)].reverse(), looks[i]?.look ?? looks[i], looks[i]?.key]; });
-    const e0 = section.map(p => at(a, p)), e1 = section.map(p => at(b, p)); return this.solid([...list, [axis === 'x' ? [...e0].reverse() : e0, ends[0]?.look ?? ends[0], ends[0]?.key], [axis === 'x' ? e1 : [...e1].reverse(), ends[1]?.look ?? ends[1], ends[1]?.key]]);
+    const e0 = section.map(p => at(a, p)), e1 = section.map(p => at(b, p)); return this.solid([...list, [axis === 'x' ? [...e0].reverse() : e0, ends[0]?.look ?? ends[0], ends[0]?.key], [axis === 'x' ? e1 : [...e1].reverse(), ends[1]?.look ?? ends[1], ends[1]?.key]], options);
   }
   /** Something flat on a face: `box` is the room it takes there, `key` the face. */
   detail(key, box, draw) { this.details.push({ key, box, draw }); return this; }
@@ -64,7 +64,9 @@ export class Masonry {
   /** The true edges of a piece: not where it was only cut in two, and not between two walls in one plane. */
   outline(plane, p, list, v) {
     const near = list.filter(q => q !== p && q.f.look === p.f.look && Math.abs(q.f.c - p.f.c) < 1e-3 && dot(q.f.n, p.f.n) > .9999), out = [], onto = q => q.f === p.f ? q.q : q.w.map(a => { const d = a.map((x, i) => x - p.f.o[i]); return [dot(d, p.f.u), dot(d, p.f.v)]; }), others = near.map(onto);
-    p.q.forEach((a, i) => { const b = p.q[(i + 1) % p.q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .005) return; const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; let free = [[0, L]];
+    // On something round the lines between two of its sides are not drawn: only its foot, its top and its outline.
+    const soft = this.solids[p.f.solid].soft, mates = soft ? list.filter(q => q !== p && q.f.solid === p.f.solid) : [], shared = m => mates.some(q => q.w.some((c, j) => { const d = q.w[(j + 1) % q.w.length], e = d.map((x, k) => x - c[k]), t = Math.max(0, Math.min(1, dot(m.map((x, k) => x - c[k]), e) / (dot(e, e) || 1))); return Math.hypot(...m.map((x, k) => x - c[k] - e[k] * t)) < .01; }));
+    p.q.forEach((a, i) => { const b = p.q[(i + 1) % p.q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .005) return; if (soft && shared(p.w[i].map((x, k) => (x + p.w[(i + 1) % p.w.length][k]) / 2))) return; const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; let free = [[0, L]];
       for (const q of others) q.forEach((c, j) => { const d = q[(j + 1) % q.length], h = e => (e[0] - a[0]) * u[1] - (e[1] - a[1]) * u[0]; if (Math.abs(h(c)) > .004 || Math.abs(h(d)) > .004) return; const [t0, t1] = [c, d].map(e => (e[0] - a[0]) * u[0] + (e[1] - a[1]) * u[1]).sort((x, y) => x - y); free = free.flatMap(([x, y]) => t1 <= x || t0 >= y ? [[x, y]] : [[x, t0], [t1, y]].filter(([m, n]) => n - m > .01)); });
       for (const [x, y] of free) out.push([[a[0] + u[0] * x, a[1] + u[1] * x], [a[0] + u[0] * y, a[1] + u[1] * y]]); });
     if (out.length) plane.lines(out, { stroke: v.ink, sw: +Math.max(.5, Math.min(1.3, p.k / 28)).toFixed(2) });
@@ -110,5 +112,15 @@ export function chimney(m, [x, y, w, d, top], z0, { brick, cap, pot }) {
   m.box([x, y, z0], [x + w, y + d, top - .34], brick, null, null); m.box([x - .07, y - .07, top - .34], [x + w + .07, y + d + .07, top - .16], cap, cap, cap); m.box([x - .14, y - .14, top - .16], [x + w + .14, y + d + .14, top], cap, cap, cap);
   const n = Math.max(1, Math.round(Math.max(w, d) / .55)); for (let i = 0; i < n; i++) { const u = (i + .5) / n, cx = x + (w >= d ? u * w : w / 2), cy = y + (w >= d ? d / 2 : u * d), ring = q => Array.from({ length: 6 }, (_, k) => { const a = (k + .5) * Math.PI / 3; return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; }); m.prism(ring(.13), top, top + .5, pot, null); m.prism(ring(.17), top + .5, top + .58, pot, pot); }
   return m;
+}
+/** A round (or many-sided) block that may narrow upwards: turrets, domes, the drums of a column. */
+export function drum(m, [x, y], r0, r1, z0, z1, look, { n = 14, top = null, under = null, key, from = .5, soft = true } = {}) {
+  const p = (r, z) => Array.from({ length: n }, (_, i) => { const a = (i + from) * 2 * Math.PI / n; return [x + Math.cos(a) * r, y + Math.sin(a) * r, z]; }), a = p(Math.max(r0, 1e-3), z0), b = p(Math.max(r1, 1e-3), z1), tip = r1 < .02;
+  return m.solid([...a.map((q, i) => { const j = (i + 1) % n; return [tip ? [q, a[j], [x, y, z1]] : [q, a[j], b[j], b[i]], look, key && key + i]; }), ...(tip ? [] : [[b, top]]), [[...a].reverse(), under]], { soft });
+}
+/** A block on a rectangle that narrows by `inset` on every side: a mansard, a spire, an obelisk. */
+export function frustum(m, [x0, y0, x1, y1], z0, z1, inset, look, top = null, under = null, keys = []) {
+  const e = Math.min(inset, (x1 - x0) / 2 - .01, (y1 - y0) / 2 - .01), a = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], b = [[x0 + e, y0 + e, z1], [x1 - e, y0 + e, z1], [x1 - e, y1 - e, z1], [x0 + e, y1 - e, z1]];
+  return m.solid([...a.map((q, i) => { const j = (i + 1) % 4; return [[q, a[j], b[j], b[i]], look, keys[i]]; }), [b, top], [[...a].reverse(), under]]);
 }
 export { box2, mix, Scene };

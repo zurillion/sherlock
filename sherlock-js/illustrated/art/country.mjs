@@ -162,7 +162,7 @@ function hull(pts) { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1
 export function uncovered(s, lights) {
   for (const g of lights) g.left = g.points.filter(([x, y]) => x > -60 && x < s.width + 60 && y > -60 && y < s.height + 60); if (!lights.length) return; const deep = []; let off = 0;
   for (let i = Math.min(...lights.map(g => g.from)); i < s.out.length; i++) {
-    const o = s.out[i]; if (o.startsWith('<g')) { const out = /display="none"|transform=/.test(o); deep.push(out); off += out; } else if (o === '</g>') off -= deep.pop() ?? 0; else if (!off && o.startsWith('<path') && !/fill="none"| opacity="0?\.[0-7]/.test(o)) {
+    const o = s.out[i]; if (o.startsWith('<g') && o.endsWith('</g>')) continue; if (o.startsWith('<g')) { const out = /display="none"|transform=/.test(o); deep.push(out); off += out; } else if (o === '</g>') off -= deep.pop() ?? 0; else if (!off && o.startsWith('<path') && !/fill="none"| opacity="0?\.[0-7]/.test(o)) {
       const list = lights.filter(g => g.from <= i && g.left.length); if (!list.length) continue; const loops = o.slice(9, o.indexOf('"', 9)).split('M').filter(Boolean).map(l => l.match(/-?[\d.]+/g).map(Number));
       for (const g of list) g.left = g.left.filter(([x, y]) => { let inside = false; for (const l of loops) for (let a = 0, b = l.length - 2; a < l.length; b = a, a += 2) if (l[a + 1] > y !== l[b + 1] > y && x < (l[b] - l[a]) * (y - l[a + 1]) / (l[b + 1] - l[a + 1]) + l[a]) inside = !inside; return !inside; });
     }

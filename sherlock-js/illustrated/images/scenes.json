@@ -371,6 +371,16 @@
    "name": "Mrs Jones’ front door"
   },
   {
+   "key": "parliament-street",
+   "room": 10,
+   "name": "Parliament Street"
+  },
+  {
+   "key": "scotland-yard",
+   "room": 11,
+   "name": "Scotland Yard"
+  },
+  {
    "key": "camden-street",
    "room": 32,
    "name": "Camden Street"

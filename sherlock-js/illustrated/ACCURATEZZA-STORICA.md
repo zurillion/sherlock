@@ -157,6 +157,21 @@ Vedi [camden-street.md](locations/camden-street.md).
 
 Vedi [sidmouth-street.md](locations/sidmouth-street.md).
 
+### Parliament Street e Scotland Yard (2)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Strada da nord a sud, larga sessanta piedi, coperta di blocchetti di legno | [Survey of London](https://www.british-history.ac.uk/node/59142); [rapporto sulle strade](https://wellcomelibrary.org/moh/report/b20057076/151) | Documentato |
+| Red Lion: bovindo di due piani, vetrine ad arco ribassato, porta sull’angolo | [Scheda](https://britishlistedbuildings.co.uk/101226437-red-lion-public-house-st-jamess-ward) | Documentato; la facciata potrebbe essere del 1899 |
+| Whitehall Club, di pietra, con le finestre ovali in alto | [Scheda](https://britishlistedbuildings.co.uk/101265868-47-parliament-street-sw1-st-jamess-ward), 1864–66 | Documentato; numero delle finestre nostro |
+| Casa grigia con la mansarda | [Numero 43](https://britishlistedbuildings.co.uk/101265867-43-parliament-street-sw1-st-jamess-ward), 1753 circa | Documentata; il posto esatto no |
+| Torre dell’Orologio oltre i tetti, coi quadranti accesi di notte | Posizione vera rispetto a Derby Gate | Documentata; l’ora è dipinta |
+| Uffici della polizia: granito, strisce di pietra, torrette, abbaini, portone ad arco | [Scheda](https://britishlistedbuildings.co.uk/101274511-former-new-scotland-yard-norman-shaw-north-building-st-jamess-ward) e [fotografia](https://commons.wikimedia.org/wiki/File:Norman_Shaw_North_Building_-_geograph.org.uk_-_5320184.jpg), 1887–90 | Documentato |
+| Furgone nero con la corona, le lettere V R, le feritoie e gli sfiatatoi | [Sala, 1859](https://www.victorianlondon.org/publications/sala-14.htm); [incisione](https://www.gutenberg.org/files/44755/44755-h/images/fps.jpg) dei primi anni Ottanta | Documentato |
+| Arco d’ingresso, scuderia, terreno giallo | Il disegno del gioco originale | Vince il gioco |
+
+Vedi [parliament-street.md](locations/parliament-street.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -376,6 +391,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnati Parliament Street e il cortile di Scotland Yard, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Camden Street e la casa di Basil a Londra, nove luoghi, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Sidmouth Street e la stanza del maggiore Ffoulkes, cinque luoghi, con le loro fonti |
 | 27 dicembre 2026 | Il corpo di Mrs Brown è all’imboccatura del ponte e il parapetto ha la scheggiatura, come in *The Problem of Thor Bridge*. Le distanze sono quelle del racconto |

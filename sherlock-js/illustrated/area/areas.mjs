@@ -5,6 +5,7 @@ import { CAMDEN } from './camden-solids.mjs';
 import { eye, foot, places } from './leatherhead.mjs';
 import * as leatherhead from './leatherhead.mjs';
 import { NOTES } from './notes.mjs';
+import { PARLIAMENT } from './parliament-solids.mjs';
 import { PORTMAN } from './portman-solids.mjs';
 import { SIDMOUTH } from './sidmouth-solids.mjs';
 import { TONE, solids } from './solids.mjs';
@@ -24,4 +25,4 @@ const LEATHERHEAD = {
 };
 
 /** In the order of the menu: London, then the country. The first model shown, when nobody says which, is START. */
-export const AREAS = { portman: PORTMAN, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD }, START = 'leatherhead';
+export const AREAS = { portman: PORTMAN, parliament: PARLIAMENT, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD }, START = 'leatherhead';
