@@ -28,7 +28,7 @@ const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [74]], 62: [[], []],
 // Portman Street, and the rooms of Tricia Fender.
 const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] };
 // The other streets and stations of London, and the houses that open on them.
-const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]], 10: [[], []], 11: [[], []], 12: [[], [29]], 13: [[], [29]], 14: [[], []], 15: [[], []], 16: [[], []], 17: [[], []] }, CITY = [10, 11, 12, 14, 16, 17, 32, 39, 40, 45, 102], RANKS = [5, 10, 12, 14, 18, 32, 40, 45];
+const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]], 10: [[], []], 11: [[], []], 12: [[], [29]], 13: [[], [29]], 14: [[], []], 15: [[], []], 16: [[], []], 17: [[], []], 24: [[], []], 25: [[], []], 26: [[], []], 27: [[], []] }, CITY = [10, 11, 12, 14, 16, 17, 24, 26, 27, 32, 39, 40, 45, 102], RANKS = [5, 10, 12, 14, 18, 24, 32, 40, 45];
 const ROOMS = Object.keys({ ...HOUSES, ...PORTMAN, ...LONDON }).map(Number).filter(id => !CITY.includes(id));
 for (const [room, [object, gate]] of Object.entries({ ...HOUSES, ...OPEN, ...PORTMAN, ...LONDON })) LAYERS[room] = { object, gate };
 
@@ -60,7 +60,7 @@ const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', 
 const BASIL = [1, 3, 10, 11, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 10, 11, 12, 13, 40, 41, 42, 43, 44, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [50, 92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 78, 88, 89, 104];
 const GARDENER = [63, 64, 65, 67, 68, ...Array.from({ length: 16 }, (_, i) => 76 + i)], COOK = [65, 66, 68], MAID = [65], GERMAN = [1, 3, 18, 19, 20, 21, 22, 23, 50, 53, 54, 55];
 // Her own rooms, and where Holmes can take Tricia Fender, also when she is Mrs Jones.
-const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
+const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 32, 33, 34, 35, 36, 37, 38, 39, 102, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
@@ -84,7 +84,7 @@ test('Either cab can wait in front or behind, and either driver looks in through
 test('Only the platforms have trains, near and far, and none shows before the game says so', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const found = [...(await image(scene, light)).matchAll(/<g ([^>]*data-train=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-train="(\w+)"/)[1]; });
-    assert.deepEqual([...new Set(found)].sort(), [16, 17, 20, 21, 22, 23, 54, 55].includes(scene.room) ? ['far', 'near'] : [], scene.key);
+    assert.deepEqual([...new Set(found)].sort(), [16, 17, 20, 21, 22, 23, 26, 27, 54, 55].includes(scene.room) ? ['far', 'near'] : [], scene.key);
   }
 });
 

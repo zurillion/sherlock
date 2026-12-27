@@ -69,6 +69,8 @@ modellino che serve a controllarla
 
 **Fatto: la stazione di Aldersgate** (14–17), con il suo modellino ([descrizione](illustrated/locations/aldersgate.md)).
 
+**Fatto: la stazione di Paddington** (24–27), con il suo modellino ([descrizione](illustrated/locations/paddington.md)).
+
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 

@@ -200,6 +200,20 @@ Vedi [slater-street.md](locations/slater-street.md).
 
 Vedi [aldersgate.md](locations/aldersgate.md).
 
+### La stazione di Paddington (4)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| La stazione è Bishop’s Road, della Metropolitan, e non il capolinea di Brunel | Il gioco chiama così la strada, e i treni sono quelli della sotterranea | Deduzione |
+| Facciata bassa di pietra, due padiglioni col tetto ripido, cresta e banderuola, finestre a tre luci, balaustre con vasi | [Stampa del 1862](https://commons.wikimedia.org/wiki/Special:FilePath/Paddington_Bishop's_Road_station,_1862.jpg) | Documentata; la porta al centro è **nostra** |
+| Binari in trincea, archi ciechi di mattoni, travi ad arco e vetro, 18,9 metri | [Scheda storica](https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?uid=1311724&resourceID=19191), letta solo in estratto | Documentato |
+| Due binari con i marciapiedi di lato | Si ricava dalla larghezza | Deduzione |
+| Passerella sopra i binari e due scale | Una passerella e delle scale c’erano, la posizione no | **Nostro** |
+| Case a stucco e botteghe di fronte | Il tipo del quartiere | **Nostre** |
+| Biglietteria, edicola, bauli, orari, mappa dell’Inner Circle | Come ad Aldersgate | Arredi del tipo giusto; la disposizione è **nostra** |
+
+Vedi [paddington.md](locations/paddington.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -395,6 +409,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
 | La stazione di Aldersgate è a nord-ovest della sua strada | Aldersgate Street va da nord a sud, e la stazione sta a ovest |
+| «Paddington Station» sta in Bishops Road, e vi passano i treni della sotterranea | Bishop’s Road era la stazione della Metropolitan accanto al capolinea |
 | C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
@@ -406,6 +421,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 - Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
 - Fotografie dell’atrio di Aldersgate in quegli anni, e il posto esatto delle sue scale.
+- Quanti binari aveva Bishop’s Road negli anni Ottanta, e com’era dentro.
 - Una Slater Street a Londra; il colore dei mattoni di Sclater Street e la forma delle insegne cinesi di Limehouse.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
@@ -423,6 +439,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnata la stazione di Paddington, cioè Bishop’s Road: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Aldersgate: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Slater Street e la fumeria d’oppio, con le loro fonti |
 | 27 dicembre 2026 | Disegnati Parliament Street e il cortile di Scotland Yard, con le loro fonti |

@@ -2,7 +2,7 @@
 // walls with their blind arches, the roof of iron and glass, the rails, the stairs, the bridge. Nothing is
 // put in order by hand but what lies behind everything: the end of the station, and the roof. The rails are
 // always on the left of the eye, so that the trains come in as they do in England.
-import { BED, LINE, RAIL, bays, climbs, curve } from '../area/railway.mjs';
+import { BED, LINE, RAIL, bays, climbs, curve, railed } from '../area/railway.mjs';
 import { carriages } from './carriages.mjs';
 import { uncovered } from './country.mjs';
 import { metropolitan } from './metropolitan.mjs';
@@ -96,8 +96,10 @@ function bayOf(p, v, a, w, R, { n, ours, name }) {
   p.rect(a, z, w, .34, { fill: C(SOOT), stroke: v.ink, sw: .8 }).rect(a, z + H - .34, w, .34, { fill: C(stone), stroke: v.ink, sw: .8 }); const q = p.shift(0, 0, .12); for (const x of [a, a + w]) q.poly([[x - .3, z + H - .3], [x + .3, z + H - .3], [x + .22, z + H - .62], [x + .1, z + H - .95], [x - .1, z + H - .95], [x - .22, z + H - .62]], { fill: C(stone), stroke: v.ink, sw: .8 });
   const s = p.shift(0, 0, .04); if (name) nameboard(s, c, z + 2.05, R.name, v, { under: R.under }); else if (v.k > 4) { const A = R.arcade === 'alcove' ? [[0, 1.0, 2.1, 1.35]] : [[-w * .24, 1.0, w * .28, 1.25], [w * .24, 1.0, w * .28, 1.25]]; A.forEach(([x, b, W, h], i) => { if ((n + i) % 3 !== 1) advert(s, c + x - W / 2, z + b, W, h, n * 3 + i * 5, v); }); } void ours;
 }
-function walls(T, R, skip) {
-  const [x0, x1] = R.x, list = bays(R), look = tiers([[R.z + .34, paint(SOOT)], [Infinity, bricks(R.brick, { soot: .3 })]]); for (const [j, y] of list.slice(0, -1).entries()) { const e = list[j + 1]; for (const [side, rect, a] of [['E', [x0 - .9, y, x0, e], y], ['W', [x1, y, x1 + .9, e], -e]]) { const x = side === 'E' ? x0 : x1; T.house({ name: `wall ${side}${j}`, rect, low: R.z + R.roof.spring, base: R.z, roof: { flat: .01 }, cope: null, wall: look, fronts: { [side]: (p, v) => { if (!skip?.(side, j, p, v, a, e - y)) bayOf(p, v, a, e - y, R, { n: j + (side === 'E' ? 0 : 3), name: j % 4 === (side === 'E' ? 1 : 2) }); for (const q of R.bills ?? []) if (q.side === side && q.y >= y && q.y < e) advert(p.shift(0, 0, .05), (side === 'E' ? q.y : -q.y) - q.w / 2, R.z + (q.up ?? .9), q.w, q.h, q.n, v); } } }); void x; } }
+/** The mouth of a passage in a side wall, at the level of the bridge: beyond it is the hall. */
+function gate(p, v, c, { z, w, h }) { const o = g => [[c - w / 2 - g, z], [c + w / 2 + g, z], [c + w / 2 + g, z + h + g], [c - w / 2 - g, z + h + g]]; p.poly(o(.2), { fill: v.c(WHITE), stroke: v.ink, sw: 1 }).poly(o(0), { fill: v.night ? '#ffc56e' : v.c('#8a7550'), stroke: v.ink, sw: 1 }); }
+function walls(T, R, skip, without) {
+  const [x0, x1] = R.x, list = bays(R), look = tiers([[R.z + .34, paint(SOOT)], [Infinity, bricks(R.brick, { soot: .3 })]]); for (const [j, y] of list.slice(0, -1).entries()) { const e = list[j + 1]; for (const [side, rect, a] of [['E', [x0 - .9, y, x0, e], y], ['W', [x1, y, x1 + .9, e], -e]]) { if (side === without) continue; const mouths = (R.gates ?? []).filter(g => (g.side === 'W') === (side === 'E') && g.y + g.w / 2 > y && g.y - g.w / 2 < e); T.house({ name: `wall ${side}${j}`, rect, low: R.z + R.roof.spring, base: R.z, roof: { flat: .01 }, cope: null, wall: look, fronts: { [side]: (p, v) => { for (const g of mouths) gate(p.shift(0, 0, .03), v, side === 'E' ? g.y : -g.y, g); if (!mouths.length && !skip?.(side, j, p, v, a, e - y)) bayOf(p, v, a, e - y, R, { n: j + (side === 'E' ? 0 : 3), name: R.named ? R.named[side].includes(j) : j % 4 === (side === 'E' ? 1 : 2) }); for (const q of R.bills ?? []) if (q.side === side && q.y >= y && q.y < e) advert(p.shift(0, 0, .05), (side === 'E' ? q.y : -q.y) - q.w / 2, R.z + (q.up ?? .9), q.w, q.h, q.n, v); } } }); } }
 }
 
 // ------------------------------------------------------------------ iron and stone
@@ -118,10 +120,10 @@ function stair(T, R, { rect: [a, y0, c, y1], up, high: H }) {
 /** A footbridge from wall to wall, over the trains; or the gallery behind the booking hall. */
 function bridge(T, R, B) {
   const { rect: [a, b0, c, b1], z } = B, h = 1.2; T.add([a, b0, c, b1], [z - .5, z + h + .1], s => {
-    const e = s.camera.at, front = e[1] > b1 ? b1 : e[1] < b0 ? b0 : null, C = T.tint([(a + c) / 2, b0, z]), iron = C(R.iron ?? IRON), lattice = y => { const p = s.plane([0, y, 0]), k = s.scale([(a + c) / 2, y, z]), l = [], n = Math.round((c - a) / 1.05), g = (c - a) / n; if (B.plate) { p.rect(a, z, c - a, h, { fill: iron, stroke: INK, sw: 1.1 }); for (let i = 0; i < n; i += 1) p.rect(a + i * g + .1, z + .18, g - .2, h - .36, { fill: C(pale(IRON, .12)), stroke: INK, sw: .8 }); } else { for (let i = 0; i < n; i++) { const x = a + i * g; l.push([[x, z], [x + g, z + h]], [[x + g, z], [x, z + h]], [[x, z], [x, z + h]]); } p.lines(l, { stroke: iron, sw: Math.max(1, Math.min(6, k * .055)) }); } p.rect(a, z + h - .06, c - a, .14, { fill: iron, stroke: INK, sw: .9 }).rect(a, z - .42, c - a, .46, { fill: iron, stroke: INK, sw: 1.1 }); if (k > 12) p.lines(Array.from({ length: n * 2 }, (_, i) => [[a + (i + .5) * g / 2, z - .3], [a + (i + .5) * g / 2 + .02, z - .3]]), { sw: 2, stroke: C('#5a6a64') }); return p; };
+    const e = s.camera.at, front = e[1] > b1 ? b1 : e[1] < b0 ? b0 : null, C = T.tint([(a + c) / 2, b0, z]), iron = C(R.iron ?? IRON), lattice = y => { const p = s.plane([0, y, 0]), k = s.scale([(a + c) / 2, y, z]); for (const [u, v] of railed(R, B, y)) { const l = [], n = Math.max(1, Math.round((v - u) / 1.05)), g = (v - u) / n; if (B.plate) { p.rect(u, z, v - u, h, { fill: iron, stroke: INK, sw: 1.1 }); for (let i = 0; i < n; i += 1) p.rect(u + i * g + .1, z + .18, g - .2, h - .36, { fill: C(pale(IRON, .12)), stroke: INK, sw: .8 }); } else { for (let i = 0; i < n; i++) { const x = u + i * g; l.push([[x, z], [x + g, z + h]], [[x + g, z], [x, z + h]], [[x, z], [x, z + h]]); } p.lines(l, { stroke: iron, sw: Math.max(1, Math.min(6, k * .055)) }); } p.rect(u, z + h - .06, v - u, .14, { fill: iron, stroke: INK, sw: .9 }); } p.rect(a, z - .42, c - a, .46, { fill: iron, stroke: INK, sw: 1.1 }); const n = Math.round((c - a) / 1.05), g = (c - a) / n; if (k > 12) p.lines(Array.from({ length: n * 2 }, (_, i) => [[a + (i + .5) * g / 2, z - .3], [a + (i + .5) * g / 2 + .02, z - .3]]), { sw: 2, stroke: C('#5a6a64') }); return p; };
     if (front === null) { s.poly([[a, b0, z], [c, b0, z], [c, b1, z], [a, b1, z]], { fill: C('#8a6b48'), stroke: INK }); lattice(e[1] > (b0 + b1) / 2 ? b0 : b1); return; }
     lattice(front === b1 ? b0 : b1); if (e[2] > z) { const f = s.floor(z), l = []; f.poly(box2(a, b0, c - a, b1 - b0), { fill: C('#8a6b48'), stroke: INK }); for (let x = a + .22; x < c; x += .22) l.push([[x, b0], [x, b1]]); f.lines(l, { sw: .7, op: .5 }); } else s.poly([[a, b0, z - .4], [c, b0, z - .4], [c, b1, z - .4], [a, b1, z - .4]], { fill: C(dark(IRON, .4)), stroke: INK });
-    const p = lattice(front); for (const { x, text } of B.signs ?? []) sign(front === b1 ? s.plane([0, b1, 0], [-1, 0, 0]).shift(0, 0, .06) : p.shift(0, 0, .06), front === b1 ? -x : x, z + .14, text, C, .86);
+    const p = lattice(front); for (const { x, text, side } of B.signs ?? []) if (!side || (side === 'N') === (front === b1)) sign(front === b1 ? s.plane([0, b1, 0], [-1, 0, 0]).shift(0, 0, .06) : p.shift(0, 0, .06), front === b1 ? -x : x, z + .14, text, C, .86);
   }, 'bridge');
   for (const x of B.posts ?? []) T.add([x - .14, b0 + .1, x + .14, b1 - .1], [R.z, z - .5], s => { const C = T.tint([x, b0, 0]); for (const y of [b0 + .24, b1 - .24].sort((p, q) => Math.abs(q - s.camera.at[1]) - Math.abs(p - s.camera.at[1]))) s.turned([[.2, 0], [.2, .3], [.13, .4], [.11, z - R.z - 1.2], [.2, z - R.z - .9], [.13, z - R.z - .8], [.13, z - R.z - .5]], [x, y, R.z], C(R.iron ?? IRON), { shine: .25 }); }, 'post');
 }
@@ -163,8 +165,8 @@ function trains(T, R, bed) {
   return seen;
 }
 /** Everything that makes the station itself; `things(T)` adds what is on its platforms. */
-export function shed(T, R, { skip, things } = {}) {
-  const e = T.s.camera, far = Math.abs(e.yaw) > 90 ? 'S' : 'N'; T.floor = R.z; end(T, R, far); vault(T, R); ground(T, R); walls(T, R, skip); for (const S of R.stairs ?? []) stair(T, R, S); for (const B of R.bridges ?? []) bridge(T, R, B); things?.(T);
+export function shed(T, R, { skip, things, without } = {}) {
+  const e = T.s.camera, far = Math.abs(e.yaw) > 90 ? 'S' : 'N'; T.floor = R.z; end(T, R, far); vault(T, R); ground(T, R); walls(T, R, skip, without); for (const S of R.stairs ?? []) stair(T, R, S); for (const B of R.bridges ?? []) bridge(T, R, B); things?.(T);
 }
 const halo = (s, { at, k }) => { s.pool(at, k * 1.1, k * 1.1, '#ffdf9a', .6); s.pool(at, k * .3, k * .3, '#fffbe2', .9); };
 export function platformScene(id, title, plan, { bed, people, things, sun = [.12, -.1, .98], air = '#e0cc9a', haze = 95, skip }) {
