@@ -39,9 +39,9 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
-  locazione.
+  locazione, e variare nel corso della giornata: ore di punta, notte e così via.
   - Da decidere insieme, prima di disegnare: come distinguerle dai personaggi del gioco, che il testo nomina e a cui si
-    può parlare; quante ce ne sono di giorno e di notte. Il loro caso va tenuto separato da quello del gioco, perché le
+    può parlare; quante e quali a ogni ora, luogo per luogo. Il loro caso va tenuto separato da quello del gioco, perché le
     partite non cambino.
 - [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
