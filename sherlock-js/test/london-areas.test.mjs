@@ -13,6 +13,8 @@ const LONDON = {
   sidmouth: { plan: await import('../illustrated/area/sidmouth.mjs'), art: await import('../illustrated/art/sidmouth-street.mjs'), here: [40, 41, 42, 43, 44] },
   parliament: { plan: await import('../illustrated/area/parliament.mjs'), art: await import('../illustrated/art/parliament-street.mjs'), here: [10, 11] },
   slater: { plan: await import('../illustrated/area/slater.mjs'), art: await import('../illustrated/art/slater-street.mjs'), here: [12, 13] },
+  // The pictures of King's Cross are in two files.
+  kingscross: { plan: await import('../illustrated/area/kingscross.mjs'), art: { STAND: { ...(await import('../illustrated/art/kings-cross.mjs')).STAND, ...(await import('../illustrated/art/platforms.mjs')).STAND } }, here: [18, 19, 20, 21, 22, 23] },
   aldersgate: { plan: await import('../illustrated/area/aldersgate.mjs'), art: await import('../illustrated/art/aldersgate-street.mjs'), here: [14, 15, 16, 17] },
   paddington: { plan: await import('../illustrated/area/paddington.mjs'), art: await import('../illustrated/art/paddington-street.mjs'), here: [24, 25, 26, 27] },
   oldmill: { plan: await import('../illustrated/area/oldmill.mjs'), art: await import('../illustrated/art/old-mill.mjs'), here: [103] },

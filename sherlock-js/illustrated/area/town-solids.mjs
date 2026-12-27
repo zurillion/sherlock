@@ -40,6 +40,6 @@ export const treeOf = (b, [x, y, h]) => { round(b, [x, y, 0], [[.16, 0], [.12, h
 
 /** Everything that a plan lists. What is higher than the road goes over what is lower. */
 export function town(out, { T, GROUNDS = [], BLOCKS = [], WALLS = [], RAILS = [], LAMPS = [], TREES = [] }) {
-  const on = builder(out, T); GROUNDS.forEach((g, i) => { const [x0, y0, x1, y1] = g.rect; on('land', g.who).box([x0, y0, (g.z ?? 0) - .4 - i * .001], [x1, y1, (g.z ?? 0) + i * .003], g.color ?? COLOR[g.kind], { edge: false }); });
+  const on = builder(out, T); GROUNDS.forEach((g, i) => { const e = g.rail ? .02 : 0, [x0, y0, x1, y1] = [g.rect[0] + e, g.rect[1], g.rect[2] - e, g.rect[3]]; on('land', g.who).box([x0, y0, (g.z ?? 0) - .4 - i * .001], [x1, y1, (g.z ?? 0) + i * .003], g.color ?? COLOR[g.kind], { edge: false }); });
   for (const q of BLOCKS) blockOf(on(q.layer ?? 'town', q.name), q); for (const q of WALLS) wallOf(on('fence', q.name ?? 'muri'), q); for (const q of RAILS) railOf(on('fence', q.name ?? 'inferriate'), q); for (const q of LAMPS) lampOf(on('fence', 'lampioni'), q); for (const q of TREES) treeOf(on('trees', 'alberi'), q); return on;
 }

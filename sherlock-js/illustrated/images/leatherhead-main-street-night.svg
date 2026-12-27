@@ -1186,7 +1186,7 @@
 <path d="M1348.6 314.3L1361.3 314.3L1359.4 306.7L1350.5 306.7Z" fill="#29473a" stroke="#17100d"/>
 <path d="M1357.8 303.5L1357.2 305.6L1355.8 306.9L1354 306.9L1352.6 305.6L1352.1 303.5L1352.6 301.5L1354 300.2L1355.8 300.2L1357.2 301.5Z" fill="#29473a" stroke="#17100d"/>
 <path d="M1344.1 367.1L1365.7 367.1L1363.8 362.6L1346 362.6Z" fill="#29473a" stroke="#17100d"/>
-<g data-cab="109" data-slot="front" display="none">
+<g data-cab="109" data-slot="police" display="none">
 <path d="M1038.5 570.7L1056 588.4L1298.7 597.1L1317.9 592.8L1530.4 600L1475.9 588.1L1284.8 582.1L1241.6 576.9Z" fill="#0c0a10" stroke-linejoin="round" opacity="0.42" filter="url(#b25)"/>
 <path d="M1094 538L1122.3 532.6" fill="none" stroke="#17100d" stroke-width="4.19" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1093.1 536.2L1115.7 519.8" fill="none" stroke="#17100d" stroke-width="4.19" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1548,7 +1548,7 @@
 <ellipse cx="170" cy="330" rx="260" ry="200" fill="url(#g35)" style="mix-blend-mode:screen"/>
 <ellipse cx="850" cy="640" rx="460" ry="130" fill="url(#g36)" style="mix-blend-mode:screen"/>
 <ellipse cx="1430" cy="400" rx="120" ry="110" fill="url(#g37)" style="mix-blend-mode:screen"/>
-<g data-cab="109" data-slot="front" display="none">
+<g data-cab="109" data-slot="police" display="none">
 <ellipse cx="1227.7" cy="471.5" rx="167.4" ry="139.5" fill="url(#g38)" style="mix-blend-mode:screen"/>
 <ellipse cx="1304.8" cy="593.3" rx="181.4" ry="55.8" fill="url(#g39)" style="mix-blend-mode:screen"/>
 </g>
@@ -1559,7 +1559,7 @@
 <ellipse cx="1354.9" cy="348" rx="21.6" ry="21.6" fill="url(#g43)" style="mix-blend-mode:screen"/>
 <ellipse cx="1107.5" cy="404.7" rx="60" ry="60" fill="url(#g44)" style="mix-blend-mode:screen"/>
 <ellipse cx="1107.5" cy="404.7" rx="16" ry="16" fill="url(#g45)" style="mix-blend-mode:screen"/>
-<g data-cab="109" data-slot="front" display="none">
+<g data-cab="109" data-slot="police" display="none">
 <ellipse cx="1227.7" cy="471.5" rx="62.8" ry="62.8" fill="url(#g46)" style="mix-blend-mode:screen"/>
 <ellipse cx="1227.7" cy="471.5" rx="16.7" ry="16.7" fill="url(#g47)" style="mix-blend-mode:screen"/>
 </g>

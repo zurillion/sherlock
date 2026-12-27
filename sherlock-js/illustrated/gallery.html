@@ -54,7 +54,7 @@ const ALL = { key: 'all', name: 'Tutte insieme' }, places = [ALL, ...scenes];
 let scene = pick(query.get('scene') === ALL.key ? places : scenes, query.get('scene')), light = pick(lights, query.get('light')), turn = 0;
 const WHO = [['', 'Nessuno'], ['0', 'Sherlock Holmes'], ['1', 'Travestito da cinese'], ['100', 'Travestito da vecchio']], AT = [['standing', 'in piedi'], ['23', 'nella poltrona di Holmes'], ['24', 'nella poltrona di Watson']];
 const pose = { holmes: query.get('holmes') ?? '', at: query.get('at') ?? 'standing', watson: query.get('watson') ?? '', lestrade: query.get('lestrade') ?? '', straker: query.get('straker') ?? '', basil: query.get('basil') ?? '', major: query.get('major') ?? '', daphne: query.get('daphne') ?? '', eleven: query.get('eleven') ?? '', twelve: query.get('twelve') ?? '', gardener: query.get('gardener') ?? '', cook: query.get('cook') ?? '', maid: query.get('maid') ?? '', german: query.get('german') ?? '', tricia: query.get('tricia') ?? '', paper: query.get('paper') !== 'no', cane: query.get('cane') ?? 'knob', cabs: query.get('cabs') ?? '', ride: query.get('ride') ?? 'still', trains: query.get('trains') ?? '' };
-const CABS = [['', 'Nessuno'], ['30', 'Uno: verde, cavallo baio'], ['33', 'Uno: rosso, cavallo grigio'], ['30-33', 'Due: davanti il verde'], ['33-30', 'Due: davanti il rosso'], ['109', 'Quello della polizia, a Leatherhead']], RIDE = [['still', 'fermo'], ['moving', 'in viaggio'], ['shunting', 'in manovra (solo il treno di campagna)'], ['mill', 'davanti al mulino (solo il cab della polizia)']], TRAINS = [['', 'Nessuno'], ['near', 'A questo binario'], ['far', 'Al binario di fronte'], ['near-far', 'A tutti e due']];
+const CABS = [['', 'Nessuno'], ['30', 'Uno: verde, cavallo baio'], ['33', 'Uno: rosso, cavallo grigio'], ['30-33', 'Due: davanti il verde'], ['33-30', 'Due: davanti il rosso'], ['109', 'Quello della polizia, a Leatherhead e a King’s Cross'], ['30-33-109', 'Tutti e tre, a King’s Cross']], RIDE = [['still', 'fermo'], ['moving', 'in viaggio'], ['shunting', 'in manovra (solo il treno di campagna)'], ['mill', 'davanti al mulino (solo il cab della polizia)']], TRAINS = [['', 'Nessuno'], ['near', 'A questo binario'], ['far', 'Al binario di fronte'], ['near-far', 'A tutti e due']];
 const BED = { 5: 'bed', 6: '76' }, SOFA = '60';
 /** The same rule as in the game: two in one armchair, and Watson is on the other's knees. */
 function cast() {
@@ -84,7 +84,7 @@ function toggle(text, checked, change) {
 }
 function apply() {
   for (const g of $('picture').querySelectorAll('[data-object]')) g.style.display = hidden.has(g.dataset.object) ? 'none' : '';
-  const [front, back] = pose.cabs.split('-').map(Number); showCast($('picture'), cast()); showGrips($('picture'), () => pose.cane); showCabs($('picture'), { front, back, inside: front || 30 }); showRide($('picture'), pose.ride);
+  const cabs = pose.cabs.split('-').map(Number), [front, back] = cabs; showCast($('picture'), cast()); showGrips($('picture'), () => pose.cane); showCabs($('picture'), { front, back, inside: front || 30, police: cabs.find(id => id === 109) }); showRide($('picture'), pose.ride);
   const trains = pose.trains.split('-'); showTrains($('picture'), { near: trains.includes('near'), far: trains.includes('far') });
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }

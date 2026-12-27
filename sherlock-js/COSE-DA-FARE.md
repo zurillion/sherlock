@@ -7,8 +7,8 @@ lavoro ne fa nascere una nuova, si aggiunge.
 ## 1. In corso
 
 - [x] **Plastico di Baker Street** (5–9), ricavato dalle immagini, che c’erano già.
-- [ ] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23). Le immagini ci sono già: è il plastico che deve seguirle.
-- [ ] **Cab della polizia in King’s Cross Road** (18), visto da fuori: ci arriva alla fine della partita.
+- [x] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23), ricavato dalle immagini, che c’erano già.
+- [x] **Cab della polizia in King’s Cross Road** (18), visto da fuori: ci arriva se Holmes lo ordina all’agente.
 - [ ] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre. Nell’originale, dopo circa
   un minuto senza tasti, i minuti scorrono (`$A536`–`$A552`); oggi nella pagina lo chiede chi gioca, con
   Maiuscole+Invio ([La finestra dei comandi](FINESTRA-COMANDI.md)).

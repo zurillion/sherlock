@@ -6,7 +6,7 @@ import { BARN, BRIDGE, DUST, HEDGES, HOUSE, MILESTONE, MILL, PLANTS, POLES, SIGN
 import { STANDING } from './bodies.mjs';
 import { tiles } from './facades.mjs';
 import { Figure } from './figure.mjs';
-import { growler, phaeton } from './four-wheels.mjs';
+import { phaeton, police } from './four-wheels.mjs';
 import { hills } from './ground.mjs';
 import { sky } from './leatherhead.mjs';
 import { block } from './masonry.mjs';
@@ -118,7 +118,7 @@ function telegraph(T) {
 /** The cab of the police, that comes and goes with constable Eleven, and the carriage that Basil brought. */
 function carriages(T) {
   const { police: P, basil: B } = CARRIAGES, foot = ({ at: [x, y], heading }, w, l) => { const a = heading * Math.PI / 180, F = [Math.cos(a), Math.sin(a)], U = [F[1], -F[0]]; return [[-w, -.8], [w, -.8], [w, l], [-w, l]].map(([u, v]) => [x + U[0] * u + F[0] * v, y + U[1] * u + F[1] * v]); };
-  T.add(foot(P, .85, 4.9), [0, 2.9], s => s.group({ 'data-cab': 109, 'data-slot': 'front', display: 'none' }, () => T.waiting.push({ id: 109, slot: 'front', ...growler(s, P.at, P.heading, T.night) })), 'cab of the police');
+  T.add(foot(P, .85, 4.9), [0, 2.9], s => T.waiting.push(police(s, P, T.night)), 'cab of the police');
   T.add(foot(B, .95, 4.9), [0, 2.4], s => s.group({ 'data-who': 6, 'data-at': 'standing', 'data-pose': 'alone', display: 'none' }, () => phaeton(s, B.at, B.heading, T.night)), 'phaeton');
 }
 export const oldMillRoad = townScene(103, 'Old Mill Road', view(103), { sun: SUN, haze: 150, air: '#e6e0c2', dusk: '#6b7fc0' }, (T, s) => {

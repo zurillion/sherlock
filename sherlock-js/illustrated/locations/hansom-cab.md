@@ -14,7 +14,7 @@ La carrozza vista dalla strada e la stanza 1, il suo interno.
 | «The sun shines through the windows onto your face» | Di giorno, lame di sole dal finestrino sui passeggeri |
 | «Flickering gas lamps provide enough light to cast shadows» | Di notte, lampioni dietro i vetri e buio blu nell’abitacolo |
 | Di notte una strada col cab non è più buia | I due fanali della carrozza sono accesi e fanno luce |
-| Il cab della polizia (109, stanza 105) è un’altra carrozza | Non è disegnato |
+| Il cab della polizia (109, stanza 105) è un’altra carrozza | Un cab chiuso a quattro ruote, con l’agente 11 a cassetta: vedi [Old Mill Road](old-mill-road.md) |
 
 ## Riferimenti
 

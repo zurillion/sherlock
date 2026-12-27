@@ -53,6 +53,11 @@ export function growler(s, place, heading, night) {
   horse(s, ahead, w, '#3d2a22', '#17110f', tube, [[.46, AXLE - AHEAD, .6], [.5, AXLE - AHEAD + .45, .82], [.42, HORSE + .1, 1.13], [.38, HORSE + .6, 1.17]]); reins(T, [[0, AHEAD]], [1.86, 1.72]); return { lamp: s.project(at(HALF + .1, 1.42, 1.6)), k, foot: s.project(at(.5, 2.4, 0)) };
 }
 
+/** Where it stops in a street, hidden until the game sends it there. It has a place of its own, apart from the two of the hansoms: they can all be there. */
+export function police(s, { at, heading }, night) {
+  let seen; s.group({ 'data-cab': 109, 'data-slot': 'police', display: 'none' }, () => { seen = { id: 109, slot: 'police', ...growler(s, at, heading, night) }; }); return seen;
+}
+
 // ------------------------------------------------------------------ the carriage of Basil Phipps
 /** An open phaeton for two, that its owner drives himself, with the hood down and a pair of chestnuts at the pole. */
 export function phaeton(s, place, heading, night) {

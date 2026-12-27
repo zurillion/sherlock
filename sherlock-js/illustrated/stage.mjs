@@ -9,8 +9,8 @@ const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, GARDENER, COOK, MAID, E
  * nothing of it afterwards: a policeman on his feet later than this has had the blow. */
 const BLOW = 14 * 60 + 30;
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
-/** The cab of the police, the room it travels through, the two places where it is drawn as it waits, and the one of them that goes by its windows when it stops there. */
-const POLICE = 109, CHASE = 105, MILL = 103, STANDS = [50, MILL];
+/** The cab of the police, the room it travels through, the three places where it waits, and the one of them that goes by its windows when it stops there. */
+const POLICE = 109, CHASE = 105, MILL = 103, STANDS = [18, 50, MILL];
 // The trains, by the line they run on, and the room each line travels through; the ones for
 // Leatherhead also have a room where they are shunted from one platform to the other.
 const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <= 41 ? UNDERGROUND : id === 42 || id === 43 ? COUNTRY : null;
@@ -53,10 +53,10 @@ function castOf(state, entities, vehicle, at, light) {
 }
 
 /** Where each cab waits in a street: the first to come in front, the other behind it.
- * `before` is where they were, so that a cab stays put when the other one leaves. */
+ * `before` is where they were, so that a cab stays put when the other one leaves. The cab of the police has its own place. */
 export function parkCabs(ids, before = {}) {
   const at = {}; for (const slot of ['front', 'back']) if (ids.includes(before[slot])) at[slot] = before[slot];
-  for (const id of ids) if (!Object.values(at).includes(id)) at['front' in at ? 'back' : 'front'] = id;
+  for (const id of ids) if (id === POLICE) at.police = id; else if (!Object.values(at).includes(id)) at['front' in at ? 'back' : 'front'] = id;
   return at;
 }
 

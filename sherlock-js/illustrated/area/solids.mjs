@@ -109,7 +109,7 @@ export function house(out, key, H = HOUSES[key], put = place(key)) {
       if (!room.well) b.face(lid.map(p => [...p, f.z]), paint, { who: room.id ? `@${room.id}` : H.name }); if (i && !room.well) b.face(lid.map(p => [...p, H.floors[i - 1].z + H.floors[i - 1].h - .02]).reverse(), '#e9e0c8');
       if (!under) body(i + 1).face(lid.map(p => [...p, h - .02]).reverse(), '#e9e0c8');
     }
-    if (!i) for (const { rect: [x0, y0, x1, y1] } of cells) b.box([x0 - .2, y0 - .2, -1.1], [x1 + .2, y1 + .2, -.02], blend(H.wall, '#2a2024', .45), { edge: false });
+    if (!i) for (const { rect: [x0, y0, x1, y1], room } of cells) if (!room.pit) b.box([x0 - .2, y0 - .2, -1.1], [x1 + .2, y1 + .2, -.02], blend(H.wall, '#2a2024', .45), { edge: false });
   });
   const within = (x, y, z) => H.floors.some(f => z > f.z - .3 && f.rooms.some(r => z < f.z + (r.h ?? f.h) + .3 && r.rects.some(([a, b, c, d]) => x > a - .1 && x < c + .1 && y > b - .1 && y < d + .1))), top = body(H.floors.length), wall = H.timber ? H.trim : H.wall;
   for (const r of H.raised ?? []) { const [x0, y0, x1, y1] = r.rect, e = .164; for (const [axis, at, a, b, s] of [['y', x0, y0, y1, -1], ['y', x1, y0, y1, 1], ['x', y0, x0, x1, -1], ['x', y1, x0, x1, 1]]) top.wall(axis, at, a, b, r.from, r.to, { t: .34, cm: H.wall, cp: H.wall, out: s, ext: [e, e], frame: H.trim, pointed: H.pointed, holes: r.windows.filter(o => axis === 'y' ? o.x === at : o.y === at).map(o => ({ ...o, u: axis === 'y' ? o.y : o.x, sill: r.from + o.sill, top: r.from + o.top })) }); }

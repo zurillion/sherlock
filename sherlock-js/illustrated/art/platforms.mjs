@@ -3,6 +3,7 @@
 // same plan, in metres: x from the eye towards the rails, y along them, z = 0 on the
 // platform. The rails of this platform are on the right in one and two, on the left
 // in three and four: `m` turns the plan over.
+import { seen } from '../area/kingscross.mjs';
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { carriages } from './carriages.mjs';
@@ -17,6 +18,10 @@ const PLAN = {
   3: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 51, exit: 'PLATFORMS 1 &amp; 2', train: { kind: 'gnr', near: 2, far: 2 } },
   4: { m: -1, wall: -5, other: 27, spring: 5.2, rise: 15.5, glass: [24, 156], bay: 6, depth: 84, exit: 'WAITING ROOM', train: { kind: 'gnr', near: 5, far: 6 } },
 };
+
+/** Where people stand, towards the rails and ahead of the eye; and the same points on the plan. */
+const PEOPLE = { holmes: [-.75, 4.7], watson: [.75, 5.15, true], lestrade: [.12, 6.6], basil: [-1.72, 5.9], tricia: [1.72, 5.7, true], german: [-2.75, 6.7] };
+export const STAND = Object.fromEntries([1, 2, 3, 4].map(n => [19 + n, Object.fromEntries(Object.entries(PEOPLE).map(([who, [x, y]]) => [who, seen(19 + n, [PLAN[n].m * x, y])]))]));
 
 export const platform = number => light => {
   const g = PLAN[number], { m } = g, night = light === 'night', met = m > 0;
@@ -35,7 +40,7 @@ export const platform = number => light => {
     const [x, y] = seen.near.chimney, [a, b] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([x - m * (i * i * 2.1 + r.range(-6, 14)), y - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([a - m * r.range(-10, 60), b + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8);
   });
   floor(v); sideWall(v, true); furniture(v);
-  const at = (x, y, flip = false) => [X(x), y, met ? flip : !flip]; standing(s, 'street', { holmes: at(-.75, 4.7), watson: at(.75, 5.15, true), lestrade: at(.12, 6.6), basil: at(-1.72, 5.9), tricia: at(1.72, 5.7, true), german: at(-2.75, 6.7) });
+  standing(s, 'street', Object.fromEntries(Object.entries(PEOPLE).map(([who, [x, y, flip = false]]) => [who, [X(x), y, met ? flip : !flip]])));
   shine(v, seen);
   return s.svg(`King's Cross, platform ${['', 'one', 'two', 'three', 'four'][number]}`);
 };

@@ -2,7 +2,7 @@
 // looks north, a little to the left: x to the east, y to the north, the road from Epsom to
 // Guildford between y = 4.6 and y = 11.6, Station Road between the hotel and the police.
 import { standing } from './cast.mjs';
-import { growler } from './four-wheels.mjs';
+import { police as policeCab } from './four-wheels.mjs';
 import { cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRICK, BUFF, CREAM, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, courses, gabled, halo, mid, sash, sky, stack, tower, grove, voussoirs } from './leatherhead.mjs';
@@ -15,7 +15,7 @@ export function mainStreet(light) {
   sky(s, night, r, .62); brewery(v); stationRoad(v); ground(v); inn(v); cottages(v); police(v); post(v); trough(v);
   lamp(s, [-5.2, 11.5], night, 0, '#e9dfb8', lamps); lamp(s, [9.9, 11.9], night, 0, '#e9dfb8', lamps);
   // On Wednesday the cab of the police stands before their door, with the policeman on the box.
-  const waiting = []; s.group({ 'data-cab': 109, 'data-slot': 'front', display: 'none' }, () => waiting.push({ id: 109, slot: 'front', ...growler(s, [5.8, 10.3], 0, night) }));
+  const waiting = [policeCab(s, { at: [5.8, 10.3], heading: 0 }, night)];
   standing(s, 'street', { holmes: [1.75, 5.7], watson: [.6, 6.2], lestrade: [3.7, 6.6, true], straker: [4.35, 5.6, true], basil: [2.7, 7.4, true], major: [-.75, 6.6], eleven: [-2.1, 6.9], twelve: [5.6, 7.2, true], tricia: [-.3, 5.6], german: [-2.2, 7.2] });
   if (night) {
     s.light('#42519c', () => { for (const l of lamps) { s.pool(l.at, l.k * 4.4, l.k * 4, '#ffd28a', 1); s.pool(l.foot, l.k * 4, l.k * 1.1, '#ffcf8a', .85); } s.pool(v.blue, 190, 170, '#8fb4ff', .85); s.pool([170, 330], 260, 200, '#ffcf80', .6); s.pool([850, 640], 460, 130, '#e8bd84', .6); s.pool([1430, 400], 120, 110, '#ffcf80', .6); cabLights(s, waiting, false); });

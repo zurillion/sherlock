@@ -438,7 +438,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Nel gioco | In realtà |
 | --- | --- |
 | Il treno per Leatherhead parte da King’s Cross, con il Great Northern | A Leatherhead arrivavano altre compagnie, da altre stazioni |
-| King’s Cross ha quattro binari in fila, due sotterranei | Le due stazioni erano separate |
+| King’s Cross ha quattro binari in fila verso nordest, due sotterranei | Le due stazioni erano separate, e i binari della Great Northern partivano dalla facciata, non le correvano paralleli |
 | I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
 | La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
@@ -478,6 +478,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Data | Aggiunta |
 | --- | --- |
 | 27 dicembre 2026 | Pianta e modellino di Baker Street, ricavati dalle immagini: la pianta è nostra |
+| 27 dicembre 2026 | Modellino di King’s Cross, ricavato dalle immagini: la grande tettoia è di traverso alla facciata, perché così dice il gioco; quella vera le sta dietro. Il cab della polizia si vede anche in King’s Cross Road |
 | 27 dicembre 2026 | Disegnati Old Mill Road con il mulino, il cab della polizia da fuori e da dentro, la carrozza di Basil; Straker seduto e l’agente 11 a cassetta. Con questi sono disegnati tutti i luoghi del gioco |
 | 27 dicembre 2026 | Disegnata la stazione di Victoria della District Railway, con il Grosvenor Hotel: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Paddington, cioè Bishop’s Road: la strada, l’atrio e i due binari, con le loro fonti |

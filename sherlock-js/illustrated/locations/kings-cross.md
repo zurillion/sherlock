@@ -51,9 +51,15 @@ feritoia, una cornice su mensole e un tetto basso con la banderuola. A destra l�
 dei cab, a sinistra gli uffici. L’orologio segna l’ora del gioco.
 **Primo piano**: marciapiede a destra, dove stanno Holmes e Watson; carreggiata a
 sinistra, con le due posizioni dei cab: la prima vicina, la seconda davanti alla stazione.
+Dietro al primo cab c’è il posto del cab della polizia: in fila, più a sinistra, dove non copre nessuno.
 **Luci.** *Mattina*: foschia dorata. *Notte*: blu; le lunette accese dall’interno.
 **Uscite.** Nordest, la stazione: di fronte.
-**Livelli.** I cab, nelle due posizioni. I personaggi.
+**Livelli.** I cab, nelle due posizioni; il cab della polizia, nella sua. I personaggi.
+
+**Il cab della polizia** (109) può arrivare qui da Main Street in 94 minuti, ma nessun personaggio lo
+ordina da solo: deve dirlo Holmes all’agente 11, dopo il ritorno dal mulino, con
+`SAY TO POLICE MAN "GO TO KINGS CROSS ROAD"`. Nella partita di prova parte alle 17.04 e arriva poco prima delle 18.42.
+Se Holmes scende, lo trova fermo in strada, con l’agente a cassetta.
 
 ## 2. L’atrio (19)
 
@@ -102,8 +108,37 @@ si vedono le sole carrozze.
 *Notte*: volta nera, globi a gas, finestrini accesi.
 
 **Livelli.** `data-train`: `near` il treno a questo binario, `far` quello al binario
-di fronte. Quando Holmes è salito, sulla banchina non c’è più. L’interno dei treni
-(stanze 2, 3 e 4) non è ancora disegnato.
+di fronte. Quando Holmes è salito, sulla banchina non c’è più: si vede lo scompartimento
+([Dentro i treni](trains.md)).
+
+## La pianta e il modellino
+
+La pianta è in `area/kingscross.mjs`, la stessa del
+[modellino](https://zurillion.github.io/sherlock/illustrated/model-3d.html?area=kingscross) (`/illustrated/model-3d.html?area=kingscross`).
+Come a Baker Street è nata **dopo** le immagini e le segue: le immagini non sono cambiate. Tutto è in metri.
+Il gioco dice che dalla strada all’ultimo binario si va sempre verso nordest: la facciata guarda quindi a sudovest
+e i binari le corrono paralleli, da sudest a nordovest. `test/london-areas.test.mjs` controlla che ogni passaggio
+stia dalla parte che dice il gioco e che nessuno stia dentro un muro.
+
+| Parte | Misure |
+| --- | --- |
+| Facciata | 64 di larghezza, 21 di altezza; lunette larghe 18,8; torre alta 36 con la banderuola |
+| Atrio (19) | 15 × 14, alto 7,2 fino alle capriate; ai lati partenze e arrivi, in fondo buffet e sala d’aspetto |
+| Scala per i treni | Dall’atrio scende di tre metri: i binari sono sotto il livello della strada |
+| Metropolitan (20, 21) | Volta di 21,2 × 68; banchine larghe 7,3, due binari in mezzo |
+| Passaggio coperto | 5 metri fra le due ferrovie |
+| Great Northern (22, 23) | Volta di 32 × 96, alta 20,7; paraurti a sei metri dal muro di testa, e là si passa dal 3 al 4 |
+| Strada (18) | 50 metri di carreggiata, con il salvagente in mezzo |
+
+**Dove le immagini non vanno d’accordo fra loro**, o con la stazione vera:
+
+- **Le lunette e la grande volta.** Nella stazione vera le due lunette sono le testate delle due tettoie, che stanno
+  dietro la facciata. Nel gioco i binari sono in fila verso nordest, e le immagini li mostrano di traverso. Nel
+  modellino dietro le lunette ci sono quindi due volte corte, sopra le sale; la tettoia dei treni sta più in là, girata.
+- **La banchina di fronte.** Ogni binario è stato disegnato con la propria banchina esatta; quella di là dai binari è
+  più stretta o più larga di quanto risulti dalla pianta.
+- **La prima arcata** ai due lati della torre ha una porta che darebbe sul muro dell’atrio. Nel modellino è solo dipinta.
+- **St Pancras**, il gasometro e le case intorno sono sagome: servono allo sfondo, non sono rilevati.
 
 ## 5. I treni
 

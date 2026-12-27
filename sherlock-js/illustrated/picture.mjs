@@ -38,7 +38,7 @@ export function showGrips(root, gripOf) {
 }
 
 /** Shows the cabs where they are: `at` says which one is in "front", at the "back" or
- *  drawn from "inside". */
+ *  drawn from "inside", and if the one of the "police" is there. */
 export function showCabs(root, at) {
   for (const g of root.querySelectorAll('[data-cab]')) g.setAttribute('display', at[g.dataset.slot] === +g.dataset.cab ? 'inline' : 'none');
 }

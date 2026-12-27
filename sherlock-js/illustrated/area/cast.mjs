@@ -2,8 +2,9 @@
 // where they stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places
 // inside a room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
 // and so that whoever draws the place from its point of view has them in the frame.
-import { FURNITURE } from './baker.mjs';
+import { FURNITURE as baker } from './baker.mjs';
 import { T as street, YARD } from './camden.mjs';
+import { FURNITURE as station } from './kingscross.mjs';
 import { AROUND, HEDGE, HOUSES as VILLAGE, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, flows, ground } from './leatherhead.mjs';
 import { HOUSES, PLACE as all, areaOf, barred, eye, foot, groundAt, place } from './plans.mjs';
 import { Body } from './solids.mjs';
@@ -64,7 +65,7 @@ const TRAINS = { 54: { y: 80.15, front: -14, to: 1 }, 55: { y: 82.85, front: 26,
 const inside = (rects, [x, y], m) => [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * m, Math.sin(i * Math.PI / 4) * m])].every(([a, b]) => rects.some(([x0, y0, x1, y1]) => x + a >= x0 && x + a <= x1 && y + b >= y0 && y + b <= y1)), off = ([x0, y0, x1, y1], [x, y]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
 /** The ground a piece of furniture takes, in the plan it is measured in. */
 export function footprint(T) { const q = Math.abs(Math.sin(T.turn * rad)) > .7, [w, d] = q ? [T.size[1], T.size[0]] : T.size; return [T.at[0] - w / 2, T.at[1] - d / 2, T.at[0] + w / 2, T.at[1] + d / 2]; }
-const furniture = room => [...Object.values(THINGS).filter(t => t.room === room && t.at).map(footprint), ...FURNITURE.filter(f => f.room === room).map(({ at: [x, y], size: [w, d] }) => [x - w / 2, y - d / 2, x + w / 2, y + d / 2])];
+const furniture = room => [...Object.values(THINGS).filter(t => t.room === room && t.at).map(footprint), ...[...baker, ...station].filter(f => f.room === room).map(({ at: [x, y], size: [w, d] }) => [x - w / 2, y - d / 2, x + w / 2, y + d / 2])];
 
 const side = ([a, b], [c, d], [x, y]) => (c - a) * (y - b) - (d - b) * (x - a), crosses = (p, q, a, b) => side(p, q, a) * side(p, q, b) < 0 && side(a, b, p) * side(a, b, q) < 0;
 /** If one can stand on a point, and what is wrong with it otherwise: also the wrong side of a wall, which has whoever arrives there out of sight of what the place shows. In a house the point is in its plan. */

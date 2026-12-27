@@ -28,7 +28,7 @@ const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [74]], 62: [[], []],
 // Portman Street, and the rooms of Tricia Fender.
 const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] };
 // The other streets and stations of London, and the houses that open on them.
-const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]], 10: [[], []], 11: [[], []], 12: [[], [29]], 13: [[], [29]], 14: [[], []], 15: [[], []], 16: [[], []], 17: [[], []], 24: [[], []], 25: [[], []], 26: [[], []], 27: [[], []], 28: [[], []], 29: [[], []], 30: [[], []], 31: [[], []], 103: [[], []] }, CITY = [103, 10, 11, 12, 14, 16, 17, 24, 26, 27, 28, 30, 31, 32, 39, 40, 45, 102], RANKS = [5, 10, 12, 14, 18, 24, 28, 32, 40, 45], POLICE = [50, 103]; // Where hansoms wait, and where the cab of the police does.
+const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]], 40: [[], [48]], 41: [[], [48, 55]], 42: [[], [55]], 43: [[], [48]], 44: [[], [48]], 10: [[], []], 11: [[], []], 12: [[], [29]], 13: [[], [29]], 14: [[], []], 15: [[], []], 16: [[], []], 17: [[], []], 24: [[], []], 25: [[], []], 26: [[], []], 27: [[], []], 28: [[], []], 29: [[], []], 30: [[], []], 31: [[], []], 103: [[], []] }, CITY = [103, 10, 11, 12, 14, 16, 17, 24, 26, 27, 28, 30, 31, 32, 39, 40, 45, 102], RANKS = [5, 10, 12, 14, 18, 24, 28, 32, 40, 45], POLICE = [18, 50, 103]; // Where hansoms wait, and where the cab of the police does.
 const ROOMS = Object.keys({ ...HOUSES, ...PORTMAN, ...LONDON }).map(Number).filter(id => !CITY.includes(id));
 for (const [room, [object, gate]] of Object.entries({ ...HOUSES, ...OPEN, ...PORTMAN, ...LONDON })) LAYERS[room] = { object, gate };
 
@@ -75,8 +75,8 @@ test('Every scene holds Holmes under each identity, Watson and the others wherev
 test('Either cab can wait in front or behind, and either driver looks in through the roof', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const svg = await image(scene, light), found = new Set([...svg.matchAll(/<g ([^>]*data-cab=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-cab="(\d+)" data-slot="(\w+)"/).slice(1).join('/'); }));
-    assert.deepEqual([...found].sort(), scene.room === 1 ? ['30/inside', '33/inside'] : RANKS.includes(scene.room) ? ['30/back', '30/front', '33/back', '33/front'] : POLICE.includes(scene.room) ? ['109/front'] : [], scene.key);
-    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, scene.room === 1 ? ['31', '34'] : RANKS.includes(scene.room) ? ['31', '31', '34', '34'] : POLICE.includes(scene.room) ? ['11'] : []);
+    assert.deepEqual([...found].sort(), scene.room === 1 ? ['30/inside', '33/inside'] : [...POLICE.includes(scene.room) ? ['109/police'] : [], ...RANKS.includes(scene.room) ? ['30/back', '30/front', '33/back', '33/front'] : []], scene.key);
+    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, scene.room === 1 ? ['31', '34'] : [...POLICE.includes(scene.room) ? ['11'] : [], ...RANKS.includes(scene.room) ? ['31', '31', '34', '34'] : []]);
     assert.deepEqual([...new Set([...svg.matchAll(/data-ride="(\w+)"/g)].map(m => m[1]))].sort(), { 1: ['moving', 'still'], 2: ['moving', 'still'], 3: ['moving', 'shunting', 'still'], 105: ['mill', 'moving', 'still'] }[scene.room] ?? [], scene.key);
   }
 });

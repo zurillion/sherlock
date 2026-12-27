@@ -2513,7 +2513,7 @@
 <path d="M1566.6 357.7L1562.2 351.2L1566.6 344.5" fill="none" stroke="#17100d" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
 <text transform="matrix(11.778 -0.198 0 10.348 1459.395 356.661)" font-size="1" font-family="Georgia,'Times New Roman',serif" fill="#1d1a20" font-weight="700">GUILDFORD</text>
 <text transform="matrix(13.693 -0.228 0 11.786 1561.099 355.427)" font-size="1" font-family="Georgia,'Times New Roman',serif" fill="#1d1a20" text-anchor="end" font-weight="700">9</text>
-<g data-cab="109" data-slot="front" display="none">
+<g data-cab="109" data-slot="police" display="none">
 <path d="M1162 526L1072.8 524.3L1106.7 544.9L1139.8 549.2L1191.8 576.7L1269.4 579L1200.9 550.6L1218.9 547.5Z" fill="#0c0a10" stroke-linejoin="round" opacity="0.42" filter="url(#b43)"/>
 <path d="M1173.2 500.4L1180.6 496.9" fill="none" stroke="#17100d" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1173 498.8L1178.8 485.1" fill="none" stroke="#17100d" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>

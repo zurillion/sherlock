@@ -9,7 +9,7 @@ carrozze a quattro ruote, il cab e il phaeton di Basil, sono in `art/four-wheels
 
 - **Old Mill Road** (103) non ha uscite e il testo non la descrive: c’è solo il nome. Ci si arriva soltanto con il cab della polizia. Chi scende e lascia ripartire il cab resta lì.
 - **Il cab della polizia** (109) aspetta in Main Street (50) il mercoledì, da metà mattina, con l’agente 11 dentro. Nella nostra partita di prova si sale alle 13.35 e si arriva al mulino alle 15.12;
-  il cab torna in Main Street verso le 16.50; poi va a King’s Cross Road. In viaggio il testo dice che si corre all’impazzata per strade di campagna.
+  il cab torna in Main Street verso le 16.50. Da lì può andare a King’s Cross Road, ma solo se Holmes lo ordina all’agente. In viaggio il testo dice che si corre all’impazzata per strade di campagna.
 - **Chi guida** è l’agente 11: è a lui che Lestrade dà l’ordine di andare, e di fare in fretta.
 - **Chi ci sale**: Holmes, Watson e Lestrade. Se Holmes perde un minuto, con Lestrade sale Straker e il cab parte senza di lui. Dentro ci sono dunque quattro posti, e una figura per ognuno.
 - **Al mulino** Basil e l’agente tedesco aspettano da mezzogiorno. Appena arriva il cab Basil frusta i suoi cavalli e fugge: il gioco gli dà una carrozza sua, con più di un cavallo.
@@ -34,6 +34,7 @@ carrozze a quattro ruote, il cab e il phaeton di Basil, sono in `art/four-wheels
 - **105, l’interno**: dalla portiera, verso quella di fronte. Holmes e Straker sono sulla panca davanti, Watson e Lestrade su quella dietro. Dal finestrino si vede una bottega finché il cab è fermo in paese, la campagna in
   viaggio, e al mulino il cortile, con Basil e l’agente tedesco finché ci sono.
 - **50, Main Street**: il cab aspetta davanti al posto di polizia, con l’agente 11 a cassetta.
+- **18, King’s Cross Road**: il cab si mette in fila dietro al primo hansom, a sinistra. Ha un posto suo, così in strada possono stare tutti e tre.
 
 ## Che cosa è nostro
 
@@ -42,4 +43,3 @@ carrozze a quattro ruote, il cab e il phaeton di Basil, sono in `art/four-wheels
 - **L’abbaino con il montacarichi** del mulino, le siepi, i pali del telegrafo, la strada bianca di polvere: cose del tempo, ma non di quel posto.
 - **Il cab nero con la corona**: non sappiamo che carrozze avesse la polizia del Surrey. Dentro è un po’ più lungo del vero, perché si vedano i quattro visi. La lanterna appesa è nostra.
 - **Il phaeton di Basil**, blu con le ruote gialle, e i suoi due sauri.
-- **A King’s Cross Road** il cab della polizia non è disegnato fuori: chi è dentro vede l’interno, chi scende lo trova solo nel testo.

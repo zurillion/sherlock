@@ -4,6 +4,7 @@
 import { ALDERSGATE } from './aldersgate-solids.mjs';
 import { BAKER } from './baker-solids.mjs';
 import { CAMDEN } from './camden-solids.mjs';
+import { KINGSCROSS } from './kingscross-solids.mjs';
 import { eye, foot, places } from './leatherhead.mjs';
 import * as leatherhead from './leatherhead.mjs';
 import { NOTES } from './notes.mjs';
@@ -32,4 +33,4 @@ const LEATHERHEAD = {
 };
 
 /** In the order of the menu: London, then the country. The first model shown, when nobody says which, is START. */
-export const AREAS = { baker: BAKER, portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, aldersgate: ALDERSGATE, paddington: PADDINGTON, victoria: VICTORIA, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD, oldmill: OLDMILL }, START = 'leatherhead';
+export const AREAS = { baker: BAKER, portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, kingscross: KINGSCROSS, aldersgate: ALDERSGATE, paddington: PADDINGTON, victoria: VICTORIA, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD, oldmill: OLDMILL }, START = 'leatherhead';
