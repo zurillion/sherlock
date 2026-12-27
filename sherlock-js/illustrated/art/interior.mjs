@@ -77,9 +77,10 @@ export class Interior {
   hang(side, near, draw) { this.hung.push([this.wall(side, near), draw]); return this; }
   /** Something flat on the floor, under everything. */
   rug(draw) { this.rugs.push(draw); return this; }
-  /** A thing that stands in the room. The outline is measured from its own origin; its front looks to -y when turn is 0. */
-  put(name, [x, y, z = 0], turn, outline, h, make, { object, shade = z < .02 ? .38 : 0, spread = .04 } = {}) {
-    const a = turn * Math.PI / 180, c = Math.cos(a), q = Math.sin(a), out = ([u, v]) => [x + u * c - v * q, y + u * q + v * c], f = typeof outline[0] === 'number' ? box2(outline[0], outline[1], outline[2] - outline[0], outline[3] - outline[1]) : outline, zs = Array.isArray(h) ? h : [0, h], own = draw => object ? this.s.group({ 'data-object': object }, draw) : draw();
+  /** A thing that stands in the room. The outline is measured from its own origin; its front looks to -y when turn is 0. `object` is what the
+   * game can take away, `thing` what it knows and leaves there. */
+  put(name, [x, y, z = 0], turn, outline, h, make, { object, thing, shade = z < .02 ? .38 : 0, spread = .04 } = {}) {
+    const a = turn * Math.PI / 180, c = Math.cos(a), q = Math.sin(a), out = ([u, v]) => [x + u * c - v * q, y + u * q + v * c], f = typeof outline[0] === 'number' ? box2(outline[0], outline[1], outline[2] - outline[0], outline[3] - outline[1]) : outline, zs = Array.isArray(h) ? h : [0, h], own = draw => object ? this.s.group({ 'data-object': object }, draw) : thing ? this.s.group({ 'data-thing': thing }, draw) : draw();
     if (shade) { const m = f.reduce((s, p) => [s[0] + p[0] / f.length, s[1] + p[1] / f.length], [0, 0]); this.shadows.push(() => own(() => this.s.poly(f.map(p => { const l = Math.hypot(p[0] - m[0], p[1] - m[1]) || 1, k = 1 + spread / l; return [...out([m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k]), .004]; }), { fill: '#100a0c', op: shade }))); }
     this.pile.add(f.map(out), zs.map(v => v + z), () => { own(() => build(this.s, [x, y, z], turn, name, p => make(p, this))); this.halos(); }, name); return this;
   }

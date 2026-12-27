@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, offNow, pointAt, waysNow } from '../illustrated/pointing.mjs';
+import { around, arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, near, offNow, pointAt, thingsNow, waysNow, wordOf } from '../illustrated/pointing.mjs';
 import { stageOf } from '../illustrated/stage.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -36,7 +36,7 @@ test('It ends a name already begun, does not write one twice, and takes the plac
     ['SAY TO WATSON|', 'watson', 'SAY TO WATSON|'], ['SAY TO WATSON |', 'watson', 'SAY TO WATSON |'], ['SAY TO LESTRADE|', 'inspector lestrade', 'SAY TO LESTRADE|'],
     ['SAY TO [WATSON]', 'cook', 'SAY TO COOK|'], ['SAY TO [WATSON "]HELLO"', 'cook', 'SAY TO COOK| HELLO"'], ['[EXAMINE LAMP]', 'maid', 'MAID|'],
     // Whole words are not the beginning of a name.
-    ['GET IN|', 'inspector lestrade', 'GET IN INSPECTOR LESTRADE|'], ['EXAMINE A|', 'german agent', 'EXAMINE A GERMAN AGENT|'], ['EXAMINE OLD MAN|', 'local police man', 'EXAMINE OLD MAN LOCAL POLICE MAN|'], ['SAY TO|', 'tricia fender', 'SAY TO TRICIA FENDER|'],
+    ['GET IN|', 'inspector lestrade', 'GET IN INSPECTOR LESTRADE|'], ['EXAMINE A|', 'german agent', 'EXAMINE A GERMAN AGENT|'], ['EXAMINE OLD MAN|', 'local police man', 'EXAMINE OLD MAN LOCAL POLICE MAN|'], ['GIVE LAMP TO|', 'torn coded note', 'GIVE LAMP TO TORN CODED NOTE|'], ['SAY TO|', 'tricia fender', 'SAY TO TRICIA FENDER|'],
   ]) assert.equal(write(line, name), after, line);
   assert.equal(write('SAY TO|', 'watson', 13), 'SAY TO WATSON|'); assert.equal(write('SAY TO|', 'watson', 12), null, 'it does not fit');
 });
@@ -82,11 +82,46 @@ test('A click takes there, or opens the door first; if not, it is because the ga
   assert.deepEqual(hidden.sort(), ['52 W', '81 W', '94 W', '95 E'], 'the hedge and the bookcase do not give themselves away');
 });
 
-test('A secret way can be clicked once it is open, and a train hides what is across the rails', () => {
+test('A secret way can be clicked once it is open', () => {
   const { session, world, state } = game(); session.game.teleport(94); const way = exits[94].find(w => w.gate === 66), open = world.entities.map(e => e.id === 66 ? { ...e, attributes: e.attributes | 32 } : e);
   assert.equal(commandOf(way, state(), world.entities), null); assert.equal(commandOf(way, state(), open), 'WEST');
-  session.game.teleport(16); const across = train => waysNow(exits[16], state(), world.entities, train).length; assert(across(false) > across(true));
   assert.equal(commandOf(exits[5][0], state(), world.entities), null, 'not an exit of this place');
+});
+
+test('A train does not take away the way across the rails', () => {
+  const pairs = { 16: 17, 17: 16, 20: 21, 21: 20, 22: 23, 23: 22, 26: 27, 27: 26, 30: 31, 31: 30, 54: 55, 55: 54 };
+  for (const [room, other] of Object.entries(pairs)) for (const side of ['near', 'far']) {
+    const g = game(), there = () => stageOf(g.state(), g.world.entities, scenes).trains[side]; g.session.game.teleport(+room); for (let i = 0; i < 90 && !there(); i++) g.play('LOOK'); assert(there(), `${room} ${side}`);
+    const way = exits[room].find(w => w.target === other), now = waysNow([way], g.state(), g.world.entities)[0]; assert(now.across.length && now.across === way.beyond, `${room}: it shows across the rails`); g.play(now.command); assert.equal(g.state().room, other, `${room} ${side}`);
+  }
+});
+
+test('The things that a picture shows are those of the game, with a name that it understands', async () => {
+  // What one finds by looking for it is there from the beginning here, and what is shut is open.
+  const HIDDEN = [47, 63, 64, 65, 81, 83, 85, 87, 88, 90], OPEN = [62, 63, 86, 89], PEOPLE = [6, 104], seen = new Set();
+  for (const { room, key } of scenes) {
+    const g = game(), { entities } = g.world; if (!data.rooms.some(r => r.id === room && r.exits.length)) continue; const drawn = new Set([...(await readFile(new URL(`../illustrated/images/${key}-morning.svg`, import.meta.url), 'utf8')).matchAll(/data-(?:object|gate|thing)="(\d+)"/g)].map(m => +m[1])); if (!drawn.size) continue;
+    g.session.game.teleport(room); const now = () => g.world.entities; for (const id of HIDDEN) now()[id].attributes |= 128; for (const id of OPEN) now()[id].attributes |= 32; if (drawn.has(47)) now()[47].rooms = [room]; g.play('LOOK');
+    for (const id of thingsNow(g.state(), now())) { if (!drawn.has(id) || PEOPLE.includes(id)) continue; seen.add(id); if (id === 25) continue; const word = wordOf(id, now()).toUpperCase(), said = g.play(`EXAMINE ${word}`); assert.doesNotMatch(said, /I SEE NO|DO NOT KNOW/, `${room} ${word}: ${said}`); }
+    for (const id of drawn) { const e = entities[id]; assert(e, `${id}`); if (!e.person && !e.money && e.rooms.includes(room) && !/ door$/.test(e.name) && !data.rooms.find(r => r.id === room).exits.some(q => q.gate === id && q.target)) assert(seen.has(id), `${room}: ${e.name} is drawn and does not answer`); }
+  }
+  assert.deepEqual([...seen].sort((a, b) => a - b), [14, 22, 23, 24, 25, 46, 47, 59, 60, 61, 62, 63, 64, 65, 66, 67, 71, 72, 75, 76, 77, 78, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 101, 102]);
+  // The newspaper is in the hands of Watson: the game wants it asked from him.
+  const { play, state, world } = game(); assert(thingsNow(state(), world.entities).includes(25)); assert.doesNotMatch(play('SAY TO WATSON "GIVE ME DAILY CHRONICLE"'), /I SEE NO|DO NOT KNOW/);
+});
+
+test('A door is a way out and not a thing; the hedge and the bookcase are things until they are open; in the dark there is nothing', () => {
+  const { session, world, state } = game(), at = room => { session.game.teleport(room); return thingsNow(state(), world.entities); }; assert.deepEqual(at(8).filter(id => [21, 50].includes(id)), []); assert(!at(13).includes(29), 'from the den one goes out by it'); assert(at(8).includes(22)); assert.deepEqual(thingsNow({ ...state(), dark: true }, world.entities), []);
+  for (const [room, id] of [[94, 66], [95, 66], [52, 75], [81, 75]]) { assert(at(room).includes(id), `${room}`); const open = world.entities.map(e => (e.id === id ? { ...e, attributes: e.attributes | 32 } : e)); assert(!thingsNow(state(), open).includes(id), `${room}`); }
+  assert(at(35).includes(84)); assert(!at(35).includes(79), 'that window is a way out'); assert(at(61).includes(102), 'and this one is not');
+  assert.equal(wordOf(22, world.entities), 'oil lamp'); assert.equal(wordOf(85, world.entities), 'note', 'BURNING NOTE is a name that the game does not understand');
+  assert.equal(wordOf(85, world.entities.map(e => (e.id === 85 ? { ...e, name: 'singed note' } : e))), 'singed note');
+});
+
+test('A small thing answers from a little way off, a large one only where it is', () => {
+  const box = (left, top, right, bottom) => ({ left, top, right, bottom }), note = box(100, 100, 110, 106), chair = box(0, 0, 80, 90);
+  assert.equal(near(note, { x: 105, y: 103 }), 0); assert(near(note, { x: 118, y: 110 }) > 0); assert.equal(near(note, { x: 125, y: 103 }), null); assert.equal(near(chair, { x: 40, y: 45 }), null);
+  assert.deepEqual(around([box(0, 0, 10, 10), box(5, 5, 30, 20), box(9, 9, 9, 9)]), box(0, 0, 30, 20)); assert.deepEqual(around([chair], box(20, 10, 60, 200)), box(20, 10, 60, 90)); assert.equal(around([chair], box(200, 0, 300, 50)), null); assert.equal(around([]), null);
 });
 
 test('A click on a cab gets Holmes into the one that lights up', () => {
@@ -121,8 +156,8 @@ test('A click on a way out keeps the line that was being written', () => {
 });
 
 test('In the picture a person comes before the door behind, and nothing answers while the game is busy', () => {
-  const before = [globalThis.document, globalThis.requestAnimationFrame, globalThis.matchMedia], frames = [], element = (dataset = {}) => ({ dataset, classList: { add() {}, remove() {} }, style: {}, append() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [], matches: () => false, closest(what) { return [...what.matchAll(/\[data-(\w+)(?:="(\w+)")?\]/g)].some(([, k, v]) => k in dataset && (v ?? dataset[k]) === dataset[k]) ? this : null; } });
-  const watson = element({ who: '3' }), door = element({ way: '0' }), wall = element(), scene = { ...element(), contains: e => e !== outside }, outside = element({ who: '5' }), events = {}, box = { ...element(), querySelectorAll: () => [scene], addEventListener: (kind, f) => { events[kind] = f; } }, said = []; let here = [], ready = true, kept = 0;
+  const before = [globalThis.document, globalThis.requestAnimationFrame, globalThis.matchMedia], frames = [], element = (dataset = {}) => ({ dataset, classList: { add() {}, remove() {} }, style: {}, append() {}, setAttribute() {}, getAttribute: () => null, contains: () => true, parentElement: null, querySelector: () => null, querySelectorAll: () => [], matches: () => false, closest(what) { return [...what.matchAll(/\[data-(\w+)(?:="(\w+)")?\]/g)].some(([, k, v]) => k in dataset && (v ?? dataset[k]) === dataset[k]) ? this : null; } });
+  const watson = element({ who: '3' }), door = element({ way: '0' }), wall = element(), scene = { ...element(), contains: e => e !== outside }, outside = element({ who: '5' }), events = {}, box = { ...element(), querySelectorAll: () => [scene], addEventListener: (kind, f) => { events[kind] = f; }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 0 }) }, said = []; let here = [], ready = true, kept = 0;
   globalThis.document = { createElement: () => element(), createElementNS: () => element(), elementsFromPoint: () => here }; globalThis.requestAnimationFrame = f => frames.push(f); globalThis.matchMedia = () => ({ matches: false });
   try {
     const { world } = game(), show = pointAt(box, { ready: () => ready, exit: c => said.push(`> ${c}`), person: n => said.push(n) }), click = (...l) => { here = l; events.click({ clientX: 1, clientY: 1 }); return said.splice(0); };
@@ -135,8 +170,15 @@ test('In the picture a person comes before the door behind, and nothing answers 
     assert.deepEqual(click(door, cab), ['> CLIMB INTO CAB']); assert.deepEqual(click(door, element({ driver: '31' }), cab), ['cabbie']); assert.deepEqual(click(lamps, door), ['> NORTH']);
     assert.deepEqual(click(train), [], 'it has left, though the picture still shows it'); show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, { train: true });
     assert.deepEqual(click(wall, train), ['> CLIMB INTO TRAIN']); assert.deepEqual(click(steam, wall), []); assert.deepEqual(click(glow, wall), []); assert.deepEqual(click(across), []); assert.deepEqual(click(train, watson), ['watson']); assert.deepEqual(click(train, door), ['> NORTH']);
+    // The platform across the rails: where our train does not cover it, and the train that stands there.
+    const over = { ...element({ way: '0' }), matches: what => what === '.across' }; assert.deepEqual(click(over, wall), ['> NORTH']); assert.deepEqual(click(over, train), ['> CLIMB INTO TRAIN']); scene.querySelector = what => (what === '.ways .across' ? over : null); assert.deepEqual(click(across), ['> NORTH']); assert.deepEqual(click(train, across), ['> CLIMB INTO TRAIN']); assert.deepEqual(click(wall, across), []); scene.querySelector = () => null;
+    // A thing answers if nothing hides it, before the door behind it and after a person; what somebody holds comes before them; what is seen in another room does not answer.
+    const inside = (dataset, parent = wall) => { const e = { ...element(dataset), parentElement: parent }; e.closest = what => element(dataset).closest.call(e, what) ?? parent.closest(what); return e; }, lamp = inside({ object: '22' }), paper = inside({ thing: '25' }, watson), stream = inside({ thing: '59' }), far = inside({ object: '60' }, element({ in: '67' })), drawer = inside({ gate: '62' }, inside({ object: '61' }));
+    show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, { things: [22, 25, 59, 60, 61, 62], room: 8 }); const way = { ...door, closest: what => (what === '.ways' || what === '[data-way]' ? door : null) };
+    assert.deepEqual(click(way, lamp), ['oil lamp']); assert.deepEqual(click(wall, lamp), []); assert.deepEqual(click(lamp, watson), ['watson']); assert.deepEqual(click(paper), ['daily chronicle']); assert.deepEqual(click(way, stream), ['> NORTH'], 'the bridge comes before the stream'); assert.deepEqual(click(stream), ['deep stream']); assert.deepEqual(click(far), []); assert.deepEqual(click(drawer), ['drawer']);
+    show([], world.entities, { things: [], room: 8 }); assert.deepEqual(click(lamp), [], 'the game does not see it now');
     // The arrow is under the feet of Watson until it shows; then it is over them.
-    const back = element({ way: '1' }), tip = { ...element(), matches: what => what === '.behind .show', closest: what => (what === '[data-way]' ? back : null) }, touch = { ...element(), closest: what => (what === '[data-way]' ? back : null) }; box.getBoundingClientRect = () => ({ left: 0, top: 0 });
+    const back = element({ way: '1' }), tip = { ...element(), matches: what => what === '.behind .show', closest: what => (what === '[data-way]' ? back : null) }, touch = { ...element(), closest: what => (what === '[data-way]' ? back : null) };
     show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }, { command: 'SOUTH', shapes: [], behind: 180 }], world.entities);
     assert.deepEqual(click(tip, touch, watson), ['watson']); const move = (...l) => { here = l; events.pointermove({ clientX: 1, clientY: 1 }); frames.splice(0).forEach(f => f()); }; move(touch, wall); assert.deepEqual(click(tip, touch, watson), ['> SOUTH']); assert.deepEqual(click(touch, watson), ['watson'], 'beside the arrow the person comes first');
     ready = false; assert.deepEqual(click(door, watson), []); events.mousedown({ button: 0, preventDefault: () => kept++ }); assert.equal(kept, 1, 'the cursor stays in the line');

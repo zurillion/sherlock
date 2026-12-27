@@ -1,7 +1,7 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
-import { offNow, pointAt, waysNow } from './pointing.mjs';
+import { offNow, pointAt, thingsNow, waysNow } from './pointing.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
@@ -66,7 +66,7 @@ export function showTrains(root, trains) {
  *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. Nor does it
  *  know of the canes: `chance` is drawn here, once for each person in each place we come to. Its `hear(text)`
  *  is for what the text tells and the state does not keep: that Daphne has broken down. With `point`, the ways
- *  out and the people answer to the mouse (pointing.mjs says what it holds). */
+ *  out, the people and the things answer to the mouse (pointing.mjs says what it holds). */
 export function createPicture(box, scenes, { chance = Math.random, point = null } = {}) {
   const pointed = point && pointAt(box, point);
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
@@ -80,7 +80,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
     // From inside a cab or a train one can only get out; where the lamps are out, no way shows.
     const { room, ways = [] } = scenes.find(s => s.key === stage.key) ?? {}, blind = stage.dark && root.querySelector('[data-dark]');
-    pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities, Boolean(held.near || held.far)), now.entities, { cabs: stage.cabs, train: stage.trains.near });
+    pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities), now.entities, { cabs: stage.cabs, train: stage.trains.near, things: thingsNow(now.state, now.entities), room: now.state.room });
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);

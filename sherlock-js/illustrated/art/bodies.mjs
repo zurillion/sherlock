@@ -127,18 +127,20 @@ function suitLegs(f, fill = TWEED) {
   tube(f, [[9.4, 74, 9.4], [10.2, 44, 8.6], [11, 7, 8]], fill); tube(f, [[-9.8, 76, 10.4], [-10.4, 44, 9.2], [-10.8, 6, 8.6]], fill); f.shape([[-20, 92], [17.4, 92], [18, 74, 1], [1, 72.4, 1], [-20.2, 76, 1]], fill, { sw: 0 });
   f.line([[-20, 90], [-20.2, 75]], { sw: .62 }).line([[17.6, 90], [18.6, 73]], { sw: .62 }).line([[0, 94], [.6, 82], [.2, 71]], { sw: .5 }).line([[.4, 74], [-5, 70]], { sw: .4 }).line([[1, 75], [6, 72]], { sw: .4 });
 }
+/** The Daily Chronicle, as the game numbers it. */
+const CHRONICLE = 25;
 /** The paper folded and carried under the near arm: the arm holds it against the ribs, the forearm
  *  comes forward along it, the hand lies on its lower edge with the thumb up. The title is on top,
  *  and reads from the left also when the whole figure is mirrored. */
 function tucked(f, { cloth, cuff, lap, skin, tone = .24, w = 0 }) {
-  f.put({ x: -13, y: 108.6, turn: 7 }, () => {
+  f.thing(CHRONICLE, () => f.put({ x: -13, y: 108.6, turn: 7 }, () => {
     f.shape([[-22.6, 8, 1], [23.4, 9.6, 1], [24.2, -7.6, 1], [-22.6, -9, 1]], '#cfc4a6', { sw: .5 }); const s = f.shape([[-22.6, 9, 1], [22.4, 9, 1], [22.8, -8.4, 1], [-22.6, -9, 1]], '#ece3cb');
     f.inside(s, () => {
       f.raw(`<text transform="translate(21 -3.6)${f.back ? ' scale(-1 1)' : ''}" text-anchor="${f.back ? 'start' : 'end'}" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="4.2" fill="${INK}">DAILY CHRONICLE</text>`); f.line([[-24, 2.6], [21.6, 2.6]], { sw: .34 }).line([[-24, 1.9], [21.6, 1.9]], { sw: .34 });
       for (let c = 0; c < 4; c++) for (let i = 0; i < 6; i++) f.line([[20.6 - c * 8, .2 - i * 1.5], [14.4 - c * 8 + (i * 5 + c * 3) % 4 * .5, .2 - i * 1.5]], { sw: .36, op: .65 });
       f.shape([[-24, 9], [-2, 9], [-7, 1], [4, -3], [22, -4.4], [23, -9], [-24, -9]], '#1a0f1c', { sw: 0, op: .18 });
     });
-  });
+  }));
   tube(f, [[-15.6, 140.4, 5.8 + w], [-24.2, 126, 7.8 + w], [-28, 112.6, 7.6 + w], [-22.6, 103.8, 7.2 + w], [-9.6, 103, 6 + w]], cloth, { sleeve: true, tone });
   f.lines([[[-22.6, 112], [-26, 110.6], [-30.4, 111.4]], [[-21.6, 109.4], [-25.4, 107], [-28.6, 106.4]]], { sw: .42, op: .8 });
   hand(f, -8.4, 103.2, { turn: 94, skin, curl: .35, size: .96 }); f.shape([[-11.4, 109.8 + w], [-7.4, 109.2 + w], [-7, 97.2 - w], [-11, 96.8 - w]], cuff, { sw: lap ? .5 : .45 });
@@ -406,7 +408,7 @@ const FLAT = PAGES((n, v, z) => (n ? n > 0 ? HELD.near : HELD.far : HELD.fold)[z
 function newspaper(f, { pages: at = FLAT, skin = RUDDY, size = 1 } = {}) {
   const front = f.back ? -1 : 1, rows = (side, u0, u1, v0, v1, step) => { for (let v = v0, i = 0; v < v1; v += step, i++) f.line([at(side, u0, v), at(side, u1 - (i % 5 === 4 ? .08 : 0), v)], { sw: .42, op: .62 }); };
   const page = side => f.shape([at(side, 0, 0), at(side, 1, 0), at(side, 1, 1), at(side, 0, 1)].map(p => [...p, 1]), side > 0 ? '#ddd2b4' : '#ece3cb'), columns = [[.06, .32], [.37, .63], [.68, .94]];
-  f.inside(page(-front), () => { for (const [a, b] of columns) { f.line([at(-front, a, .06), at(-front, b, .06)], { sw: 1.1 }); rows(-front, a, b, .11, .96, .045); } });
+  f.thing(CHRONICLE, () => { f.inside(page(-front), () => { for (const [a, b] of columns) { f.line([at(-front, a, .06), at(-front, b, .06)], { sw: 1.1 }); rows(-front, a, b, .11, .96, .045); } });
   f.inside(page(front), () => {
     // The title lies on the page: along its upper edge, and as foreshortened as it is.
     const o = at(front, .06, .105), e = at(front, .94, .105), d = at(front, .06, .205), m = [(e[0] - o[0]) / 100, -(e[1] - o[1]) / 100, (d[0] - o[0]) / 14, -(d[1] - o[1]) / 14, o[0], -o[1]].map(v => v.toFixed(4)).join(' ');
@@ -414,7 +416,7 @@ function newspaper(f, { pages: at = FLAT, skin = RUDDY, size = 1 } = {}) {
     for (const [v, sw] of [[.13, .5], [.155, .3]]) f.line([at(front, .05, v), at(front, .95, v)], { sw });
     for (const [a, b] of columns) { f.line([at(front, a, .2), at(front, b, .2)], { sw: 1.2 }); rows(front, a, b, .25, a > .3 && a < .6 ? .5 : .96, .045); } f.shape([[.37, .55], [.63, .55], [.63, .8], [.37, .8]].map(([u, v]) => [...at(front, u, v), 1]), '#b9ac8d', { sw: .35 }); rows(front, .37, .63, .85, .96, .045);
   });
-  f.line([at(1, 0, 0), at(1, 0, 1)], { sw: .7 });
+  f.line([at(1, 0, 0), at(1, 0, 1)], { sw: .7 }); });
   for (const k of [-1, 1]) { const [x, y] = at(k, 1, k < 0 ? .52 : .5); f.put({ x: x - k * .4, y, flip: k > 0, size }, () => { f.shape([[-5, 5], [-1, 5.4], [3, 4.6], [6.4, 4], [6.6, 2], [3, 1.4], [4, .6], [4, -4], [1, -6], [-4, -5]], skin, { sw: .5 }); f.lines([[[-1, 1], [2, .8], [3.6, .6]], [[-1, -2], [2, -2.2], [4, -2]]], { sw: .34 }); }); }
 }
 

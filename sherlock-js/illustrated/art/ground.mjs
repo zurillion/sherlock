@@ -8,6 +8,8 @@ import { Growth } from './plants.mjs';
 import { Sight } from './sight.mjs';
 
 export const SUN = [.676, -.568, .469], AIR = '#dcdcbc', DUSK = '#5468a8';
+/** The deep stream, as the game numbers it: the pool under the willow is part of it. */
+const STREAM = 59;
 /** What the air and the hour do to a colour. */
 export const veilOf = night => (c, d = 0) => { const t = 1 - Math.exp(-Math.max(0, d - 14) / 270); return mix(night ? mix(c, '#33457f', .16) : c, night ? DUSK : AIR, Math.min(.6, t)); };
 const boxed = (line, m) => { const x = line.map(p => p[0]), y = line.map(p => p[1]); return [Math.min(...x) - m, Math.min(...y) - m, Math.max(...x) + m, Math.max(...y) + m]; }, out = ([a, b, c, d], x, y) => x < a || x > c || y < b || y > d;
@@ -57,9 +59,10 @@ export function land(s, { night }) {
   sky(s, night, r, Math.max(.3, hy / 720)); if (sun) { s.pool(sun, 330, 260, night ? '#a9b8f0' : '#fff6d8', night ? .4 : .75); s.path(`M${(sun[0] - 23).toFixed(0)} ${sun[1].toFixed(0)}a23 23 0 1 0 46 0a23 23 0 1 0 -46 0`, { fill: night ? '#eef0ff' : '#fffbe6' }); if (night) s.path(`M${(sun[0] - 9).toFixed(0)} ${(sun[1] - 8).toFixed(0)}q8 -5 15 2q-6 9 -15 -2ZM${(sun[0] + 2).toFixed(0)} ${(sun[1] + 7).toFixed(0)}q7 -3 9 3q-7 5 -9 -3Z`, { fill: '#c9d0ee' }); } hills(s, night, r);
   S.lay(() => 1, { fill: stops('#98a052', '#b5b26c') }); S.lay((x, y) => lawn(x, y), { fill: stops('#87994d', '#98a35c') }); S.lay((x, y) => waves(x, y) - .9, { fill: '#6f8240', op: .22 }, null, { far: 90 }); S.lay((x, y) => -waves(x + 4, y) - 1.1, { fill: '#c9c274', op: .3 }, null, { far: 90 });
   // The banks: earth at the edge of the water, grass that is darker where the ground falls.
-  S.lay((x, y, z) => WATER + .5 - z, { fill: c('#7a6a48', 10) }, null, { far: 110 }); S.lay((x, y) => WATER - ground(x, y), { fill: s.gradient('linear', night ? [[0, '#6b80c8'], [.4, '#33478f'], [1, '#1b2858']] : [[0, '#b9c9bb'], [.35, '#7fa09c'], [1, '#476a6c']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: hy, x2: 0, y2: 720 }) }, { sw: 1.2, stroke: INK });
+  S.lay((x, y, z) => WATER + .5 - z, { fill: c('#7a6a48', 10) }, null, { far: 110 }); s.group({ 'data-thing': STREAM }, () => {
+  S.lay((x, y) => WATER - ground(x, y), { fill: s.gradient('linear', night ? [[0, '#6b80c8'], [.4, '#33478f'], [1, '#1b2858']] : [[0, '#b9c9bb'], [.35, '#7fa09c'], [1, '#476a6c']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: hy, x2: 0, y2: 720 }) }, { sw: 1.2, stroke: INK });
   const wet = (x, y) => WATER - ground(x, y) - .25, glint = [[], []]; for (const p of S.pick(520, r, wet, { far: 90 })) { const w = p.k * (.12 + r() * .4), i = r() < .6 ? 0 : 1; glint[i].push(`M${(p.x - w).toFixed(1)} ${p.y.toFixed(1)}q${(w * .5).toFixed(1)} ${(-w * .05).toFixed(1)} ${w.toFixed(1)} 0t${w.toFixed(1)} 0`); } s.path(glint[0].join(''), { stroke: night ? '#a9bcf2' : '#dfe8d2', sw: 1.3, op: .55, cap: 'round' }).path(glint[1].join(''), { stroke: night ? '#101a44' : '#2f4f54', sw: 1.4, op: .5, cap: 'round' });
-  lilies(s, S, r, c);
+  lilies(s, S, r, c); });
   // Roads of beaten earth, with ruts; brick pavements; the paths of gravel.
   const dry = (x, y) => (ground(x, y) - WATER - .1) * 9; S.lay(onRoad, { fill: stops('#bca57a', '#cdbb92') }, { sw: .9, op: .6 }); S.lay(rects(PAVEMENTS), { fill: stops('#b0805c', '#c39c78') }, { sw: 1.1 }); S.lay((x, y) => Math.min(onPath(x, y), dry(x, y)), { fill: stops('#cba768', '#d6bd86') }, { sw: 1, op: .75 }); S.lay(rects([YARD]), { fill: stops('#a87a5c', '#b98f70') });
   const rut = (x, y) => { let b = -1; for (const q of LANES) { const [[a, e], [g, h]] = q.line, L = Math.hypot(g - a, h - e), t = ((x - a) * (g - a) + (y - e) * (h - e)) / L; if (out(q.box, x, y) || t < 0 || t > L) continue; const d = distance([x, y], q.line), n = Math.sin(x * .5 + y * .37) * .08; b = Math.max(b, .1 - Math.abs(d - .72 + n)); } return b; }; S.lay((x, y) => Math.min(rut(x, y), onRoad(x, y)), { fill: '#8d754c', op: .5 }, null, { far: 60 }); bricks(s, S, r, c);

@@ -25,6 +25,8 @@ export class Figure {
   put({ x = 0, y = 0, turn = 0, flip = false, size = 1 }, draw) {
     this.raw(`<g transform="translate(${n(x)} ${n(-y)})${turn ? ` rotate(${n(-turn)})` : ''}${flip || size !== 1 ? ` scale(${flip ? -size : size} ${size})` : ''}">`); draw(this); return this.raw('</g>');
   }
+  /** What somebody holds that is a thing of the game: the page can point at it by itself. */
+  thing(id, draw) { this.raw(`<g data-thing="${id}">`); draw(this); return this.raw('</g>'); }
   /** A closed shape: returned, so that it can be shaded. */
   shape(points, fill, { sw = .62, stroke = INK, op } = {}) {
     const pieces = curve(points, true), s = { d: d(pieces, true), poly: flat(pieces) };

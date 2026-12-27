@@ -135,7 +135,7 @@ function unseen(room, exits) {
 /** Inside the cabs and the trains the game has no exits, only CLIMB OUT: where one points to get out, one outline for each. */
 const ABOARD = { 1: windows, 2: wayOff('met'), 3: wayOff('gnr'), 105: offThePolice };
 /** The ways out of a place that its picture shows, and after them the one that is out of it. `exits` are those of the game; without `depth` nothing is known of what hides them.
- * `beyond` are the shapes across the rails, which a train hides. */
+ * `beyond` are the shapes across the rails, which a train may cover in part. */
 export function waysOut(room, exits, depth) {
   if (ABOARD[room]) return ABOARD[room].map(w => ({ out: true, kind: w.kind, shapes: outlines(room, w, depth).filter(wide) })).filter(w => w.shapes.length);
   const list = [], used = new Set(), missing = new Map(); for (const e of exits) { if (!e.target || used.has(e.target) || FAINT.includes(`${room} ${e.target}`)) continue;

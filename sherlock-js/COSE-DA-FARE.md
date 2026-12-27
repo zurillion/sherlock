@@ -37,7 +37,8 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   - nascoste o troppo di sbieco: 60 N, 67 S, 73 W, 94 N, 100 DOWN, 101 E;
   - due fuori dal quadro nello stesso sentiero, quindi una freccia sola sarebbe ambigua: 79 NW e 79 SW;
   - 69 N porta dove porta già la scala, che si può cliccare.
-- [ ] **Oggetti cliccabili**, proposta da confermare: per ora rispondono solo uscite, cab, treni e persone.
+- [x] **Oggetti cliccabili**, idea di chi gioca: si illuminano col loro nome sopra, e il clic lo scrive nel comando.
+- [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 
 ## 3. Le immagini
 

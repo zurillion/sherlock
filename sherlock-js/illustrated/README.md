@@ -61,7 +61,7 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
-- **Cliccare**: su un’uscita, un cab, un treno o una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
+- **Cliccare**: su un’uscita, un cab, un treno, una persona o un oggetto, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
@@ -131,13 +131,23 @@ di un cab o di un treno resta fermo lì sopra.
   (`SAY TO WAT` → `SAY TO WATSON`), prende il posto di ciò che è selezionato e segue le maiuscole della riga. Holmes è
   `ME`; quando è travestito il gioco non lo riconosce più così, e il clic scrive `CHINA MAN` o `OLD MAN`. Si possono
   cliccare anche i cocchieri e l’agente a cassetta. Se una persona sta davanti a una porta, vince la persona.
+- **Oggetti**: un clic scrive il loro nome, come per le persone (`EXAMINE |` diventa `EXAMINE OIL LAMP`). Rispondono quelli del
+  gioco che sono disegnati e che in quel momento il gioco vede da qui: `state.visible` decide, non il disegno. Quindi un
+  biglietto ancora da trovare o una cassaforte chiusa non rivelano niente, ciò che si intravede in un’altra stanza non
+  risponde, e i mobili che il gioco non conosce nemmeno. Il nome sta sopra l’oggetto; sull’acqua del torrente, che prende
+  mezzo quadro, segue il mouse. Un oggetto nascosto da un altro non risponde; quelli piccoli, come un biglietto, rispondono
+  anche da poco lontano. Il giornale in mano a Watson è un oggetto e vince su di lui: il gioco non lo lascia esaminare
+  finché lo tiene, ma si può chiedere (`SAY TO WATSON "GIVE ME DAILY CHRONICLE"`). Il biglietto nel camino di Basil
+  si chiama `BURNING NOTE`, nome che il gioco scrive ma non capisce: il clic scrive `NOTE`, che funziona. Nei disegni
+  si riconoscono da `data-object`, `data-gate` e `data-thing`.
 - **Cab**: un clic sulla carrozza o sul cavallo dà `CLIMB INTO CAB`, e Holmes sale; sul cocchiere scrive il nome, come sulle
   altre persone. Vale anche per il cab della polizia: il comando è lo stesso, tranne quando accanto c’è un hansom, e allora
   serve `CLIMB INTO POLICE CAB`. Con due hansom nella stessa strada il gioco fa salire sempre sul primo del suo elenco e non
   ha parole per scegliere l’altro: per questo si illumina quello, anche passando sul secondo.
 - **Treno**: un clic su quello fermo al nostro binario dà `CLIMB INTO TRAIN`, finché il gioco accetta passeggeri: mentre
-  riparte, e l’immagine lo mostra ancora per poco, non risponde più. Il vapore e la luce dei fanali non sono il treno. Quello
-  sul binario di fronte non si clicca: da qui il gioco non fa salire.
+  riparte, e l’immagine lo mostra ancora per poco, non risponde più. Il vapore e la luce dei fanali non sono il treno.
+- **L’altra banchina**: si illumina e si clicca anche quando c’è un treno, perché il gioco lascia passare lo stesso. Se il
+  treno è al nostro binario risponde la parte che resta scoperta; se è a quello di fronte, un clic su di lui porta là.
 - **Scendere**: da dentro, un clic dà `CLIMB OUT`: nei treni e nel cab della polizia sulla porta, nell’hansom, che ai lati
   non ne ha, su uno dei due finestrini. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
   non si illumina niente. I contorni vengono dalle stesse misure con cui sono disegnati gli interni (`out` in `exits.json`).
@@ -150,7 +160,8 @@ di un cab o di un treno resta fermo lì sopra.
   disegnata come se fosse sul pavimento e punta dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi), mai
   dentro il quadro. Quando è accesa vince su chi le sta sotto. Con due uscite fuori dal quadro non c’è: sarebbe ambigua.
 - **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
-  buia non si clicca nessuna uscita, e da dentro un cab o un treno si può solo scendere. Un treno fermo nasconde il binario di fronte.
+  buia non si clicca nessuna uscita e nessun oggetto, e da dentro un cab o un treno si può solo scendere. Finché sono chiuse, la
+  libreria e la siepe danno solo il loro nome, che il gioco scrive già descrivendo il luogo.
 - **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce
   ([perché](../PORTE-E-NOTIFICHE.md#due-porte-che-non-si-possono-nominare)). Dove c’è una porta
   sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
@@ -208,6 +219,8 @@ a tratto nero sopra colori piatti e pieni.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).
+  Ciò che il gioco conosce e che resta sempre al suo posto, o in mano a chi lo tiene, ha solo un’etichetta (`data-thing`):
+  camino, fondo del cassetto, torrente, giornale.
 - **La stanza vista da una porta** è un gruppo `data-in`, con il suo numero: i suoi oggetti ci sono se
   sono in quella stanza. Nelle case la notte ha due luci, `data-dark`: `no` con le lampade accese, `yes`
   come quando il gioco dice che è buio.
