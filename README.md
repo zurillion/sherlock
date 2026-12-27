@@ -65,7 +65,8 @@ npm run build:pages
 La suite completa richiede una decina di minuti. Il secondo comando genera
 `_site/` (escluso da Git): gioco e mappa alla radice, e una copia dei file
 tracciati sotto `archivio/`, elencati nel
-[manifest](https://zurillion.github.io/sherlock/archivio/manifest.json).
+[manifest](https://zurillion.github.io/sherlock/archivio/manifest.json). Le immagini
+illustrate non hanno una seconda copia: il manifest rimanda a quelle del sito.
 
 Ogni push su `main` pubblica subito su GitHub Pages (`.github/workflows/pages.yml`).
 I test su GitHub partono solo su richiesta: `gh workflow run tests.yml`.

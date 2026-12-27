@@ -17,6 +17,9 @@ for(const path of picturePaths){if(path.startsWith('data:image/'))continue;asser
 // Use Git's allowlist, never a recursive copy of the working directory: ignored
 // caches, local credentials and the output directory must not enter the archive.
 const {stdout}=await promisify(execFile)('git',['ls-files','-z'],{cwd:repo,maxBuffer:16*1024*1024});
+// The illustrated pictures are heavy and are already in the site: the archive lists
+// them in its manifest, with the address they have there, and holds no second copy.
+const pictures='sherlock-js/illustrated/images/',inSite=path=>path.startsWith(pictures);
 const archive=join(output,'archivio'),entries=[];
 await mkdir(archive,{recursive:true});
 for(const path of stdout.split('\0').filter(Boolean).sort()){
@@ -24,9 +27,10 @@ for(const path of stdout.split('\0').filter(Boolean).sort()){
  assert(!path.startsWith('/')&&!path.split('/').includes('..'),'Archive path must remain inside the repository');
  const source=join(repo,path),destination=join(archive,path),stat=await lstat(source);
  assert(stat.isFile(),`Archive requires regular tracked files: ${path}`);
- await mkdir(dirname(destination),{recursive:true});await cp(source,destination);
- const body=await readFile(destination);
- entries.push({path,url:path.split('/').map(encodeURIComponent).join('/'),bytes:body.length,sha256:createHash('sha256').update(body).digest('hex')});
+ const shared=inSite(path)?path.slice('sherlock-js/'.length):null,published=shared?join(output,shared):destination;
+ if(!shared){await mkdir(dirname(destination),{recursive:true});await cp(source,destination);}
+ const body=await readFile(published);if(shared)assert(body.equals(await readFile(source)),`The site must hold the tracked picture: ${path}`);
+ entries.push({path,url:(shared?'../':'')+(shared??path).split('/').map(encodeURIComponent).join('/'),bytes:body.length,sha256:createHash('sha256').update(body).digest('hex')});
 }
 await writeFile(join(archive,'manifest.json'),JSON.stringify({format:1,files:entries},null,2)+'\n');
 let files=0,bytes=0;
@@ -40,5 +44,6 @@ await collect(output);site.sort();
 const all=createHash('sha256');for(const path of site)all.update(path.slice(output.length)).update(await readFile(path));
 const version=all.digest('hex').slice(0,10);
 for(const path of site)if(/\.(?:mjs|html)$/.test(path)){const text=await readFile(path,'utf8'),tied=versionUrls(text,version);if(tied!==text)await writeFile(path,tied);}
+await assert.rejects(access(join(archive,pictures)));
 for(const name of ['test','results','tools','.git','SHERLOCK.TAP'])await assert.rejects(access(join(output,name)));
-console.log(`Pages package: ${files} files, ${bytes} bytes → ${output}; archive: ${entries.length} tracked project files; version ${version}`);
+console.log(`Pages package: ${files} files, ${bytes} bytes → ${output}; archive: ${entries.length} tracked project files, ${entries.filter(e=>inSite(e.path)).length} of them pictures of the site; version ${version}`);
