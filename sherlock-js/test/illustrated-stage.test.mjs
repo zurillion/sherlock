@@ -250,3 +250,13 @@ test('The debug switch shows the night picture by day, and the game does not not
     const [day, night] = asked; assert.match(day, /-morning\.svg$/); assert.equal(night, day.replace('morning', 'night')); assert.equal(JSON.stringify([state, entities]), was);
   } finally { [globalThis.fetch, globalThis.document] = before; }
 });
+
+test('In the house in Portman Street the doors and the safe open as in the game; the door of the kitchen is that of Holmes’ closet', () => {
+  const { session, stage, play } = game(1), closed = [103, 55, 50, 51, 86]; session.game.teleport(45); assert.equal(stage().key, 'portman-street'); for (const id of closed) assert.equal(stage().open(id), false, `${id}`);
+  // On Monday the front door is locked.
+  assert.equal(play('OPEN FRONT DOOR').open(103), false); session.game.teleport(46); assert.equal(stage().key, 'tricia-hall'); assert.equal(play('OPEN HEAVY DOOR', 'SOUTH').key, 'tricia-lounge');
+  for (const id of [87, 88]) assert.equal(stage().present(id), false, 'nothing shows while the safe is shut'); assert.equal(play('OPEN WALL SAFE').open(86), true); for (const id of [87, 88]) assert.equal(stage().present(id), true); assert.equal(play('TAKE NOTE').present(87), false); assert.equal(stage().present(88), true);
+  assert.equal(play('OPEN ORNATE DOOR', 'EAST').key, 'tricia-bedroom'); assert.equal(play('WEST').key, 'tricia-lounge');
+  // An oddity of the original, kept: from here the door of the kitchen is not there, unless somebody opens it elsewhere.
+  assert.equal(play('OPEN PLAIN DOOR').open(50), false); assert.equal(play('SOUTH').key, 'tricia-lounge'); session.game.teleport(8); play('OPEN PLAIN DOOR'); session.game.teleport(47); assert.equal(stage().open(50), true); assert.equal(play('SOUTH').key, 'tricia-kitchen');
+});

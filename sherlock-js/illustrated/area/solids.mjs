@@ -71,9 +71,12 @@ export class Body {
   }
   /** The part of a stack inside the house: plaster where it stands in a room, and there a fireplace. */
   breast([x, y, w, d], z0, z1, brick, floor) {
-    const room = (a, b) => floor.rooms.find(r => r.id && r.rects.some(([p, q, r2, s]) => a > p && a < r2 && b > q && b < s)), o = .25, side = { w: [[x - o, y + d * .12], [x - o, y + d * .88]], e: [[x + w + o, y + d * .12], [x + w + o, y + d * .88]], s: [[x + w * .12, y - o], [x + w * .88, y - o]], n: [[x + w * .12, y + d + o], [x + w * .88, y + d + o]] }, c = { top: CUT }, m = [x + w / 2, y + d / 2], warm = new Set();
-    for (const k of ['s', 'n', 'w', 'e']) { const [p, q] = side[k].map(v => room(...v)); c[k] = p || q ? blend((p ?? q).paint, '#f3ead2', .5) : brick; const X = k === 's' || k === 'n', len = X ? w : d; if (!p || p !== q || len < .8 || warm.has(p)) continue; warm.add(p); const at = { w: x - .02, e: x + w + .02, s: y - .02, n: y + d + .02 }[k], P = (u, z, e = 0) => X ? [m[0] + u, at + (k === 'n' ? e : -e), z0 + z] : [at + (k === 'e' ? e : -e), m[1] + u, z0 + z], h = len * .32; this.face([P(-h, 0), P(h, 0), P(h, .85), P(-h, .85)], '#1c1412').loop(P(-h, 0), P(h, 0), P(h, .85), P(-h, .85)); this.face([P(-len / 2, 1.1), P(len / 2, 1.1), P(len / 2, 1.22, .02), P(-len / 2, 1.22, .02)], '#efe6cc').face([P(-len / 2, 1.22), P(len / 2, 1.22), P(len / 2, 1.22, .16), P(-len / 2, 1.22, .16)], '#efe6cc'); }
-    return this.box([x, y, z0], [x + w, y + d, z1], c);
+    const room = (a, b) => floor.rooms.find(r => r.id && r.rects.some(([p, q, r2, s]) => a > p && a < r2 && b > q && b < s)), o = .25, side = { w: [[x - o, y + d * .12], [x - o, y + d * .88]], e: [[x + w + o, y + d * .12], [x + w + o, y + d * .88]], s: [[x + w * .12, y - o], [x + w * .88, y - o]], n: [[x + w * .12, y + d + o], [x + w * .88, y + d + o]] }, c = { top: CUT }, m = [x + w / 2, y + d / 2], warm = new Set(), two = [];
+    for (const k of ['s', 'n', 'w', 'e']) { const [p, q] = side[k].map(v => room(...v)); c[k] = p || q ? blend((p ?? q).paint, '#f3ead2', .5) : brick; const X = k === 's' || k === 'n', len = X ? w : d; if (p && q && p !== q) two.push([k, X, q]); if (!p || p !== q || len < .8 || warm.has(p)) continue; warm.add(p); const at = { w: x - .02, e: x + w + .02, s: y - .02, n: y + d + .02 }[k], P = (u, z, e = 0) => X ? [m[0] + u, at + (k === 'n' ? e : -e), z0 + z] : [at + (k === 'e' ? e : -e), m[1] + u, z0 + z], h = len * .32; this.face([P(-h, 0), P(h, 0), P(h, .85), P(-h, .85)], '#1c1412').loop(P(-h, 0), P(h, 0), P(h, .85), P(-h, .85)); this.face([P(-len / 2, 1.1), P(len / 2, 1.1), P(len / 2, 1.22, .02), P(-len / 2, 1.22, .02)], '#efe6cc').face([P(-len / 2, 1.22), P(len / 2, 1.22), P(len / 2, 1.22, .16), P(-len / 2, 1.22, .16)], '#efe6cc'); }
+    this.box([x, y, z0], [x + w, y + d, z1], c);
+    // A side that goes through the wall between two rooms has the colour of each.
+    for (const [k, X, q] of two) { const from = Math.max(X ? x : y, Math.min(...q.rects.map(r => r[X ? 0 : 1]))), to = X ? x + w : y + d, at = { w: x - .004, e: x + w + .004, s: y - .004, n: y + d + .004 }[k], P = (u, z) => X ? [u, at, z] : [at, u, z]; if (to - from > .02) this.face([P(from, z0), P(to, z0), P(to, z1), P(from, z1)], blend(q.paint, '#f3ead2', .5)); }
+    return this;
   }
   stack([x, y, w, d, top], z0, z1, brick = BRICK) { const last = z1 >= top; this.box([x, y, z0], [x + w, y + d, Math.min(z1, top)], { w: brick, e: brick, s: brick, n: brick, top: CUT }); if (last) { this.box([x - .1, y - .1, top - .3], [x + w + .1, y + d + .1, top], blend(brick, '#e8c9a0', .25)); const n = Math.max(1, Math.round(Math.max(w, d) / .55)); for (let i = 0; i < n; i++) { const u = (i + .5) / n, cx = x + (w >= d ? u * w : w / 2), cy = y + (w >= d ? d / 2 : u * d); this.box([cx - .13, cy - .13, top], [cx + .13, cy + .13, top + .5], '#c98a5a'); } } return this; }
 }
@@ -87,14 +90,15 @@ function floorWalls(rooms, above) {
   scan('y', xs, ys, (i, j) => [i, j]); scan('x', ys, xs, (j, i) => [i, j]); return { walls, cells };
 }
 
-function house(out, key) {
-  const H = HOUSES[key], body = i => new Body(out, { layer: `${key}/${i}`, who: H.name, put: place(key), z: H.z }), inner = c => blend(c, '#f3ead2', .5);
+/** A house of a plan: this one's, or another's with its own way to put it on the ground. */
+export function house(out, key, H = HOUSES[key], put = place(key)) {
+  const body = i => new Body(out, { layer: `${key}/${i}`, who: H.name, put, z: H.z }), inner = c => blend(c, '#f3ead2', .5);
   H.floors.forEach((f, i) => {
     const b = body(i), next = H.floors[i + 1], high = next ? next.z - f.z : f.h, { walls, cells } = floorWalls(f.rooms, next?.rooms), ends = new Set(walls.filter(w => w.m < 0 || w.n < 0).flatMap(w => [`${w.axis}${w.at}/${w.a}+`, `${w.axis}${w.at}/${w.b}-`]));
     for (const w of walls) {
       const outer = w.m < 0 ? -1 : w.n < 0 ? 1 : 0, low = [w.m, w.n].filter(q => q >= 0).map(q => f.rooms[q].h ?? f.h), top = w.full || !next && !low.some(h => h !== f.h) ? high - (outer ? 0 : .04) : Math.max(...low) + .2, skin = H.timber && i ? H.trim : H.wall, side = q => q < 0 ? skin : inner(f.rooms[q].paint);
       const mine = (list, door) => (list ?? []).filter(o => w.axis === 'y' ? o.x === w.at && o.y > w.a && o.y < w.b : o.y === w.at && o.x > w.a && o.x < w.b).map(o => ({ ...o, u: w.axis === 'y' ? o.y : o.x, w: o.w ?? .9, sill: f.z + (o.sill ?? 0), top: f.z + (o.top ?? (key === 'brown' ? 2.3 : 2)), door, lit: o.lit ?? !!(outer && !H.dim && (i + Math.round(o.x * 3 + o.y)) % 3), c: o.gate === 66 ? '#7a3f2c' : undefined }));
-      const t = outer ? .34 : .14, e = t / 2 - .006; b.wall(w.axis, w.at, w.a, w.b, f.z, f.z + top, { t, cm: side(w.m), cp: side(w.n), out: outer, holes: [...mine(f.doors, true), ...mine(f.windows, false)], ext: outer ? [ends.has(`${w.axis}${w.at}/${w.a}-`) ? 0 : e, ends.has(`${w.axis}${w.at}/${w.b}+`) ? 0 : e] : [0, 0], frame: H.trim, timber: H.timber && i, pointed: H.pointed });
+      const t = outer ? .34 : H.thick ?? .14, e = t / 2 - .006; b.wall(w.axis, w.at, w.a, w.b, f.z, f.z + top, { t, cm: side(w.m), cp: side(w.n), out: outer, holes: [...mine(f.doors, true), ...mine(f.windows, false)], ext: outer ? [ends.has(`${w.axis}${w.at}/${w.a}-`) ? 0 : e, ends.has(`${w.axis}${w.at}/${w.b}+`) ? 0 : e] : [0, 0], frame: H.trim, timber: H.timber && i, pointed: H.pointed });
     }
     for (const { rect: [x0, y0, x1, y1], room, under } of cells) {
       const h = f.z + (room.h ?? f.h), lid = [[x0, y0], [x0, y1], [x1, y1], [x1, y0]], paint = blend(room.paint, '#5a3a22', .28);
@@ -217,9 +221,9 @@ function garden(out) {
 /** In every place of the game a disc on the ground, and a pawn as tall as a person: the pawn is never
  *  drawn, and serves to know which places are in sight from another one. */
 export const TONE = id => id === 60 || id >= 56 && id <= 61 ? '#b0419a' : id === 62 || id >= 63 && id <= 75 ? '#c8452f' : id >= 76 && id <= 91 ? '#2f7d4a' : id >= 92 && id <= 101 ? '#2f62b4' : '#b57a1e';
-function pawns(out) {
-  for (const { id } of Object.values(places())) {
-    const p = foot(id), b = new Body(out, { layer: p.house ? `${p.house}/${p.floor}/pawn` : 'pawn', who: `#${id}` }), [x, y] = p.at, c = TONE(id), ring = (k, h, n) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return [x + Math.cos(a) * k, y + Math.sin(a) * k, p.z + h]; });
+export function pawns(out, feet = Object.values(places()).map(p => foot(p.id)), tone = TONE) {
+  for (const p of feet) {
+    const { id } = p, b = new Body(out, { layer: p.house ? `${p.house}/${p.floor}/pawn` : 'pawn', who: `#${id}` }), [x, y] = p.at, c = tone(id), ring = (k, h, n) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return [x + Math.cos(a) * k, y + Math.sin(a) * k, p.z + h]; });
     const rows = [[0, .27], [.12, .27], [.2, .17], [1.2, .11], [1.32, .19], [1.42, .1], [1.62, .19], [1.75, .01]].map(([h, k]) => ring(k, .06 + h, 9)); for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < 9; k++) b.face([rows[i][k], rows[i][(k + 1) % 9], rows[i + 1][(k + 1) % 9], rows[i + 1][k]], c);
     const d = b.on(p.house ? `${p.house}/${p.floor}/spot` : 'spot'), high = p.house ? .03 : .16, top = ring(.4, high, 20), low = ring(.4, high - .3, 20); d.face(top, c); if (!p.house) for (let k = 0; k < 20; k++) d.face([low[k], low[(k + 1) % 20], top[(k + 1) % 20], top[k]], c);
   }

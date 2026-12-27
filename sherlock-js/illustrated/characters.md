@@ -2,7 +2,7 @@
 
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
 polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Tricia Fender, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
-King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
+Portman Street, di King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
 
@@ -252,9 +252,9 @@ il rosso e bianco dell’abito e il filo di perle; il disegno è nostro e non ne
   fede sul petto e un fazzoletto nell’altra. Sciolti la sera non li vedremmo mai: alle due è già andata via.
 - **Il corpo (72)**: gli stessi capelli biondi e la stessa corporatura, il viso nascosto, una manica color malva e la mano
   **senza anello**. È l’indizio che non torna: Mrs Jones la fede la porterebbe.
-- **Dove**: il cab, i due treni, Baker Street, King’s Cross, la stazione, le strade e la polizia di Leatherhead, davanti e dentro
-  la casa dei Jones (92–101): tutti posti in cui arriva solo **se la porta Holmes**. Negli altri resta nel testo. La sua casa
-  di Londra, l’unico luogo in cui va da sé, non è ancora disegnata.
+- **Dove**: [casa sua, in Portman Street](locations/portman-street.md) (45–49), l’unico luogo in cui sta da sé; e poi il cab, i due
+  treni, Baker Street, King’s Cross, la stazione, le strade e la polizia di Leatherhead, davanti e dentro la casa dei Jones (92–101),
+  dove arriva solo **se la porta Holmes**. Negli altri posti resta nel testo.
 - **Invenzioni**: tutto l’aspetto, gli abiti, le perle, la fede e l’indizio della mano. In casa di Holmes la vediamo senza
   cappello e senza giacca, come se li avesse lasciati all’ingresso.
 

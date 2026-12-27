@@ -1,6 +1,6 @@
 // The cottage of Mrs Jones: old oak and limewash, low rooms, leaded windows. One of its bookcases
 // turns on a hinge and hides a little room without windows; there are blood-stained clothes in it.
-import { BLUE, CHINA, IRON, LINEN, OAK, PICTURES, PINE, WALNUT, basket, bed, bench, bookcase, books, bucket, candle, chair, chest, couch, dresser, flowers, frame, hanging, hearth, jar, jug, lamp, longcase, mantelClock, pedestal, pegs, plates, range, scuttle, shelfOf, sideboard, sink, table, tea, trunk_, washstand, wing } from './furniture.mjs';
+import { BLUE, CHINA, IRON, LINEN, OAK, PICTURES, PINE, WALNUT, basket, bed, bench, bookcase, books, bucket, candle, chair, chest, couch, dresser, flowers, frame, hanging, hearth, jar, jug, lamp, longcase, mantelClock, pedestal, pegs, plates, range, scuttle, sewing, shelfOf, sideboard, sink, table, tea, trunk_, washstand, wing } from './furniture.mjs';
 import { DRESS, LOOKS, breast, hangings, stand, minus } from './interior.mjs';
 import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 import { build } from './pile.mjs';
@@ -38,7 +38,7 @@ Object.assign(DRESS, {
   97: v => {
     beams(v, 'y', [-1.1, -2.5, -3.9]); const k = [[-1, -6], [0, -5], [0, -6]]; v.breasts.push([-1, -6, 0, -5]); v.pile.add(k, [0, v.high], () => { const p = v.s.plane([-1, -6, 0], [1, 1, 0]).shift(0, 0, 0), f = v.s.plane([0, -5, 0], [-1, -1, 0]); void p; hangings(f, 0, Math.SQRT2, v.high, { ...LOOKS[97], over: null, curtain: null }, .06, v.r); f.shift(0, 0, .02).rect(0, 1.3, Math.SQRT2, .16, { fill: BEAM, stroke: INK, sw: 1.1 }); plates(f.shift(0, 0, .04), [[.3, 1.72, .12], [.7, 1.76, .14], [1.1, 1.72, .12]]); }, 'corner');
     hearth(v, [-.5, -5.5], -135, { w: 1.2, h: 1.2, style: 'brick', brass: false, on: (q, z) => { mantelClock(q, [0, -.12, z], WALNUT, .2); for (const x of [-.42, .42]) jug(q, [x, -.12, z], BLUE, .55); } }); v.rug(f => ragRug(f, -1.75, -4.1, .95, .75, 5));
-    chair(v, [-1.05, -4.25], -75, { kind: 'windsor', color: OAK }); wing(v, [-2.35, -5.1], 122, '#5f6b3c'); basket(v, [-1.3, -3.7], { r: .16, h: .18, logs: false }); basket(v, [-.25, -4.62], { r: .19 }); bench(v, [-4, -5.97], 180, { w: 1.5 }); hang(v, 'E', -2.45, 1.45, .55, .62, 'sampler', { color: OAK });
+    chair(v, [-1.05, -4.25], -75, { kind: 'windsor', color: OAK }); wing(v, [-2.35, -5.1], 122, '#5f6b3c'); sewing(v, [-1.3, -3.7]); basket(v, [-.25, -4.62], { r: .19 }); bench(v, [-4, -5.97], 180, { w: 1.5 }); hang(v, 'E', -2.45, 1.45, .55, .62, 'sampler', { color: OAK });
     pedestal(v, [-3.05, -4.55], { r: .3, color: OAK }); v.put('on the little table', [-3.05, -4.55, .72], 0, ring(0, 0, .26, .26, 10), .55, (q, o) => { lamp(o, [.02, .06, 0], q, { shade: '#e6dcb8', k: .85 }); books(q, [-.06, -.14, 0], ['#5a1f1c'], .15, .1); });
   },
   94: v => {

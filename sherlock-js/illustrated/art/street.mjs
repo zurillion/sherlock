@@ -69,7 +69,7 @@ function ground(s, night, r) {
   p.lines(flag, { sw: 1, op: .65 }); const stain = []; for (let i = 0; i < 26; i++) stain.push(box2(-r.range(1, 14), r.range(KERB + .3, AREA - .5), r.range(.3, .8), r.range(.2, .5))); p.polys(stain, { fill: '#7f755f', op: .2 });
 }
 
-function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, blind } = {}) {
+export function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, blind } = {}) {
   p.rect(a - .1, b - .02, w + .2, h + .12, { fill: '#e9dfc4', stroke: INK, sw: .9 }); p.rect(a, b, w, h, { fill: lit ? '#ffcb6b' : night ? '#27346f' : '#6e7470', stroke: INK, sw: .8 });
   if (!lit && !night) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h], [a, b + h]], { fill: '#d8cfae', op: .55 });
   if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: lit ? '#ffe2a2' : '#cfc09a', stroke: INK, sw: .6 });

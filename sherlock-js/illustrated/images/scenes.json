@@ -41,6 +41,31 @@
    "name": "Hansom cab"
   },
   {
+   "key": "portman-street",
+   "room": 45,
+   "name": "Portman Street"
+  },
+  {
+   "key": "tricia-hall",
+   "room": 46,
+   "name": "Tricia’s entrance hall"
+  },
+  {
+   "key": "tricia-lounge",
+   "room": 47,
+   "name": "Tricia’s lounge"
+  },
+  {
+   "key": "tricia-kitchen",
+   "room": 48,
+   "name": "Tricia’s kitchen"
+  },
+  {
+   "key": "tricia-bedroom",
+   "room": 49,
+   "name": "Tricia’s bedroom"
+  },
+  {
    "key": "kings-cross-road",
    "room": 18,
    "name": "King’s Cross Road"

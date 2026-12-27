@@ -16,6 +16,9 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
 - **Il modellino di Leatherhead**: `/illustrated/leatherhead-3d.html`, tutta la zona in tre dimensioni con
   le locazioni al loro posto. Serve a preparare le immagini, e segue la partita aperta con i personaggi
   e gli oggetti dove sono in quel momento: vedi [la zona intera](locations/leatherhead-area.md).
+- **Il modellino di Portman Street**: `/illustrated/portman-3d.html`, la casa di Tricia Fender con la strada e il
+  cortile. Serve solo a controllare i disegni: non segue la partita e non mostra i personaggi. Vedi
+  [Portman Street](locations/portman-street.md).
 
 ## Come la pagina sceglie l’immagine
 

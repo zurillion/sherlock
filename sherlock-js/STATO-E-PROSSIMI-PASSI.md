@@ -53,6 +53,10 @@ partita intera; i luoghi non ancora disegnati mostrano un cartello col nome.
 pezzi quelli che non stavano in piedi (poltrone, sofà, tavolini, focolare,
 attaccapanni, scaffali, balcone, lanterne).
 
+**Fatto: Portman Street** e la casa di Tricia Fender (45–49), con un
+[modellino](illustrated/portman-3d.html) che serve a controllarla
+([descrizione](illustrated/locations/portman-street.md)).
+
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
 variazioni per i luoghi simili; stile coerente dentro ogni edificio.
@@ -62,7 +66,6 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 - le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
   già un’illustrazione nell’originale;
 - gli altri personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco;
-- la casa di Tricia Fender in Portman Street, dove il gioco la fa vivere;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.
 
@@ -81,6 +84,11 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
    solo resta da decidere.
 3. **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi
    limite che si può riprodurre senza imitare un guasto. Capita di rado.
+
+**Più in là, solo se richiesta: «porte separate».** Un’opzione della ricostruzione,
+spenta all’inizio, che dà a ogni edificio le sue porte e corregge le stranezze
+elencate in [Porte condivise](PORTE-E-NOTIFICHE.md). Senza l’opzione il gioco resta
+fedele all’originale.
 
 ### B. Verifiche
 

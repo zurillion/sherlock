@@ -15,6 +15,8 @@ import { leatherhead } from './leatherhead-platforms.mjs';
 import { mainStreet } from './leatherhead-street.mjs';
 import { platform } from './platforms.mjs';
 import { policeStation } from './police-station.mjs';
+import './portman.mjs';
+import { portmanStreet } from './portman-street.mjs';
 import { sittingRoom } from './sitting-room.mjs';
 import { street } from './street.mjs';
 export const LIGHTS = [{ key: 'morning', name: 'Mattina' }, { key: 'night', name: 'Notte' }];
@@ -25,6 +27,11 @@ export const SCENES = [
   { key: 'baker-street-hallway', room: 6, name: 'Entrance hallway', draw: hallway },
   { key: 'baker-street', room: 5, name: 'Baker Street', draw: street },
   { key: 'hansom-cab', room: 1, name: 'Hansom cab', draw: cab },
+  { key: 'portman-street', room: 45, name: 'Portman Street', draw: portmanStreet },
+  { key: 'tricia-hall', room: 46, name: 'Tricia’s entrance hall', draw: roomScene(46, 'Tricia’s entrance hall') },
+  { key: 'tricia-lounge', room: 47, name: 'Tricia’s lounge', draw: roomScene(47, 'Tricia’s lounge') },
+  { key: 'tricia-kitchen', room: 48, name: 'Tricia’s kitchen', draw: roomScene(48, 'Tricia’s kitchen') },
+  { key: 'tricia-bedroom', room: 49, name: 'Tricia’s bedroom', draw: roomScene(49, 'Tricia’s bedroom') },
   { key: 'kings-cross-road', room: 18, name: 'King’s Cross Road', draw: road },
   { key: 'kings-cross-station', room: 19, name: 'King’s Cross Station', draw: hall },
   ...['one', 'two', 'three', 'four'].map((n, i) => ({ key: `kings-cross-platform-${n}`, room: 20 + i, name: `Platform ${n}`, draw: platform(i + 1) })),

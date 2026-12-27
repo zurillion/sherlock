@@ -106,6 +106,25 @@ Vedi [kings-cross.md](locations/kings-cross.md) e [trains.md](locations/trains.m
 
 Vedi [leatherhead.md](locations/leatherhead.md).
 
+### Portman Street e la casa di Tricia Fender (5)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Facciata di stucco su quattro piani, bugne, cornici su mensole, cornicione, inferriata sul fossato | [Portman Street 10](https://britishlistedbuildings.co.uk/101391826-10-portman-street-w1-marylebone-high-street-ward), casa degli anni Sessanta del Settecento, stucco di metà Ottocento | Documentato |
+| Nessuna mansarda | Quella di oggi è del 2006, dice la stessa scheda | Documentato |
+| Un appartamento al pianterreno di una casa divisa | [Gli appartamenti di Londra](https://www.victorianlondon.org/houses/flats.htm) nelle fonti del tempo | Documentato l’uso, inventata la pianta |
+| Ingresso grigio-azzurro, tende gialle, palma, coppa dei biglietti | [Mrs Panton, 1896](https://gutenberg.org/cache/epub/53806/pg53806-images.html) | Documentato il gusto |
+| Salotto azzurro tenue, specchio tondo con le candele, fregio rosa, **niente gas** | La stessa | Documentato il gusto |
+| Camera avorio e gialla, letto d’ottone senza baldacchino, toletta lontana dalla finestra | La stessa | Documentato il gusto |
+| Cucina turchese sotto e bruna sopra, fascia a stampino, soffitto a calce | La stessa | Documentato il gusto |
+| Cassaforte nel muro | Il gioco. Il primo documento che abbiamo trovato è un [brevetto americano del 1910](https://historyofsafes.com/patents/meilink-wall-safe-patent-1910/) | **Forse in anticipo**: vince il gioco |
+| Quadro su un cardine che la nasconde | Nessuna fonte | Inventato |
+| Porta sul lato sud della strada | Il gioco: la via vera [va da nord a sud](https://www.penang-traveltips.com/uk/england/london/portman-street.htm) | Vince il gioco |
+| Baule mezzo pieno, macchina da scrivere, cestino uguale a quello dei Jones | Idee nostre, approvate da chi gioca, per raccontare la doppia vita di Tricia | Inventato |
+| Seconda porta, cortile, edera, scuderie, colori delle porte, buca delle lettere, lampioni | Cose comuni a Londra, senza un esemplare preciso | Ricostruito |
+
+Vedi [portman-street.md](locations/portman-street.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -290,6 +309,8 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | King’s Cross ha quattro binari in fila, due sotterranei | Le due stazioni erano separate |
 | I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
 | La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
+| La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
+| Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un grammofono suona notturni di Chopin | Il repertorio di quegli anni non lo conferma |
 | I Brown, i Jones e Basil vivono in case con cancello, ponte e ruscello | Case, giardino e ruscello non sono mai esistiti |
 
@@ -310,6 +331,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnate Portman Street e le quattro stanze di Tricia Fender, con le loro fonti. Il cestino da cucito dei Jones ora è uguale a quello di Tricia |
 | 27 dicembre 2026 | Disegnata Tricia Fender, e Mrs Jones dopo la confessione; ridisegnato il corpo nella biblioteca, perché le somigli. Aggiunte le fonti sull’abito da passeggio e sul lutto delle vedove |
 | 26 dicembre 2026 | Disegnati i due agenti di Leatherhead, con le fonti dell’uniforme. I due cancelli (62 e 92) ora si guardano dalla strada, con il marciapiede davanti al muro |
 | 26 dicembre 2026 | Disegnata Daphne Strachan: di giorno, quando crolla, la sera, sul divano e a letto |

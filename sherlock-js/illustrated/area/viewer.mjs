@@ -7,9 +7,17 @@ import { listener, snapshot } from './live.mjs';
 import { NOTES } from './notes.mjs';
 import { TONE, solids } from './solids.mjs';
 
-const $ = id => document.getElementById(id), KIND = { glass: 1, lit: 2, water: 3, land: 4, ghost: 5 }, all = Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), rad = Math.PI / 180;
+const $ = id => document.getElementById(id), KIND = { glass: 1, lit: 2, water: 3, land: 4, ghost: 5 }, rad = Math.PI / 180;
 const DIR = { N: 'nord', NE: 'nord-est', E: 'est', SE: 'sud-est', S: 'sud', SW: 'sud-ovest', W: 'ovest', NW: 'nord-ovest', UP: 'su', DOWN: 'giù' };
 const GROUPS = [['Paese', [50, 51, 52, 104, 53, 54, 55]], ['Casa Brown: ingresso e piano terra', [62, 63, 64, 67, 68, 65, 66]], ['Casa Brown: primo piano', [69, 70, 71, 72, 73, 74, 75]], ['Giardino dei Brown', [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]], ['Ruscello e ponti', [89, 88, 87, 90, 91]], ['Casa di Basil', [56, 57, 58, 59, 60, 61]], ['Casa Jones', [92, 93, 96, 97, 94, 95, 99, 98, 100, 101]]];
+
+/** What the page needs to know of an area. This is Leatherhead, that follows the game; portman-solids.mjs has the other.
+ *  `shade`: the middle and the half width of what throws a shadow. */
+const LEATHERHEAD = {
+  name: 'Leatherhead', houses: HOUSES, eyes: EYES, eye, all: Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), solids, tone: TONE, notes: NOTES, groups: GROUPS, live: true, sun: [.72, .2, .66], shade: [[-10, 0, 0], 128], far: [70, 34],
+  views: { all: { at: [-22, -32, 0], yaw: 28, pitch: 42, far: 150, level: 2 }, top: { at: [-14, -30, 0], yaw: 180, pitch: 89.9, far: 150 }, brown: { at: [-41, -32, 4], yaw: 14, pitch: 24, far: 44 }, stream: { at: [-38, -73, 0], yaw: 222, pitch: 34, far: 66 }, basil: { at: [9, -38, 2], yaw: 236, pitch: 34, far: 40 }, jones: { at: [64, -26, 2], yaw: 348, pitch: 26, far: 38 } },
+  signs: [{ text: 'Main Street', at: [3, 6, 4] }, { text: 'Stazione', at: [8, 68, 13] }, { text: 'Fiume Mole', at: [-97, -20, 2] }],
+};
 
 const VS = `#version 300 es
 in vec3 p; in vec3 n; in vec4 c; in float who; uniform mat4 view, sun; out vec3 vn, vp; out vec3 vc; out vec4 vs; flat out float vk; flat out float vw;
@@ -33,7 +41,7 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 /** Column by column, for a camera with its three axes; fx, fy, oy are those of the screen. */
 function matrix(at, right, up, ahead, fx, fy, oy, near, far) { const a = (far + near) / (far - near), b = -2 * far * near / (far - near), t = v => -dot(v, at), rows = [[...right.map(v => v * fx), t(right) * fx], [...up.map((v, i) => v * fy + ahead[i] * oy), t(up) * fy + t(ahead) * oy], [...ahead.map(v => v * a), t(ahead) * a + b], [...ahead, t(ahead)]]; return new Float32Array([0, 1, 2, 3].flatMap(c => rows.map(r => r[c]))); }
 
-function machine(canvas, model) {
+function machine(canvas, model, area) {
   const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true }); if (!gl) throw Error('questo browser non offre WebGL 2');
   const program = (v, f) => { const g = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(g, h); } gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g)); const u = {}; for (let i = 0; i < gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g, i).name; u[n] = gl.getUniformLocation(g, n); } return { g, u }; };
   // One buffer, layer after layer: a hidden layer is a stretch that is not drawn.
@@ -58,8 +66,8 @@ function machine(canvas, model) {
     be(id) { mine = id === null ? -1 : index.get(`#${id}`) ?? -1; },
     /** seen: which layers; cam: {view, at}; the shadows are made again only when something changes. */
     paint(seen, cam, { night, air, haze, warm, ink: reach }) {
-      const toSun = unit(night ? [-.55, -.35, .8] : [.72, .2, .66]), key = night + still.layers.filter(seen).join() + turn + live?.layers.filter(seen).join(); gl.enable(gl.DEPTH_TEST);
-      if (key !== last) { last = key; const right = unit(cross([0, 0, 1], toSun)), up = cross(toSun, right), o = [-10, 0, 0], r = 128, m = [right, up, toSun.map(v => -v)].map((v, i) => { const k = i < 2 ? 1 / r : 1 / 170; return [...v.map(x => x * k), -dot(v, o) * k]; }); sun = new Float32Array([0, 1, 2, 3].flatMap(c => [m[0][c], m[1][c], m[2][c], c === 3 ? 1 : 0])); gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.viewport(0, 0, 4096, 4096); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); draw(l => seen(l) && l !== 'land', sun, 1); gl.disable(gl.POLYGON_OFFSET_FILL); }
+      const toSun = unit(night ? [-.55, -.35, .8] : area.sun), key = night + still.layers.filter(seen).join() + turn + live?.layers.filter(seen).join(); gl.enable(gl.DEPTH_TEST);
+      if (key !== last) { last = key; const right = unit(cross([0, 0, 1], toSun)), up = cross(toSun, right), [o, r] = area.shade, m = [right, up, toSun.map(v => -v)].map((v, i) => { const k = i < 2 ? 1 / r : 1 / 170; return [...v.map(x => x * k), -dot(v, o) * k]; }); sun = new Float32Array([0, 1, 2, 3].flatMap(c => [m[0][c], m[1][c], m[2][c], c === 3 ? 1 : 0])); gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.viewport(0, 0, 4096, 4096); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); draw(l => seen(l) && l !== 'land', sun, 1); gl.disable(gl.POLYGON_OFFSET_FILL); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(...air, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(body.g); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, depth); gl.uniform1i(body.u.dark, 0); gl.uniformMatrix4fv(body.u.sun, false, sun); gl.uniform1i(body.u.night, night); gl.uniform3fv(body.u.toSun, toSun); gl.uniform3fv(body.u.at, cam.at); gl.uniform3fv(body.u.air, air); gl.uniform1f(body.u.haze, haze); gl.uniform1f(body.u.warm, warm); draw(seen, cam.view, 0);
       gl.useProgram(ink.g); gl.uniformMatrix4fv(ink.u.view, false, cam.view); gl.uniform3fv(ink.u.at, cam.at); gl.uniform1f(ink.u.reach, reach); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); for (const m of [still, live]) if (m) { gl.bindVertexArray(m.edges); for (const l of m.layers) if (seen(l) && m.lineSpans[l][1]) gl.drawArrays(gl.LINES, ...m.lineSpans[l]); } gl.disable(gl.BLEND);
@@ -72,12 +80,13 @@ function machine(canvas, model) {
   };
 }
 
-export async function start(data) {
-  const canvas = $('model'), stage = $('stage'), rooms = new Map(data.rooms.map(r => [r.id, r])), things = new Map(data.entities.map(e => [e.id, e])), query = new URLSearchParams(location.search), engine = machine(canvas, solids()), game = query.get('game'), embed = query.has('embed');
-  const S = { room: null, eye: false, level: 2, night: query.get('light') === 'night', trees: true, town: true, pins: true, folk: true, follow: true, at: [-22, -32, 0], yaw: 28, pitch: 42, far: 150, turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, placed = [], drawn = '', link = null;
+export async function start(data, area = LEATHERHEAD) {
+  const { houses: HOUSES, eyes: EYES, eye, all, tone: TONE, notes: NOTES, groups: GROUPS, views: VIEWS } = area;
+  const canvas = $('model'), stage = $('stage'), rooms = new Map(data.rooms.map(r => [r.id, r])), things = new Map(data.entities.map(e => [e.id, e])), query = new URLSearchParams(location.search), engine = machine(canvas, area.solids(), area), game = query.get('game'), embed = query.has('embed');
+  const S = { room: null, eye: false, level: 2, night: query.get('light') === 'night', trees: true, town: true, pins: true, folk: true, follow: true, ...VIEWS.all, turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, placed = [], drawn = '', link = null;
   const title = id => { const n = rooms.get(id).name; return n[0].toUpperCase() + n.slice(1); }, name = id => `${id} ${title(id)}`;
   // The pawns are never drawn: they only say which places are in sight from an eye.
-  const seen = l => { const [head, floor, what] = l.split('/'); if (l === 'tree') return S.trees; if (l === 'town') return S.town || S.eye; if (l === 'spot') return S.pins; if (l === 'live') return S.folk; if (l === 'pawn' || what === 'pawn') return false; if (head in HOUSES) { if (what === 'spot') return S.pins && (S.eye || S.level < 2 && +floor === S.level); return (what !== 'live' || S.folk) && (S.eye || +floor <= S.level); } return true; }, wide = l => /(^|\/)pawn$/.test(l) || seen(l);
+  const seen = l => { const [head, floor, what] = l.split('/'); if (l === 'tree') return S.trees; if (l === 'town') return S.town || S.eye; if (l === 'spot') return S.pins; if (l === 'live') return S.folk; if (l === 'pawn' || what === 'pawn') return false; if (head in HOUSES) { if (what === 'spot') return S.pins && (S.eye || S.level < 2 && +floor === S.level); return (what !== 'live' || S.folk) && (S.eye || S.level === 2 || +floor <= S.level); } return true; }, wide = l => /(^|\/)pawn$/.test(l) || seen(l);
   const camera = () => {
     const w = canvas.width / canvas.height;
     if (S.eye) { const e = eye(S.room), a = (e.yaw + S.turn) * rad; return { at: e.at, right: [Math.cos(a), -Math.sin(a), 0], view: matrix(e.at, [Math.cos(a), -Math.sin(a), 0], [0, 0, 1], [Math.sin(a), Math.cos(a), 0], e.f / 800, e.f / 360, 1 - (e.hy + S.lift) / 360, .1, 420) }; }
@@ -86,7 +95,7 @@ export async function start(data) {
   const project = ([x, y, z]) => { const m = view, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return w < .1 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w + 1) / 2, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w) / 2, w]; };
 
   // The numbers over the pawns, and the names of the houses.
-  const tags = Object.values(all).map(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.textContent = p.id; b.title = name(p.id); b.style.background = TONE(p.id); b.addEventListener('click', () => choose(p.id)); $('tags').append(b); return { p, b }; }), signs = [...Object.values(HOUSES).map(h => ({ text: h.name, at: [h.at[0] + 2, h.at[1] - 6, 17] })), { text: 'Main Street', at: [3, 6, 4] }, { text: 'Stazione', at: [8, 68, 13] }, { text: 'Fiume Mole', at: [-97, -20, 2] }].map(s => { const b = document.createElement('span'); b.className = 'sign'; b.textContent = s.text; $('tags').append(b); return { ...s, b }; });
+  const tags = Object.values(all).map(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tag'; b.textContent = p.id; b.title = name(p.id); b.style.background = TONE(p.id); b.addEventListener('click', () => choose(p.id)); $('tags').append(b); return { p, b }; }), signs = [...Object.values(HOUSES).map(h => ({ text: h.name, at: [h.at[0] + 2, h.at[1] - 6, 17] })), ...area.signs].map(s => { const b = document.createElement('span'); b.className = 'sign'; b.textContent = s.text; $('tags').append(b); return { ...s, b }; });
   // A tag for everybody and everything; where two would cover each other one moves to the nearest free place, rather up than down.
   const SHIFTS = Array.from({ length: 19 * 17 }, (_, n) => [n % 19 - 9, Math.floor(n / 19) - 12]).map(([i, j]) => [i / 2, j]).sort((a, b) => { const far = ([i, j]) => Math.abs(i) * 2.2 + (j > 0 ? j * 1.6 : -j); return far(a) - far(b); });
   const TOP = { 46: .5, 47: .45, 60: 1.05, 61: 1, 66: 2.2, 67: .4, 71: 1, 72: .8, 76: 1.3, 77: 1.4, 78: 1.7, 89: 1.75, 92: .6 }, badges = new Map(), sizes = new Map(), colour = p => p.me ? '#85602d' : `hsl(${(p.id * 67 + 190) % 360} 42% 36%)`, capital = t => t[0].toUpperCase() + t.slice(1);
@@ -106,7 +115,7 @@ export async function start(data) {
   const inSight = () => { sight = {}; if (!S.eye) return []; engine.be(S.room); const cam = camera(); sight = engine.look(wide, cam.view, 800, 360); const own = all[S.room].house ? HOUSES[all[S.room].house].name : ''; return Object.entries(sight).filter(([k, v]) => k && !/^(@|#|\*|terreno|strada|sentiero|alberi|muri)/.test(k) && k !== own && v > .0012).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v]); };
   const card = () => {
     const box = $('card'); box.replaceChildren(); const add = (tag, text, into = box) => { const e = document.createElement(tag); if (text) e.textContent = text; into.append(e); return e; };
-    if (S.room === null) { add('h2', 'Leatherhead'); add('p', NOTES[0]); return; } const id = S.room, group = GROUPS.find(g => g[1].includes(id)); add('h2', name(id)); add('p', group[0]).className = 'where'; add('p', NOTES[id]);
+    if (S.room === null) { add('h2', area.name); add('p', NOTES[0]); return; } const id = S.room, group = GROUPS.find(g => g[1].includes(id)); add('h2', name(id)); add('p', group[0]).className = 'where'; add('p', NOTES[id]);
     const go = add('button', S.eye ? 'Torna al modellino' : 'Guarda da qui'); go.type = 'button'; go.className = 'main'; go.addEventListener('click', () => { S.eye ? leave() : stand(id); });
     if (word?.can && !word.gone && !shot.over && shot.room !== id) { const b = add('button', 'Porta qui Holmes'); b.type = 'button'; b.className = 'second'; b.title = 'Come un clic sul grafo del gioco'; b.addEventListener('click', () => link.go(id)); }
     const here = placed.filter(p => p.room === id), folk = here.filter(p => p.kind === 'who'), stuff = here.filter(p => p.kind === 'thing');
@@ -118,12 +127,12 @@ export async function start(data) {
   const marks = () => { stage.dataset.night = S.night; for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', !S.eye && +b.dataset.level === S.level); for (const b of document.querySelectorAll('[data-light]')) b.setAttribute('aria-pressed', (b.dataset.light === 'night') === S.night); for (const b of document.querySelectorAll('#places button')) b.setAttribute('aria-current', +b.dataset.room === S.room); stage.classList.toggle('eye', S.eye); const q = new URLSearchParams(); if (game) q.set('game', game); if (embed) q.set('embed', ''); if (S.room !== null) q.set('room', S.room); if (S.eye) q.set('view', 'eye'); else if (S.level < 2) q.set('level', S.level); if (S.night) q.set('light', 'night'); history.replaceState(null, '', `${location.pathname}${q.size ? '?' + q : ''}`); };
   const show = () => { marks(); requestAnimationFrame(() => { card(); refresh(); }); };
   const stand = id => { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); show(); }, leave = () => { S.eye = false; show(); };
-  function choose(id) { const p = all[id], h = p.house; S.room = id; if (S.eye) return stand(id); S.level = h ? p.floor : 2; S.at = [...p.at, p.z]; S.far = h ? 34 : id >= 76 && id <= 91 ? 60 : 70; if (h) over(); show(); }
+  function choose(id) { const p = all[id], h = p.house; S.room = id; if (S.eye) return stand(id); S.level = h ? p.floor : 2; S.at = [...p.at, p.z]; S.far = h ? area.far[1] : id >= 76 && id <= 91 ? 60 : area.far[0]; if (h) over(); show(); }
   /** Without the roofs one looks down into the rooms. */
   function over() { if (S.level < 2 && S.pitch < 48) S.pitch = 56; }
   const list = $('places'); for (const [head, ids] of GROUPS) { const d = document.createElement('details'), s = document.createElement('summary'); s.textContent = head; d.open = innerWidth > 900; d.append(s); for (const id of ids) { const b = document.createElement('button'); b.type = 'button'; b.dataset.room = id; const n = document.createElement('i'); n.textContent = id; n.style.background = TONE(id); b.append(n, title(id)); b.addEventListener('click', () => choose(id)); d.append(b); } list.append(d); }
-  for (const b of document.querySelectorAll('[data-level]')) b.addEventListener('click', () => { S.eye = false; S.level = +b.dataset.level; over(); show(); }); for (const b of document.querySelectorAll('[data-light]')) b.addEventListener('click', () => { S.night = b.dataset.light === 'night'; show(); }); for (const k of ['trees', 'town', 'pins', 'folk', 'follow']) $(k).addEventListener('change', e => { S[k] = e.target.checked; if (k === 'follow' && S.follow && shot && inArea(shot.room)) return choose(shot.room); show(); });
-  const VIEWS = { all: { at: [-22, -32, 0], yaw: 28, pitch: 42, far: 150, level: 2 }, top: { at: [-14, -30, 0], yaw: 180, pitch: 89.9, far: 150 }, brown: { at: [-41, -32, 4], yaw: 14, pitch: 24, far: 44 }, stream: { at: [-38, -73, 0], yaw: 222, pitch: 34, far: 66 }, basil: { at: [9, -38, 2], yaw: 236, pitch: 34, far: 40 }, jones: { at: [64, -26, 2], yaw: 348, pitch: 26, far: 38 } }; for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => { Object.assign(S, { eye: false }, VIEWS[b.dataset.view]); over(); show(); });
+  for (const b of document.querySelectorAll('[data-level]')) b.addEventListener('click', () => { S.eye = false; S.level = +b.dataset.level; over(); show(); }); for (const b of document.querySelectorAll('[data-light]')) b.addEventListener('click', () => { S.night = b.dataset.light === 'night'; show(); }); for (const k of ['trees', 'town', 'pins', 'folk', 'follow']) $(k)?.addEventListener('change', e => { S[k] = e.target.checked; if (k === 'follow' && S.follow && shot && inArea(shot.room)) return choose(shot.room); show(); });
+  for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => { Object.assign(S, { eye: false }, VIEWS[b.dataset.view]); over(); show(); });
 
   // Drag to turn, Shift or the right button to move, wheel or two fingers for the distance.
   const hands = new Map(); let moved = 0; const pan = (dx, dy) => { const c = camera(), k = S.far / 2.1 * 2 / stage.clientHeight, f = S.pitch > 80 ? c.up : unit([c.ahead[0], c.ahead[1], 0]); S.at = S.at.map((v, i) => i < 2 ? Math.max(-120, Math.min(100, v - c.right[i] * dx * k + f[i] * dy * k / Math.max(.45, Math.sin(S.pitch * rad)))) : v); }, zoom = k => { S.far = Math.max(8, Math.min(300, S.far * k)); };
@@ -149,7 +158,9 @@ export async function start(data) {
     if (S.follow && word.game && inArea(shot.room) && (other ? !(was && query.has('room')) || embed : was.room !== shot.room)) { choose(shot.room); if (!S.eye && !all[shot.room].house) S.far = 40; return; } marks(); card(); refresh();
   }
   const first = +query.get('room'); if (query.get('from') in VIEWS) Object.assign(S, VIEWS[query.get('from')]); if (all[first]) { choose(first); if (query.get('view') === 'eye') S.eye = true; } if (query.has('level')) S.level = Math.min(2, Math.max(0, +query.get('level') || 0)); over(); show();
+  const face = { S, show, now() { dirty = true; paint(); }, places: Object.keys(all).map(Number), look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
+  if (!area.live) return face;
   // With no game open there is still something to show: how things are when it begins.
   const { ClientSession } = await import('../../src/session.mjs'), fresh = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }); hear({ game: null, shot: snapshot(await fresh.request('state'), fresh.game.world.entities) }); link = listener(game, hear);
-  return { S, show, hear, get placed() { return placed; }, now() { dirty = true; paint(); }, places: Object.keys(all).map(Number), look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
+  return Object.defineProperty({ ...face, hear }, 'placed', { get: () => placed });
 }

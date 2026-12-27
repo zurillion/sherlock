@@ -91,3 +91,40 @@ Nel programma originale, letto a ogni minuto con il ponte Z80, lo stesso bit
 cambia agli stessi minuti; solo l’ultima coppia dipende dal caso (2:13 e 2:16).
 E non è solo apparenza: alle 12:40 `NORTH` risponde `YOU CANNOT GO NORTH.` in
 entrambi i motori. È un comportamento dell’originale, conservato.
+
+## Tutte le porte condivise
+
+Dai dati del gioco: per ognuna, i luoghi che unisce. Chi ne apre o chiude una la
+apre o la chiude in tutti.
+
+| Entità | Nome | Luoghi |
+|---|---|---|
+| 19 | front door | 5/6 Baker Street, 51/56 Basil a Leatherhead, 93/96 Jones |
+| 20 | stairway | 6/7 Baker Street, 41/43 Sidmouth Street, 56/61 Basil a Leatherhead, 96/100 Jones |
+| 45 | large oak door | 33/35 Basil a Londra, 63/64 Brown |
+| 48 | heavy oak door | 40/41 e 43/44 Sidmouth Street, 64/67 Brown |
+| 49 | diningroom door | 34/37 Basil a Londra, 67/68 Brown, 96/99 Jones |
+| 50 | plain door | 8/9 Baker Street, 34/36 Basil a Londra, 47/48 Tricia, 57/59 Basil a Leatherhead, 65/68 Brown, 98/99 Jones |
+| 51 | ornate door | 47/49 Tricia, 70/73 Brown |
+| 55 | thick heavy door | 34/38 Basil a Londra, 41/42 Sidmouth Street, 46/47 Tricia, 70/71 Brown |
+| 69 | sittingroom door | 56/57 Basil a Leatherhead, 96/97 Jones |
+| 74 | back door | 36/39 Basil a Londra, 59/60 Basil a Leatherhead |
+
+## La cucina di Tricia non si apre da lì
+
+La `plain door` unisce anche 47 e 48, ma l’elenco dei luoghi in cui l’entità 50 è
+presente non li comprende. Nel salotto di Tricia `OPEN PLAIN DOOR` risponde quindi che
+la porta non si vede, e `SOUTH` funziona solo se la stessa porta è già aperta per un
+altro motivo: per esempio perché Holmes ha aperto lo sgabuzzino di Baker Street prima di
+uscire. L’immagine mostra la porta aperta o chiusa come dice il gioco.
+
+## Basil nella cassaforte
+
+Non è una porta condivisa, ma è una stranezza da ricordare, trovata da chi gioca
+quarant’anni fa. Di notte Basil Phipps diventa un oggetto, `sleeping basil phipps`, e
+Holmes può raccoglierlo. Vuotata la cassaforte di Tricia, `PUT SLEEPING BASIL PHIPPS ON
+WALL SAFE` lo mette dentro e `CLOSE WALL SAFE` lo chiude: da lì `BASIL` non si vede più.
+Verificato nella ricostruzione il 27 dicembre 2026 e conservato.
+
+Queste stranezze restano come sono. Un’opzione «porte separate», da fare solo se
+richiesta, è annotata in [Stato e cose da fare](STATO-E-PROSSIMI-PASSI.md).

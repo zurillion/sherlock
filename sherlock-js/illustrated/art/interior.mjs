@@ -1,17 +1,17 @@
-// The rooms of Leatherhead, built from the plan of area/leatherhead.mjs: walls, doors, windows and
+// The rooms built from a plan, those of Leatherhead and of Portman Street (area/plans.mjs): walls, doors, windows and
 // chimney breasts are where the model has them. What a room looks like is in LOOKS and what stands
 // in it in DRESS, by its number: the modules of the three houses fill them. Through an open door
 // one sees the next room, through a window the country, from the same eye.
-import { HOUSES, eye } from '../area/leatherhead.mjs';
+import { HOUSES, eye } from '../area/plans.mjs';
 import { person } from './cast.mjs';
 import { flight } from './furniture.mjs';
 import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { Pile, build } from './pile.mjs';
 
-export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null };
+export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {} }; // What is out of the windows: the country, or what a house has of its own.
 /** Where they stand in a room, in the plan of its house: Holmes, whoever he is today, Watson, Lestrade, Straker
  *  and, where the game brings them, others: { who, at, dress }. */
-export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, { who: 4, at: straker }, ...others.flatMap(q => q.who === 13 ? [q, { ...q, who: 95 }] : [q])]; };
+export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, ...(straker ? [{ who: 4, at: straker }] : []), ...others.flatMap(q => q.who === 13 ? [q, { ...q, who: 95 }] : [q])]; };
 /** Towards the sun of the morning: from the south-east, still low. */
 export const SUN = [.676, -.568, .469];
 
@@ -37,9 +37,11 @@ export const worldCamera = (house, base, c) => { const { at: [x, y], turn } = HO
 // ------------------------------------------------------------------ papers
 const LEAF = [trace('M.5 .08 C.34 .2 .3 .5 .5 .9 C.7 .5 .66 .2 .5 .08Z', 5), trace('M.44 .2 C.26 .2 .12 .34 .1 .56 C.26 .52 .38 .42 .44 .2Z', 5), trace('M.56 .2 C.74 .2 .88 .34 .9 .56 C.74 .52 .62 .42 .56 .2Z', 5)];
 const ROSE = [ring(.5, .56, .17, .17, 9), ring(.32, .44, .09, .07, 7), ring(.68, .44, .09, .07, 7), trace('M.5 .4 C.46 .28 .5 .16 .44 .04 L.5 .04 C.56 .16 .53 .28 .54 .4Z', 4), trace('M.5 .22 C.4 .28 .3 .22 .26 .12 C.38 .08 .46 .12 .5 .22Z', 4)];
+/** An open flower with its two leaves. */
+const POSY = [...Array.from({ length: 5 }, (_, i) => { const a = (90 + i * 72) * Math.PI / 180; return ring(.5 + Math.cos(a) * .15, .64 + Math.sin(a) * .15, .105, .105, 9); }), trace('M.5 .52 C.45 .36 .52 .2 .46 .04 L.51 .04 C.57 .2 .52 .36 .54 .52Z', 4), trace('M.5 .24 C.42 .38 .28 .4 .18 .34 C.24 .2 .38 .16 .5 .24Z', 4), trace('M.52 .18 C.6 .32 .74 .32 .84 .26 C.78 .12 .62 .08 .52 .18Z', 4), ring(.5, .64, .075, .075, 9)];
 const URN = [trace('M.5 .06 C.3 .1 .34 .24 .44 .3 C.2 .38 .2 .66 .5 .94 C.8 .66 .8 .38 .56 .3 C.66 .24 .7 .1 .5 .06Z', 5), trace('M.18 .2 C.04 .3 .04 .5 .18 .62 C.12 .48 .14 .34 .18 .2Z', 4), trace('M.82 .2 C.96 .3 .96 .5 .82 .62 C.88 .48 .86 .34 .82 .2Z', 4)];
 const PEACOCK = [trace('M.5 .02 C.2 .2 .16 .62 .5 .96 C.84 .62 .8 .2 .5 .02Z', 6)], STAR = [Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, q = i % 2 ? .1 : .3; return [.5 + Math.cos(a) * q, .5 + Math.sin(a) * q]; })];
-export const MOTIFS = { palmette: PALMETTE, leaf: LEAF, rose: ROSE, urn: URN, peacock: PEACOCK, star: STAR };
+export const MOTIFS = { palmette: PALMETTE, leaf: LEAF, rose: ROSE, posy: POSY, urn: URN, peacock: PEACOCK, star: STAR };
 
 /** Papers, dado, frieze and cornice over a stretch of wall. `tone`: how dark this side is. */
 export function hangings(p, a, w, H, look, tone = 0, r = () => .5) {
@@ -98,7 +100,7 @@ export class Interior {
       if (tints.length) f.polys(tints, { fill: look.ground2 ?? '#3a2a20', op: .25 }); if (lines.length) f.lines(lines, { sw: .8, op: .7 }); }
   }
   ceilings() {
-    const { s, look, room } = this, c = look.ceiling ?? '#e9dcb8', z = this.high; if (this.from === 'above') return; const hole = !room.well && this.n === 0 && this.H.stairs[0].ids[0] === this.id && this.H.floors[1].rooms.find(q => q.well);
+    const { s, look, room } = this, c = look.ceiling ?? '#e9dcb8', z = this.high; if (this.from === 'above') return; const hole = !room.well && this.n === 0 && this.H.stairs[0]?.ids[0] === this.id && this.H.floors[1].rooms.find(q => q.well);
     for (const q of room.rects) for (const [x0, y0, x1, y1] of hole ? minus(q, hole.rects[0]) : [q]) { s.poly([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], { fill: c, stroke: c, sw: .8 }); s.plane([0, 0, z], [1, 0, 0], [0, 1, 0]).hatch(box2(x0, y0, x1 - x0, y1 - y0), { angle: 0, gap: .12, op: .16 }); }
     if (hole) this.stairhead(hole.rects[0], z, this.H.floors[1].z);
   }
@@ -116,7 +118,7 @@ export class Interior {
     s.frame([0, 0, -h], 0, () => { const v = new Interior(s, H.stairs[0].ids[0], { night, main: false, from: 'above' }); v.stairs(); v.pile.paint(); });
   }
   /** The stairs: under the ceiling, or `whole` as they show through the hole. */
-  stairs(whole) { const f = this.H.stairs[0]; if (this.n !== 0 || f.ids[0] !== this.id) return; flight(this, f, LOOKS[this.id]?.stairs ?? {}); if (!whole && this.from !== 'above') { const p = this.pile.parts.at(-1), { draw } = p; p.draw = s => s.under(this.high, () => draw(s)); } }
+  stairs(whole) { const f = this.H.stairs[0]; if (this.n !== 0 || f?.ids[0] !== this.id) return; flight(this, f, LOOKS[this.id]?.stairs ?? {}); if (!whole && this.from !== 'above') { const p = this.pile.parts.at(-1), { draw } = p; p.draw = s => s.under(this.high, () => draw(s)); } }
   tone(w) { const c = this.s.camera, a = c.yaw * Math.PI / 180, k = Math.abs(w.n[0] * Math.sin(a) + w.n[1] * Math.cos(a)); return .02 + .15 * (1 - k); }
   paintWall(w) {
     const { s, look } = this, p = w.plane, tone = this.tone(w); w.look = look.sides?.[w.side] ?? look; hangings(p, 0, w.len, w.H, w.look, tone, this.r); look.over?.(p, w, this);
@@ -124,7 +126,7 @@ export class Interior {
     for (const o of w.windows) this.window(p, w, o); for (const d of w.doors) this.door(p, w, d);
   }
   /** What is beyond an opening, seen from the same eye. */
-  through(p, a, b, w, h, d, t = .16) {
+  through(p, a, b, w, h, d, t = this.H.thick ?? .16) {
     const { s, night } = this, hole = this.opening(p, a, b, w, h); if (!hole) return; s.clip2(hole, () => {
       const other = d?.ids.find(q => q !== this.key); if (other === undefined || other !== 'well' && !this.f.rooms.some(q => q.id === other)) this.outside(); else if (this.main || other === 'well' || this.from === 'below') { const v = new Interior(s, other === 'well' ? `${this.house}-well` : other, { night, main: false, from: d }); v.paint(); if (d.open) this.glows.push(...v.glows.map(g => ({ ...g, far: true }))); } else s.poly2([[-9e3, -9e3], [9e3, -9e3], [9e3, 9e3], [-9e3, 9e3]], { fill: '#1a1210' });
       // The thickness of the wall.
@@ -135,7 +137,7 @@ export class Interior {
   opening(p, a, b, w, h) { const l = this.s.cut(box2(a, b, w, h).map(q => p.at(...q)), true); return l.length > 2 && this.s.shows(l) ? l : null; }
   outside() {
     const { s } = this, c = s.camera; s.poly2([[-60, -60], [s.width + 60, -60], [s.width + 60, s.height + 60], [-60, s.height + 60]], { fill: this.night ? '#1b2a66' : '#dcdcc6' });
-    if (OUTSIDE.draw) { s.look(worldCamera(this.house, this.base, c)); try { OUTSIDE.draw(s, { night: this.night, house: this.house }); } finally { s.look(c); } }
+    const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { draw(s, { night: this.night, house: this.house }); } finally { s.look(c); } }
   }
   door(p, w, d) {
     const { s, look } = this, a = d.c - d.w / 2, own = look.doors?.[d.gate] ?? {}, wood = own.wood ?? look.wood ?? '#6b3f28', frame = own.frame ?? look.frame ?? .11, opt = { frame, knob: own.knob ?? 'right', ...(own.panels ? { panels: own.panels, split: own.split ?? false } : {}) };
@@ -214,12 +216,12 @@ export function clip(q, [x0, y0, x1, y1]) { for (const [i, v, m] of [[0, x0, 1],
 
 /** How much of the wall a window has to itself: up to the corners, or to a chimney breast. */
 function free(v, w, o) { let a = 0, b = w.len; for (const [x0, y0, x1, y1] of v.breasts) { if (w.flat ? w.at < y0 - .3 || w.at > y1 + .3 : w.at < x0 - .3 || w.at > x1 + .3) continue; const [p, q] = (w.flat ? [x0, x1] : [y0, y1]).map(w.t).sort((m, n) => m - n), out = (w.flat ? x0 : y0) > w.hi || (w.flat ? x1 : y1) < w.lo; if (out) continue; if (q <= o.c) a = Math.max(a, q); if (p >= o.c) b = Math.min(b, p); } return [a, b]; }
-/** Curtains on a pole, tied back by day and drawn at night; or short ones on a wire. */
+/** Curtains on a pole, tied back by day and drawn at night; or short ones on a wire. Those of a doorway stay `tied`. */
 export function drapes(v, w, o) {
   const { s, night } = v, { color, trim = '#d9a441', kind = 'long', pole = '#d9a441', valance = true } = v.look.curtain, D = .2, over = kind === 'long' ? .26 : .1, [a0, a1] = free(v, w, o), x0 = Math.max(a0 + .08, o.c - o.w / 2 - over), x1 = Math.min(a1 - .08, o.c + o.w / 2 + over), top = Math.min(o.sill + o.h + .2, w.H - (v.look.cornice ?? .2) - .03 - (v.look.over ? .22 : 0)), foot = kind === 'long' ? .04 : o.sill - .06, at = (t, k) => { const p = w.plane.at(t, 0, k); return [p[0], p[1]]; };
   v.pile.add([at(x0 - .06, .02), at(x1 + .06, .02), at(x1 + .06, D), at(x0 - .06, D)], [foot, top + .08], () => {
     const q = w.plane.shift(0, 0, .13), wide = x1 - x0, cloth = (shape, folds, tone = 0) => { const c = dark(color, tone + v.tone(w)); q.poly(shape, { fill: c, stroke: INK, sw: 1.3 }); q.lines(folds, { sw: 1, op: .75 }).lines(folds.map(l => l.map(([a, b]) => [a + .014, b])), { sw: 2, stroke: pale(c, .3), op: .3 }); };
-    if (night || kind === 'shut') { const n = Math.round(wide / .13), hem = Array.from({ length: n + 1 }, (_, i) => [x0 + wide * i / n, foot + (i % 2) * .025]), folds = Array.from({ length: n - 1 }, (_, i) => { const a = x0 + wide * (i + 1) / n, k = Math.sin(i * 2.4) * .02; return [[a, top], [a + k, (top + foot) / 2], [a + k * .4, foot + .02]]; }); cloth([[x0, top], ...hem, [x1, top]], folds); q.line([[(x0 + x1) / 2, top], [(x0 + x1) / 2 + .01, foot]], { sw: 1.8 }); }
+    if (night && !o.tied || kind === 'shut') { const n = Math.round(wide / .13), hem = Array.from({ length: n + 1 }, (_, i) => [x0 + wide * i / n, foot + (i % 2) * .025]), folds = Array.from({ length: n - 1 }, (_, i) => { const a = x0 + wide * (i + 1) / n, k = Math.sin(i * 2.4) * .02; return [[a, top], [a + k, (top + foot) / 2], [a + k * .4, foot + .02]]; }); cloth([[x0, top], ...hem, [x1, top]], folds); q.line([[(x0 + x1) / 2, top], [(x0 + x1) / 2 + .01, foot]], { sw: 1.8 }); }
     else for (const m of [0, 1]) {
       const X = t => m ? x1 - t : x0 + t, k = Math.min(.42, wide * .27), tie = foot + (top - foot) * .4, edge = kind === 'long' ? trace(`M${k} ${top} C${k * 1.05} ${tie + .9} ${k * .85} ${tie + .3} ${k * .26} ${tie} L${k * .3} ${tie - .06} C${k * .72} ${tie - .35} ${k * .8} .6 ${k * .78} ${foot}`, 7) : [[k * .75, top], [k * .7, foot]], shape = [[0, top], ...edge, [0, foot]].map(([a, b]) => [X(a), b]);
       cloth(shape, [1, 2, 3, 4].map(i => edge.map(([a, b]) => [X(a * i / 5), b]))); if (kind === 'long') q.poly([[-.03, tie + .05], [k * .3, tie + .03], [k * .3, tie - .05], [-.03, tie - .02]].map(([a, b]) => [X(a), b]), { fill: trim, stroke: INK, sw: .9 }).poly(ring(X(-.02), tie + .02, .028, .028, 10), { fill: trim, stroke: INK, sw: .8 });

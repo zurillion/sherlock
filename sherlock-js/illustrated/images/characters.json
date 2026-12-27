@@ -725,7 +725,7 @@
      "key": "home",
      "name": "In casa",
      "see": {
-      "scene": "baker-street-room",
+      "scene": "tricia-lounge",
       "tricia": "yes"
      },
      "feet": true
@@ -762,7 +762,7 @@
     ],
     [
      "Nostro",
-     "Tutto l’aspetto, la veletta, le perle e la fede: il gioco non dice com’è fatta. La sua casa di Londra non è ancora disegnata."
+     "Tutto l’aspetto, la veletta, le perle e la fede: il gioco non dice com’è fatta."
     ]
    ]
   },
