@@ -228,6 +228,25 @@ Vedi [paddington.md](locations/paddington.md).
 
 Vedi [victoria.md](locations/victoria.md).
 
+### Old Mill Road e il cab della polizia (2)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Un mulino ad acqua, e non a vento | Vicino a Leatherhead, in quegli anni, abbiamo trovato solo mulini ad acqua | Deduzione |
+| Quattro piani, il primo di mattoni e gli altri di assi, tetto d’ardesia | [Old Castle Mill](https://britishlistedbuildings.co.uk/101279088-old-castle-mill-mole-valley-mickleham-westhumble-and-pixham-ward), a Dorking | Documentato il modello |
+| Ruota che prende l’acqua a mezza altezza | [Mills Archive](https://new.millsarchive.org/mills/index/8297) | Documentata |
+| Abbaino con il montacarichi, casa del mugnaio, granaio | Uso dei mulini | **Nostri** |
+| Ponticello basso di mattoni rossi | Il [ponte di Leatherhead](https://edithsstreets.blogspot.com/2011/02/bj64-leatherhead-thames-tributary-river.html), con quattordici archi | Ricostruito, con un arco solo |
+| Pietra miliare a due facce | [Fetcham](https://britishlistedbuildings.co.uk/101391539-milestone-mole-valley-fetcham-east-ward) | Documentata la forma; distanze ricavate dal gioco |
+| Cartello di ghisa con le mani | [Frensham](https://britishlistedbuildings.co.uk/101253073-cast-iron-finger-post-cast-iron-finger-post-at-millbridge-crossroads-frensham), [uso generale](https://en.wikipedia.org/wiki/Fingerpost) | Documentata la forma |
+| Siepi, pali del telegrafo, strada bianca di polvere | Aspetto comune delle strade di campagna | Deduzione |
+| Cab chiuso a quattro ruote: misure, vernice nera, cuoio trapuntato, panno blu, cinghie, finestrini che scendono | [Un *growler* conservato](https://thecarriagefoundation.org.uk/item/growler) | Documentato; l’interno è un po’ allungato |
+| È la polizia a usarlo | [Un processo del 1890](https://www.oldbaileyonline.org/record/t18900728): un arrestato portato in cab | Documentato l’uso a Londra; per il Surrey non abbiamo trovato niente |
+| Corona e V R sulla portiera | Il [furgone dei prigionieri](https://www.victorianlondon.org/publications/sala-14.htm) | **Nostre** su un cab |
+| La carrozza scoperta di Basil, con due cavalli | Il gioco dice che frusta i suoi cavalli | Il modello e i colori sono **nostri** |
+
+Vedi [old-mill-road.md](locations/old-mill-road.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -425,6 +444,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | La stazione di Aldersgate è a nord-ovest della sua strada | Aldersgate Street va da nord a sud, e la stazione sta a ovest |
 | «Paddington Station» sta in Bishops Road, e vi passano i treni della sotterranea | Bishop’s Road era la stazione della Metropolitan accanto al capolinea |
 | A Victoria la sotterranea ha l’ingresso in Buckingham Palace Road | La stazione della District dava sul piazzale lì vicino |
+| Lo stesso cab va dal paese al mulino, torna e prosegue fino a King’s Cross | Sono molte ore di corsa per un cavallo solo |
 | C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
@@ -438,6 +458,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 - Fotografie dell’atrio di Aldersgate in quegli anni, e il posto esatto delle sue scale.
 - Quanti binari aveva Bishop’s Road negli anni Ottanta, e com’era dentro.
 - Un’immagine della stazione della District a Victoria, com’era dal 1868 in poi.
+- Le carrozze della polizia del Surrey, e una Old Mill Road da quelle parti.
 - Una Slater Street a Londra; il colore dei mattoni di Sclater Street e la forma delle insegne cinesi di Limehouse.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
@@ -455,6 +476,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnati Old Mill Road con il mulino, il cab della polizia da fuori e da dentro, la carrozza di Basil; Straker seduto e l’agente 11 a cassetta. Con questi sono disegnati tutti i luoghi del gioco |
 | 27 dicembre 2026 | Disegnata la stazione di Victoria della District Railway, con il Grosvenor Hotel: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Paddington, cioè Bishop’s Road: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Aldersgate: la strada, l’atrio e i due binari, con le loro fonti |

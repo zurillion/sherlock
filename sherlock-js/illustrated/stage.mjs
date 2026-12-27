@@ -4,11 +4,13 @@ const PASSABLE = 32, VISIBLE = 128, REACHED = 32 | 8; // The attribute that open
 const FURNITURE = [60, 61, 71, 76, 77, 78]; // Too large to go away in the dark: sofas, desk, bed, piano and gramophone.
 const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, GARDENER = 8, COOK = 9, MAID = 10, ELEVEN = 11, TWELVE = 12, TRICIA = 13, JONES = 95, GERMAN = 104, CHRONICLE = 25, ARMCHAIRS = [23, 24];
 const BED = { [BASIL]: 76, [DAPHNE]: 'bed' }, SOFA = { [DAPHNE]: 60 }; // Where each one sleeps, and sits: her bed is not a thing of the game.
-const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, TWELVE, TRICIA, JONES, GERMAN], RIDERS = { cab: [TRICIA, JONES, LESTRADE, BASIL, MAJOR, GERMAN], train: [LESTRADE, BASIL, TRICIA, JONES, GERMAN] }; // Who is drawn, and who also sitting.
+const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, TWELVE, TRICIA, JONES, GERMAN], RIDERS = { cab: [TRICIA, JONES, LESTRADE, BASIL, MAJOR, GERMAN], train: [LESTRADE, BASIL, TRICIA, JONES, GERMAN, STRAKER] }; // Who is drawn, and who also sitting.
 /** The Major strikes on Monday, between twenty and twenty-five past two in the afternoon, and Straker comes towards three. The state keeps
  * nothing of it afterwards: a policeman on his feet later than this has had the blow. */
 const BLOW = 14 * 60 + 30;
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
+/** The cab of the police, the room it travels through, the two places where it is drawn as it waits, and the one of them that goes by its windows when it stops there. */
+const POLICE = 109, CHASE = 105, MILL = 103, STANDS = [50, MILL];
 // The trains, by the line they run on, and the room each line travels through; the ones for
 // Leatherhead also have a room where they are shunted from one platform to the other.
 const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <= 41 ? UNDERGROUND : id === 42 || id === 43 ? COUNTRY : null;
@@ -25,7 +27,8 @@ export function lightOf({ hour, period }) {
  * who have a drawing. An armchair of the game holds two people, and forgets who sat down first: then
  * Watson is always the one on the other's knees. In the dark Holmes still knows where
  * he is himself, and who is sitting on him. In a cab or a train there are only the people who sit
- * in that one: two can be in the same room; a cab has one place between Holmes and Watson. Whoever
+ * in that one: two can be in the same room; a cab has one place between Holmes and Watson, the
+ * cab of the police four, face to face on benches as in a train. Whoever
  * is inside something that has no drawing, or in a cab or a train while Holmes is outside, stays in
  * the text. At night the rules make of Basil and of Daphne, in their bedrooms, things called "sleeping".
  * In the evening, before that, she is in her wrapper: `light` says so, and the rules know nothing of it.
@@ -81,17 +84,17 @@ export function holdTrains(trains, held, time) {
  * not. So the night picture stays, without them. `light` is another one when the page is asked for it. */
 export function stageOf(state, entities, scenes, light = lightOf(state.clock)) {
   // Whoever has got into a cab or a train sees its inside, also while it stands still.
-  const { parent } = entities[state.player_id], cab = CABS.includes(parent) ? parent : null, line = lineOf(parent), moving = [TRAVELLING, UNDERGROUND, COUNTRY, SHUNTED].includes(state.room);
-  const scene = scenes.find(s => s.room === (cab !== null ? TRAVELLING : line ?? state.room)) ?? null, cast = castOf(state, entities, cab ?? (line && parent), cab === null ? 'train' : 'cab', light);
+  const { parent } = entities[state.player_id], police = parent === POLICE, cab = police || CABS.includes(parent) ? parent : null, line = lineOf(parent), moving = [TRAVELLING, UNDERGROUND, COUNTRY, SHUNTED, CHASE].includes(state.room);
+  const scene = scenes.find(s => s.room === (police ? CHASE : cab !== null ? TRAVELLING : line ?? state.room)) ?? null, cast = castOf(state, entities, cab ?? (line && parent), cab === null || police ? 'train' : 'cab', light);
   return {
     key: scene?.key ?? null, name: state.name, light,
     hour: state.clock.hour, minute: state.clock.minute,
     cast,
     // The cab Holmes is in, whether it is on its way, and the ones that wait in this street.
-    cab, moving, cabs: cab === null && line === null ? CABS.filter(id => entities[id].parent === null && entities[id].rooms.includes(state.room)) : [],
+    cab, moving, cabs: cab === null && line === null ? [...CABS, ...STANDS.includes(state.room) ? [POLICE] : []].filter(id => entities[id].parent === null && entities[id].rooms.includes(state.room)) : [],
     trains: trainsOf(state),
     // What goes past the windows of the cab or the train he is in.
-    ride: state.room === SHUNTED ? 'shunting' : moving ? 'moving' : 'still',
+    ride: state.room === SHUNTED ? 'shunting' : moving ? 'moving' : police && state.room === MILL ? 'mill' : 'still',
     // If the lamps are out, and the game says that it is dark.
     dark: Boolean(state.dark),
     // A thing is in its place only while nobody carries or wears it: in the room, or on or in

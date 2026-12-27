@@ -215,11 +215,8 @@ const BRAID = '#0d0f18', SHEEN = '#66739f', FLUSH = '#dd9a78';
 const cord = (f, list, w = 1.5) => f.lines(list, { sw: w, stroke: BRAID }).lines(list.map(l => l.map(([x, y]) => [x - .1, y + .28])), { sw: .32, stroke: SHEEN });
 /** Straker on his feet, square as on a quarterdeck: chest out, one hand behind his back, the
  *  gloves in the other. The patrol jacket of the officers, with its frogs of braid. */
-function strakerStanding(f) {
-  shoe(f, 11.4, 9.4, { size: 1.04 }); shoe(f, -11, 8.4, { size: 1.04 }); f.shape([[-20, 96], [19, 96], [19, 80], [6, 66], [-4, 66], [-20.4, 80]], '#20263c', { sw: 0 });
-  tube(f, [[10, 82, 10.4], [11, 46, 9], [11.6, 7, 8]], '#20263c'); tube(f, [[-10.4, 82, 11], [-11, 46, 9.6], [-11.2, 6, 8.6]], '#20263c'); f.line([[18.8, 78], [19.4, 46], [19, 10]], { sw: 1.3, stroke: BRAID }).line([[-3, 74], [-4.2, 44], [-4.6, 10]], { sw: .4, stroke: SHEEN, op: .7 });
-  // The far arm goes behind the back.
-  tube(f, [[15, 139.6, 6], [24.6, 126, 8], [27.4, 111, 7.6], [20, 98, 7]], NAVY, { tone: .3, sleeve: true }); f.lines([[[31, 118], [27, 113.4], [22, 112]], [[31.6, 111.4], [27, 109]]], { sw: .45, stroke: SHEEN, op: .9 });
+/** His frock of blue cloth with six frogs, belt and collar; the neck is in it. */
+function strakerTunic(f) {
   const coat = f.shape([[-7, 150], [-17, 146], [-26.4, 138.6], [-27, 120], [-24.6, 104], [-25, 92], [-26.6, 77, 1], [-12, 74.4], [4, 74], [16, 74.6], [26, 77.4, 1], [24.6, 92], [25.8, 104], [25.6, 118], [24.4, 138.6], [16, 146], [7, 150]], NAVY);
   f.shade(coat, [[-36, 154], [-17, 148], [-16, 122], [-14.4, 100], [-16, 70], [-36, 70]], { tone: .34 }); f.lines([[[21.4, 116], [22.6, 107], [22, 98]], [[-15, 92], [-17, 78]], [[15.4, 92], [17, 78]]], { sw: .5, stroke: SHEEN, op: .7 });
   // The edge in the middle, and the frogs on both sides of it: shorter as they go down.
@@ -230,6 +227,13 @@ function strakerStanding(f) {
   f.line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: 1.3 }).line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: .7, stroke: '#d6d5cf' });
   // The stand collar holds the chin up.
   neck(f, 0, 149, FLUSH, 6.4); const c = f.shape([[-8.6, 150.6], [-7.8, 144], [0, 140.8], [5, 141.6], [8.4, 144.6], [8.6, 150], [4.6, 146.6], [-1, 146.2]], NAVY); f.shade(c, [[-12, 153], [-4, 149], [-3.6, 139], [-12, 139]], { tone: .34, op: 0 }); cord(f, [[[-8, 149], [-1, 144.9], [4.6, 145.3], [8.3, 148.6]]], 1);
+}
+function strakerStanding(f) {
+  shoe(f, 11.4, 9.4, { size: 1.04 }); shoe(f, -11, 8.4, { size: 1.04 }); f.shape([[-20, 96], [19, 96], [19, 80], [6, 66], [-4, 66], [-20.4, 80]], '#20263c', { sw: 0 });
+  tube(f, [[10, 82, 10.4], [11, 46, 9], [11.6, 7, 8]], '#20263c'); tube(f, [[-10.4, 82, 11], [-11, 46, 9.6], [-11.2, 6, 8.6]], '#20263c'); f.line([[18.8, 78], [19.4, 46], [19, 10]], { sw: 1.3, stroke: BRAID }).line([[-3, 74], [-4.2, 44], [-4.6, 10]], { sw: .4, stroke: SHEEN, op: .7 });
+  // The far arm goes behind the back.
+  tube(f, [[15, 139.6, 6], [24.6, 126, 8], [27.4, 111, 7.6], [20, 98, 7]], NAVY, { tone: .3, sleeve: true }); f.lines([[[31, 118], [27, 113.4], [22, 112]], [[31.6, 111.4], [27, 109]]], { sw: .45, stroke: SHEEN, op: .9 });
+  strakerTunic(f);
   // The near arm, with the knot of braid on its cuff, and the gloves.
   tube(f, [[-16.4, 140.8, 6.4], [-25.4, 126, 8.6], [-29.6, 106, 8], [-29, 86, 7.2]], NAVY, { tone: .34, sleeve: true }); f.line([[-35.6, 112], [-31, 109], [-27.6, 110]], { sw: .5, stroke: SHEEN }); cord(f, [[[-35.8, 90.4], [-29, 91.8], [-22.2, 91.2]], [[-34, 91], [-29.6, 98], [-28.6, 104], [-30.4, 106.6], [-31.6, 104], [-29.4, 98], [-24, 91.6]]], 1.1);
   f.shape([[-31.6, 78], [-26, 78.4], [-24.4, 72], [-24.8, 63], [-26.2, 60.6], [-27.4, 63.4], [-28.4, 59.6], [-30, 62.6], [-31.6, 60.8], [-32.6, 66], [-32.2, 72]], '#efe9da', { sw: .5 }); f.lines([[[-27.4, 63.6], [-27, 70]], [[-30, 63], [-29.6, 70.4]], [[-31.8, 74], [-25.4, 74.4]]], { sw: .34 }); hand(f, -28.8, 85.6, { skin: FLUSH, curl: 1, turn: 2, size: 1.06 });
@@ -535,6 +539,13 @@ export const PASSENGER = {
       const arm = l => tube(f, l, DUST, { sleeve: true }); arm([[10, 103, 5], [19, 88, 6.6], [24, 76, 6], [29, 71, 5.2]]); fist(f, 32.6, 68, { turn: -30, skin: SALLOW }); arm([[-16.8, 104, 5.4], [-24, 89, 7.2], [-21, 76, 7], [-6, 70, 6.2], [9, 72, 5.4]]); f.line([[19, 71], [25, 82]], { sw: 1.5 }).line([[19.4, 71.6], [25, 82]], { sw: .9, stroke: GOLD }); fist(f, 14.6, 73, { turn: 6, skin: SALLOW });
       f.put({ x: -3, y: 112.4 }, () => lestradeHead(f));
     });
+  },
+  /** In the cab of the police: his hands on his thighs, a glove off, as one who gives orders and waits. */
+  straker(f) {
+    sideLegs(f, '#20263c', BLACK); f.line([[21, 55], [27.6, 47], [27.4, 34], [25.4, 6]], { sw: 1.2, stroke: BRAID });
+    waist(f, 53, () => f.put({ x: -2, y: -37 }, () => strakerTunic(f))); const lap = f.shape([[-26.6, 60], [-10, 61.6], [6, 62], [18, 59.6], [23.4, 55, 1], [22, 45], [12, 40.4], [-6, 39.4], [-27.4, 40.6, 1]], NAVY); f.shade(lap, [[-32, 50], [4, 51], [18, 50], [26, 42], [4, 34], [-32, 34]], { tone: .34 }); cord(f, [[[23, 54.6], [21.8, 45.4], [12, 41], [-6, 40], [-27, 41.2]]], 1); f.lines([[[-4, 60], [4, 55], [8, 48]], [[8, 60], [14, 56], [17, 50]]], { sw: .45, stroke: SHEEN, op: .8 });
+    const arm = l => tube(f, l, NAVY, { tone: .34, sleeve: true }); arm([[12.6, 103, 6], [23.4, 88, 8], [26, 74, 7.4], [29, 64.6, 6.4]]); fist(f, 31, 58.6, { turn: -44, skin: FLUSH }); arm([[-18.4, 103.6, 6.4], [-28, 88, 8.6], [-25.4, 73, 8.2], [-11, 63.6, 7.2], [3, 61, 6.4]]); cord(f, [[[1.4, 54.6], [3.8, 61], [2.6, 67.2]], [[-1, 56], [-7, 60.6], [-12, 63.4], [-14.6, 61.6], [-12, 60], [-6.6, 61.4], [.4, 65.8]]], 1.05); fist(f, 8.8, 60, { turn: -8, skin: FLUSH }); f.lines([[[-31.4, 80], [-27, 77.6], [-22, 78.4]], [[-29, 74], [-25, 72.4]]], { sw: .45, stroke: SHEEN, op: .9 });
+    f.put({ x: -2, y: 112.4 }, () => strakerHead(f));
   },
   basil: basilPassenger, tricia: triciaPassenger, jones: jonesPassenger, german: germanPassenger,
 };

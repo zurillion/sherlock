@@ -116,6 +116,13 @@ export function elevenStanding(f) {
   elevenTunic(f); nearArm(f);
   f.put({ x: .4, y: 164.4, turn: 3 }, () => elevenHead(f));
 }
+/** On the box of the police cab, the reins in his hands: the apron of the carriage hides him from the lap down. */
+export function elevenDriving(f) {
+  tube(f, [[12, 151, 5.2], [20, 134, 5.8], [19.4, 119, 5.6], [9.4, 113, 5]], NAVY, { tone: .3, sleeve: true }); elevenTunic(f);
+  for (const l of [[[7, 116], [3, 104], [1, 92]], [[-4, 118], [-1, 106], [-1, 92]]]) f.line(l, { sw: 1.5 }).line(l, { sw: .9, stroke: '#4a2f22' });
+  tube(f, [[-12.4, 151, 5.8], [-21.6, 134, 6.2], [-19.6, 120, 5.8], [-8.4, 116.4, 5.2]], NAVY, { tone: .32, sleeve: true }); band(f, 12.6, 111.4, 4.6, 74); fist(f, 6.4, 114.4, { turn: 176, skin: GLOVE }); fist(f, -4.4, 117.4, { turn: 4, flip: true, skin: GLOVE });
+  f.put({ x: .4, y: 164.4, turn: 2 }, () => elevenHead(f));
+}
 /** From three in the afternoon: on his feet again, with a bandage, a hand on the bump, and what is left of the helmet. */
 export function elevenHurt(f) {
   elevenLegs(f);

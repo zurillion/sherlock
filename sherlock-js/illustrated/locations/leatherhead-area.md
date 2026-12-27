@@ -163,7 +163,7 @@ Il gioco dà stanze, porte e direzioni; misure, materiali e tutto il resto sono 
 - la posizione esatta di personaggi, mobili, cadavere e pistola dentro la loro locazione;
 - i vestiti di chi non ha ancora una descrizione in [characters.md](../characters.md): provvisori, fino al disegno.
 
-Restano fuori la 102 (il cortile davanti alla casa di Basil a Londra) e la 103 («old mill road», senza uscite).
+Restano fuori la 102 (il cortile davanti alla [casa di Basil a Londra](camden-street.md)) e la 103 ([Old Mill Road](old-mill-road.md), senza uscite), che hanno un modellino loro.
 
 ## Da sapere per le immagini
 

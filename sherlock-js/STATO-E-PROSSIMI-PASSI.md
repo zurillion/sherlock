@@ -47,7 +47,7 @@ delle immagini sono in [`illustrated/`](illustrated/README.md).
 Motore: immagine e testo a sinistra, mappa a destra, stessa partita del motore
 JavaScript. **E a schermo intero:** [`illustrated/index.html`](illustrated/index.html)
 ha l’immagine sopra e il testo sotto, con il comando scritto in coda. Si gioca la
-partita intera; i luoghi non ancora disegnati mostrano un cartello col nome.
+partita intera, e ogni luogo del gioco ha la sua immagine.
 
 **Fatto: gli arredi di Baker Street.** Tutti ricontrollati, e ridisegnati dai loro
 pezzi quelli che non stavano in piedi (poltrone, sofà, tavolini, focolare,
@@ -73,6 +73,9 @@ modellino che serve a controllarla
 
 **Fatto: la stazione di Victoria** (28–31), con il suo modellino ([descrizione](illustrated/locations/victoria.md)).
 
+**Fatto: Old Mill Road e il cab della polizia** (103 e 105), con il modellino della strada ([descrizione](illustrated/locations/old-mill-road.md)).
+Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
+
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 
@@ -82,8 +85,8 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
 
 **Da fare:**
 
-- le altre ore del giorno e le altre locazioni, a partire da quelle che hanno
-  già un’illustrazione nell’originale;
+- le altre ore del giorno, oltre alla mattina e alla notte;
+- il cab della polizia visto da fuori in King’s Cross Road, dove arriva alla fine della partita;
 - i modellini delle aree già disegnate che non ce l’hanno: la casa di Baker Street (5–9) e King’s Cross, con la
   strada, la stazione e i quattro binari (18–23). Le immagini ci sono già: è il modellino che deve seguirle;
 - i dettagli dei personaggi che chi gioca vorrà correggere, ora che ci sono tutti;

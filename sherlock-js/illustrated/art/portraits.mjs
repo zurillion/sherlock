@@ -5,7 +5,7 @@ import './basil.mjs';
 import './brown.mjs';
 import { DRIVER, PASSENGER, RIDING, STANDING } from './bodies.mjs';
 import { sitters } from './cast.mjs';
-import { elevenOut } from './constables.mjs';
+import { elevenDriving, elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { LIVERY } from './hansom.mjs';
 import { armchair } from './house-221b.mjs';
@@ -29,6 +29,9 @@ const seated = (draw, grip) => {
 };
 /** On the box of his cab, behind a panel in the colour of its livery: as high as he would be on his feet. */
 const driver = (cab, tall) => { const y = 82 - tall, { panel, driver: id } = LIVERY[cab]; return svg(FEET, shadow(0, 46) + `<g transform="translate(0 ${-tall})">${drawn(DRIVER[id])}</g>` + rect(-44, y - 118, 88, 118 - y, '#241f27', .9) + rect(-37, y - 110, 74, 103 - y, panel) + `<path d="M-37 ${y - 108}L-14 ${y - 108}L-37 ${y - 60}Z" fill="#fff4dc" opacity=".1"/><rect x="-47" y="${y - 121}" width="94" height="6" rx="2.6" fill="#5a2a26" stroke="${INK}" stroke-width=".8"/>`); };
+
+/** The constable on the box of the cab of the police: the seat, the rug over his knees, the front of the cab. */
+const coachman = () => svg(FEET, shadow(0, 46) + `<g transform="translate(0 2)">${drawn(elevenDriving)}</g>` + rect(-46, -92, 92, 9, '#2b272d', .9) + `<path d="M-30 -97Q0 -103 30 -97L33 -40H-33Z" fill="#2a3350" stroke="${INK}" stroke-width=".9"/><path d="M-26 -93L-29 -46M0 -99V-44M25 -93L28 -46" stroke="${INK}" stroke-width=".5" opacity=".6"/>` + rect(-44, -44, 88, 44, '#1d1b20', .9) + rect(-37, -37, 74, 30, '#26242a') + `<path d="M-37 -37L-18 -37L-37 -12Z" fill="#fff4dc" opacity=".1"/>` + rect(-39, -39, 78, 34, 'none', .6));
 
 /** A scene that keeps only the figures it is asked for, and shows them. */
 function staged(options, wanted) {
@@ -73,7 +76,7 @@ export const PORTRAITS = [
     poses: [feet('street', 'In piedi', S.lestrade.street, { scene: 'kings-cross-road', lestrade: 'yes' }), cab('lestrade', RIDING.lestrade, { lestrade: 'yes' }), train('lestrade', PASSENGER.lestrade, { lestrade: 'yes' }, 'country-train')],
     facts: [['Aspetto', 'Piccolo, asciutto, giallognolo, naso appuntito. Spolverino chiaro e gambali di cuoio.'], ['Nel gioco', 'Il lunedì mattina va a King’s Cross e prende il treno delle 9.25.'], ['Da dove viene', 'Da Conan Doyle, che lo paragona a un topo e a un furetto; la bombetta è di Paget.'], ['Nostro', 'Il taccuino e i colori.']] },
   { key: 'straker', who: 4, name: 'Straker, capo della polizia', short: 'Straker', game: 'chief constable straker', cm: 172, line: 'Aspetta Lestrade alla stazione di Leatherhead.',
-    poses: [feet('street', 'In piedi', S.straker.street, { scene: 'leatherhead-station', straker: 'yes' })],
+    poses: [feet('street', 'In piedi', S.straker.street, { scene: 'leatherhead-station', straker: 'yes' }), { ...train('straker', PASSENGER.straker, { straker: 'yes' }, 'police-cab'), name: 'Nel cab della polizia' }],
     facts: [['Aspetto', 'Massiccio, rosso di vento, favoriti bianchi; sta dritto come su un ponte di comando.'], ['Nel gioco', 'Parla spiccio e racconta i fatti in ordine. Alle domande che non lo riguardano non risponde.'], ['Da dove viene', 'È un’invenzione del gioco. L’uniforme è quella degli ufficiali in una fotografia di Hull del 1890.'], ['Nostro', 'Il viso, i guanti bianchi, la catenella del fischietto.']] },
   { key: 'daphne', who: 5, name: 'Daphne Strachan', short: 'Daphne', game: 'daphne strachan', cm: 180, line: 'Altissima, chiara di pelle, e sola con il suo dolore.',
     poses: [feet('home', 'In piedi', S.daphne.home, { scene: 'brown-sitting-room', daphne: 'yes' }), feet('sobbing', 'Quando crolla', S.daphne.sobbing, { scene: 'brown-sitting-room', daphne: 'sobbing' }), feet('night', 'La sera', S.daphne.night, { scene: 'brown-sitting-room', light: 'night', daphne: 'yes' }),
@@ -95,7 +98,7 @@ export const PORTRAITS = [
     poses: [feet('home', 'In piedi', S.maid.home, { scene: 'brown-kitchen', maid: 'yes' })],
     facts: [['Aspetto', 'Molto giovane, bruna, con le lentiggini e i ricci che scappano dalla cuffia. Ha in mano una scopa più alta di lei.'], ['Nel gioco', 'Il lunedì resta in cucina fino alle tre del pomeriggio. È convinta che c’entri Basil; la cuoca la zittisce, e la chiama «child».'], ['Da dove viene', 'Si andava a servizio a quattordici o quindici anni. La mattina si portava un vestito stampato, con un grembiule di tela grossa per i lavori pesanti.'], ['Nostro', 'Il viso, i colori, la macchia di fuliggine e la scopa.']] },
   { key: 'eleven', who: 11, name: 'L’agente 11, al cancello dei Jones', short: 'Agente 11', game: 'local police man', cm: 186, line: 'Vent’anni, e un elmetto troppo grande.',
-    poses: [feet('post', 'Al cancello', S.eleven.home, { scene: 'jones-gate', eleven: 'yes' }), { key: 'out', name: 'Dopo il colpo del maggiore', see: { scene: 'jones-gate', eleven: 'out' }, draw: () => svg([-124, -66, 238, 96], `<ellipse cx="0" cy="4" rx="104" ry="13" fill="#100a0c" opacity=".34"/>` + drawn(elevenOut)) }, feet('hurt', 'Dopo le tre', S.eleven.hurt, { scene: 'jones-gate', eleven: 'hurt' })],
+    poses: [feet('post', 'Al cancello', S.eleven.home, { scene: 'jones-gate', eleven: 'yes' }), { key: 'out', name: 'Dopo il colpo del maggiore', see: { scene: 'jones-gate', eleven: 'out' }, draw: () => svg([-124, -66, 238, 96], `<ellipse cx="0" cy="4" rx="104" ry="13" fill="#100a0c" opacity=".34"/>` + drawn(elevenOut)) }, feet('hurt', 'Dopo le tre', S.eleven.hurt, { scene: 'jones-gate', eleven: 'hurt' }), { key: 'box', name: 'Alla guida del cab', see: { scene: 'leatherhead-main-street', cabs: '109' }, draw: coachman }],
     facts: [['Aspetto', 'Altissimo e magro, lentiggini, orecchie grandi, i primi baffi. Le maniche sono corte e l’elmetto gli scende sugli occhi. Sta sull’attenti.'], ['Nel gioco', 'Ferma chi vuole entrare dai Jones. Il lunedì, verso le due e venti, il maggiore lo stordisce da dietro: fino alle tre, quando Straker lo rianima, è un oggetto, «unconscious police man». Poi gira per la casa e torna al posto di polizia.'], ['Da dove viene', 'L’uniforme è quella di due fotografie del 1891. Il gioco conosce i due agenti con i numeri 11 e 12: sono quelli sul colletto e sull’elmetto.'], ['Nostro', 'Il viso, l’età, l’elmetto che gli salva la testa, la fasciatura.']] },
   { key: 'twelve', who: 12, name: 'L’agente 12, al cancello dei Brown', short: 'Agente 12', game: 'local police man', cm: 172, line: 'È lì da ieri sera, e si vede.',
     poses: [feet('post', 'Al cancello', S.twelve.home, { scene: 'brown-gate', twelve: 'yes' })],

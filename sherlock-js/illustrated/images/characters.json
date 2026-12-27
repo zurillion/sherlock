@@ -362,6 +362,14 @@
       "straker": "yes"
      },
      "feet": true
+    },
+    {
+     "key": "train",
+     "name": "Nel cab della polizia",
+     "see": {
+      "scene": "police-cab",
+      "straker": "yes"
+     }
     }
    ],
    "facts": [
@@ -767,6 +775,14 @@
       "eleven": "hurt"
      },
      "feet": true
+    },
+    {
+     "key": "box",
+     "name": "Alla guida del cab",
+     "see": {
+      "scene": "leatherhead-main-street",
+      "cabs": "109"
+     }
     }
    ],
    "facts": [

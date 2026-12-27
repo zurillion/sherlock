@@ -7,11 +7,11 @@ import { DRIVER } from './bodies.mjs';
 
 const BRASS = '#c79a3f', BLACK = '#201d24', LEATHER = '#3a2320', IRON = '#2a272c';
 export const LIVERY = { 30: { panel: '#2c4f3a', coat: '#7a4a28', mane: '#1f1512', driver: 31 }, 33: { panel: '#6d2430', coat: '#a9a49c', mane: '#4a474c', driver: 34 } };
-const R = .7, TRACK = .72, HALF = .56, ROOF = 2.3, HORSE = 2.45;
+export const HORSE = 2.45; const R = .7, TRACK = .72, HALF = .56, ROOF = 2.3;
 
 /** Joins round limbs into one body: a single ink outline around all of them. Each
  *  limb is a row of [point, half width] in the world. */
-function flesh(s, limbs, color, { line = 1.1 } = {}) {
+export function flesh(s, limbs, color, { line = 1.1 } = {}) {
   const shapes = limbs.map(l => outline(l.map(([p, w]) => [...s.project(p), w * s.scale(p)])));
   for (const q of shapes) s.poly2(q, { fill: INK, stroke: INK, sw: line * 2, join: 'round' });
   for (const q of shapes) s.poly2(q, { fill: color, stroke: color, sw: .3 });
@@ -99,12 +99,13 @@ function driverOn(s, at, id, k) {
   DRIVER[id](f); s.group({ 'data-driver': id }, () => s.raw(`<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${q.toFixed(4)})">${f.svg()}</g>`));
 }
 
-function lamp(s, p, k, night) {
+export function lamp(s, p, k, night) {
   const [X, Y] = s.project(p), q = (a, b) => [X + a * k, Y - b * k];
   s.poly2([q(-.05, -.14), q(.05, -.14), q(.03, 0), q(-.03, 0)], { fill: BRASS, stroke: INK, sw: .8 }).poly2([q(-.08, 0), q(.08, 0), q(.09, .2), q(-.09, .2)], { fill: night ? '#fff0b8' : '#dcd9c4', stroke: INK, sw: 1.1 }).poly2([q(-.1, .2), q(.1, .2), q(.05, .28), q(-.05, .28)], { fill: BLACK, stroke: INK, sw: .9 }).poly2(ring(...q(0, .31), .03 * k, .035 * k, 8), { fill: BRASS, stroke: INK, sw: .7 });
 }
 
-function horse(s, at, w, coat, mane, tube) {
+/** The horse. `shaft`: the near one, from the carriage to the collar; null for a horse that pulls beside another, at a pole. */
+export function horse(s, at, w, coat, mane, tube, shaft = [[.5, -.4, .62], [.52, .7, .74], [.46, 1.5, 1.02], [.42, HORSE + .1, 1.13], [.38, HORSE + .6, 1.17]]) {
   const H = HORSE, k = s.scale(at(0, HORSE, 1.4)), h = (u, v, z) => at(u, H + v, z), shade = dark(coat, .3), hoof = '#1c1719';
   const leg = (u, joints, color) => { const q = joints.map(([v, z, r]) => [h(u, v, z), r]); flesh(s, [q], color); const [v, z] = joints.at(-1); s.loft([[z, .062], [.0, .078]].map(([b, r]) => ring(v + .02, b, r, 0, 10).map(([a], i) => h(u + Math.sin(i / 10 * 2 * Math.PI) * r, v + .02 + Math.cos(i / 10 * 2 * Math.PI) * r * 1.2, b))), hoof, { line: .8, gap: 9 }); };
   const fore = (d = 0) => [[.5, 1.15, .15], [.5, .92, .1], [.53 + d, .56, .066], [.52 + d, .34, .046], [.51 + d, .16, .056], [.56 + d, .08, .05]], hind = (d = 0) => [[-.66, 1.15, .24], [-.6, .86, .15], [-.82 + d, .6, .078], [-.8 + d, .36, .05], [-.78 + d, .17, .058], [-.72 + d, .08, .05]];
@@ -142,7 +143,7 @@ function horse(s, at, w, coat, mane, tube) {
   // Saddle and girth, breeching, near shaft.
   const over = (v, z0) => arc(0, 1.2, .36, .37, -20, 100, 12).map(([u, z]) => h(u, v, z)); s.line(over(.06), { sw: w(.1) + 1.6 }).line(over(.06), { sw: w(.1), stroke: '#3a2320' }); s.line([h(.34, .06, 1.08), h(.24, .06, .9)], { sw: w(.05), stroke: '#3a2320' });
   s.line([h(.33, -.94, 1.12), h(.36, -.5, 1.12), h(.37, -.1, 1.14)], { sw: w(.05) + 1.2 }).line([h(.33, -.94, 1.12), h(.36, -.5, 1.12), h(.37, -.1, 1.14)], { sw: w(.05), stroke: '#3a2320' }).line([h(.1, -.62, 1.55), h(.32, -.66, 1.34), h(.35, -.7, 1.12)], { sw: w(.03), stroke: '#3a2320' });
-  tube([[.5, -.4, .62], [.52, .7, .74], [.46, 1.5, 1.02], [.42, HORSE + .1, 1.13], [.38, HORSE + .6, 1.17]].map(p => at(...p)), .055, '#5a3320'); s.line([at(.42, HORSE + .02, 1.24), at(.44, HORSE + .02, 1.02)], { sw: w(.05), stroke: '#2a1a14' });
+  if (shaft) { tube(shaft.map(p => at(...p)), .055, '#5a3320'); s.line([at(.42, HORSE + .02, 1.24), at(.44, HORSE + .02, 1.02)], { sw: w(.05), stroke: '#2a1a14' }); }
 }
 
 function reins(s, at, w) {

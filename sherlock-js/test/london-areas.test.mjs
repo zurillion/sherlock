@@ -13,6 +13,7 @@ const LONDON = {
   slater: { plan: await import('../illustrated/area/slater.mjs'), art: await import('../illustrated/art/slater-street.mjs'), here: [12, 13] },
   aldersgate: { plan: await import('../illustrated/area/aldersgate.mjs'), art: await import('../illustrated/art/aldersgate-street.mjs'), here: [14, 15, 16, 17] },
   paddington: { plan: await import('../illustrated/area/paddington.mjs'), art: await import('../illustrated/art/paddington-street.mjs'), here: [24, 25, 26, 27] },
+  oldmill: { plan: await import('../illustrated/area/oldmill.mjs'), art: await import('../illustrated/art/old-mill.mjs'), here: [103] },
   victoria: { plan: await import('../illustrated/area/victoria.mjs'), art: await import('../illustrated/art/victoria-street.mjs'), here: [28, 29, 30, 31] },
 };
 const WAY = Object.fromEntries(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((d, i) => [d, i * 45])), bearing = ([x, y]) => (Math.atan2(x, y) * 180 / Math.PI + 360) % 360, apart = (a, b) => Math.abs((a - b + 540) % 360 - 180);

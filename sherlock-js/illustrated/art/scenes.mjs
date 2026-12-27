@@ -27,6 +27,8 @@ import { station } from './leatherhead.mjs';
 import { leatherhead } from './leatherhead-platforms.mjs';
 import { mainStreet } from './leatherhead-street.mjs';
 import { platform } from './platforms.mjs';
+import { oldMillRoad } from './old-mill.mjs';
+import { policeCab } from './police-cab.mjs';
 import { policeStation } from './police-station.mjs';
 import './portman.mjs';
 import { portmanStreet } from './portman-street.mjs';
@@ -119,6 +121,8 @@ export const SCENES = [
   { key: 'victoria-station', room: 29, name: 'Victoria station', draw: roomScene(29, 'Victoria station, the booking hall') },
   { key: 'victoria-platform-one', room: 30, name: 'Victoria station, platform one', draw: victoria1 },
   { key: 'victoria-platform-two', room: 31, name: 'Victoria station, platform two', draw: victoria2 },
+  { key: 'police-cab', room: 105, name: 'Inside the cab of the police', draw: policeCab },
+  { key: 'old-mill-road', room: 103, name: 'Old Mill Road', draw: oldMillRoad },
   { key: 'camden-street', room: 32, name: 'Camden Street', draw: camdenStreet },
   { key: 'camden-front-yard', room: 102, name: 'Basil’s front yard', draw: frontYard },
   { key: 'camden-back-yard', room: 39, name: 'Basil’s back yard', draw: backYard },

@@ -171,7 +171,7 @@ const cone = (b, x, y, z, w, h, c, n = 7) => { const p = Array.from({ length: n 
 const round = (b, x, y, z, rows, c, n = 8) => { const p = rows.map(([k, h]) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return [x + Math.cos(a) * k, y + Math.sin(a) * k, z + h]; })); for (let i = 0; i + 1 < p.length; i++) for (let k = 0; k < n; k++) b.face([p[i][k], p[i][(k + 1) % n], p[i + 1][(k + 1) % n], p[i + 1][k]], c); b.face(p.at(-1), c); };
 
 /** What the pictures draw of each kind of tree, in few faces: b, its foot, its measures. */
-const TREES = {
+export const TREES = {
   tree(b, [x, y, z], { h, r, t }) { const c = blend('#6d8a3e', '#8f9a44', t); b.box([x - .18, y - .18, z - .3], [x + .18, y + .18, z + h * .5], '#5f4632', { edge: false }); ball(b, x, y, z + h * .67, r * .95, h * .33, c); ball(b, x + r * .45, y + r * .25, z + h * .55, r * .58, h * .19, blend(c, '#4f6b34', .3)); },
   bush(b, [x, y, z], { h, r, t }) { ball(b, x, y, z + h * .44, r, h * .56, blend('#5f7f3c', '#7f9148', t)); },
   rhododendron(b, [x, y, z], { h, r }) { ball(b, x, y, z + h * .44, r, h * .56, '#3f5f38'); },

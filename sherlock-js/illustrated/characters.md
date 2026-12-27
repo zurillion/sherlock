@@ -3,7 +3,7 @@
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
 polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Tricia Fender, Basil Phipps, il maggiore Ffoulkes, i tre
 domestici dei Brown e l’agente tedesco, nei luoghi di Baker Street, di
-Portman Street, di King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
+Portman Street, delle altre strade e stazioni di Londra, di Leatherhead e di Old Mill Road, dentro i cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
 carrozza](locations/hansom-cab.md). **Non manca più nessuno**: tutte le persone che il gioco muove
 hanno una figura.
@@ -153,7 +153,8 @@ Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioc
   fotografia l’uomo al centro, forse il capo, è in borghese: qui vince l’uniforme, perché
   lo si riconosca subito.
 - **In mano**: i guanti bianchi. *Invenzione*, come la catenella del fischietto e i colori.
-- **Dove**: in piedi, in tutte le locazioni di Leatherhead, comprese le case.
+- **Seduto**, nel cab della polizia: di profilo, il petto in fuori, i pugni sulle cosce e senza guanti, come chi ha già dato gli ordini.
+- **Dove**: in piedi, in tutte le locazioni di Leatherhead, comprese le case, e in Old Mill Road; seduto, nel cab della polizia (105).
 
 ## Daphne Strachan (5)
 
@@ -275,7 +276,8 @@ diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con
 - **Svenuto**: sulla schiena, davanti al cancello, le punte delle scarpe in fuori. L’elmetto è rotolato via con
   un’ammaccatura: era vuoto in cima, ed è quello che gli ha salvato la testa. Il fischietto è uscito dalla tasca, tardi.
 - **Dopo le tre**: la testa fasciata, una mano sul bernoccolo e nell’altra l’elmetto ammaccato.
-- **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), Main Street (50), posto di polizia (104).
+- **A cassetta**: il mercoledì guida il cab della polizia: Lestrade gli dice dove andare, e in fretta. Ha le redini in mano; la coperta sulle ginocchia è nostra.
+- **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), Main Street (50), posto di polizia (104); sul cab in Main Street e in Old Mill Road (103).
 - **Invenzioni**: tutto l’aspetto, l’elmetto largo e la fasciatura.
 
 ## L’agente 12 (12)
@@ -351,8 +353,8 @@ ordinario, perché un agente non deve farsi notare. Il disegno è nostro e non c
   busto girato verso di noi e le gambe di lato: era sbagliata.
 - **In cab**: le braccia lungo i fianchi, il cappello basso, gli occhi sulla strada. Una prima versione, con le braccia
   conserte, è stata scartata.
-- **Dove**: Main Street (50), stazione e binari di Leatherhead (53–55), treno di campagna, King’s Cross (18–23), cab. Old Mill Road
-  (103) non è ancora disegnata.
+- **Dove**: Main Street (50), stazione e binari di Leatherhead (53–55), treno di campagna, King’s Cross (18–23), cab, Old Mill Road
+  (103), sulla strada accanto a Basil o visto dal finestrino del cab della polizia.
 - **Invenzioni**: tutto l’aspetto.
 
 ## I due corpi

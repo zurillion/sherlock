@@ -40,7 +40,7 @@ export const inShade = (x, y) => { let b = -1; for (const q of shadows()) if (!o
 
 // ------------------------------------------------------------------ far away
 /** The Downs to the south, lower hills on the other sides, and the hedges of the farms. */
-function hills(s, night, r) {
+export function hills(s, night, r) {
   const { cx, f, hy, yaw } = s.camera, [x0, , x1] = s.pane ?? [0, 0, s.width, 0], veil = (c, t) => mix(c, night ? '#7f8fc6' : '#e9e4c4', t), south = b => Math.max(0, -Math.cos(b)), at = x => { const d = Math.atan((x - cx) / f); return [yaw / 57.2958 + d, Math.cos(d)]; }, ridge = (h, far, c, line) => { const l = []; for (let x = Math.floor(x0 / 16) * 16 - 16; x <= x1 + 16; x += 16) { const [b, k] = at(x); l.push([x, hy - f * h(b) / far / k]); } s.poly2([...l, [x1 + 16, hy + 8], [x0 - 16, hy + 8]], { fill: c }); if (line) s.line2(l, { stroke: line, sw: .9 }); return l; };
   ridge(b => 46 + 150 * south(b) ** .7 + 18 * Math.sin(b * 5 + 1) + 9 * Math.sin(b * 13), 3000, veil('#7f94a0', .4), veil('#4a5a66', .45)); ridge(b => 14 + 48 * south(b + .5) + 7 * Math.sin(b * 9 + 2) + 3 * Math.sin(b * 23), 1100, veil('#8a9a72', .3), veil('#4c5a40', .3));
   // Fields on the nearer hills: stubble, pasture, and the lines of hedge between them.

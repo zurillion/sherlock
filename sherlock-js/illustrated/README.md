@@ -41,14 +41,15 @@ Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana u
 [Leatherhead](locations/leatherhead-area.md), [Portman Street](locations/portman-street.md),
 [Camden Street](locations/camden-street.md), [Sidmouth Street](locations/sidmouth-street.md),
 [Parliament Street](locations/parliament-street.md), [Slater Street](locations/slater-street.md),
-[Aldersgate](locations/aldersgate.md), [Paddington](locations/paddington.md) e [Victoria](locations/victoria.md), in una pagina sola.
+[Aldersgate](locations/aldersgate.md), [Paddington](locations/paddington.md), [Victoria](locations/victoria.md) e [Old Mill Road](locations/old-mill-road.md), in una pagina sola.
+Mancano Baker Street e King’s Cross, disegnate prima dei modellini.
 
 - **«Segui Holmes»** tiene la vista dove è lui, e quando cambia area cambia anche il modellino. Se è in un posto che
   non ha ancora un modellino, resta quello di prima e una riga dice dove si trova.
 - **Il menu «Area»** ne sceglie uno a mano. Se Holmes non è lì, «Segui Holmes» si spegne: altrimenti il suo prossimo
   passo porterebbe via il modellino. Riaccendendolo si torna da lui. Lo stesso succede scegliendo, nell’elenco dei
   personaggi, qualcuno che è in un’altra area.
-- **Indirizzi**: `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=victoria`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
+- **Indirizzi**: `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=victoria`, `?area=oldmill`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
   indirizzi `leatherhead-3d.html` e `portman-3d.html` portano qui.
 - **Aggiungerne uno**: la pianta in un file suo, elencata in `area/plans.mjs` (per Londra basta dare case, strade e punti di
   vista a `area/city.mjs`, e i volumi a `area/town-solids.mjs`); volumi, parole, inquadrature e pulsanti
@@ -102,11 +103,13 @@ Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana u
   che arriva sta davanti, il secondo dietro; se uno riparte l’altro resta dov’è.
   Appena Holmes sale si vede l’interno, in qualunque strada: fermo, o in viaggio
   nella stanza 1. Vedi [L’hansom cab](locations/hansom-cab.md).
+- **Cab della polizia**: il mercoledì aspetta in Main Street e porta a Old Mill Road. Dentro ci sono quattro posti, faccia a faccia; dal finestrino
+  si vedono il paese, la campagna o il mulino. Vedi [Old Mill Road](locations/old-mill-road.md).
 
 Gli oggetti senza un livello e ciò che Holmes ha in mano
 compaiono solo nel testo. Lo stesso vale per chi è dentro un cab che Holmes vede da
-fuori, per chi è sul treno mentre lui è sul binario, e per il cab della polizia, non ancora
-disegnato.
+fuori, per chi è sul treno mentre lui è sul binario, e per il cab della polizia fermo in
+King’s Cross Road, che da fuori non è disegnato.
 
 I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo un
 ricaricamento è in comune fra motore JavaScript e versione illustrata della

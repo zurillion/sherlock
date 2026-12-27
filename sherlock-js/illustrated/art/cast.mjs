@@ -64,7 +64,7 @@ export function riders(s, spots) {
   const spot = spotOf(spots); for (const who of [...MIDDLE, ...HOLMES, WATSON]) if (spot(who)) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, spot(who), who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
 }
 
-/** On the benches of a train, the farthest first: [x, y, turned to the left]. */
+/** On the benches of a train, or of the cab of the police, the farthest first: [x, y, turned to the left]. */
 export function passengers(s, spots) {
   const spot = spotOf(spots); for (const who of people(spots).sort((a, b) => spot(b)[1] - spot(a)[1])) papers(who, paper => {
     const [x, y, flip = false] = spot(who); place(s, `t${who}${paper ? 'p' : ''}`, [x, y, 0], flip, { 'data-who': who, 'data-at': 'train', 'data-pose': 'alone', ...sheet(paper) }, f => PASSENGER[WHO[who]](f, paper));

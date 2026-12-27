@@ -54,11 +54,10 @@ test('A disguise changes the figure, and the newspaper leaves Watson with the ru
   assert.deepEqual(play('SOUTH', 'CLIMB INTO YOUR ARMCHAIR').cast[0], holmes(23, 'alone', 100)); assert.equal(stage().key, 'baker-street-room');
 });
 
-test('In the dark only Holmes is seen, with whoever sits on him; inside the police cab nobody is', () => {
+test('In the dark only Holmes is seen, with whoever sits on him', () => {
   const { session, play } = game(), entities = session.game.world.entities, view = (state, change = {}) => stageOf({ ...session.request('state'), ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes);
   play('CLIMB INTO YOUR ARMCHAIR'); const alone = view({ dark: true }); assert.deepEqual(alone.cast, [holmes(23)]); assert.equal(alone.present(23), true); assert.equal(alone.present(24), false);
   assert.deepEqual(view({ dark: true }, { 3: { parent: 23 } }).cast, [holmes(23, 'under'), watson(23, 'lap')]);
-  assert.deepEqual(view({}, { 0: { parent: 109 }, 3: { parent: 109 } }).cast, []);
   assert.deepEqual(view({}, { 3: { parent: null, rooms: [40] } }).cast, [holmes(23)]);
 });
 
@@ -79,6 +78,17 @@ test('One cab waits in the street, or two; getting into one shows its inside, th
   const parked = play('HAIL CAB', 'GET INTO CAB'); assert.equal(parked.key, 'hansom-cab'); assert.equal(parked.name, 'baker street'); assert.equal(parked.cab, 30); assert.equal(parked.moving, false); assert.deepEqual(parked.cast, [holmes('cab')]); assert.deepEqual(parked.cabs, []);
   const away = play('SAY TO CABBIE "GO TO BUCKINGHAM PALACE ROAD"'); assert.equal(away.key, 'hansom-cab'); assert.equal(away.moving, true); assert.equal(away.cab, 30);
   while (stage().moving) play('WAIT'); assert.equal(stage().key, 'hansom-cab'); assert.equal(stage().name, 'buckingham palace road'); assert.equal(play('GET OUT').key, 'buckingham-palace-road'); assert.deepEqual(stage().cabs, [30]);
+});
+
+test('The cab of the police waits before the station, takes four people face to face, and stops where Basil is', () => {
+  const { session } = game(), entities = session.game.world.entities, view = (room, change) => stageOf({ ...session.request('state'), room }, entities.map(e => ({ ...e, ...change[e.id] })), scenes), seat = who => ({ who, at: 'train', pose: 'alone' }), ride = room => view(room, Object.fromEntries([0, 2, 3, 4, 11].map(id => [id, { parent: 109, rooms: [room] }]).concat([[109, { parent: null, rooms: [room] }], [6, { parent: null, rooms: [103] }], [104, { parent: null, rooms: [103] }]])));
+  const waits = room => view(room, { 0: { parent: null, rooms: [room] }, 109: { parent: null, rooms: [room] } }); assert.deepEqual(waits(50).cabs, [109]); assert.equal(waits(50).key, 'leatherhead-main-street'); assert.deepEqual(waits(103).cabs, [109]); assert.equal(waits(103).key, 'old-mill-road'); assert.deepEqual(waits(18).cabs, [], 'in London it is not drawn'); assert.deepEqual(parkCabs([109]), { front: 109 });
+  for (const [room, way, moving] of [[50, 'still', false], [105, 'moving', true], [103, 'mill', false], [18, 'still', false]]) {
+    const stage = ride(room); assert.equal(stage.key, 'police-cab'); assert.equal(stage.ride, way); assert.equal(stage.moving, moving); assert.equal(stage.cab, 109); assert.deepEqual(stage.cabs, []);
+    assert.deepEqual(stage.cast, [seat(0), { ...seat(3), paper: true }, seat(2), seat(4)], 'the constable is on the box, and who is outside is seen from the window');
+  }
+  assert.equal(ride(103).present(6, 103), true); assert.equal(ride(103).present(104, 103), true);
+  assert.deepEqual(view(103, { 0: { parent: 109, rooms: [103] }, 6: { parent: null, rooms: [50] } }).present(6, 103), false, 'when they have gone the window shows only the mill');
 });
 
 test('Two cabs can travel at once: Holmes sees only who shares his, under any identity', () => {

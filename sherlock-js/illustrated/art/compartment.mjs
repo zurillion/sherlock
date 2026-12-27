@@ -16,8 +16,8 @@ const KINDS = {
 };
 /** The holes in the far wall: [left, bottom, width, height, radius of the corners]. */
 const DOOR = [-.235, 1.02, .47, .66], SIDE = m => [m < 0 ? -.8 : .36, 1.02, .44, .66], TOPS = m => [m < 0 ? -.8 : .36, 1.75, .44, .2];
-const round = ([a, b, w, h], r = .035) => [...arc(a + w - r, b + r, r, r, -90, 0, 4), ...arc(a + w - r, b + h - r, r, r, 0, 90, 4), ...arc(a + r, b + h - r, r, r, 90, 180, 4), ...arc(a + r, b + r, r, r, 180, 270, 4)];
-const grow = ([a, b, w, h], k) => [a - k, b - k, w + 2 * k, h + 2 * k];
+export const round = ([a, b, w, h], r = .035) => [...arc(a + w - r, b + r, r, r, -90, 0, 4), ...arc(a + w - r, b + h - r, r, r, 0, 90, 4), ...arc(a + r, b + h - r, r, r, 90, 180, 4), ...arc(a + r, b + r, r, r, 180, 270, 4)];
+export const grow = ([a, b, w, h], k) => [a - k, b - k, w + 2 * k, h + 2 * k];
 
 export const compartment = kind => light => {
   const s = new Scene({ camera: { at: [-.12, 0, EYE], f: 900, hy: 345, cx: 780 }, seed: kind === 'met' ? 31 : 32 }), night = light === 'night', K = KINDS[kind], met = kind === 'met', lit = met || night;
@@ -110,7 +110,7 @@ function routes(p, y, w, m) {
 }
 
 /** A bench: a deep buttoned back that leans, and a cushion on a boarded box. */
-function bench(s, m, K) {
+export function bench(s, m, K, NEAR = 1, W = 3.55) {
   const X = x => m * x, back = (z, y0, y1) => { const x = z => L - .17 + (z - SEAT) * .16; return [[X(x(z)), y0, z], [X(x(z)), y1, z]]; };
   // The back, on a leaning plane, so that its buttons follow it.
   const y0 = NEAR, h = .74, foot = [X(L - .17), 0, SEAT], n = Math.hypot(.16, 1), v = [X(.16) / n, 0, 1 / n], p = s.plane(foot, [0, 1, 0], v);
