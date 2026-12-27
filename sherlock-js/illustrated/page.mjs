@@ -20,7 +20,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sui finestrini o sulla porta per scendere, e sulle persone per scriverne il nome nel comando; in basso al centro una freccia porta all’uscita che resta alle spalle.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone per scriverne il nome nel comando; in basso al centro una freccia porta all’uscita che resta alle spalle.';
   return picture;
 }
 

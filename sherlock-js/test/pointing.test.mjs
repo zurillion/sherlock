@@ -102,7 +102,7 @@ test('A click on a train gets into it, at every platform, as long as it takes pa
 });
 
 test('From inside a cab or a train a click gets out, as long as it stands still', () => {
-  assert.deepEqual(Object.entries(aboard).map(([room, ways]) => [+room, ways.map(w => w.kind).join(' ')]), [[1, 'window window'], [2, 'door window window'], [3, 'door window window'], [105, 'door window']]);
+  assert.deepEqual(Object.entries(aboard).map(([room, ways]) => [+room, ways.map(w => w.kind).join(' ')]), [[1, 'window window'], [2, 'door'], [3, 'door'], [105, 'door window']]);
   for (const ways of Object.values(aboard)) for (const { out, shapes } of ways) { assert.equal(out, true); assert.equal(shapes.length, 1); assert(shapes[0].length > 2); for (const [x, y] of shapes[0]) assert(x >= 0 && x <= 1600 && y >= 0 && y <= 720); }
   const ride = () => { const g = game(), look = () => { const stage = stageOf(g.state(), g.world.entities, scenes), { room } = scenes.find(s => s.key === stage.key); return { room, moving: stage.moving, commands: room === g.state().room ? waysNow(aboard[room] ?? [], g.state(), g.world.entities).map(w => w.command) : offNow(aboard[room], stage.moving).map(w => w.command) }; }, holmes = () => g.world.entities[g.world.player].parent; return { ...g, look, holmes }; };
   const still = (g, room) => { const l = g.look(); assert.equal(l.room, room); assert.equal(l.moving, false); assert.deepEqual([...new Set(l.commands)], ['CLIMB OUT']); assert.equal(l.commands.length, aboard[room].length); }, going = g => { const l = g.look(); assert.equal(l.moving, true); assert.deepEqual(l.commands, []); assert.match(g.play('CLIMB OUT'), /YOU CANNOT CLIMB OUT/); };

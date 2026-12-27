@@ -4,7 +4,7 @@
 // eye, or that something hides, or that one could take for another, is left out. If just one is out of the
 // picture altogether, behind the eye or beside it, there is no mistaking it either: it gets an arrow.
 import { windows } from '../art/cab.mjs';
-import { waysOff } from '../art/compartment.mjs';
+import { wayOff } from '../art/compartment.mjs';
 import { Scene } from '../art/kit.mjs';
 import { wallsOf } from '../art/interior.mjs';
 import { waysOff as offThePolice } from '../art/police-cab.mjs';
@@ -133,7 +133,7 @@ function unseen(room, exits) {
   return out.length === 1 ? out : [];
 }
 /** Inside the cabs and the trains the game has no exits, only CLIMB OUT: where one points to get out, one outline for each. */
-const ABOARD = { 1: windows, 2: waysOff('met'), 3: waysOff('gnr'), 105: offThePolice };
+const ABOARD = { 1: windows, 2: wayOff('met'), 3: wayOff('gnr'), 105: offThePolice };
 /** The ways out of a place that its picture shows, and after them the one that is out of it. `exits` are those of the game; without `depth` nothing is known of what hides them.
  * `beyond` are the shapes across the rails, which a train hides. */
 export function waysOut(room, exits, depth) {

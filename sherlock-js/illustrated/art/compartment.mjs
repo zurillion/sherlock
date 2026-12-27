@@ -22,8 +22,8 @@ export const grow = ([a, b, w, h], k) => [a - k, b - k, w + 2 * k, h + 2 * k];
 const CAMERA = { at: [-.12, 0, EYE], f: 900, hy: 345, cx: 780 };
 /** The outline of the far door: the Metropolitan has it round at the top. */
 const HALF = .3, leaf = met => met ? [[-HALF, .03], [HALF, .03], ...arc(0, 1.72, HALF, .3, 0, 180, 18)] : [[-HALF, .03], [HALF, .03], [HALF, 1.98], [-HALF, 1.98]];
-/** The far door and the windows beside it, for who points at them to get out. */
-export const waysOff = kind => [['door', leaf(kind === 'met')], ...[-1, 1].map(m => ['window', round(SIDE(m))])].map(([name, l]) => ({ kind: name, camera: CAMERA, world: [l.map(([x, z]) => [x, W, z])] }));
+/** The far door, for who points at it to get out. */
+export const wayOff = kind => [{ kind: 'door', camera: CAMERA, world: [leaf(kind === 'met').map(([x, z]) => [x, W, z])] }];
 
 export const compartment = kind => light => {
   const s = new Scene({ camera: CAMERA, seed: kind === 'met' ? 31 : 32 }), night = light === 'night', K = KINDS[kind], met = kind === 'met', lit = met || night;

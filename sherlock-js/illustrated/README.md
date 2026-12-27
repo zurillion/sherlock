@@ -138,8 +138,8 @@ di un cab o di un treno resta fermo lì sopra.
 - **Treno**: un clic su quello fermo al nostro binario dà `CLIMB INTO TRAIN`, finché il gioco accetta passeggeri: mentre
   riparte, e l’immagine lo mostra ancora per poco, non risponde più. Il vapore e la luce dei fanali non sono il treno. Quello
   sul binario di fronte non si clicca: da qui il gioco non fa salire.
-- **Scendere**: da dentro, un clic su un finestrino o sulla porta dà `CLIMB OUT`: i due finestrini dell’hansom; la porta e i
-  finestrini accanto nei treni e nel cab della polizia. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
+- **Scendere**: da dentro, un clic dà `CLIMB OUT`: nei treni sulla porta, nell’hansom su uno dei due finestrini, nel cab della
+  polizia sulla porta o sul finestrino accanto. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
   non si illumina niente. I contorni vengono dalle stesse misure con cui sono disegnati gli interni (`out` in `exits.json`).
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
