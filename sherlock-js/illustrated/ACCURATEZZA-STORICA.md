@@ -140,6 +140,7 @@ Vedi [portman-street.md](locations/portman-street.md).
 | Cucina con carta a finte piastrelle | [Un manuale del tempo](https://www.gutenberg.org/cache/epub/51590/pg51590-images.html) | Documentato il gusto |
 | Cassone della cenere, latrina, tinozze, filo del bucato | [Regole sulle fosse](https://gutenberg.org/files/54454/old/54454-h/54454-h.htm), [ricordi dei primi del Novecento](https://www.1900s.org.uk/1900s-back-garden.htm) | Documentato, le tinozze un po’ più tardi |
 | Casa di un piano solo fra le schiere | Il gioco fa passare dalla finestra della camera | Inventato |
+| Due porte di assi, sempre sbarrate, ai lati della casa | Nel gioco dal cortile di dietro si esce solo in cucina; per una porta così nessuna fonte | Inventato |
 | Camera con stuoia e letto basso | Nessuna fonte sulla camera di uno scapolo | Ricostruito |
 
 Vedi [camden-street.md](locations/camden-street.md).
@@ -457,6 +458,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 ## 8. Che cosa non abbiamo trovato
 
 - Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
+- Una porta di assi in un muro che chiude il passaggio di fianco a una casa di Londra: le due di Camden Street sono nostre.
 - Fotografie dell’atrio di Aldersgate in quegli anni, e il posto esatto delle sue scale.
 - Quanti binari aveva Bishop’s Road negli anni Ottanta, e com’era dentro.
 - Un’immagine della stazione della District a Victoria, com’era dal 1868 in poi.
@@ -478,6 +480,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Camden Street: i due passaggi ai lati della casa di Basil sono chiusi da un muro con una porta di assi, perché nel gioco dal cortile davanti non si va in quello di dietro. Il cortile davanti si guarda un poco più verso destra |
 | 27 dicembre 2026 | Portman Street: anche qui le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Baker Street: la finestra sopra il portone è del pianerottolo e non più di Holmes; le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Pianta e modellino di Baker Street, ricavati dalle immagini: la pianta è nostra |

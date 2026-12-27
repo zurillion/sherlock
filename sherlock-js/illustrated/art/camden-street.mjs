@@ -2,10 +2,10 @@
 // of Nos 107-117, the chapel at the corner of Pratt Street is that of the Inwoods; the low house with a
 // garden between two of the terraces is ours, because the game gives it one floor and two yards.
 // Everything stands where area/camden.mjs puts it; the frame has x along the street, y towards the house.
-import { BLOCKS, CHURCH, GROUNDS, HOUSES, LAMPS, PLOT, RAILS, STREET, TREES, TURN, WALLS, YARD, view } from '../area/camden.mjs';
+import { BLOCKS, CHURCH, GROUNDS, HOUSES, LAMPS, PLOT, RAILS, SCREENS, STREET, TREES, TURN, WALLS, YARD, view } from '../area/camden.mjs';
 import { OUTSIDE } from './interior.mjs';
 import './masonry.mjs';
-import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, dice, doorway, paint, pale, pane, ring, slates, sunIn, terrace, tiers, Town, townScene } from './town.mjs';
+import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, dice, doorway, leaf, paint, pale, pane, ring, slates, sunIn, terrace, tiers, Town, townScene } from './town.mjs';
 import { gateway } from './facades.mjs';
 
 const SUN = sunIn(TURN), H = HOUSES.camden, HOME = '#e6dcc0', PLINTH = '#c9bb98';
@@ -15,11 +15,22 @@ function opening(p, c, b, w, h, v, id, gate) {
   const a = c - w / 2, q = p.shift(0, b), all = (P, o = {}) => pane(P, c, 0, w, h, v, { trim: CREAM, curtain: '#c86a4a', ...o }); pane(q, c, 0, w, h, v, { trim: CREAM, curtain: null, bars: false });
   gateway(H, q, a, w, h, v, { id, gate, shut: () => all(q), ajar: beyond => { beyond(); const half = h / 2, f = .055; for (const t of [0, .05]) q.shift(0, 0, .01 + t).rect(a, half + t * .6, w, half - t * .6, { fill: v.night ? v.c('#2c3a6c') : v.c('#8d9b96'), op: .5 }).polys([box2(a, half + t * .6, w, f), box2(a, h - f, w, f), box2(a, half, f, half), box2(a + w - f, half, f, half), box2(c - .018, half, .036, half), box2(a, half * 1.5 - .016, w, .032)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); q.polys([box2(a - .02, 0, .05, h), box2(a + w - .03, 0, .05, h)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); } });
 }
+/** The walls that shut the passages beside the house: planks as in the yard, a lock, and on the inside two bolts. They are blocks
+ *  of the house itself, so that each hides of the other what it should. */
+function screens(m) {
+  const g = PLOT.z - H.z; SCREENS.forEach(({ rect: [a, b, c, d], h, door: [x, w, top] }, i) => {
+    m.box([a, b, g], [c, d, g + h], bricks('#a0664a'), null, null, ['S', 'E', 'N', 'W'].map(k => `side ${i} ${k}`)).box([a, b - .05, g + h], [c, d + .05, g + h + .09], paint('#c9bd9f'), paint('#c9bd9f'), paint('#7d755f'));
+    for (const inside of [false, true]) m.detail(`side ${i} ${inside ? 'N' : 'S'}`, [inside ? -c : a, g, inside ? -a : c, g + h], (P, v) => {
+      const p = P.shift(0, g), o = (inside ? -x : x) - w / 2, n = 9, k = (w + .2) / n; p.polys(Array.from({ length: n }, (_, i) => box2(o - .1 + k * i, top, k, .2)), { fill: v.c('#b86a44'), stroke: v.ink, sw: .7 }).rect(o - .06, 0, w + .12, top, { fill: v.c('#3c5247'), stroke: v.ink, sw: 1 }); leaf(p.shift(0, 0, .01), o, .03, w, top - .05, v, { wood: '#4d6b5a', plain: true }); if (v.k < 14) return;
+      const q = p.shift(0, 0, .03), iron = { fill: v.c(IRON), stroke: v.ink, sw: .6 }; if (inside) for (const z of [.36, top - .4]) q.rect(o + w - .32, z, .3, .045, iron).rect(o + w - .22, z - .03, .05, .105, iron); else q.rect(o + w - .2, .86, .14, .2, iron).poly(ring(o + w - .13, .95, .018, .028, 8), { fill: v.c('#c9a24a') });
+    });
+  });
+}
 /** The house: one floor over a plinth, stucco lined out as stone, slates, and the kitchen lower behind. */
 export function home(T, { gates = [] } = {}) {
   const skin = tiers([[0, paint(PLINTH)], [Infinity, ashlar(HOME, { course: .4, wide: .95 })]]), side = tiers([[0, paint(dark(PLINTH, .06))], [Infinity, bricks('#a98a66')]]), roof = H.roofs[0];
-  T.house({ name: 'home', rect: roof.rect, z: H.z, base: PLOT.z - H.z, low: roof.low, roof: { hip: roof.hip, top: roof.top, over: .35 }, wall: side, sides: { S: skin }, tiles: slates('#5f616c'), edge: '#efe4c8', stacks: H.chimneys.slice(0, 3), brick: '#8f5c42', reach: { S: 1.25, E: .3, W: .3 }, gates, H,
-    more: m => { const c = paint('#cfc4a6'), t = paint('#ded4b8'); m.box([.25, -.6, PLOT.z - H.z], [2.15, .02, -.02], c, t).box([.3, -.95, PLOT.z - H.z], [2.1, -.58, -.2], c, t).box([.35, -1.25, PLOT.z - H.z], [2.05, -.93, -.36], c, t); m.box([.12, -.5, 2.66], [2.28, .02, 2.8], paint(CREAM), paint('#8d8f96'), paint(dark(CREAM, .4))); },
+  T.house({ name: 'home', rect: roof.rect, z: H.z, base: PLOT.z - H.z, low: roof.low, roof: { hip: roof.hip, top: roof.top, over: .35 }, wall: side, sides: { S: skin }, tiles: slates('#5f616c'), edge: '#efe4c8', stacks: H.chimneys.slice(0, 3), brick: '#8f5c42', reach: { S: 1.25, E: 1.2, W: 1.2 }, gates, H,
+    more: m => { const c = paint('#cfc4a6'), t = paint('#ded4b8'); m.box([.25, -.6, PLOT.z - H.z], [2.15, .02, -.02], c, t).box([.3, -.95, PLOT.z - H.z], [2.1, -.58, -.2], c, t).box([.35, -1.25, PLOT.z - H.z], [2.05, -.93, -.36], c, t); m.box([.12, -.5, 2.66], [2.28, .02, 2.8], paint(CREAM), paint('#8d8f96'), paint(dark(CREAM, .4))); screens(m); },
     fronts: {
       S: (p, v) => { doorway(H, p, 1.2, 0, 1, 2.2, v, { gate: 91, id: 33, style: 'flat', wood: '#26334f', trim: CREAM, lit: true }); if (v.k > 9) { const q = p.shift(0, 0, .06); for (const x of [.34, 1.86]) q.rect(x, 0, .2, 2.66, { fill: v.c('#efe6cb'), stroke: v.ink, sw: .8 }); }
         pane(p, -2.4, .55, 1.5, 2.1, v, { trim: CREAM, curtain: '#e9e0c6', lit: true, hood: CREAM }); opening(p, 4.8, .55, 1.5, 2.1, v, 35, 79); p.shift(0, 0, .1).rect(3.77, 2.79, 2.06, .13, { fill: v.c(CREAM), stroke: v.ink, sw: .8 }); },
@@ -69,7 +80,7 @@ function heap(T) {
   function top81() { return PLOT.z + .66 * Math.max(0, 1 - (.34 * .34 / .64) / .88) + .02; }
 }
 /** Bushes and flowers along the railings and under the windows. */
-function garden(T) { const beds = [[-5.4, -.55, 1.2], [-3.6, -.5, .8], [3.2, -.5, .7], [6.5, -.55, .9], [7.9, -.9, 1.1], [-5.6, -2.8, .7], [7.7, -2.7, .6]]; for (const [x, y, w] of beds) shrub(T, x, y, w * .5, PLOT.z); }
+function garden(T) { const beds = [[-4.35, -.6, .9], [-3.6, -.5, .8], [3.2, -.5, .7], [6.5, -.55, .9], [-5.6, -2.8, .7], [7.7, -2.7, .6]]; for (const [x, y, w] of beds) shrub(T, x, y, w * .5, PLOT.z); }
 function shrub(T, x, y, r, z, flowers = true) { T.add(ring(x, y, r, r * .7, 10), [z, z + r * 1.9], s => { const c = T.tint([x, y, z]), d = dice(Math.round(x * 31 + y * 17)), l = (n, k, w) => Array.from({ length: n }, () => { const a = d.range(0, 6.28), q = Math.sqrt(d()) * k, [u, v] = s.project([x, y, z + r * .85]), m = s.scale([x, y, z]); return ring(u + Math.cos(a) * q * r * m, v + Math.sin(a) * q * r * .85 * m, w * m, w * .7 * m, 6); }); const P = (list, st) => s.path(list.filter(o => s.shows(o)).map(o => 'M' + o.map(p => p.map(t => +t.toFixed(1)).join(' ')).join('L') + 'Z').join(''), st); s.poly(ring(x - .1, y, r * 1.1, r * .7, 18).map(p => [...p, z + .003]), { fill: '#241a2c', op: .3 }); if (T.deep([x, y, z]) < .6) return; P([ring(...s.project([x, y, z + r * .8]), r * s.scale([x, y, z]), r * .88 * s.scale([x, y, z]), 18)], { fill: c('#4a5c34'), stroke: INK, sw: 1 }); P(l(46, 1, .07), { fill: c('#6d8246'), stroke: INK, sw: .5 }); P(l(26, .8, .06), { fill: c('#8f9f5c') }); if (flowers) P(l(9, .85, .045), { fill: c(d() < .5 ? '#c8402e' : '#e9c56a'), stroke: INK, sw: .5 }); }, 'shrub'); }
 
 /** Everything that stands here. `bare`: as it is seen from inside the house, without it, its yard gates or anybody. */
@@ -92,4 +103,4 @@ export const STAND = {
   39: { holmes: [3.6, 15], watson: [2.5, 16.6, true], lestrade: [.4, 17, true], tricia: [4, 16.4], basil: [.9, 13.4] },
 };
 const scene = (id, title, light) => townScene(id, title, view(id), { sun: SUN, gates: { 32: [91], 102: [79], 39: [74] }[id] }, T => { all(T, { id }); if (id === 32) T.cabs({ front: { at: [-3, -7.3], heading: 0 }, back: { at: [-10.4, -7.3], heading: 0 } }); T.people(STAND[id], { z: id === 32 ? PAVE : PLOT.z }); }, light);
-export const camdenStreet = scene(32, 'Camden Street', { warm: [520, 380] }), frontYard = scene(102, 'Basil’s front yard', { warm: [560, 380], wet: .6 }), backYard = scene(39, 'Basil’s back yard', { warm: [760, 420], wet: 0, mist: [] });
+export const camdenStreet = scene(32, 'Camden Street', { warm: [520, 380] }), frontYard = scene(102, 'Basil’s front yard', { warm: [420, 380], wet: .6, mist: [] }), backYard = scene(39, 'Basil’s back yard', { warm: [760, 420], wet: 0, mist: [] });

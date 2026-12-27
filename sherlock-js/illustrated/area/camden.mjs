@@ -49,18 +49,20 @@ export const CHURCH = { body: [-73, 4.5, -55, 36], high: 10.5, porch: [-64, 4.5,
 export const WALLS = [
   { a: [PLOT.x[0], STREET.fence], b: [PLOT.gate[0], STREET.fence], h: .42, rails: .8 }, { a: [PLOT.gate[1], STREET.fence], b: [PLOT.x[1], STREET.fence], h: .42, rails: .8 },
   { a: [PLOT.x[0], 8.3], b: [PLOT.x[0], PLOT.back - .12], h: 2.1 }, { a: [PLOT.x[1], 9], b: [PLOT.x[1], PLOT.back - .12], h: 2.1 }, { a: [PLOT.x[0] - .115, PLOT.back], b: [PLOT.x[1] + .115, PLOT.back], h: 2.1 }];
+/** The passages beside the house are shut at the front by a brick wall with a door of planks, always bolted: the game lets nobody through. `rect` is the wall, `door` its middle, width and height. */
+export const SCREENS = [[7.2, PLOT.x[1]], [PLOT.x[0], -4.8]].map(([a, b]) => ({ rect: [a, .1, b, .33], h: 2.1, door: [(a + b) / 2, .86, 1.84] }));
 export const RAILS = [{ a: [-39.6, STREET.fence], b: [PLOT.x[0], STREET.fence], h: 1.15 }, { a: [PLOT.x[1], STREET.fence], b: [W1, STREET.fence], h: 1.15 }, { a: [W0, STREET.wall], b: [W1, STREET.wall], h: 1.15 }, { a: [-76, 0], b: [-52, 0], h: 1.3 }];
 export const LAMPS = [[-8.4, -5.6], [-30, -5.6], [-52, -5.6], [15, -5.6], [-20, -15.5], [-42, -15.5], [4, -15.5]], TREES = [[-78, 9, 9], [-50.5, 16, 8], [11, 22, 8], [-9.5, 25, 9], [3, 26, 7.5]];
 
 /** Where each picture is taken from: in the plan of the house, or in the frame of the street. */
 export const EYES = {
-  32: { at: [7.4, -9.6], yaw: -48, f: 640, hy: 440 }, 102: { at: [8, -2.7], to: [3.3, .1], f: 640, hy: 420 }, 39: { at: [7.5, 18.2], to: [.3, 11.6], f: 660, hy: 370 },
+  32: { at: [7.4, -9.6], yaw: -48, f: 640, hy: 440 }, 102: { at: [8, -2.75], yaw: -48, f: 570, hy: 410 }, 39: { at: [7.5, 18.2], to: [.3, 11.6], f: 660, hy: 370 },
   33: { in: 'camden', at: [.36, .36], to: [1.75, 3.2], hy: 385 }, 34: { in: 'camden', at: [1.2, 3.42], yaw: 0, hy: 385 }, 35: { in: 'camden', at: [6.86, 4.05], to: [3.4, 1], hy: 380 },
   36: { in: 'camden', at: [-2.28, 9.9], yaw: 90, hy: 390 }, 37: { in: 'camden', at: [-4.45, 5.25], to: [0, 1.35], hy: 380 }, 38: { in: 'camden', at: [6.88, 7.68], to: [3.3, 4.75], hy: 385 },
 };
 const off = ([x0, y0, x1, y1], [x, y]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
 function barred(p) {
-  const [x, y] = p; if (y < STREET.kerb + .3) return 'roadway'; if (Math.abs(y - STREET.fence) < .4) return 'railings'; if (y > STREET.fence && (x < PLOT.x[0] + .4 || x > PLOT.x[1] - .4)) return 'garden wall'; if (y > PLOT.back - .4) return 'garden wall';
+  const [x, y] = p; if (y < STREET.kerb + .3) return 'roadway'; if (Math.abs(y - STREET.fence) < .4) return 'railings'; if (y > STREET.fence && (x < PLOT.x[0] + .4 || x > PLOT.x[1] - .4)) return 'garden wall'; if (y > PLOT.back - .4) return 'garden wall'; if (y > -.3 && y < 8 && (x < -4.8 || x > 7.2)) return 'side passage';
   for (const r of [[-4.8, 0, 7.2, 8], [-2.6, 8, 2.4, 11.8], [.2, -1.1, 2.2, 0]]) if (off(r, p) < .45) return 'house'; for (const r of [YARD.privy, YARD.bin]) if (off(r, p) < .35) return 'outhouse'; if (Math.hypot(x - YARD.pile[0], y - YARD.pile[1]) < 1) return 'pile'; return null;
 }
 export const { T, back, place, places, view, eye, foot, ground, level, barred: closed } = city({ houses: HOUSES, turn: TURN, eyes: EYES, spots: SPOTS, grounds: GROUNDS, base: .1, barred });

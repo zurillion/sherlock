@@ -41,8 +41,10 @@ corridoio (34), camera (35), cucina (36), sala da pranzo (37) e biblioteca (38).
 
 - **32, la strada**: dalla carreggiata verso nord-ovest, con la casa a destra. La porta blu (91) aperta mostra l’ingresso. Il cab si ferma
   davanti al cancelletto, o più in fondo se ce n’è già uno.
-- **102, il cortile davanti**: dal vialetto verso la finestra della camera (79), che si apre a saliscendi e mostra la stanza.
+- **102, il cortile davanti**: dall’angolo di destra verso la finestra della camera (79), che si apre a saliscendi e mostra la stanza.
+  A destra della casa, il muro con la porta di assi che chiude il passaggio verso il retro.
 - **39, il cortile di dietro**: dal fondo verso la cucina. Il mucchio di rifiuti è accanto al cassone; il biglietto strappato spunta dalla cenere.
+  A sinistra, la stessa porta di assi vista da dentro, con i suoi due chiavistelli.
 - **33, l’ingresso**: piccolo, giallo oro, con la lanterna rossa. A destra il portone di quercia, davanti l’arco del corridoio.
 - **34, il corridoio**: le tre porte, i ventagli, un vaso di penne di pavone.
 - **35, la camera**: stuoia, letto basso con il telo giallo, armadio nero, il camino con le piastrelle azzurre. Fra le fiamme, il biglietto.
@@ -54,6 +56,10 @@ corridoio (34), camera (35), cucina (36), sala da pranzo (37) e biblioteca (38).
 
 - **La casa bassa**, di un piano solo, fra due schiere: a Camden Street non l’abbiamo trovata. La vuole la finestra della camera, da cui
   si entra e si esce a piedi.
+- **Le due porte di assi ai lati della casa.** Fra la casa e le schiere vicine ci sono due passaggi larghi un metro e venti, e nella prima
+  versione erano aperti: dal cortile davanti si arrivava a quello di dietro. Nel gioco non si può, perché dal cortile di dietro si esce
+  solo in cucina. Ora un muro di mattoni alto due metri e dieci, con una porta sempre sbarrata, chiude ognuno dei due. Il gioco non le
+  nomina, quindi non si cliccano e non si aprono. Una fonte dell’epoca per una porta così non l’abbiamo trovata.
 - La forma e le misure delle stanze, l’orto e il muro dietro, i colori delle porte, la buca delle lettere proprio lì.
 - La stuoia e il letto basso della camera: una descrizione d’epoca della camera di uno scapolo non l’abbiamo trovata.
 - I quadri appesi, copie inventate nel gusto delle stampe giapponesi.

@@ -2,7 +2,7 @@
 // with its yard before and its yard behind, the houses of the street and the chapel at the corner.
 import { SUN } from '../art/interior.mjs';
 import * as plan from './camden.mjs';
-import { CHURCH, EYES, HOUSES, PLOT, STREET, T, YARD, eye, places } from './camden.mjs';
+import { CHURCH, EYES, HOUSES, PLOT, SCREENS, STREET, T, YARD, eye, places } from './camden.mjs';
 import { house, pawns } from './solids.mjs';
 import { panes, round, town } from './town-solids.mjs';
 
@@ -12,6 +12,7 @@ function outside(out) {
   const on = town(out, plan);
   // The steps to the front door and to the back one.
   const s = on('land', 'gradini'); for (const [d, z] of [[-1.05, .3], [-.7, .45], [-.35, H.z]]) s.box([.35, d, 0], [2.05, -.1, z], '#cbbf9f'); for (const [d, z] of [[.75, .3], [.4, H.z]]) s.box([.6, 11.9, 0], [1.8, 11.8 + d, z], '#cbbf9f');
+  const g = on('fence', 'porte dei passaggi laterali'); for (const { rect: [a, b, c, d], h, door: [m, w, top] } of SCREENS) { const z = PLOT.z, l = m - w / 2, r = m + w / 2; g.box([a, b, -.2], [c, d, z + h], '#a0684c').box([a, b - .04, z + h], [c, d + .04, z + h + .08], '#d8ccaa', { edge: false }); for (const e of [b - .02, d + .02]) g.face([[l, e, z], [r, e, z], [r, e, z + top], [l, e, z + top]], '#4d6b5a').loop([l, e, z], [r, e, z], [r, e, z + top], [l, e, z + top]); }
   const y = on('fence', 'latrina'), [x0, y0, x1, y1, h] = YARD.privy; y.box([x0, y0, 0], [x1, y1, h], '#a0684c').face([[x1 + .02, y0 + .5, .14], [x1 + .02, y1 - .5, .14], [x1 + .02, y1 - .5, 2], [x1 + .02, y0 + .5, 2]], '#4d6b5a'); y.roof({ rect: [x0, y0, x1, y1], lean: 'E', low: h, top: h + .45 }, '#5a5c66', '#a0684c', { over: .12 });
   const d = on('fence', 'cassone della cenere'), q = YARD.bin; d.box([q[0], q[1], 0], [q[2], q[3], q[4]], '#94603f').box([q[0] - .05, q[1] - .05, q[4]], [q[2] + .05, q[3] + .05, q[4] + .06], '#5b4632');
   // The chapel.
@@ -37,7 +38,7 @@ export const CAMDEN = {
     36: 'La cucina sta in un corpo basso verso il cortile. La porta chiusa a sud-ovest è quella della dispensa, che il gioco non nomina.',
     37: 'La sala da pranzo prende tutta la parte sinistra della casa. La finestra è sulla strada.',
     38: 'La biblioteca guarda il cortile di dietro. Il cestino con il biglietto a pezzi è fra il camino e gli scaffali.',
-    39: 'Il cortile di dietro, chiuso da muri di mattoni, senza altra uscita che la cucina. Il mucchio dei rifiuti è accanto al cassone della cenere; in fondo, la latrina.',
-    102: 'Il cortile davanti è la striscia di giardino a destra del vialetto. Sulla strada non c’è cancello: si va e viene liberamente, e la finestra della camera è lì.',
+    39: 'Il cortile di dietro, chiuso da muri di mattoni, senza altra uscita che la cucina: le porte di assi ai due lati della casa sono sempre sbarrate. Il mucchio dei rifiuti è accanto al cassone della cenere; in fondo, la latrina.',
+    102: 'Il cortile davanti è la striscia di giardino a destra del vialetto. Sulla strada non c’è cancello: si va e viene liberamente, e la finestra della camera è lì. I due passaggi accanto alla casa sono chiusi da un muro con una porta di assi, sbarrata: il gioco non fa passare di lì.',
   },
 };

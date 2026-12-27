@@ -59,3 +59,15 @@ for (const [key, { plan, art, here, who: people = ['holmes', 'watson', 'lestrade
     assert.deepEqual(Object.keys(A.notes).map(Number).sort((a, b) => a - b), [0, ...here]); assert.deepEqual(A.groups.flatMap(([, ids]) => ids).sort((a, b) => a - b), here);
   });
 }
+
+test('camden: one cannot walk from the front yard to the back one, which in the game has no way out but the kitchen', () => {
+  assert.deepEqual(rooms.get(39).exits.filter(e => e.target).map(e => e.target), [36]);
+  const { BLOCKS, HOUSES, SCREENS, SPOTS, WALLS } = LONDON.camden.plan, step = .1, half = .15, area = [-12, -6, 14, 24];
+  const walls = WALLS.map(({ a, b }) => [Math.min(a[0], b[0]) - .115, Math.min(a[1], b[1]) - .115, Math.max(a[0], b[0]) + .115, Math.max(a[1], b[1]) + .115]), solid = [...HOUSES.camden.floors[0].rooms.flatMap(r => r.rects), ...BLOCKS.map(b => b.rect), ...walls];
+  // A person thirty centimetres wide tries every step of a grid.
+  const reaches = shut => {
+    const list = [...solid, ...shut.map(s => s.rect)], cell = p => p.map(v => Math.round(v / step)), goal = String(cell(SPOTS[39])), seen = new Set(), left = [cell(SPOTS[102])];
+    while (left.length) { const [i, j] = left.pop(); if (`${i},${j}` === goal) return true; for (const next of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { const p = next.map(v => v * step); if (seen.has(String(next)) || !within(area, p) || list.some(r => within(r, p, -half))) continue; seen.add(String(next)); left.push(next); } } return false;
+  };
+  assert.equal(reaches(SCREENS), false); for (const one of SCREENS) assert.equal(reaches([one]), true, 'both sides of the house have a passage');
+});
