@@ -20,7 +20,7 @@ export function commandOf(way, state, entities) {
 }
 /** Of the ways that a picture shows, those that one can take now, with their command. A train at the platforms hides what is across the rails. */
 export const waysNow = (ways, state, entities, train = false) => ways.flatMap(way => { const command = commandOf(way, state, entities), shapes = [...way.shapes ?? [], ...train ? [] : way.beyond ?? []]; return command && ('behind' in way || shapes.length) ? [{ command, shapes, ...('behind' in way ? { behind: way.behind } : {}) }] : []; });
-/** From inside a cab or a train that stands still, one gets out by its door, or by the windows of a cab. While it goes the game lets nobody out: nothing to click. */
+/** From inside a cab or a train that stands still, one gets out by its door, or by the windows of a hansom, that has none. While it goes the game lets nobody out: nothing to click. */
 export const offNow = (ways, moving) => moving ? [] : ways.filter(way => way.out).map(({ shapes }) => ({ command: 'CLIMB OUT', shapes }));
 
 /** The arrow for the way out that is behind us, at the bottom of the picture: it lies on the floor and points to where the way is,

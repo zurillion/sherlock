@@ -7,7 +7,7 @@ import { windows } from '../art/cab.mjs';
 import { wayOff } from '../art/compartment.mjs';
 import { Scene } from '../art/kit.mjs';
 import { wallsOf } from '../art/interior.mjs';
-import { waysOff as offThePolice } from '../art/police-cab.mjs';
+import { wayOff as offThePolice } from '../art/police-cab.mjs';
 import { BRIDGE, PLANKS, deck } from './bridge.mjs';
 import { HOUSES, eye, foot, place } from './plans.mjs';
 import { climbs } from './railway.mjs';

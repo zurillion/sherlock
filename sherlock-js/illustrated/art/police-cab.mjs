@@ -14,8 +14,8 @@ const L = 1, W = 2.35, NEAR = 1.02, EYE = 1.08, HIGH = 1.53, K = { cloth: '#2b27
 const DOOR = [-.34, .74, .5, .6], FRONT = [-.88, .74, .4, .6];
 
 const CAMERA = { at: [0, 0, EYE], f: 880, hy: 322, cx: 800 };
-/** The door, between its posts, and the window beside it, for who points at them to get out. */
-export const waysOff = [['door', [[-.375, 0], [.2, 0], [.2, HIGH - .07], [-.375, HIGH - .07]]], ['window', round(FRONT, .03)]].map(([kind, l]) => ({ kind, camera: CAMERA, world: [l.map(([x, z]) => [x, W, z])] }));
+/** The door, between its posts, for who points at it to get out. */
+export const wayOff = [{ kind: 'door', camera: CAMERA, world: [[[-.375, 0], [.2, 0], [.2, HIGH - .07], [-.375, HIGH - .07]].map(([x, z]) => [x, W, z])] }];
 
 export function policeCab(light) {
   const night = light === 'night', s = new Scene({ camera: CAMERA, seed: 105, cull: true }), p = s.plane([0, W, 0]); s.raw('<rect width="1600" height="720" fill="#141013"/>');

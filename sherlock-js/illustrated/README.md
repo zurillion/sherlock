@@ -138,8 +138,8 @@ di un cab o di un treno resta fermo lì sopra.
 - **Treno**: un clic su quello fermo al nostro binario dà `CLIMB INTO TRAIN`, finché il gioco accetta passeggeri: mentre
   riparte, e l’immagine lo mostra ancora per poco, non risponde più. Il vapore e la luce dei fanali non sono il treno. Quello
   sul binario di fronte non si clicca: da qui il gioco non fa salire.
-- **Scendere**: da dentro, un clic dà `CLIMB OUT`: nei treni sulla porta, nell’hansom su uno dei due finestrini, nel cab della
-  polizia sulla porta o sul finestrino accanto. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
+- **Scendere**: da dentro, un clic dà `CLIMB OUT`: nei treni e nel cab della polizia sulla porta, nell’hansom, che ai lati
+  non ne ha, su uno dei due finestrini. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
   non si illumina niente. I contorni vengono dalle stesse misure con cui sono disegnati gli interni (`out` in `exits.json`).
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
@@ -151,7 +151,8 @@ di un cab o di un treno resta fermo lì sopra.
   dentro il quadro. Quando è accesa vince su chi le sta sotto. Con due uscite fuori dal quadro non c’è: sarebbe ambigua.
 - **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
   buia non si clicca nessuna uscita, e da dentro un cab o un treno si può solo scendere. Un treno fermo nasconde il binario di fronte.
-- **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce. Dove c’è una porta
+- **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce
+  ([perché](../PORTE-E-NOTIFICHE.md#due-porte-che-non-si-possono-nominare)). Dove c’è una porta
   sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
   BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`.
 
