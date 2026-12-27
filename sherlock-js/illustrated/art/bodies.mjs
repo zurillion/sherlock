@@ -7,6 +7,8 @@ import { daphneAsleep, daphneNight, daphneOnSofa, daphneSobbing, daphneStanding 
 import { jonesPassenger, jonesRiding, jonesStanding, triciaHome, triciaPassenger, triciaRiding, triciaStreet } from './tricia.mjs';
 import { basilAsleep, basilHome, basilPassenger, basilRiding, basilStreet, majorRiding, majorShaken, majorStanding } from './suspects.mjs';
 import { elevenHurt, elevenStanding, twelveStanding } from './constables.mjs';
+import { germanPassenger, germanRiding, germanStanding } from './german.mjs';
+import { cookStanding, gardenerDigging, gardenerStanding, maidStanding } from './servants.mjs';
 import { edges } from './figure.mjs';
 import { lapChecks, lapPatch, oldHead, oldPassenger, oldRiding, oldSeated, oldStanding, plaid, sleeve as oldSleeve, trunk } from './old-man.mjs';
 
@@ -432,7 +434,8 @@ export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man
 export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding }, straker: { home: strakerStanding, street: strakerStanding },
   basil: { home: basilHome, street: basilStreet }, major: { home: majorStanding, street: majorStanding, shaken: majorShaken },
   daphne: { home: daphneStanding, sobbing: daphneSobbing, night: daphneNight }, eleven: { home: elevenStanding, hurt: elevenHurt }, twelve: { home: twelveStanding },
-  tricia: { home: triciaHome, indoors: triciaStreet, street: triciaStreet }, jones: { home: jonesStanding } };
+  tricia: { home: triciaHome, indoors: triciaStreet, street: triciaStreet }, jones: { home: jonesStanding },
+  gardener: { home: gardenerStanding, street: gardenerDigging }, cook: { home: cookStanding }, maid: { home: maidStanding }, german: { home: f => germanStanding(f) } };
 
 // ---------------------------------------------------------------- the drivers, and who is seen inside a cab
 /** Seen from the front, from the waist up: a box coat with capes, whip and reins. Origin 48 below the seat. */
@@ -471,7 +474,7 @@ export const RIDING = {
   lestrade(f) {
     f.put({ size: .945 }, () => { f.put({ y: -148 }, () => dustcoat(f, 40)); const arm = l => tube(f, l, DUST, { sleeve: true }); arm([[12.6, -9, 5], [20, -24, 6.8], [22.4, -40, 6.6], [19, -60, 6.4]]); arm([[-13.8, -8, 5.4], [-21, -23, 7.2], [-24, -40, 7], [-21, -60, 6.8]]); f.put({ y: .4 }, () => lestradeHead(f)); });
   },
-  basil: basilRiding, major: majorRiding, tricia: triciaRiding, jones: jonesRiding,
+  basil: basilRiding, major: majorRiding, tricia: triciaRiding, jones: jonesRiding, german: germanRiding,
 };
 
 // ---------------------------------------------------------------- in a train
@@ -533,7 +536,7 @@ export const PASSENGER = {
       f.put({ x: -3, y: 112.4 }, () => lestradeHead(f));
     });
   },
-  basil: basilPassenger, tricia: triciaPassenger, jones: jonesPassenger,
+  basil: basilPassenger, tricia: triciaPassenger, jones: jonesPassenger, german: germanPassenger,
 };
 
 /** In bed, the head to the right: first what the covers hide in part, then what lies over them. Origin at the neck. */

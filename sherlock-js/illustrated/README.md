@@ -67,13 +67,14 @@ Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana u
 - **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
   much else». L’immagine notturna resta, senza gli oggetti.
 
-- **Personaggi**: Holmes, con l’identità del momento, Watson, Lestrade, Straker, Daphne Strachan,
-  Tricia Fender, Basil Phipps e il maggiore Ffoulkes: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
+- **Personaggi**: tutti quelli del gioco. Holmes, con l’identità del momento, Watson, Lestrade, Straker, Daphne Strachan,
+  Tricia Fender, Basil Phipps, il maggiore Ffoulkes, i tre domestici dei Brown e l’agente tedesco: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
   uno in braccio all’altro se la dividono; Basil e Daphne anche nel loro letto, quando il gioco li trasforma in
   *sleeping basil phipps* e *sleeping daphne strachan*; Daphne anche sul divano, la sera in vestaglia, e in lacrime
   quando il testo lo dice (`hear` in `picture.mjs`). I due agenti di Leatherhead, 11 e 12, stanno nei cancelli che
   sorvegliano; l’11 si vede a terra dopo il colpo del maggiore, e poi con la testa fasciata. Tricia si vede dove Holmes la porta; quando confessa, il gioco mette al suo posto
-  Mrs Jones, e l’immagine cambia con lui. Al buio si vedono solo
+  Mrs Jones, e l’immagine cambia con lui. Il giardiniere in casa tiene il cappello in mano. I due corpi
+  sono oggetti: spariscono quando gli agenti li portano via. Al buio si vedono solo
   Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
 
 - **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
@@ -97,7 +98,7 @@ Ogni area sconnessa dalle altre ha il suo: il gioco non dice quanto è lontana u
   Appena Holmes sale si vede l’interno, in qualunque strada: fermo, o in viaggio
   nella stanza 1. Vedi [L’hansom cab](locations/hansom-cab.md).
 
-Gli altri personaggi, gli oggetti senza un livello e ciò che Holmes ha in mano
+Gli oggetti senza un livello e ciò che Holmes ha in mano
 compaiono solo nel testo. Lo stesso vale per chi è dentro un cab che Holmes vede da
 fuori, per chi è sul treno mentre lui è sul binario, e per il cab della polizia, non ancora
 disegnato.
@@ -126,7 +127,8 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
 `art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`, Basil e il maggiore in
-`art/suspects.mjs`, Daphne in `art/daphne.mjs`, Tricia Fender in `art/tricia.mjs`, i due agenti in `art/constables.mjs`;
+`art/suspects.mjs`, Daphne in `art/daphne.mjs`, Tricia Fender in `art/tricia.mjs`, i due agenti in `art/constables.mjs`,
+i domestici in `art/servants.mjs`, l’agente tedesco in `art/german.mjs`;
 mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
 strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il

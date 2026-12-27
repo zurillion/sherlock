@@ -40,7 +40,7 @@ Vincoli già chiari:
 e di notte, con una [galleria](illustrated/gallery.html). Metodo, stile e regole
 delle immagini sono in [`illustrated/`](illustrated/README.md).
 
-**Fatto: i personaggi principali**, compresi Basil Phipps e il maggiore Ffoulkes, con un
+**Fatto: tutti i personaggi**, fino ai tre domestici dei Brown e all’agente tedesco, con un
 [catalogo](illustrated/characters.html) che li mostra tutti in ogni posa.
 
 **Fatto: la versione illustrata nella pagina generale.** È una voce del menu
@@ -70,7 +70,7 @@ variazioni per i luoghi simili; stile coerente dentro ogni edificio.
   già un’illustrazione nell’originale;
 - i modellini delle aree già disegnate che non ce l’hanno: la casa di Baker Street (5–9) e King’s Cross, con la
   strada, la stazione e i quattro binari (18–23). Le immagini ci sono già: è il modellino che deve seguirle;
-- gli altri personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco;
+- i dettagli dei personaggi che chi gioca vorrà correggere, ora che ci sono tutti;
 - le uscite cliccabili: rimandate, perché ogni immagine mostra solo una parte
   della locazione e bisogna prima rendere chiaro quale uscita è quale.
 

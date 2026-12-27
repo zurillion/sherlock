@@ -10,7 +10,7 @@ const W0 = -3.5, W1 = 3.9, BACK = 6.6, TOP = 3.3, CREAM = '#e2d3a4', GREEN = '#3
 export function policeStation(light) {
   const night = light === 'night', s = new Scene({ camera: { at: [0, 0, 1.58], f: 720, hy: 338, cx: 790 }, seed: 104 }), r = s.random, v = { s, r, night };
   s.raw(`<rect width="1600" height="720" fill="#120d0c"/>`); shell(v); street(v); back(v); beams(s); right(v); counter(v);
-  standing(s, 'street', { holmes: [-.45, 4.2], watson: [-1.7, 4.55], lestrade: [.45, 5.1, true], straker: [1.52, 3.95, true], eleven: [-2.9, 4.7], tricia: [-2.6, 3.5] });
+  standing(s, 'street', { holmes: [-.45, 4.2], watson: [-1.7, 4.55], lestrade: [.45, 5.1, true], straker: [1.52, 3.95, true], eleven: [-2.9, 4.7], twelve: [1.36, 5.45, true], tricia: [-2.6, 3.5] });
   if (night) { s.light('#2b3570', () => { s.pool([1000, 436], 330, 200, '#ff9a4a', .85); s.pool([1010, 570], 420, 110, '#e07f3a', .6); s.pool(v.glass, 330, 260, '#7f9cf0', .7); s.pool([420, 640], 420, 120, '#6f8ce6', .6); }); s.pool([1000, 436], 60, 34, '#ff8a3a', .7); s.pool(v.blue, 46, 60, '#7ea8ff', .8); }
   else s.light('#8f8480', () => { s.pool(v.glass, 640, 520, '#fff2cf', 1); s.pool([700, 320], 720, 380, '#f7e6bd', .8); s.pool([640, 640], 700, 160, '#f3dfb0', .8); s.pool([1000, 436], 170, 110, '#ffb35a', .7); s.pool([1320, 260], 320, 260, '#e9d5a6', .5); });
   return s.svg('The police station at Leatherhead');

@@ -15,6 +15,18 @@ export function tube(f, points, fill, { tone = .24, gap = 1.6, op = .45, k = .1,
   if (sleeve) { const [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b]; f.line(outer, { sw: .62 }).line(armpit.slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 }); }
   return s;
 }
+/** A limb with a round end where it starts, the shoulder or the elbow, and a square one where it stops; the left
+ *  side of it, or the lower one, is in shade. `pattern` draws the cloth on it. `set`: the sleeve of a coat, sewn into
+ *  the shoulder. It gives the line of the shoulder, from the seam outwards, that goes on without a break along the arm. */
+export function limb(f, points, fill, { tone = .22, gap = 1.5, op = .42, pattern, round = .8, set } = {}) {
+  const [a, b] = edges(points), [[x, y, w], [u, v]] = points, l = Math.hypot(x - u, y - v) || 1, plain = q => q.map(([p, r], i) => i ? [p, r, ...(i === q.length - 1 ? [1] : [])] : [p, r]);
+  const tip = [x + (x - u) / l * w * round, y + (y - v) / l * w * round], sw = set ? 0 : .62, [outer, armpit] = x < 0 ? [b, a] : [a, b], s = f.shape(set ? [...set, ...plain(outer).slice(1), ...plain(armpit).reverse()] : [tip, ...plain(a), ...plain(b).reverse()], fill, { sw }), left = points.at(-1)[1] < y ? b : a;
+  if (pattern) f.inside(s, () => pattern(points), { sw });
+  const out = points.map(([p, r], i) => [p + (left[i][0] - p) * 2.2, r + (left[i][1] - r) * 2.2]), mid = points.map(([p, r], i) => [p + (left[i][0] - p) * .1, r + (left[i][1] - r) * .1]); out[0][1] += w; mid[0][1] += w;
+  f.shade(s, [...out, ...mid.reverse()], { tone, gap, op, sw });
+  if (set) f.line([...set, ...plain(outer).slice(1)], { sw: .62 }).line(plain(armpit).slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 });
+  return s;
+}
 /** A closed hand seen from the back; origin in its middle, knuckles to the right. */
 export function fist(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
   f.put({ x, y, turn, flip }, () => {
@@ -112,9 +124,9 @@ export function sideShoe(f, x, y, fill) {
   f.put({ x, y }, () => { f.shape([[-5.4, 4, 1], [5.2, 4, 1], [6.4, .4], [11, -3], [17.6, -5], [20, -8], [19, -10.4, 1], [-5.6, -10.4, 1], [-6.6, -4]], fill); f.line([[-5.8, -8.6], [6, -8.8], [19.4, -8.8]], { sw: .45, stroke: '#8b8f9c' }).lines([[[2.6, -.4], [6, -1.4]], [[4.6, -2.6], [8, -3]]], { sw: .45, stroke: '#8b8f9c' }); });
 }
 /** Legs of somebody on a bench that faces to the right: both thighs go that way, the far one first. */
-export function sideLegs(f, cloth, shoeFill, { gaiter } = {}) {
-  sideShoe(f, 33, 9, shoeFill); f.shade(f.shape([[-2, 63], [18, 65], [32, 62], [39.6, 54], [40, 40], [38.4, 10, 1], [26.4, 10, 1], [25, 38], [20, 46], [-2, 46]], cloth), [[20, 48], [31, 50], [33, 38], [32, 6], [20, 6]], { op: .35 });
-  sideShoe(f, 21.4, 2, shoeFill); const s = f.shape([[-14, 60], [8, 61], [23, 57], [30.6, 48], [30.6, 34], [28.4, 3, 1], [15.4, 3, 1], [14.6, 32], [10, 42.6], [-14, 42.6]], cloth);
+export function sideLegs(f, cloth, shoeFill, { gaiter, pattern } = {}) {
+  sideShoe(f, 33, 9, shoeFill); const far = f.shape([[-2, 63], [18, 65], [32, 62], [39.6, 54], [40, 40], [38.4, 10, 1], [26.4, 10, 1], [25, 38], [20, 46], [-2, 46]], cloth); if (pattern) f.inside(far, pattern); f.shade(far, [[20, 48], [31, 50], [33, 38], [32, 6], [20, 6]], { op: .35 });
+  sideShoe(f, 21.4, 2, shoeFill); const s = f.shape([[-14, 60], [8, 61], [23, 57], [30.6, 48], [30.6, 34], [28.4, 3, 1], [15.4, 3, 1], [14.6, 32], [10, 42.6], [-14, 42.6]], cloth); if (pattern) f.inside(s, pattern);
   f.shade(s, [[-16, 46], [10, 47], [20, 43], [21, 30], [20, 0], [10, 0], [10, 36], [-16, 36]], { op: .4 }); f.lines([[[14, 42], [20, 47], [28, 48]], [[17, 38], [22, 41]]], { sw: .4, op: .8 });
   if (gaiter) f.inside(s, () => { f.shape([[12, 27, 1], [32, 29, 1], [31, 0, 1], [12, 0, 1]], gaiter, { sw: .6 }); f.line([[24.6, 28], [24.8, 14], [23.8, 2]], { sw: .5 }); for (const y of [24, 18, 12, 6]) f.dot(26.6, y, .6, GOLD, .25); });
 }

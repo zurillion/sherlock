@@ -1,10 +1,12 @@
 # I personaggi: descrizioni
 
 Holmes, nelle sue tre identità, Watson, l’ispettore Lestrade, Straker, il capo della
-polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Tricia Fender, Basil Phipps e il maggiore Ffoulkes, nei luoghi di Baker Street, di
+polizia di Leatherhead, i suoi due agenti, Daphne Strachan, Tricia Fender, Basil Phipps, il maggiore Ffoulkes, i tre
+domestici dei Brown e l’agente tedesco, nei luoghi di Baker Street, di
 Portman Street, di King’s Cross e di Leatherhead, dentro il cab e dentro i treni. **Si vedono tutti, in ogni posa, nel
 [catalogo dei personaggi](characters.html)**; i testi brevi del catalogo sono in `art/portraits.mjs`. I due cabbie sono descritti con [la loro
-carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel testo.
+carrozza](locations/hansom-cab.md). **Non manca più nessuno**: tutte le persone che il gioco muove
+hanno una figura.
 
 ## Che cosa dice il gioco
 
@@ -24,6 +26,7 @@ carrozza](locations/hansom-cab.md). Gli altri personaggi compaiono solo nel test
 | **L’agente stordito dal maggiore diventa un oggetto**: *unconscious police man*, il lunedì dalle due e venti circa alle tre | È steso davanti al cancello dei Jones, con l’elmetto ammaccato accanto. Quando torna una persona ha la testa fasciata: lo stato del gioco non ricorda il colpo, l’immagine lo ricava dall’ora |
 | I due agenti hanno lo stesso nome, *local police man*, e per il gioco **sono i cancelli**: finché restano lì non si passa | Stanno nel varco del cancello, uno diverso dall’altro, con il loro numero sul colletto. Tutti gli altri si fermano davanti al muro, dalla parte della strada |
 | **Tricia Fender confessa di essere Mrs Jones**, se Holmes le parla e ha con sé gli abiti insanguinati (67): il gioco toglie una persona (13) e mette l’altra (95) al suo posto | Lo stesso viso nello stesso punto, ma con i capelli sciolti, in lacrime, senza cappello e senza guanti |
+| **I due corpi sono oggetti**, *female corpse* (46) e *body* (72): si esaminano, e il lunedì dopo le tre i due agenti li portano via | Ognuno è un livello dell’immagine, non parte dello sfondo: quando il gioco lo toglie, sparisce. Vedi [I due corpi](#i-due-corpi) |
 | Un cab ha posto per tre: Holmes, Watson e uno solo in mezzo | Se con loro salgono in due, se ne vede uno |
 | Watson segue Holmes, non lo sconosciuto in cui si è travestito | Dopo un travestimento Holmes può ritrovarsi da solo nell’immagine |
 | Il gioco non dice che cosa indossano fuori dai travestimenti | In casa la veste da camera (stanze 8 e 9); sul pianerottolo (7) Holmes è già vestito, senza mantella e berretto; all’ingresso (6), dove c’è l’attaccapanni, e fuori, abiti da strada. *Invenzione* |
@@ -155,14 +158,14 @@ Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioc
 ## Daphne Strachan (5)
 
 È un’invenzione del gioco. L’idea è di chi gioca: molto bella e fragile, rossa di capelli, magra ed
-esile, molto alta, pallida, eburnea.
+esile, molto alta, pallida, eburnea; poi, a vederla, un filo meno bianca.
 
 - **Che cosa dice il gioco**: vive in casa Brown ed è in lutto. Sta nel salotto (67), smarrita e in
   lacrime; in alcune partite il lunedì pomeriggio si siede sul divano (60) e non si alza più fino a sera. Se le
   si chiede che cosa è successo, o dov’era, crolla. Verso le nove di sera va in camera sua (74) e diventa un oggetto,
   *sleeping daphne strachan*. La cuoca l’ha sentita litigare con Basil per il testamento.
 - **Corpo**: 180 cm, quasi quanto Holmes; spalle strette, vita alta, polsi sottili. La testa pende un poco da un lato.
-- **Viso**: ovale lungo, pelle d’avorio appena rosata intorno agli occhi; occhi verdi grandi e lucidi,
+- **Viso**: ovale lungo, pelle chiarissima con una sfumatura rosata, più viva sul naso e intorno agli occhi; occhi verdi grandi e lucidi,
   sopracciglia chiare che salgono al centro, bocca piccola. Una lacrima.
 - **Capelli**: rosso rame, con la riga in mezzo, raccolti in un nodo basso da cui sfuggono delle ciocche. **La sera sono
   sciolti**, lunghi fino alla vita.
@@ -272,7 +275,7 @@ diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con
 - **Svenuto**: sulla schiena, davanti al cancello, le punte delle scarpe in fuori. L’elmetto è rotolato via con
   un’ammaccatura: era vuoto in cima, ed è quello che gli ha salvato la testa. Il fischietto è uscito dalla tasca, tardi.
 - **Dopo le tre**: la testa fasciata, una mano sul bernoccolo e nell’altra l’elmetto ammaccato.
-- **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), posto di polizia (104).
+- **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), Main Street (50), posto di polizia (104).
 - **Invenzioni**: tutto l’aspetto, l’elmetto largo e la fasciatura.
 
 ## L’agente 12 (12)
@@ -283,9 +286,85 @@ diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con
 - **Viso**: sulla cinquantina, baffoni grigi spioventi, naso a patata, guance rosse, palpebre a mezz’asta.
 - **Abito**: la stessa uniforme, con il mantello buttato indietro e chiuso da una catena fra due teste di leone. I pollici
   nella cintura, dove è ancora appesa la lanterna.
-- **Dove**: cancello dei Brown (62), giardino (76, 77), ponte (89), Main Street (50).
+- **Dove**: cancello dei Brown (62), giardino (76, 77, 78), ponte (88, 89), Main Street (50), posto di polizia (104).
 - **Invenzioni**: tutto l’aspetto, e il motivo di mantello e lanterna: è di guardia dalla notte e nessuno gli ha dato il
   cambio.
+
+## I domestici dei Brown
+
+Per questi tre chi gioca ha lasciato l’iniziativa a noi, con qualche indicazione: il giardiniere di mezz’età con i capelli
+e la barbetta brizzolati, la cuoca corpulenta e rubizza, la cameriera molto giovane e mora, diversa dalle altre donne.
+Il gioco non li descrive, ma li fa parlare: **il giardiniere e la cuoca sono marito e moglie**.
+
+### Il giardiniere (8)
+
+- **Che cosa dice il gioco**: uno sparo lo ha svegliato nella notte; è uscito in giardino e ha trovato Mrs Brown. Lavora anche
+  da Mrs Jones, dove ha sentito una lite con il maggiore. Il lunedì gira fra la cucina, la casa e tutto il giardino, e
+  verso le nove di sera sparisce.
+- **Corpo**: 174 cm, asciutto, le braccia scure fino al gomito.
+- **Viso**: sulla cinquantina, cotto dal sole; capelli corti brizzolati, barbetta a punta, rughe agli occhi.
+- **Abito**: camicia a righe con le maniche rimboccate, panciotto di fustagno, fazzoletto rosso al collo, grembiule verde con
+  una tasca per lo spago, pantaloni di velluto legati sotto il ginocchio, scarponi.
+- **In casa**: la bombetta in mano. È il pavimento di sua moglie, e la signora è morta.
+- **In giardino**: la bombetta in testa, con una penna di ghiandaia, e la vanga sotto la mano.
+- **Dove**: cancello posteriore (63), casa Brown (64, 65, 67, 68), giardino, ponte e ruscello (76–91).
+- **Invenzioni**: tutto l’aspetto e tutti gli oggetti.
+
+### La cuoca (9)
+
+- **Che cosa dice il gioco**: ha il sonno pesante e lo sparo non l’ha sentito. Ha sentito Daphne e Basil litigare per il
+  testamento. Il lunedì va e viene fra la cucina, la dispensa e la sala da pranzo, fino alle nove di sera.
+- **Corpo**: 160 cm, larga e solida, gli avambracci di chi impasta.
+- **Viso**: tondo e rosso, il naso piccolo, i capelli grigi che escono dalla cuffia; gli occhi un poco gonfi.
+- **Abito**: cotone azzurro stampato a fiorellini, maniche rimboccate, grembiule bianco intero con due macchie, cuffia
+  arricciata. In mano il mestolo, l’altra mano sul fianco.
+- **Dove**: cucina (65), dispensa (66), sala da pranzo (68).
+- **Invenzioni**: tutto l’aspetto.
+
+### La cameriera (10)
+
+- **Che cosa dice il gioco**: l’ha svegliata il rumore, ed è lei che di notte è andata a chiamare la polizia. È convinta che
+  c’entri Basil; la cuoca la zittisce: «hush child». Il lunedì resta in cucina fino alle tre del pomeriggio.
+- **Corpo**: 154 cm, sottile; la scopa è più alta di lei.
+- **Viso**: molto giovane, lentiggini, occhi scuri e svegli, ricci neri che scappano dalla cuffia, una macchia di
+  fuliggine sulla guancia. La prima versione non è piaciuta: questa, la più vivace di tre, l’ha scelta chi gioca.
+- **Abito**: vestito lilla a righe, grembiule di tela grossa per i lavori della mattina, cuffia, calze e scarpe nere. Le
+  maniche sono un poco corte: è cresciuta.
+- **Dove**: solo la cucina dei Brown (65).
+- **Invenzioni**: tutto l’aspetto e la scopa.
+
+## L’agente tedesco (104)
+
+*German agent*. L’idea è di chi gioca: il viso di **Martin Mystère**, il fumetto italiano nato nel 1982, e un abito
+ordinario, perché un agente non deve farsi notare. Il disegno è nostro e non copia nessuna vignetta.
+
+- **Che cosa dice il gioco**: esiste solo il mercoledì. Aspetta in Old Mill Road, dove Basil vende i piani segreti del signor
+  Brown; poi i due vanno insieme in Main Street, alla stazione, sul treno delle 18.15 e, da King’s Cross, in cab.
+- **Corpo**: 182 cm, spalle larghe, atletico.
+- **Viso**: lungo, mascella squadrata, mento forte, capelli chiari pettinati all’indietro, un mezzo sorriso.
+- **Abito**: completo di lana sale e pepe fra il grigio e il bruno, panciotto, cravatta blu, cappello marrone con la piega in
+  mezzo. **L’unico indizio è il cappello**, un Homburg: viene da una città tedesca, ma in quegli anni lo portava
+  anche il principe di Galles.
+- **In piedi**: guarda l’orologio, come chiunque aspetti qualcuno. L’altra mano resta in tasca.
+- **In treno**: tutto di profilo, la schiena dritta, a testa scoperta; il cappello sulle ginocchia e la mano sul cappello.
+  Il volto di profilo segue un disegno di Giancarlo Alessandrini che chi gioca ci ha mostrato. La prima versione aveva il
+  busto girato verso di noi e le gambe di lato: era sbagliata.
+- **In cab**: le braccia lungo i fianchi, il cappello basso, gli occhi sulla strada. Una prima versione, con le braccia
+  conserte, è stata scartata.
+- **Dove**: Main Street (50), stazione e binari di Leatherhead (53–55), treno di campagna, King’s Cross (18–23), cab. Old Mill Road
+  (103) non è ancora disegnata.
+- **Invenzioni**: tutto l’aspetto.
+
+## I due corpi
+
+Non fanno parte dello sfondo: per il gioco sono **oggetti**, e nell’immagine hanno ciascuno il suo livello.
+
+- **Mrs Brown** (46, *female corpse*), a est del ponte (88), con un biglietto addosso (47). Si può esaminare, e serve.
+- **La donna sul divano** (72, *body*), nella biblioteca di Mrs Jones (94). Per la polizia è Mrs Jones; è la vera Tricia Fender.
+- **Quando spariscono**: il lunedì, poco dopo le tre del pomeriggio, Straker dà il segnale. L’agente 12 prende il primo e
+  l’agente 11 il secondo; li portano al posto di polizia, e verso le tre e mezza non sono più nel gioco. Il divano
+  insanguinato resta.
+- **Che cosa non si vede**: gli agenti camminano senza il corpo fra le braccia. Che lo abbiano preso lo dice il testo.
 
 ## Uno in braccio all’altro
 

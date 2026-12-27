@@ -43,7 +43,6 @@
   <section id="all" aria-label="Tutti insieme">
     <div id="row"><div id="wall" tabindex="0" role="group" aria-label="I personaggi in fila, con le altezze"><div id="line"></div></div></div>
     <p>L’altezza è senza cappello. Scegli un personaggio per vedere tutte le sue pose.</p>
-    <p id="undrawn"></p>
   </section>
   <section id="one" aria-live="polite" hidden></section>
   <p id="status" role="status"></p>
@@ -54,7 +53,7 @@ const $ = id => document.getElementById(id), make = (tag, text, more = {}) => Ob
 const picture = (who, pose) => `./images/characters/${who.key}-${pose.key}.svg`, metres = cm => `${(cm / 100).toFixed(2).replace('.', ',')} m`;
 const ALL = { key: 'all', name: 'Tutti insieme' };
 try {
-  const answer = await fetch('./images/characters.json'); if (!answer.ok) throw Error(answer.status); const { characters, undrawn } = await answer.json(), list = [ALL, ...characters];
+  const answer = await fetch('./images/characters.json'); if (!answer.ok) throw Error(answer.status); const { characters } = await answer.json(), list = [ALL, ...characters];
   const asked = () => list.find(c => c.key === new URLSearchParams(location.search).get('who')) ?? ALL;
   const link = see => './gallery.html?' + new URLSearchParams({ light: 'morning', ...see }) + '#picture';
   function show(who) {
@@ -69,7 +68,6 @@ try {
   $('names').append(...list.map(who => make('button', who.short ?? who.name, { type: 'button', onclick: () => go(who) })));
   $('line').append(...[200, 190, 180, 170, 160, 150].map(cm => { const i = make('i', cm % 20 ? '' : metres(cm)); i.style.top = `calc(10px + ${206 - cm} * var(--k))`; return i; }), ...characters.map(who => {
     const b = make('button', undefined, { type: 'button', className: who.game === 'cabbie' ? 'wide' : '', onclick: () => go(who) }); b.append(make('img', undefined, { src: picture(who, who.poses[0]), alt: '' }), make('b', who.short ?? who.name), make('span', metres(who.cm))); return b; }));
-  $('undrawn').textContent = `Ancora da disegnare: ${undrawn.join(', ')}.`;
   addEventListener('popstate', () => show(asked())); show(asked());
 } catch { $('status').textContent = 'Il catalogo non si è caricato. Ricarica la pagina per riprovare.'; }
 </script>

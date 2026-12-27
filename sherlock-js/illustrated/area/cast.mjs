@@ -11,8 +11,7 @@ const rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0
 /** If a place is in some model. */
 export const inArea = id => id in all;
 
-// --- People. h: metres; low: where the coat ends, on a body of 1.75. Holmes, Watson, Lestrade,
-// Straker, Daphne, Basil, Ffoulkes, the two policemen and Tricia Fender are dressed as in characters.md; the others are provisional.
+// --- People. h: metres; low: where the coat ends, on a body of 1.75. Everybody is dressed as in characters.md.
 export const PEOPLE = {
   0: { name: 'Holmes', h: 1.85, coat: '#94805e', low: .45, cape: '#8a7655', legs: '#3b3a40', scarf: '#a8261f', hat: 'deerstalker', hatc: '#94805e', hair: '#1f1c20' },
   1: { name: 'Holmes, travestito da cinese', h: 1.85, coat: '#2f5fa8', skirt: '#2f5fa8', hat: 'skull', hatc: BLACK, hair: '#1f1c20' },
@@ -22,10 +21,10 @@ export const PEOPLE = {
   4: { name: 'Straker', h: 1.72, coat: '#26304f', low: .72, legs: '#26304f', belt: BLACK, hat: 'cap', hatc: '#1c2440', hair: '#e9e4d8', beard: '#e9e4d8', skin: '#d99a7c' },
   5: { name: 'Daphne', h: 1.8, coat: '#3f5c44', skirt: '#3f5c44', hair: '#b4532a', skin: '#f0dcc8' }, 6: { name: 'Basil', h: 1.68, coat: '#232842', low: .5, legs: '#8d8d99', hat: 'top', hatc: BLACK, hair: '#1f1b1f' },
   7: { name: 'Ffoulkes', h: 1.78, coat: '#a1481f', low: .48, legs: '#77766e', hat: 'bowler', hatc: '#7a6748', hair: '#3d2a20', lip: '#3d2a20', skin: '#cf8d68' },
-  8: { name: 'il giardiniere', h: 1.7, coat: '#7a5f3e', low: .8, legs: '#66664a', apron: '#4f6b45', hat: 'straw', hatc: '#dcc07a', hair: '#8b8478', beard: '#8b8478' },
-  9: { name: 'la cuoca', h: 1.58, coat: '#8794a6', skirt: '#8794a6', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#8b6a4a' }, 10: { name: 'la cameriera', h: 1.62, coat: '#2a2731', skirt: '#2a2731', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#3d2a20' },
+  8: { name: 'il giardiniere', h: 1.74, coat: '#6d5638', low: .8, legs: '#8a7752', apron: '#4d6a43', hat: 'bowler', hatc: '#5a5138', hair: '#716963', beard: '#8f887e', skin: '#cf9468' },
+  9: { name: 'la cuoca', h: 1.6, coat: '#6f86a6', skirt: '#6f86a6', apron: WHITE, hat: 'mob', hatc: WHITE, hair: '#7d6350', skin: '#e79f82' }, 10: { name: 'la cameriera', h: 1.54, coat: '#b79cba', skirt: '#b79cba', apron: '#cbb88f', hat: 'mob', hatc: WHITE, hair: '#33262a' },
   11: { name: 'l’agente al cancello dei Jones', h: 1.86, coat: '#2a3553', low: .7, legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#d8ad5c' }, 12: { name: 'l’agente al cancello dei Brown', h: 1.72, coat: '#2a3553', low: .7, cape: '#1e2439', legs: '#20263c', belt: BLACK, hat: 'helmet', hatc: '#2a3553', hair: '#8c867c', lip: '#8c867c', skin: '#d69b72' },
-  13: { name: 'Tricia', h: 1.68, coat: '#8d2f3e', skirt: '#8d2f3e', hat: 'lady', hatc: '#2a2028', hair: '#dcae3f' }, 95: { name: 'Mrs Jones', h: 1.68, coat: '#f3ead6', skirt: '#8d2f3e', hair: '#dcae3f' }, 104: { name: 'l’agente tedesco', h: 1.8, coat: '#62675a', low: .42, legs: '#3b3d38', hat: 'bowler', hatc: '#3d4238', hair: '#5a4632', beard: '#5a4632' },
+  13: { name: 'Tricia', h: 1.68, coat: '#8d2f3e', skirt: '#8d2f3e', hat: 'lady', hatc: '#2a2028', hair: '#dcae3f' }, 95: { name: 'Mrs Jones', h: 1.68, coat: '#f3ead6', skirt: '#8d2f3e', hair: '#dcae3f' }, 104: { name: 'l’agente tedesco', h: 1.82, coat: '#7c7263', low: .78, legs: '#7c7263', hat: 'soft', hatc: '#5b4d43', hair: '#dfb457' },
   31: { name: 'un cocchiere', h: 1.7, coat: '#5a4632', low: .4, legs: '#37302b', hat: 'bowler', hatc: BLACK, hair: '#4a3324' }, 34: { name: 'un cocchiere', h: 1.74, coat: '#4a4038', low: .4, legs: '#37302b', hat: 'top', hatc: BLACK, hair: '#8b8478', beard: '#8b8478' },
 };
 /** The two policemen stand in the openings of the gates, on the side of the street: for the game they are the gates. `down` is where the first one lies after the blow of the Major. */
@@ -159,7 +158,7 @@ function gun(b, o = {}) {
 const BUILD = {
   46(b) { doll(b, { h: 1.63, coat: '#5b4a78', skirt: '#5b4a78', hair: '#6b5a4c', skin: '#d9c3ae' }, 'lie'); stain(b, .16, .82, .012, .26); b.box([-.05, .64, .262], [.005, .74, .275], BLOOD, { edge: false }); },
   47(b, p) { if (p.on) tube(b, [[.27, .02, .02, .08, .1], [.31, .07, .06, .08, .1], [.37, .02, .02, .08, .1]], WHITE, 5); else tube(b, [[0, .04], [.07, .1], [.15, .03]], WHITE, 5); },
-  72(b, p) { if (!p.on) return; const lie = bend(b, ([x, y, z]) => [y, .13 - x, z + .44]); doll(lie, { h: 1.62, coat: '#3f7a68', skirt: '#3f7a68', hair: '#a2522c', skin: '#d9c3ae' }, 'lie'); tube(lie, [[.26, .07, .09, 0, .69], [.29, .075, .1, 0, .69]], BLOOD, 7); },
+  72(b, p) { if (!p.on) return; const lie = bend(b, ([x, y, z]) => [y, .13 - x, z + .44]); doll(lie, { h: 1.68, coat: '#a893b4', skirt: '#a893b4', hair: '#dcae3f', skin: '#d9c3ae' }, 'lie'); tube(lie, [[.26, .07, .09, 0, .69], [.29, .075, .1, 0, .69]], BLOOD, 7); },
   71(b) { sofa(b, ['#4a5a3c', '#5a6b48'], 2); stain(b, .62, .2, .478, .2); b.face([[.45, -.212, .5], [.85, -.212, .52], [.8, -.212, .8], [.55, -.212, .74]], BLOOD); }, 60(b) { sofa(b, ['#7c3a4c', '#94485c'], 2.1); },
   67(b) { b.box([-.45, -.3, 0], [.25, .3, .06], '#cfc4b0', { edge: false }); for (const [x, y, z, r, c] of [[-.15, .02, .04, .36, '#2f6b5c'], [.22, .08, .05, .3, '#e4d9c4'], [.02, -.12, .1, .24, '#357563']]) tube(b, [[z, r, r * .8, x, y], [z + .1, r * .8, r * .6, x + .03, y], [z + .15, r * .3, r * .3, x + .05, y]], c, 7); stain(b, -.13, .03, .197, .1); stain(b, .27, .08, .207, .08); stain(b, .4, -.28, .012, .16); },
   66(b, p) { const s = p.open ? bend(b, ([x, y, z]) => { const a = 68 * rad, u = x + .65, v = y + .17; return [-.65 + u * Math.cos(a) - v * Math.sin(a), -.17 + u * Math.sin(a) + v * Math.cos(a), z]; }) : b, r = [.3, .62, .81, .44, .93, .55, .7]; s.box([-.65, -.17, 0], [.65, -.13, 2.1], '#5a3a22').box([-.65, -.17, 0], [-.6, .17, 2.1], '#6b4a30').box([.6, -.17, 0], [.65, .17, 2.1], '#6b4a30'); for (let i = 0; i < 6; i++) { const z = .02 + i * .405; s.box([-.6, -.13, z], [.6, .16, z + .035], '#6b4a30'); if (i < 5) for (let k = 0; k < 13; k++) { const x = -.59 + k * .0905, h = .24 + .09 * r[(k + i * 3) % 7]; s.box([x, -.1, z + .035], [x + .082, .1, z + .035 + h], ['#7a2f28', '#2f4a3c', '#3a3f63', '#8a6a34', '#5a3a4a'][(k * 3 + i) % 5], { edge: false }); } } },

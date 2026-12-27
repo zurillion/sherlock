@@ -2,7 +2,7 @@
 // the head has its origin at the chin, like the others.
 import { INK } from './kit.mjs';
 
-const IVORY = '#f8ebdc', ROSE = '#dd8f86', COPPER = '#b9532a', FLAME = '#e59550', RUST = '#6d2817', DARK = '#1a0f1c';
+const IVORY = '#f6dac9', ROSE = '#dd8f86', COPPER = '#b9532a', FLAME = '#e59550', RUST = '#6d2817', DARK = '#1a0f1c';
 const VELVET = '#4c4f28', SILKEN = '#dcc27c', BRAID = '#aeb06c', LAWN = '#f7f3ea', JET = '#1b181f';
 
 /** A band of embroidery along a line: pale green silk with small beads. */
@@ -33,14 +33,14 @@ export function daphneHead(f, { weeping = false, loose: down = false, asleep = f
     const e = f.shape([[...P(1, -.35), 1], P(.45, .95), P(-.35, 1), [...P(-1, -.15), 1], P(-.35, -1), P(.45, -1.05)], 'none', { sw: 0 });
     f.inside(e, () => f.dot(x + .22, y - .1, 1.08 * k, '#6d9480', .16).dot(x + .26, y - .2, .48 * k).dot(x + .6, y + .22, .24, '#ffffff'), { sw: 0 });
     // The lid comes down over the iris, and the lashes with it.
-    f.shape([[...P(1.05, -.3), 1], P(.5, 1.3), P(-.35, 1.35), [...P(-1.02, -.1), 1], P(-.35, .5), P(.45, .45)], '#f0d5c4', { sw: 0 });
+    f.shape([[...P(1.05, -.3), 1], P(.5, 1.3), P(-.35, 1.35), [...P(-1.02, -.1), 1], P(-.35, .5), P(.45, .45)], '#eac6b3', { sw: 0 });
     f.line([P(1.2, -.55), P(.95, -.2), P(.42, .5), P(-.35, .55), P(-1.02, -.1)], { sw: .52 }).line([P(.9, .7), P(.2, 1.45), P(-.7, 1)], { sw: .2, op: .75 }).line([P(.75, -.85), P(.1, -1.2), P(-.6, -.75)], { sw: .2, stroke: '#a5504a', op: .9 });
     f.line([P(1, -.2), P(1.32, -.12)], { sw: .3 });
   }
   // The brows go up towards the middle.
   f.line([[-2.5, 14.3], [-1.1, 15.2], [.6, 15.5], [2.1, 15.5]], { sw: .5, stroke: '#9c4a2a' }); f.line([[4.2, 15.4], [5.4, 15.3], [6.7, 14.4]], { sw: .44, stroke: '#9c4a2a' });
   // A straight small nose, reddened at the tip.
-  f.shape([[3.6, 8.7], [4.9, 8.8], [5.3, 7.6], [4.6, 6.9], [3.4, 7.1]], ROSE, { sw: 0, op: .42 });
+  f.shape([[3.6, 8.7], [4.9, 8.8], [5.3, 7.6], [4.6, 6.9], [3.4, 7.1]], ROSE, { sw: 0, op: .62 });
   f.line([[4.5, 9.3], [5.1, 7.9], [5, 7.25], [4.4, 7]], { sw: .34 }).line([[3.3, 7.8], [3, 7.2], [3.5, 6.9]], { sw: .26, op: .8 }).line([[3.9, 6.9], [4.4, 7.05]], { sw: .34 });
   if (weeping) { f.shape([[1.7, 3.6, 1], [2.7, 4.7], [3.5, 4.45], [4.2, 4.7], [5, 3.7, 1], [4.2, 2.5], [3.3, 2.3], [2.4, 2.5]], '#cf746b', { sw: .16 }); f.shape([[2, 3.6, 1], [3.4, 4], [4.8, 3.7, 1], [3.4, 3]], '#5a1f24', { sw: 0 }); f.line([[1.4, 3.1], [1.8, 3.6], [2.4, 3.9]], { sw: .26 }).line([[5.2, 3.2], [4.9, 3.7]], { sw: .26 }); }
   else { f.shape([[1.95, 4.05, 1], [2.8, 4.85], [3.5, 4.6], [4.1, 4.85], [4.85, 4.1, 1], [3.4, 3.95]], '#c0605a', { sw: 0 }); f.shape([[1.95, 4.05, 1], [3.4, 3.95], [4.85, 4.1, 1], [4.2, 3], [3.4, 2.7], [2.5, 3.05]], '#d98078', { sw: 0 }); f.line([[1.75, 3.85], [2.1, 4.05], [3.4, 3.98], [4.7, 4.1], [5, 3.9]], { sw: .26 }).line([[2.6, 3.3], [3.5, 3.15]], { sw: .3, stroke: '#f3b8ae' }); }

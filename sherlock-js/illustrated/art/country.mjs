@@ -111,7 +111,7 @@ class Country {
 
   // ---------------------------------------------------------------- who and what the game puts here
   people(id) {
-    const spots = whereabouts(id, this.s), spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
+    const spots = whereabouts(id, this.s), spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
     const { room, down } = POSTS[11]; if (room === id) { const [x, y] = down, z = surface(x, y) + .02; this.put([x - 1.05, y - .3, x + 1.05, y + .3], [z, z + .45], () => fallen(this.s, down, z), 'person 11, down'); } return this;
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */
@@ -178,14 +178,16 @@ const OVER = {
 const GATES = { 51: [19], 52: [73, 75], 60: [73, 74], 63: [45], 81: [75], 93: [19] };
 /** Who else passes here, by the programs of the game: Basil between his house, the station and the old mill, the Major between the Joneses' and the lane,
  *  the two policemen when they leave their gates. */
-const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 76: ['twelve'], 77: ['twelve'], 89: ['twelve'], 92: ['basil', 'major'], 93: ['major', 'eleven'] };
+const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 76: ['twelve'], 77: ['twelve'], 78: ['twelve'], 88: ['twelve'], 89: ['twelve'], 92: ['basil', 'major'], 93: ['major', 'eleven'] };
 /** Where people stand better for the eye than in the places the model gives them: how far across the picture, how far away, and if they look to the left. At the two gates everybody is on the pavement, before the wall, where the policeman of the gate can see them and be seen. */
-const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 88: { holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
+const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 78: { twelve: [560, 6] }, 88: { twelve: [600, 7.9, true], holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
+/** The gardener, who goes round the garden all day: the same measures. */
+const AT_WORK = { 63: [994, 7.4], 76: [200, 4.9], 77: [1455, 4.7], 78: [1435, 4.7], 79: [545, 5], 80: [480, 4.8], 81: [382, 5.8], 82: [478, 4.6], 83: [584, 5.8], 84: [372, 4.6], 85: [531, 5], 86: [485, 4.6], 87: [644, 3.6], 88: [500, 7.3], 89: [1330, 6.9], 90: [659, 5], 91: [226, 4.3] };
 /** Where everybody stands in a place outside, by name: [x, y, turned to the left]. */
 export function whereabouts(id, s = new Scene({ camera: eye(id) })) {
   // The place on the ground at some width of the picture, so far away.
   const S = slots(id), at = i => S[i].at, { at: [x, y], f, cx } = s.camera, spot = ([px, d, ...left]) => { const u = (px - cx) / f * d; return [x + u * s.cos + d * s.sin, y - u * s.sin + d * s.cos, ...left]; };
-  return { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), ...(POSTS[11].room === id && { eleven: POSTS[11].at }), ...(POSTS[12].room === id && { twelve: POSTS[12].at }), ...Object.fromEntries(Object.entries(STAND[id] ?? {}).map(([who, q]) => [who, spot(q)])) };
+  return { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), ...(POSTS[11].room === id && { eleven: POSTS[11].at }), ...(POSTS[12].room === id && { twelve: POSTS[12].at }), ...Object.fromEntries(Object.entries({ ...STAND[id], ...(AT_WORK[id] && { gardener: AT_WORK[id] }) }).map(([who, q]) => [who, spot(q)])) };
 }
 export function outdoors(id, title) {
   return light => { const night = light === 'night', s = new Scene({ camera: eye(id), seed: id, cull: true }), C = new Country(s, { night, gates: GATES[id] }); C.all(); if (id === 88) C.body(); C.people(id).paint().light(); return s.svg(title); };

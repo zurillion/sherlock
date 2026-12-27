@@ -2,8 +2,9 @@
 // pose, that the page shows when the state of the game says so.
 //   data-who   the entity: 0 Holmes, 1 the Chinese man, 100 the old man, 3 Watson,
 //              2 Lestrade, 4 Straker, 5 Daphne Strachan, 6 Basil Phipps, 7 Major Ffoulkes,
-//              11 and 12 the local policemen, of Mrs Jones' gate and of the Browns', 13 Tricia Fender,
-//              and 95 the same woman, when the game has found out that she is Mrs Jones
+//              8, 9 and 10 the gardener, the cook and the maid of the Browns, 11 and 12 the local
+//              policemen, of Mrs Jones' gate and of the Browns', 13 Tricia Fender, 95 the same woman,
+//              when the game has found out that she is Mrs Jones, and 104 the German agent
 //   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
 //              has none, "ground", "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
@@ -15,7 +16,7 @@ import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 
-const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95];
+const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 8: 'gardener', 9: 'cook', 10: 'maid', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones', 104: 'german' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95, 104];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
 const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt'] };
 

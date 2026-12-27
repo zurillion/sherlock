@@ -390,7 +390,7 @@
    "short": "Daphne",
    "game": "daphne strachan",
    "cm": 180,
-   "line": "Altissima, pallida, e sola con il suo dolore.",
+   "line": "Altissima, chiara di pelle, e sola con il suo dolore.",
    "poses": [
     {
      "key": "home",
@@ -450,7 +450,7 @@
    "facts": [
     [
      "Aspetto",
-     "Molto alta, sottile e fragile. Pelle eburnea, occhi chiari, capelli rosso rame: raccolti di giorno, sciolti la sera. Abito di velluto verde con le maniche di seta dorata."
+     "Molto alta, sottile e fragile. Pelle chiarissima, appena rosata, occhi chiari, capelli rosso rame: raccolti di giorno, sciolti la sera. Abito di velluto verde con le maniche di seta dorata."
     ],
     [
      "Nel gioco",
@@ -458,7 +458,7 @@
     ],
     [
      "Da dove viene",
-     "L’altezza, il pallore e i capelli sono un’idea di chi gioca, e ricordano Elizabeth Siddal. L’abito riprende un modello di Liberty del 1894 circa, al Victoria and Albert Museum."
+     "L’altezza, la carnagione e i capelli sono un’idea di chi gioca, e ricordano Elizabeth Siddal. L’abito riprende un modello di Liberty del 1894 circa, al Victoria and Albert Museum."
     ],
     [
      "Nostro",
@@ -607,6 +607,129 @@
     [
      "Nostro",
      "Tutto l’aspetto. Nel gioco non prende mai un treno: la posa non c’è."
+    ]
+   ]
+  },
+  {
+   "key": "gardener",
+   "who": 8,
+   "name": "Il giardiniere dei Brown",
+   "short": "Giardiniere",
+   "game": "gardener",
+   "cm": 174,
+   "line": "Ha trovato lui Mrs Brown, vicino al ponte.",
+   "poses": [
+    {
+     "key": "home",
+     "name": "In casa, il cappello in mano",
+     "see": {
+      "scene": "brown-kitchen",
+      "gardener": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "street",
+     "name": "In giardino",
+     "see": {
+      "scene": "garden-roses",
+      "gardener": "yes"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Di mezz’età, capelli e barbetta brizzolati, la pelle di chi sta al sole. Bombetta vecchia con una penna di ghiandaia, grembiule verde, pantaloni legati sotto il ginocchio."
+    ],
+    [
+     "Nel gioco",
+     "Il lunedì gira fra la casa e il giardino dei Brown, fino alle nove di sera. Uno sparo lo ha svegliato nella notte: è uscito e ha trovato il corpo. La cuoca è sua moglie."
+    ],
+    [
+     "Da dove viene",
+     "La bombetta è nelle fotografie dei giardinieri del 1890 circa; il grembiule e le cinghie sotto il ginocchio si usavano per lavorare la terra."
+    ],
+    [
+     "Nostro",
+     "Il viso, i colori, la penna, il fazzoletto rosso: il gioco non dice com’è fatto."
+    ]
+   ]
+  },
+  {
+   "key": "cook",
+   "who": 9,
+   "name": "La cuoca dei Brown",
+   "short": "Cuoca",
+   "game": "cook",
+   "cm": 160,
+   "line": "La cucina è sua, e si sente.",
+   "poses": [
+    {
+     "key": "home",
+     "name": "In piedi",
+     "see": {
+      "scene": "brown-kitchen",
+      "cook": "yes"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Corpulenta e rubizza, le maniche rimboccate, la cuffia di traverso per il caldo dei fornelli."
+    ],
+    [
+     "Nel gioco",
+     "Il lunedì va e viene fra la cucina, la dispensa e la sala da pranzo. È la moglie del giardiniere: ha il sonno pesante, e lo sparo non l’ha sentito. Ha sentito però Daphne e Basil litigare per il testamento."
+    ],
+    [
+     "Da dove viene",
+     "È un personaggio del gioco. Il vestito di cotone stampato e il grembiule bianco intero sono quelli di chi stava in cucina."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto: il gioco non dice com’è fatta."
+    ]
+   ]
+  },
+  {
+   "key": "maid",
+   "who": 10,
+   "name": "La cameriera dei Brown",
+   "short": "Cameriera",
+   "game": "maid",
+   "cm": 154,
+   "line": "È la più giovane della casa, e dice quello che pensa.",
+   "poses": [
+    {
+     "key": "home",
+     "name": "In piedi",
+     "see": {
+      "scene": "brown-kitchen",
+      "maid": "yes"
+     },
+     "feet": true
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Molto giovane, bruna, con le lentiggini e i ricci che scappano dalla cuffia. Ha in mano una scopa più alta di lei."
+    ],
+    [
+     "Nel gioco",
+     "Il lunedì resta in cucina fino alle tre del pomeriggio. È convinta che c’entri Basil; la cuoca la zittisce, e la chiama «child»."
+    ],
+    [
+     "Da dove viene",
+     "Si andava a servizio a quattordici o quindici anni. La mattina si portava un vestito stampato, con un grembiule di tela grossa per i lavori pesanti."
+    ],
+    [
+     "Nostro",
+     "Il viso, i colori, la macchia di fuliggine e la scopa."
     ]
    ]
   },
@@ -820,6 +943,59 @@
    ]
   },
   {
+   "key": "german",
+   "who": 104,
+   "name": "L’agente tedesco",
+   "game": "german agent",
+   "cm": 182,
+   "line": "Un signore qualunque: è il suo mestiere.",
+   "poses": [
+    {
+     "key": "street",
+     "name": "In piedi",
+     "see": {
+      "scene": "leatherhead-main-street",
+      "german": "yes"
+     },
+     "feet": true
+    },
+    {
+     "key": "cab",
+     "name": "Dentro un cab",
+     "see": {
+      "scene": "hansom-cab",
+      "german": "yes"
+     }
+    },
+    {
+     "key": "train",
+     "name": "In treno",
+     "see": {
+      "scene": "country-train",
+      "german": "yes"
+     }
+    }
+   ],
+   "facts": [
+    [
+     "Aspetto",
+     "Alto e atletico, viso lungo, mascella squadrata, capelli chiari pettinati all’indietro. Completo di lana grigio bruna e cappello marrone. In piedi guarda l’orologio e tiene l’altra mano in tasca."
+    ],
+    [
+     "Nel gioco",
+     "Si vede solo il mercoledì. In Old Mill Road compra da Basil i piani segreti del signor Brown; poi i due vanno insieme alla stazione, e a Londra con il treno delle 18.15."
+    ],
+    [
+     "Da dove viene",
+     "Il viso è un’idea di chi gioca e ricorda Martin Mystère, un fumetto italiano del 1982. L’abito è quello di un uomo comune degli anni Novanta dell’Ottocento: niente deve far voltare la gente."
+    ],
+    [
+     "Nostro",
+     "Tutto l’aspetto. L’unico indizio è il cappello, un Homburg: viene da una città tedesca, ma lo portava anche il principe di Galles."
+    ]
+   ]
+  },
+  {
    "key": "cabbie-31",
    "who": 31,
    "name": "Il cabbie del cab verde",
@@ -883,11 +1059,5 @@
     ]
    ]
   }
- ],
- "undrawn": [
-  "il giardiniere",
-  "la cuoca",
-  "la cameriera",
-  "l’agente tedesco"
  ]
 }

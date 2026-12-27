@@ -216,6 +216,24 @@ test('The two policemen are at their gates; the Major knocks one out, who lies t
   assert.equal(eleven().name, 'local police man'); assert.deepEqual(stage().cast.filter(c => c.who === 11), []); session.game.teleport(eleven().rooms[0]); assert.deepEqual(police(), [at(11, 'standing', 'hurt')]); assert.match(stage().key, /^jones-/);
 });
 
+test('The three servants are in the kitchen on Monday morning, and after three the maid is gone', () => {
+  const { session, stage, play } = game(), who = () => stage().cast.map(c => c.who).filter(id => [8, 9, 10].includes(id)), rooms = id => session.game.world.entities[id].rooms;
+  session.game.teleport(65); assert.equal(stage().key, 'brown-kitchen'); assert.deepEqual(who(), [8, 9, 10]);
+  play('WAIT UNTIL 3:05pm'); assert.deepEqual(rooms(10), [0]); assert(!who().includes(10)); session.game.teleport(rooms(8)[0]); assert(who().includes(8)); assert(stage().key, 'the gardener is in a place that has a picture');
+});
+
+test('The two bodies are things: the policemen take them away after three on Monday, and the picture loses them', () => {
+  const { session, stage, play } = game(), { world } = session.game, seen = new Set(); session.game.teleport(94); assert(stage().present(72)); session.game.teleport(88); assert(stage().present(46));
+  play('WAIT UNTIL 3:00pm'); assert(stage().present(46)); for (let i = 0; i < 40 && world.entities[46].rooms[0] !== 0; i++) { play('WAIT'); if (world.entities[46].parent === 12 && world.entities[12].rooms[0]) { session.game.teleport(world.entities[12].rooms[0]); const { cast, present } = stage(); seen.add(cast.some(c => c.who === 12) && !present(46)); } }
+  assert.deepEqual([...seen], [true], 'he is in the picture, and what he carries is not'); session.game.teleport(88); assert(!stage().present(46)); for (let i = 0; i < 12 && world.entities[72].rooms[0] !== 0; i++) play('WAIT'); session.game.teleport(94); assert(!stage().present(72));
+});
+
+test('The German agent stands in the street, sits in the train with Basil and has a place in a cab', () => {
+  const { session } = game(), entities = session.game.world.entities, view = (room, parent = null) => { const state = session.request('state'), here = { rooms: [room], parent }; return stageOf({ ...state, room, dark: false }, entities.map(e => ({ ...e, ...([0, 104].includes(e.id) ? here : {}) })), scenes); };
+  const german = at => [{ who: 104, at, pose: 'alone' }], him = s => s.cast.filter(c => c.who === 104); for (const room of [50, 53, 54, 55, 23, 22, 21, 20, 19, 18]) assert.deepEqual(him(view(room)), german('standing'), `room ${room}`);
+  assert.deepEqual(him(view(55, 43)), german('train')); assert.equal(view(55, 43).key, 'country-train'); assert.deepEqual(him(view(18, 33)), german('cab')); assert.equal(view(18, 33).key, 'hansom-cab');
+});
+
 test('Tricia Fender follows Holmes from her house into a cab; when she confesses, the picture puts Mrs Jones in her place, with a face of her own', () => {
   const { session, stage, play } = game(1), { world } = session.game, rooms = who => world.entities[who].rooms, she = () => stage().cast.filter(c => c.who === 13 || c.who === 95), her = (who, at) => [{ who, at, pose: 'alone' }], come = name => play(`SAY TO ${name} "FOLLOW ME"`);
   // The clock is moved on: her program only looks at the hour, first at one and then at eight.

@@ -34,7 +34,8 @@ export const compartment = kind => light => {
   for (const m of [-1, 1]) side(s, m, K, met);
   K.dressing(s, p, K, night);
   for (const m of [-1, 1]) bench(s, m, K);
-  passengers(s, { holmes: [-.69, 2.74], watson: [.7, 2.36, true], lestrade: [.71, 3.06, true], tricia: [-.72, 2.02], ...(met ? {} : { basil: [-.72, 2.02] }) });
+  // On the Wednesday evening there can be five of them here: Holmes between the two he follows, and all the faces in sight.
+  passengers(s, { holmes: [-.69, met ? 2.74 : 2.62], watson: [.7, 2.36, true], lestrade: [.71, 3.06, true], tricia: [-.74, 1.98], ...(met ? {} : { basil: [-.74, 1.98], german: [-.6, 3.22] }) });
   for (const m of [-1, 1]) rack(s, m, met);
   lamp(s, lit); lights(s, p, holes, { met, night, lit });
   return s.svg(met ? 'A compartment of the Metropolitan Railway' : 'A compartment of the Great Northern Railway');
