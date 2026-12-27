@@ -5,6 +5,8 @@ import { cab } from './cab.mjs';
 import './camden.mjs';
 import './sidmouth.mjs';
 import { parliamentStreet, scotlandYard } from './parliament-street.mjs';
+import './den.mjs';
+import { slaterStreet } from './slater-street.mjs';
 import { sidmouthStreet } from './sidmouth-street.mjs';
 import { backYard, camdenStreet, frontYard } from './camden-street.mjs';
 import { closet } from './closet.mjs';
@@ -97,6 +99,8 @@ export const SCENES = [
   { key: 'jones-door', room: 93, name: 'Mrs Jones’ front door', draw: outdoors(93, 'Mrs Jones’ front door') },
   { key: 'parliament-street', room: 10, name: 'Parliament Street', draw: parliamentStreet },
   { key: 'scotland-yard', room: 11, name: 'Scotland Yard', draw: scotlandYard },
+  { key: 'slater-street', room: 12, name: 'Slater Street', draw: slaterStreet },
+  { key: 'opium-den', room: 13, name: 'The opium den', draw: roomScene(13, 'The opium den') },
   { key: 'camden-street', room: 32, name: 'Camden Street', draw: camdenStreet },
   { key: 'camden-front-yard', room: 102, name: 'Basil’s front yard', draw: frontYard },
   { key: 'camden-back-yard', room: 39, name: 'Basil’s back yard', draw: backYard },

@@ -65,6 +65,8 @@ modellino che serve a controllarla
 
 **Fatto: Parliament Street e Scotland Yard** (10–11), con il loro modellino ([descrizione](illustrated/locations/parliament-street.md)).
 
+**Fatto: Slater Street e la fumeria d’oppio** (12–13), con il loro modellino ([descrizione](illustrated/locations/slater-street.md)).
+
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 

@@ -18,7 +18,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, Portman Street, Camden Street, Sidmouth Street, Parliament Street con Scotland Yard, la stazione di King’s Cross, Leatherhead e l’interno del cab e dei treni; gli altri luoghi mostrano un cartello col nome.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Per ora sono disegnati Baker Street, Portman Street, Camden Street, Sidmouth Street, Parliament Street con Scotland Yard, Slater Street con la fumeria d’oppio, la stazione di King’s Cross, Leatherhead e l’interno del cab e dei treni; gli altri luoghi mostrano un cartello col nome.';
   return picture;
 }
 

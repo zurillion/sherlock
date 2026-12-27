@@ -86,7 +86,7 @@ export class Interior {
   /** A light: remembered where it falls on the screen, in the measures of the moment. */
   glow(kind, p, reach) { const [x, y] = this.s.camera.at, deep = kind === 'fire' || kind === 'embers'; this.glows.push({ kind, at: this.s.project(p), k: this.s.scale(p), reach, fresh: !deep || p[1] - y > .45 * Math.abs(p[0] - x) }); return this; } // A fire shines at who can look into its grate.
   /** What shines around a flame: painted with the thing itself, so that who stands in front hides it. */
-  halos() { const { s, night } = this; for (const g of this.glows) if (g.fresh) { g.fresh = false; const hot = g.kind === 'fire' || g.kind === 'embers'; if (g.kind === 'moon' || !night && g.kind !== 'fire') continue; const q = g.k * (night ? { lamp: .34, hanging: .4, candle: .16, fire: .42, embers: .25 }[g.kind] : .4); s.pool(g.at, q, q * .85, hot ? '#ff7a2a' : '#ffe7a8', night ? g.kind === 'candle' ? .8 : .6 : .5); } }
+  halos() { const { s, night } = this; for (const g of this.glows) if (g.fresh) { g.fresh = false; const hot = g.kind === 'fire' || g.kind === 'embers'; if (g.kind === 'moon' || !night && g.kind !== 'fire' && g.kind !== 'oil') continue; const q = g.k * (night ? { lamp: .34, hanging: .4, candle: .16, oil: .24, fire: .42, embers: .25 }[g.kind] : g.kind === 'oil' ? .24 : .4); s.pool(g.at, q, q * .85, hot ? '#ff7a2a' : '#ffe7a8', night ? g.kind === 'candle' ? .8 : .6 : .5); } }
 
   // -- the shell
   floors() {
@@ -187,13 +187,13 @@ export class Interior {
   }
   /** The light over everything: the sun and the sky through the windows, or lamps, candles and fires. */
   light() {
-    const { s, night, look } = this, W = s.width;
+    const { s, night, look } = this, W = s.width; if (look.smoke) s.group({ filter: s.soft(24), op: night ? .3 : .42 }, () => { for (const [x, y, rx, ry, o] of look.smoke) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${look.haze ?? '#cfc3a4'}" opacity="${o}"/>`); });
     if (night) {
-      const REACH = { lamp: 3.4, hanging: 4, candle: 2.2, fire: 2.8, moon: 1.5, embers: 1.6 }, TINT = { lamp: '#ffd890', hanging: '#ffdc9a', candle: '#ffcf8a', fire: '#ff9a4a', moon: '#7f9cf0', embers: '#ff7a3a' };
+      const REACH = { oil: 2.6, lamp: 3.4, hanging: 4, candle: 2.2, fire: 2.8, moon: 1.5, embers: 1.6 }, TINT = { oil: '#ffc070', lamp: '#ffd890', hanging: '#ffdc9a', candle: '#ffcf8a', fire: '#ff9a4a', moon: '#7f9cf0', embers: '#ff7a3a' };
       // Two lights in one picture: with the lamps lit, and as the game has it when it says that it is dark.
       s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light('#1d2346', () => { for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), look.curtain ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
       s.group({ 'data-dark': 'no' }, () => s.light(look.dusk ?? '#36406f', () => { for (const g of this.glows) { const q = (g.reach ?? REACH[g.kind]) * g.k * (g.far ? .7 : 1); s.pool(g.at, Math.min(1500, q), Math.min(1000, q * .72), TINT[g.kind], g.kind === 'moon' ? .5 : 1); if (g.kind !== 'moon') s.pool([g.at[0], g.at[1] + q * .1], Math.min(1900, q * 1.9), Math.min(1100, q * 1.1), '#b97f55', .5); } for (const q of this.panes) if (!this.look.curtain) s.pool(q.at, q.k * q.w * 1.3, q.k * q.h, '#6f8ce6', .55); }));
-    } else s.light(look.day ?? '#b4a4a4', () => { for (const q of this.panes) s.pool(q.at, Math.min(1300, q.k * (q.w + 2.6)), Math.min(900, q.k * (q.h + 1.4)), q.sunny ? '#fff0cc' : '#f2e8d2', q.sunny ? 1 : .8); s.pool([W / 2, 640], 1100, 420, '#ffe6c0', .62); s.pool([W / 2, 250], 1000, 420, '#f6e2be', .5); for (const g of this.glows) if (g.kind === 'fire' || g.kind === 'embers') s.pool(g.at, g.k * 1.3, g.k * .9, '#ffb35a', .7); });
+    } else s.light(look.day ?? '#b4a4a4', () => { for (const q of this.panes) s.pool(q.at, Math.min(1300, q.k * (q.w + 2.6)), Math.min(900, q.k * (q.h + 1.4)), q.sunny ? '#fff0cc' : '#f2e8d2', q.sunny ? 1 : .8); s.pool([W / 2, 640], 1100, 420, '#ffe6c0', .62); s.pool([W / 2, 250], 1000, 420, '#f6e2be', .5); for (const g of this.glows) if (['fire', 'embers', 'oil'].includes(g.kind)) s.pool(g.at, g.k * (g.kind === 'oil' ? g.reach ?? 1.5 : 1.3), g.k * (g.kind === 'oil' ? (g.reach ?? 1.5) * .7 : .9), '#ffb35a', .7); });
     return this;
   }
 }

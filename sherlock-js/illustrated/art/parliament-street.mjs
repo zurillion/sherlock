@@ -6,7 +6,7 @@
 import { BLOCKS, CLOCK, CLUB, GATE, GROUNDS, LAMPS, LION, MANSARD, PAVILIONS, POLICE, STABLES, STREET, TREES, TURN, VAN, WALLS, view } from '../area/parliament.mjs';
 import { drum, frustum } from './masonry.mjs';
 import { Pile } from './pile.mjs';
-import { arc, CREAM, INK, IRON, PAVE, PORTLAND, WOODS, ashlar, box2, bricks, dark, doorway, leaf, mix, paint, pale, pane, ring, slates, sunIn, terrace, tiers, townScene } from './town.mjs';
+import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, doorway, leaf, paint, pale, pane, lantern, ring, slates, sunIn, terrace, tiers, townScene } from './town.mjs';
 
 const SUN = sunIn(TURN), STONE = '#e2d9c0', RED = '#a04a33', GRANITE = '#aaa69c', LEAD = '#5b5f6b', GOLD = '#e9c56a';
 /** The courses of stone in the brick of the police, from the top of the granite upwards. */
@@ -16,12 +16,6 @@ const banded = (from, to, gap, h) => bricks(RED, { bands: stripes(from, to, gap,
 // ------------------------------------------------------------------ the corners of Derby Gate
 /** Where along a face a point is: the faces that do not look to a quarter of the compass too. */
 const along = ([ax, ay], [bx, by]) => { const L = Math.hypot(bx - ax, by - ay), u = [(bx - ax) / L, (by - ay) / L]; return ([x, y]) => x * u[0] + y * u[1]; };
-/** A lantern with four panes on a bracket: `wall` is where its iron arm comes from. */
-function lantern(T, [x, y, z], r, h, wall) {
-  T.add(ring(x, y, r + .05, r + .05, 8), [z - .1, z + h + .5], s => { const c = T.tint([x, y, z]), iron = c(IRON), k = s.scale([x, y, z]), e = s.camera.at, P = (u, w, a, t) => [x + u * a, y + w * a, z + t], A = [[-1, -1], [1, -1], [1, 1], [-1, 1]], up = z + h + .3; if (wall) s.line([[x, y, up], [...wall, up]], { stroke: iron, sw: Math.max(1.6, k * .05) }).line([[x + (wall[0] - x) * .4, y + (wall[1] - y) * .4, up], [...wall, up - .45]], { stroke: iron, sw: Math.max(1.2, k * .035) });
-    const sides = A.map((a, i) => [a, A[(i + 1) % 4]]).filter(([a, b]) => (a[0] + b[0]) * (e[0] - x) + (a[1] + b[1]) * (e[1] - y) > 0); for (const [a, b] of sides) s.poly([P(...a, r * .66, 0), P(...b, r * .66, 0), P(...b, r, h), P(...a, r, h)], { fill: T.night ? '#ffe2a0' : c('#c3cfc8'), stroke: iron, sw: Math.max(1.4, k * .03) }); if (T.night) s.poly([P(0, 0, 0, h * .2), P(1, 0, r * .3, h * .45), P(0, 0, 0, h * .8), P(-1, 0, r * .3, h * .45)], { fill: '#fffbe2' });
-    for (const [a, b] of sides) s.poly([P(...a, r * 1.2, h), P(...b, r * 1.2, h), P(...b, r * .35, h + .2), P(...a, r * .35, h + .2)], { fill: iron, stroke: INK, sw: .8 }); s.line([[x, y, z + h + .18], [x, y, up]], { stroke: iron, sw: Math.max(1.4, k * .04) }); for (const [a, b] of sides) s.poly([P(...a, r * .74, -.05), P(...b, r * .74, -.05), P(...b, r * .7, .02), P(...a, r * .7, .02)], { fill: iron }); if (T.night) { const m = [x, y, z + h / 2]; s.glows.push({ at: s.project(m), k, w: .5, h: .6, from: s.out.length, points: [s.project(m)] }); } }, 'lantern');
-}
 /** A window of a bar: under a flat curved head, frosted below, small panes above. */
 function barWindow(p, c, b, w, h, v) {
   const C = q => v.c(q), a = c - w / 2, k = w * .2, head = (g = 0) => [[a - g, b - g], [a + w + g, b - g], [a + w + g, b + h], ...arc(c, b + h, w / 2 + g, k + g, 0, 180, 12), [a - g, b + h]]; p.poly(head(.1), { fill: C('#6a3a24'), stroke: v.ink, sw: 1 }).poly(head(), { fill: v.night ? '#ffcd76' : C('#7f8d88'), stroke: v.ink, sw: .8 });
@@ -156,4 +150,3 @@ export const STAND = {
 };
 export const parliamentStreet = townScene(10, 'Parliament Street', view(10), { sun: SUN, haze: 135 }, T => { street(T); T.cabs({ front: { at: [-12.1, -12.4], heading: 90 }, back: { at: [-12.1, -19.4], heading: 90 } }); T.people(STAND[10], { z: PAVE }); }, { warm: [620, 360] });
 export const scotlandYard = townScene(11, 'Scotland Yard', view(11), { sun: SUN, haze: 135 }, T => { yard(T); T.people(STAND[11], { z: 0 }); }, { warm: [760, 420], wet: .5, mist: [[1000, 505, 300, 18, .5]] });
-void mix;

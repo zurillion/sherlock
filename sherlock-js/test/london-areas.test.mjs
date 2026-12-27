@@ -10,6 +10,7 @@ const LONDON = {
   camden: { plan: await import('../illustrated/area/camden.mjs'), art: await import('../illustrated/art/camden-street.mjs'), here: [32, 33, 34, 35, 36, 37, 38, 39, 102] },
   sidmouth: { plan: await import('../illustrated/area/sidmouth.mjs'), art: await import('../illustrated/art/sidmouth-street.mjs'), here: [40, 41, 42, 43, 44] },
   parliament: { plan: await import('../illustrated/area/parliament.mjs'), art: await import('../illustrated/art/parliament-street.mjs'), here: [10, 11] },
+  slater: { plan: await import('../illustrated/area/slater.mjs'), art: await import('../illustrated/art/slater-street.mjs'), here: [12, 13] },
 };
 const WAY = Object.fromEntries(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((d, i) => [d, i * 45])), bearing = ([x, y]) => (Math.atan2(x, y) * 180 / Math.PI + 360) % 360, apart = (a, b) => Math.abs((a - b + 540) % 360 - 180);
 const within = ([a, b, c, d], [x, y], m = 0) => x > a + m && x < c - m && y > b + m && y < d - m, wallOf = ([x0, y0, x1, y1], { x, y }) => y > y0 && y < y1 ? x === x0 ? [-1, 0] : x === x1 ? [1, 0] : null : x > x0 && x < x1 ? y === y0 ? [0, -1] : y === y1 ? [0, 1] : null : null;
@@ -21,7 +22,8 @@ for (const [key, { plan, art, here }] of Object.entries(LONDON)) {
     assert.deepEqual(Object.keys(all).map(Number).sort((a, b) => a - b), here); assert.deepEqual(Object.keys(plan.EYES).map(Number).sort((a, b) => a - b), here); for (const id of here) assert(whole[id], `${id}`);
     for (const id of here) for (const e of rooms.get(id).exits) {
       if (!e.target || !here.includes(e.target) || !(e.direction in WAY)) continue; const way = WAY[e.direction], name = `${id} ${e.direction}`, H = roomOf(id) ?? roomOf(e.target);
-      const door = H?.f.doors.find(d => d.ids.includes(id) && d.ids.includes(e.target)) ?? H?.f.windows.find(w => e.gate && w.gate === e.gate); if (H && door?.gate) assert.equal(door.gate, e.gate, name); if (H) assert(door, name);
+      const door = H?.f.doors.find(d => d.ids.includes(id) && d.ids.includes(e.target)) ?? H?.f.windows.find(w => e.gate && w.gate === e.gate); if (H && door?.gate) assert.equal(door.gate, e.gate || rooms.get(e.target).exits.find(b => b.target === id)?.gate, name); if (H) assert(door, name);
+      // A door may be known to the game from one side only, as the hidden one of the den: then that side says which it is.
       // From a room the way is that of the wall; in the open air it is where the door, or the next place, is seen.
       if (roomOf(id)) { const out = roomOf(id).r.rects.map(q => wallOf(q, door)).find(Boolean), t = (H.H.turn - (plan.TURN ?? 0)) * Math.PI / 180, [u, v] = out, d = north([u * Math.cos(t) - v * Math.sin(t), u * Math.sin(t) + v * Math.cos(t)]); assert(apart(bearing(d), way) < 1, name); }
       else { const a = all[id].at, b = door ? plan.place(H.name)([door.x, door.y]) : all[e.target].at; assert(apart(bearing([b[0] - a[0], b[1] - a[1]]), way) < 50, `${name}: ${bearing([b[0] - a[0], b[1] - a[1]]).toFixed(0)}`); }

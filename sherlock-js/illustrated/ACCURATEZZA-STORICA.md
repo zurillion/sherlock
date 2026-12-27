@@ -172,6 +172,21 @@ Vedi [sidmouth-street.md](locations/sidmouth-street.md).
 
 Vedi [parliament-street.md](locations/parliament-street.md).
 
+### Slater Street e la fumeria d’oppio (2)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Case di tessitori, di mattoni, tre piani, con le finestre larghe in alto | [Sclater Street](https://spitalfieldslife.com/?p=179100), 1718–20; [i telai e le finestre](https://blog.westminster.ac.uk/international/caged-birds-london-brief-history-club-row-live-animal-market/) | Documentato; che Slater Street sia Sclater Street è una nostra ipotesi |
+| Negozio di uccelli, gabbie, muro ad archi dello scalo merci | [Tower Hamlets](https://www.towerhamlets.gov.uk/lgnl/leisure_and_culture/local_attractions/cultural_trail/brick_lane_location_2.aspx) | Documentati il mercato e il muro; il negozio è nostro |
+| Vicolo scuro, parete gialla, porta azzurra a punta, insegna a cinque lati | Il disegno del gioco originale | Vince il gioco |
+| Letti di assi a due piani su pali quadrati | [Stampa da Dollman](https://commons.wikimedia.org/wiki/File:An_opium_den_in_London%27s_East_End_with_men_lying_on_wooden_b_Wellcome_V0019172.jpg) | Documentato |
+| Lampade di ottone col vetro, vassoio, pipa di bambù | Science Museum: [lampade](https://collection.sciencemuseumgroup.org.uk/objects/co158451/opium-smoking-set), [pipa](https://collection.sciencemuseumgroup.org.uk/objects/co8188717/opium-pipe-pipe-smoking-equipment) | Documentato |
+| Muri neri, finestra rappezzata con la carta, soffitto rotto, stuoie, tende sporche | [Greenwood, 1874](https://www.sites.google.com/view/droodiana/books/james-greenwood-an-opium-smoke-in-tiger-bay); [The Graphic, 1889](https://www.jack-the-ripper-tour.com/generalnews/a-night-in-the-opium-dens/) | Documentato |
+| Lanterna sulla porta, braciere, sgabello | [Doyle](https://en.wikisource.org/wiki/The_Adventures_of_Sherlock_Holmes_(1892,_US)/The_Man_with_the_Twisted_Lip) | Letteratura, non documento |
+| Insegna e foglietti in cinese | [Carte rosse e arancioni a Limehouse](https://www.ourmigrationstory.org.uk/oms/chinese-limehouse-and-mr-ma-and-son) | Le carte sono documentate, le parole le abbiamo scelte noi |
+
+Vedi [slater-street.md](locations/slater-street.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -366,6 +381,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
 | La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
+| C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
 | Un grammofono suona notturni di Chopin | Il repertorio di quegli anni non lo conferma |
@@ -375,6 +391,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 ## 8. Che cosa non abbiamo trovato
 
 - Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
+- Una Slater Street a Londra; il colore dei mattoni di Sclater Street e la forma delle insegne cinesi di Limehouse.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
 - Le pensiline originali di Leatherhead, i colori del ferro, i segnali.
@@ -391,6 +408,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnate Slater Street e la fumeria d’oppio, con le loro fonti |
 | 27 dicembre 2026 | Disegnati Parliament Street e il cortile di Scotland Yard, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Camden Street e la casa di Basil a Londra, nove luoghi, con le loro fonti |
 | 27 dicembre 2026 | Disegnate Sidmouth Street e la stanza del maggiore Ffoulkes, cinque luoghi, con le loro fonti |

@@ -381,6 +381,16 @@
    "name": "Scotland Yard"
   },
   {
+   "key": "slater-street",
+   "room": 12,
+   "name": "Slater Street"
+  },
+  {
+   "key": "opium-den",
+   "room": 13,
+   "name": "The opium den"
+  },
+  {
    "key": "camden-street",
    "room": 32,
    "name": "Camden Street"
