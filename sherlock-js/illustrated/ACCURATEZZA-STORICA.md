@@ -281,6 +281,11 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
   e la [sequoia gigante](https://en.wikipedia.org/wiki/Sequoiadendron_giganteum), dal 1853; vicino a Camberley, nel Surrey, un viale è
   del 1865. In un giardino di vent’anni sono alberi giovani, non giganti.
 - **La siepe folta (75)**: [biancospino, prugnolo, agrifoglio](https://en.wikipedia.org/wiki/Hedge).
+- **Il corpo e la scheggiatura (88)**: il trucco della pistola legata a una pietra viene da
+  [*The Problem of Thor Bridge*](https://sherlock-holm.es/stories/html/thor.html) (1922). Il gioco ne conserva i segni
+  di polvere sulla mano, il segno fresco sulla pietra e l’arma in acqua. Dal racconto prendiamo ciò che il gioco non
+  dice: il corpo all’imboccatura e i quindici piedi fra il corpo e il segno. Là il segno è sul bordo inferiore del
+  parapetto; qui sul bordo superiore interno, l’unico che si veda dal luogo del gioco.
 - **Il ponte di arenaria (57)**: la pietra del posto è la [Bargate](https://en.wikipedia.org/wiki/Bargate_stone),
   un’arenaria color miele cavata intorno a Godalming. Che un ponte come questo fosse di Bargate è un’ipotesi nostra;
   gli archi a punta sono dell’originale, e vanno d’accordo con una villa neogotica.
@@ -337,6 +342,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Il corpo di Mrs Brown è all’imboccatura del ponte e il parapetto ha la scheggiatura, come in *The Problem of Thor Bridge*. Le distanze sono quelle del racconto |
 | 27 dicembre 2026 | Disegnati gli ultimi quattro personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco, con le loro fonti. La carnagione di Daphne è un filo più rosata. I due agenti si vedono in tutti i luoghi da cui portano via i corpi |
 | 27 dicembre 2026 | Disegnate Portman Street e le quattro stanze di Tricia Fender, con le loro fonti. Il cestino da cucito dei Jones ora è uguale a quello di Tricia |
 | 27 dicembre 2026 | Disegnata Tricia Fender, e Mrs Jones dopo la confessione; ridisegnato il corpo nella biblioteca, perché le somigli. Aggiunte le fonti sull’abito da passeggio e sul lutto delle vedove |

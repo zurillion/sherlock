@@ -34,7 +34,7 @@ export const POSTS = { 11: { room: 92, at: [58, STREET + .4], down: [58.2, -.4] 
 // one outside), a turn (0: it faces north) and a size. `in`: what it is in or on at the start.
 // `main` ones are named from afar too. The notes say what the game itself tells who examines them.
 export const THINGS = {
-  46: { name: 'Cadavere di donna', main: true, room: 88, at: [-47.6, -72.4], turn: 200, size: [.8, 1.8], note: 'La signora Brown, uccisa con un colpo alla tempia: una donna di mezza età, il viso striato di sangue secco. A pochi passi dal ponte: nel pomeriggio di lunedì un agente la porta via.' },
+  46: { name: 'Cadavere di donna', main: true, room: 88, at: [-47.1, -70.6], turn: 186, size: [.8, 1.8], note: 'La signora Brown, uccisa con un colpo alla tempia: una donna di mezza età, il viso striato di sangue secco. È all’imboccatura del ponte: nel pomeriggio di lunedì un agente la porta via.' },
   47: { name: 'Biglietto accartocciato', in: 46, as: 'sul cadavere', room: 88, note: 'Sul cadavere. Fissa un appuntamento al ponte per le dodici e mezza. Firmato: P. F.' },
   92: { name: 'Pistola', main: true, in: 93, as: 'legata alla pietra', room: 88, lair: [-51.3, -67.1], note: 'È legata a una grossa pietra, in fondo al ruscello. Viene fuori solo di martedì, se al ponte c’è anche Lestrade: Holmes fruga nell’acqua (EXAMINE CLOSELY STREAM) e Lestrade la vede luccicare. Fino ad allora l’originale la tiene, invisibile, addosso a Lestrade.' },
   93: { name: 'Grossa pietra', room: 88, note: 'Il peso legato alla pistola.' },

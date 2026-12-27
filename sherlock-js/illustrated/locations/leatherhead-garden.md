@@ -105,9 +105,13 @@ capitozzati**. Di là i prati.
 
 ### 88, il ponte dal lato est
 Come l’originale: i due parapetti chiari del **ponte di arenaria (57)** che salgono a schiena d’asino, il sentiero
-giallo, l’acqua a destra. Accanto al sentiero, nell’erba, il **corpo della donna (46)**: di spalle, coperta dallo
-scialle fino al collo, senza ferite in vista; il **biglietto (47)** accartocciato vicino alla mano. Tutti e due
-spariscono quando nel gioco non ci sono più.
+giallo, l’acqua a destra. All’**imboccatura del ponte**, di traverso sul sentiero, il **corpo della donna (46)**:
+di spalle, coperta dallo scialle fino al collo, senza ferite in vista; il **biglietto (47)** accartocciato vicino
+alla mano. Tutti e due spariscono quando nel gioco non ci sono più. Sta lì perché il gioco riprende *The Problem of
+Thor Bridge*, dove la donna si uccide all’imboccatura e un peso legato all’arma con uno spago la fa volare oltre
+il parapetto. Sul bordo interno del **parapetto di destra**, sopra l’acqua dove la pistola va a finire e a quattro
+metri e mezzo dal corpo (nel racconto quindici piedi), c’è la **scheggiatura** che il gioco fa trovare a chi esamina
+il ponte da vicino: piccola e chiara, da cercare. Nessuno di quelli che si fermano qui la copre.
 
 ### 89, il ponte dal lato ovest
 Il ponte di fianco, con i suoi **tre archi a punta**, quello di mezzo più alto, riflessi nell’acqua.

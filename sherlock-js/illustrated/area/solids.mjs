@@ -1,7 +1,7 @@
 // The plan of leatherhead.mjs made solid: a list of flat faces and of drawn edges, in metres.
 // Every face says what it belongs to (`who`) and in which layer it is, so that roofs and upper
 // floors can be lifted off. No picture is stored: change the plan, and the model follows.
-import { BRIDGE, PLANKS, deck, opening } from './bridge.mjs';
+import { BRIDGE, CHIP, PLANKS, deck, opening } from './bridge.mjs';
 import { BEDS, THINGS, flowers, plants } from './garden.mjs';
 import { AROUND, HEDGE, HOUSES, PATHS, PAVEMENTS, PLATFORMS, POOL, RAILS, ROADS, SPOTS, WALLS, WATER, flows, foot, ground, place, places, trail } from './leatherhead.mjs';
 
@@ -142,6 +142,7 @@ function bridges(out) {
   const { x0, x1, y, base, half: hw } = BRIDGE, xw = SPOTS[89][0], xe = SPOTS[88][0], b = new Body(out, { layer: 'land', who: 'ponte di arenaria' }), open = opening;
   const n = 96, at = i => x0 + (x1 - x0) * i / n; for (let i = 0; i < n; i++) { const [a, c] = [at(i), at(i + 1)], [p, q] = [open(a), open(c)], lo = p !== null && q !== null ? [p, q] : [WATER - .8, WATER - .8]; for (const s of [-hw, hw]) { b.face([[a, y + s, lo[0]], [c, y + s, lo[1]], [c, y + s, deck(c) + .95], [a, y + s, deck(a) + .95]], STONE, { grade: true }); b.face([[a, y + s * .82, deck(a)], [c, y + s * .82, deck(c)], [c, y + s * .82, deck(c) + .95], [a, y + s * .82, deck(a) + .95]], '#e2cda0'); b.face([[a, y + s, deck(a) + .95], [c, y + s, deck(c) + .95], [c, y + s * .82, deck(c) + .95], [a, y + s * .82, deck(a) + .95]], '#eadbb4'); b.line([a, y + s, deck(a) + .95], [c, y + s, deck(c) + .95]); if (p !== null && q !== null) b.line([a, y + s * 1.004, p], [c, y + s * 1.004, q]); }
     b.face([[a, y - hw, deck(a)], [c, y - hw, deck(c)], [c, y + hw, deck(c)], [a, y + hw, deck(a)]], '#d3b77e'); if (p !== null && q !== null) b.face([[a, y - hw, p], [c, y - hw, q], [c, y + hw, q], [a, y + hw, p]], '#a08a62'); else if (p !== null || q !== null) { const x = p !== null ? c : a; b.face([[x, y - hw, WATER - .8], [x, y + hw, WATER - .8], [x, y + hw, p ?? q], [x, y - hw, p ?? q]], '#a08a62'); } }
+  { const { x, w, h } = CHIP, v = y + hw * .815, top = u => deck(u) + .95; b.face([[x - w / 2, v, top(x - w / 2)], [x + w / 2, v, top(x + w / 2)], [x + w * .1, v, top(x) - h], [x - w * .3, v, top(x) - h]], '#fffaf0', { edge: false }); }
   for (const x of [x0, x1]) for (const s of [-1, 1]) b.box([x - .3, y + s * 1.55 - .3, base - .8], [x + .3, y + s * 1.55 + .3, deck(x) + 1.25], '#dcc496'); ribbon(new Body(out, { layer: 'land', who: 'sentiero' }), [[xw, y], [x0 + .4, y]], 2.6, (u, v) => ground(u, v) + .08, '#d3b77e'); ribbon(new Body(out, { layer: 'land', who: 'sentiero' }), [[x1 - .4, y], [xe, y]], 2.6, (u, v) => ground(u, v) + .08, '#d3b77e');
   // The footbridge: two beams, planks, a rail on each side.
   const f = new Body(out, { layer: 'land', who: 'passerella' }), { x, a, c, z } = PLANKS; for (const s of [-.75, .6]) f.box([x + s, a, z - .28], [x + s + .15, c, z - .06], '#5a4026'); for (let v = a; v < c - .1; v += .28) f.box([x - .85, v, z - .06], [x + .85, v + .25, z], '#a98352', { edge: false });

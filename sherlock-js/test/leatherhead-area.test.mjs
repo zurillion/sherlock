@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { COMPASS, EYES, HOUSES, PATHS, POOL, SPOTS, WATERS, distance, flows, heading, place, places, trail } from '../illustrated/area/leatherhead.mjs';
+import { COMPASS, EYES, HOUSES, PATHS, POOL, SPOTS, WATER, WATERS, distance, flows, ground, heading, place, places, trail } from '../illustrated/area/leatherhead.mjs';
+import { BRIDGE, CHIP } from '../illustrated/area/bridge.mjs';
+import { THINGS } from '../illustrated/area/cast.mjs';
 
 const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), rooms = new Map(data.rooms.map(r => [r.id, r])), all = places();
 const HERE = [50, 51, 52, 53, 54, 55, ...Array.from({ length: 46 }, (_, i) => 56 + i), 104];
@@ -78,4 +80,9 @@ test('Every chimney goes up a wall, clear of doors, windows, stairs and eyes', (
 test('The window of the bedroom looks to the east, and the eye is inside its room', () => {
   const f = HOUSES.basil.floors[1], w = f.windows.find(w => w.gate === 102); assert.deepEqual(outward(f.rooms[0].rects, w), [1, 0]); assert(rooms.get(61).exits.some(e => e.gate === 102 && e.direction === 'E'));
   for (const [id, e] of Object.entries(EYES)) if (e.in) assert(roomOf(+id).rects.some(([a, b, c, d]) => e.at[0] > a && e.at[0] < c && e.at[1] > b && e.at[1] < d), id); void heading;
+});
+
+test('The dead woman lies in the mouth of the bridge, and the chip is over the water where the gun is, fifteen feet away', () => {
+  const [x, y] = THINGS[46].at, [u, v] = THINGS[92].lair, edge = BRIDGE.y + BRIDGE.inner; assert(x > BRIDGE.x1 && x < BRIDGE.x1 + 2 && Math.abs(y - BRIDGE.y) < BRIDGE.half);
+  assert(CHIP.x > BRIDGE.x0 && CHIP.x < BRIDGE.x1 && Math.abs(Math.hypot(CHIP.x - x, edge - y) - 4.57) < .3); assert(Math.abs(u - CHIP.x) < .5 && v > BRIDGE.y + BRIDGE.half); assert(ground(u, v) < WATER);
 });

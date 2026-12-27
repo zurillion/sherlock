@@ -2,13 +2,13 @@
 // bridges and people, each in its true place, painted from the farthest to the nearest. The
 // twenty-three places outside are this, seen from their own eye; so is what is behind a window.
 import { AROUND, HEDGE, HOUSES, WALLS, WATER, eye, ground, place } from '../area/leatherhead.mjs';
-import { BRIDGE, PLANKS, deck, opening } from '../area/bridge.mjs';
+import { BRIDGE, CHIP, PLANKS, deck, opening } from '../area/bridge.mjs';
 import { THINGS, flowers, plants } from '../area/garden.mjs';
 import { POSTS, THINGS as PROPS, slots } from '../area/cast.mjs';
 import { fallen, person, spotOf } from './cast.mjs';
 import { brick, facade, paint, townHouse } from './facades.mjs';
 import { MAKE } from './garden-things.mjs';
-import { SUN, land, lightInSky, veilOf } from './ground.mjs';
+import { SUN, land, lightInSky, onPath, veilOf } from './ground.mjs';
 import { OUTSIDE } from './interior.mjs';
 import { INK, Scene, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 import { Masonry } from './masonry.mjs';
@@ -89,7 +89,9 @@ class Country {
       const under = (a, b) => { const [p, q] = lo(a, b), m = opening((a + b) / 2), slope = (q - p) / (b - a); if (m !== null && e[2] - p < slope * (e[0] - a)) poly([[a, y - half, p], [b, y - half, q], [b, y + half, q], [a, y + half, p]], '#8f7a56'); }, road = (a, b) => { if (e[2] - deck(a) > (deck(b) - deck(a)) / (b - a) * (e[0] - a)) { poly([[a, y - inner, deck(a)], [b, y - inner, deck(b)], [b, y + inner, deck(b)], [a, y + inner, deck(a)]], '#cfb176'); if (k > 9) for (let i = 0; i < 3; i++) { const p = a + r() * (b - a), q = y + (r() * 2 - 1) * (inner - .1), h = deck(p) + .004; s.poly([[p, q, h], [p + .05, q + .03, h], [p + .02, q + .09, h], [p - .04, q + .05, h]], { fill: tint(r() < .5 ? '#a98f59' : '#ecdcae') }); } } };
       const pier = x => { for (const sg of e[1] > y ? [-1, 1] : [1, -1]) { const h = deck(x) + 1.25; const at = [x - .3, y + sg * 1.55 - .3], g = Math.min(...[0, .6].flatMap(a => [0, .6].map(b => surface(at[0] + a, at[1] + b)))) - .05; s.box([...at, g], [.6, .6, h - g], tint(STONE), { hatch: false }); s.box([x - .37, y + sg * 1.55 - .37, h], [.74, .74, .13], tint(pale(STONE, .2)), { hatch: false }); } };
       const face = x => { const g = x === x1 ? 1 : -1, o = x + g * .36; if ((e[0] - x) * g > 0) s.poly([[x, y - half, WATER], [x, y + half, WATER], [x, y + half, deck(x)], [x, y - half, deck(x)]], { fill: tint(dark(STONE, .2)), stroke: INK, sw: .9 }); if (e[2] > deck(x)) poly([[x, y - inner, deck(x)], [o, y - inner, deck(x) - .02], [o, y + inner, deck(x) - .02], [x, y + inner, deck(x)]], '#cfb176'); };
-      for (const o of list) { if (o.end) { face(o.x); pier(o.x); continue; } const [a, b] = o.q, sg = e[1] > y ? -1 : 1; under(a, b); side(sg, a, b); road(a, b); side(-sg, a, b); }
+      // Where the gun struck: fresh stone, paler than the rest, bitten out of the edge of the parapet.
+      const chip = () => { const { x, w, h } = CHIP, at = (u, v) => [x + u * w, y + inner, deck(x + u * w) + wall - v * h]; s.poly([at(-.5, 0), at(.5, 0), at(.46, .5), at(.3, .85), at(.08, .8), at(-.12, 1), at(-.36, .7)], { fill: tint('#fdf6df'), stroke: INK, sw: .9 }); s.poly([at(-.5, 0), at(.5, 0), at(.42, .2), at(-.42, .2)], { fill: tint(dark(STONE, .38)) }); };
+      for (const o of list) { if (o.end) { face(o.x); pier(o.x); continue; } const [a, b] = o.q, sg = e[1] > y ? -1 : 1; under(a, b); side(sg, a, b); road(a, b); side(-sg, a, b); if (e[1] < y + inner && a < CHIP.x && b > CHIP.x) chip(); }
     }, 'bridge'); return this;
   }
   footbridge() {
@@ -116,7 +118,7 @@ class Country {
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */
   body() {
-    const { s } = this, T = PROPS[46], [x, y] = T.at, z = ground(x, y), c = this.tint([x, y, z]), th = T.turn / 57.29578, foot = box2(-.42, -1.1, .84, 2.5).map(p => turnOf(th, p)).map(([a, b]) => [a + x, b + y]), under = (p, q) => { const [a, b] = turnOf(th, [p, q]); return ground(a + x, b + y) - z; };
+    const { s } = this, T = PROPS[46], [x, y] = T.at, z = ground(x, y), c = this.tint([x, y, z]), th = T.turn / 57.29578, foot = box2(-.3, -1.1, .6, 2.5).map(p => turnOf(th, p)).map(([a, b]) => [a + x, b + y]), under = (p, q) => { const [a, b] = turnOf(th, [p, q]); return ground(a + x, b + y) - z; };
     this.put(foot, [z - .05, z + .5], () => s.frame([x, y, z], T.turn, () => {
       // Drawn on an upright sheet along her, from the crown of the head (a = 0) to the boots, like the people who stand.
       const p = s.plane([-.1, .9, 0], [0, -1, 0]), P = ([a, b]) => [a, b + under(-.1, .9 - a)], put = (d, fill, sw = 1.1) => p.poly(trace(d).map(P), { fill: c(fill), stroke: INK, sw }), fold = (l, o = {}) => p.lines(l.map(d => trace(d).map(P)), { sw: .9, op: .6, ...o }), r = dice(46);
@@ -131,7 +133,7 @@ class Country {
         fold(['M.3 .33 C.32 .22 .34 .1 .36 .02', 'M.46 .44 C.46 .3 .48 .14 .5 .02', 'M.64 .45 C.64 .32 .66 .16 .66 .02', 'M.82 .38 C.83 .28 .83 .16 .84 .03', 'M.22 .21 C.42 .27 .76 .27 1.02 .22', 'M.26 .32 C.46 .36 .7 .37 .88 .34'], { stroke: c('#5f4a63'), sw: 1.6, op: .55 }); fold(['M.21 .12 C.34 .2 .44 .3 .5 .44', 'M.72 .43 C.8 .34 .9 .24 1.02 .16'], { op: .5 });
         p.lines(Array.from({ length: 15 }, (_, i) => { const t = i / 14, a = [.9 + .23 * t ** .85, .34 - .29 * t]; return [a, [a[0] + .035 + r() * .012, a[1] - .03 - r() * .02]].map(P); }), { stroke: c('#6b6873'), sw: 1.4 });
         put('M.17 .19 C.12 .25 .03 .26 -.03 .2 C-.08 .14 -.07 .05 -.01 .02 C.06 -.01 .15 .01 .18 .07 C.2 .11 .2 .15 .17 .19 Z', '#5b4030'); put('M.12 .1 C.13 .15 .09 .18 .05 .17 C.01 .16 0 .11 .02 .08 C.05 .05 .1 .05 .12 .1 Z', '#6a4b38', .9); fold(['M.03 .15 C.05 .12 .08 .11 .11 .12', 'M-.04 .17 C-.02 .2 .03 .22 .08 .21', 'M-.05 .1 C-.04 .06 -.01 .04 .02 .04', 'M.14 .17 C.16 .14 .16 .1 .14 .07']); fold(['M-.02 .03 C-.06 .02 -.09 .03 -.13 .02', 'M0 .02 C-.04 0 -.08 .01 -.11 -.005'], { stroke: c('#4a3427'), sw: 1.4, op: .9 });
-        for (let i = 0; i < 26; i++) { const a = -.15 + r() * 1.95, h = .05 + r() * .06; p.line([P([a, -.03]), P([a + (r() - .5) * .05, h])], { stroke: c(r() < .5 ? '#5d7534' : '#8d9a4a'), sw: 1.3 }); }
+        for (let i = 0; i < 26; i++) { const a = -.15 + r() * 1.95, h = .05 + r() * .06, l = [P([a, -.03]), P([a + (r() - .5) * .05, h])], stroke = c(r() < .5 ? '#5d7534' : '#8d9a4a'), [u, v] = turnOf(th, [-.1, .9 - a]); if (onPath(u + x, v + y) < 0) p.line(l, { stroke, sw: 1.3 }); }
       });
       s.group({ 'data-object': 47 }, () => { const q = s.plane([-.24, 1.22, 0], [0, -1, 0]), h = under(-.24, 1.22), Q = l => l.map(([a, b]) => [a, b + h]); q.poly(Q([[0, .01], [.03, .075], [.09, .1], [.14, .065], [.17, .02], [.1, 0]]), { fill: c('#f4ecd2'), stroke: INK, sw: 1 }).poly(Q([[.03, .075], [.08, .045], [.14, .065], [.09, .1]]), { fill: c('#fffaf0'), stroke: INK, sw: .7 }).lines([Q([[.08, .045], [.1, 0]]), Q([[.08, .045], [0, .01]])], { sw: .7, op: .8 }); });
     }), 'body', s.view([x, y, z])[1] - .5); return this;
@@ -180,9 +182,9 @@ const GATES = { 51: [19], 52: [73, 75], 60: [73, 74], 63: [45], 81: [75], 93: [1
  *  the two policemen when they leave their gates. */
 const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 76: ['twelve'], 77: ['twelve'], 78: ['twelve'], 88: ['twelve'], 89: ['twelve'], 92: ['basil', 'major'], 93: ['major', 'eleven'] };
 /** Where people stand better for the eye than in the places the model gives them: how far across the picture, how far away, and if they look to the left. At the two gates everybody is on the pavement, before the wall, where the policeman of the gate can see them and be seen. */
-const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 78: { twelve: [560, 6] }, 88: { twelve: [600, 7.9, true], holmes: [800, 5.2], watson: [330, 5.5], lestrade: [975, 4.3], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
+const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 78: { twelve: [560, 6] }, 88: { twelve: [800, 6.55, true], holmes: [470, 4.8], watson: [320, 5.5], lestrade: [985, 4.35, true], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
 /** The gardener, who goes round the garden all day: the same measures. */
-const AT_WORK = { 63: [994, 7.4], 76: [200, 4.9], 77: [1455, 4.7], 78: [1435, 4.7], 79: [545, 5], 80: [480, 4.8], 81: [382, 5.8], 82: [478, 4.6], 83: [584, 5.8], 84: [372, 4.6], 85: [531, 5], 86: [485, 4.6], 87: [644, 3.6], 88: [500, 7.3], 89: [1330, 6.9], 90: [659, 5], 91: [226, 4.3] };
+const AT_WORK = { 63: [994, 7.4], 76: [200, 4.9], 77: [1455, 4.7], 78: [1435, 4.7], 79: [545, 5], 80: [480, 4.8], 81: [382, 5.8], 82: [478, 4.6], 83: [584, 5.8], 84: [372, 4.6], 85: [531, 5], 86: [485, 4.6], 87: [644, 3.6], 88: [580, 7.6], 89: [1330, 6.9], 90: [659, 5], 91: [226, 4.3] };
 /** Where everybody stands in a place outside, by name: [x, y, turned to the left]. */
 export function whereabouts(id, s = new Scene({ camera: eye(id) })) {
   // The place on the ground at some width of the picture, so far away.
