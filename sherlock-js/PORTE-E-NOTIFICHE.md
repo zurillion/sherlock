@@ -118,6 +118,32 @@ la porta non si vede, e `SOUTH` funziona solo se la stessa porta è già aperta 
 altro motivo: per esempio perché Holmes ha aperto lo sgabuzzino di Baker Street prima di
 uscire. L’immagine mostra la porta aperta o chiusa come dice il gioco.
 
+## Due porte che non si possono nominare
+
+In casa Brown la `side door` (56, fra lo studio e la camera padronale) e la `bedroom door`
+(53, fra il corridoio e la camera degli ospiti) non rispondono al loro nome. Trovata da chi
+gioca il 27 dicembre 2026.
+
+| Dove | Comando | Risposta, originale e ricostruzione |
+|---|---|---|
+| studio, 72 | `OPEN SIDE DOOR` | `I SEE NO SIDE THAT YOU CAN OPEN` |
+| studio, 72 | `OPEN DOOR` | `WHICH DOOR ?` |
+| studio, 72 | `OPEN ALL`, `CLOSE ALL` | apre o chiude le due porte e il cassetto |
+| corridoio, 70 | `OPEN BEDROOM DOOR` | `I SEE NO BEDROOM THAT YOU CAN OPEN` |
+| camera degli ospiti, 75 | `OPEN DOOR` | la apre: è l’unica porta |
+
+La causa è nel dizionario. Ogni parola vi compare una volta, con una sola classe: `$60` per i
+qualificatori (`WOODEN`, `ORNATE`, `FRONT`), `$50` per i nomi. `SIDE` (`$657D`) e `BEDROOM`
+(`$5E8D`) sono nomi, come servono in `EAST SIDE` e `BASILS BEDROOM`, ma queste due porte li
+usano come qualificatori: sono le sole entità del gioco a farlo. Quando il parser incontra un
+nome chiude il gruppo (`$AC7C`), quindi `DOOR` resta fuori e il gioco cerca una cosa che si
+chiami «side». La risposta infatti non dice `SIDE DOOR`. Scrivere il nome della porta non passa
+dalla classe, e `ALL` non passa dai nomi: per questo la descrizione è giusta e `OPEN ALL` funziona.
+
+Controprova sul programma originale in memoria: cambiando in `$6F` il byte `$5F` di ognuna delle
+due parole, `OPEN SIDE DOOR` e `OPEN BEDROOM DOOR` aprono le porte. La ricostruzione conserva il
+difetto; lo controlla `test/unnamed-doors.test.mjs`.
+
 ## Basil nella cassaforte
 
 Non è una porta condivisa, ma è una stranezza da ricordare, trovata da chi gioca

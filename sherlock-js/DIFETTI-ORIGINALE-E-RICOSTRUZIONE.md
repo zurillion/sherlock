@@ -42,6 +42,7 @@ alcun modo di sfruttarli.
 | Porta nascosta | lettura oltre la fine di un elenco (out-of-bounds read) | `$D46C` | riprodotto |
 | Parole del comando rilette dopo un contesto chiuso | lettura da un riferimento mancante | `$CFCF` | riprodotto |
 | Memoria degli ordini esaurita | esaurimento di risorse, ma controllato | `$C1D8` → `$A0EB` | riprodotto |
+| `SIDE DOOR` e `BEDROOM DOOR` non riconosciute | errore nei dati: parola con la classe sbagliata | dizionario, `$657D` e `$5E8D` | riprodotto |
 | `AND … AND` senza verbo | scrittura fuori dai limiti | `$AE1F` | avviso |
 | Virgolette cercate fuori dalla riga | lettura e scrittura di un byte fuori dai limiti | `$B085`, `$B095` | prosegue; può differire |
 | `HELLO ALL` | ciclo infinito | ciclo di ALL | saluta una volta e avvisa |
@@ -63,6 +64,9 @@ dentro una frase già iniziata (caso 4 qui sotto).
 - **Parole rilette.** Quando si chiude l’ultimo contesto di un personaggio, il
   programma ricarica le parole di lavoro dal record precedente anche se non è
   suo, o dalle teste delle liste se non ce n’è nessuno.
+- **Due porte senza nome.** Il dizionario dà `SIDE` e `BEDROOM` come nomi, non
+  come qualificatori: `OPEN SIDE DOOR` cerca un «side» e non lo trova. Vedi
+  [Porte condivise](PORTE-E-NOTIFICHE.md#due-porte-che-non-si-possono-nominare).
 - **Memoria esaurita.** Gli ordini in attesa hanno 752 byte. Quando finiscono
   il programma se ne accorge, scrive il messaggio della ROM, aspetta un tasto
   e chiede un nastro.
