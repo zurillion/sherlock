@@ -1,6 +1,7 @@
 // The models there are: what the page (../model-3d.html) needs to know of each area. The areas are
 // not joined to each other: from one to the next one goes by cab or by train, and the game does not
 // say how far. For a new one: its measures in plans.mjs, its bodies and its words here.
+import { CAMDEN } from './camden-solids.mjs';
 import { eye, foot, places } from './leatherhead.mjs';
 import * as leatherhead from './leatherhead.mjs';
 import { NOTES } from './notes.mjs';
@@ -22,4 +23,4 @@ const LEATHERHEAD = {
 };
 
 /** In the order of the menu: London, then the country. The first model shown, when nobody says which, is START. */
-export const AREAS = { portman: PORTMAN, leatherhead: LEATHERHEAD }, START = 'leatherhead';
+export const AREAS = { portman: PORTMAN, camden: CAMDEN, leatherhead: LEATHERHEAD }, START = 'leatherhead';

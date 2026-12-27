@@ -39,15 +39,15 @@
   <nav id="cast" aria-label="Personaggi"></nav>
   <fieldset id="layers" aria-label="Oggetti e porte"></fieldset>
   <p id="status" role="status"></p>
-  <p><a href="./">Gioca la versione illustrata</a> · <a href="./characters.html">I personaggi</a> · <a href="./model-3d.html?area=leatherhead">Il modellino di Leatherhead</a> · <a href="./model-3d.html?area=portman">Il modellino di Portman Street</a></p>
+  <p><a href="./">Gioca la versione illustrata</a> · <a href="./characters.html">I personaggi</a> · <a href="./model-3d.html?follow=no">I modellini delle aree</a></p>
 </main>
 <script type="module">
 import { showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio',
-  46: 'Corpo di donna', 47: 'Biglietto accartocciato', 60: 'Divano di felpa', 61: 'Scrivania', 64: 'Libretto di banca', 65: 'Biglietto', 67: 'Vestiti insanguinati', 71: 'Divano insanguinato', 72: 'Corpo', 76: 'Letto di Basil', 77: 'Pianoforte di Basil', 78: 'Grammofono', 87: 'Biglietto nella cassaforte', 88: 'Cartella dei piani militari', 90: 'Lettere' };
-const GATES = { 19: 'Portone aperto', 21: 'Porta di Holmes aperta', 45: 'Portone di quercia aperto', 48: 'Porta di quercia aperta', 49: 'Porta della sala da pranzo aperta', 50: 'Porta semplice aperta', 51: 'Porta decorata aperta', 52: 'Porta di Daphne aperta', 53: 'Porta della camera aperta', 54: 'Porta di legno aperta', 55: 'Porta massiccia aperta', 56: 'Porta laterale aperta',
-  62: 'Cassetto aperto', 66: 'Libreria aperta', 68: 'Porta robusta aperta', 69: 'Porta del salotto aperta', 70: 'Porta nord aperta', 73: 'Cancello posteriore aperto', 74: 'Porta sul retro aperta', 75: 'Passaggio nella siepe aperto', 86: 'Cassaforte aperta', 89: 'Cassaforte aperta', 102: 'Finestra aperta', 103: 'Porta di Tricia aperta' };
+  46: 'Corpo di donna', 47: 'Biglietto accartocciato', 60: 'Divano di felpa', 61: 'Scrivania', 64: 'Libretto di banca', 65: 'Biglietto', 67: 'Vestiti insanguinati', 71: 'Divano insanguinato', 72: 'Corpo', 76: 'Letto di Basil', 77: 'Pianoforte di Basil', 78: 'Grammofono', 80: 'Mucchio di rifiuti', 81: 'Biglietto strappato', 82: 'Cestino', 83: 'Biglietto a pezzi', 85: 'Biglietto che brucia', 87: 'Biglietto nella cassaforte', 88: 'Cartella dei piani militari', 90: 'Lettere' };
+const GATES = { 29: 'Porta nascosta aperta', 19: 'Portone aperto', 21: 'Porta di Holmes aperta', 45: 'Portone di quercia aperto', 48: 'Porta di quercia aperta', 49: 'Porta della sala da pranzo aperta', 50: 'Porta semplice aperta', 51: 'Porta decorata aperta', 52: 'Porta di Daphne aperta', 53: 'Porta della camera aperta', 54: 'Porta di legno aperta', 55: 'Porta massiccia aperta', 56: 'Porta laterale aperta',
+  62: 'Cassetto aperto', 66: 'Libreria aperta', 68: 'Porta robusta aperta', 69: 'Porta del salotto aperta', 70: 'Porta nord aperta', 73: 'Cancello posteriore aperto', 74: 'Porta sul retro aperta', 75: 'Passaggio nella siepe aperto', 79: 'Finestra di Basil aperta', 86: 'Cassaforte aperta', 89: 'Cassaforte aperta', 91: 'Porta di Basil aperta', 102: 'Finestra aperta', 103: 'Porta di Tricia aperta' };
 const { scenes, lights } = await (await fetch('./images/scenes.json')).json();
 const query = new URLSearchParams(location.search), pick = (list, key) => list.find(x => x.key === key) || list[0];
 const ALL = { key: 'all', name: 'Tutte insieme' }, places = [ALL, ...scenes];

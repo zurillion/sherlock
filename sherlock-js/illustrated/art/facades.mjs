@@ -147,4 +147,4 @@ export function townHouse(s, q, i, { night, veil, sun }) {
   for (const [d, a, b] of [['S', x0, x1], ['N', -x1, -x0], ['E', y0, y1], ['W', -y1, -y0]]) { const n = Math.max(1, Math.round((b - a) / 2.9)); for (let z = .9; z + 1.7 < q.low; z += 2.75) for (let j = 0; j < n; j++) { const c = a + (b - a) * (j + .5) / n, lit = r() < .22; if (r() < .12) continue; m.detail(d, [c - .5, z, c + .5, z + 1.5], (p, v) => { if (v.k < 3) { p.rect(c - .5, z, 1, 1.5, { fill: lit && night ? LAMPLIGHT : v.c('#59605c') }); return; } sashWindow(p, c, z, 1, 1.5, v, { lit }); }); } }
   m.paint(); s.random = old;
 }
-export { DIR, IRON, LAMPLIGHT, STONE, arc };
+export { DIR, IRON, LAMPLIGHT, STONE, arc, clear, gateway, inside, rows, span, strips };

@@ -369,6 +369,51 @@
    "key": "jones-door",
    "room": 93,
    "name": "Mrs Jones’ front door"
+  },
+  {
+   "key": "camden-street",
+   "room": 32,
+   "name": "Camden Street"
+  },
+  {
+   "key": "camden-front-yard",
+   "room": 102,
+   "name": "Basil’s front yard"
+  },
+  {
+   "key": "camden-back-yard",
+   "room": 39,
+   "name": "Basil’s back yard"
+  },
+  {
+   "key": "camden-hall",
+   "room": 33,
+   "name": "Basil’s entrance hall"
+  },
+  {
+   "key": "camden-passage",
+   "room": 34,
+   "name": "Basil’s passage"
+  },
+  {
+   "key": "camden-bedroom",
+   "room": 35,
+   "name": "Basil’s bedroom"
+  },
+  {
+   "key": "camden-kitchen",
+   "room": 36,
+   "name": "Basil’s kitchen"
+  },
+  {
+   "key": "camden-dining-room",
+   "room": 37,
+   "name": "Basil’s dining room"
+  },
+  {
+   "key": "camden-library",
+   "room": 38,
+   "name": "Basil’s library"
   }
  ]
 }

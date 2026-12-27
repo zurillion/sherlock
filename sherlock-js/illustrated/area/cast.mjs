@@ -2,12 +2,12 @@
 // where they stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places
 // inside a room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
 // and so that whoever draws the place from its point of view has them in the frame.
+import { T as street, YARD } from './camden.mjs';
 import { AROUND, HEDGE, HOUSES as VILLAGE, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, flows, ground } from './leatherhead.mjs';
-import { HOUSES, PLACE as all, areaOf, eye, foot, groundAt, place } from './plans.mjs';
-import { barred } from './portman.mjs';
+import { HOUSES, PLACE as all, areaOf, barred, eye, foot, groundAt, place } from './plans.mjs';
 import { Body } from './solids.mjs';
 
-const rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c';
+const rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c', IRON_ = '#23252b';
 /** If a place is in some model. */
 export const inArea = id => id in all;
 
@@ -48,8 +48,10 @@ export const THINGS = {
   76: { name: 'Letto di Basil', room: 61, at: [6.12, -4.95], turn: 0, size: [1.4, 2.05], seat: true, note: 'Disfatto. Un angolo del lenzuolo è strappato.' }, 77: { name: 'Pianoforte', room: 61, at: [7.45, -1.45], turn: 217, size: [1.5, 1.9], note: 'A coda, col coperchio alzato. Lo spartito è barocco.' }, 78: { name: 'Grammofono', room: 61, at: [8.55, -5.42], turn: 142, size: [.55, .55], note: 'C’è su un disco dei Notturni di Chopin.' },
   86: { name: 'Cassaforte', main: true, room: 47, at: [5.34, -8.3], turn: 90, size: [.6, .3], note: 'Nel muro accanto al camino. Si apre con OPEN WALL SAFE.' }, 87: { name: 'Biglietto incompiuto', in: 86, as: 'nella cassaforte', room: 47, note: 'Per la signora Brown: un invito al ponte, interrotto prima dell’ora.' }, 88: { name: 'Cartella Top Secret', in: 86, as: 'nella cassaforte', room: 47, note: 'C’è scritto «Top Secret. Military plans.», ed è vuota.' },
   60: { name: 'Divano di felpa', room: 67, at: [6.5, -4.7], turn: 0, size: [2.1, .9], seat: true, note: 'Nel salotto dei Brown.' },
+  // In Camden Street, at Basil's: three notes in code, each where he has thrown it.
+  80: { name: 'Mucchio di rifiuti', room: 39, at: street(YARD.pile), turn: -45, size: [1.7, 1.4], note: 'Accanto al bidone di mattoni della cenere. Dentro c’è un biglietto in codice strappato.' }, 82: { name: 'Cestino', room: 38, at: [3.95, 5.02], turn: 0, size: [.36, .36], note: 'Fra il camino e gli scaffali. Dentro c’è un biglietto in codice a pezzi.' }, 84: { name: 'Camino', room: 35, at: [2.94, 3.775], turn: 0, size: [.12, 1.15], note: 'Dentro brucia un biglietto. Il gioco distrugge il biglietto se non lo si prende in tempo.' },
   // What Holmes and the others can bring from London.
-  14: { name: 'Costume da cinese' }, 101: { name: 'Costume da vecchio' }, 22: { name: 'Lampada a olio' }, 25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato' }, 83: { name: 'Biglietto in codice a pezzi' }, 85: { name: 'Biglietto bruciacchiato' },
+  14: { name: 'Costume da cinese' }, 101: { name: 'Costume da vecchio' }, 22: { name: 'Lampada a olio' }, 25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato', in: 80, as: 'fra i rifiuti' }, 83: { name: 'Biglietto in codice a pezzi', in: 82, as: 'nel cestino' }, 85: { name: 'Biglietto che brucia', in: 84, as: 'nel camino' },
 };
 const TRAINS = { 54: { y: 80.15, front: -14, to: 1 }, 55: { y: 82.85, front: 26, to: -1 } }; // To London, east, from platform two.
 
@@ -69,7 +71,7 @@ export function obstacle(room, p) {
     if (!floor) for (const s of H.stairs) if (off([Math.min(s.from[0], s.to[0]) - s.w / 2 * (s.from[0] === s.to[0]), Math.min(s.from[1], s.to[1]) - s.w / 2 * (s.from[1] === s.to[1]), Math.max(s.from[0], s.to[0]) + s.w / 2 * (s.from[0] === s.to[0]), Math.max(s.from[1], s.to[1]) + s.w / 2 * (s.from[1] === s.to[1])], p) < .25) return 'stairs';
     for (const d of F.doors) if (d.ids.includes(room) && Math.hypot(d.x - p[0], d.y - p[1]) < .6) return 'door'; return null;
   }
-  if (areaOf(room) === 'portman') return barred(p); if (room === 54 || room === 55) return inside([PLATFORMS[room - 54]], p, .9) ? null : 'edge of the platform';
+  if (areaOf(room) !== 'leatherhead') return barred(room, p); if (room === 54 || room === 55) return inside([PLATFORMS[room - 54]], p, .9) ? null : 'edge of the platform';
   for (const s of flows) if (!(s.culvert && Math.abs(p[1] - s.culvert[1]) < 1) && distance(p, s.line) < s.w / 2 + 1.7) return 'water'; if (Math.hypot((p[0] - POOL.at[0]) / POOL.r[0], (p[1] - POOL.at[1]) / POOL.r[1]) < 1.6) return 'pool';
   for (const w of WALLS) { if (distance(p, [w.a, w.b]) < .7) return 'garden wall'; if (crosses(SPOTS[room], p, w.a, w.b)) return 'the other side of a wall'; } for (const q of [...AROUND.map(a => a.rect), HEDGE.rect]) if (off(q, p) < .45) return 'house';
   const [e, w] = [SPOTS[88], SPOTS[89]], f = SPOTS[90][0]; if (off([w[0] + 1.7, e[1] - 2.2, e[0] - 1.5, e[1] + 2.2], p) === 0 || off([f - 1.4, -82, f + 1.4, -72], p) === 0) return 'bridge';
@@ -175,6 +177,9 @@ const BUILD = {
   25(b) { b.box([-.22, -.3, 0], [.22, .3, .03], WHITE).box([-.18, .16, .03], [.18, .24, .034], '#3a3640', { edge: false }); }, 88(b) { b.box([-.2, -.27, 0], [.2, .27, .04], '#b58a4c').box([-.12, .02, .04], [.12, .14, .045], '#a8261f', { edge: false }); },
 };
 BUILD[86] = BUILD[89];
+BUILD[80] = b => { tube(b, [[0, .85, .7], [.24, .62, .5], [.44, .34, .3], [.52, .08]], '#7b705f', 11); for (const [x, y, c] of [[-.4, .15, '#c9b48a'], [.34, .22, '#5f7f4a'], [.12, -.3, '#b8452e'], [-.18, .34, '#e6dcc0'], [.42, -.1, '#3f6a66']]) b.box([x - .09, y - .07, .3], [x + .09, y + .07, .38], c); };
+BUILD[82] = b => { tube(b, [[0, .12], [.3, .17]], '#b98a52', 12); paper(b, .02, .02, .3, .16, .12); };
+BUILD[84] = b => { b.box([-.06, -.55, 0], [.02, -.32, 1.02], '#2a222b').box([-.06, .32, 0], [.02, .55, 1.02], '#2a222b').box([-.06, -.62, 1.02], [.16, .62, 1.08], '#2a222b').box([-.06, -.32, .8], [.02, .32, 1.02], '#3f7f93'); b.box([-.05, -.24, .12], [.06, .24, .2], IRON_, { edge: false }); tube(b, [[.2, .06, .16], [.32, .05, .12, 0, .02], [.5, .012]], '#f6a52e', 6, { kind: 'lit' }); };
 for (const id of [14, 101]) BUILD[id] = b => { const c = id === 14 ? '#2f5fa8' : '#7c6040'; tube(b, [[0, .34, .24], [.12, .32, .22], [.2, .12, .1]], c, 8); tube(b, [[.17, .14], [.2, .13], [.28, .1], [.32, .03]], id === 14 ? BLACK : '#4a4038'); };
 for (const id of [26, 64, 65, 81, 83, 85, 87, 90]) BUILD[id] = b => { if (id === 64) b.box([-.14, -.1, 0], [.14, .1, .04], '#7a2f28'); else paper(b, 0, 0, .02); };
 

@@ -50,7 +50,7 @@ niente reticelle del gas rivolte in giù (dal 1897) e niente automobili.
 
 ## 3. Le locazioni già disegnate
 
-Sessantasette, in due versioni, giorno e notte: le diciannove di questa sezione e, nella sezione 6, le venticinque
+In due versioni, giorno e notte. Qui Londra, i treni e il paese di Leatherhead; nella sezione 6 le venticinque
 stanze delle tre case di Leatherhead e i ventitré luoghi all’aperto.
 
 ### Baker Street (5 locazioni)
@@ -124,6 +124,23 @@ Vedi [leatherhead.md](locations/leatherhead.md).
 | Seconda porta, cortile, edera, scuderie, colori delle porte, buca delle lettere, lampioni | Cose comuni a Londra, senza un esemplare preciso | Ricostruito |
 
 Vedi [portman-street.md](locations/portman-street.md).
+
+### Camden Street e la casa di Basil a Londra (9)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Case a schiera: mattoni gialli, pianterreno a bugne, porte ad arco, balconcini, giardinetti con ringhiera | [Numeri 107–117](https://britishlistedbuildings.co.uk/101244158-107-117-camden-street-camden-town-with-primrose-hill-ward) e [una fotografia](https://www.londonpicturearchive.org.uk/view-item?i=108939) | Documentato |
+| Cappella con portico a mezzo cerchio e torre rotonda | Gli [Inwood, 1822–24](https://en.wikipedia.org/wiki/All_Saints,_Camden_Town). Il nome di oggi è [del 1920](https://www.british-history.ac.uk/survey-london/vol24/pt4/pp134-139) e non lo usiamo | Documentata; distanza dalla casa nostra |
+| Mattoni anneriti | [Camden Town verso il 1895](https://www.tate.org.uk/art/research-publications/camden-town-group/david-hayes-a-history-of-camden-town-1895-1914-r1104374) | Documentato |
+| Sala da pranzo azzurra, ventagli viola, porcellana bianca e blu | [Whistler, Lindsey Row](https://gutenberg.org/files/47363/47363-h/47363-h.htm) | Documentato il gusto |
+| Tela rossa sotto la lampada rossa; biblioteca gialla, scaffali rossi, busto di Ermes | [Wilde, Tite Street](https://marlandonwilde.blogspot.com/2024/02/the-interior-design-of-oscar-wildes.html) | Documentato il gusto |
+| Mobili neri | Godwin: [credenza](https://collections.vam.ac.uk/item/O8380), [tavolo](https://collections.vam.ac.uk/item/O18968) | Documentato |
+| Cucina con carta a finte piastrelle | [Un manuale del tempo](https://www.gutenberg.org/cache/epub/51590/pg51590-images.html) | Documentato il gusto |
+| Cassone della cenere, latrina, tinozze, filo del bucato | [Regole sulle fosse](https://gutenberg.org/files/54454/old/54454-h/54454-h.htm), [ricordi dei primi del Novecento](https://www.1900s.org.uk/1900s-back-garden.htm) | Documentato, le tinozze un po’ più tardi |
+| Casa di un piano solo fra le schiere | Il gioco fa passare dalla finestra della camera | Inventato |
+| Camera con stuoia e letto basso | Nessuna fonte sulla camera di uno scapolo | Ricostruito |
+
+Vedi [camden-street.md](locations/camden-street.md).
 
 ## 4. Gli oggetti
 
@@ -322,10 +339,12 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
 | Un grammofono suona notturni di Chopin | Il repertorio di quegli anni non lo conferma |
+| La casa di Basil a Camden Street ha una finestra da cui si entra a piedi | Le case della via hanno tre piani e un seminterrato |
 | I Brown, i Jones e Basil vivono in case con cancello, ponte e ruscello | Case, giardino e ruscello non sono mai esistiti |
 
 ## 8. Che cosa non abbiamo trovato
 
+- Una casa bassa con giardino in Camden Street, e la descrizione della camera di uno scapolo.
 - Fotografie delle stanze del museo di Baker Street.
 - L’interno di una terza classe del Great Northern con fotografie d’epoca.
 - Le pensiline originali di Leatherhead, i colori del ferro, i segnali.
@@ -342,6 +361,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Disegnate Camden Street e la casa di Basil a Londra, nove luoghi, con le loro fonti |
 | 27 dicembre 2026 | Il corpo di Mrs Brown è all’imboccatura del ponte e il parapetto ha la scheggiatura, come in *The Problem of Thor Bridge*. Le distanze sono quelle del racconto |
 | 27 dicembre 2026 | Disegnati gli ultimi quattro personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco, con le loro fonti. La carnagione di Daphne è un filo più rosata. I due agenti si vedono in tutti i luoghi da cui portano via i corpi |
 | 27 dicembre 2026 | Disegnate Portman Street e le quattro stanze di Tricia Fender, con le loro fonti. Il cestino da cucito dei Jones ora è uguale a quello di Tricia |

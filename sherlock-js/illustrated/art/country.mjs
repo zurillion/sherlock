@@ -159,7 +159,7 @@ function railings(s, p, q, z, h, c) {
 /** The outline round some points. */
 function hull(pts) { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = l => { const o = []; for (const q of l) { while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (q[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (q[0] - o.at(-2)[0]) >= 0) o.pop(); o.push(q); } return o.slice(0, -1); }; return p.length < 3 ? [] : [...half(p), ...half([...p].reverse())]; }
 /** How much of each light is left in sight by what was painted after it: `seen`, from 0 to 1. */
-function uncovered(s, lights) {
+export function uncovered(s, lights) {
   for (const g of lights) g.left = g.points.filter(([x, y]) => x > -60 && x < s.width + 60 && y > -60 && y < s.height + 60); if (!lights.length) return; const deep = []; let off = 0;
   for (let i = Math.min(...lights.map(g => g.from)); i < s.out.length; i++) {
     const o = s.out[i]; if (o.startsWith('<g')) { const out = /display="none"|transform=/.test(o); deep.push(out); off += out; } else if (o === '</g>') off -= deep.pop() ?? 0; else if (!off && o.startsWith('<path') && !/fill="none"| opacity="0?\.[0-7]/.test(o)) {

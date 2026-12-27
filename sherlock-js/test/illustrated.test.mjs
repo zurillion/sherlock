@@ -26,12 +26,15 @@ const HOUSES = { 56: [[76, 77], [19, 69]], 57: [[90], [50, 69, 89]], 58: [[90], 
 // The places in the open air of Leatherhead: only what is seen from there has a layer.
 const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [74]], 62: [[], []], 63: [[], [45]], ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => [76 + i, [[], []]])), 81: [[], [75]], 88: [[46, 47], []], 93: [[], [19]] };
 // Portman Street, and the rooms of Tricia Fender.
-const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] }, ROOMS = Object.keys({ ...HOUSES, ...PORTMAN }).map(Number).filter(id => id !== 45);
-for (const [room, [object, gate]] of Object.entries({ ...HOUSES, ...OPEN, ...PORTMAN })) LAYERS[room] = { object, gate };
+const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] };
+// The other streets and stations of London, and the houses that open on them.
+const LONDON = { 32: [[], [91]], 33: [[], [45, 91]], 34: [[82], [49, 50, 55]], 35: [[85], [45, 79]], 36: [[], [50, 74]], 37: [[], [49]], 38: [[82, 83], [55]], 39: [[80, 81], [74]], 102: [[], [79]] }, CITY = [32, 39, 45, 102], RANKS = [5, 18, 32, 45];
+const ROOMS = Object.keys({ ...HOUSES, ...PORTMAN, ...LONDON }).map(Number).filter(id => !CITY.includes(id));
+for (const [room, [object, gate]] of Object.entries({ ...HOUSES, ...OPEN, ...PORTMAN, ...LONDON })) LAYERS[room] = { object, gate };
 
 for (const scene of SCENES) test(`${scene.name}: the published pictures are the ones the drawing makes`, async () => {
   for (const light of LIGHTS) {
-    const svg = scene.draw(light.key);
+    KNOTS.length = 0; const svg = scene.draw(light.key); assert.deepEqual(KNOTS, [], 'nothing hides another in a circle');
     assert(svg === await image(scene, light), `run node illustrated/build.mjs ${scene.key} ${light.key}`);
     assert(!/NaN|undefined|Infinity/.test(svg), 'every coordinate is a number');
     assert(!/<script|<image|<foreignObject|(?:href|src)="(?!#)/.test(svg), 'the picture stands alone');
@@ -40,9 +43,11 @@ for (const scene of SCENES) test(`${scene.name}: the published pictures are the 
   }
 });
 
-test('every picture is possible: nothing covers what stands nearer, no hidden edge shows', () => {
-  for (const scene of SCENES) for (const light of LIGHTS) assert.deepEqual(audit(scene.draw, light.key).filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key}`);
-  // The check does see a mistake: a far box painted over a near one.
+for (const scene of SCENES) test(`${scene.name}: the picture is possible, nothing covers what stands nearer, no hidden edge shows`, () => {
+  for (const light of LIGHTS) assert.deepEqual(audit(scene.draw, light.key).filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key}`);
+});
+
+test('The check of the pictures does see a mistake: a far box painted over a near one', () => {
   const pair = order => () => { const s = new Scene({ camera: { at: [0, 0, 1.6], f: 800, hy: 360, cx: 800 }, seed: 1 }); for (const y of order) s.box([-.5, y, 0], [1, 1, 1.5], '#888888'); };
   assert.deepEqual(audit(pair([7, 4])), []); assert(audit(pair([4, 7])).some(f => f.kind === 'covers'));
 });
@@ -52,10 +57,10 @@ const figures = svg => [...new Set([...svg.matchAll(/<g ([^>]*data-who=[^>]*)>/g
   const get = name => tag.match(new RegExp(`data-${name}="([^"]*)"`))?.[1]; assert.match(tag, /display="none"/); return [get('who'), get('at'), get('pose'), get('paper')].filter(Boolean).join('/'); }))].sort();
 const STANDING = ['0/standing/alone', '1/standing/alone', '100/standing/alone', '3/standing/alone/no', '3/standing/alone/yes'];
 // Where the timetable of the game takes the others.
-const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [50, 92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 78, 88, 89, 104];
+const BASIL = [1, 3, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 50, 51, 53, 54, 55, 56, 61, 67, 92], MAJOR = [1, 50, 51, 52, 92, 93, 94, 96, 97], ELEVEN = [50, 92, 93, 94, 96, 97, 104], TWELVE = [50, 62, 76, 77, 78, 88, 89, 104];
 const GARDENER = [63, 64, 65, 67, 68, ...Array.from({ length: 16 }, (_, i) => 76 + i)], COOK = [65, 66, 68], MAID = [65], GERMAN = [1, 3, 18, 19, 20, 21, 22, 23, 50, 53, 54, 55];
 // Her own rooms, and where Holmes can take Tricia Fender, also when she is Mrs Jones.
-const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 23, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
+const TRICIA = [1, 2, 3, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 23, 32, 33, 34, 35, 36, 37, 38, 39, 102, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 104, ...Array.from({ length: 10 }, (_, i) => 92 + i)];
 const LESTRADE = '2/standing/alone', STRAKER = '4/standing/alone', LEATHERHEAD = [50, 53, 54, 55, 104, ...Object.keys({ ...HOUSES, ...OPEN }).map(Number)], aboard = at => [...STANDING, LESTRADE].map(figure => figure.replace('standing', at));
 const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}/${chair}/alone`, `${who}/${chair}/under`]), ...['alone', 'lap'].flatMap(pose => ['', '/no', '/yes'].map(paper => `3/${chair}/${pose}${paper}`))]);
 
@@ -70,8 +75,8 @@ test('Every scene holds Holmes under each identity, Watson and the others wherev
 test('Either cab can wait in front or behind, and either driver looks in through the roof', async () => {
   for (const scene of SCENES) for (const light of LIGHTS) {
     const svg = await image(scene, light), found = new Set([...svg.matchAll(/<g ([^>]*data-cab=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-cab="(\d+)" data-slot="(\w+)"/).slice(1).join('/'); }));
-    assert.deepEqual([...found].sort(), { 5: ['30/back', '30/front', '33/back', '33/front'], 18: ['30/back', '30/front', '33/back', '33/front'], 45: ['30/back', '30/front', '33/back', '33/front'], 1: ['30/inside', '33/inside'] }[scene.room] ?? [], scene.key);
-    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, { 5: ['31', '31', '34', '34'], 18: ['31', '31', '34', '34'], 45: ['31', '31', '34', '34'], 1: ['31', '34'] }[scene.room] ?? []);
+    assert.deepEqual([...found].sort(), scene.room === 1 ? ['30/inside', '33/inside'] : RANKS.includes(scene.room) ? ['30/back', '30/front', '33/back', '33/front'] : [], scene.key);
+    const drivers = [...svg.matchAll(/data-driver="(\d+)"/g)].map(m => m[1]).sort(); assert.deepEqual(drivers, scene.room === 1 ? ['31', '34'] : RANKS.includes(scene.room) ? ['31', '31', '34', '34'] : []);
     assert.deepEqual([...new Set([...svg.matchAll(/data-ride="(\w+)"/g)].map(m => m[1]))].sort(), { 1: ['moving', 'still'], 2: ['moving', 'still'], 3: ['moving', 'shunting', 'still'] }[scene.room] ?? [], scene.key);
   }
 });
@@ -93,25 +98,23 @@ test('The trains are solid: no piece hides another in a circle, and every axle h
   }
 });
 
-test('In the houses nothing hides another in a circle, nobody stands in the furniture, and the doors are those of the game', async () => {
+test('In the houses nobody stands in the furniture, and the doors are those of the game', async () => {
   const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), rooms = new Map(data.rooms.map(r => [r.id, r]));
   const inside = (q, p) => { let c = false; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; }); return c; };
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of ROOMS) {
-    KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `room ${id}`);
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, (id in FLAT ? 4 : 4 + [BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, [67], [95, 98, 99, 101]].filter(rooms => rooms.includes(id)).length), `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, (id in FLAT ? 4 : id in LONDON ? 3 + [BASIL, MAJOR, TRICIA].filter(rooms => rooms.includes(id)).length : 4 + [BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, [67], [95, 98, 99, 101]].filter(rooms => rooms.includes(id)).length), `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
     });
-    const [, gates] = HOUSES[id] ?? PORTMAN[id]; for (const e of rooms.get(id).exits) if (e.gate && ![20, 44].includes(e.gate)) assert(gates.includes(e.gate), `room ${id} has no door ${e.gate}`);
+    const [, gates] = HOUSES[id] ?? PORTMAN[id] ?? LONDON[id]; for (const e of rooms.get(id).exits) if (e.gate && ![20, 44].includes(e.gate)) assert(gates.includes(e.gate), `room ${id} has no door ${e.gate}`);
   }
 });
 
-test('The forty-eight places of Leatherhead are all drawn, and in the garden nothing hides another in a circle', async () => {
+test('The forty-eight places of Leatherhead are all drawn', async () => {
   const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), here = data.rooms.map(r => r.id).filter(id => id >= 50 && id <= 101), drawn = new Set(SCENES.map(s => s.room));
   assert.deepEqual(here.filter(id => !drawn.has(id)), []); assert.equal(Object.keys({ ...HOUSES, ...OPEN }).length, 48);
-  for (const id of Object.keys(OPEN).map(Number)) { KNOTS.length = 0; SCENES.find(s => s.room === id).draw('morning'); assert.deepEqual(KNOTS, [], `place ${id}`); }
 });
 
 test('Outside, everybody stands on the same side of the walls as the place itself, in the picture and in the model, and in front of the two gates there is room', () => {

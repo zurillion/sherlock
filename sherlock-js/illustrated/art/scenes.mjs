@@ -2,6 +2,8 @@
 import './basil.mjs';
 import './brown.mjs';
 import { cab } from './cab.mjs';
+import './camden.mjs';
+import { backYard, camdenStreet, frontYard } from './camden-street.mjs';
 import { closet } from './closet.mjs';
 import { compartment } from './compartment.mjs';
 import { outdoors } from './country.mjs';
@@ -90,4 +92,13 @@ export const SCENES = [
   { key: 'footbridge-north', room: 91, name: 'North side of the footbridge', draw: outdoors(91, 'North side of the footbridge') },
   { key: 'jones-gate', room: 92, name: 'Mrs Jones’ front gate', draw: outdoors(92, 'Mrs Jones’ front gate') },
   { key: 'jones-door', room: 93, name: 'Mrs Jones’ front door', draw: outdoors(93, 'Mrs Jones’ front door') },
+  { key: 'camden-street', room: 32, name: 'Camden Street', draw: camdenStreet },
+  { key: 'camden-front-yard', room: 102, name: 'Basil’s front yard', draw: frontYard },
+  { key: 'camden-back-yard', room: 39, name: 'Basil’s back yard', draw: backYard },
+  { key: 'camden-hall', room: 33, name: 'Basil’s entrance hall', draw: roomScene(33, 'Basil’s entrance hall') },
+  { key: 'camden-passage', room: 34, name: 'Basil’s passage', draw: roomScene(34, 'Basil’s passage') },
+  { key: 'camden-bedroom', room: 35, name: 'Basil’s bedroom', draw: roomScene(35, 'Basil’s bedroom') },
+  { key: 'camden-kitchen', room: 36, name: 'Basil’s kitchen', draw: roomScene(36, 'Basil’s kitchen') },
+  { key: 'camden-dining-room', room: 37, name: 'Basil’s dining room', draw: roomScene(37, 'Basil’s dining room') },
+  { key: 'camden-library', room: 38, name: 'Basil’s library', draw: roomScene(38, 'Basil’s library') },
 ];
