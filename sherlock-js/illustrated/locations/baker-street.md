@@ -80,10 +80,10 @@ perché la casa si regga; il gioco non li ha.
 
 **Dove le immagini non vanno d’accordo fra loro.** Ognuna era stata disegnata con misure sue. Messe insieme:
 
-- **La facciata.** L’immagine della strada mostra due finestre al primo piano, e la descrizione le dà tutte e
-  due a Holmes. Ma la prima è sopra il portone, e sopra il portone c’è il pianerottolo. Nella pianta la casa ha
-  una terza finestra a destra, appena fuori dal bordo dell’immagine: la camera ha la seconda e la terza. La
-  finestra sopra il portone, con le tende verdi di Holmes, resta una **stranezza dell’immagine**.
+- **La facciata** (corretta il 27 dicembre 2026). L’immagine della strada mostra due finestre al primo piano, e
+  prima erano tutte e due di Holmes, con le tende verdi. Ma la prima è sopra il portone, e sopra il portone c’è il
+  pianerottolo. Nella pianta la casa ha una terza finestra a destra, appena fuori dal bordo dell’immagine: la camera
+  ha la seconda e la terza. Ora la prima è la finestra del pianerottolo, senza tende verdi e con una luce sua.
 - **Il pianerottolo.** Nell’immagine è più largo della scala che gli sta sotto; nella pianta è largo quanto l’ingresso.
 - **La scala.** Nell’immagine dell’ingresso ha quindici gradini e molto spazio davanti; nella pianta è più corta e più ripida.
 - **La finestra in fondo al pianerottolo** è ad arco e colorata nell’immagine, a ghigliottina nel modellino.
@@ -249,8 +249,10 @@ sudest: le facciate corrono da destra verso sinistra e si perdono nella foschia.
 fumo; due gradini di pietra; **la porta nera ad arco**, sei pannelli, battente
 e cassetta delle lettere d’ottone, lunetta a ventaglio con «221 B»; accanto, la
 finestra del salotto di sotto; ai lati della porta due lanterne su bracci di
-ferro. Al primo piano le due finestre della camera di
-Holmes, alte fino al balcone di ferro, che poggia su mensole di pietra. Sopra, mattoni bruno-gialli. Cancellata
+ferro. Al primo piano, sopra la porta, la finestra del pianerottolo, con una tendina di lino
+abbassata per un terzo; poi la prima delle due finestre della camera di Holmes, con le tende verdi. La
+seconda è appena fuori dall’immagine, a destra. Sono alte fino al balcone di ferro, che poggia su
+mensole di pietra. Sopra, mattoni bruno-gialli. Cancellata
 nera a punte lungo il fossato del seminterrato, passaggio a scacchi.
 
 **La via.** Case gemelle una dopo l’altra, con i comignoli. Lampioni a gas a
@@ -262,8 +264,8 @@ posizioni, una vicina e una più indietro lungo il cordolo.
 
 **Luci.** *Mattina*: foschia dorata; il sole basso, alle spalle di chi guarda,
 scalda i mattoni e lascia in ombra il piano terra; lampioni spenti. *Notte*: blu cobalto sfumato come nella pubblicità,
-leggera nebbia, aloni dei lampioni, riflessi sul selciato, le due finestre di
-Holmes accese.
+leggera nebbia, aloni dei lampioni, riflessi sul selciato, la finestra di Holmes
+accesa; quella del pianerottolo è fioca, perché là c’è una sola fiamma a gas, in fondo.
 
 **Uscite.** Nord, portone: a destra.
 

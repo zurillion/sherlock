@@ -61,6 +61,7 @@ stanze delle tre case di Leatherhead e i ventitré luoghi all’aperto.
 | Sigari nel secchio del carbone, tabacco nella pantofola persiana, lettere fissate col coltello, «V.R.» a colpi di pistola, manoscritti negli angoli, cassa di latta | *The Musgrave Ritual* | Documentato |
 | Tavolo della chimica macchiato, diagrammi, violino, portapipe | *The Empty House* e il testo del gioco | Documentato |
 | Facciata: base bianca a bugne, porta ad arco con lunetta, balcone di ferro, cancellata | Fotografie del museo di Baker Street, solo l’esterno | Documentato |
+| Finestra del pianerottolo sopra il portone: tendina di lino con il cordone e la ghianda | Nessuna fonte cercata | Inventato |
 | Mattone bruno-giallo delle schiere georgiane | [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1217884) | Documentato |
 | Lampioni a gas accesi a mano | [Londonist](https://londonist.com/2013/12/romancing-the-dark-lamplights-of-victorian-london) | Documentato |
 | Mattonelle a encausto e zoccoli di lincrusta (dal 1877) all’ingresso | Building Conservation, [mattonelle](https://buildingconservation.com/articles/tiles/tiles.htm) e [lincrusta](https://buildingconservation.com/articles/lincrusta-walton/lincrusta-walton.html) | Ricostruito |
@@ -477,6 +478,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Baker Street: la finestra sopra il portone è del pianerottolo e non più di Holmes; le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Pianta e modellino di Baker Street, ricavati dalle immagini: la pianta è nostra |
 | 27 dicembre 2026 | Modellino di King’s Cross, ricavato dalle immagini: la grande tettoia è di traverso alla facciata, perché così dice il gioco; quella vera le sta dietro. Il cab della polizia si vede anche in King’s Cross Road |
 | 27 dicembre 2026 | Disegnati Old Mill Road con il mulino, il cab della polizia da fuori e da dentro, la carrozza di Basil; Straker seduto e l’agente 11 a cassetta. Con questi sono disegnati tutti i luoghi del gioco |

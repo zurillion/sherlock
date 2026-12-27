@@ -32,10 +32,11 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 
 ## 3. Le immagini
 
-- [ ] **Anello di Daphne**: aspetta una decisione. Il gioco non ne parla. Dice però che Basil è il suo fidanzato
-  (Straker, `$7371`) e che per quel legame Mrs Brown l’ha tolta dal testamento (la cuoca, `$79C4`).
-- [ ] **La finestra sopra il portone del 221B**: nell’immagine della strada ha le tende verdi di Holmes, ma lì dietro c’è
-  il pianerottolo ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)). Aspetta una decisione: correggerla o lasciarla.
+- [x] **Anello di Daphne**: deciso il 27 dicembre di non disegnarlo. Il gioco non ne parla.
+- [x] **La finestra sopra il portone del 221B**: ora è quella del pianerottolo, senza le tende verdi di Holmes
+  ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).
+- [ ] **Tende di Portman Street**: nelle case vicine sono disegnate davanti ai listelli dei vetri, mentre da fuori
+  devono stare dietro. A Baker Street è già corretto.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
 - [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.

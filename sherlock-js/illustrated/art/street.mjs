@@ -28,7 +28,7 @@ export function street(light) {
       s.path(parts.map(q => Scene.d(turn(q.map(p => s.project(p))), true)).join(''), { fill: fog, op: veil.toFixed(2) }); }
     if (i % 2 === 1) { const lx = x + 4.7; lamp(s, [lx, KERB + .4], night, i === 1 ? 0 : Math.min(.85, (-lx - 6) / 70 + .1), fog, glows); }
   }
-  const lit = holmes(s, night);
+  const front = s.plane([EAST - HOUSE, 0, 0]), lit = front.screen(3.75 + .62, 5.3), landing = front.screen(.95 + .62, 5.5);
   // The far fog and the far lamps on the wet road lie behind whatever stops at the kerb.
   const behind = g => g.foot[0] < 480; mist(s, night, fog, true); if (night) reflections(s, glows.filter(behind), r, 1.5);
   const waiting = cabs(s, { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }, night);
@@ -38,7 +38,7 @@ export function street(light) {
   if (night) {
     s.light('#4d5fb0', () => {
       for (const g of glows) s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); for (const g of glows) s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7);
-      for (const p of lit) s.pool(p, 210, 190, '#ffcf80', .95); s.pool([1010, 330], 300, 260, '#ffd9a0', .55); cabLights(s, waiting, false);
+      s.pool(lit, 210, 190, '#ffcf80', .95); s.pool(landing, 110, 150, '#e9a75c', .8); s.pool([1010, 330], 300, 260, '#ffd9a0', .55); cabLights(s, waiting, false);
     });
     for (const g of glows) { s.pool(g.at, g.k * 1.5, g.k * 1.5, '#ffdf9a', .62); s.pool(g.at, g.k * .4, g.k * .4, '#fffbe2', .95); }
     cabLights(s, waiting, true); reflections(s, glows.filter(g => !behind(g)), r);
@@ -72,10 +72,11 @@ function ground(s, night, r) {
   p.lines(flag, { sw: 1, op: .65 }); const stain = []; for (let i = 0; i < 26; i++) stain.push(box2(-r.range(1, 14), r.range(KERB + .3, AREA - .5), r.range(.3, .8), r.range(.2, .5))); p.polys(stain, { fill: '#7f755f', op: .2 });
 }
 
-export function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, blind } = {}) {
+/** A sash window. `inside` draws what hangs behind the glass: from the street the bars are in front of it. */
+export function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, blind, inside } = {}) {
   p.rect(a - .1, b - .02, w + .2, h + .12, { fill: '#e9dfc4', stroke: INK, sw: .9 }); p.rect(a, b, w, h, { fill: lit ? '#ffcb6b' : night ? '#27346f' : '#6e7470', stroke: INK, sw: .8 });
   if (!lit && !night) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h], [a, b + h]], { fill: '#d8cfae', op: .55 });
-  if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: lit ? '#ffe2a2' : '#cfc09a', stroke: INK, sw: .6 });
+  if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: lit ? '#ffe2a2' : '#cfc09a', stroke: INK, sw: .6 }); inside?.();
   const bars = []; for (let i = 1; i < cols; i++) bars.push([[a + w * i / cols, b], [a + w * i / cols, b + h]]); for (let i = 1; i < rows; i++) bars.push([[a, b + h * i / rows], [a + w, b + h * i / rows]]); if (detail) p.lines(bars, { stroke: '#e9dfc4', sw: 2.6 }).lines(bars, { sw: .5, op: .5 }); p.rect(a, b + h / 2 - .025, w, .05, { fill: '#e9dfc4', stroke: INK, sw: .5 });
   p.rect(a - .16, b - .2, w + .32, .1, { fill: '#3a2c22', op: .4 }); p.shift(0, 0, .08).rect(a - .16, b - .12, w + .32, .1, { fill: STUCCO, stroke: INK, sw: .9 });
 }
@@ -89,8 +90,8 @@ function house(s, x, i, night, r, glows) {
   if (mid) { const l = []; for (let z = GROUND + .3; z < (near ? 9.5 : TOP); z += near ? .15 : .4) l.push([[0, z], [HOUSE, z]]); p.lines(l, { sw: near ? .7 : .5, op: near ? .38 : .3 }); }
   if (near) { const l = [], tint = []; for (let z = GROUND + .3, n = 0; z < 8; z += .15, n++) for (let a = (n % 2) * .11; a < HOUSE - .2; a += .225) { l.push([[a, z], [a, z + .15]]); if (r() < .07) tint.push(box2(a, z, .225, .15)); } p.lines(l, { sw: .5, op: own ? .3 : .22 }).polys(tint, { fill: '#5a3a24', op: .35 }); }
   p.rect(-.02, TOP - .5, HOUSE + .04, .5, { fill: stucco, stroke: INK }); if (mid) p.lines([[[0, TOP - .15], [HOUSE, TOP - .15]], [[0, TOP - .35], [HOUSE, TOP - .35]]]);
-  // Windows: tall on the first floor, smaller above.
-  const wx = [.95, 3.75]; for (const [n, a] of wx.entries()) { const on = night && !own && (i * 7 + n * 3) % 5 === 0; sash(p, a, 4.12, 1.25, 2.45, { night, lit: on || own && night, detail: mid, rows: 4, blind: own ? 0 : [.2, 0, .5][(i + n) % 3] }); if (!own) p.poly(box2(a - .1, 6.7, 1.45, .22), { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); else p.poly([[a - .2, 6.69], [a + 1.45, 6.69], [a + 1.55, 7], [a - .3, 7]], { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); sash(p, a, 7.75, 1.15, 1.75, { night, lit: night && (i + n) % 4 === 1 && !own, detail: near, blind: .3 }); sash(p, a, 10.35, 1.15, 1.25, { night, detail: near, rows: 2 }); }
+  // Windows: tall on the first floor, smaller above. In our house the first one, over the door, is the landing's; the others are Holmes'.
+  const wx = [.95, 3.75]; for (const [n, a] of wx.entries()) { const on = night && !own && (i * 7 + n * 3) % 5 === 0; sash(p, a, 4.12, 1.25, 2.45, { night, lit: on || own && night, detail: mid, rows: 4, blind: own ? 0 : [.2, 0, .5][(i + n) % 3], inside: own ? () => (n ? drapes : landingBlind)(p, a, night) : null }); if (!own) p.poly(box2(a - .1, 6.7, 1.45, .22), { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); else p.poly([[a - .2, 6.69], [a + 1.45, 6.69], [a + 1.55, 7], [a - .3, 7]], { fill: mix(brick, '#c06a3a', .4), stroke: INK, sw: .8 }); sash(p, a, 7.75, 1.15, 1.75, { night, lit: night && (i + n) % 4 === 1 && !own, detail: near, blind: .3 }); sash(p, a, 10.35, 1.15, 1.25, { night, detail: near, rows: 2 }); }
   // Ground floor in channelled stucco.
   p.shift(0, 0, .06).rect(0, .14, HOUSE, GROUND - .14, { fill: stucco, stroke: INK, sw: 1.2 }); const g = p.shift(0, 0, .07); if (mid) { const l = []; for (let z = .5, n = 0; z < GROUND - .2; z += .42, n++) { l.push([[0, z], [HOUSE, z]]); if (near) for (let a = (n % 2) * .45; a < HOUSE; a += .9) l.push([[a, z], [a, z + .42]]); } g.lines(l, { sw: 1.3, op: .5 }).lines(l.map(q => q.map(([a, b]) => [a + .015, b - .02])), { stroke: '#fff6dc', sw: .8, op: .5 }); }
   if (near) { g.hatch([[0, 0], [HOUSE, 0], [HOUSE, .5], [4, .9], [2, .55], [0, .8]], { angle: 90, gap: .05, op: .3 }); const soot = []; for (let k = 0; k < 40; k++) { const a = r() * HOUSE; soot.push([[a, GROUND - .1], [a, GROUND - r.range(.2, .9)]]); } g.lines(soot, { sw: 1.1, op: .28 }); }
@@ -98,8 +99,8 @@ function house(s, x, i, night, r, glows) {
   if (near) s.floor(.142).rect(x + 2.4, AREA + .06, HOUSE - 2.4, -AREA - .12, { fill: '#15110f', stroke: INK }).rect(x, AREA + .06, .72, -AREA - .12, { fill: '#15110f', stroke: INK });
   if (near) sideRail(s, x + .72);
   door(s, g, x, i, night, near, own, glows); if (near) sideRail(s, x + 2.4);
-  sash(g, 3.55, 1.05, 1.6, 2.1, { night, lit: night && i % 3 === 1, detail: mid, rows: 2, cols: 2, blind: own ? .35 : .2 });
-  if (near) { const q = g.shift(0, 0, .05), cu = own ? '#efe3c4' : '#d8c8a0'; for (const m of [0, 1]) { const X = v => m ? 5.15 - v : 3.55 + v; q.poly(trace('M0 3.15 L.7 3.15 C.62 2.4 .4 1.9 .1 1.6 L.14 1.05 L0 1.05 Z', 16).map(([a, b]) => [X(a), b]), { fill: cu, op: night ? .55 : .85, stroke: INK, sw: .7 }); } }
+  const lace = () => { const cu = own ? '#efe3c4' : '#d8c8a0'; for (const m of [0, 1]) { const X = v => m ? 5.15 - v : 3.55 + v; g.poly(trace('M0 3.15 L.7 3.15 C.62 2.4 .4 1.9 .1 1.6 L.14 1.05 L0 1.05 Z', 16).map(([a, b]) => [X(a), b]), { fill: cu, op: night ? .55 : .85, stroke: INK, sw: .7 }); } };
+  sash(g, 3.55, 1.05, 1.6, 2.1, { night, lit: night && i % 3 === 1, detail: mid, rows: 2, cols: 2, blind: own ? .35 : .2, inside: near ? lace : null });
   balcony(s, p, near, mid);
   railings(s, x, i, near, mid, own);
 }
@@ -162,14 +163,18 @@ export function lamp(s, [x, y], night, veil, fog, glows) {
   if (!veil) return draw(); draw(); const a = s.project([x, y, 0]); s.poly2([[a[0] - .5 * k, a[1]], [a[0] + .5 * k, a[1]], [a[0] + .5 * k, a[1] - 4.5 * k], [a[0] - .5 * k, a[1] - 4.5 * k]], { fill: fog, op: (veil * .75).toFixed(2), filter: s.soft(3) });
 }
 
-/** What can be seen of the sitting room through its two windows. */
-function holmes(s, night) {
-  const p = s.plane([EAST - HOUSE, 0, 0], [1, 0, 0]).shift(0, 0, .01), out = [], c = '#33513a'; for (const a of [.95, 3.75]) {
-    if (night) p.poly(box2(a, 5.6, 1.25, .95), { fill: '#a8402c', op: .35 }); for (const m of [0, 1]) { const X = v => m ? a + 1.25 - v : a + v; p.poly(trace('M0 6.57 L.5 6.57 C.46 5.8 .36 5.2 .12 4.95 L.16 4.12 L0 4.12 Z', 16).map(([q, z]) => [X(q), z]), { fill: c, stroke: INK, sw: .8, op: .92 }); }
-    out.push(p.screen(a + .62, 5.3));
-  }
-  // The balcony stands in front of the glass.
-  balcony(s, s.plane([EAST - HOUSE, 0, 0]), true, true); return out;
+/** What can be seen of the sitting room through its window: the wallpaper, and the drapes the room has inside. */
+function drapes(p, a, night) {
+  if (night) p.poly(box2(a, 5.6, 1.25, .95), { fill: '#a8402c', op: .35 });
+  for (const m of [0, 1]) { const X = v => m ? a + 1.25 - v : a + v; p.poly(trace('M0 6.57 L.5 6.57 C.46 5.8 .36 5.2 .12 4.95 L.16 4.12 L0 4.12 Z', 16).map(([q, z]) => [X(q), z]), { fill: '#33513a', stroke: INK, sw: .8, op: .92 }); }
+}
+
+/** Over the front door there is the landing: no drapes, a linen blind a third of the way down with its lath, cord and acorn. The gas of the
+ *  landing is one small flame, at the other end: at night the window is only a dim glow. */
+function landingBlind(p, a, night) {
+  const w = 1.25, low = 5.76; p.rect(a, 4.12, w, 2.45, { fill: night ? '#ffbe6a' : '#5d5f5c' }); if (!night) p.poly([[a, 4.86], [a + w, 5.4], [a + w, 6.57], [a, 6.57]], { fill: '#d8cfae', op: .35 });
+  p.rect(a, low, w, 6.57 - low, { fill: night ? '#ffe6ae' : '#dccfa8', stroke: INK, sw: .7 }).rect(a, low, w, .06, { fill: night ? '#e0ad66' : '#b9a87c', stroke: INK, sw: .6 });
+  p.line([[a + w / 2 + .1, low], [a + w / 2 + .1, low - .22]], { sw: 1.2 }).poly(ring(a + w / 2 + .1, low - .255, .03, .042, 10), { fill: '#8a5a34', stroke: INK, sw: .8 });
 }
 
 export function reflections(s, glows, r, more = 1) {
