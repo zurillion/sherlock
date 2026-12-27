@@ -4,8 +4,9 @@
 import * as camden from './camden.mjs';
 import * as leatherhead from './leatherhead.mjs';
 import * as portman from './portman.mjs';
+import * as sidmouth from './sidmouth.mjs';
 
-export const PLANS = { portman, camden, leatherhead };
+export const PLANS = { portman, camden, sidmouth, leatherhead };
 const PLACES = Object.fromEntries(Object.entries(PLANS).map(([key, plan]) => [key, plan.places()]));
 /** Every place of every plan, and the key of the plan it is in; null for a place that has none yet. */
 export const PLACE = Object.assign({}, ...Object.values(PLACES)), areaOf = id => Object.keys(PLACES).find(key => id in PLACES[key]) ?? null;

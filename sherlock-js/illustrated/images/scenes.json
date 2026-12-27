@@ -414,6 +414,31 @@
    "key": "camden-library",
    "room": 38,
    "name": "Basil’s library"
+  },
+  {
+   "key": "sidmouth-street",
+   "room": 40,
+   "name": "Sidmouth Street"
+  },
+  {
+   "key": "sidmouth-hall",
+   "room": 41,
+   "name": "The passage of the boarding-house"
+  },
+  {
+   "key": "sidmouth-lounge",
+   "room": 42,
+   "name": "The reading lounge"
+  },
+  {
+   "key": "sidmouth-landing",
+   "room": 43,
+   "name": "The first-floor passage of the boarding-house"
+  },
+  {
+   "key": "major-room",
+   "room": 44,
+   "name": "Major Ffoulkes’ room"
   }
  ]
 }

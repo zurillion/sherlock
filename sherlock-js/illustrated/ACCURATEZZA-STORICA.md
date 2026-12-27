@@ -142,6 +142,21 @@ Vedi [portman-street.md](locations/portman-street.md).
 
 Vedi [camden-street.md](locations/camden-street.md).
 
+### Sidmouth Street e la stanza del maggiore Ffoulkes (5)
+
+| Che cosa si vede | Su che cosa si basa | Grado |
+| --- | --- | --- |
+| Case di quattro piani e seminterrato, mattoni gialli, porte ad arco | [Survey of London](https://www.british-history.ac.uk/survey-london/vol24/pt4/pp70-79) | Documentato |
+| Chiesa con due torri in fondo alla via | [Chiesa scozzese di Regent Square](https://londonremembers.com/subjects/regent-square-church), 1827, oggi scomparsa | Documentata; distanza nostra |
+| Salotto con divano di crine, pianoforte, lampadario a gas, specchio macchiato | [Romanzo del 1908](https://gutenberg.org/files/865/865-h/865-h.htm) | Documentato, di pochi anni dopo |
+| Attaccapanni di ghisa; gong, linoleum, guida sulle scale | [Dresser](https://collections.vam.ac.uk/item/O1284807); [manuale per la casa](https://www.gutenberg.org/files/52314/52314-h/52314-h.htm) | Documentato |
+| Cartello «ROOMS» alla finestra | [Cartelli sui vetri, 1842](https://www.victorianlondon.org/houses/suburbanlodgings.htm) | Documentato l’uso, parola nostra |
+| Cassettiera da campo, scudo, sciabole, pugnali, narghilè, telo ricamato, cassetta di Bombay, casco | [Mobili da campagna](https://en.wikipedia.org/wiki/Campaign_furniture), [dhal](https://www.ngv.vic.gov.au/explore/collection/work/57984), [talwar](https://collections.vam.ac.uk/item/O474647/sword-unknown), [katar](https://en.wikipedia.org/wiki/Katar_(dagger)), [bidri](https://collections.vam.ac.uk/item/O16017/huqqa-base-unknown), [phulkari](https://collections.vam.ac.uk/item/O453734/phulkari-unknown/), [cassetta](https://collections.vam.ac.uk/item/O114347), [casco](https://militarysunhelmets.com/?p=5808) | Documentati i pezzi, la disposizione no |
+| Pelle di tigre a terra | [Fotografia del 1887](https://www.clevelandart.org/print/art/2016.266.4) | Documentato |
+| Casa divisa in stanze d’affitto | Il gioco ha un salotto comune e una «stanza» del maggiore | Dedotto |
+
+Vedi [sidmouth-street.md](locations/sidmouth-street.md).
+
 ## 4. Gli oggetti
 
 | Oggetto | Su che cosa si basa | Grado |
@@ -362,6 +377,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Data | Aggiunta |
 | --- | --- |
 | 27 dicembre 2026 | Disegnate Camden Street e la casa di Basil a Londra, nove luoghi, con le loro fonti |
+| 27 dicembre 2026 | Disegnate Sidmouth Street e la stanza del maggiore Ffoulkes, cinque luoghi, con le loro fonti |
 | 27 dicembre 2026 | Il corpo di Mrs Brown è all’imboccatura del ponte e il parapetto ha la scheggiatura, come in *The Problem of Thor Bridge*. Le distanze sono quelle del racconto |
 | 27 dicembre 2026 | Disegnati gli ultimi quattro personaggi: il giardiniere, la cuoca, la cameriera e l’agente tedesco, con le loro fonti. La carnagione di Daphne è un filo più rosata. I due agenti si vedono in tutti i luoghi da cui portano via i corpi |
 | 27 dicembre 2026 | Disegnate Portman Street e le quattro stanze di Tricia Fender, con le loro fonti. Il cestino da cucito dei Jones ora è uguale a quello di Tricia |

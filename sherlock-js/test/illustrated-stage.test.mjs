@@ -139,7 +139,7 @@ test('The Leatherhead train comes in at platform four and goes out from platform
 });
 
 test('A place without a picture still has its name', () => {
-  const { session } = game(), state = { ...session.request('state'), room: 40, name: 'elsewhere' }, stage = stageOf(state, session.game.world.entities, scenes);
+  const { session } = game(), state = { ...session.request('state'), room: 999, name: 'elsewhere' }, stage = stageOf(state, session.game.world.entities, scenes);
   assert.equal(stage.key, null); assert.equal(stage.name, 'elsewhere');
 });
 

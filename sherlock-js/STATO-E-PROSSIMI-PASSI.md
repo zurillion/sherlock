@@ -61,6 +61,8 @@ modellino che serve a controllarla
 ([descrizione](illustrated/locations/camden-street.md)). Per le strade di Londra ci sono ora una pianta
 (`area/city.mjs`), un costruttore di volumi (`area/town-solids.mjs`) e una cassetta di attrezzi per disegnarle (`art/town.mjs`).
 
+**Fatto: Sidmouth Street** e la stanza del maggiore (40–44), con il suo modellino ([descrizione](illustrated/locations/sidmouth-street.md)).
+
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 

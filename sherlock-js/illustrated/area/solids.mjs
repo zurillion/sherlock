@@ -49,8 +49,10 @@ export class Body {
 
   /** Every shape of roof of the plan; `wall` is the colour of what closes its ends. `within` says
    *  if a point is inside a room: where a roof leans on another part of the house it has no eaves. */
-  roof({ rect: [x0, y0, x1, y1], low, top, axis, lean, hip }, c, wall, { over = .35, timber, porch, within = () => false } = {}) {
+  roof({ rect: [x0, y0, x1, y1], low, top, axis, lean, hip, flat }, c, wall, { over = .35, timber, porch, within = () => false } = {}) {
     const e = .17, T = .28, w = x1 - x0, d = y1 - y0, soffit = blend(c, '#000000', .35), rim = blend(c, '#000000', .25), up = ([x, y, z]) => [x, y, z + T];
+    // Lead behind a parapet, with its coping.
+    if (flat) return this.box([x0 - e, y0 - e, low - .1], [x1 + e, y1 + e, low + flat], { w: wall, e: wall, s: wall, n: wall, top: c }).box([x0 - e - .08, y0 - e - .08, low + flat], [x1 + e + .08, y1 + e + .08, low + flat + .12], '#d8ccaa', { edge: false });
     // A piece of slope with its underside; `out` is the edge in the air, from p[0] to p[1].
     const piece = (p, out) => { this.face(p.map(up), c).face([...p].reverse(), soffit); if (out) this.face([p[0], p[1], up(p[1]), up(p[0])], rim).line(up(p[0]), up(p[1])).line(p[0], p[1]); };
     // The eaves, in short lengths; f(s, t): s along the edge from 0 to 1, t from the wall (0) to the edge (1).

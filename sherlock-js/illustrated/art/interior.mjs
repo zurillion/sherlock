@@ -114,7 +114,7 @@ export class Interior {
   shaft() {
     const { s, night, H } = this, h = this.f.z, lower = H.floors[0]; if (this.from === 'below') return;
     s.frame([0, 0, -h], 0, () => { const v = new Interior(s, H.stairs[0].ids[0], { night, main: false, from: 'above' }); v.steps = false; v.paint(); this.glows.push(...v.glows.map(g => ({ ...g, far: true }))); }); this.slab(this.room.rects[0], (lower.rooms.find(q => q.id === H.stairs[0].ids[0]).h ?? lower.h) - h, 0);
-    for (const w of this.walls) if (this.faces(w)) this.paintWall(w);
+    this.ceilings(); for (const w of this.walls) if (this.faces(w)) this.paintWall(w);
     s.frame([0, 0, -h], 0, () => { const v = new Interior(s, H.stairs[0].ids[0], { night, main: false, from: 'above' }); v.stairs(); v.pile.paint(); });
   }
   /** The stairs: under the ceiling, or `whole` as they show through the hole. */
@@ -128,7 +128,7 @@ export class Interior {
   /** What is beyond an opening, seen from the same eye. */
   through(p, a, b, w, h, d, t = this.H.thick ?? .16) {
     const { s, night } = this, hole = this.opening(p, a, b, w, h); if (!hole) return; s.clip2(hole, () => {
-      const other = d?.ids.find(q => q !== this.key); if (other === undefined || other !== 'well' && !this.f.rooms.some(q => q.id === other)) this.outside(); else if (this.main || other === 'well' || this.from === 'below') { const v = new Interior(s, other === 'well' ? `${this.house}-well` : other, { night, main: false, from: d }); v.paint(); if (d.open) this.glows.push(...v.glows.map(g => ({ ...g, far: true }))); } else s.poly2([[-9e3, -9e3], [9e3, -9e3], [9e3, 9e3], [-9e3, 9e3]], { fill: '#1a1210' });
+      const other = d?.ids.find(q => q !== this.key); if (other === undefined || other !== 'well' && !this.f.rooms.some(q => q.id === other)) this.outside(); else if (this.room.well && this.from !== 'below') { const v = new Interior(s, other, { night, main: false, from: d }); v.across = p; v.paint(); /* The landing on the other side of the stairs. */ } else if (this.main || other === 'well' || this.from === 'below') { const v = new Interior(s, other === 'well' ? `${this.house}-well` : other, { night, main: false, from: d }); v.paint(); if (d.open) this.glows.push(...v.glows.map(g => ({ ...g, far: true }))); } else s.poly2([[-9e3, -9e3], [9e3, -9e3], [9e3, 9e3], [-9e3, 9e3]], { fill: '#1a1210' });
       // The thickness of the wall.
       const c = this.look.trim ?? this.look.wood ?? '#6b4a30', q = (u, z, o) => p.at(u, z, -o); s.poly([q(a, b, 0), q(a, b + h, 0), q(a, b + h, t), q(a, b, t)], { fill: dark(c, .3), stroke: INK, sw: .9 }).poly([q(a + w, b, 0), q(a + w, b + h, 0), q(a + w, b + h, t), q(a + w, b, t)], { fill: dark(c, .14), stroke: INK, sw: .9 }).poly([q(a, b + h, 0), q(a + w, b + h, 0), q(a + w, b + h, t), q(a, b + h, t)], { fill: dark(c, .42), stroke: INK, sw: .9 }); if (b < .01) s.poly([q(a, .003, 0), q(a + w, .003, 0), q(a + w, .003, t), q(a, .003, t)], { fill: dark(c, .2), stroke: INK, sw: .9 });
     });
@@ -181,7 +181,7 @@ export class Interior {
     if (room.well && this.from !== 'below') { this.shaft(); return this; }
     if (this.steps !== false && !room.well) this.stairs(); if (!room.well) { this.floors(); for (const g of this.rugs) g(s.floor(.002)); if (this.main) this.sunlight(); for (const g of this.shadows) g(); } this.ceilings();
     // The walls come first: what is built against them, or into them, goes over.
-    const dressed = this.pile.parts; this.pile.parts = []; for (const w of this.walls) if (this.faces(w)) this.pile.add([w.a, w.b], [0, w.H], () => this.paintWall(w), `wall ${w.side}${w.at}`); this.pile.parts.push(...dressed);
+    const past = l => { if (!this.across) return true; const o = this.across.at(0, 0), n = this.across.at(0, 0, 1).map((v, i) => v - o[i]); return l.every(([x, y]) => (x - o[0]) * n[0] + (y - o[1]) * n[1] < .01); }, dressed = this.pile.parts.filter(q => past(q.foot)); this.pile.parts = []; for (const w of this.walls) if (this.faces(w) && past([w.a, w.b])) this.pile.add([w.a, w.b], [0, w.H], () => this.paintWall(w), `wall ${w.side}${w.at}`); this.pile.parts.push(...dressed);
     if (this.main && PEOPLE[this.id]) { const all = PEOPLE[this.id], across = q => { const [x, y] = s.view([...q.at, 0]); return x / y; }, middle = (across(all[0]) + across(all[3])) / 2; for (const q of all) this.pile.add(ring(...q.at, .24, .24, 8), [0, 1.9], () => person(s, q.dress ?? 'street', q.who, [...q.at, across(q) > middle], 0), 'person'); } // They look at each other.
     this.pile.paint(); return this;
   }

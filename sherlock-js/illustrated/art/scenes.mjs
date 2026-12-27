@@ -3,6 +3,8 @@ import './basil.mjs';
 import './brown.mjs';
 import { cab } from './cab.mjs';
 import './camden.mjs';
+import './sidmouth.mjs';
+import { sidmouthStreet } from './sidmouth-street.mjs';
 import { backYard, camdenStreet, frontYard } from './camden-street.mjs';
 import { closet } from './closet.mjs';
 import { compartment } from './compartment.mjs';
@@ -101,4 +103,9 @@ export const SCENES = [
   { key: 'camden-kitchen', room: 36, name: 'Basil’s kitchen', draw: roomScene(36, 'Basil’s kitchen') },
   { key: 'camden-dining-room', room: 37, name: 'Basil’s dining room', draw: roomScene(37, 'Basil’s dining room') },
   { key: 'camden-library', room: 38, name: 'Basil’s library', draw: roomScene(38, 'Basil’s library') },
+  { key: 'sidmouth-street', room: 40, name: 'Sidmouth Street', draw: sidmouthStreet },
+  { key: 'sidmouth-hall', room: 41, name: 'The passage of the boarding-house', draw: roomScene(41, 'The passage of the boarding-house') },
+  { key: 'sidmouth-lounge', room: 42, name: 'The reading lounge', draw: roomScene(42, 'The reading lounge') },
+  { key: 'sidmouth-landing', room: 43, name: 'The first-floor passage of the boarding-house', draw: roomScene(43, 'The first-floor passage of the boarding-house') },
+  { key: 'major-room', room: 44, name: 'Major Ffoulkes’ room', draw: roomScene(44, 'Major Ffoulkes’ room') },
 ];
