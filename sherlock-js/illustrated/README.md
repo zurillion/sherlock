@@ -153,19 +153,45 @@ di un cab o di un treno resta fermo lì sopra.
   non si illumina niente. I contorni vengono dalle stesse misure con cui sono disegnati gli interni (`out` in `exits.json`).
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
-  si vede davvero: un’uscita nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I
+  si vede davvero: un’uscita nascosta o troppo di sbieco non si illumina, e per lei c’è la freccia. I
   contorni stanno in `images/exits.json`, li scrive `node illustrated/build.mjs exits`, e una prova li ricalcola.
-- **L’uscita alle spalle**: passando in basso al centro compare una freccia, se fuori dal quadro c’è una sola uscita: dietro
-  chi guarda o di lato. Il clic fa come per le altre: apre la porta, anche se non si vede, poi la attraversa. La freccia è
-  disegnata come se fosse sul pavimento e punta dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi), mai
-  dentro il quadro. Quando è accesa vince su chi le sta sotto. Con due uscite fuori dal quadro non c’è: sarebbe ambigua.
+- **Le uscite che non si vedono**: passando in basso al centro compare una freccia. Vale per l’uscita alle spalle di chi
+  guarda o di lato, e per quella che starebbe nel quadro ma è nascosta da un muro o da un mobile. Il clic fa come per le
+  altre: apre la porta, anche se non si vede, poi la attraversa. La freccia è disegnata come se fosse sul pavimento e punta
+  dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi). Quando è accesa vince su chi le sta sotto. Dove le
+  uscite che non si vedono sono due (60, 73 e 79) le frecce sono due, una accanto all’altra: quella puntata si accende,
+  l’altra resta velata, e il cartellino dice la direzione.
+- **Quante**: si arriva con un clic dovunque porti un’uscita del gioco. Su 199 ne manca una, il NORTH del corridoio a
+  pianterreno dei Brown (69): porta dove porta già la scala, che si può cliccare.
 - **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
   buia non si clicca nessuna uscita e nessun oggetto, e da dentro un cab o un treno si può solo scendere. Finché sono chiuse, la
   libreria e la siepe danno solo il loro nome, che il gioco scrive già descrivendo il luogo.
 - **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce
   ([perché](../PORTE-E-NOTIFICHE.md#due-porte-che-non-si-possono-nominare)). Dove c’è una porta
   sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
-  BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`.
+  BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`. Nella camera dei Brown (73) la porta laterale non si vede e il gioco
+  non ne riconosce il nome: la sua freccia dà direttamente `OPEN ALL`, che apre anche l’altra.
+
+## I fumetti
+
+È un esperimento, idea di chi gioca: un’opzione delle due pagine («Fumetti»), spenta all’inizio e ricordata dal browser.
+Quando un personaggio parla, le sue parole compaiono in un fumetto sopra la testa, e la pagina aspetta. Un clic in
+qualunque punto, Invio o la barra spaziatrice vanno avanti; Esc salta quelli che restano. In basso a destra c’è scritto
+*continue ▸*, anche sull’ultimo. Se il discorso è lungo si divide in più fumetti, alla fine di una frase quando si può. Se
+parlano in più persone i fumetti vengono uno dopo l’altro, nell’ordine del gioco. Poi torna la riga dei comandi, o
+l’attesa riprende. Il codice è in `balloons.mjs`.
+
+- **Il gioco non ne sa nulla.** Le parole vengono dal testo che ha già scritto, e quel testo resta intero al suo posto. Le
+  regole, il caso e l’orologio non cambiano: durante un fumetto il tempo del gioco è fermo.
+- **Chi parla** si ricava dalla frase: la prima persona nominata prima delle virgolette, con un verbo come *says* o
+  *remarks*. Con un pronome («As he comes to he says») vale la prima persona del capoverso. È una nostra lettura del testo, non
+  un dato del gioco: controllata su tutte le frasi del programma e su 150 testi raccolti giocando.
+- **Che cosa non è un fumetto**: ciò che si legge (biglietti, etichette), ciò che dice Holmes e gli errori dei comandi. Un
+  biglietto letto ad alta voce resta dentro il discorso di chi lo legge.
+- **Dove sta**: sopra la testa se c’è posto, altrimenti di fianco, spostato per non coprire le altre facce. Se chi parla non è
+  nell’immagine (è buio, o è già andato via) il fumetto sta in basso, senza punta, con il nome. Chi parla e poi se ne va nello
+  stesso turno parla nell’immagine di prima. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
+- **Con TURBO non ci sono**: serve a far passare in fretta ciò che non interessa seguire.
 
 ## Come nasce un’immagine
 
@@ -254,3 +280,5 @@ a tratto nero sopra colori piatti e pieni.
   pende da una trave.
 - **La pianta del gioco comanda.** Le uscite stanno sulla parete giusta; quelle
   alle spalle di chi guarda si dichiarano nella descrizione.
+- **Nessuno copre ciò che conta.** Nessun personaggio sta davanti a un corpo, o a chi è sdraiato. Nella biblioteca dei Jones
+  tutti guardano il divano: `TOWARDS` in `interior.mjs` dice che cosa si guarda in una stanza. Altrimenti si guardano fra loro.

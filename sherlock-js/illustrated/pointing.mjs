@@ -7,6 +7,8 @@ const WORDS = { N: 'NORTH', S: 'SOUTH', E: 'EAST', W: 'WEST', NE: 'NORTHEAST', N
 const SECRET = [66, 75];
 /** Two doors that the game never recognises by their name: BEDROOM and SIDE are other words for it. */
 const UNNAMED = [53, 56];
+/** Where its two doors are all that opens in a room, OPEN ALL gets round that: from the master bed room of the Browns there is no other way through the side door. */
+const ONLY_DOORS = [73];
 
 /** The command that a way out is worth now, or null if there is nothing to click. A closed door is opened first; the next click goes through it. */
 export function commandOf(way, state, entities) {
@@ -16,7 +18,7 @@ export function commandOf(way, state, entities) {
   // Some doors belong to other rooms too, and from here the game does not see them: it is up to the game to say so.
   if (way.kind !== 'door' && way.kind !== 'window' || !gate.rooms.includes(state.room)) return go;
   const alone = state.exits.filter(e => e.gate && / door$/.test(entities[e.gate].name)).length === 1;
-  return UNNAMED.includes(gate.id) && alone ? 'OPEN DOOR' : `OPEN ${gate.name.toUpperCase()}`;
+  return !UNNAMED.includes(gate.id) ? `OPEN ${gate.name.toUpperCase()}` : alone ? 'OPEN DOOR' : ONLY_DOORS.includes(state.room) ? 'OPEN ALL' : `OPEN ${gate.name.toUpperCase()}`;
 }
 /** Of the ways that a picture shows, those that one can take now, with their command. `across` is what lies over the rails: a train that stands there
  * covers a part of it, but the game lets one cross all the same. */
@@ -24,12 +26,12 @@ export const waysNow = (ways, state, entities) => ways.flatMap(way => { const co
 /** From inside a cab or a train that stands still, one gets out by its door, or by the windows of a hansom, that has none. While it goes the game lets nobody out: nothing to click. */
 export const offNow = (ways, moving) => moving ? [] : ways.filter(way => way.out).map(({ shapes }) => ({ command: 'CLIMB OUT', shapes }));
 
-/** The arrow for the way out that is behind us, at the bottom of the picture: it lies on the floor and points to where the way is,
- * never into the picture. `touch` is where the mouse makes it appear. */
-export const BEHIND = { touch: [[600, 560], [1000, 560], [1000, 720], [600, 720]], top: 570 };
-export function arrow(degrees) {
-  const a = (degrees < 0 ? -1 : 1) * Math.max(90, Math.abs(degrees)) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
-  return [[-.2, -.75], [.2, -.75], [.2, .05], [.52, .05], [0, .75], [-.52, .05], [-.2, .05]].map(([u, v]) => { const x = u * cos + v * sin, near = 2.6 + v * cos - u * sin; return [Math.round(800 + 300 * x / near), Math.round(431 + 480 / near)]; });
+/** The arrows for the ways out that the picture does not show, at the bottom of it: they lie on the floor, side by side if they are two, and point to
+ * where the way is. Of the place of one, `at` is its middle, `aside` how far that is from ours, in metres, and `touch` where the mouse makes it appear. */
+export const ARROWS = { top: 570, places: n => Array.from({ length: n }, (_, i) => { const wide = n > 1 ? 280 : 400, at = 800 + (i - (n - 1) / 2) * wide; return { at, aside: (at - 800) * 2.6 / 300, touch: [[at - wide / 2, 560], [at + wide / 2, 560], [at + wide / 2, 720], [at - wide / 2, 720]] }; }) };
+export function arrow(degrees, aside = 0) {
+  const a = degrees * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  return [[-.2, -.75], [.2, -.75], [.2, .05], [.52, .05], [0, .75], [-.52, .05], [-.2, .05]].map(([u, v]) => { const x = u * cos + v * sin, near = 2.6 + v * cos - u * sin; return [Math.round(800 + 300 * (x + aside) / near), Math.round(431 + 480 / near)]; });
 }
 /** What a figure is made of, without mere lines and what is blurred: a whip and the smoke of a pipe go higher than the head, and steam than the chimney. */
 export const bodyOf = g => [...g.querySelectorAll('path, ellipse, circle, rect, polygon')].filter(e => e.getAttribute('fill') !== 'none' && !e.getAttribute('filter') && !e.closest('defs, clipPath, mask'));
@@ -112,7 +114,7 @@ export function near({ left, top, right, bottom }, { x, y }) {
  * if there is a train that takes passengers at this platform, and the things that the game sees in this `room`. */
 export function pointAt(box, { ready = () => true, exit = () => {}, person = () => {} }) {
   const label = document.createElement('div'); label.className = 'pointed-name'; label.hidden = true; box.append(label);
-  let ways = [], behind = [], entities = [], cabs = [], train = false, things = [], room = null, mouse = null, lit = [], frame = 0, head = null, sizes = null;
+  let ways = [], behind = [], spots = [], entities = [], cabs = [], train = false, things = [], room = null, mouse = null, lit = [], frame = 0, head = null, sizes = null;
   const top = () => [...box.querySelectorAll('.scene')].at(-1), bodies = g => bodyOf(g).filter(solid).map(e => e.getBoundingClientRect()), inRoom = g => +(g.closest('[data-in]')?.dataset.in ?? room) === room;
   /** The pieces of the picture that are this thing, less its mere shadow. */
   const pieces = (scene, id) => [...scene.querySelectorAll(`[data-object="${id}"], [data-gate="${id}"], [data-thing="${id}"]`)].filter(g => inRoom(g) && around(bodies(g)));
@@ -127,7 +129,7 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
   /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind, or what they hold; then a cab; then
    * a thing, if nothing hides it, and the small ones from a little way off; then the smallest way out; then what is always there, as the stream; then the train. */
   function under({ x, y }) {
-    const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e)), way = g => ({ command: ways[g.dataset.way].command, behind: 'behind' in ways[g.dataset.way], marks: [g, ...behind[g.dataset.way] ?? []] });
+    const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e)), way = g => ({ command: ways[g.dataset.way].command, behind: spots[g.dataset.way], marks: [g, ...behind[g.dataset.way] ?? []] });
     const back = here.find(e => e.matches('.behind .show'))?.closest('[data-way]'); if (back && ways[back.dataset.way] && (lit[0] === back || matchMedia('(hover: none)').matches)) return way(back);
     for (const e of here) { const g = e.closest('[data-who], [data-driver]'); if (g) { const held = partOf(e); if (held && g.contains(held)) return thing(scene, idOf(held), g); const who = +(g.dataset.who ?? g.dataset.driver); return { name: nameOf(who, entities), figure: true, marks: g.dataset.who ? [...scene.querySelectorAll(`[data-who="${who}"]`)] : [g] }; } }
     // The light of its lamps is a group of its own: the cab is the one with somebody on the box.
@@ -143,7 +145,7 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
   }
   /** Where the label goes: over the head of a person, also for what they hold, over a cab, a train or a thing, over the arrow, or by the mouse for the other ways out and for what takes half of the picture. */
   function spot(found, r) {
-    if (found.behind) return { x: box.clientWidth / 2, y: box.clientHeight * BEHIND.top / 720, over: 8 };
+    if (found.behind) return { x: box.clientWidth * found.behind.at / 1600, y: box.clientHeight * ARROWS.top / 720, over: 8 };
     if (found.thing && !found.holder) { const b = around(found.marks.flatMap(bodies), box.getBoundingClientRect()); if (b && b.right - b.left < box.clientWidth * .45 && b.bottom - b.top < box.clientHeight * .55) return { x: (b.left + b.right) / 2 - r.left, y: b.top - r.top, over: 8 }; }
     const at = !found.figure && !found.holder ? null : head ??= headOf((found.holder ? [found.holder] : found.marks).flatMap(bodyOf).map(e => e.getBoundingClientRect()));
     return at ? { x: at.x - r.left, y: at.y - r.top, over: 8 } : { x: mouse.x - r.left, y: mouse.y - r.top, over: 12 };
@@ -166,7 +168,8 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
     // Two outlines: one takes the mouse and never changes, the other is what one sees. Of what is across the rails the second is drawn behind the trains, and the one over there lights up with it.
     const make = (into, name, shapes) => { const p = document.createElementNS(SVG, 'path'); p.setAttribute('class', name); p.setAttribute('d', line(shapes)); into.append(p); }, group = i => { const g = document.createElementNS(SVG, 'g'); g.dataset.way = i; return g; }, far = scene.querySelector('[data-train="far"]'); behind = [];
     const line = shapes => shapes.map(l => `M${l.map(p => p.join(' ')).join('L')}Z`).join('');
-    ways.forEach((way, i) => { const g = group(i), back = 'behind' in way; if (back) g.setAttribute('class', 'behind'); make(g, 'touch', back ? [BEHIND.touch] : way.shapes); make(g, 'show', back ? [arrow(way.behind)] : way.shapes); svg.append(g);
+    const hidden = ways.flatMap((way, i) => ('behind' in way ? [i] : [])), places = ARROWS.places(hidden.length); spots = []; hidden.forEach((i, k) => { spots[i] = places[k]; });
+    ways.forEach((way, i) => { const g = group(i), back = spots[i]; if (back) g.setAttribute('class', 'behind'); make(g, 'touch', back ? [back.touch] : way.shapes); make(g, 'show', back ? [arrow(way.behind, back.aside)] : way.shapes); svg.append(g);
       if (way.across) { make(g, 'touch across', way.across); const under = document.createElementNS(SVG, 'g'), low = group(i); under.setAttribute('class', 'ways rails'); make(low, 'show', way.across); under.append(low); far.before(under); behind[i] = [low, far]; } });
     scene.append(svg); soon();
   };

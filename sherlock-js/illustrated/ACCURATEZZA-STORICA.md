@@ -480,6 +480,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 28 dicembre 2026 | Biblioteca dei Jones: spostati i personaggi, perché nessuno copra il corpo e tutti lo guardino. Nessuna fonte nuova: la disposizione è nostra |
 | 27 dicembre 2026 | Camden Street: i due passaggi ai lati della casa di Basil sono chiusi da un muro con una porta di assi, perché nel gioco dal cortile davanti non si va in quello di dietro. Il cortile davanti si guarda un poco più verso destra |
 | 27 dicembre 2026 | Portman Street: anche qui le tende stanno dietro i listelli dei vetri |
 | 27 dicembre 2026 | Baker Street: la finestra sopra il portone è del pianerottolo e non più di Holmes; le tende stanno dietro i listelli dei vetri |

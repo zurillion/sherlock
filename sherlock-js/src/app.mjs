@@ -57,13 +57,15 @@ $('compatibility').onchange=async()=>{
 };
 $('compat-picture-mode').onchange=()=>{savePreference('sherlock-compat-picture-mode',$('compat-picture-mode').value);spectrum.setPictureMode($('compat-picture-mode').value);};
 $('compat-scale').onchange=()=>{savePreference('sherlock-compat-scale',$('compat-scale').value);spectrum.setScale($('compat-scale').value);};
-async function showMessages(messages,options){
+async function showMessages(messages,options={}){
  const native=[];
  for(const message of messages){
   if(message.kind==='system'){$('game-status').textContent=state?.prototype_notice===message.text?gameStatus(state):'Messaggio del prototipo: '+message.text;$('game-status').hidden=false;continue;}
   appendScene(message);native.push(message);
  }
  if(spectrum.active)await spectrum.writeMessages(native,options);
+ // The illustrated version may show in the picture what is said, and wait until it has been read. TURBO does not wait.
+ if(STAGE?.say&&!options.turbo)await STAGE.say(messages,session.game.world.entities);
 }
 
 function svg(tag,attrs={}){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;}
@@ -125,10 +127,12 @@ document.addEventListener('keydown',e=>{if(e.target?.closest?.('#engine-select,d
 async function consumeCommand(result,epoch){
  let continuing=false;
  while(epoch===operationEpoch){
-  if(!result.running){update(result.state);await showMessages(result.messages,{complete:true,continuing});waitControls(null,false);return;}
+  if(result.state&&!result.turbo)await STAGE?.before?.(result.messages,result.state,session.game.world.entities);
+  if(epoch!==operationEpoch)return;
+  if(!result.running){update(result.state);await showMessages(result.messages,{complete:true,continuing,turbo:result.turbo});waitControls(null,false);return;}
   waitControls(result.job,result.can_interrupt);
   if(result.state)update(result.state);else setClock(result.clock);
-  await showMessages(result.messages,{complete:false,continuing});continuing=true;
+  await showMessages(result.messages,{complete:false,continuing,turbo:result.turbo});continuing=true;
   if(epoch!==operationEpoch)return;
   $('spectrum-status').textContent=canInterrupt?'Attesa in corso: Invio interrompe; MORE continua la pagina.':'Comando in corso…';
   // Let each native clock frame be painted before executing the next minute.

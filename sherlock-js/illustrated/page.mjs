@@ -4,6 +4,7 @@
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
+import { balloonsIn, balloonsOption } from './balloons.mjs';
 import { speaker } from './area/live.mjs';
 import { TOUCH } from '../src/idle-clock.mjs';
 
@@ -20,7 +21,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta all’uscita che resta alle spalle.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
   return picture;
 }
 
@@ -32,6 +33,12 @@ function nightSwitch(show) {
   let kept = false; try { kept = Boolean(sessionStorage.getItem(KEY)); } catch { /* No storage. */ }
   button.onclick = () => { set(button.getAttribute('aria-pressed') !== 'true'); $('command').focus({ preventScroll: true }); };
   const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(button); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(kept);
+}
+
+/** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
+function balloonsSwitch(picture) {
+  const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
+  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); balloonsOption(box, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked);
 }
 
 /** The right panel shows the graph of the game or the model of the area where Holmes is, which follows
@@ -87,9 +94,9 @@ try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
-  const show = createPicture(arrange(), scenes, { point }); nightSwitch(show); follow();
+  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; nightSwitch(show); follow();
   const voice = speaker({ go }); modelSwitch(voice.id);
-  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return show(state, entities); }, text: text => { show.hear(text); return tidy(text); } };
+  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return drawn = show(state, entities); }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;

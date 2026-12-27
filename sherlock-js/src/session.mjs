@@ -38,7 +38,7 @@ export class ClientSession {
   }
   const batch=result.messages.slice(job.sent);job.sent=result.messages.length;
   const messages=this.messages(batch,{buffer:job.buffer});if(job.first&&(result.running||g.analysis?.outcome!=='not_translated')){let first=messages.find(m=>m.kind!=='system');if(!first){first={kind:'narrative',text:'',screen_events:[]};messages.unshift(first);}first.screen_events=[{op:'counter',value:0},{op:'wide'},...(first.screen_events||[])];job.first=false;}
-  if(!result.running){this.job=null;return {running:false,state:this.state(),messages};}
+  if(!result.running){this.job=null;return {running:false,state:this.state(),messages,...(job.turbo?{turbo:true}:{})};}
   return {running:true,job:job.id,state:this.state(),clock:g.world.clock(),messages,can_interrupt:true,...(job.turbo?{turbo:true}:{})};
  }
  publicData(){return {rooms:this.data.rooms.map(r=>({...r,name_hint:r.name})),edges:this.data.rooms.flatMap(r=>r.exits),pictures:this.data.pictures,cab_stops:this.data.cab.streets};}

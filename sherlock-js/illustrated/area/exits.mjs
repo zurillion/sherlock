@@ -1,8 +1,8 @@
 // Where the ways out of a place are in its picture. Nothing is measured on the drawings: a door, a stair, a
 // path or a platform is taken from the plan of its area and seen from the eye of the picture, which is
 // how the drawing itself was made. Only what one can be sure of is here: a way that starts behind the
-// eye, or that something hides, or that one could take for another, is left out. If just one is out of the
-// picture altogether, behind the eye or beside it, there is no mistaking it either: it gets an arrow.
+// eye, or that something hides, or that one could take for another, has no outline: it gets an arrow, on the
+// floor at the bottom of the picture.
 import { windows } from '../art/cab.mjs';
 import { wayOff } from '../art/compartment.mjs';
 import { Scene } from '../art/kit.mjs';
@@ -123,18 +123,18 @@ function heading(room, target, way) {
   const p = way?.strip && PATHS.find(q => both(q.ids, room, target)); if (p) { const l = p.ids[0] === room ? trail(p) : [...trail(p)].reverse(), [x, y] = l.find(q => Math.hypot(q[0] - l[0][0], q[1] - l[0][1]) > 10) ?? l.at(-1); return [x, y, 0]; }
   if (!way) return [...foot(target).at, 0]; const l = (way.world ?? way.parts[0].world).flat(); return [0, 1, 2].map(k => l.reduce((a, q) => a + q[k], 0) / l.length);
 }
-/** Of the ways that the picture does not show, the one that is out of it, if it is the only one: `behind` are the degrees from where
- * the eye looks, 90 to the right, -90 to the left, 180 behind it. */
+/** The ways that the picture does not show, from the left to the right. `behind` are the degrees from where the eye looks, 90 to the right, -90 to
+ * the left, 180 behind it. Less than 90 is for what would be in the picture, if a wall or a piece of furniture did not hide it, or if it did not show
+ * so much from the side; what is out of the picture is never ahead. */
 function unseen(room, exits) {
-  const out = exits.flatMap(e => {
-    const way = known(room, e.target), s = sceneOf(room, way ?? {}), at = heading(room, e.target, way), v = s.view(at), [x] = v[1] > .3 ? s.flat(v) : [-1];
-    if (x > 0 && x < W || way?.world && !way.strip && way.world.map(l => trim(s.cut(l, true))).some(l => l.length > 2 && wide(l))) return [];
-    return [{ direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way?.kind ?? 'road', behind: Math.round(Math.atan2(v[0], v[1]) * 180 / Math.PI) + 0 }]; });
-  return out.length === 1 ? out : [];
+  return exits.map(e => {
+    const way = known(room, e.target), s = sceneOf(room, way ?? {}), at = heading(room, e.target, way), v = s.view(at), [x] = v[1] > .3 ? s.flat(v) : [-1], turn = Math.atan2(v[0], v[1]) * 180 / Math.PI, aim = x > 0 && x < W ? turn : Math.sign(turn) * Math.max(90, Math.abs(turn));
+    return { direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way?.kind ?? 'road', behind: Math.round(aim) + 0 };
+  }).sort((a, b) => Math.sin(a.behind * Math.PI / 180) - Math.sin(b.behind * Math.PI / 180));
 }
 /** Inside the cabs and the trains the game has no exits, only CLIMB OUT: where one points to get out, one outline for each. */
 const ABOARD = { 1: windows, 2: wayOff('met'), 3: wayOff('gnr'), 105: offThePolice };
-/** The ways out of a place that its picture shows, and after them the one that is out of it. `exits` are those of the game; without `depth` nothing is known of what hides them.
+/** The ways out of a place that its picture shows, and after them those that it does not. `exits` are those of the game; without `depth` nothing is known of what hides them.
  * `beyond` are the shapes across the rails, which a train may cover in part. */
 export function waysOut(room, exits, depth) {
   if (ABOARD[room]) return ABOARD[room].map(w => ({ out: true, kind: w.kind, shapes: outlines(room, w, depth).filter(wide) })).filter(w => w.shapes.length);

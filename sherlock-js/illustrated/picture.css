@@ -21,10 +21,22 @@
 .ways .pointed .show { opacity: 1; }
 /* The one behind the trains is under the light of the picture, which dims it. */
 .ways.rails .show { fill: #fff3c4; fill-opacity: .38; stroke: #fffbe6; stroke-width: 10; }
-/* The way out behind us: an arrow on the floor. A finger does not hover, so for it the arrow is always there. */
+/* A way out that the picture does not show: an arrow on the floor. Of two, both show, the one under the mouse more. A finger does not hover, so for it the arrow is always there. */
 .ways .behind .touch { stroke: none; }
 .ways .behind .show { fill: #efe3c0; fill-opacity: .92; stroke: #17100d; pointer-events: all; }
+.ways:has(.behind.pointed) .behind:not(.pointed) .show { opacity: .45; }
 @media (hover: none) { .ways .behind .show { opacity: .55; } }
 .scene [data-who].pointed, .scene [data-driver].pointed, .scene [data-cab].pointed, .scene [data-train].pointed, .scene [data-object].pointed, .scene [data-gate].pointed, .scene [data-thing].pointed { filter: brightness(1.12) drop-shadow(0 0 3px #ffe9a8); }
 .picture > .pointed-name { inset: auto; z-index: 2; padding: .15em .6em .2em; color: #17100d; background: #efe3c0; border: 2px solid #17100d; font: 600 15px/1.3 Georgia, 'Times New Roman', serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none; }
 .picture > .pointed-name[hidden] { display: none; }
+/* The balloons of who speaks (balloons.mjs): the outline is a drawing under the words. */
+.picture > .balloon-line { z-index: 3; pointer-events: none; }
+.balloon-line path { fill: #fffaf0; stroke: #17100d; stroke-width: 3; stroke-linejoin: round; }
+.picture > .balloon { inset: auto; z-index: 4; box-sizing: border-box; width: max-content; max-width: min(46cqw, 31em); padding: .6em 1em .5em; display: flex; flex-direction: column; color: #17100d; font: clamp(14px, 1.65cqw, 22px)/1.35 Georgia, 'Times New Roman', serif; }
+.balloon .by[hidden] { display: none; }
+.balloon .by { font-size: .8em; letter-spacing: .04em; text-transform: uppercase; }
+.balloon .said { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.balloon .on { align-self: flex-end; margin-top: .15em; color: #8a2a1c; font-size: .78em; font-style: italic; }
+@container (max-width: 640px) { .picture > .balloon { max-width: 78cqw; padding: .4em .8em .35em; line-height: 1.25; } }
+body.talking, body.talking * { cursor: pointer !important; }
+body.talking iframe { pointer-events: none; }

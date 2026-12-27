@@ -9,7 +9,7 @@ import { Stock } from '../illustrated/art/stock.mjs';
 import { carriages } from '../illustrated/art/carriages.mjs';
 import { metropolitan } from '../illustrated/art/metropolitan.mjs';
 import { single } from '../illustrated/art/single.mjs';
-import { DRESS, Interior, PEOPLE, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
+import { DRESS, Interior, PEOPLE, TOWARDS, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
 import { KNOTS } from '../illustrated/art/pile.mjs';
 import { whereabouts } from '../illustrated/art/country.mjs';
 import { waysOut } from '../illustrated/area/exits.mjs';
@@ -110,10 +110,20 @@ test('In the houses nobody stands in the furniture, and the doors are those of t
     const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, (id in FLAT ? 4 : id in LONDON ? 3 + [BASIL, MAJOR, TRICIA, GERMAN].filter(rooms => rooms.includes(id)).length : 4 + [BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, [67], [95, 98, 99, 101]].filter(rooms => rooms.includes(id)).length), `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
-      const [x, y] = s.view([...p, 0]); assert(y > .8 && Math.abs(Math.atan2(x, y)) < .75, `${id}: ${p} is out of the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
+      const [x, y] = s.view([...p, 0]); assert(y > .8 && (Math.abs(x) + .3) / y * s.camera.f < 800, `${id}: ${p} is not wholly in the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
     });
     const [, gates] = HOUSES[id] ?? PORTMAN[id] ?? LONDON[id]; for (const e of rooms.get(id).exits) if (e.gate && ![20, 44].includes(e.gate)) assert(gates.includes(e.gate), `room ${id} has no door ${e.gate}`);
   }
+});
+
+test('In the library nobody hides the body on the sofa, and all look at it', () => {
+  const id = 94, s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id); DRESS[id](room); const sofa = room.pile.parts.find(q => q.name === 'couch').foot.map(p => s.view([...p, 0])), across = sofa.map(([x, y]) => x / y), [left, right] = [Math.min(...across), Math.max(...across)], bodies = PEOPLE[id];
+  const [x, y] = s.view([...TOWARDS[id], 0]); assert(x / y > left && x / y < right, 'what they look at is the sofa'); assert.deepEqual([...new Set(bodies.map(q => q.who))].sort((a, b) => a - b), [0, 1, 2, 3, 4, 7, 11, 13, 95, 100]);
+  // Half a figure is .3 m wide, with its elbows and a cane.
+  for (const { who, at } of bodies) { const [x, y] = s.view([...at, 0]); assert((x - .3) / y > right || (x + .3) / y < left, `${who} stands before the sofa`); }
+  // Drawn looking to the right, a figure is turned round if what it looks at is on the left.
+  const svg = SCENES.find(s => s.key === 'jones-library').draw('morning'), turned = new Map([...svg.matchAll(/<g [^>]*data-who="(\d+)"[^>]*>\s*(?:<(?:path|ellipse)[^>]*\/>\s*)*<g transform="[^"]*?scale\((-?)/g)].map(m => [+m[1], m[2] === '-'])); assert(turned.size > 8);
+  for (const { who, at } of bodies) if (turned.has(who)) { const [x, y] = s.view([...at, 0]); assert.equal(turned.get(who), x / y > right, `${who} looks at the sofa`); }
 });
 
 test('The forty-eight places of Leatherhead are all drawn', async () => {

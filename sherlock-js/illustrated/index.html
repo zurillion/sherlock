@@ -19,7 +19,8 @@
   #bar button { font: inherit; font-size: 15px; min-height: 34px; padding: 2px 8px; color: var(--cream); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: #8d7355; text-underline-offset: 3px; }
   #bar label { display: flex; align-items: center; gap: 6px; font-size: 15px; white-space: nowrap; cursor: pointer; }
   #bar label input { accent-color: var(--brass); }
-  @media (hover: none) { #bar label { display: none; } }
+  /* Those two are about keys. */
+  @media (hover: none) { #bar label:has(#tab, #idle) { display: none; } }
   #bar button:hover:enabled { color: var(--brass); }
   #bar button:disabled { opacity: .45; cursor: default; }
   :focus-visible { outline: 3px solid #a8402c; outline-offset: 1px; }
@@ -41,7 +42,7 @@
   <div id="frame"><div id="picture" class="picture" role="img" aria-label="Caricamento"></div></div>
   <div id="bar">
     <span id="place"></span><span id="clock" role="timer" aria-label="Ora del gioco"></span>
-    <label title="Mentre scrivi un comando, Tab aggiunge le lettere che restano della parola, quando nel dizionario del gioco ce n’è una sola possibile"><input type="checkbox" id="tab" checked> Tab completa</label><label title="Come nell’originale: dopo un minuto senza toccare tasti né mouse, nel gioco passano cinque minuti, e così via finché non tocchi qualcosa. Si ferma quando stai usando un’altra finestra"><input type="checkbox" id="idle"> Il tempo passa</label><button type="button" id="model" title="Il plastico dell’area dove si trova Holmes, o di un’altra, in una finestra a parte collegata a questa partita">Plastico</button><button type="button" id="save" disabled>Salva</button><button type="button" id="load" disabled>Carica</button><button type="button" id="restart" disabled>Ricomincia</button>
+    <label title="Mentre scrivi un comando, Tab aggiunge le lettere che restano della parola, quando nel dizionario del gioco ce n’è una sola possibile"><input type="checkbox" id="tab" checked> Tab completa</label><label title="Come nell’originale: dopo un minuto senza toccare tasti né mouse, nel gioco passano cinque minuti, e così via finché non tocchi qualcosa. Si ferma quando stai usando un’altra finestra"><input type="checkbox" id="idle"> Il tempo passa</label><label title="Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano"><input type="checkbox" id="balloons"> Fumetti</label><button type="button" id="model" title="Il plastico dell’area dove si trova Holmes, o di un’altra, in una finestra a parte collegata a questa partita">Plastico</button><button type="button" id="save" disabled>Salva</button><button type="button" id="load" disabled>Carica</button><button type="button" id="restart" disabled>Ricomincia</button>
   </div>
   <div id="text" tabindex="-1">
     <div id="log" role="log" aria-live="polite"></div>

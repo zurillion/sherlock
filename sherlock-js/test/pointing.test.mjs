@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { around, arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, near, offNow, pointAt, thingsNow, waysNow, wordOf } from '../illustrated/pointing.mjs';
+import { ARROWS, around, arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, near, offNow, pointAt, thingsNow, waysNow, wordOf } from '../illustrated/pointing.mjs';
 import { stageOf } from '../illustrated/stage.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -53,15 +53,25 @@ test('Every way out that can be clicked is one of the game, once, inside the pic
   for (const [room, ways] of Object.entries(exits)) {
     const real = data.rooms.find(r => r.id === +room).exits; assert.equal(new Set(ways.map(w => w.target)).size, ways.length);
     for (const way of ways) { assert(real.some(e => e.direction === way.direction && e.target === way.target && (e.gate || undefined) === way.gate), `${room} ${way.direction}`); for (const l of [...way.shapes ?? [], ...way.beyond ?? []]) { assert(l.length > 2); for (const [x, y] of l) assert(x >= 0 && x <= 1600 && y >= 0 && y <= 720, `${room} ${way.direction}`); }
-      assert(way.behind === undefined ? way.shapes?.length || way.beyond?.length : way === ways.at(-1) && !way.shapes && !way.beyond, `${room} ${way.direction}: it shows, or it is the only one behind us`); }
+      assert(way.behind === undefined ? way.shapes?.length || way.beyond?.length : !way.shapes && !way.beyond, `${room} ${way.direction}: it shows, or there is an arrow for it`); }
+    // The arrows are the last ones, from left to right, and never more than there is room for.
+    const hidden = ways.filter(w => 'behind' in w), across = hidden.map(w => Math.sin(w.behind * Math.PI / 180)); assert(hidden.length <= 2 && ways.slice(ways.length - hidden.length).every(w => 'behind' in w), room); assert.deepEqual(across, [...across].sort((a, b) => a - b), room);
   }
 });
 
-test('The arrow for the way behind us points there, on the floor, and never into the picture', () => {
+test('Every place where a way out of the game leads can be reached with a click', () => {
+  let ways = 0; for (const { id, exits: real } of data.rooms) if (exits[id]) for (const { direction, target } of real) if (target) { ways++; assert(exits[id].some(w => w.target === target), `${id} ${direction}`); } assert(ways > 190);
+  // From the downstairs hall of the Browns the game goes to the same place in two ways: the stairs of the picture are one.
+  const twice = Object.entries(exits).flatMap(([id, l]) => data.rooms.find(r => r.id === +id).exits.filter(e => e.target && !l.some(w => w.direction === e.direction)).map(e => `${id} ${e.direction}`)); assert.deepEqual(twice, ['69 N']);
+});
+
+test('The arrow for a way that the picture does not show points there, on the floor, and two are side by side', () => {
   const tip = a => { const l = arrow(a), [x, y] = l[4]; return [x - (l[0][0] + l[1][0]) / 2, y - (l[0][1] + l[1][1]) / 2]; };
-  for (const { behind } of Object.values(exits).flat().filter(w => 'behind' in w)) { assert(behind >= -180 && behind <= 180); for (const [x, y] of arrow(behind)) assert(x > 600 && x < 1000 && y > 560 && y < 720, `${behind}`); }
+  for (const ways of Object.values(exits)) { const hidden = ways.filter(w => 'behind' in w), places = ARROWS.places(hidden.length); hidden.forEach(({ behind }, i) => { const { at, aside, touch } = places[i]; assert(behind >= -180 && behind <= 180);
+    for (const [x, y] of arrow(behind, aside)) assert(x > Math.max(at - 200, 400) && x < Math.min(at + 200, 1200) && y > ARROWS.top && y < 720, `${behind}`); if (i) assert(touch[0][0] >= places[i - 1].touch[1][0], 'one does not take the clicks of the other'); }); }
   assert.deepEqual(tip(180).map(Math.sign), [0, 1]); assert.equal(tip(-180)[0], 0); assert.deepEqual(tip(140).map(Math.sign), [1, 1]); assert.deepEqual(tip(-140).map(Math.sign), [-1, 1]);
-  for (const a of [55, 90]) { assert(tip(a)[0] > 100 && Math.abs(tip(a)[1]) < 1); assert(tip(-a)[0] < -100 && Math.abs(tip(-a)[1]) < 1); }
+  { const a = 90; assert(tip(a)[0] > 100 && Math.abs(tip(a)[1]) < 1); assert(tip(-a)[0] < -100 && Math.abs(tip(-a)[1]) < 1); }
+  assert.deepEqual(tip(0).map(Math.sign), [0, -1], 'ahead, through a wall that hides it'); assert.deepEqual(tip(-36).map(Math.sign), [-1, -1]);
 });
 
 test('The name of a person stays over the head', () => {

@@ -8,13 +8,15 @@ import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
+import { balloonsIn, balloonsOption } from './balloons.mjs';
 import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
 const voice = speaker(); // For the models, in a window of their own.
-let session, draw, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [];
+const talk = balloonsIn($('picture'), () => $('balloons').checked);
+let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [];
 
 // --- Text ----------------------------------------------------------------
 function print(kind, text, keep = true) {
@@ -40,7 +42,7 @@ function focus() { if (!$('command').disabled) $('command').focus({ preventScrol
 
 // --- Game ----------------------------------------------------------------
 function update(next) {
-  state = next; $('place').textContent = state.name; $('clock').textContent = state.clock.label; draw(state, session.game.world.entities); voice.tell(state, session.game.world.entities);
+  state = next; $('place').textContent = state.name; $('clock').textContent = state.clock.label; drawn = draw(state, session.game.world.entities); voice.tell(state, session.game.world.entities);
 }
 function setBusy(value) {
   busy = value; const ended = Boolean(state?.game_over);
@@ -52,6 +54,8 @@ function remember() {
   try { sessionStorage.setItem(KEY, JSON.stringify({ game: session.game.dump(), rows, history, question })); }
   catch { /* The game goes on; it just will not survive a reload. */ }
 }
+/** The balloons, once the picture is there. */
+async function tell(messages) { waiting = false; await drawn; await talk.after(messages, session.game.world.entities); }
 /** Plays a command, or gives the turn up without one (null): a question then goes on waiting for its answer. */
 async function run(command, turn = { idle: true }) {
   if (busy || state.game_over) return; const idle = command === null, last = $('log').lastElementChild;
@@ -60,8 +64,10 @@ async function run(command, turn = { idle: true }) {
   try {
     let r = await session.request('start-command', idle ? turn : { command });
     for (;;) {
+      // In a hurry nobody talks: TURBO is for what one does not want to follow.
+      if (r.state && !r.turbo) await talk.before(r.messages, r.state, session.game.world.entities);
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
-      show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) break;
+      show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) remember(); if (!r.turbo) await tell(r.messages); if (!r.running) break;
       waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, r.turbo ? 0 : 100));
       const stop = interrupt; interrupt = false; r = await session.request('continue-command', { job: r.job, interrupt: stop });
     }
@@ -95,7 +101,7 @@ $('file').onchange = async () => {
 };
 $('restart').onclick = async () => {
   if (busy || state && !state.game_over && !confirm('Ricominciare? La partita in corso andrà persa.')) return; setBusy(true);
-  const r = await session.request('reset', { ...options, seed: seed() }); begin(r.messages); update(r.state); setBusy(false); remember(); reveal(); focus();
+  const r = await session.request('reset', { ...options, seed: seed() }); begin(r.messages); update(r.state); remember(); reveal(); await tell(r.messages); setBusy(false); focus();
 };
 $('form').onsubmit = event => {
   event.preventDefault(); const command = $('command').value.trim();
@@ -115,6 +121,7 @@ $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').chec
 // A minute without touching anything, if the option is on: a line half written stays. Not while there is text to read.
 const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() }).start();
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
+balloonsOption($('balloons'), focus);
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
 // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
 const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: name => putName($('command'), name) };
@@ -126,6 +133,6 @@ try {
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');
   if (saved) { for (const { kind, text } of saved.rows) print(kind, text); history = saved.history; at = history.length; ask(saved.question); }
-  else show([{ kind: 'narrative', text: now.opening || now.initial }]);
-  update(now); setBusy(false); if (saved) { text.scrollTop = text.scrollHeight; more(); } else reveal(); focus();
+  const start = saved ? [] : [{ kind: 'narrative', text: now.opening || now.initial }]; show(start);
+  update(now); if (start.length) { setBusy(true); reveal(); await tell(start); } setBusy(false); if (saved) { text.scrollTop = text.scrollHeight; more(); } else reveal(); focus();
 } catch (error) { print('system', 'Impossibile avviare il gioco: ' + error.message); }

@@ -1,7 +1,7 @@
 // The cottage of Mrs Jones: old oak and limewash, low rooms, leaded windows. One of its bookcases
 // turns on a hinge and hides a little room without windows; there are blood-stained clothes in it.
 import { BLUE, CHINA, IRON, LINEN, OAK, PICTURES, PINE, WALNUT, basket, bed, bench, bookcase, books, bucket, candle, chair, chest, couch, dresser, flowers, frame, hanging, hearth, jar, jug, lamp, longcase, mantelClock, pedestal, pegs, plates, range, scuttle, sewing, shelfOf, sideboard, sink, table, tea, trunk_, washstand, wing } from './furniture.mjs';
-import { DRESS, LOOKS, breast, hangings, stand, minus } from './interior.mjs';
+import { DRESS, LOOKS, TOWARDS, breast, hangings, stand, minus } from './interior.mjs';
 import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 import { build } from './pile.mjs';
 import { Figure } from './figure.mjs';
@@ -73,7 +73,8 @@ Object.assign(DRESS, {
 });
 const PEW = '#a9adb0';
 // Holmes, Watson, Lestrade, Straker.
-stand(94, [.3, -9.4], [-.7, -8.1], [-1.4, -9.8], [-2.5, -9.5], { who: 7, at: [-1.5, -7], dress: 'shaken' }, { who: 11, at: [1.45, -9.45] }, { who: 13, at: [-1.5, -7] }); stand(95, [-5.8, -9.2], [-4.6, -9.5], [-6.4, -8.6], [-5.1, -8.7], { who: 13, at: [-4.38, -8.3] }); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }, { who: 13, at: [3.05, -4.05] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }, { who: 13, at: [-.95, -2.45] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8], { who: 13, at: [5.82, -1.86] }); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9], { who: 13, at: [4.62, -9.02] }); stand(100, [4.55, -.42], [3.7, -.78], [4.23, -.86], [3.9, -.3], { who: 13, at: [3.9, -.3] }); stand(101, [2.1, -2.1], [1.1, -1.4], [2.8, -3.3], [.6, -2], { who: 13, at: [3.06, -.9] });
+// Nobody stands before the sofa: the body lies there, and all look at it.
+TOWARDS[94] = [-.3, -10.2]; stand(94, [-.3, -8.55], [-.75, -7.6], [-1.65, -10.3], [-2.9, -9.3], { who: 7, at: [-2, -7.25], dress: 'shaken' }, { who: 11, at: [1.8, -10.64] }, { who: 13, at: [-2, -7.25] }); stand(95, [-5.8, -9.2], [-4.6, -9.5], [-6.4, -8.6], [-5.1, -8.7], { who: 13, at: [-4.38, -8.3] }); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }, { who: 13, at: [3.05, -4.05] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }, { who: 13, at: [-.95, -2.45] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8], { who: 13, at: [5.82, -1.86] }); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9], { who: 13, at: [4.62, -9.02] }); stand(100, [4.55, -.42], [3.7, -.78], [4.23, -.86], [3.9, -.3], { who: 13, at: [3.9, -.3] }); stand(101, [2.1, -2.1], [1.1, -1.4], [2.8, -3.3], [.6, -2], { who: 13, at: [3.06, -.9] });
 
 // ------------------------------------------------------------------ pieces of this house
 /** The bookcase on a hinge: shut, it stands in line with the others; open, it has swung into the library. */

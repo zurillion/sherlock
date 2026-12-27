@@ -1,6 +1,6 @@
 # Cose da fare
 
-Aggiornato il 27 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Aggiornato il 28 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
 Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
 lavoro ne fa nascere una nuova, si aggiunge.
 
@@ -33,10 +33,12 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **Cab cliccabili**, idea di chi gioca: un clic fa salire Holmes (`CLIMB INTO CAB`), anche sul cab della polizia.
 - [x] **Treni cliccabili, e scendere con un clic**, idee di chi gioca: il treno fermo al nostro binario dà `CLIMB INTO TRAIN`;
   da dentro, la porta del treno e i finestrini del cab danno `CLIMB OUT`, solo da fermi.
-- [ ] **Uscite cliccabili, le ultime 9.** Si raggiungono scrivendo:
-  - nascoste o troppo di sbieco: 60 N, 67 S, 73 W, 94 N, 100 DOWN, 101 E;
-  - due fuori dal quadro nello stesso sentiero, quindi una freccia sola sarebbe ambigua: 79 NW e 79 SW;
-  - 69 N porta dove porta già la scala, che si può cliccare.
+- [x] **Uscite cliccabili, le ultime 8**: quelle nascoste o troppo di sbieco (60 N, 67 S, 73 W, 94 N, 100 DOWN, 101 E) e le due
+  fuori dal quadro nello stesso sentiero (79 NW e 79 SW) hanno una freccia. Sono 198 su 199: 69 N porta dove porta già la
+  scala, che si può cliccare.
+- [x] **Fumetti**, esperimento, idea di chi gioca: un’opzione spenta all’inizio. Quando un personaggio parla le sue parole
+  compaiono sopra la testa, e si va avanti con un clic ([I fumetti](illustrated/README.md#i-fumetti)).
+  - [ ] Decidere, dopo averli usati, se restano così.
 - [x] **Oggetti cliccabili**, idea di chi gioca: si illuminano col loro nome sopra, e il clic lo scrive nel comando.
 - [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 
@@ -46,6 +48,8 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **La finestra sopra il portone del 221B**: ora è quella del pianerottolo, senza le tende verdi di Holmes
   ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).
 - [x] **Tende di Portman Street e di Baker Street**: ora stanno dietro i listelli dei vetri, come si vedono da fuori.
+- [x] **Il corpo nella biblioteca dei Jones**, difetto trovato da chi gioca: Holmes lo copriva e guardava dall’altra parte. Ora
+  nessuno gli sta davanti e tutti guardano il divano.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
