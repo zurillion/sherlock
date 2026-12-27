@@ -3,6 +3,7 @@
 // text in the left panel. The interface, the map and the saves are src/app.mjs.
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
+import { keepLine, putName } from './pointing.mjs';
 import { speaker } from './area/live.mjs';
 import { TOUCH } from '../src/idle-clock.mjs';
 
@@ -19,7 +20,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), e sulle persone per scriverne il nome nel comando.';
   return picture;
 }
 
@@ -84,7 +85,9 @@ function follow() {
 
 try {
   const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
-  const show = createPicture(arrange(), scenes); nightSwitch(show); follow();
+  // A click on a way out is worth a command, and one on a person writes the name.
+  const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
+  const show = createPicture(arrange(), scenes, { point }); nightSwitch(show); follow();
   const voice = speaker({ go }); modelSwitch(voice.id);
   globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return show(state, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');

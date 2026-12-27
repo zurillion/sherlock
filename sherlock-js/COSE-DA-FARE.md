@@ -27,8 +27,14 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   - [ ] la posizione dei personaggi non si vede;
   - [ ] non si vede nessun’altra informazione sullo stato interno del gioco.
 - [ ] **Senza «no spoiler», scegliere voce per voce** che cosa vedere e che cosa no.
-- [ ] **Uscite cliccabili** nelle immagini. Rimandate: ogni immagine mostra solo una parte della locazione, e bisogna
-  prima rendere chiaro quale uscita è quale.
+- [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
+  ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
+- [ ] **Uscite cliccabili, le altre 49.** Quasi tutte sono alle spalle di chi guarda; alcune sono nascoste o troppo di
+  sbieco. Da decidere come mostrarle, per esempio con frecce ai bordi dell’immagine, insieme alla nuova interfaccia:
+  6 S, 8 N, 9 S, 11 W, 15 SE, 16 SE, 19 SW, 25 NW, 29 W, 33 SW, 34 SW, 41 UP, 46 N, 47 N, 50 S, 51 N, 52 N, 53 S, 56 E,
+  57 W, 58 N, 60 N, 60 W, 61 DOWN, 65 E, 67 S, 69 E, 69 N, 70 W, 73 W, 73 S, 74 N, 75 N, 76 N, 77 NE, 78 N, 79 NW, 79 SW,
+  82 SE, 83 SE, 84 S, 85 E, 86 E, 87 W, 89 N, 94 N, 96 SE, 100 DOWN, 101 E.
+- [ ] **Oggetti cliccabili**, proposta da confermare: per ora rispondono solo uscite e persone.
 
 ## 3. Le immagini
 

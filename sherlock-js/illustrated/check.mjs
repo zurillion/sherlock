@@ -7,8 +7,8 @@ import { Plane, Scene } from './art/kit.mjs';
 
 const CELL = 4, SLACK = .14, FEW = 5; // Pixels for a cell; metres that are not worth a word, and cells.
 
-/** Draws a scene and returns its mistakes, the largest first. */
-export function audit(draw, light = 'morning', undersides = false) {
+/** Draws a scene and returns its mistakes, the largest first. In `map.depth` it leaves how far every cell of the picture is. */
+export function audit(draw, light = 'morning', undersides = false, map = {}) {
   const W = 1600 / CELL, H = 720 / CELL, depth = new Float64Array(W * H).fill(Infinity), who = new Array(W * H).fill(null), wrong = new Array(W * H).fill(null), cut = new Array(W * H).fill(null), under = new Array(W * H).fill(null), faults = new Map(), masks = [], keep = {};
   let off = 0, solid = null;
   const place = () => (Error().stack.split('\n').filter(l => l.includes('/art/') && !l.includes('/art/kit.mjs')).slice(0, 3).map(l => l.match(/art\/([\w-]+\.mjs:\d+)/)?.[1]).join(' < '));
@@ -45,7 +45,7 @@ export function audit(draw, light = 'morning', undersides = false) {
   swap(Scene, 'clip2', old => function (points, draw, trim) { return old.call(this, points, () => { const m = new Set(cells(points)); if (!off && !solid && !trim) for (const c of m) { depth[c] = Infinity; wrong[c] = cut[c] = null; } masks.push(m); try { draw(); } finally { masks.pop(); } }); });
   swap(Scene, 'group', old => function (attrs, draw) { const hide = attrs.display === 'none' || /blend/.test(attrs.style ?? '') || attrs.filter || attrs.op < .85; if (hide) off++; try { return old.call(this, attrs, draw); } finally { if (hide) off--; } });
   try { draw(light); } finally { for (const [type, name, old] of Object.values(keep)) type.prototype[name] = old; }
-  total(wrong); total(cut); if (undersides) total(under); return [...faults.values()].filter(f => f.cells >= FEW).map(f => ({ ...f, x: Math.round(f.x / f.cells), y: Math.round(f.y / f.cells), by: +f.by.toFixed(2) })).sort((a, b) => b.cells - a.cells);
+  map.depth = depth; total(wrong); total(cut); if (undersides) total(under); return [...faults.values()].filter(f => f.cells >= FEW).map(f => ({ ...f, x: Math.round(f.x / f.cells), y: Math.round(f.y / f.cells), by: +f.by.toFixed(2) })).sort((a, b) => b.cells - a.cells);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

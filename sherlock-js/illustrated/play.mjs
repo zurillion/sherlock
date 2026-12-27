@@ -7,6 +7,7 @@ import { commandWords, completeField } from '../src/completion.mjs';
 import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
+import { keepLine, putName } from './pointing.mjs';
 import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
@@ -115,10 +116,12 @@ $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').chec
 const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() }).start();
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
+// A click on a way out is worth a command, and one on a person writes the name.
+const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: name => putName($('command'), name) };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
-  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes); words = commandWords(data.dictionary);
+  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point }); words = commandWords(data.dictionary);
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');

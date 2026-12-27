@@ -61,6 +61,7 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
+- **Cliccare**: su un’uscita o su una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
@@ -115,6 +116,30 @@ I file salvati sono gli stessi ovunque. La partita che resta nella scheda dopo u
 ricaricamento è in comune fra motore JavaScript e versione illustrata della
 pagina generale; quella a schermo intero ne ha una sua.
 
+## Cliccare nelle immagini
+
+Il mouse è un altro modo di scrivere: il gioco riceve lo stesso testo, e le regole non sanno nulla del clic. È
+un’aggiunta nostra, l’originale non ce l’ha. Le decisioni sono in `pointing.mjs`, comune alle due pagine. Passando
+sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà.
+
+- **Uscite**: un clic su una porta, una scala, una strada, un sentiero o il binario di fronte dà il comando per andarci
+  (`NORTH`, `UP`…). Se la porta è chiusa il primo clic la apre (`OPEN YOUR DOOR`) e il secondo la attraversa. Il
+  cartellino dice solo la direzione, mai dove si arriva. Una riga lasciata a metà resta com’era, col cursore al suo posto.
+- **Persone**: un clic scrive il loro nome dov’è il cursore, con lo stesso nome che usa il gioco in quel momento
+  (`TRICIA FENDER` diventa `MRS JONES`). Aggiunge gli spazi che mancano e nessun altro, finisce un nome cominciato
+  (`SAY TO WAT` → `SAY TO WATSON`), prende il posto di ciò che è selezionato e segue le maiuscole della riga. Holmes è
+  `ME`; quando è travestito il gioco non lo riconosce più così, e il clic scrive `CHINA MAN` o `OLD MAN`. Si possono
+  cliccare anche i cocchieri e l’agente a cassetta. Se una persona sta davanti a una porta, vince la persona.
+- **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
+  della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
+  si vede davvero: un’uscita alle spalle di chi guarda, nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I
+  contorni stanno in `images/exits.json`, li scrive `node illustrated/build.mjs exits`, e una prova li ricalcola.
+- **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
+  buia, e da dentro un cab o un treno, non si clicca nessuna uscita. Un treno fermo nasconde il binario di fronte.
+- **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce. Dove c’è una porta
+  sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
+  BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`.
+
 ## Come nasce un’immagine
 
 Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, sono raccolte in
@@ -130,7 +155,7 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
    fanno lo stesso con `art/pile.mjs`: `art/interior.mjs` legge muri, porte e finestre dal plastico,
    `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case. Per i
    luoghi all’aperto `art/country.mjs` legge dal plastico terreno, case, piante e arredi.
-3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`.
+3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`, e i contorni delle uscite.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html` e, per le figure, `/illustrated/characters.html`.
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in

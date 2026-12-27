@@ -12,6 +12,7 @@ import { single } from '../illustrated/art/single.mjs';
 import { DRESS, Interior, PEOPLE, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
 import { KNOTS } from '../illustrated/art/pile.mjs';
 import { whereabouts } from '../illustrated/art/country.mjs';
+import { waysOut } from '../illustrated/area/exits.mjs';
 import { POSTS, slots } from '../illustrated/area/cast.mjs';
 import { THINGS, flowers, plants } from '../illustrated/area/garden.mjs';
 import { SPOTS, WALLS, eye } from '../illustrated/area/leatherhead.mjs';
@@ -43,8 +44,11 @@ for (const scene of SCENES) test(`${scene.name}: the published pictures are the 
   }
 });
 
+const EXITS = JSON.parse(await readFile(new URL('../illustrated/images/exits.json', import.meta.url), 'utf8')), ROOM_EXITS = Object.fromEntries(JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')).rooms.map(r => [r.id, r.exits]));
 for (const scene of SCENES) test(`${scene.name}: the picture is possible, nothing covers what stands nearer, no hidden edge shows`, () => {
-  for (const light of LIGHTS) assert.deepEqual(audit(scene.draw, light.key).filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key}`);
+  const map = {}; for (const light of LIGHTS) assert.deepEqual(audit(scene.draw, light.key, false, light.key === 'morning' ? map : {}).filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key}`);
+  // The same measure says which exits show, and where one clicks them.
+  assert.deepEqual(EXITS[scene.room] ?? [], waysOut(scene.room, ROOM_EXITS[scene.room] ?? [], map.depth), `run node illustrated/build.mjs exits`);
 });
 
 test('The check of the pictures does see a mistake: a far box painted over a near one', () => {

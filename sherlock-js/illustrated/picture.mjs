@@ -1,10 +1,13 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
+import { pointAt, waysNow } from './pointing.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
-  const r = await fetch(new URL('./images/scenes.json', HERE)); if (!r.ok) throw Error(`scenes.json: ${r.status}`); return (await r.json()).scenes;
+  const list = async name => { const r = await fetch(new URL(`./images/${name}`, HERE)); if (!r.ok) throw Error(`${name}: ${r.status}`); return r.json(); };
+  // Without the outlines of the exits the game is whole all the same: one types.
+  const [{ scenes }, exits] = await Promise.all([list('scenes.json'), list('exits.json').catch(() => ({}))]); return scenes.map(s => ({ ...s, ways: exits[s.room] ?? [] }));
 }
 
 const files = new Map();
@@ -62,8 +65,10 @@ export function showTrains(root, trains) {
 /** `box` is an element of class "picture"; the result draws a state of the game in it.
  *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. Nor does it
  *  know of the canes: `chance` is drawn here, once for each person in each place we come to. Its `hear(text)`
- *  is for what the text tells and the state does not keep: that Daphne has broken down. */
-export function createPicture(box, scenes, { chance = Math.random } = {}) {
+ *  is for what the text tells and the state does not keep: that Daphne has broken down. With `point`, the ways
+ *  out and the people answer to the mouse (pointing.mjs says what it holds). */
+export function createPicture(box, scenes, { chance = Math.random, point = null } = {}) {
+  const pointed = point && pointAt(box, point);
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
   let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false, tears = null;
   const stageNow = () => stageOf(now.state, now.entities, scenes, night ? 'night' : undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
@@ -73,6 +78,8 @@ export function createPicture(box, scenes, { chance = Math.random } = {}) {
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
     showCast(root, weeping() ? inTears(stage.cast) : stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
+    // From inside a cab or a train, or where the lamps are out, no way shows.
+    const scene = scenes.find(s => s.key === stage.key), blind = scene?.room !== now.state.room || stage.dark && root.querySelector('[data-dark]'); pointed?.(blind ? [] : waysNow(scene.ways ?? [], now.state, now.entities, Boolean(held.near || held.far)), now.entities);
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);
