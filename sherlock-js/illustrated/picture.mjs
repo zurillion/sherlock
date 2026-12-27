@@ -1,7 +1,7 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
-import { pointAt, waysNow } from './pointing.mjs';
+import { offNow, pointAt, waysNow } from './pointing.mjs';
 
 const HERE = import.meta.url;
 export async function loadScenes() {
@@ -78,8 +78,9 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
     showCast(root, weeping() ? inTears(stage.cast) : stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
-    // From inside a cab or a train, or where the lamps are out, no way shows.
-    const scene = scenes.find(s => s.key === stage.key), blind = scene?.room !== now.state.room || stage.dark && root.querySelector('[data-dark]'); pointed?.(blind ? [] : waysNow(scene.ways ?? [], now.state, now.entities, Boolean(held.near || held.far)), now.entities, stage.cabs);
+    // From inside a cab or a train one can only get out; where the lamps are out, no way shows.
+    const { room, ways = [] } = scenes.find(s => s.key === stage.key) ?? {}, blind = stage.dark && root.querySelector('[data-dark]');
+    pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities, Boolean(held.near || held.far)), now.entities, { cabs: stage.cabs, train: stage.trains.near });
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);

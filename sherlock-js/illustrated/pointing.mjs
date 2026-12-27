@@ -1,5 +1,5 @@
 // What one can point at in a picture: the ways out, which are worth the command that takes
-// there, the cabs, to climb into, and the people, whose name goes into the line that is being written. Presentation
+// there, the cabs and the train, to climb into, and the people, whose name goes into the line that is being written. Presentation
 // only: the game receives the same text that one could type, and knows nothing of the mouse.
 const VISIBLE = 128, PASSABLE = 32 | 8;
 const WORDS = { N: 'NORTH', S: 'SOUTH', E: 'EAST', W: 'WEST', NE: 'NORTHEAST', NW: 'NORTHWEST', SE: 'SOUTHEAST', SW: 'SOUTHWEST', UP: 'UP', DOWN: 'DOWN' };
@@ -20,6 +20,8 @@ export function commandOf(way, state, entities) {
 }
 /** Of the ways that a picture shows, those that one can take now, with their command. A train at the platforms hides what is across the rails. */
 export const waysNow = (ways, state, entities, train = false) => ways.flatMap(way => { const command = commandOf(way, state, entities), shapes = [...way.shapes ?? [], ...train ? [] : way.beyond ?? []]; return command && ('behind' in way || shapes.length) ? [{ command, shapes, ...('behind' in way ? { behind: way.behind } : {}) }] : []; });
+/** From inside a cab or a train that stands still, one gets out by its windows and its door. While it goes the game lets nobody out: nothing to click. */
+export const offNow = (ways, moving) => moving ? [] : ways.filter(way => way.out).map(({ shapes }) => ({ command: 'CLIMB OUT', shapes }));
 
 /** The arrow for the way out that is behind us, at the bottom of the picture: it lies on the floor and points to where the way is,
  * never into the picture. `touch` is where the mouse makes it appear. */
@@ -28,8 +30,8 @@ export function arrow(degrees) {
   const a = (degrees < 0 ? -1 : 1) * Math.max(90, Math.abs(degrees)) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
   return [[-.2, -.75], [.2, -.75], [.2, .05], [.52, .05], [0, .75], [-.52, .05], [-.2, .05]].map(([u, v]) => { const x = u * cos + v * sin, near = 2.6 + v * cos - u * sin; return [Math.round(800 + 300 * x / near), Math.round(431 + 480 / near)]; });
 }
-/** What a figure is made of, without mere lines: a whip and the smoke of a pipe go higher than the head. */
-export const bodyOf = g => [...g.querySelectorAll('path, ellipse, circle, rect, polygon')].filter(e => e.getAttribute('fill') !== 'none' && !e.closest('defs, clipPath, mask'));
+/** What a figure is made of, without mere lines and what is blurred: a whip and the smoke of a pipe go higher than the head, and steam than the chimney. */
+export const bodyOf = g => [...g.querySelectorAll('path, ellipse, circle, rect, polygon')].filter(e => e.getAttribute('fill') !== 'none' && !e.getAttribute('filter') && !e.closest('defs, clipPath, mask'));
 /** The top of the head of a figure, from the boxes of what it is made of: the middle of what is highest. Who lies down has it in the middle. */
 export function headOf(boxes) {
   const l = boxes.filter(b => b.right > b.left && b.bottom > b.top); if (!l.length) return null; const span = q => [Math.min(...q.map(b => b.left)), Math.max(...q.map(b => b.right))];
@@ -79,13 +81,14 @@ export function keepLine(field, send) { const { value, selectionStart, selection
 
 // --- The picture ---------------------------------------------------------
 const SVG = 'http://www.w3.org/2000/svg';
-/** Makes a picture answer to the mouse. `ready` says if the game takes a command; `exit` gets the command of a way out or of a cab, `person` the name of
- * a figure. The result is to be called whenever the picture changes, with the ways of the moment, the entities and the cabs that wait. */
+/** Makes a picture answer to the mouse. `ready` says if the game takes a command; `exit` gets the command of a way out, of a cab or of a train, `person` the name of
+ * a figure. The result is to be called whenever the picture changes, with the ways of the moment, the entities, the cabs that wait
+ * and if there is a train that takes passengers at this platform. */
 export function pointAt(box, { ready = () => true, exit = () => {}, person = () => {} }) {
   const label = document.createElement('div'); label.className = 'pointed-name'; label.hidden = true; box.append(label);
-  let ways = [], entities = [], cabs = [], mouse = null, lit = [], frame = 0, head = null;
+  let ways = [], entities = [], cabs = [], train = false, mouse = null, lit = [], frame = 0, head = null;
   const top = () => [...box.querySelectorAll('.scene')].at(-1);
-  /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind; then a cab; then the smallest way out. */
+  /** What is under the mouse: the arrow once it is there, though it covers somebody's feet; then a person, though a door is behind; then a cab; then the smallest way out; then the train. */
   function under({ x, y }) {
     const scene = top(); if (!scene || !ready()) return null; const here = document.elementsFromPoint(x, y).filter(e => scene.contains(e)), way = g => ({ command: ways[g.dataset.way].command, behind: 'behind' in ways[g.dataset.way], marks: [g] });
     const back = here.find(e => e.matches('.behind .show'))?.closest('[data-way]'); if (back && ways[back.dataset.way] && (lit[0] === back || matchMedia('(hover: none)').matches)) return way(back);
@@ -93,9 +96,11 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
     // The light of its lamps is a group of its own: the cab is the one with somebody on the box.
     for (const e of here) { const g = e.closest('[data-cab]'); if (g?.querySelector('[data-driver]') && cabs.includes(+g.dataset.cab)) { const { cab, command } = boarding(+g.dataset.cab, cabs); return { command, figure: true, marks: [...scene.querySelectorAll(`[data-cab="${cab}"]`)].filter(q => q.querySelector('[data-driver]') && q.getAttribute('display') !== 'none') }; } }
     for (const e of here) { const g = e.closest('[data-way]'); if (g && ways[g.dataset.way]) return way(g); }
+    // Neither its steam nor the light of its lamps, a group of its own, is the train.
+    if (train) for (const e of here) { const g = e.closest('[data-train="near"]'); if (g?.querySelector('path') && !e.getAttribute('filter')) return { command: 'CLIMB INTO TRAIN', figure: true, marks: [g] }; }
     return null;
   }
-  /** Where the label goes: over the head of a person, over a cab, over the arrow, or by the mouse for the other ways out. */
+  /** Where the label goes: over the head of a person, over a cab or a train, over the arrow, or by the mouse for the other ways out. */
   function spot(found, r) {
     if (found.behind) return { x: box.clientWidth / 2, y: box.clientHeight * BEHIND.top / 720, over: 8 };
     const at = !found.figure ? null : head ??= headOf(found.marks.flatMap(bodyOf).map(e => e.getBoundingClientRect()));
@@ -113,8 +118,8 @@ export function pointAt(box, { ready = () => true, exit = () => {}, person = () 
   box.addEventListener('pointerleave', () => { mouse = null; soon(); });
   box.addEventListener('mousedown', e => { if (e.button === 0) e.preventDefault(); }); // The cursor stays in the line.
   box.addEventListener('click', e => { const found = under({ x: e.clientX, y: e.clientY }); if (!found) return; if (found.command) exit(found.command); else person(found.name); soon(); });
-  return (next, people, waiting = []) => {
-    ways = next; entities = people; cabs = waiting; head = null; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
+  return (next, people, waiting = {}) => {
+    ways = next; entities = people; ({ cabs = [], train = false } = waiting); head = null; const scene = top(); if (!scene) return; scene.querySelector('.ways')?.remove();
     const svg = document.createElementNS(SVG, 'svg'); svg.setAttribute('class', 'ways'); svg.setAttribute('viewBox', '0 0 1600 720'); svg.setAttribute('aria-hidden', 'true');
     // Two outlines: one takes the mouse and never changes, the other is what one sees.
     const line = shapes => shapes.map(l => `M${l.map(p => p.join(' ')).join('L')}Z`).join('');

@@ -3,8 +3,11 @@
 // how the drawing itself was made. Only what one can be sure of is here: a way that starts behind the
 // eye, or that something hides, or that one could take for another, is left out. If just one is out of the
 // picture altogether, behind the eye or beside it, there is no mistaking it either: it gets an arrow.
+import { windows } from '../art/cab.mjs';
+import { waysOff } from '../art/compartment.mjs';
 import { Scene } from '../art/kit.mjs';
 import { wallsOf } from '../art/interior.mjs';
+import { waysOff as offThePolice } from '../art/police-cab.mjs';
 import { BRIDGE, PLANKS, deck } from './bridge.mjs';
 import { HOUSES, eye, foot, place } from './plans.mjs';
 import { climbs } from './railway.mjs';
@@ -129,9 +132,12 @@ function unseen(room, exits) {
     return [{ direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way?.kind ?? 'road', behind: Math.round(Math.atan2(v[0], v[1]) * 180 / Math.PI) + 0 }]; });
   return out.length === 1 ? out : [];
 }
+/** Inside the cabs and the trains the game has no exits, only CLIMB OUT: where one points to get out, one outline for each. */
+const ABOARD = { 1: windows, 2: waysOff('met'), 3: waysOff('gnr'), 105: offThePolice };
 /** The ways out of a place that its picture shows, and after them the one that is out of it. `exits` are those of the game; without `depth` nothing is known of what hides them.
  * `beyond` are the shapes across the rails, which a train hides. */
 export function waysOut(room, exits, depth) {
+  if (ABOARD[room]) return ABOARD[room].map(w => ({ out: true, kind: w.kind, shapes: outlines(room, w, depth).filter(wide) })).filter(w => w.shapes.length);
   const list = [], used = new Set(), missing = new Map(); for (const e of exits) { if (!e.target || used.has(e.target) || FAINT.includes(`${room} ${e.target}`)) continue;
     const way = known(room, e.target); if (!way) continue;
     const seen = far => (way.parts ?? [way]).filter(p => Boolean(p.across) === far).flatMap(p => outlines(room, p, depth)).filter(wide);

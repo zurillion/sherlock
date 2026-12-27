@@ -31,11 +31,13 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.
 - [x] **Cab cliccabili**, idea di chi gioca: un clic fa salire Holmes (`CLIMB INTO CAB`), anche sul cab della polizia.
+- [x] **Treni cliccabili, e scendere con un clic**, idee di chi gioca: il treno fermo al nostro binario dà `CLIMB INTO TRAIN`;
+  da dentro, finestrini e porta danno `CLIMB OUT`, solo da fermi.
 - [ ] **Uscite cliccabili, le ultime 9.** Si raggiungono scrivendo:
   - nascoste o troppo di sbieco: 60 N, 67 S, 73 W, 94 N, 100 DOWN, 101 E;
   - due fuori dal quadro nello stesso sentiero, quindi una freccia sola sarebbe ambigua: 79 NW e 79 SW;
   - 69 N porta dove porta già la scala, che si può cliccare.
-- [ ] **Oggetti cliccabili**, proposta da confermare: per ora rispondono solo uscite, cab e persone.
+- [ ] **Oggetti cliccabili**, proposta da confermare: per ora rispondono solo uscite, cab, treni e persone.
 
 ## 3. Le immagini
 

@@ -16,7 +16,7 @@ if (!only || only === 'characters') for (const [name, body] of catalogue()) { wr
 // Where the exits are in each picture: the plans say it, and the depth of the drawing says which ones show.
 const list = new URL('exits.json', out), rooms = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url), 'utf8')).rooms, all = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : {};
 for (const scene of SCENES) if (!only || only === 'exits' || only === scene.key) {
-  const exits = rooms.find(r => r.id === scene.room)?.exits ?? [], map = {}; delete all[scene.room]; if (!exits.length) continue;
+  const exits = rooms.find(r => r.id === scene.room)?.exits ?? [], map = {}; delete all[scene.room];
   audit(scene.draw, 'morning', false, map); const ways = waysOut(scene.room, exits, map.depth); if (ways.length) all[scene.room] = ways;
 }
 writeFileSync(list, `{\n${Object.entries(all).map(([room, ways]) => `"${room}": ${JSON.stringify(ways)}`).join(',\n')}\n}\n`);

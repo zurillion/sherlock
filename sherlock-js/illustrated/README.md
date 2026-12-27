@@ -61,7 +61,7 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
-- **Cliccare**: su un’uscita, un cab o una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
+- **Cliccare**: su un’uscita, un cab, un treno o una persona, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
@@ -120,8 +120,8 @@ pagina generale; quella a schermo intero ne ha una sua.
 
 Il mouse è un altro modo di scrivere: il gioco riceve lo stesso testo, e le regole non sanno nulla del clic. È
 un’aggiunta nostra, l’originale non ce l’ha. Le decisioni sono in `pointing.mjs`, comune alle due pagine. Passando
-sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà. Quello di una persona
-o di un cab resta fermo lì sopra.
+sopra a ciò che si può cliccare, il contorno si illumina e un cartellino dice che cosa succederà. Quello di una persona,
+di un cab o di un treno resta fermo lì sopra.
 
 - **Uscite**: un clic su una porta, una scala, una strada, un sentiero o il binario di fronte dà il comando per andarci
   (`NORTH`, `UP`…). Se la porta è chiusa il primo clic la apre (`OPEN YOUR DOOR`) e il secondo la attraversa. Il
@@ -135,6 +135,12 @@ o di un cab resta fermo lì sopra.
   altre persone. Vale anche per il cab della polizia: il comando è lo stesso, tranne quando accanto c’è un hansom, e allora
   serve `CLIMB INTO POLICE CAB`. Con due hansom nella stessa strada il gioco fa salire sempre sul primo del suo elenco e non
   ha parole per scegliere l’altro: per questo si illumina quello, anche passando sul secondo.
+- **Treno**: un clic su quello fermo al nostro binario dà `CLIMB INTO TRAIN`, finché il gioco accetta passeggeri: mentre
+  riparte, e l’immagine lo mostra ancora per poco, non risponde più. Il vapore e la luce dei fanali non sono il treno. Quello
+  sul binario di fronte non si clicca: da qui il gioco non fa salire.
+- **Scendere**: da dentro, un clic su un finestrino o sulla porta dà `CLIMB OUT`: i due finestrini dell’hansom; la porta e i
+  finestrini accanto nei treni e nel cab della polizia. Solo da fermi: in viaggio il gioco risponde `YOU CANNOT CLIMB OUT`, e
+  non si illumina niente. I contorni vengono dalle stesse misure con cui sono disegnati gli interni (`out` in `exits.json`).
 - **Quali uscite**: solo quelle sicure. `area/exits.mjs` non misura i disegni: prende porte, scale e sentieri dalla pianta
   della loro area e li guarda dall’occhio dell’immagine, come fa il disegno. La stessa misura di `check.mjs` dice che cosa
   si vede davvero: un’uscita nascosta o troppo di sbieco resta fuori, e ci si va scrivendo. I
@@ -144,7 +150,7 @@ o di un cab resta fermo lì sopra.
   disegnata come se fosse sul pavimento e punta dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi), mai
   dentro il quadro. Quando è accesa vince su chi le sta sotto. Con due uscite fuori dal quadro non c’è: sarebbe ambigua.
 - **Che cosa non si svela**: la libreria e la siepe si possono cliccare solo quando il passaggio è aperto. In una stanza
-  buia, e da dentro un cab o un treno, non si clicca nessuna uscita. Un treno fermo nasconde il binario di fronte.
+  buia non si clicca nessuna uscita, e da dentro un cab o un treno si può solo scendere. Un treno fermo nasconde il binario di fronte.
 - **Due porte senza nome**: `BEDROOM DOOR` e `SIDE DOOR` sono nomi che il gioco scrive ma non capisce. Dove c’è una porta
   sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
   BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`.

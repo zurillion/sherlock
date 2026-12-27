@@ -19,8 +19,14 @@ const DOOR = [-.235, 1.02, .47, .66], SIDE = m => [m < 0 ? -.8 : .36, 1.02, .44,
 export const round = ([a, b, w, h], r = .035) => [...arc(a + w - r, b + r, r, r, -90, 0, 4), ...arc(a + w - r, b + h - r, r, r, 0, 90, 4), ...arc(a + r, b + h - r, r, r, 90, 180, 4), ...arc(a + r, b + r, r, r, 180, 270, 4)];
 export const grow = ([a, b, w, h], k) => [a - k, b - k, w + 2 * k, h + 2 * k];
 
+const CAMERA = { at: [-.12, 0, EYE], f: 900, hy: 345, cx: 780 };
+/** The outline of the far door: the Metropolitan has it round at the top. */
+const HALF = .3, leaf = met => met ? [[-HALF, .03], [HALF, .03], ...arc(0, 1.72, HALF, .3, 0, 180, 18)] : [[-HALF, .03], [HALF, .03], [HALF, 1.98], [-HALF, 1.98]];
+/** The far door and the windows beside it, for who points at them to get out. */
+export const waysOff = kind => [['door', leaf(kind === 'met')], ...[-1, 1].map(m => ['window', round(SIDE(m))])].map(([name, l]) => ({ kind: name, camera: CAMERA, world: [l.map(([x, z]) => [x, W, z])] }));
+
 export const compartment = kind => light => {
-  const s = new Scene({ camera: { at: [-.12, 0, EYE], f: 900, hy: 345, cx: 780 }, seed: kind === 'met' ? 31 : 32 }), night = light === 'night', K = KINDS[kind], met = kind === 'met', lit = met || night;
+  const s = new Scene({ camera: CAMERA, seed: kind === 'met' ? 31 : 32 }), night = light === 'night', K = KINDS[kind], met = kind === 'met', lit = met || night;
   s.raw('<rect width="1600" height="720" fill="#160d0c"/>');
   const p = s.plane([0, W, 0]), holes = [DOOR, SIDE(-1), SIDE(1), ...(met ? [TOPS(-1), TOPS(1)] : [])];
   // What is behind the glass, one layer for each thing the train can be doing.
@@ -67,7 +73,7 @@ function frame(s, p, hole, K) {
 }
 
 function door(s, p, K, met) {
-  const w = .3, wood = pale(K.wood, .04), top = met ? 1.72 : 1.98, outline = met ? [[-w, .03], [w, .03], ...arc(0, 1.72, w, .3, 0, 180, 18)] : [[-w, .03], [w, .03], [w, 1.98], [-w, 1.98]];
+  const w = HALF, wood = pale(K.wood, .04), top = met ? 1.72 : 1.98, outline = leaf(met);
   // Its posts, then the door, whose window is cut out again.
   for (const m of [-1, 1]) p.rect(m * (w + .02) - .02, .03, .04, top - .03 + (met ? .12 : .03), { fill: dark(K.wood, .3), stroke: INK, sw: 1 });
   s.path([outline, round(DOOR)].map(l => Scene.d(l.map(q => p.screen(...q)), true)).join(''), { fill: wood, stroke: INK, sw: 1.5, 'fill-rule': 'evenodd' });

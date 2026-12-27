@@ -2,10 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
-import { arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, pointAt, waysNow } from '../illustrated/pointing.mjs';
+import { arrow, boarding, commandOf, headOf, insertName, keepLine, nameOf, offNow, pointAt, waysNow } from '../illustrated/pointing.mjs';
+import { stageOf } from '../illustrated/stage.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const data = await read('../data/game.json'), exits = await read('../illustrated/images/exits.json');
+const data = await read('../data/game.json'), outlines = await read('../illustrated/images/exits.json'), { scenes } = await read('../illustrated/images/scenes.json');
+/** The places have exits; from inside a cab or a train one only gets out. */
+const inside = ways => ways.some(w => w.out), [exits, aboard] = [false, true].map(is => Object.fromEntries(Object.entries(outlines).filter(([, ways]) => inside(ways) === is)));
 function game(seed = 1) {
   const session = new ClientSession(data, { npc_profile: 'world-v5', seed, random_model: 'substitute' }), { world } = session.game;
   const play = command => { let r = session.request('start-command', { command }), text = r.messages.map(m => m.text).join(' '); while (r.running) { r = session.request('continue-command', { job: r.job, interrupt: false }); text += r.messages.map(m => m.text).join(' '); } return text.replace(/\s+/g, ' '); };
@@ -87,10 +90,29 @@ test('A secret way can be clicked once it is open, and a train hides what is acr
 });
 
 test('A click on a cab gets Holmes into the one that lights up', () => {
-  const aboard = (cabs, id) => { const { session, world, play } = game(), room = cabs.includes(109) && !cabs.includes(30) ? 50 : 18; session.game.teleport(room); for (const cab of cabs) world.entities[cab].rooms = [room]; const { cab, command } = boarding(id, cabs); assert.match(play(command), /You climb into the (hansom|police) cab/); assert.equal(world.entities[world.player].parent, cab, `${command}, ${cabs}`); return `${command} ${cab}`; };
-  assert.equal(aboard([30], 30), 'CLIMB INTO CAB 30'); assert.equal(aboard([33], 33), 'CLIMB INTO CAB 33'); assert.equal(aboard([109], 109), 'CLIMB INTO CAB 109');
-  assert.equal(aboard([30, 33], 33), 'CLIMB INTO CAB 30', 'the game knows no way to choose the second'); assert.equal(aboard([30, 33], 30), 'CLIMB INTO CAB 30');
-  assert.equal(aboard([30, 109], 109), 'CLIMB INTO POLICE CAB 109'); assert.equal(aboard([30, 109], 30), 'CLIMB INTO CAB 30');
+  const into = (cabs, id) => { const { session, world, play } = game(), room = cabs.includes(109) && !cabs.includes(30) ? 50 : 18; session.game.teleport(room); for (const cab of cabs) world.entities[cab].rooms = [room]; const { cab, command } = boarding(id, cabs); assert.match(play(command), /You climb into the (hansom|police) cab/); assert.equal(world.entities[world.player].parent, cab, `${command}, ${cabs}`); return `${command} ${cab}`; };
+  assert.equal(into([30], 30), 'CLIMB INTO CAB 30'); assert.equal(into([33], 33), 'CLIMB INTO CAB 33'); assert.equal(into([109], 109), 'CLIMB INTO CAB 109');
+  assert.equal(into([30, 33], 33), 'CLIMB INTO CAB 30', 'the game knows no way to choose the second'); assert.equal(into([30, 33], 30), 'CLIMB INTO CAB 30');
+  assert.equal(into([30, 109], 109), 'CLIMB INTO POLICE CAB 109'); assert.equal(into([30, 109], 30), 'CLIMB INTO CAB 30');
+});
+
+test('A click on a train gets into it, at every platform, as long as it takes passengers', () => {
+  const near = g => stageOf(g.state(), g.world.entities, scenes).trains.near;
+  for (const room of [16, 17, 20, 21, 22, 23, 26, 27, 30, 31, 54, 55]) { const g = game(); g.session.game.teleport(room); for (let i = 0; i < 90 && !near(g); i++) g.play('LOOK'); assert(near(g), `${room}`); assert.match(g.play('CLIMB INTO TRAIN'), /You climb into the steam train/); assert.equal(g.world.entities[g.world.entities[g.world.player].parent].name, 'steam train'); }
+});
+
+test('From inside a cab or a train a click gets out, as long as it stands still', () => {
+  assert.deepEqual(Object.entries(aboard).map(([room, ways]) => [+room, ways.map(w => w.kind).join(' ')]), [[1, 'window window'], [2, 'door window window'], [3, 'door window window'], [105, 'door window']]);
+  for (const ways of Object.values(aboard)) for (const { out, shapes } of ways) { assert.equal(out, true); assert.equal(shapes.length, 1); assert(shapes[0].length > 2); for (const [x, y] of shapes[0]) assert(x >= 0 && x <= 1600 && y >= 0 && y <= 720); }
+  const ride = () => { const g = game(), look = () => { const stage = stageOf(g.state(), g.world.entities, scenes), { room } = scenes.find(s => s.key === stage.key); return { room, moving: stage.moving, commands: room === g.state().room ? waysNow(aboard[room] ?? [], g.state(), g.world.entities).map(w => w.command) : offNow(aboard[room], stage.moving).map(w => w.command) }; }, holmes = () => g.world.entities[g.world.player].parent; return { ...g, look, holmes }; };
+  const still = (g, room) => { const l = g.look(); assert.equal(l.room, room); assert.equal(l.moving, false); assert.deepEqual([...new Set(l.commands)], ['CLIMB OUT']); assert.equal(l.commands.length, aboard[room].length); }, going = g => { const l = g.look(); assert.equal(l.moving, true); assert.deepEqual(l.commands, []); assert.match(g.play('CLIMB OUT'), /YOU CANNOT CLIMB OUT/); };
+  const off = g => { g.play('CLIMB OUT'); assert.equal(g.holmes(), null); };
+  // A hansom: where it waits, on its way, and where it arrives.
+  const cab = ride(); cab.session.game.teleport(18); cab.play('HAIL CAB'); cab.play('CLIMB INTO CAB'); still(cab, 1); off(cab); cab.play('CLIMB INTO CAB'); cab.play('SAY TO CABBIE "GO TO BUCKINGHAM PALACE ROAD"'); going(cab); while (cab.look().moving) cab.play('WAIT'); still(cab, 1); off(cab); assert.equal(cab.state().room, 28);
+  // The cab of the police, in each of the places where it stops.
+  for (const room of [50, 103, 18]) { const g = ride(); g.session.game.teleport(room); g.world.entities[109].rooms = [room]; g.play('CLIMB INTO CAB'); assert.equal(g.holmes(), 109); still(g, 105); off(g); }
+  // The trains, under the ground and to the country.
+  for (const [room, own] of [[20, 2], [22, 3]]) { const g = ride(); g.session.game.teleport(room); while (!g.state().trains.some(t => t.rooms.includes(room))) g.play('WAIT'); g.play('CLIMB INTO TRAIN'); still(g, own); while (!g.look().moving) g.play('WAIT'); going(g); while (g.look().moving) g.play('WAIT'); still(g, own); off(g); assert.notEqual(g.state().room, room); }
 });
 
 test('A click on a way out keeps the line that was being written', () => {
@@ -99,7 +121,7 @@ test('A click on a way out keeps the line that was being written', () => {
 });
 
 test('In the picture a person comes before the door behind, and nothing answers while the game is busy', () => {
-  const before = [globalThis.document, globalThis.requestAnimationFrame, globalThis.matchMedia], frames = [], element = (dataset = {}) => ({ dataset, classList: { add() {}, remove() {} }, style: {}, append() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [], matches: () => false, closest(what) { return what.split(', ').some(q => q.slice(6, -1) in dataset) ? this : null; } });
+  const before = [globalThis.document, globalThis.requestAnimationFrame, globalThis.matchMedia], frames = [], element = (dataset = {}) => ({ dataset, classList: { add() {}, remove() {} }, style: {}, append() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [], matches: () => false, closest(what) { return [...what.matchAll(/\[data-(\w+)(?:="(\w+)")?\]/g)].some(([, k, v]) => k in dataset && (v ?? dataset[k]) === dataset[k]) ? this : null; } });
   const watson = element({ who: '3' }), door = element({ way: '0' }), wall = element(), scene = { ...element(), contains: e => e !== outside }, outside = element({ who: '5' }), events = {}, box = { ...element(), querySelectorAll: () => [scene], addEventListener: (kind, f) => { events[kind] = f; } }, said = []; let here = [], ready = true, kept = 0;
   globalThis.document = { createElement: () => element(), createElementNS: () => element(), elementsFromPoint: () => here }; globalThis.requestAnimationFrame = f => frames.push(f); globalThis.matchMedia = () => ({ matches: false });
   try {
@@ -107,8 +129,12 @@ test('In the picture a person comes before the door behind, and nothing answers 
     show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities);
     assert.deepEqual(click(door, wall, watson), ['watson']); assert.deepEqual(click(door, wall), ['> NORTH']); assert.deepEqual(click(wall), []); assert.deepEqual(click(outside, door), ['> NORTH'], 'the picture that is fading away does not answer');
     // A cab hides the door behind it, and has its cabbie on the box; its lamps light the street and are nothing to click.
-    const cab = { ...element({ cab: '30' }), querySelector: () => watson, getAttribute: () => 'inline' }, lamps = element({ cab: '30' }); show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, [30]);
+    const cab = { ...element({ cab: '30' }), querySelector: () => watson, getAttribute: () => 'inline' }, lamps = element({ cab: '30' }); show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, { cabs: [30] });
+    // The train is there for who can get in, but its steam and its light are not the train. A way out comes first: the train hides none on this side.
+    const train = { ...element({ train: 'near' }), querySelector: () => wall, getAttribute: () => null }, steam = { ...element({ train: 'near' }), querySelector: () => wall, getAttribute: name => (name === 'filter' ? 'url(#b1)' : null) }, glow = element({ train: 'near' }), across = { ...element({ train: 'far' }), querySelector: () => wall, getAttribute: () => null };
     assert.deepEqual(click(door, cab), ['> CLIMB INTO CAB']); assert.deepEqual(click(door, element({ driver: '31' }), cab), ['cabbie']); assert.deepEqual(click(lamps, door), ['> NORTH']);
+    assert.deepEqual(click(train), [], 'it has left, though the picture still shows it'); show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }], world.entities, { train: true });
+    assert.deepEqual(click(wall, train), ['> CLIMB INTO TRAIN']); assert.deepEqual(click(steam, wall), []); assert.deepEqual(click(glow, wall), []); assert.deepEqual(click(across), []); assert.deepEqual(click(train, watson), ['watson']); assert.deepEqual(click(train, door), ['> NORTH']);
     // The arrow is under the feet of Watson until it shows; then it is over them.
     const back = element({ way: '1' }), tip = { ...element(), matches: what => what === '.behind .show', closest: what => (what === '[data-way]' ? back : null) }, touch = { ...element(), closest: what => (what === '[data-way]' ? back : null) }; box.getBoundingClientRect = () => ({ left: 0, top: 0 });
     show([{ command: 'NORTH', shapes: [[[0, 0], [9, 0], [9, 9]]] }, { command: 'SOUTH', shapes: [], behind: 180 }], world.entities);

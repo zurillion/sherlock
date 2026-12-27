@@ -10,9 +10,14 @@ const W = .66, BACK = 1.15, ROOF = 2.1, EYE = 1.5, FLOOR = .8, LEATHER = '#8a2f2
 const BEAM = [[1240, 150], [1600, 20], [1180, 720], [600, 720], [440, 520], [520, 300]];
 const LAMPS = [[301, 214], [1203, 262]];
 const TRAP = [-.21, .78, .42, .3];
+const CAMERA = { at: [0, 0, EYE], f: 520, hy: 440, cx: 800 };
+/** The hole of a window in the side of the cab: from the eye to the back, and up from the road. */
+const HOLE = { y: [.4, .93], z: [1.4, 1.98] };
+/** Its two windows, below the blind, for who points at them to get out. */
+export const windows = [-1, 1].map(m => { const { y: [a, b], z: [c, d] } = HOLE, x = m * W; return { kind: 'window', camera: CAMERA, world: [[[x, a, c], [x, b, c], [x, b, d - .075], [x, a, d - .075]]] }; });
 
 export function cab(light) {
-  const s = new Scene({ camera: { at: [0, 0, EYE], f: 520, hy: 440, cx: 800 }, seed: 11 }), night = light === 'night', r = s.random;
+  const s = new Scene({ camera: CAMERA, seed: 11 }), night = light === 'night', r = s.random;
   s.raw(`<rect width="1600" height="720" fill="#1a1012"/>`);
   for (const m of [-1, 1]) side(s, m, night, r);
   back(s); roof(s, night);
@@ -63,7 +68,7 @@ function back(s) {
 
 /** A side of the cab, m = -1 on the left and 1 on the right: the wall is cut round its window. */
 function side(s, m, night, r) {
-  const A = .2, w = [.4, .93], z = [1.4, 1.98], at = (y, h, o = 0) => [m * (W - o), y, h], q = list => list.map(([y, h, o]) => at(y, h, o));
+  const A = .2, { y: w, z } = HOLE, at = (y, h, o = 0) => [m * (W - o), y, h], q = list => list.map(([y, h, o]) => at(y, h, o));
   const hole = [[w[0], z[0]], [w[1], z[0]], [w[1], z[1] - .05], [w[1] - .05, z[1]], [w[0], z[1]]];
   s.clip2(s.cut(q(hole), true), () => {
     for (const ride of ['still', 'moving']) s.group({ 'data-ride': ride, ...(ride === 'moving' && { display: 'none' }) }, () => outside(s, m, night, r, ride === 'moving'));

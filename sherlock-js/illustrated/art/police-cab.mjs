@@ -13,8 +13,12 @@ const L = 1, W = 2.35, NEAR = 1.02, EYE = 1.08, HIGH = 1.53, K = { cloth: '#2b27
 /** The holes in the far side: the window of the door and the one before it. Behind, towards the back seat, the side is blind. */
 const DOOR = [-.34, .74, .5, .6], FRONT = [-.88, .74, .4, .6];
 
+const CAMERA = { at: [0, 0, EYE], f: 880, hy: 322, cx: 800 };
+/** The door, between its posts, and the window beside it, for who points at them to get out. */
+export const waysOff = [['door', [[-.375, 0], [.2, 0], [.2, HIGH - .07], [-.375, HIGH - .07]]], ['window', round(FRONT, .03)]].map(([kind, l]) => ({ kind, camera: CAMERA, world: [l.map(([x, z]) => [x, W, z])] }));
+
 export function policeCab(light) {
-  const night = light === 'night', s = new Scene({ camera: { at: [0, 0, EYE], f: 880, hy: 322, cx: 800 }, seed: 105, cull: true }), p = s.plane([0, W, 0]); s.raw('<rect width="1600" height="720" fill="#141013"/>');
+  const night = light === 'night', s = new Scene({ camera: CAMERA, seed: 105, cull: true }), p = s.plane([0, W, 0]); s.raw('<rect width="1600" height="720" fill="#141013"/>');
   // What is behind the glass: the street where it waits, the country, and the yard of the mill.
   s.clip2(box2(-.9, .72, 1.08, .64).map(q => p.screen(...q)), () => {
     const [a, c] = [p.screen(-.9, 1.36), p.screen(.18, .72)], all = s.pane, views = { still: () => street(s, night), moving: () => country(s, s.plane([0, 2.1, EYE - 1.25]), night), mill: () => s.frame([-20.4, W + 3.92, -.5], -90, () => fromTheCab(s, night)) };
