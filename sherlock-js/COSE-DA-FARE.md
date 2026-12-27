@@ -6,8 +6,8 @@ lavoro ne fa nascere una nuova, si aggiunge.
 
 ## 1. In corso
 
-- [ ] **Plastico di Baker Street** (5–9). Le immagini ci sono già: è il plastico che deve seguirle.
-- [ ] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23). Vale lo stesso.
+- [x] **Plastico di Baker Street** (5–9), ricavato dalle immagini, che c’erano già.
+- [ ] **Plastico di King’s Cross**: strada, stazione e quattro binari (18–23). Le immagini ci sono già: è il plastico che deve seguirle.
 - [ ] **Cab della polizia in King’s Cross Road** (18), visto da fuori: ci arriva alla fine della partita.
 - [ ] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre. Nell’originale, dopo circa
   un minuto senza tasti, i minuti scorrono (`$A536`–`$A552`); oggi nella pagina lo chiede chi gioca, con
@@ -34,6 +34,8 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 
 - [ ] **Anello di Daphne**: aspetta una decisione. Il gioco non ne parla. Dice però che Basil è il suo fidanzato
   (Straker, `$7371`) e che per quel legame Mrs Brown l’ha tolta dal testamento (la cuoca, `$79C4`).
+- [ ] **La finestra sopra il portone del 221B**: nell’immagine della strada ha le tende verdi di Holmes, ma lì dietro c’è
+  il pianerottolo ([pianta](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)). Aspetta una decisione: correggerla o lasciarla.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
 - [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.

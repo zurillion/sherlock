@@ -64,6 +64,7 @@ stanze delle tre case di Leatherhead e i ventitré luoghi all’aperto.
 | Mattone bruno-giallo delle schiere georgiane | [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1217884) | Documentato |
 | Lampioni a gas accesi a mano | [Londonist](https://londonist.com/2013/12/romancing-the-dark-lamplights-of-victorian-london) | Documentato |
 | Mattonelle a encausto e zoccoli di lincrusta (dal 1877) all’ingresso | Building Conservation, [mattonelle](https://buildingconservation.com/articles/tiles/tiles.htm) e [lincrusta](https://buildingconservation.com/articles/lincrusta-walton/lincrusta-walton.html) | Ricostruito |
+| La pianta della casa: tre finestre di facciata, cucina e salotto di sotto, l’ala dello sgabuzzino, le misure | Le cinque immagini e le uscite del gioco, non una casa vera | Inventato |
 | Lo sgabuzzino come camerino d’attore | Le abitudini di Holmes, non un testo | Inventato |
 
 Delle stanze del museo non abbiamo trovato fotografie utili, perciò l’interno viene da Doyle, non dal museo.
@@ -476,6 +477,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 27 dicembre 2026 | Pianta e modellino di Baker Street, ricavati dalle immagini: la pianta è nostra |
 | 27 dicembre 2026 | Disegnati Old Mill Road con il mulino, il cab della polizia da fuori e da dentro, la carrozza di Basil; Straker seduto e l’agente 11 a cassetta. Con questi sono disegnati tutti i luoghi del gioco |
 | 27 dicembre 2026 | Disegnata la stazione di Victoria della District Railway, con il Grosvenor Hotel: la strada, l’atrio e i due binari, con le loro fonti |
 | 27 dicembre 2026 | Disegnata la stazione di Paddington, cioè Bishop’s Road: la strada, l’atrio e i due binari, con le loro fonti |

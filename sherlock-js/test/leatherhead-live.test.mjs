@@ -18,7 +18,7 @@ const find = (placed, id) => placed.find(p => p.id === id);
 test('At the start of the game people and things are where the data say', () => {
   const { shot, world } = game(), s = shot(), placed = arrange(s), before = JSON.stringify(world.entities);
   assert.equal(s.clock.label, 'Mon 08:00am'); assert.equal(s.night, false); assert.equal(s.room, 8);
-  assert.deepEqual(Object.fromEntries(placed.filter(p => p.kind === 'who').map(p => [p.badge, p.room])), { IL: 10, CS: 53, DS: 67, BP: 67, G: 65, CK: 65, MD: 65, P1: 92, P2: 62 });
+  assert.deepEqual(Object.fromEntries(placed.filter(p => p.kind === 'who').map(p => [p.badge, p.room])), { SH: 8, W: 8, IL: 10, CS: 53, DS: 67, BP: 67, G: 65, CK: 65, MD: 65, P1: 92, P2: 62 });
   for (const [id, T] of Object.entries(THINGS)) if (T.at) assert.equal(find(placed, +id)?.room, data.entities[id].rooms[0], T.name);
   assert.equal(find(placed, 46).room, 88); assert.equal(find(placed, 47).on, 46); assert.equal(find(placed, 72).on, 71); assert.deepEqual(find(placed, 61).sub, [62, 63, 64, 65]); assert.deepEqual(find(placed, 89).sub, [90]);
   assert.equal(JSON.stringify(world.entities), before, 'the model changes nothing in the game');
@@ -79,7 +79,7 @@ test('A train is at the platform only while the game says so, with who is in it'
 test('Every body is made of whole faces, wherever it is', () => {
   const { shot, put, world } = game(); const bad = (label, placed) => { const { faces, lines } = bodies(placed); assert(faces.length > 50, label); assert(faces.every(f => f.p.length > 2 && f.p.flat().every(Number.isFinite) && /^#[0-9a-f]{6}$/.test(f.c) && f.layer), label); assert(lines.every(l => l.p.flat().every(Number.isFinite)), label); };
   bad('start', arrange(shot())); for (const id of Object.keys(PEOPLE)) if (world.entities[id]) put(+id, 50); for (const id of Object.keys(THINGS)) { put(+id, 50); world.entities[id].attributes |= 128; } const placed = arrange(shot()); bad('all in the street', placed); assert(placed.filter(p => p.kind === 'thing').length > 20);
-  assert(inArea(104) && inArea(47) && !inArea(8));
+  assert(inArea(104) && inArea(47) && !inArea(2));
 });
 
 test('Every area of the menu has its plan, its words and its buttons, and no place is in two', () => {
@@ -90,7 +90,7 @@ test('Every area of the menu has its plan, its words and its buttons, and no pla
     // The areas are cut off from each other: no exit of the game goes from one to the next.
     for (const id of here) for (const e of rooms.get(id).exits) assert(!areaOf(e.target) || areaOf(e.target) === key, `${id} to ${e.target}`);
   }
-  assert.equal(new Set(houses).size, houses.length); assert.deepEqual(houses.sort(), Object.keys(HOUSES).sort()); assert.equal(areaOf(8), null); assert.equal(areaOf(0), null);
+  assert.equal(new Set(houses).size, houses.length); assert.deepEqual(houses.sort(), Object.keys(HOUSES).sort()); assert.equal(areaOf(8), 'baker'); assert.equal(areaOf(2), null); assert.equal(areaOf(0), null);
 });
 
 test('In Portman Street too the model has who is there, and the safe opens on what it holds', () => {

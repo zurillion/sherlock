@@ -8,6 +8,9 @@ import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
 const HOUSE = 6.1, EAST = .1, KERB = -3.75, AREA = -1.35, TOP = 12.6, GROUND = 3.75;
 const STUCCO = '#e4d8ba', BRICK = '#a98352', IRON = '#1c1a1b', GREEN = '#29473a';
 
+/** Where people stand on the pavement, in the frame of the plan (../area/baker.mjs), which is that of this picture. */
+export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], tricia: [-4.69, -2.23] } };
+
 export function street(light) {
   const s = new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 }), night = light === 'night', r = s.random;
   const fog = night ? '#5d74bd' : '#ead9ab', glows = [];
@@ -29,7 +32,7 @@ export function street(light) {
   // The far fog and the far lamps on the wet road lie behind whatever stops at the kerb.
   const behind = g => g.foot[0] < 480; mist(s, night, fog, true); if (night) reflections(s, glows.filter(behind), r, 1.5);
   const waiting = cabs(s, { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }, night);
-  standing(s, 'street', { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], tricia: [-4.69, -2.23] });
+  standing(s, 'street', STAND[5]);
 
   // Light.
   if (night) {

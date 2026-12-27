@@ -2,6 +2,7 @@
 // not joined to each other: from one to the next one goes by cab or by train, and the game does not
 // say how far. For a new one: its measures in plans.mjs, its bodies and its words here.
 import { ALDERSGATE } from './aldersgate-solids.mjs';
+import { BAKER } from './baker-solids.mjs';
 import { CAMDEN } from './camden-solids.mjs';
 import { eye, foot, places } from './leatherhead.mjs';
 import * as leatherhead from './leatherhead.mjs';
@@ -31,4 +32,4 @@ const LEATHERHEAD = {
 };
 
 /** In the order of the menu: London, then the country. The first model shown, when nobody says which, is START. */
-export const AREAS = { portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, aldersgate: ALDERSGATE, paddington: PADDINGTON, victoria: VICTORIA, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD, oldmill: OLDMILL }, START = 'leatherhead';
+export const AREAS = { baker: BAKER, portman: PORTMAN, parliament: PARLIAMENT, slater: SLATER, aldersgate: ALDERSGATE, paddington: PADDINGTON, victoria: VICTORIA, camden: CAMDEN, sidmouth: SIDMOUTH, leatherhead: LEATHERHEAD, oldmill: OLDMILL }, START = 'leatherhead';

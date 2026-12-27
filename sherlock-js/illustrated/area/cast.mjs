@@ -2,10 +2,12 @@
 // where they stand, and their bodies made of flat faces. Who is where comes from live.mjs; the places
 // inside a room are ours, chosen so that nobody stands in a wall, in the water or in a piece of furniture,
 // and so that whoever draws the place from its point of view has them in the frame.
+import { FURNITURE } from './baker.mjs';
 import { T as street, YARD } from './camden.mjs';
 import { AROUND, HEDGE, HOUSES as VILLAGE, PLATFORMS, POOL, SPOTS, STREET, WALLS, WATER, distance, flows, ground } from './leatherhead.mjs';
 import { HOUSES, PLACE as all, areaOf, barred, eye, foot, groundAt, place } from './plans.mjs';
 import { Body } from './solids.mjs';
+import { shade } from './town-solids.mjs';
 
 const rad = Math.PI / 180, SKIN = '#dfb595', BLACK = '#1f1b1f', WHITE = '#f1ece0', BLOOD = '#8c1d1a', BRASS = '#d9a93c', IRON_ = '#23252b';
 /** If a place is in some model. */
@@ -50,8 +52,11 @@ export const THINGS = {
   60: { name: 'Divano di felpa', room: 67, at: [6.5, -4.7], turn: 0, size: [2.1, .9], seat: true, note: 'Nel salotto dei Brown.' },
   // In Camden Street, at Basil's: three notes in code, each where he has thrown it.
   80: { name: 'Mucchio di rifiuti', room: 39, at: street(YARD.pile), turn: -45, size: [1.7, 1.4], note: 'Accanto al bidone di mattoni della cenere. Dentro c’è un biglietto in codice strappato.' }, 82: { name: 'Cestino', room: 38, at: [3.95, 5.02], turn: 0, size: [.36, .36], note: 'Fra il camino e gli scaffali. Dentro c’è un biglietto in codice a pezzi.' }, 84: { name: 'Camino', room: 35, at: [2.94, 3.775], turn: 0, size: [.12, 1.15], note: 'Dentro brucia un biglietto. Il gioco distrugge il biglietto se non lo si prende in tempo.' },
+  // In Baker Street: the two armchairs, the lamp on the little table between them, and the disguises on their pegs. `high`: how far above the floor a thing is, there.
+  23: { name: 'Poltrona di Holmes', room: 8, at: [7.5, 1.35], turn: 34, size: [.84, .84], seat: true, single: true, note: 'Rossa, accanto al camino.' }, 24: { name: 'Poltrona di Watson', room: 8, at: [4.95, 1.78], turn: -44, size: [.84, .84], seat: true, single: true, note: 'Verde. All’inizio della partita Watson è seduto qui, con il Daily Chronicle.' },
+  22: { name: 'Lampada a olio', room: 8, at: [6.12, 1.62], turn: 0, size: [.3, .3], high: .73, note: 'Sul tavolino fra le due poltrone. È accesa, e si può portare via.' }, 14: { name: 'Costume da cinese', main: true, room: 9, at: [5.78, 7.52], turn: 180, size: [.5, .3], note: 'Appeso nello sgabuzzino.' }, 101: { name: 'Costume da vecchio', main: true, room: 9, at: [6.46, 7.52], turn: 180, size: [.5, .3], note: 'Appeso nello sgabuzzino.' },
   // What Holmes and the others can bring from London.
-  14: { name: 'Costume da cinese' }, 101: { name: 'Costume da vecchio' }, 22: { name: 'Lampada a olio' }, 25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato', in: 80, as: 'fra i rifiuti' }, 83: { name: 'Biglietto in codice a pezzi', in: 82, as: 'nel cestino' }, 85: { name: 'Biglietto che brucia', in: 84, as: 'nel camino' },
+  25: { name: 'Daily Chronicle' }, 26: { name: 'Biglietto' }, 81: { name: 'Biglietto in codice strappato', in: 80, as: 'fra i rifiuti' }, 83: { name: 'Biglietto in codice a pezzi', in: 82, as: 'nel cestino' }, 85: { name: 'Biglietto che brucia', in: 84, as: 'nel camino' },
 };
 const TRAINS = { 54: { y: 80.15, front: -14, to: 1 }, 55: { y: 82.85, front: 26, to: -1 } }; // To London, east, from platform two.
 
@@ -59,7 +64,7 @@ const TRAINS = { 54: { y: 80.15, front: -14, to: 1 }, 55: { y: 82.85, front: 26,
 const inside = (rects, [x, y], m) => [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * m, Math.sin(i * Math.PI / 4) * m])].every(([a, b]) => rects.some(([x0, y0, x1, y1]) => x + a >= x0 && x + a <= x1 && y + b >= y0 && y + b <= y1)), off = ([x0, y0, x1, y1], [x, y]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
 /** The ground a piece of furniture takes, in the plan it is measured in. */
 export function footprint(T) { const q = Math.abs(Math.sin(T.turn * rad)) > .7, [w, d] = q ? [T.size[1], T.size[0]] : T.size; return [T.at[0] - w / 2, T.at[1] - d / 2, T.at[0] + w / 2, T.at[1] + d / 2]; }
-const furniture = room => Object.values(THINGS).filter(t => t.room === room && t.at).map(footprint);
+const furniture = room => [...Object.values(THINGS).filter(t => t.room === room && t.at).map(footprint), ...FURNITURE.filter(f => f.room === room).map(({ at: [x, y], size: [w, d] }) => [x - w / 2, y - d / 2, x + w / 2, y + d / 2])];
 
 const side = ([a, b], [c, d], [x, y]) => (c - a) * (y - b) - (d - b) * (x - a), crosses = (p, q, a, b) => side(p, q, a) * side(p, q, b) < 0 && side(a, b, p) * side(a, b, q) < 0;
 /** If one can stand on a point, and what is wrong with it otherwise: also the wrong side of a wall, which has whoever arrives there out of sight of what the place shows. In a house the point is in its plan. */
@@ -102,7 +107,7 @@ export function arrange(shot, before = []) {
     const down = by.has(c.id) && POSTS[c.id]?.room === c.room && POSTS[c.id].down; if (down) { out.push({ key: `*${c.id}`, id: c.id, kind: 'who', room: c.room, name: PEOPLE[c.id].name, badge: c.badge, at: [...down, ground(...down) + .13], turn: -90, pose: 'lie', sub: [] }); continue; }
     if (!inArea(c.room)) continue; const p = { key: `*${c.id}`, id: c.id, kind: 'who', room: c.room, name: PEOPLE[c.id]?.name ?? c.name, badge: c.badge, me: c.me, sub: held(c.id), pose: 'stand' }, train = out.find(q => q.kind === 'train' && q.id === c.parent), T = THINGS[c.parent];
     if (train) Object.assign(p, { pose: 'aboard', at: [train.at[0] + (c.me ? 0 : 3), train.at[1], 1.2], turn: 0 });
-    else if (T?.seat && T.room === c.room) { const n = out.filter(q => q.on === c.parent).length, h = place(all[c.room].house), w = T.size[0] / 4 * (n % 2 ? 1 : -1), a = T.turn * rad; Object.assign(p, { pose: 'sit', on: c.parent, at: [...h([T.at[0] + Math.cos(a) * w, T.at[1] + Math.sin(a) * w]), foot(c.room).z], turn: T.turn + HOUSES[all[c.room].house].turn }); }
+    else if (T?.seat && T.room === c.room) { const n = out.filter(q => q.on === c.parent).length, h = place(all[c.room].house), w = T.single ? 0 : T.size[0] / 4 * (n % 2 ? 1 : -1), a = T.turn * rad; Object.assign(p, { pose: 'sit', on: c.parent, at: [...h([T.at[0] + Math.cos(a) * w, T.at[1] + Math.sin(a) * w]), foot(c.room).z], turn: T.turn + HOUSES[all[c.room].house].turn }); }
     else if (POSTS[c.id]?.room === c.room) Object.assign(p, { at: [...POSTS[c.id].at, ground(...POSTS[c.id].at) + .13], turn: 0 });
     else { const i = free(c.room, p.key, c.me ? 0 : 1), s = slots(c.room)[i]; Object.assign(p, { slot: i, at: [...s.at, s.z], turn: facing(s.at, eye(c.room).at) }); }
     out.push(p);
@@ -112,7 +117,7 @@ export function arrange(shot, before = []) {
     if (T.lair && t.hidden) { out.push({ ...base, room: T.room, ghost: true, at: [...T.lair, WATER + .03], turn: 30, sub: [T.in] }); continue; } if (t.hidden || t.up.length && THINGS[t.up[0]] && +id !== 47 && +id !== 72) continue;
     const room = T.room !== undefined && t.rooms.includes(T.room) ? T.room : t.rooms[0]; if (!inArea(room)) continue; const inIt = shot.things.filter(q => q.id !== +id && q.up.includes(+id) && THINGS[q.id] && ![47, 72].includes(q.id)).map(q => q.id), house = all[room].house;
     if (+id === 47 && t.up[0] === 46 || +id === 72 && t.up[0] === 71) { const h = out.find(p => p.id === t.up[0]); if (h) out.push({ ...base, room, on: h.id, at: h.at, turn: h.turn, sub: [] }); continue; }
-    if (T.at && room === T.room) { const z = house ? foot(room).z : groundAt(room, ...T.at) + .05; out.push({ ...base, room, at: [...(house ? place(house)(T.at) : T.at), z], turn: T.turn + (house ? HOUSES[house].turn : 0), sub: inIt, ...(+id === 61 ? { drawer: by.get(62).open, papers: by.get(63).open && inIt.some(q => q === 64 || q === 65) } : {}), ...(+id === 89 || +id === 86 ? { papers: inIt.some(q => q === 90 || q === 87 || q === 88) } : {}) }); continue; }
+    if (T.at && room === T.room) { const z = (house ? foot(room).z : groundAt(room, ...T.at) + .05) + (T.high ?? 0); out.push({ ...base, room, at: [...(house ? place(house)(T.at) : T.at), z], turn: T.turn + (house ? HOUSES[house].turn : 0), sub: inIt, ...(+id === 61 ? { drawer: by.get(62).open, papers: by.get(63).open && inIt.some(q => q === 64 || q === 65) } : {}), ...(+id === 89 || +id === 86 ? { papers: inIt.some(q => q === 90 || q === 87 || q === 88) } : {}) }); continue; }
     const i = free(room, base.key, 4), s = slots(room)[i]; out.push({ ...base, room, slot: i, at: [...s.at, s.z], turn: 20 * (+id % 9), sub: inIt, loose: true });
   }
   return out;
@@ -180,7 +185,10 @@ BUILD[86] = BUILD[89];
 BUILD[80] = b => { tube(b, [[0, .85, .7], [.24, .62, .5], [.44, .34, .3], [.52, .08]], '#7b705f', 11); for (const [x, y, c] of [[-.4, .15, '#c9b48a'], [.34, .22, '#5f7f4a'], [.12, -.3, '#b8452e'], [-.18, .34, '#e6dcc0'], [.42, -.1, '#3f6a66']]) b.box([x - .09, y - .07, .3], [x + .09, y + .07, .38], c); };
 BUILD[82] = b => { tube(b, [[0, .12], [.3, .17]], '#b98a52', 12); paper(b, .02, .02, .3, .16, .12); };
 BUILD[84] = b => { b.box([-.06, -.55, 0], [.02, -.32, 1.02], '#2a222b').box([-.06, .32, 0], [.02, .55, 1.02], '#2a222b').box([-.06, -.62, 1.02], [.16, .62, 1.08], '#2a222b').box([-.06, -.32, .8], [.02, .32, 1.02], '#3f7f93'); b.box([-.05, -.24, .12], [.06, .24, .2], IRON_, { edge: false }); tube(b, [[.2, .06, .16], [.32, .05, .12, 0, .02], [.5, .012]], '#f6a52e', 6, { kind: 'lit' }); };
-for (const id of [14, 101]) BUILD[id] = b => { const c = id === 14 ? '#2f5fa8' : '#7c6040'; tube(b, [[0, .34, .24], [.12, .32, .22], [.2, .12, .1]], c, 8); tube(b, [[.17, .14], [.2, .13], [.28, .1], [.32, .03]], id === 14 ? BLACK : '#4a4038'); };
+/** An armchair with its wings, facing +y. */
+const armchair = (b, c) => { const d = shade(c, .14, '#ffffff'); for (const x of [-.36, .3]) for (const y of [-.36, .3]) b.box([x, y, 0], [x + .06, y + .06, .16], '#3a2519', { edge: false }); b.box([-.42, -.4, .14], [.42, .4, .32], c).box([-.27, -.22, .32], [.27, .42, .46], d).box([-.42, -.42, .32], [.42, -.2, 1.12], c).box([-.28, -.2, .46], [.28, -.15, 1.06], d); for (const x of [-.42, .27]) b.box([x, -.2, .32], [x + .15, .4, .62], c).box([x, -.2, .62], [x + .15, .02, 1.02], c); };
+BUILD[23] = b => armchair(b, '#7a2030'); BUILD[24] = b => armchair(b, '#2f5a3c');
+for (const id of [14, 101]) BUILD[id] = (b, p) => { const c = id === 14 ? '#2f5fa8' : '#7c6040'; if (!p.loose) { tube(b, [[.5, .25, .09], [.95, .19, .08], [1.42, .24, .1], [1.55, .05, .05]], c, 8); tube(b, [[1.62, .14], [1.65, .13], [1.73, .1], [1.77, .03]], id === 14 ? BLACK : '#4a4038'); return; } tube(b, [[0, .34, .24], [.12, .32, .22], [.2, .12, .1]], c, 8); tube(b, [[.17, .14], [.2, .13], [.28, .1], [.32, .03]], id === 14 ? BLACK : '#4a4038'); };
 for (const id of [26, 64, 65, 81, 83, 85, 87, 90]) BUILD[id] = b => { if (id === 64) b.box([-.14, -.1, 0], [.14, .1, .04], '#7a2f28'); else paper(b, 0, 0, .02); };
 
 /** An engine and three carriages in teak, as in locations/trains.md: three doors a side are enough here. */

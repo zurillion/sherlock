@@ -7,6 +7,8 @@ import { PLACE as whole, eye as eyeOf, foot } from '../illustrated/area/plans.mj
 const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), rooms = new Map(data.rooms.map(r => [r.id, r]));
 // The areas of London with a frame of their own: the plan, the pictures of the open air with where people stand, and the places.
 const LONDON = {
+  // Lestrade never comes to Baker Street: his picture is not in that of the road.
+  baker: { plan: await import('../illustrated/area/baker.mjs'), art: await import('../illustrated/art/street.mjs'), here: [5, 6, 7, 8, 9], who: ['holmes', 'watson'] },
   camden: { plan: await import('../illustrated/area/camden.mjs'), art: await import('../illustrated/art/camden-street.mjs'), here: [32, 33, 34, 35, 36, 37, 38, 39, 102] },
   sidmouth: { plan: await import('../illustrated/area/sidmouth.mjs'), art: await import('../illustrated/art/sidmouth-street.mjs'), here: [40, 41, 42, 43, 44] },
   parliament: { plan: await import('../illustrated/area/parliament.mjs'), art: await import('../illustrated/art/parliament-street.mjs'), here: [10, 11] },
@@ -19,7 +21,7 @@ const LONDON = {
 const WAY = Object.fromEntries(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map((d, i) => [d, i * 45])), bearing = ([x, y]) => (Math.atan2(x, y) * 180 / Math.PI + 360) % 360, apart = (a, b) => Math.abs((a - b + 540) % 360 - 180);
 const within = ([a, b, c, d], [x, y], m = 0) => x > a + m && x < c - m && y > b + m && y < d - m, wallOf = ([x0, y0, x1, y1], { x, y }) => y > y0 && y < y1 ? x === x0 ? [-1, 0] : x === x1 ? [1, 0] : null : x > x0 && x < x1 ? y === y0 ? [0, -1] : y === y1 ? [0, 1] : null : null;
 
-for (const [key, { plan, art, here }] of Object.entries(LONDON)) {
+for (const [key, { plan, art, here, who: people = ['holmes', 'watson', 'lestrade'] }] of Object.entries(LONDON)) {
   const houses = Object.entries(plan.HOUSES ?? {}), all = plan.places(), floors = houses.flatMap(([name, H]) => H.floors.map((f, n) => ({ name, H, f, n }))), roomOf = id => floors.flatMap(({ f, H, name, n }) => f.rooms.filter(r => r.id === id).map(r => ({ r, f, H, name, n })))[0], north = p => { const [a, b] = plan.T(p), [c, d] = plan.T([0, 0]); return [a - c, b - d]; };
 
   test(`${key}: every place of the game is there, and its ways out go where the game says`, () => {
@@ -45,7 +47,7 @@ for (const [key, { plan, art, here }] of Object.entries(LONDON)) {
 
   test(`${key}: the eyes are at the height of a person, and who stands in the open air is not in a wall, nor on somebody else`, () => {
     for (const id of here) { const e = plan.EYES[id], R = roomOf(id), c = eyeOf(id); if (R) assert(R.r.rects.some(q => within(q, e.at, .2)), `${id}: the eye is in a wall`); assert(c.at.every(Number.isFinite)); if (e.z === undefined) assert.equal(+(c.at[2] - (R ? foot(id).z : plan.level(e.at))).toFixed(2), 1.62, `${id}`); }
-    for (const [id, spots] of Object.entries(art.STAND)) { const list = Object.entries(spots); assert(['holmes', 'watson', 'lestrade'].every(w => spots[w]), id); for (const [i, [who, p]] of list.entries()) { assert.equal(plan.closed(plan.T(p)), null, `${id}: ${who} is in the ${plan.closed(plan.T(p))}`); for (const [other, q] of list.slice(0, i)) assert(Math.hypot(p[0] - q[0], p[1] - q[1]) > .5, `${id}: ${who} is on ${other}`); } }
+    for (const [id, spots] of Object.entries(art.STAND)) { const list = Object.entries(spots); assert(people.every(w => spots[w]), id); for (const [i, [who, p]] of list.entries()) { assert.equal(plan.closed(plan.T(p)), null, `${id}: ${who} is in the ${plan.closed(plan.T(p))}`); for (const [other, q] of list.slice(0, i)) assert(Math.hypot(p[0] - q[0], p[1] - q[1]) > .5, `${id}: ${who} is on ${other}`); } }
     for (const id of here) if (!roomOf(id)) assert(art.STAND[id], `${id}: nobody could be seen here`);
   });
 

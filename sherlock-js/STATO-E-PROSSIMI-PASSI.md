@@ -76,6 +76,8 @@ modellino che serve a controllarla
 **Fatto: Old Mill Road e il cab della polizia** (103 e 105), con il modellino della strada ([descrizione](illustrated/locations/old-mill-road.md)).
 Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
 
+**Fatto: il modellino di Baker Street** (5–9), ricavato dalle immagini, che c’erano già ([pianta e stranezze](illustrated/locations/baker-street.md#la-pianta-e-il-modellino)).
+
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 

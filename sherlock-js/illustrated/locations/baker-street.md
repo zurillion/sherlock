@@ -60,6 +60,35 @@ PRIMO PIANO                      PIANO TERRA
             finestre                Baker Street 5
 ```
 
+### La pianta e il modellino
+
+La pianta è in `area/baker.mjs`, la stessa del
+[modellino](https://zurillion.github.io/sherlock/illustrated/model-3d.html?area=baker) (`/illustrated/model-3d.html?area=baker`).
+Qui è nata **dopo** le immagini, al contrario di tutte le altre aree: le segue, e le immagini non sono
+cambiate. Tutto è in metri, con il nord in alto.
+
+| Parte | Misure |
+| --- | --- |
+| Casa | 9,15 di facciata, tre finestre; 5,4 di profondità sulla strada, 6,6 dove sta la scala |
+| Ingresso (6) e pianerottolo (7) | 3,05 × 6,6 |
+| Camera di Holmes (8) | 6,1 × 5,4, alta 3,3; pavimento a 3,8 dalla strada |
+| Sgabuzzino (9) | 3 × 2,35, in un’ala stretta sul cortile; alto 2,3 |
+| Strada (5) | 11,45 di carreggiata, più i marciapiedi e il fossato |
+
+Salotto di sotto, cucina, dispensa, retrocucina e piani alti ci sono perché le immagini li fanno intuire o
+perché la casa si regga; il gioco non li ha.
+
+**Dove le immagini non vanno d’accordo fra loro.** Ognuna era stata disegnata con misure sue. Messe insieme:
+
+- **La facciata.** L’immagine della strada mostra due finestre al primo piano, e la descrizione le dà tutte e
+  due a Holmes. Ma la prima è sopra il portone, e sopra il portone c’è il pianerottolo. Nella pianta la casa ha
+  una terza finestra a destra, appena fuori dal bordo dell’immagine: la camera ha la seconda e la terza. La
+  finestra sopra il portone, con le tende verdi di Holmes, resta una **stranezza dell’immagine**.
+- **Il pianerottolo.** Nell’immagine è più largo della scala che gli sta sotto; nella pianta è largo quanto l’ingresso.
+- **La scala.** Nell’immagine dell’ingresso ha quindici gradini e molto spazio davanti; nella pianta è più corta e più ripida.
+- **La finestra in fondo al pianerottolo** è ad arco e colorata nell’immagine, a ghigliottina nel modellino.
+- Nelle stanze chi guarda è un passo più avanti che nelle immagini, altrimenti starebbe dentro il muro.
+
 Materiali comuni a tutte le stanze (*invenzione*, salvo le mattonelle):
 
 | Elemento | Aspetto |

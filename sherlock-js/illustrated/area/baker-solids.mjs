@@ -1,0 +1,73 @@
+// The plan of baker.mjs made solid, for the model on the screen: the house of Holmes with what always
+// stands in it, and the twin houses of Baker Street with their balconies, steps and railings.
+import { SUN } from '../art/interior.mjs';
+import * as plan from './baker.mjs';
+import { CHURCH, EYES, FURNITURE, HOUSE, HOUSES, IN, STREET, TERRACE, eye, places } from './baker.mjs';
+import { Body, house, pawns } from './solids.mjs';
+import { panes, railOf, round, shade, tapered, town } from './town-solids.mjs';
+
+const H = HOUSES[IN], WIDE = H.floors[1].rooms[2].rects[0][2], STUCCO = '#e4d8ba', STONE = '#cfc4a8', DARK = '#17161a', WOOD = '#5a2c1c', DEAL = '#b98e55', BRASS = '#d9a93c', IRON = '#1c1a1b', TONE = id => id === 5 ? '#b57a1e' : id > 7 ? '#7a4a9a' : '#2f62b4';
+const E = { edge: false }, arc = (x, y, half, low, spring) => [[x - half, y, low], [x + half, y, low], ...Array.from({ length: 11 }, (_, i) => [x + Math.cos(i * Math.PI / 10) * half, y, spring + Math.sin(i * Math.PI / 10) * half])];
+
+/** What every front has: the steps over the area, the balcony on its consoles, the cornice. */
+function front(low, high, x, wide, back, over = high) {
+  const { area, ground, top, pave } = STREET, a = x + .75, c = x + 2.37; low.box([a, area, -.1], [c, back, pave + .01], STONE).box([a, -.85, pave], [c, -.5, pave + .15], STONE).box([a, -.5, pave], [c, back, pave + .3], STONE); for (const u of [x + .72, x + 2.4]) railOf(low, { a: [u, area], b: [u, back - .05], h: 1.15 });
+  high.box([x, -.85, ground], [x + wide, back, ground + .16], STONE); for (const u of [.5, 2.75, 3.4, 5.4, 6.4, 8.5]) if (u < wide) high.box([x + u, -.62, ground - .3], [x + u + .16, back, ground], shade(STUCCO, .08), E); railOf(high, { a: [x + .03, -.81], b: [x + wide - .03, -.81], h: .86, z: ground + .16, step: .24 });
+  over.box([x - .02, back - .14, top - .5], [x + wide + .02, back, top], STUCCO);
+}
+function outside(out) {
+  const on = town(out, plan), t = on('town', 'case di Baker Street');
+  for (const [i, x] of TERRACE.entries()) { front(t, t, x, HOUSE, 0); t.box([x, -.06, 0], [x + HOUSE, 0, STREET.ground], STUCCO); const m = x + 1.56; t.face(arc(m, -.07, .76, .44, 2.54), '#efe5ca').face(arc(m, -.08, .56, .44, 2.54), [DARK, '#3b1d1a', '#1f3a34', '#26334f'][i % 4]).loop(...arc(m, -.09, .56, .44, 2.54)).line([m - .56, -.09, 2.54], [m + .56, -.09, 2.54]); panes(t, 'S', [x + 3.35, -.06, x + 5.35, 0], [[1.05, 2.1]], { n: 1, w: 1.6 }); }
+  // Our house: the ground floor in stucco, laid on the wall of the plan with its openings; the two lanterns.
+  const x = H.at[0], low = on(`${IN}/0`, H.name), high = on(`${IN}/1`, H.name), wall = -.17, open = o => ({ u: x + o.x, w: o.w, sill: H.z + (o.sill ?? 0), top: H.z + o.top, door: true, open: true }), ground = H.floors[0], door = ground.doors[0]; front(low, high, x, WIDE, wall, on(`${IN}/3`, H.name));
+  low.wall('x', wall - .035, x - .17, x + WIDE + .17, 0, STREET.ground, { t: .06, cm: STUCCO, cp: STUCCO, cut: STUCCO, frame: '#efe5ca', holes: [open(door), ...ground.windows.filter(o => o.y === 0).map(open)] });
+  { const m = x + door.x, y = wall - .07, z = H.z + door.top, half = (r, d) => arc(m, y - d, r, z, z).slice(2); low.face(half(.76, .005), '#efe5ca').face(half(.56, .012), '#2c4a63', { kind: 'lit' }).loop(...half(.56, .02)); for (const u of [-.76, .56]) low.box([m + u, y - .005, H.z], [m + u + .2, wall, z], '#efe5ca', E); }
+  for (const u of [.48, 2.62]) low.box([x + u - .03, -.5, 2.6], [x + u + .03, wall, 2.66], IRON, E).box([x + u - .1, -.6, 2.34], [x + u + .1, -.4, 2.6], '#ffe3a0', { kind: 'lit' }).box([x + u - .13, -.63, 2.66], [x + u + .13, -.37, 2.74], IRON, E);
+  // The chimney of the kitchen, which has no floor above it.
+  low.stack([x + 1.1, 9.55, 1, .45, 5.4], 3, 99, '#9c6a4a');
+  const c = on('town', 'chiesa in fondo alla strada'), { tower: [x0, y0, x1, y1], high: h, top, nave, roof: [eaves, ridge] } = CHURCH, dim = '#bfae84'; c.box([nave[0], nave[1], -.2], [nave[2], nave[3], eaves], dim).roof({ rect: nave, axis: 'y', low: eaves, top: ridge }, '#5f616c', dim); c.box([x0, y0, -.2], [x1, y1, h], dim).box([x0 - .2, y0 - .2, h], [x1 + .2, y1 + .2, h + .4], STONE); panes(c, 'E', [x0, y0, x1, y1], [[9.4, 3.4]], { n: 1, w: 1.1 }); panes(c, 'S', [x0, y0, x1, y1], [[9.4, 3.4]], { n: 1, w: 1.1 }); tapered(c, [x0 + .1, y0 + .1, x1 - .1, y1 - .1], h + .4, top, 9, '#6b6f7a');
+}
+
+/** The furniture, each piece in few bodies: b stands on the floor, at the middle of the piece. */
+const BOOKS = ['#7a2f28', '#2f4a3c', '#3a3f63', '#8a6a34', '#5a3a4a'];
+const shelf = (b, w, d, h, n, boxes) => { b.box([-w / 2, -d / 2, 0], [w / 2, d / 2, .07], WOOD); for (const s of [-d / 2, d / 2 - .04]) b.box([-w / 2, s, 0], [w / 2, s + .04, h], WOOD); b.box([w / 2 - .03, -d / 2, 0], [w / 2, d / 2, h], WOOD).box([-w / 2, -d / 2, h - .05], [w / 2, d / 2, h], WOOD); for (let i = 0; i < n; i++) { const z = .07 + i * (h - .1) / n; b.box([-w / 2, -d / 2 + .04, z - .02], [w / 2, d / 2 - .04, z + .01], WOOD, E); const m = Math.round((d - .1) / (boxes ? .28 : .11)); for (let k = 0; k < m; k++) { const u = -d / 2 + .05 + k * (d - .1) / m; b.box([-w / 2 + .04, u, z + .01], [w / 2 - .05, u + (d - .1) / m - .012, z + (h / n) * (boxes ? .5 + (k % 2) * .16 : .62 + (k * 7 + i * 3) % 5 * .05)], boxes ? ['#8b6b3f', '#6d4122', '#55616a'][(k + i) % 3] : BOOKS[(k * 3 + i) % 5], E); } } };
+const legs = (b, w, d, h, c, t = .05) => { for (const u of [-w / 2, w / 2 - t]) for (const v of [-d / 2, d / 2 - t]) b.box([u, v, 0], [u + t, v + t, h], c, E); };
+const PIECES = {
+  stand(b, w, d) { b.box([w / 2 - .06, -d / 2, 0], [w / 2, d / 2, 2.05], WOOD).box([w / 2 - .075, -.24, 1], [w / 2 - .06, .24, 1.7], '#9aa6a4', { kind: 'glass' }).box([-w / 2, -.21, 0], [w / 2 - .06, .21, .78], WOOD).box([-w / 2, -d / 2, 0], [w / 2 - .06, d / 2, .07], WOOD); for (const v of [-.42, .42]) { b.box([-.03, v - .015, .07], [0, v + .015, .95], '#33201a', E); b.box([w / 2 - .16, v - .02, 1.66], [w / 2 - .06, v + .02, 1.7], BRASS, E); } },
+  clock(b) { b.box([-.21, -.15, 0], [.21, .15, .5], WOOD).box([-.15, -.11, .5], [.15, .13, 1.5], WOOD).box([-.23, -.16, 1.5], [.23, .15, 2], WOOD); tapered(b, [-.25, -.18, .25, .15], 2, 2.16, .12, WOOD); b.face(Array.from({ length: 16 }, (_, i) => [Math.cos(i * Math.PI / 8) * .16, -.165, 1.76 + Math.sin(i * Math.PI / 8) * .16]), '#f8f1de').line([0, -.17, 1.76], [0, -.17, 1.88]).line([0, -.17, 1.76], [-.08, -.17, 1.72]).face([[-.08, -.115, .7], [.08, -.115, .7], [.08, -.115, 1.36], [-.08, -.115, 1.36]], '#2a201c'); },
+  half(b, w, d) { const p = [[w / 2, -d / 2], [w / 2, d / 2], ...Array.from({ length: 9 }, (_, i) => { const a = (.5 + i / 8) * Math.PI; return [w / 2 + Math.cos(a) * w, Math.sin(a) * d / 2]; }).slice(1, -1)], k = [.7, .76]; p.forEach((q, i) => { const n = p[(i + 1) % p.length]; b.face([[...q, k[0]], [...n, k[0]], [...n, k[1]], [...q, k[1]]], WOOD); }); b.face(p.map(q => [...q, k[1]]), shade(WOOD, .2, '#ffffff')).loop(...p.map(q => [...q, k[1]])); for (const [u, v] of [[.12, -.34], [.12, .34], [-.1, -.16], [-.1, .16]]) b.box([u - .02, v - .02, 0], [u + .02, v + .02, .7], WOOD, E); round(b, [.04, 0, .76], [[.07, 0], [.1, .16], [.08, .18]], '#2f6b72', 8); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .3 + (i % 3) * .05; b.face([[.04, 0, .93], [.04 + Math.cos(a - .12) * r * .55, Math.sin(a - .12) * r * .55, 1.26], [.04 + Math.cos(a) * r, Math.sin(a) * r, 1.18]], i % 2 ? '#3f7044' : '#2f5a38'); } },
+  books(b, w, d) { shelf(b, w, d, 2.2, 6); },
+  couch(b, w, d) { legs(b, w - .1, d - .1, .14, '#3a2519'); const c = '#8a6d35', h = w / 2; b.box([-h, -d / 2, .13], [h, d / 2, .34], c); for (let i = 0; i < 3; i++) { const u = -h + .17 + i * (w - .34) / 3; b.box([u + .01, -d / 2 + .2, .34], [u + (w - .34) / 3 - .01, d / 2, .47], shade(c, .12, '#ffffff')); } b.box([-h, -d / 2, .34], [h, -d / 2 + .2, .95], c); for (const u of [-h, h - .17]) b.box([u, -d / 2 + .2, .34], [u + .17, d / 2, .66], c); b.box([-h + .2, -d / 2 + .2, .47], [-h + .56, -d / 2 + .3, .78], '#7a1f2a'); },
+  chemistry(b, w, d) { legs(b, w, d, .74, DEAL, .06); b.box([-w / 2 - .04, -d / 2 - .04, .74], [w / 2 + .04, d / 2 + .04, .79], DEAL).box([-w / 2 + .08, -.2, 0], [-.05, .1, .46], '#e6dcc0'); round(b, [.2, .1, 0], [[.12, 0], [.13, .3], [.04, .42], [.04, .5]], '#4d6a5c', 8); for (const [u, v, r, h, c] of [[-.22, .1, .05, .2, '#a8261f'], [-.08, .2, .05, .24, '#3a6a9a'], [.05, .06, .09, .22, '#8fae9a'], [-.26, -.2, .04, .26, '#5a7a3a'], [.02, -.22, .04, .2, '#d9a93c']]) round(b, [u, v, .79], [[r, 0], [r, h * .55], [r * .35, h * .75], [r * .35, h]], c, 7); b.box([.22, -.06, .79], [.36, .16, .82], IRON, E).box([.27, -.04, .82], [.31, 0, 1.06], BRASS, E).box([.26, -.02, 1.02], [.32, .14, 1.07], BRASS, E); },
+  papers(b, w, d) { b.box([-w / 2, -d / 2, 0], [w / 2, d / 2, .34], WOOD).box([-w / 2 + .03, -d / 2 + .02, .34], [w / 2 - .05, d / 2 - .03, .54], '#e6dcc0'); },
+  table(b, w) { const r = w / 2; round(b, [0, 0, 0], [[.08, .1], [.05, .25], [.07, .45], [.04, .66], [r, .68], [r, .72]], WOOD, 14); for (const a of [.5, 2.6, 4.7]) { const u = Math.cos(a), v = Math.sin(a); b.face([[u * .05, v * .05, .22], [u * .28, v * .28, .04], [u * .28, v * .28, 0], [u * .05, v * .05, .12]], WOOD); } },
+  dressing(b, w, d) { legs(b, w, d, .58, WOOD); b.box([-w / 2, -d / 2, .58], [w / 2, d / 2, .72], WOOD).box([-w / 2 - .02, -d / 2 - .03, .72], [w / 2 + .02, d / 2 + .03, .755], shade(WOOD, .15, '#ffffff')); b.face(Array.from({ length: 18 }, (_, i) => [-.16, Math.cos(i * Math.PI / 9) * .2, 1.12 + Math.sin(i * Math.PI / 9) * .29]), '#9aa6a4', { kind: 'glass' }).loop(...Array.from({ length: 18 }, (_, i) => [-.155, Math.cos(i * Math.PI / 9) * .22, 1.12 + Math.sin(i * Math.PI / 9) * .31])); for (const v of [-.25, .25]) b.box([-.18, v - .015, .755], [-.14, v + .015, 1.3], WOOD, E); for (const v of [-.36, .36]) round(b, [.02, v, .755], [[.05, 0], [.015, .04], [.015, .2]], '#f1ece0', 6); },
+  shelves(b, w, d) { shelf(b, w, d, 1.55, 3, true); },
+  trunk(b, w, d) { b.box([-w / 2, -d / 2, 0], [w / 2, d / 2, .36], '#55616a'); for (const u of [-.29, .23]) b.box([u, -d / 2 - .012, 0], [u + .06, d / 2 + .012, .372], '#6f401f', E); },
+};
+function inside(out) {
+  const put = plan.place(IN), at = (floor, x, y) => new Body(out, { layer: `${IN}/${floor}`, who: H.name, put: ([a, b]) => put([x + a, y + b]), z: H.z + H.floors[floor].z + .005 });
+  for (const { room, kind, at: [x, y], size: [w, d] } of FURNITURE) PIECES[kind](at(room === 6 ? 0 : 1, x, y), w, d);
+  // The carpet of Holmes' room, the runner of the landing, the tiles of the hall; and the banisters round the stairs.
+  const flat = (b, [x0, y0, x1, y1], c, z) => b.face([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], c), up = at(1, 0, 0), hall = at(0, 0, 0); for (const [i, c] of ['#22365e', '#c79a4a', '#8c2a2a'].entries()) flat(up, [4.5 + i * .12, 1.05 + i * .12, 8.05 - i * .12, 3.15 - i * .12], c, .012 + i * .004);
+  for (const [i, c] of ['#22365e', '#8c2a2a'].entries()) flat(up, [1.62 + i * .08, .6, 2.36 - i * .08, 6.1], c, .012 + i * .004); for (let i = 0; i < 6; i++) for (let k = 0; k < 20; k++) if ((i + k) % 2) flat(hall, [1.36 + i * .25, .3 + k * .3, 1.61 + i * .25, .6 + k * .3], k % 4 < 2 ? '#5f7f5a' : '#e2d5b0', .012);
+  for (const [a, b] of [[[1.25, 1.5], [1.25, 5.3]], [[.04, 1.5], [1.25, 1.5]]]) railOf(up, { a, b, h: .95, z: 0, step: .16, color: WOOD }); up.box([1.17, 5.22, 0], [1.33, 5.38, 1.12], WOOD); round(up, [1.25, 5.3, 1.12], [[.05, 0], [.1, .08], [.1, .14], [.03, .2]], WOOD, 8);
+  hall.box([1.12, 1.3, 0], [1.28, 1.46, 1.1], WOOD); round(hall, [1.2, 1.38, 1.1], [[.05, 0], [.1, .08], [.1, .14], [.03, .2]], WOOD, 8); { const [s] = H.stairs, n = 18, p = k => [1.2, s.from[1] + (s.to[1] - s.from[1]) * k / n, s.z1 * k / n]; for (let k = 0; k < 9; k++) { const [x, y, z] = p(k + .5); hall.box([x - .02, y - .02, z], [x + .02, y + .02, z + .95], WOOD, E); } const [a, c] = [p(0), p(9)]; for (const z of [.95]) hall.face([[a[0] - .035, a[1], a[2] + z], [a[0] + .035, a[1], a[2] + z], [c[0] + .035, c[1], c[2] + z], [c[0] - .035, c[1], c[2] + z]], WOOD).face([[a[0], a[1], a[2] + z - .07], [c[0], c[1], c[2] + z - .07], [c[0], c[1], c[2] + z], [a[0], a[1], a[2] + z]], WOOD); }
+}
+export function solids() { const out = { faces: [], lines: [] }; outside(out); house(out, IN, H, plan.place(IN)); inside(out); pawns(out, Object.values(places()), TONE); return out; }
+
+export const BAKER = {
+  key: 'baker', name: 'Baker Street', at: 'in Baker Street', title: 'La casa di Holmes in un modellino: dove stanno le stanze e cosa si vede da ognuna',
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[-10, -4, 0], 60], far: [44, 24],
+  groups: [['Strada', [5]], ['Pianterreno', [6]], ['Primo piano', [7, 8, 9]]], levels: [[2, 'Con i tetti'], [1, 'Primo piano'], [0, 'Piano terra']], boxes: { town: 'Case intorno' },
+  views: { all: { text: 'Tutta la casa', at: [-1.5, 1, 5], yaw: 152, pitch: 34, far: 42, level: 2 }, top: { text: 'Pianta', at: [-1.4, 4, 0], yaw: 180, pitch: 89.9, far: 30, level: 1 }, first: { text: 'Primo piano', at: [-1.4, 3.4, 4], yaw: 160, pitch: 56, far: 24, level: 1 }, flat: { text: 'Pianterreno', at: [-1.4, 4, 1], yaw: 160, pitch: 56, far: 25, level: 0 }, back: { text: 'Dal cortile', at: [-1.4, 7, 5], yaw: 24, pitch: 30, far: 36, level: 2 }, street: { text: 'Strada', at: [-14, -4, 4.5], yaw: 101, pitch: 9, far: 30, level: 2 } },
+  signs: [{ text: 'Baker Street', at: [-20, -9.5, 1.5] }],
+  notes: {
+    0: 'La casa di Holmes, con la strada, in scala: un metro per un metro. Il gioco dice solo che si entra andando a nord, che una scala sale, e che la stanza di Holmes è a est del pianerottolo. La pianta è nostra, ricavata dalle cinque immagini, che erano state disegnate prima, ciascuna con misure sue.',
+    5: 'Baker Street guardando a nord-ovest: la schiera di case gemelle, il balcone di ferro al primo piano, i fossati con le cancellate. In fondo un campanile. L’immagine taglia la nostra casa sul bordo destro: la terza finestra è appena fuori.',
+    6: 'L’ingresso, visto da dentro il portone. La scala sale lungo il muro a sinistra; in fondo la cucina, a destra il salotto di sotto. Nel gioco le due stanze non ci sono.',
+    7: 'Il pianerottolo del primo piano, che il gioco chiama «hall». La scala arriva in fondo, sotto la finestra; la porta di Holmes è a destra, verso la strada.',
+    8: 'La stanza di Holmes, con due finestre su Baker Street. A est il camino e la libreria, a ovest la porta e il tavolo della chimica, fra le finestre il divano. Le due poltrone sono le stesse del gioco: ci si siede.',
+    9: 'Lo sgabuzzino, in un’ala stretta sul cortile, senza finestre e con il soffitto che scende. Qui stanno i due travestimenti.',
+  },
+};

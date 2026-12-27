@@ -98,8 +98,10 @@ export function house(out, key, H = HOUSES[key], put = place(key)) {
   H.floors.forEach((f, i) => {
     const b = body(i), next = H.floors[i + 1], high = next ? next.z - f.z : f.h, { walls, cells } = floorWalls(f.rooms, next?.rooms), ends = new Set(walls.filter(w => w.m < 0 || w.n < 0).flatMap(w => [`${w.axis}${w.at}/${w.a}+`, `${w.axis}${w.at}/${w.b}-`]));
     for (const w of walls) {
+      // Round a well with `rail` there is no wall: the balustrade is among the solids of the area.
+      if (w.m >= 0 && w.n >= 0 && (f.rooms[w.m].rail || f.rooms[w.n].rail)) continue;
       const outer = w.m < 0 ? -1 : w.n < 0 ? 1 : 0, low = [w.m, w.n].filter(q => q >= 0).map(q => f.rooms[q].h ?? f.h), top = w.full || !next && !low.some(h => h !== f.h) ? high - (outer ? 0 : .04) : Math.max(...low) + .2, skin = H.timber && i ? H.trim : H.wall, side = q => q < 0 ? skin : inner(f.rooms[q].paint);
-      const mine = (list, door) => (list ?? []).filter(o => w.axis === 'y' ? o.x === w.at && o.y > w.a && o.y < w.b : o.y === w.at && o.x > w.a && o.x < w.b).map(o => ({ ...o, u: w.axis === 'y' ? o.y : o.x, w: o.w ?? .9, sill: f.z + (o.sill ?? 0), top: f.z + (o.top ?? (key === 'brown' ? 2.3 : 2)), door, lit: o.lit ?? !!(outer && !H.dim && (i + Math.round(o.x * 3 + o.y)) % 3), c: o.gate === 66 ? '#7a3f2c' : undefined }));
+      const mine = (list, door) => (list ?? []).filter(o => w.axis === 'y' ? o.x === w.at && o.y > w.a && o.y < w.b : o.y === w.at && o.x > w.a && o.x < w.b).map(o => ({ ...o, u: w.axis === 'y' ? o.y : o.x, w: o.w ?? .9, sill: f.z + (o.sill ?? 0), top: f.z + (o.top ?? (key === 'brown' ? 2.3 : 2)), door, lit: o.lit ?? !!(outer && !H.dim && (i + Math.round(o.x * 3 + o.y)) % 3), c: o.c ?? (o.gate === 66 ? '#7a3f2c' : undefined) }));
       const t = outer ? .34 : H.thick ?? .14, e = t / 2 - .006; b.wall(w.axis, w.at, w.a, w.b, f.z, f.z + top, { t, cm: side(w.m), cp: side(w.n), out: outer, holes: [...mine(f.doors, true), ...mine(f.windows, false)], ext: outer ? [ends.has(`${w.axis}${w.at}/${w.a}-`) ? 0 : e, ends.has(`${w.axis}${w.at}/${w.b}+`) ? 0 : e] : [0, 0], frame: H.trim, timber: H.timber && i, pointed: H.pointed });
     }
     for (const { rect: [x0, y0, x1, y1], room, under } of cells) {
