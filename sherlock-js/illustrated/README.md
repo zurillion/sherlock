@@ -7,7 +7,8 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
   illustrato** nel menu Motore della pagina generale (`/?engine=illustrated`).
 - **Giocare a schermo intero**: `/illustrated/`.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
-  pagina sola, nella luce che si sceglie (`?scene=all&light=evening`).
+  pagina sola, nella luce che si sceglie (`?scene=all&light=evening`). Da un’immagine si passa alla precedente e alla
+  successiva con i pulsanti sotto o con i tasti ← e →; dopo l’ultima si ricomincia dalla prima.
 - **Guardare i personaggi**: `/illustrated/characters.html`. Tutti in fila, con le altezze a confronto, e poi
   uno per uno con ogni posa; da ogni posa si passa al luogo in cui si vede (`?who=basil`).
   Holmes e Basil hanno due modi di tenere il bastone: nel gioco `picture.mjs` ne sceglie uno per ciascuno a ogni
