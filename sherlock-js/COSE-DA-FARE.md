@@ -60,6 +60,13 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **Altre ore del giorno**, idea di chi gioca: alba, pomeriggio e sera, oltre alla mattina e alla notte. Le ore sono
   quelle del gioco ([Le ore](illustrated/README.md#le-ore)).
   - [x] Anche nei plastici, con lo stesso sole delle immagini e con le ombre.
+- [ ] **Pioggia notturna**, idea di chi gioca, del 28 dicembre 2026. Per più avanti, insieme ai rumori ambientali, e come
+  opzione che si può spegnere: nel gioco la pioggia non c’è.
+  - Solo di notte, dalle 20 alle 5, per esempio fra lunedì e martedì. Di giorno il testo la smentirebbe: dalle 6 alle 19 in
+    cab «the sun shines through the windows onto your face», e nel salotto di Holmes il sole entra la mattina e svanisce
+    la sera.
+  - Da disegnare: cielo coperto al posto di luna e stelle, anche dalle finestre; terreno bagnato con i riflessi dei
+    lampioni; gocce sui vetri; pioggia in movimento; chi sta fuori, come i poliziotti ai cancelli.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
 - [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna in cinque luci.
 - [x] **Tutti i personaggi**, con il [catalogo](illustrated/characters.html).
