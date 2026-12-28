@@ -79,7 +79,7 @@ const hidden = new Set(), open = new Set(), straight = location.hash === '#pictu
 function buttons(box, list, current, choose) {
   box.replaceChildren(...list.map(item => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = item.room ? `${item.name} (${item.room})` : item.name;
-    b.setAttribute('aria-pressed', item === current()); b.onclick = () => { choose(item); for (const [i, x] of [...box.children].entries()) x.setAttribute('aria-pressed', list[i] === item); show(); };
+    b.setAttribute('aria-pressed', item === current()); b.onclick = () => { choose(item); press(box, list, item); show(); };
     return b;
   }));
 }
@@ -93,16 +93,24 @@ function apply() {
   const trains = pose.trains.split('-'); showTrains($('picture'), { near: trains.includes('near'), far: trains.includes('far') });
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }
-/** The place `step` further on in the list, which has no end: after the last comes the first. */
-const beside = step => scenes[(scenes.indexOf(scene) + step + scenes.length) % scenes.length];
+/** What is `step` further on in a list that has no end: after the last comes the first. */
+const after = (list, item, step) => list[(list.indexOf(item) + step + list.length) % list.length], beside = step => after(scenes, scene, step);
 function caption() {
-  $('title').firstChild.textContent = scene.name; $('title').lastChild.textContent = `${scenes.indexOf(scene) + 1} di ${scenes.length}`;
+  $('title').firstChild.textContent = scene.name; $('title').lastChild.textContent = `${scenes.indexOf(scene) + 1} di ${scenes.length} · ${light.name}`;
   for (const [id, step, text, key] of [['before', -1, 'Precedente', '←'], ['after', 1, 'Successiva', '→']]) { const b = $(id), { name } = beside(step); b.querySelector('span').textContent = name; b.title = `${text}: ${name} (tasto ${key})`; b.setAttribute('aria-label', `${text}: ${name}`); }
 }
-/** One place back or on; then the one after it is fetched, so that it is there when it is wanted. */
-async function go(step) { const mine = turn + 1; scene = beside(step); for (const [i, b] of [...$('scenes').children].entries()) b.setAttribute('aria-pressed', places[i] === scene); await show(); if (mine === turn) drawing(beside(step).key, light.key).catch(() => {}); }
+const press = (box, list, item) => { for (const [i, b] of [...box.children].entries()) b.setAttribute('aria-pressed', list[i] === item); };
+/** One place back or on, or one hour; then the one after it is fetched, so that it is there when it is wanted. */
+async function go(step, hour = 0) {
+  const mine = turn + 1; if (hour) light = after(lights, light, hour); else scene = beside(step); press($('scenes'), places, scene); press($('lights'), lights, light); await show();
+  if (mine === turn) drawing(hour ? scene.key : beside(step).key, hour ? after(lights, light, hour).key : light.key).catch(() => {});
+}
 $('before').onclick = () => go(-1); $('after').onclick = () => go(1);
-addEventListener('keydown', e => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step || scene === ALL || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('select')) return; e.preventDefault(); go(step); });
+// The arrows turn the picture, and bring it in sight if it is not; where all the places are together they scroll the page, as anywhere.
+addEventListener('keydown', e => {
+  const move = { ArrowLeft: [-1], ArrowRight: [1], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!move || scene === ALL || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('select')) return;
+  e.preventDefault(); go(...move); document.querySelector('figure').scrollIntoView({ block: 'nearest' });
+});
 async function show() {
   const mine = ++turn;
   remember(); document.body.classList.toggle('all', scene === ALL); if (scene === ALL) return overview(); caption();
@@ -130,7 +138,7 @@ const list = () => buttons($('scenes'), places, () => scene, x => { scene = x; }
 const paper = toggle('con il giornale', pose.paper, on => { pose.paper = on; remember(); });
 $('cast').append(choice('Holmes:', 'holmes', WHO), choice('', 'at', AT), choice('Watson:', 'watson', [['', 'Assente'], ...AT]), paper, choice('Lestrade:', 'lestrade', [['', 'Assente'], ['yes', 'Presente']]), choice('Straker:', 'straker', [['', 'Assente'], ['yes', 'Presente, a Leatherhead']]), choice('Daphne:', 'daphne', [['', 'Assente'], ['yes', 'Presente, in casa Brown'], ['sobbing', 'Quando crolla'], ['sofa', 'Sul divano del salotto'], ['asleep', 'Addormentata, nella sua camera']]), choice('Basil:', 'basil', [['', 'Assente'], ['yes', 'Presente'], ['asleep', 'Addormentato, nella sua camera']]), choice('Ffoulkes:', 'major', [['', 'Assente'], ['yes', 'Presente, dai Jones o in un cab']]), choice('Agente 11:', 'eleven', [['', 'Assente'], ['yes', 'Presente, al cancello dei Jones'], ['out', 'Svenuto, davanti allo stesso cancello'], ['hurt', 'Con la testa fasciata']]), choice('Agente 12:', 'twelve', [['', 'Assente'], ['yes', 'Presente, al cancello dei Brown']]), choice('Giardiniere:', 'gardener', [['', 'Assente'], ['yes', 'Presente, dai Brown e in giardino']]), choice('Cuoca:', 'cook', [['', 'Assente'], ['yes', 'Presente, in casa Brown']]), choice('Cameriera:', 'maid', [['', 'Assente'], ['yes', 'Presente, nella cucina dei Brown']]), choice('Agente tedesco:', 'german', [['', 'Assente'], ['yes', 'Presente, per strada o in viaggio']]), choice('Tricia Fender:', 'tricia', [['', 'Assente'], ['yes', 'Presente, se Holmes la porta con sé'], ['jones', 'Dopo la confessione']]), choice('Bastone di Holmes e di Basil:', 'cane', [['knob', 'mano sul pomo'], ['shaft', 'mano sotto il pomo, una volta su cinque']]), choice('Cab:', 'cabs', CABS), choice('Dal finestrino:', 'ride', RIDE), choice('Treno:', 'trains', TRAINS));
 $('cast').children[1].lastChild.setAttribute('aria-label', 'Posizione di Holmes');
-list(); buttons($('lights'), lights, () => light, x => { light = x; }); await show(); if (straight) $('picture').scrollIntoView({ block: 'center' });
+list(); buttons($('lights'), lights, () => light, x => { light = x; }); for (const b of $('lights').children) b.title = 'Tasti ↑ e ↓: l’ora prima e quella dopo'; await show(); if (straight) $('picture').scrollIntoView({ block: 'center' });
 </script>
 </body>
 </html>
