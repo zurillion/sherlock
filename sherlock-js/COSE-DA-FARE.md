@@ -59,7 +59,7 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
     partite non cambino.
 - [x] **Altre ore del giorno**, idea di chi gioca: alba, pomeriggio e sera, oltre alla mattina e alla notte. Le ore sono
   quelle del gioco ([Le ore](illustrated/README.md#le-ore)).
-  - [ ] I plastici hanno ancora solo giorno e notte.
+  - [x] Anche nei plastici, con lo stesso sole delle immagini e con le ombre.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
 - [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna in cinque luci.
 - [x] **Tutti i personaggi**, con il [catalogo](illustrated/characters.html).

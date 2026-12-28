@@ -18,11 +18,11 @@ import { SIDMOUTH } from './sidmouth-solids.mjs';
 import { TONE, solids } from './solids.mjs';
 
 /** `levels`: how much of the houses is cut away, `views`: from where they are seen, each with the word of its button; `boxes`: the
- *  words of what can be hidden; `sun`: where the light comes from; `shade`: the middle and the half width of what throws a shadow;
+ *  words of what can be hidden; `shade`: the middle and the half width of what throws a shadow;
  *  `under`: the places in the open air that have a roof over them, seen better without it. */
 const LEATHERHEAD = {
   key: 'leatherhead', name: 'Leatherhead', at: 'a Leatherhead', title: 'Leatherhead in un modellino: dove stanno le locazioni e cosa si vede da ognuna',
-  houses: leatherhead.HOUSES, eyes: leatherhead.EYES, eye, all: Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), solids, tone: TONE, notes: NOTES, sun: [.72, .2, .66], shade: [[-10, 0, 0], 128], far: [70, 34],
+  houses: leatherhead.HOUSES, eyes: leatherhead.EYES, eye, all: Object.fromEntries(Object.keys(places()).map(id => [id, foot(+id)])), solids, tone: TONE, notes: NOTES, shade: [[-10, 0, 0], 128], far: [70, 34],
   groups: [['Paese', [50, 51, 52, 104, 53, 54, 55]], ['Casa Brown: ingresso e piano terra', [62, 63, 64, 67, 68, 65, 66]], ['Casa Brown: primo piano', [69, 70, 71, 72, 73, 74, 75]], ['Giardino dei Brown', [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]], ['Ruscello e ponti', [89, 88, 87, 90, 91]], ['Casa di Basil', [56, 57, 58, 59, 60, 61]], ['Casa Jones', [92, 93, 96, 97, 94, 95, 99, 98, 100, 101]]],
   levels: [[2, 'Con i tetti'], [1, 'Primo piano'], [0, 'Piano terra']], boxes: { trees: 'Alberi', town: 'Case del paese' },
   views: {

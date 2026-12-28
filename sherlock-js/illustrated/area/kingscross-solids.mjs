@@ -1,7 +1,6 @@
 // The plan of kingscross.mjs made solid, for the model on the screen: the front of Lewis Cubitt's station
 // with its two lunettes and the clock tower, the hall behind it, the two platforms of the Metropolitan three
 // metres below the road and, beyond them, the great vault of the Great Northern.
-import { SUN } from '../art/light.mjs';
 import * as plan from './kingscross.mjs';
 import { BEYOND, CABS, EYES, FRONT, FURNITURE, GNR, HOUSES, IN, LANE, MET, PANCRAS, RANGE, eye, places } from './kingscross.mjs';
 import { solids as railway } from './railway.mjs';
@@ -74,7 +73,7 @@ export function solids() { const out = { faces: [], lines: [] }, on = town(out, 
 
 export const KINGSCROSS = {
   key: 'kingscross', name: 'Stazione di King’s Cross', at: 'a King’s Cross', title: 'La stazione di King’s Cross in un modellino: dalla strada ai quattro binari',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[18, 34, 0], 130], far: [70, 34], under: [20, 21, 22, 23],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[18, 34, 0], 130], far: [70, 34], under: [20, 21, 22, 23],
   groups: [['Strada', [18]], ['Stazione', [19]], ['Metropolitan', [20, 21]], ['Great Northern', [22, 23]]], levels: [[2, 'Con i tetti'], [0, 'Senza tetti']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutto', at: [4, 22, 0], yaw: 206, pitch: 38, far: 176, level: 2 }, top: { text: 'Pianta', at: [12, 34, 0], yaw: 180, pitch: 89.9, far: 170, level: 0 }, front: { text: 'Facciata', at: [0, 0, 8], yaw: 225, pitch: 14, far: 66, level: 2 }, rail: { text: 'Binari', at: [22, 38, -3], yaw: 200, pitch: 40, far: 84, level: 0 }, hall: { text: 'Atrio e scala', at: [7, 9, 0], yaw: 205, pitch: 42, far: 34, level: 0 }, shed: { text: 'Tettoia', at: [8, 66, 4], yaw: 322, pitch: 26, far: 104, level: 2 } },
   signs: [{ text: 'King’s Cross Road', at: [-58, -8, 3] }, { text: 'Great Northern', at: [-4, 100, 19] }, { text: 'Metropolitan', at: [-12, 56, 8] }, { text: 'St Pancras', at: [8, 146, 66] }],

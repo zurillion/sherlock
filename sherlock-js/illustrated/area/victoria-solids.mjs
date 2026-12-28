@@ -1,6 +1,5 @@
 // The plan of victoria.mjs made solid, for the model on the screen: the street with the station of the
 // District Railway and the great hotel beside it, and behind them the two platforms under their ribs.
-import { SUN } from '../art/light.mjs';
 import * as plan from './victoria.mjs';
 import { BACKS, CANOPY, EYES, HOTEL, HOUSES, IN, RAILWAY, eye, places } from './victoria.mjs';
 import { solids as railway } from './railway.mjs';
@@ -25,7 +24,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const VICTORIA = {
   key: 'victoria', name: 'Stazione di Victoria', at: 'a Victoria', title: 'La stazione di Victoria in un modellino: come si scende da Buckingham Palace Road ai binari',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[8, 0, 0], 92], far: [52, 30], under: [30, 31],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[8, 0, 0], 92], far: [52, 30], under: [30, 31],
   groups: [['Strada', [28]], ['Stazione', [29]], ['Binari', [30, 31]]], levels: [[2, 'Con i tetti'], [0, 'Senza tetti']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutto', at: [6, -4, 0], yaw: 305, pitch: 36, far: 100, level: 2 }, top: { text: 'Pianta', at: [6, 0, 0], yaw: 0, pitch: 89.9, far: 104, level: 0 }, rail: { text: 'Binari', at: [21, 2, -3], yaw: 205, pitch: 34, far: 40, level: 0 }, street: { text: 'Strada', at: [-5, -6, 6], yaw: 346, pitch: 13, far: 42, level: 2 }, roof: { text: 'Tettoia', at: [18, 0, 2], yaw: 60, pitch: 40, far: 84, level: 2 } },
   signs: [{ text: 'Buckingham Palace Road', at: [-23, 26, 3] }, { text: 'Grosvenor Hotel', at: [-4, -44, 24] }],

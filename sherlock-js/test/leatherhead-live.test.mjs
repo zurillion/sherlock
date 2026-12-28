@@ -5,7 +5,10 @@ import { ClientSession } from '../src/session.mjs';
 import { AREAS, START } from '../illustrated/area/areas.mjs';
 import { HOUSES, PLACE, PLANS, areaOf, eye } from '../illustrated/area/plans.mjs';
 import { PEOPLE, POSTS, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
+import { LIGHT, LIGHTS } from '../illustrated/area/lights.mjs';
 import { gameId, listener, snapshot, speaker } from '../illustrated/area/live.mjs';
+import { hourOf } from '../illustrated/art/light.mjs';
+import { lightOf } from '../illustrated/stage.mjs';
 
 const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), HERE = Object.keys(PLACE).map(Number);
 function game() {
@@ -17,7 +20,7 @@ const find = (placed, id) => placed.find(p => p.id === id);
 
 test('At the start of the game people and things are where the data say', () => {
   const { shot, world } = game(), s = shot(), placed = arrange(s), before = JSON.stringify(world.entities);
-  assert.equal(s.clock.label, 'Mon 08:00am'); assert.equal(s.night, false); assert.equal(s.room, 8);
+  assert.equal(s.clock.label, 'Mon 08:00am'); assert.equal(lightOf(s.clock), 'morning'); assert.equal(s.room, 8);
   assert.deepEqual(Object.fromEntries(placed.filter(p => p.kind === 'who').map(p => [p.badge, p.room])), { SH: 8, W: 8, IL: 10, CS: 53, DS: 67, BP: 67, G: 65, CK: 65, MD: 65, P1: 92, P2: 62 });
   for (const [id, T] of Object.entries(THINGS)) if (T.at) assert.equal(find(placed, +id)?.room, data.entities[id].rooms[0], T.name);
   assert.equal(find(placed, 46).room, 88); assert.equal(find(placed, 47).on, 46); assert.equal(find(placed, 72).on, 71); assert.deepEqual(find(placed, 61).sub, [62, 63, 64, 65]); assert.deepEqual(find(placed, 89).sub, [90]);
@@ -91,6 +94,16 @@ test('Every area of the menu has its plan, its words and its buttons, and no pla
     for (const id of here) for (const e of rooms.get(id).exits) assert(!areaOf(e.target) || areaOf(e.target) === key, `${id} to ${e.target}`);
   }
   assert.equal(new Set(houses).size, houses.length); assert.deepEqual(houses.sort(), Object.keys(HOUSES).sort()); assert.equal(areaOf(8), 'baker'); assert.equal(areaOf(2), null); assert.equal(areaOf(0), null);
+});
+
+test('The models have the five lights of the pictures, with the same sun and the same lamps', () => {
+  assert.deepEqual(LIGHTS.map(l => l.key), ['dawn', 'morning', 'afternoon', 'evening', 'night']); assert.deepEqual(Object.keys(LIGHT), LIGHTS.map(l => l.key));
+  for (const [key, L] of Object.entries(LIGHT)) {
+    assert.deepEqual(L.sun, hourOf(key).sun); assert.equal(L.lamps, hourOf(key).lamps); assert.equal(L.lamp > 0, L.lamps, key); assert(L.sun[2] > 0, `${key}: the sun is over the ground`); assert(L.haze > 0 && L.soft > 0 && L.soft <= 1);
+    for (const [size, list] of [[3, [L.low, L.high, L.beam, L.table, L.air, ...L.sky, ...L.disc ?? []]], [4, [L.pane, L.water, L.fire]]]) for (const c of list) assert(c.length === size && c.every(v => v >= 0 && v <= 1), key);
+  }
+  assert.equal(LIGHT.dawn.sky.length, 3); assert(LIGHT.dawn.sun[0] > .9 && LIGHT.evening.sun[0] < -.9, 'it rises in the east and sets in the west'); for (const [hour, period, key] of [[6, 'am', 'dawn'], [12, 'pm', 'morning'], [1, 'pm', 'afternoon'], [7, 'pm', 'evening'], [8, 'pm', 'night']]) assert(lightOf({ hour, period }) === key && LIGHT[key]);
+  for (const A of Object.values(AREAS)) assert(!('sun' in A), `${A.key} has no sun of its own`);
 });
 
 test('In Portman Street too the model has who is there, and the safe opens on what it holds', () => {

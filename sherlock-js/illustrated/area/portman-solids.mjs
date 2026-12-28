@@ -1,6 +1,5 @@
 // The plan of portman.mjs made solid, for the model on the screen (viewer.mjs): the house of Tricia
 // Fender with its street before it and its yard behind, and plain blocks for the houses around.
-import { SUN } from '../art/light.mjs';
 import { EYES, HOUSES, STREET, YARD, eye, places } from './portman.mjs';
 import { Body, house, pawns } from './solids.mjs';
 
@@ -30,7 +29,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 /** What the page asks for: see areas.mjs. */
 export const PORTMAN = {
   key: 'portman', name: 'Portman Street', at: 'in Portman Street', title: 'La casa di Portman Street in un modellino: dove stanno le stanze e cosa si vede da ognuna',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[5, -4, 0], 44], far: [40, 24],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[5, -4, 0], 44], far: [40, 24],
   groups: [['La strada', [45]], ['L’appartamento di Tricia', [46, 47, 48, 49]]],
   levels: [[2, 'Con i tetti'], [0, 'Piano terra']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutta la casa', at: [4.6, -6, 3], yaw: 28, pitch: 34, far: 52, level: 2 }, top: { text: 'Pianta', at: [4.6, -7, 0], yaw: 180, pitch: 89.9, far: 34, level: 0 }, flat: { text: 'Appartamento', at: [4.6, -7, 1], yaw: 28, pitch: 56, far: 24, level: 0 }, street: { text: 'Strada', at: [4.6, 0, 5], yaw: 24, pitch: 7, far: 18, level: 2 }, yard: { text: 'Cortile', at: [5, -12, 3], yaw: 162, pitch: 30, far: 30, level: 2 } },

@@ -1,6 +1,5 @@
 // The plan of parliament.mjs made solid, for the model on the screen: Parliament Street from Whitehall
 // to the Clock Tower, Derby Gate with its arch, and the yard under the offices of the police.
-import { SUN } from '../art/light.mjs';
 import * as plan from './parliament.mjs';
 import { CLOCK, CLUB, EYES, GATE, HOUSES, LION, MANSARD, OFFICES, PAVILIONS, POLICE, STABLES, VAN, eye, places } from './parliament.mjs';
 import { pawns } from './solids.mjs';
@@ -46,7 +45,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); p
 
 export const PARLIAMENT = {
   key: 'parliament', name: 'Parliament Street e Scotland Yard', at: 'a Parliament Street', title: 'Parliament Street e Scotland Yard in un modellino: come si passa dalla strada al cortile',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[40, 4, 0], 92], far: [70, 40],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[40, 4, 0], 92], far: [70, 40],
   groups: [['Strada', [10]], ['Polizia', [11]]], levels: [[2, 'Con i tetti']], boxes: { town: 'Case intorno', trees: 'Alberi' },
   views: { all: { text: 'Tutta la zona', at: [38, 2, 2], yaw: 205, pitch: 38, far: 128, level: 2 }, top: { text: 'Pianta', at: [40, 0, 0], yaw: 180, pitch: 89.9, far: 128, level: 2 }, yard: { text: 'Cortile', at: [72, 8, 5], yaw: 222, pitch: 30, far: 74, level: 2 }, street: { text: 'Strada', at: [-6, -4, 6], yaw: 330, pitch: 12, far: 46, level: 2 }, clock: { text: 'Verso l’Orologio', at: [30, -70, 24], yaw: 335, pitch: 10, far: 130, level: 2 } },
   signs: [{ text: 'Parliament Street', at: [-8.4, 30, 3] }, { text: 'Scotland Yard', at: [92, 48, 40] }, { text: 'Red Lion', at: [6, 7, 21] }, { text: 'Whitehall Club', at: [13, -11, 21] }, { text: 'Torre dell’Orologio', at: [80, -158, 100] }, { text: 'Tamigi', at: [190, 0, 0] }],

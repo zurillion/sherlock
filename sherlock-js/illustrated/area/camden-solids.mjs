@@ -1,6 +1,5 @@
 // The plan of camden.mjs made solid, for the model on the screen: the house of Basil in Camden Street
 // with its yard before and its yard behind, the houses of the street and the chapel at the corner.
-import { SUN } from '../art/light.mjs';
 import * as plan from './camden.mjs';
 import { CHURCH, EYES, HOUSES, PLOT, SCREENS, STREET, T, YARD, eye, places } from './camden.mjs';
 import { house, pawns } from './solids.mjs';
@@ -25,7 +24,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const CAMDEN = {
   key: 'camden', name: 'Camden Street', at: 'in Camden Street', title: 'La casa di Basil a Camden in un modellino: dove stanno le stanze e cosa si vede da ognuna',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[...T([-20, 4]), 0], 72], far: [44, 26],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[...T([-20, 4]), 0], 72], far: [44, 26],
   groups: [['All’aperto', [32, 102, 39]], ['La casa di Basil', [33, 34, 35, 38, 37, 36]]], levels: [[2, 'Con i tetti'], [0, 'Piano terra']], boxes: { town: 'Case intorno', trees: 'Alberi' },
   views: { all: { text: 'Tutta la casa', at: W(1.2, 5, 1), yaw: 205, pitch: 36, far: 48, level: 2 }, top: { text: 'Pianta', at: W(1.2, 6, 0), yaw: 180, pitch: 89.9, far: 40, level: 0 }, flat: { text: 'Stanze', at: W(1.2, 5.6, .6), yaw: 215, pitch: 56, far: 25, level: 0 }, street: { text: 'Strada', at: W(-4, -5, 4), yaw: 150, pitch: 10, far: 26, level: 2 }, yard: { text: 'Cortile', at: W(1.2, 13.5, 1), yaw: 72, pitch: 30, far: 24, level: 2 } },
   signs: [{ text: 'Camden Street', at: W(-14, -10.5, 1.5) }, { text: 'Cappella', at: W(-64, 5, 29) }],

@@ -1,6 +1,5 @@
 // The plan of oldmill.mjs made solid, for the model on the screen: the road and its bridge, the stream
 // that comes to the wheel, the mill with the house of the miller, the barn, the hedges and the trees.
-import { SUN } from '../art/light.mjs';
 import * as plan from './oldmill.mjs';
 import { BARN, BRIDGE, EYES, HEDGES, HOUSE, HOUSES, MILESTONE, MILL, PLANTS, POLES, SIGNPOST, STREAM, TROUGH, WHEEL, eye, places } from './oldmill.mjs';
 import { TREES, pawns } from './solids.mjs';
@@ -43,7 +42,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); p
 
 export const OLDMILL = {
   key: 'oldmill', name: 'Old Mill Road', at: 'in Old Mill Road', title: 'Old Mill Road in un modellino: la strada di campagna, il ponticello e il vecchio mulino',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[-4, 14, 0], 62], far: [40, 22], under: [],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[-4, 14, 0], 62], far: [40, 22], under: [],
   groups: [['Strada', [103]]], levels: [[2, 'Tutto']], boxes: { trees: 'Alberi e siepi', town: 'Mulino, casa e granaio' },
   views: { all: { text: 'Tutto', at: [-6, 14, 1], yaw: 205, pitch: 30, far: 62, level: 2 }, top: { text: 'Pianta', at: [-6, 14, 0], yaw: 0, pitch: 89.9, far: 74, level: 2 }, mill: { text: 'Mulino', at: [-13, 14, 3], yaw: 158, pitch: 14, far: 30, level: 2 }, bridge: { text: 'Ponticello', at: [2, 11, 0], yaw: 122, pitch: 16, far: 20, level: 2 } },
   signs: [{ text: 'Old Mill Road', at: [3, 34, 1] }, { text: 'Il vecchio mulino', at: [-14, 17, 13] }],

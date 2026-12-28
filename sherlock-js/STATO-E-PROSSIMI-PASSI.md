@@ -74,7 +74,7 @@ modellino che serve a controllarla
 **Fatto: la stazione di Victoria** (28–31), con il suo modellino ([descrizione](illustrated/locations/victoria.md)).
 
 **Fatto: Old Mill Road e il cab della polizia** (103 e 105), con il modellino della strada ([descrizione](illustrated/locations/old-mill-road.md)).
-Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
+Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna in cinque luci.
 
 **Fatto: «Il tempo passa da solo»**, opzione spenta all’inizio ([come funziona](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)).
 
@@ -84,6 +84,7 @@ Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di 
 
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
+Hanno le stesse cinque luci delle immagini, con lo stesso sole.
 
 **Fatto: le cinque ore.** Alba, mattina, pomeriggio, sera e notte, in tutti i luoghi, con gli orari del gioco
 ([come funzionano](illustrated/README.md#le-ore)).

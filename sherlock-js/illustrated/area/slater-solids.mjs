@@ -1,6 +1,5 @@
 // The plan of slater.mjs made solid, for the model on the screen: the court, the den at the end of it, the
 // houses of the weavers with their wide windows under the roof, and the wall of the goods station.
-import { SUN } from '../art/light.mjs';
 import * as plan from './slater.mjs';
 import { ARCADE, BIRDS, BLOCKS, CORNER, COURT, EYES, HOUSES, SIGN, eye, places } from './slater.mjs';
 import { house, pawns } from './solids.mjs';
@@ -16,7 +15,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const SLATER = {
   key: 'slater', name: 'Slater Street', at: 'in Slater Street', title: 'Il vicolo e la fumeria d’oppio in un modellino: dove sta la porta nascosta e cosa si vede da ogni luogo',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[-4, 0, 0], 34], far: [36, 18],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[-4, 0, 0], 34], far: [36, 18],
   groups: [['Strada', [12]], ['Pianterreno', [13]]], levels: [[2, 'Con i tetti'], [1, 'Dormitori'], [0, 'Piano terra']], boxes: { town: 'Case intorno', trees: 'Alberi' },
   views: { all: { text: 'Tutto', at: [0, 3, 3], yaw: 158, pitch: 44, far: 34, level: 2 }, top: { text: 'Pianta', at: [1.5, 4, 0], yaw: 180, pitch: 89.9, far: 30, level: 0 }, den: { text: 'La fumeria', at: [1.7, 7.6, .6], yaw: 338, pitch: 60, far: 15, level: 0 }, street: { text: 'Strada', at: [-6, -3, 3], yaw: 118, pitch: 10, far: 22, level: 2 }, court: { text: 'Vicolo', at: [1.6, 4, 2], yaw: 172, pitch: 16, far: 12, level: 2 } },
   signs: [{ text: 'Slater Street', at: [-14, -4.6, 1.2] }, { text: 'Vicolo', at: [1.6, 2, .8] }],

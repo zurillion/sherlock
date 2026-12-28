@@ -167,7 +167,7 @@ Restano fuori la 102 (il cortile davanti alla [casa di Basil a Londra](camden-st
 
 ## Da sapere per le immagini
 
-- Tutte in due versioni, mattina e notte. Di notte casa Brown ha una sola finestra accesa, più la luce del portico.
+- Tutte in cinque luci, come ogni luogo. Di sera e di notte casa Brown ha una sola finestra accesa, più la luce del portico.
 - Alcune porte sono la stessa cosa in case diverse, e si aprono insieme: la porta d’ingresso di Basil
   e dei Jones (con Baker Street), quella del soggiorno (Basil e Jones), della sala da pranzo (Brown e
   Jones), la «plain door» di tutte e tre. Vedi [Porte condivise](../../PORTE-E-NOTIFICHE.md).

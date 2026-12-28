@@ -1,6 +1,5 @@
 // The plan of baker.mjs made solid, for the model on the screen: the house of Holmes with what always
 // stands in it, and the twin houses of Baker Street with their balconies, steps and railings.
-import { SUN } from '../art/light.mjs';
 import * as plan from './baker.mjs';
 import { CHURCH, EYES, FURNITURE, HOUSE, HOUSES, IN, STREET, TERRACE, eye, places } from './baker.mjs';
 import { Body, house, pawns } from './solids.mjs';
@@ -58,7 +57,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const BAKER = {
   key: 'baker', name: 'Baker Street', at: 'in Baker Street', title: 'La casa di Holmes in un modellino: dove stanno le stanze e cosa si vede da ognuna',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[-10, -4, 0], 60], far: [44, 24],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[-10, -4, 0], 60], far: [44, 24],
   groups: [['Strada', [5]], ['Pianterreno', [6]], ['Primo piano', [7, 8, 9]]], levels: [[2, 'Con i tetti'], [1, 'Primo piano'], [0, 'Piano terra']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutta la casa', at: [-1.5, 1, 5], yaw: 152, pitch: 34, far: 42, level: 2 }, top: { text: 'Pianta', at: [-1.4, 4, 0], yaw: 180, pitch: 89.9, far: 30, level: 1 }, first: { text: 'Primo piano', at: [-1.4, 3.4, 4], yaw: 160, pitch: 56, far: 24, level: 1 }, flat: { text: 'Pianterreno', at: [-1.4, 4, 1], yaw: 160, pitch: 56, far: 25, level: 0 }, back: { text: 'Dal cortile', at: [-1.4, 7, 5], yaw: 24, pitch: 30, far: 36, level: 2 }, street: { text: 'Strada', at: [-14, -4, 4.5], yaw: 101, pitch: 9, far: 30, level: 2 } },
   signs: [{ text: 'Baker Street', at: [-20, -9.5, 1.5] }],

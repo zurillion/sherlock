@@ -1,6 +1,5 @@
 // The plan of aldersgate.mjs made solid, for the model on the screen: the street with its station, and
 // behind it, five metres below, the platforms between their walls under one arch of iron and glass.
-import { SUN } from '../art/light.mjs';
 import * as plan from './aldersgate.mjs';
 import { BACKS, CANOPY, EYES, HOTEL, HOUSES, IN, RAILWAY, eye, places } from './aldersgate.mjs';
 import { solids as railway } from './railway.mjs';
@@ -18,7 +17,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const ALDERSGATE = {
   key: 'aldersgate', name: 'Stazione di Aldersgate', at: 'ad Aldersgate', title: 'La stazione di Aldersgate in un modellino: come si scende dalla strada ai binari',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[-20, 34, 0], 86], far: [52, 30], under: [16, 17],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[-20, 34, 0], 86], far: [52, 30], under: [16, 17],
   groups: [['Strada', [14]], ['Stazione', [15]], ['Binari', [16, 17]]], levels: [[2, 'Con i tetti'], [1, 'Uffici'], [0, 'Senza tetti']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutto', at: [-22, 30, 0], yaw: 112, pitch: 40, far: 96, level: 2 }, top: { text: 'Pianta', at: [-26, 40, 0], yaw: 135, pitch: 89.9, far: 104, level: 0 }, rail: { text: 'Binari', at: [-11, 28, -3], yaw: 318, pitch: 34, far: 40, level: 0 }, street: { text: 'Strada', at: [8, 5, 3], yaw: 207, pitch: 15, far: 30, level: 2 }, roof: { text: 'Tettoia', at: [-22, 38, 4], yaw: 160, pitch: 34, far: 96, level: 2 } },
   signs: [{ text: 'Aldersgate Street', at: [-16, -34, 3] }, { text: 'Manchester Hotel', at: [-14, -8, 21] }, { text: 'Long Lane', at: [-44, -8, 3] }],

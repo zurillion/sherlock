@@ -1,6 +1,5 @@
 // The plan of paddington.mjs made solid, for the model on the screen: the street with its low station of
 // stone, and behind it, five metres below, the two platforms under their bow girders.
-import { SUN } from '../art/light.mjs';
 import * as plan from './paddington.mjs';
 import { BACKS, EYES, HOUSES, IN, RAILWAY, eye, places } from './paddington.mjs';
 import { solids as railway } from './railway.mjs';
@@ -19,7 +18,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const PADDINGTON = {
   key: 'paddington', name: 'Stazione di Paddington', at: 'a Paddington', title: 'La stazione di Paddington in un modellino: come si scende da Bishop’s Road ai binari',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[8, 0, 0], 86], far: [52, 30], under: [26, 27],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[8, 0, 0], 86], far: [52, 30], under: [26, 27],
   groups: [['Strada', [24]], ['Stazione', [25]], ['Binari', [26, 27]]], levels: [[2, 'Con i tetti'], [0, 'Senza tetti']], boxes: { town: 'Case intorno' },
   views: { all: { text: 'Tutto', at: [8, 2, 0], yaw: 332, pitch: 44, far: 92, level: 2 }, top: { text: 'Pianta', at: [8, 6, 0], yaw: 315, pitch: 89.9, far: 100, level: 0 }, rail: { text: 'Binari', at: [17, -13, -3], yaw: 32, pitch: 32, far: 38, level: 0 }, street: { text: 'Strada', at: [0, 0, 3], yaw: 247, pitch: 15, far: 32, level: 2 }, roof: { text: 'Tettoia', at: [18, -8, 2], yaw: 300, pitch: 40, far: 84, level: 2 } },
   signs: [{ text: 'Bishop’s Road', at: [-24, -16, 3] }],

@@ -1,7 +1,6 @@
 // The thread between a game and the models of its places, which may be in the same page or in
 // another window of the same browser. The game tells where everybody and everything is each time
 // something moves; nothing here changes a rule, and nothing leaves the browser.
-import { lightOf } from '../stage.mjs';
 
 const VISIBLE = 128, OPEN = 32 | 8, CHANNEL = 'sherlock-live';
 
@@ -14,7 +13,7 @@ export function snapshot(state, entities) {
     return { id: e.id, rooms: places(root), up, holder: holder ?? null, hidden: [e, ...within].some(x => !(x.attributes & VISIBLE)), shut: within.some(x => !(x.attributes & OPEN)), open: Boolean(e.attributes & OPEN) };
   }).filter(t => t.rooms.length);
   return {
-    clock: state.clock, night: lightOf(state.clock) === 'night', room: state.room, name: state.name, over: Boolean(state.game_over),
+    clock: state.clock, room: state.room, name: state.name, over: Boolean(state.game_over),
     who: state.characters.filter(c => c.rooms.length).map(c => ({ id: c.id, me: c.is_player, badge: c.badge, name: c.name, room: c.rooms[0], parent: c.parent_id })), things,
     trains: state.trains.filter(t => t.rooms.length).map(t => ({ id: t.id, room: t.rooms[0] })),
   };

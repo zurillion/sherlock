@@ -1,6 +1,5 @@
 // The plan of sidmouth.mjs made solid, for the model on the screen: the boarding-house of Major Ffoulkes,
 // the houses of Sidmouth Street, and the church with two towers in Regent Square.
-import { SUN } from '../art/light.mjs';
 import * as plan from './sidmouth.mjs';
 import { CHURCH, EYES, HOUSES, STEPS, T, eye, places } from './sidmouth.mjs';
 import { house, pawns } from './solids.mjs';
@@ -16,7 +15,7 @@ export function solids() { const out = { faces: [], lines: [] }; outside(out); h
 
 export const SIDMOUTH = {
   key: 'sidmouth', name: 'Sidmouth Street', at: 'in Sidmouth Street', title: 'La pensione del maggiore in un modellino: dove stanno le stanze e cosa si vede da ognuna',
-  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, sun: SUN, shade: [[...T([-12, -4]), 0], 60], far: [44, 24],
+  houses: HOUSES, eyes: EYES, eye, all: places(), solids, tone: TONE, shade: [[...T([-12, -4]), 0], 60], far: [44, 24],
   groups: [['Strada', [40]], ['Pianterreno', [41, 42]], ['Primo piano', [43, 44]]], levels: [[2, 'Con i tetti'], [1, 'Primo piano'], [0, 'Piano terra']], boxes: { town: 'Case intorno', trees: 'Alberi' },
   views: { all: { text: 'Tutta la casa', at: W(2, 2, 5), yaw: 118, pitch: 46, far: 44, level: 2 }, top: { text: 'Pianta', at: W(3.5, 4, 0), yaw: 180, pitch: 89.9, far: 32, level: 0 }, first: { text: 'Primo piano', at: W(3.5, 4, 4), yaw: 118, pitch: 58, far: 25, level: 1 }, flat: { text: 'Pianterreno', at: W(3.5, 4, 1), yaw: 118, pitch: 56, far: 25, level: 0 }, street: { text: 'Strada', at: W(-6, -8, 5), yaw: 58, pitch: 9, far: 30, level: 2 } },
   signs: [{ text: 'Sidmouth Street', at: W(-16, -9, 1.5) }, { text: 'Regent Square', at: W(-90, -4, 14) }],

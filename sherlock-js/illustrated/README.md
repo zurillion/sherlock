@@ -49,8 +49,11 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 - **Il menu «Area»** ne sceglie uno a mano. Se Holmes non è lì, «Segui Holmes» si spegne: altrimenti il suo prossimo
   passo porterebbe via il modellino. Riaccendendolo si torna da lui. Lo stesso succede scegliendo, nell’elenco dei
   personaggi, qualcuno che è in un’altra area.
-- **Indirizzi**: `?area=baker`, `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=victoria`, `?area=oldmill`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=night`, `follow=no`. I vecchi
+- **Indirizzi**: `?area=baker`, `?area=portman`, `?area=camden`, `?area=sidmouth`, `?area=parliament`, `?area=slater`, `?area=aldersgate`, `?area=paddington`, `?area=victoria`, `?area=oldmill`, `?area=leatherhead`, con `room=47`, `view=eye`, `light=evening` (una delle cinque luci), `follow=no`. I vecchi
   indirizzi `leatherhead-3d.html` e `portman-3d.html` portano qui.
+- **La luce** è quella dell’ora della partita, una delle [cinque](#le-ore), con lo stesso sole delle immagini; il menu «Luce»
+  ne mostra un’altra, finché nel gioco non cambia. I colori sono in `area/lights.mjs`. Le ombre seguono il sole: all’alba e
+  alla sera sono lunghe più di sette volte l’altezza delle cose. Con «Guarda da qui» si vedono il cielo, il sole o la luna.
 - **Aggiungerne uno**: la pianta in un file suo, elencata in `area/plans.mjs` (per Londra basta dare case, strade e punti di
   vista a `area/city.mjs`, e i volumi a `area/town-solids.mjs`); volumi, parole, inquadrature e pulsanti
   in `area/areas.mjs`; dove si può stare e quali oggetti ci sono in `area/cast.mjs`. Il menu si riempie da solo.
@@ -246,7 +249,7 @@ Il disegno di un luogo è uno solo; `art/light.mjs` dice che cosa cambia con l�
   browser. Un’ora in più pesa in media un quindicesimo di un’immagine: cinque luci occupano 197 MB, due intere ne occupavano 311.
 - **Una versione sola**: gli elenchi valgono per la loro mattina. Per questo `picture.mjs` chiede tutte le immagini con la
   versione del sito con cui è stato pubblicato.
-- **I plastici** hanno ancora due luci, giorno e notte.
+- **I modellini** hanno le stesse cinque luci: `area/lights.mjs` prende da qui il sole, le lampade e la nebbia.
 
 ## Stile
 

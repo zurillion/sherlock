@@ -18,6 +18,9 @@ const HOURS = {
 };
 export const LIGHTS = [['dawn', 'Alba'], ['morning', 'Mattina'], ['afternoon', 'Pomeriggio'], ['evening', 'Sera'], ['night', 'Notte']].map(([key, name]) => ({ key, name }));
 
+/** An hour as it is written above: the models take their sun from here (../area/lights.mjs). */
+export const hourOf = key => HOURS[key];
+
 /** The hour of the picture that is being drawn, and its sun: whoever imports them reads them as they are now. */
 export let NOW = { key: 'morning', ...HOURS.morning }, SUN = NOW.sun;
 /** Draws at an hour. `draw` is given the one of the two first pictures it starts from: with the lamps lit, or not. */
