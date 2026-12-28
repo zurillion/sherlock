@@ -312,7 +312,7 @@ $('command').addEventListener('input',e=>{
 });
 // Tab finishes a word, if the option is on. TURBO is a word of this page, and
 // only the JavaScript engine takes it.
-const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};
+const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};if(STAGE)STAGE.words=WORDS;
 $('tab-completion').checked=preference('sherlock-tab-completion','true')==='true';
 $('tab-completion').onchange=()=>{savePreference('sherlock-tab-completion',$('tab-completion').checked);focusCommand();};
 $('command').addEventListener('keydown',e=>{if($('tab-completion').checked)completeField(e,WORDS,tabWords);});

@@ -1,7 +1,9 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
-import { offNow, pointAt, thingsNow, waysNow } from './pointing.mjs';
+import { offNow, pointAt, roadNow, thingsNow, waysNow } from './pointing.mjs';
+import { speechIn } from './balloons.mjs';
+import { createMenu, creditor, isBill, menuOf } from './menu.mjs';
 import { fileOf, pictureOf, WHOLE } from './hours.mjs';
 
 // All the files of images/ with the version of this module (tools/version-urls.mjs): the changes of an hour are told
@@ -76,11 +78,13 @@ export function showTrains(root, trains) {
  *  Its `light('dawn')` shows every place in that light, whatever the clock says, until `light(null)`; the game does not know. Nor does it
  *  know of the canes: `chance` is drawn here, once for each person in each place we come to. Its `hear(text)`
  *  is for what the text tells and the state does not keep: that Daphne has broken down. With `point`, the ways
- *  out, the people and the things answer to the mouse (pointing.mjs says what it holds). */
+ *  out, the people and the things answer to the mouse (pointing.mjs says what it holds), and the right button opens a menu for them. */
 export function createPicture(box, scenes, { chance = Math.random, point = null } = {}) {
-  const pointed = point && pointAt(box, point);
+  // What is said to somebody is written in a balloon: then a click writes a name there, and not in the line.
+  const speech = point && speechIn(box, { ...point, say: point.exit }), menu = point && createMenu(entry => { if (entry.say) speech.open(entry.say, now.state); else point.exit(entry.command); });
+  const pointed = point && pointAt(box, { ...point, person: name => point.person(name, speech.field), ask: (found, at, after) => { const { moving, cabs } = stageNow(); for (const bill of bills.splice(0)) fare = creditor(bill, now.state, now.entities, fare); menu.open(menuOf(found, { ...now, moving, cabs, fare }), at, after); } });
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null;
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, fare = null, bills = [];
   const stageNow = () => stageOf(now.state, now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
   function dress() {
     const stage = stageNow(), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
@@ -90,7 +94,8 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
     // From inside a cab or a train one can only get out; where the lamps are out, no way shows.
     const { room, ways = [] } = scenes.find(s => s.key === stage.key) ?? {}, blind = stage.dark && root.querySelector('[data-dark]');
-    pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities), now.entities, { cabs: stage.cabs, train: stage.trains.near, things: thingsNow(now.state, now.entities), room: now.state.room });
+    speech?.again(now.state);
+    pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities), now.entities, { cabs: stage.cabs, train: stage.trains.near, things: thingsNow(now.state, now.entities), room: now.state.room, road: room === now.state.room ? roadNow(ways, stage.cabs) : [] });
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);
@@ -98,7 +103,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     const next = Math.min(...Object.values(held).map(t => t.until ?? Infinity)); if (next < Infinity) later = setTimeout(dress, next - time);
   }
   async function draw(state, entities) {
-    now = { state, entities };
+    now = { state, entities }; menu?.close(false); if (fare !== null) fare = creditor('', state, entities, fare); // Its commands were for the moment before.
     const stage = stageNow();
     if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
     const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
@@ -115,7 +120,8 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
     for (const room of [...state.exits.map(e => e.target), ...new Set(stage.cabs.map(id => id === 109 ? 105 : 1)), ...(stage.trains.near ? [state.room >= 22 && ![26, 27, 30, 31].includes(state.room) ? 3 : 2] : [])]) { const next = scenes.find(s => s.room === room); if (next) prepare(next.key, stage.light); }
   }
-  draw.hear = text => { if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
+  // The text may come before the state that goes with it, or before any picture when a game is taken up again: whose bill it is, the menu looks when it opens.
+  draw.hear = text => { if (isBill(text)) bills.push(text); if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
   draw.light = key => { light = key; return now && draw(now.state, now.entities); };
   return draw;
 }

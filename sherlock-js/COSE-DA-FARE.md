@@ -40,6 +40,10 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   compaiono sopra la testa, e si va avanti con un clic ([I fumetti](illustrated/README.md#i-fumetti)).
   - [ ] Decidere, dopo averli usati, se restano così.
 - [x] **Oggetti cliccabili**, idea di chi gioca: si illuminano col loro nome sopra, e il clic lo scrive nel comando.
+- [x] **Menu del pulsante destro**, idea di chi gioca, del 28 dicembre 2026: su persone, oggetti, uscite, cab e treni compaiono i
+  comandi adatti; `SAY TO …` apre un fumetto su Holmes dove scrivere; sulla strada c’è `HAIL CAB`
+  ([Il menu del pulsante destro](illustrated/README.md#il-menu-del-pulsante-destro)).
+  - [ ] Decidere, dopo averlo usato, se mancano voci. Le domande dell’indagine per ora non ci sono, per non suggerirle.
 - [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 
 ## 3. Le immagini

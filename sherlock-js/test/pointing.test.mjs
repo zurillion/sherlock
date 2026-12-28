@@ -8,7 +8,7 @@ import { stageOf } from '../illustrated/stage.mjs';
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const data = await read('../data/game.json'), outlines = await read('../illustrated/images/exits.json'), { scenes } = await read('../illustrated/images/scenes.json');
 /** The places have exits; from inside a cab or a train one only gets out. */
-const inside = ways => ways.some(w => w.out), [exits, aboard] = [false, true].map(is => Object.fromEntries(Object.entries(outlines).filter(([, ways]) => inside(ways) === is)));
+const inside = ways => ways.some(w => w.out), [exits, aboard] = [false, true].map(is => Object.fromEntries(Object.entries(outlines).map(([room, ways]) => [room, ways.filter(w => !w.street)]).filter(([, ways]) => inside(ways) === is)));
 function game(seed = 1) {
   const session = new ClientSession(data, { npc_profile: 'world-v5', seed, random_model: 'substitute' }), { world } = session.game;
   const play = command => { let r = session.request('start-command', { command }), text = r.messages.map(m => m.text).join(' '); while (r.running) { r = session.request('continue-command', { job: r.job, interrupt: false }); text += r.messages.map(m => m.text).join(' '); } return text.replace(/\s+/g, ' '); };
@@ -163,6 +163,28 @@ test('From inside a cab or a train a click gets out, as long as it stands still'
 test('A click on a way out keeps the line that was being written', () => {
   const field = { value: 'SAY TO WAT', selectionStart: 10, selectionEnd: 10, setSelectionRange(a, b) { this.selectionStart = a; this.selectionEnd = b; } }, sent = [];
   keepLine(field, () => { field.value = 'NORTH'; sent.push(field.value); field.value = ''; field.selectionStart = field.selectionEnd = 0; }); assert.deepEqual(sent, ['NORTH']); assert.deepEqual([field.value, field.selectionStart, field.selectionEnd], ['SAY TO WAT', 10, 10]);
+});
+
+test('The right button asks what one can do with what is there, the road too, and the picture keeps still until the answer', async () => {
+  const names = ['document', 'requestAnimationFrame', 'matchMedia'], before = names.map(k => globalThis[k]), frames = [], turn = () => frames.splice(0).forEach(f => f()); let here = [], ready = true, kept = 0;
+  const element = (dataset = {}, own = '') => { const names = new Set(); return { dataset, names, classList: { add: c => names.add(c), remove: c => names.delete(c) }, style: {}, append() {}, setAttribute() {}, getAttribute: () => null, contains: () => true, parentElement: null, querySelector: () => null, querySelectorAll: () => [], matches: what => what === own, closest(what) { return what === own || Object.keys(dataset).some(k => what.includes(`[data-${k}]`)) ? this : null; } }; };
+  const watson = element({ who: '3' }), door = element({ way: '0' }), road = element({}, '.road'), wall = element(), balloon = element({}, '.speech'), scene = element(), label = element(), events = {}, box = { ...element(), querySelectorAll: () => [scene], addEventListener: (kind, f) => { (events[kind] ??= []).push(f); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 0 }) };
+  globalThis.document = { createElement: () => label, createElementNS: () => element(), elementsFromPoint: () => here }; globalThis.requestAnimationFrame = f => frames.push(f); globalThis.matchMedia = () => ({ matches: false });
+  try {
+    const { world } = game(), asked = [], said = [], way = { command: 'NORTH', way: exits[5][0], shapes: [[[0, 0], [9, 0], [9, 9]]] }, show = pointAt(box, { ready: () => ready, exit: c => said.push(c), person: n => said.push(n), ask: (found, at, done) => asked.push({ found, at, done }) }), street = [[[0, 400], [900, 400], [0, 720]]];
+    const send = (kind, more = {}) => { for (const f of events[kind] ?? []) f({ clientX: 7, clientY: 9, target: wall, preventDefault: () => kept++, ...more }); }, right = (...l) => { here = l; kept = 0; send('contextmenu'); const one = asked.pop(); return one; }; show([way], world.entities, { road: street });
+    { const { found, at, done } = right(door, watson); assert.equal(found.who, 3); assert.deepEqual(at, { x: 7, y: 9 }); assert.equal(kept, 1, 'not the menu of the browser'); assert(watson.names.size === 0 || label.hidden); assert.equal(label.hidden, true, 'the menu has the name already'); right(door); assert.equal(asked.length, 0, 'one at a time'); done(); turn(); }
+    { const { found, done } = right(door, road); assert.equal(found.command, 'NORTH'); assert.equal(found.way, way.way); assert(door.names.has('pointed'), 'it stays lit'); here = [wall]; send('pointermove'); turn(); assert(door.names.has('pointed'), 'also when the mouse goes to the menu'); done(); turn(); assert(!door.names.has('pointed')); }
+    { const { found, done } = right(road); assert.equal(found.street, true); done(); here = [road]; send('pointermove'); turn(); assert.equal(box.style.cursor, 'context-menu'); assert.equal(label.hidden, true, 'the road has no name over it'); }
+    // The road has nothing else to do: it answers to the left button in the same way. The other things do not.
+    here = [road]; send('click'); assert(asked.at(-1).found.street); asked.pop().done(); here = [door]; send('click'); assert.deepEqual(said.splice(0), ['NORTH']); assert.equal(asked.length, 0);
+    assert.equal(right(wall), undefined); assert.equal(kept, 1, 'nothing there, and still not the menu of the browser'); ready = false; assert.equal(right(watson), undefined); ready = true;
+    // In the balloon one writes: the menu of the browser is for that.
+    here = [watson]; kept = 0; send('contextmenu', { target: balloon }); send('mousedown', { button: 0, target: balloon }); send('click', { target: balloon }); assert.deepEqual([kept, asked.length, said.length], [0, 0, 0]);
+    // A finger that stays asks, and does not click too when it goes; one that goes at once, or moves, does not ask.
+    const wait = ms => new Promise(done => setTimeout(done, ms)), touch = { pointerType: 'touch' }; send('pointerdown', touch); await wait(520); assert.equal(asked.length, 1); send('contextmenu'); assert.equal(asked.length, 1, 'the phone asks too, a moment later'); send('pointerup', touch); send('click'); assert.equal(said.length, 0); asked.pop().done();
+    send('pointerdown', touch); send('pointerup', touch); send('click'); assert.deepEqual(said.splice(0), ['watson']); send('pointerdown', touch); send('pointermove', { ...touch, clientX: 60 }); await wait(520); assert.equal(asked.length, 0);
+  } finally { names.forEach((k, i) => { globalThis[k] = before[i]; }); }
 });
 
 test('In the picture a person comes before the door behind, and nothing answers while the game is busy', () => {

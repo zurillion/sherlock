@@ -83,25 +83,26 @@ function turned() {
     const all = [...['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'dblclick'].map(kind => [kind, stop]), ['click', click], ['keydown', key]]; for (const [kind, f] of all) addEventListener(kind, f, { capture: true, passive: false }); document.body.classList.add('talking');
   });
 }
+/** Where one sees a piece of the drawing: of a driver who looks in through the trap of a cab, only what is in the trap. */
+function seen(e) {
+  const b = e.getBoundingClientRect(), g = e.closest('[clip-path]'), hole = g?.ownerDocument.getElementById(g.getAttribute('clip-path').slice(5, -1))?.firstElementChild?.getBBox(); if (!hole) return b;
+  const m = g.getScreenCTM(), l = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([u, v]) => new DOMPoint(hole.x + u * hole.width, hole.y + v * hole.height).matrixTransform(m)), xs = l.map(p => p.x), ys = l.map(p => p.y);
+  return { left: Math.max(b.left, Math.min(...xs)), right: Math.min(b.right, Math.max(...xs)), top: Math.max(b.top, Math.min(...ys)), bottom: Math.min(b.bottom, Math.max(...ys)) };
+}
+const boxes = g => bodyOf(g).map(seen).filter(b => b.right > b.left && b.bottom > b.top);
+/** The head of who speaks, in points of the picture, and those of the others. Of two that have the same name it is the one that one sees. */
+function headsIn(box, who) {
+  const scene = [...box.querySelectorAll('.scene')].at(-1), r = box.getBoundingClientRect(), left = r.left + box.clientLeft, top = r.top + box.clientTop, all = new Map(); if (!scene) return { head: null, others: [] };
+  for (const g of scene.querySelectorAll('[data-who], [data-driver]')) { const l = boxes(g), id = +(g.dataset.who ?? g.dataset.driver); if (l.length) all.set(id, [...all.get(id) ?? [], ...l]); }
+  const found = [...all].map(([id, l]) => { const h = headOf(l), a = Math.min(...l.map(b => b.left)), b = Math.max(...l.map(b => b.right)), high = Math.max(...l.map(b => b.bottom)) - h.y; return { id, x: h.x - left, y: h.y - top, half: Math.min((b - a) / 2, Math.max(high * .08, (b - a) * .35)) }; }).filter(h => h.x > 0 && h.x < box.clientWidth && h.y < box.clientHeight);
+  const head = found.find(h => who.includes(h.id)) ?? null; return { head, others: found.filter(h => h !== head).map(h => ({ left: h.x - h.half, right: h.x + h.half, top: h.y, bottom: h.y + h.half * 2.6 })) };
+}
 /** Makes the people in a picture talk, if `on` says so: one balloon after the other, until the last one has been read. `after` is for when the picture shows the new state of the
  * game. `before` comes first, while it still shows the old one: who speaks and then goes away has a balloon there, with whatever is said before that. */
 export function balloonsIn(box, on = () => true) {
-  /** Where one sees a piece of the drawing: of a driver who looks in through the trap of a cab, only what is in the trap. */
-  function seen(e) {
-    const b = e.getBoundingClientRect(), g = e.closest('[clip-path]'), hole = g?.ownerDocument.getElementById(g.getAttribute('clip-path').slice(5, -1))?.firstElementChild?.getBBox(); if (!hole) return b;
-    const m = g.getScreenCTM(), l = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([u, v]) => new DOMPoint(hole.x + u * hole.width, hole.y + v * hole.height).matrixTransform(m)), xs = l.map(p => p.x), ys = l.map(p => p.y);
-    return { left: Math.max(b.left, Math.min(...xs)), right: Math.min(b.right, Math.max(...xs)), top: Math.max(b.top, Math.min(...ys)), bottom: Math.min(b.bottom, Math.max(...ys)) };
-  }
-  const boxes = g => bodyOf(g).map(seen).filter(b => b.right > b.left && b.bottom > b.top);
-  /** The head of who speaks, in points of the picture, and those of the others. Of two that have the same name it is the one that one sees. */
-  function heads(who) {
-    const scene = [...box.querySelectorAll('.scene')].at(-1), r = box.getBoundingClientRect(), left = r.left + box.clientLeft, top = r.top + box.clientTop, all = new Map(); if (!scene) return { head: null, others: [] };
-    for (const g of scene.querySelectorAll('[data-who], [data-driver]')) { const l = boxes(g), id = +(g.dataset.who ?? g.dataset.driver); if (l.length) all.set(id, [...all.get(id) ?? [], ...l]); }
-    const found = [...all].map(([id, l]) => { const h = headOf(l), a = Math.min(...l.map(b => b.left)), b = Math.max(...l.map(b => b.right)), high = Math.max(...l.map(b => b.bottom)) - h.y; return { id, x: h.x - left, y: h.y - top, half: Math.min((b - a) / 2, Math.max(high * .08, (b - a) * .35)) }; }).filter(h => h.x > 0 && h.x < box.clientWidth && h.y < box.clientHeight);
-    const head = found.find(h => who.includes(h.id)) ?? null; return { head, others: found.filter(h => h !== head).map(h => ({ left: h.x - h.half, right: h.x + h.half, top: h.y, bottom: h.y + h.half * 2.6 })) };
-  }
+  const heads = who => headsIn(box, who), room = () => ({ width: box.clientWidth, height: box.clientHeight });
   async function say({ who, name, text }) {
-    const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), balloon = make('div', 'balloon'), words = make('p', 'said'), by = make('strong', 'by', name), size = () => ({ w: balloon.offsetWidth, h: balloon.offsetHeight }), room = () => ({ width: box.clientWidth, height: box.clientHeight });
+    const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), balloon = make('div', 'balloon'), words = make('p', 'said'), by = make('strong', 'by', name), size = () => ({ w: balloon.offsetWidth, h: balloon.offsetHeight });
     line.setAttribute('class', 'balloon-line'); line.append(path); balloon.append(by, words, make('span', 'on', 'continue ▸')); for (const e of [line, balloon]) e.setAttribute('aria-hidden', 'true'); box.append(line, balloon); // The text of the game already says it.
     let at; const look = () => { at = heads(who); by.hidden = !!at.head; }, put = () => { const s = size(), place = placeOf(room(), s, at.head, at.others); balloon.style.left = `${place.x}px`; balloon.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s)); };
     // As high as there is over the head, if at least three lines fit there; otherwise it goes beside it, where there is more.
@@ -115,6 +116,36 @@ export function balloonsIn(box, on = () => true) {
       left = { messages, list: [] }; if (await all(list.slice(0, gone + 1))) left.list = list.slice(gone + 1);
     },
     async after(messages, entities) { const list = left?.messages === messages ? left.list : speeches(messages, entities); left = null; if (on()) await all(list); },
+  };
+}
+/** What Holmes says to somebody, as the game takes it: one speech in its marks, that are the only ones, with a full stop at the end. Null if there is nothing in it. */
+export function spoken(name, text) {
+  const words = text.replace(/[‘’]/g, "'").replace(/["“”]/g, '').replace(/…/g, '...').replace(/\s+/g, ' ').trim().toUpperCase(); return /\w/.test(words) ? `SAY TO ${name} "${words}${/[.!?]$/.test(words) ? '' : '.'}"` : null;
+}
+/** The line of the game holds so many letters. */
+const LINE = 128;
+/** How wide is the space to write in when it is empty, in points: it grows with the words. */
+const LEAST = 190;
+/** A balloon over the head of Holmes, where one writes what he says: ENTER says it, ESC gives it up. `say` gets the command, if `ready` lets it; `complete` is for the keys, as in the line. */
+export function speechIn(box, { say = () => {}, ready = () => true, complete = () => {} } = {}) {
+  let now = null; const room = () => ({ width: box.clientWidth, height: box.clientHeight });
+  function put() {
+    if (!now) return; const { form, path, field } = now; field.style.width = '0'; field.style.width = `${Math.max(LEAST, field.scrollWidth + 8)}px`; const at = headsIn(box, [now.me]), s = { w: form.offsetWidth, h: form.offsetHeight }, place = placeOf(room(), s, at.head, at.others);
+    form.style.left = `${place.x}px`; form.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s));
+  }
+  function close(back = true) { if (!now) return; const { form, line, before } = now, mine = form.contains(document.activeElement); now = null; removeEventListener('resize', put); form.remove(); line.remove(); if (back && mine) before?.focus?.({ preventScroll: true }); }
+  return {
+    /** Where one is writing, if one is. */
+    get field() { return now?.field ?? null; }, close,
+    open({ who, name, text = '' }, state) {
+      close(); const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), form = make('form', 'balloon speech'), by = make('label', 'by', `Say to ${name.toLowerCase()}`), row = make('div', 'words'), field = make('input', ''), send = make('button', 'send', 'say ▸'), no = make('button', 'no', '×'); line.setAttribute('class', 'balloon-line'); line.setAttribute('aria-hidden', 'true'); line.append(path);
+      by.htmlFor = field.id = 'speech'; Object.assign(field, { type: 'text', value: text, maxLength: LINE - `SAY TO ${name} "."`.length, autocomplete: 'off', spellcheck: false, enterKeyHint: 'send' }); for (const [k, v] of [['autocapitalize', 'none'], ['autocorrect', 'off']]) field.setAttribute(k, v); send.type = 'submit'; no.type = 'button'; no.setAttribute('aria-label', 'Cancel');
+      row.append('“', field, '”'); form.append(by, no, row, send); box.append(line, form); now = { who, room: state.room, me: state.player_id, form, line, path, field, before: document.activeElement }; put(); addEventListener('resize', put);
+      form.onsubmit = e => { e.preventDefault(); const command = spoken(name, field.value); if (!command || !ready()) return; close(); say(command); }; no.onclick = () => close();
+      field.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); close(); } else complete(e); }); field.addEventListener('input', put); field.focus({ preventScroll: true }); field.setSelectionRange(text.length, text.length);
+    },
+    /** The game has gone on: who has written something keeps it, as long as the other is there to hear it. */
+    again(state) { if (!now) return; if (now.room !== state.room || !now.field.value.trim() || !state.dark && !state.visible.some(e => e.id === now.who)) close(); else { now.me = state.player_id; put(); } },
   };
 }
 /** The box to tick, where the choice is remembered. */

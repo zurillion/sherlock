@@ -6,6 +6,7 @@ import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { balloonsIn, balloonsOption } from './balloons.mjs';
 import { speaker } from './area/live.mjs';
+import { completeField } from '../src/completion.mjs';
 import { TOUCH } from '../src/idle-clock.mjs';
 
 const $ = id => document.getElementById(id), make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -21,7 +22,7 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, ciascuno in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, ciascuno in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Il tasto destro (o un dito tenuto premuto) apre un menu con quello che si può fare con una persona, un oggetto, una porta, e sulla strada per chiamare un cab. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
   return picture;
 }
 
@@ -95,8 +96,8 @@ function follow() {
 
 try {
   const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
-  // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
-  const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
+  // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
+  const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab-completion').checked) completeField(event, globalThis.sherlockStage.words ?? []); } };
   const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; lightMenu(show, lights); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };

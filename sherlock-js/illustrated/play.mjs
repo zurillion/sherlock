@@ -123,8 +123,8 @@ const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => 
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
 balloonsOption($('balloons'), focus);
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
-// A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
-const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: name => putName($('command'), name) };
+// A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
+const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab').checked) completeField(event, words); } };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
@@ -132,7 +132,7 @@ try {
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');
-  if (saved) { for (const { kind, text } of saved.rows) print(kind, text); history = saved.history; at = history.length; ask(saved.question); }
+  if (saved) { for (const { kind, text } of saved.rows) { print(kind, text); draw.hear(text); } history = saved.history; at = history.length; ask(saved.question); }
   const start = saved ? [] : [{ kind: 'narrative', text: now.opening || now.initial }]; show(start);
   update(now); if (start.length) { setBusy(true); reveal(); await tell(start); } setBusy(false); if (saved) { text.scrollTop = text.scrollHeight; more(); } else reveal(); focus();
 } catch (error) { print('system', 'Impossibile avviare il gioco: ' + error.message); }

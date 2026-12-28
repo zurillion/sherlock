@@ -29,6 +29,19 @@
 .scene [data-who].pointed, .scene [data-driver].pointed, .scene [data-cab].pointed, .scene [data-train].pointed, .scene [data-object].pointed, .scene [data-gate].pointed, .scene [data-thing].pointed { filter: brightness(1.12) drop-shadow(0 0 3px #ffe9a8); }
 .picture > .pointed-name { inset: auto; z-index: 2; padding: .15em .6em .2em; color: #17100d; background: #efe3c0; border: 2px solid #17100d; font: 600 15px/1.3 Georgia, 'Times New Roman', serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none; }
 .picture > .pointed-name[hidden] { display: none; }
+/* The roadway of a street, where one asks for a cab: it never lights up. */
+.ways .road { fill: #fff; opacity: 0; pointer-events: all; }
+/* A finger that stays asks for the menu: it does not select, nor call the one of the phone. */
+.picture { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* The menu of the right button (menu.mjs), over the whole page. */
+.picture-menu { position: fixed; z-index: 1000; display: flex; flex-direction: column; box-sizing: border-box; min-width: 11em; max-width: min(30em, calc(100vw - 12px)); max-height: calc(100vh - 12px); overflow-y: auto; padding: 0 0 .3em; color: #17100d; background: #efe3c0; border: 2px solid #17100d; box-shadow: 0 4px 14px #17100d73; font: 16px/1.3 Georgia, 'Times New Roman', serif; letter-spacing: .02em; }
+.picture-menu:focus { outline: none; }
+.picture-menu .title { flex: none; margin-bottom: .3em; padding: .3em .8em .35em; color: #efe3c0; background: #17100d; font-size: .85em; letter-spacing: .06em; }
+.picture-menu .title.back { cursor: pointer; } .picture-menu .title.back::before { content: '‹ '; }
+.picture-menu button { all: unset; flex: none; box-sizing: border-box; padding: .32em .8em; cursor: pointer; overflow-wrap: anywhere; }
+.picture-menu button:hover, .picture-menu button:focus { color: #efe3c0; background: #8a2a1c; }
+.picture-menu button.more::after { content: ' ▸'; }
+@media (pointer: coarse) { .picture-menu button { padding-block: .6em; } }
 /* The balloons of who speaks (balloons.mjs): the outline is a drawing under the words. */
 .picture > .balloon-line { z-index: 3; pointer-events: none; }
 .balloon-line path { fill: #fffaf0; stroke: #17100d; stroke-width: 3; stroke-linejoin: round; }
@@ -37,6 +50,13 @@
 .balloon .by { font-size: .8em; letter-spacing: .04em; text-transform: uppercase; }
 .balloon .said { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
 .balloon .on { align-self: flex-end; margin-top: .15em; color: #8a2a1c; font-size: .78em; font-style: italic; }
+/* The one of Holmes, to write in. */
+.picture > .balloon.speech { display: grid; grid-template-columns: 1fr auto; gap: .1em .6em; align-items: baseline; margin: 0; cursor: default; }
+.speech .by { color: inherit; } .speech .words { grid-column: 1 / -1; display: flex; align-items: baseline; }
+.speech input { flex: 0 1 auto; min-width: 0; margin: 0 .1em; padding: 0 .15em; color: inherit; background: none; border: 0; border-bottom: 1px solid #17100d73; border-radius: 0; outline: 0; font: inherit; text-transform: uppercase; caret-color: #8a2a1c; -webkit-user-select: text; user-select: text; }
+.speech button { all: unset; cursor: pointer; } .speech button:focus-visible { outline: 2px solid #8a2a1c; outline-offset: 2px; }
+.speech .no { padding: 0 .3em; font-size: 1.1em; line-height: 1; } .speech .send { grid-column: 1 / -1; justify-self: end; color: #8a2a1c; font-size: .78em; font-style: italic; }
+@container (max-width: 640px) { .picture > .balloon.speech { font-size: 16px; } }
 @container (max-width: 640px) { .picture > .balloon { max-width: 78cqw; padding: .4em .8em .35em; line-height: 1.25; } }
 body.talking, body.talking * { cursor: pointer !important; }
 body.talking iframe { pointer-events: none; }

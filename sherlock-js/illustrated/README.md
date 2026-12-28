@@ -70,7 +70,8 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
-- **Cliccare**: su un’uscita, un cab, un treno, una persona o un oggetto, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
+- **Cliccare**: su un’uscita, un cab, un treno, una persona o un oggetto, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini). Col
+  pulsante destro si apre un menu di comandi, vedi [Il menu del pulsante destro](#il-menu-del-pulsante-destro).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: cinque, con gli orari delle fasce che il gioco usa già nei suoi testi (`World.timeClass`): alba dalle 6,
@@ -180,6 +181,36 @@ di un cab o di un treno resta fermo lì sopra.
   sola il clic usa `OPEN DOOR`; nel corridoio e nello studio dei Brown risponde come quando lo si scrive (`I SEE NO
   BEDROOM THAT YOU CAN OPEN`): lì si apre con `OPEN ALL`. Nella camera dei Brown (73) la porta laterale non si vede e il gioco
   non ne riconosce il nome: la sua freccia dà direttamente `OPEN ALL`, che apre anche l’altra.
+
+## Il menu del pulsante destro
+
+Idea di chi gioca. Il pulsante destro su una persona, un oggetto, un’uscita, un cab, un treno o la strada apre un menu con i
+comandi adatti; sul telefono si tiene premuto il dito. Ogni voce è un comando che si potrebbe scrivere, e il gioco riceve
+quel testo: il menu non aggiunge regole. È un’aggiunta nostra, in `menu.mjs`, comune alle due pagine.
+
+- **Persone**: `SAY TO WATSON "HELLO."`, `"FOLLOW ME."` (a Watson anche `"WAIT HERE."`), `FOLLOW WATSON`, e `SAY TO WATSON …`, che apre
+  un fumetto su Holmes dove si scrive che cosa dire. Invio lo dice, Esc o la crocetta lo chiudono; Tab completa le parole e
+  un clic su una persona o su un oggetto ne scrive il nome lì dentro. Per i due poliziotti `FOLLOW` non c’è: hanno lo stesso
+  nome, e il gioco chiede sempre quale. Chi dorme o è tramortito è una cosa per il gioco, e ha il menu delle cose.
+- **Cocchieri**: `PAY 6D. TO CABBIE` compare solo dopo che ha chiesto i soldi a Holmes, con la cifra che ha chiesto, e sparisce
+  quando è pagato. Lo stato del gioco conserva il debito ma non a chi è stato chiesto: lo dice il testo (`creditor`). Da
+  dentro il suo cab fermo c’è `SAY TO CABBIE "GO TO …"`, un fumetto già cominciato. Con due cocchieri nella stessa strada il
+  gioco non capisce di chi si parla (`WHICH CABBIE ?`, `DON'T BE SILLY.`): resta così.
+- **Oggetti**: `TAKE`, `EXAMINE`, `EXAMINE CLOSELY`, e secondo l’oggetto `SIT IN`, `OPEN` o `CLOSE`, `WEAR`, `COUNT`, `DROP`. Le voci vengono dalle
+  regole che il gioco ha per quell’oggetto; `TAKE` non c’è per ciò che pesa più di quanto Holmes possa portare. Ciò che è in
+  mano a un’altra persona si chiede: `SAY TO WATSON "GIVE ME THE DAILY CHRONICLE."`. Al buio non si esamina niente.
+- **Holmes**: `INVENTORY`, `WAIT`, come alzarsi o scendere, il travestimento da togliere, e le cose che ha con sé, che nessuna
+  immagine mostra: ognuna apre un altro menu.
+- **Uscite, cab e treni**: ciò che fa il pulsante sinistro, e in più `LOOK THROUGH`, `CLOSE` ed `EXAMINE` quando servono.
+- **La strada**: `HAIL CAB`, nelle dieci strade dove il gioco fa passare i cab (`data.cab.streets`) e finché non ce n’è già uno.
+  Lì anche il pulsante sinistro apre il menu, perché la strada non ha altro da fare. Non si illumina, perché prende mezzo
+  quadro: cambia solo il cursore. I contorni vengono dalla pianta, come quelli delle uscite (`street` in `exits.json`).
+- **Che cosa non dice**: niente che l’immagine e il testo non dicano già. Una porta chiusa a chiave ha `OPEN` come le altre,
+  e il menu non suggerisce le domande dell’indagine: sono di chi gioca.
+- **Tastiera**: frecce, Invio ed Esc; freccia a destra e a sinistra per i menu dentro il menu. Un clic fuori lo chiude e non
+  fa altro.
+
+`test/menu.test.mjs` prova nel gioco ogni comando di ogni menu, luogo per luogo.
 
 ## I fumetti
 

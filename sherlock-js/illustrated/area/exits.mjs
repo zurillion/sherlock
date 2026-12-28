@@ -12,10 +12,14 @@ import { BRIDGE, PLANKS, deck } from './bridge.mjs';
 import { HOUSES, eye, foot, place } from './plans.mjs';
 import { climbs } from './railway.mjs';
 import * as aldersgate from './aldersgate.mjs';
+import * as baker from './baker.mjs';
 import * as camden from './camden.mjs';
 import * as kingscross from './kingscross.mjs';
 import * as paddington from './paddington.mjs';
 import * as parliament from './parliament.mjs';
+import * as portman from './portman.mjs';
+import * as sidmouth from './sidmouth.mjs';
+import * as slater from './slater.mjs';
 import * as victoria from './victoria.mjs';
 import { HEDGE, PATHS, WALLS, WATER, distance, ground, trail } from './leatherhead.mjs';
 
@@ -91,6 +95,13 @@ export const MORE = {
   '62 76': () => wallGate(62), '92 93': () => wallGate(92), '62 50': () => ({ kind: 'road', world: [flat(-39.4, -2, -8, 5)] }), '92 50': () => ({ kind: 'road', world: [flat(55.4, -2, 24, 5)] }),
 };
 
+/** The streets where the game lets one hail a cab, by the name that their plan gives to the ground: of each, the roadway between its kerbs. */
+const STREETS = { 5: [baker, 'Baker Street'], 10: [parliament, 'Parliament Street'], 12: [slater, 'Slater Street'], 14: [aldersgate, 'Aldersgate Street'], 18: [kingscross, 'King’s Cross Road'], 24: [paddington, 'Bishop’s Road'], 28: [victoria, 'Buckingham Palace Road'], 32: [camden, 'Camden Street'], 40: [sidmouth, 'Sidmouth Street'] };
+function roadway(room) {
+  const [plan, who] = STREETS[room] ?? []; if (!plan && room !== 45) return null; const { rect: [x0, y0, x1, y1], z } = plan?.GROUNDS.find(g => g.who === who && ['road', 'setts'].includes(g.kind)) ?? { rect: [-30, portman.STREET.kerb, 120, portman.STREET.far], z: 0 };
+  const corners = [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]; return { kind: 'street', world: [plan ? turned(plan, corners) : corners] };
+}
+
 // ---------------------------------------------------------------- on the screen
 /** An outline cut at the borders of the picture. */
 export function trim(points) {
@@ -135,7 +146,7 @@ function unseen(room, exits) {
 /** Inside the cabs and the trains the game has no exits, only CLIMB OUT: where one points to get out, one outline for each. */
 const ABOARD = { 1: windows, 2: wayOff('met'), 3: wayOff('gnr'), 105: offThePolice };
 /** The ways out of a place that its picture shows, and after them those that it does not. `exits` are those of the game; without `depth` nothing is known of what hides them.
- * `beyond` are the shapes across the rails, which a train may cover in part. */
+ * `beyond` are the shapes across the rails, which a train may cover in part. The roadway, where one hails a cab, is the last: it is no way out. */
 export function waysOut(room, exits, depth) {
   if (ABOARD[room]) return ABOARD[room].map(w => ({ out: true, kind: w.kind, shapes: outlines(room, w, depth).filter(wide) })).filter(w => w.shapes.length);
   const list = [], used = new Set(), missing = new Map(); for (const e of exits) { if (!e.target || used.has(e.target) || FAINT.includes(`${room} ${e.target}`)) continue;
@@ -144,5 +155,5 @@ export function waysOut(room, exits, depth) {
     const shapes = seen(false), beyond = seen(true); if (!shapes.length && !beyond.length) continue;
     used.add(e.target); list.push({ direction: e.direction, target: e.target, ...(e.gate ? { gate: e.gate } : {}), kind: way.kind, ...(shapes.length ? { shapes } : {}), ...(beyond.length ? { beyond } : {}) }); }
   for (const e of exits) if (e.target && !used.has(e.target) && !missing.has(e.target)) missing.set(e.target, e);
-  const largest = w => Math.max(...[...w.shapes ?? [], ...w.beyond ?? []].map(size)); return [...list.sort((a, b) => largest(b) - largest(a)), ...unseen(room, [...missing.values()])]; // The small ones over the large ones.
+  const road = roadway(room), largest = w => Math.max(...[...w.shapes ?? [], ...w.beyond ?? []].map(size)); return [...list.sort((a, b) => largest(b) - largest(a)), ...unseen(room, [...missing.values()]), ...road ? [{ street: true, kind: road.kind, shapes: outlines(room, road) }] : []]; // The small ones over the large ones.
 }
