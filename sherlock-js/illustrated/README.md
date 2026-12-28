@@ -54,6 +54,10 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 - **La luce** è quella dell’ora della partita, una delle [cinque](#le-ore), con lo stesso sole delle immagini; il menu «Luce»
   ne mostra un’altra, finché nel gioco non cambia. I colori sono in `area/lights.mjs`. Le ombre seguono il sole: all’alba e
   alla sera sono lunghe più di sette volte l’altezza delle cose. Con «Guarda da qui» si vedono il cielo, il sole o la luna.
+- **Quando si prepara**: nella pagina del gioco il plastico si carica da solo, nascosto, appena la prima immagine è pronta, e
+  parte dall’area dove si trova Holmes. Le altre aree le costruisce intanto `area/mason.mjs`, in un processo a parte che non
+  rallenta la partita; `area/pack.mjs` mette i volumi nella forma che serve alla scheda grafica. Finché è nascosto, il
+  plastico non segue ogni mossa: si aggiorna quando ricompare.
 - **Aggiungerne uno**: la pianta in un file suo, elencata in `area/plans.mjs` (per Londra basta dare case, strade e punti di
   vista a `area/city.mjs`, e i volumi a `area/town-solids.mjs`); volumi, parole, inquadrature e pulsanti
   in `area/areas.mjs`; dove si può stare e quali oggetti ci sono in `area/cast.mjs`. Il menu si riempie da solo.

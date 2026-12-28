@@ -6,15 +6,16 @@ import { AREAS, START } from './areas.mjs';
 import { PEOPLE, THINGS, arrange, bodies } from './cast.mjs';
 import { LIGHT, LIGHTS } from './lights.mjs';
 import { listener, snapshot } from './live.mjs';
+import { cross, pack, sub, unit } from './pack.mjs';
 import { areaOf } from './plans.mjs';
 import { lightOf } from '../stage.mjs';
 
-const $ = id => document.getElementById(id), KIND = { glass: 1, lit: 2, water: 3, land: 4, ghost: 5 }, rad = Math.PI / 180;
+const $ = id => document.getElementById(id), rad = Math.PI / 180;
 const DIR = { N: 'nord', NE: 'nord-est', E: 'est', SE: 'sud-est', S: 'sud', SW: 'sud-ovest', W: 'ovest', NW: 'nord-ovest', UP: 'su', DOWN: 'giù' };
 
 const VS = `#version 300 es
-in vec3 p; in vec3 n; in vec4 c; in float who; uniform mat4 view, sun; out vec3 vn, vp; out vec3 vc; out vec4 vs; flat out float vk; flat out float vw;
-void main() { gl_Position = view * vec4(p, 1.); vp = p; vn = n; vc = c.rgb; vk = floor(c.a * 255. + .5); vw = who; vs = sun * vec4(p, 1.); }`;
+in vec3 p; in vec3 n; in vec4 c; in float who; uniform float base; uniform mat4 view, sun; out vec3 vn, vp; out vec3 vc; out vec4 vs; flat out float vk; flat out float vw;
+void main() { gl_Position = view * vec4(p, 1.); vp = p; vn = n; vc = c.rgb; vk = floor(c.a * 255. + .5); vw = who + base; vs = sun * vec4(p, 1.); }`;
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow; in vec3 vn, vp; in vec3 vc; in vec4 vs; flat in float vk; flat in float vw; uniform int mode; uniform bool lamps; uniform vec3 toSun, at, air, low, high, beam; uniform vec4 pane, water, fire; uniform float soft, fog, haze, warm, mine; uniform sampler2DShadow dark; out vec4 o;
 void main() {
@@ -37,39 +38,35 @@ in vec3 p; uniform mat4 view; uniform vec3 at; out float far; void main() { gl_P
 const LF = `#version 300 es
 precision highp float; in float far; uniform float reach; out vec4 o; void main() { o = vec4(.09, .06, .05, .75 * clamp(reach / far, 0., 1.)); }`;
 
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /** Column by column, for a camera with its three axes; fx, fy, oy are those of the screen. */
 function matrix(at, right, up, ahead, fx, fy, oy, near, far) { const a = (far + near) / (far - near), b = -2 * far * near / (far - near), t = v => -dot(v, at), rows = [[...right.map(v => v * fx), t(right) * fx], [...up.map((v, i) => v * fy + ahead[i] * oy), t(up) * fy + t(ahead) * oy], [...ahead.map(v => v * a), t(ahead) * a + b], [...ahead, t(ahead)]]; return new Float32Array([0, 1, 2, 3].flatMap(c => rows.map(r => r[c]))); }
 
 function machine(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true }); if (!gl) throw Error('questo browser non offre WebGL 2');
   const program = (v, f) => { const g = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(g, h); } gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g)); const u = {}; for (let i = 0; i < gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g, i).name; u[n] = gl.getUniformLocation(g, n); } return { g, u }; };
-  // One buffer, layer after layer: a hidden layer is a stretch that is not drawn.
-  const names = [''], index = new Map(), who = w => { if (!index.has(w)) { index.set(w, names.length); names.push(w); } return index.get(w); };
-  const pack = model => {
-    const layers = [...new Set(model.faces.map(f => f.layer))], count = model.faces.reduce((n, f) => n + (f.p.length - 2) * 3, 0), buffer = new ArrayBuffer(count * 24), F = new Float32Array(buffer), B = new Int8Array(buffer), U = new Uint8Array(buffer), W = new Uint16Array(buffer), spans = {}; let at = 0;
-    for (const layer of layers) { const first = at; for (const f of model.faces) if (f.layer === layer) { const flat = f.n ? null : unit(cross(sub(f.p[1], f.p[0]), sub(f.p.length > 3 && Math.hypot(...cross(sub(f.p[1], f.p[0]), sub(f.p[2], f.p[0]))) < 1e-9 ? f.p[3] : f.p[2], f.p[0]))), c = [1, 3, 5].map(i => parseInt(f.c.slice(i, i + 2), 16)), k = (KIND[f.kind] ?? 0) + (f.oneway ? 8 : 0), w = who(f.who); for (let i = 1; i + 1 < f.p.length; i++) for (const j of [0, i, i + 1]) { const n = f.n ? f.n[j] : flat; F.set(f.p[j], at * 6); for (let a = 0; a < 3; a++) { B[at * 24 + 12 + a] = Math.round(n[a] * 127); U[at * 24 + 16 + a] = c[a]; } U[at * 24 + 19] = k; W[at * 12 + 10] = w; at++; } } spans[layer] = [first, at - first]; }
-    const lines = new Float32Array(model.lines.length * 6), lineSpans = {}; at = 0; for (const layer of layers) { const first = at; for (const l of model.lines) if (l.layer === layer) { lines.set(l.p[0], at * 3); lines.set(l.p[1], at * 3 + 3); at += 2; } lineSpans[layer] = [first, at - first]; }
-    const faces = array(body.g, buffer, [['p', 3, gl.FLOAT, false, 24, 0], ['n', 3, gl.BYTE, true, 24, 12], ['c', 4, gl.UNSIGNED_BYTE, true, 24, 16], ['who', 1, gl.UNSIGNED_SHORT, false, 24, 20]]), edges = array(ink.g, lines, [['p', 3, gl.FLOAT, false, 12, 0]]);
-    return { layers, spans, lineSpans, faces: faces.v, edges: edges.v, free() { for (const q of [faces, edges]) { gl.deleteVertexArray(q.v); gl.deleteBuffer(q.data); } } };
-  };
+  // What pack.mjs has made ready goes to the graphics card.
+  const upload = ({ faces, lines, ...rest }) => { const f = array(body.g, faces, [['p', 3, gl.FLOAT, false, 24, 0], ['n', 3, gl.BYTE, true, 24, 12], ['c', 4, gl.UNSIGNED_BYTE, true, 24, 16], ['who', 1, gl.UNSIGNED_SHORT, false, 24, 20]]), l = array(ink.g, lines, [['p', 3, gl.FLOAT, false, 12, 0]]); return { ...rest, faces: f.v, edges: l.v, free() { for (const q of [f, l]) { gl.deleteVertexArray(q.v); gl.deleteBuffer(q.data); } } }; };
   const body = program(VS, FS), ink = program(LV, LF), sky = program(SV, SF), array = (g, bytes, list) => { const v = gl.createVertexArray(), data = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, data); gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW); for (const [name, size, type, norm, stride, off] of list) { const a = gl.getAttribLocation(g, name); if (a >= 0) { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, size, type, norm, stride, off); } } return { v, data }; };
   // The mesh of an area is made once. What moves has one of its own, made again when something moves.
-  let area = null, still = null, live = null, turn = 0; const made = new Map();
-  const depth = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, depth); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 4096, 4096); for (const [a, b] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
-  const shade = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0); const pick = { w: 0, h: 0, f: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() };
-  let mine = -1; const draw = (seen, view, mode) => { gl.useProgram(body.g); gl.uniform1f(body.u.mine, mode === 1 ? -1 : mine); gl.uniformMatrix4fv(body.u.view, false, view); gl.uniform1i(body.u.mode, mode); for (const m of [still, live]) if (m) { gl.bindVertexArray(m.faces); for (const l of m.layers) if (seen(l) && m.spans[l][1]) gl.drawArrays(gl.TRIANGLES, ...m.spans[l]); } };
+  let area = null, still = null, live = null, turn = 0; const made = new Map(), ready = new Map();
+  // The map of the shadows takes a lot of memory: it is made when there is something to paint.
+  let depth = null, shade = null; const shadows = () => { depth = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, depth); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 4096, 4096); for (const [a, b] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); shade = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0); };
+  const pick = { w: 0, h: 0, f: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() };
+  let mine = -1; const draw = (seen, view, mode) => { gl.useProgram(body.g); gl.uniform1f(body.u.mine, mode === 1 ? -1 : mine); gl.uniformMatrix4fv(body.u.view, false, view); gl.uniform1i(body.u.mode, mode); for (const m of [still, live]) if (m) { gl.uniform1f(body.u.base, m === live ? still.names.length : 0); gl.bindVertexArray(m.faces); for (const l of m.layers) if (seen(l) && m.spans[l][1]) gl.drawArrays(gl.TRIANGLES, ...m.spans[l]); } };
   let sun = null, last = '';
   return {
     /** Another area, still empty of people. */
-    enter(next) { area = next; if (!made.has(area)) made.set(area, pack(area.solids())); still = made.get(area); live?.free(); live = null; turn++; },
+    enter(next) { area = next; if (!made.has(area)) { made.set(area, upload(ready.get(area.key) ?? pack(area.solids()))); ready.delete(area.key); } still = made.get(area); live?.free(); live = null; turn++; },
+    /** Models made elsewhere, for when they are wanted. */
+    keep(key, model) { if (!made.has(AREAS[key])) ready.set(key, model); }, has: key => made.has(AREAS[key]) || ready.has(key),
     /** The people and the things of the moment, in place of those of before. */
-    live(model) { live?.free(); live = pack(model); turn++; },
+    live(model) { live?.free(); live = upload(pack(model)); turn++; },
     /** The pawn whose eyes these are is not in the way. */
-    be(id) { mine = id === null ? -1 : index.get(`#${id}`) ?? -1; },
+    be(id) { mine = id === null ? -1 : still.names.indexOf(`#${id}`); },
     /** seen: which layers; cam: {view, at}; the shadows are made again only when something changes. */
     paint(seen, cam, { light, warm, ink: reach }) {
-      const toSun = unit(light.sun), key = light.key + still.layers.filter(seen).join() + turn + live?.layers.filter(seen).join(); gl.enable(gl.DEPTH_TEST);
+      if (!shade) shadows(); const toSun = unit(light.sun), key = light.key + still.layers.filter(seen).join() + turn + live?.layers.filter(seen).join(); gl.enable(gl.DEPTH_TEST);
       if (key !== last) { last = key; const right = unit(cross([0, 0, 1], toSun)), up = cross(toSun, right), [o, r] = area.shade, m = [right, up, toSun.map(v => -v)].map((v, i) => { const k = i < 2 ? 1 / r : 1 / 170; return [...v.map(x => x * k), -dot(v, o) * k]; }); sun = new Float32Array([0, 1, 2, 3].flatMap(c => [m[0][c], m[1][c], m[2][c], c === 3 ? 1 : 0])); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); /* What is being written must not be there to be read: the browser would draw no shadow at all. */ gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.viewport(0, 0, 4096, 4096); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); draw(l => seen(l) && l !== 'land', sun, 1); gl.disable(gl.POLYGON_OFFSET_FILL); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(...light.table, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (cam.sky) { gl.disable(gl.DEPTH_TEST); gl.useProgram(sky.g); gl.bindVertexArray(null); const [above, middle, horizon] = light.sky, [disc, glow] = light.disc ?? [horizon, horizon]; for (const [k, v] of Object.entries({ above, middle, horizon, disc, glow, toSun, right: cam.right, ahead: cam.ahead, scale: cam.sky })) gl.uniform3fv(sky.u[k], v); gl.uniform1f(sky.u.sun, light.disc ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); }
@@ -79,7 +76,7 @@ function machine(canvas) {
     /** What each point of the view belongs to: for the clicks, and to say what is in sight. */
     look(seen, view, w, h, x = 0, y = 0, dx = w, dy = h) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, pick.f); if (pick.w !== w || pick.h !== h) { Object.assign(pick, { w, h }); for (const [r, k, a] of [[pick.c, gl.RGBA8, gl.COLOR_ATTACHMENT0], [pick.d, gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorage(gl.RENDERBUFFER, k, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, r); } }
-      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); draw(seen, view, 2); const q = new Uint8Array(dx * dy * 4); gl.readPixels(x, y, dx, dy, gl.RGBA, gl.UNSIGNED_BYTE, q); gl.bindFramebuffer(gl.FRAMEBUFFER, null); const n = {}; for (let i = 0; i < q.length; i += 4) { const k = names[q[i] + q[i + 1] * 256]; n[k] = (n[k] ?? 0) + 4 / q.length; } return n;
+      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); draw(seen, view, 2); const q = new Uint8Array(dx * dy * 4); gl.readPixels(x, y, dx, dy, gl.RGBA, gl.UNSIGNED_BYTE, q); gl.bindFramebuffer(gl.FRAMEBUFFER, null); const n = {}, own = still.names.length; for (let i = 0; i < q.length; i += 4) { const w = q[i] + q[i + 1] * 256, k = w < own ? still.names[w] : live.names[w - own]; n[k] = (n[k] ?? 0) + 4 / q.length; } return n;
     },
   };
 }
@@ -87,7 +84,7 @@ function machine(canvas) {
 export async function start(data) {
   let area, HOUSES, EYES, eye, all, TONE, NOTES, GROUPS, VIEWS, tags = [], signs = [];
   const canvas = $('model'), stage = $('stage'), rooms = new Map(data.rooms.map(r => [r.id, r])), things = new Map(data.entities.map(e => [e.id, e])), query = new URLSearchParams(location.search), engine = machine(canvas), game = query.get('game'), embed = query.has('embed');
-  const S = { room: null, eye: false, level: 2, light: query.get('light') in LIGHT ? query.get('light') : 'morning', trees: true, town: true, pins: true, folk: true, follow: query.get('follow') !== 'no', turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, everybody = [], placed = [], drawn = '', link = null; const aim = view => { const { text, ...v } = VIEWS[view]; Object.assign(S, v); };
+  const S = { room: null, eye: false, level: 2, light: query.get('light') in LIGHT ? query.get('light') : 'morning', trees: true, town: true, pins: true, folk: true, follow: query.get('follow') !== 'no', turn: 0, lift: 0 }; let dirty = true, view = null, sight = {}, word = null, shot = null, everybody = [], placed = [], drawn = '', link = null, later = null; const aim = view => { const { text, ...v } = VIEWS[view]; Object.assign(S, v); };
   const title = id => { const n = rooms.get(id).name; return n[0].toUpperCase() + n.slice(1); }, name = id => `${id} ${title(id)}`;
   // The pawns are never drawn: they only say which places are in sight from an eye.
   const seen = l => { const [head, floor, what] = l.split('/'); if (l === 'tree') return S.trees; if (l === 'town') return S.town || S.eye; if (l === 'spot') return S.pins; if (l === 'live') return S.folk; if (l === 'pawn' || what === 'pawn') return false; if (head in HOUSES) { if (what === 'spot') return S.pins && (S.eye || S.level < 2 && +floor === S.level); return (what !== 'live' || S.folk) && (S.eye || S.level === 2 || +floor <= S.level); } return true; }, wide = l => /(^|\/)pawn$/.test(l) || seen(l);
@@ -156,7 +153,6 @@ export async function start(data) {
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { if (n === 'pointerup' && moved < 5 && hands.size === 1) { const b = canvas.getBoundingClientRect(), k = canvas.width / b.width, x = Math.round((e.clientX - b.left) * k), y = canvas.height - 1 - Math.round((e.clientY - b.top) * k), hit = Object.keys(engine.look(seen, camera().view, canvas.width, canvas.height, x, y, 1, 1))[0]; const live = placed.find(p => p.key === hit); if (live) choose(live.room); else if (/^[#@]\d/.test(hit ?? '')) choose(+hit.slice(1)); refresh(); } hands.delete(e.pointerId); });
   canvas.addEventListener('wheel', e => { e.preventDefault(); if (S.eye) return; zoom(Math.exp(e.deltaY * .0012)); refresh(); }, { passive: false });
   canvas.addEventListener('keydown', e => { const k = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key]; if (k) { if (S.eye) S.turn += k[0]; else { S.yaw -= k[0]; S.pitch = Math.max(6, Math.min(89.9, S.pitch + k[1])); } } else if (e.key === '+' || e.key === '-') zoom(e.key === '+' ? .88 : 1.14); else if (e.key === 'Escape' && S.eye) return leave(); else return; e.preventDefault(); refresh(); });
-  new ResizeObserver(refresh).observe(stage);
 
   // --- The game. Where a thing is, in words; the two lists; and what changes when the game speaks.
   const place = r => r in all ? name(r) : areaOf(r) ? `${AREAS[areaOf(r)].name}, ${name(r)}` : rooms.get(r) ? `${r < 50 ? 'Londra, ' : ''}${rooms.get(r).name}` : 'fuori scena';
@@ -167,18 +163,25 @@ export async function start(data) {
     for (const t of Object.keys(THINGS).map(id => shot.things.find(t => t.id === +id)).filter(Boolean)) { const [r, text] = whereabouts(t); if (THINGS[t.id].room in all || r in all && !t.hidden) row(stuff, r, THINGS[t.id].name, text); }
   };
   const status = () => { const p = $('live'); p.replaceChildren(); p.className = !word.game ? 'none' : word.gone ? 'gone' : 'on'; const his = areaOf(shot.room), holmes = his === area.key ? `Holmes è qui: ${name(shot.room)}` : his ? `Holmes è ${AREAS[his].at}: ${name(shot.room)}` : `Holmes è in un posto che non ha ancora un plastico: ${place(shot.room)}`; if (word.game) p.append(word.gone ? `La partita è stata chiusa. Questa è l’ultima situazione vista: ${shot.clock.label}.` : `Collegato alla partita: ${shot.clock.label}. ${holmes}.`); else { p.append('Nessuna partita aperta: si vede la situazione all’inizio, lunedì alle 8. '); const a = document.createElement('a'); a.href = '../?engine=illustrated'; a.target = '_blank'; a.textContent = 'Apri il gioco in un’altra finestra'; p.append(a, ' e il plastico lo segue.'); } };
+  /** Nobody looks at a model that is not on the screen: it hears the last word when it comes back. */
+  const listen = next => { if (stage.clientWidth) hear(next); else later = next; }, back = () => { if (later && stage.clientWidth) { const next = later; later = null; hear(next); } refresh(); };
   function hear(next) {
     const was = shot, other = !word || word.game !== next.game; word = next; shot = next.shot; const hour = lightOf(shot.clock); if (was && !other ? lightOf(was.clock) !== hour : !query.has('light')) S.light = hour;
-    everybody = arrange(shot, everybody); const his = areaOf(shot.room), asked = was && !embed && (query.has('room') || query.has('area'));
+    everybody = arrange(shot, everybody); const his = areaOf(shot.room), asked = !embed && (query.has('room') || query.has('area'));
     // A page opened on a place, or on an area, stays there; if Holmes is in another one, he is not followed.
     if (word.game && other && asked && his && his !== area.key) S.follow = false;
     if (S.follow && word.game && his && (other ? !asked : was.room !== shot.room)) { if (his === area.key) stay(); choose(shot.room); if (!S.eye && !all[shot.room].house) S.far = Math.min(S.far, 40); return; } stay(); marks(); card(); refresh();
   }
   /** Who and what is in this area, and the words that tell of it. */
   function stay() { placed = everybody.filter(p => p.room in all); const text = area.key + JSON.stringify(placed); if (text !== drawn) { drawn = text; engine.live(bodies(placed)); dress(); } for (const o of $('area').options) o.textContent = AREAS[o.value].name + (word.game && !word.gone && o.value === areaOf(shot.room) ? ' (qui c’è Holmes)' : ''); status(); lists(); }
-  const first = +query.get('room'); enter(areaOf(first) ?? (query.get('area') in AREAS ? query.get('area') : START)); aim(query.get('from') in VIEWS ? query.get('from') : 'all'); if (all[first]) { choose(first); if (query.get('view') === 'eye') S.eye = true; } if (query.has('level')) S.level = Math.min(2, Math.max(0, +query.get('level') || 0)); over(); show();
-  const face = { S, show, now() { dirty = true; paint(); }, get places() { return Object.keys(all).map(Number); }, visit, look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
+  // Where to begin: at the place or the area of the address, or else where Holmes is. If a game is open, it answers at once.
+  const first = +query.get('room'); let early = null, begun = false; link = listener(game, next => begun ? listen(next) : early = next); for (let i = 0; i < 12 && !early; i++) await new Promise(done => setTimeout(done, 10));
   // With no game open there is still something to show: how things are when it begins.
-  const { ClientSession } = await import('../../src/session.mjs'), fresh = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }); hear({ game: null, shot: snapshot(await fresh.request('state'), fresh.game.world.entities) }); link = listener(game, hear);
-  return Object.defineProperties(face, { hear: { value: hear }, placed: { get: () => placed }, area: { get: () => area.key } });
+  if (!early) { const { ClientSession } = await import('../../src/session.mjs'), fresh = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }); early ??= { game: null, shot: snapshot(await fresh.request('state'), fresh.game.world.entities) }; }
+  enter(areaOf(first) ?? (query.get('area') in AREAS ? query.get('area') : (game || early.game) && areaOf(early.shot.room) || START)); aim(query.get('from') in VIEWS ? query.get('from') : 'all'); if (all[first]) { choose(first); if (query.get('view') === 'eye') S.eye = true; } if (query.has('level')) S.level = Math.min(2, Math.max(0, +query.get('level') || 0)); over(); show();
+  const face = { S, show, now() { dirty = true; paint(); }, get places() { return Object.keys(all).map(Number); }, visit, look(id) { Object.assign(S, { room: id, eye: true, turn: 0, lift: 0 }); marks(); const list = inSight(); this.now(); return { list, pawns: Object.keys(sight).filter(k => k[0] === '#' && sight[k] > .00004).map(k => +k.slice(1)) }; } };
+  begun = true; hear(early); new ResizeObserver(back).observe(stage);
+  // The other areas are built meanwhile, the largest first. Without the mason each is built when it is wanted.
+  try { const mason = new Worker(new URL('./mason.mjs', import.meta.url), { type: 'module' }); mason.onmessage = ({ data: { key, made } }) => engine.keep(key, made); mason.onerror = () => mason.terminate(); mason.postMessage(['leatherhead', ...Object.keys(AREAS)].filter((k, i, l) => l.indexOf(k) === i && !engine.has(k))); } catch { /* An old browser. */ }
+  return Object.defineProperties(face, { hear: { value: hear }, placed: { get: () => placed }, area: { get: () => area.key }, has: { value: engine.has } });
 }

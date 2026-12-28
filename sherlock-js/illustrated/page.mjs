@@ -43,21 +43,23 @@ function balloonsSwitch(picture) {
 }
 
 /** The right panel shows the graph of the game or the model of the area where Holmes is, which follows
- *  the same game and has a menu for the other areas. The model is loaded the first time it is asked for; the choice is remembered. */
+ *  the same game and has a menu for the other areas; the choice is remembered. The model is loaded, out of sight, as soon as the page has
+ *  nothing else to do: gives back what does it. */
 function modelSwitch(game) {
   const KEY = 'sherlock-illustrated-map', atlas = document.querySelector('.atlas'), title = atlas.querySelector('.panel-title'), group = make('div', { className: 'map-choice' }); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Mappa'); let frame = null;
   const link = make('a', { className: 'model-window', href: './illustrated/model-3d.html', target: 'sherlock-model', textContent: 'In un’altra finestra', title: 'Il plastico in una finestra sua, sempre collegato a questa partita' });
+  const load = () => {
+    if (frame) return; frame = make('iframe', { id: 'model-frame', title: 'Plastico', src: `./illustrated/model-3d.html?embed&game=${game}` }); title.after(frame);
+    // Whoever turns the model is here: the time that goes by itself starts again.
+    frame.onload = () => { for (const kind of ['keydown', 'pointerdown', 'wheel']) frame.contentWindow.addEventListener(kind, () => dispatchEvent(new Event(TOUCH)), { capture: true, passive: true }); };
+  };
   const set = model => {
-    const was = atlas.classList.contains('model');
-    if (model && !frame) { frame = make('iframe', { id: 'model-frame', title: 'Plastico', src: `./illustrated/model-3d.html?embed&game=${game}` }); title.after(frame);
-      // Whoever turns the model is here: the time that goes by itself starts again.
-      frame.onload = () => { for (const kind of ['keydown', 'pointerdown', 'wheel']) frame.contentWindow.addEventListener(kind, () => dispatchEvent(new Event(TOUCH)), { capture: true, passive: true }); }; }
-    atlas.classList.toggle('model', model); for (const b of group.children) b.setAttribute('aria-pressed', (b.dataset.map === 'model') === model); try { localStorage.setItem(KEY, model ? 'model' : ''); } catch { /* It just will not be remembered. */ } 
+    const was = atlas.classList.contains('model'); if (model) load(); atlas.classList.toggle('model', model); for (const b of group.children) b.setAttribute('aria-pressed', (b.dataset.map === 'model') === model); try { localStorage.setItem(KEY, model ? 'model' : ''); } catch { /* It just will not be remembered. */ } 
     // The graph has moved while nobody saw it: it comes back on the place where Holmes is.
     if (!model && was) { dispatchEvent(new Event('resize')); $('center')?.click(); }
   };
   for (const [map, text, hint] of [['graph', 'Grafo', 'Tutte le locazioni del gioco'], ['model', 'Plastico', 'L’area dove si trova Holmes in tre dimensioni, con i personaggi e gli oggetti dove sono adesso; un menu mostra le altre']]) { const b = make('button', { type: 'button', textContent: text, title: hint, onclick: () => set(map === 'model') }); b.dataset.map = map; group.append(b); }
-  title.firstElementChild.after(group); group.after(link); let kept = false; try { kept = localStorage.getItem(KEY) === 'model'; } catch { /* No storage. */ } set(kept);
+  title.firstElementChild.after(group); group.after(link); let kept = false; try { kept = localStorage.getItem(KEY) === 'model'; } catch { /* No storage. */ } set(kept); return load;
 }
 /** What a key on a place of the graph does. */
 const go = room => document.querySelector(`#nodes [data-room="${room}"]`)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
@@ -96,8 +98,8 @@ try {
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
   const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; lightMenu(show, lights); follow();
-  const voice = speaker({ go }); modelSwitch(voice.id);
-  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return drawn = show(state, entities); }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
+  const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
+  globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;

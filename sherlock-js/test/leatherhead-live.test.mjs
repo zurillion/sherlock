@@ -7,6 +7,7 @@ import { HOUSES, PLACE, PLANS, areaOf, eye } from '../illustrated/area/plans.mjs
 import { PEOPLE, POSTS, THINGS, arrange, bodies, inArea, obstacle, slots } from '../illustrated/area/cast.mjs';
 import { LIGHT, LIGHTS } from '../illustrated/area/lights.mjs';
 import { gameId, listener, snapshot, speaker } from '../illustrated/area/live.mjs';
+import { pack } from '../illustrated/area/pack.mjs';
 import { hourOf } from '../illustrated/art/light.mjs';
 import { lightOf } from '../illustrated/stage.mjs';
 
@@ -104,6 +105,17 @@ test('The models have the five lights of the pictures, with the same sun and the
   }
   assert.equal(LIGHT.dawn.sky.length, 3); assert(LIGHT.dawn.sun[0] > .9 && LIGHT.evening.sun[0] < -.9, 'it rises in the east and sets in the west'); for (const [hour, period, key] of [[6, 'am', 'dawn'], [12, 'pm', 'morning'], [1, 'pm', 'afternoon'], [7, 'pm', 'evening'], [8, 'pm', 'night']]) assert(lightOf({ hour, period }) === key && LIGHT[key]);
   for (const A of Object.values(AREAS)) assert(!('sun' in A), `${A.key} has no sun of its own`);
+});
+
+test('What goes to the graphics card has every face and every edge of a model, each under its layer', () => {
+  for (const A of [AREAS.slater, AREAS.oldmill]) {
+    const model = A.solids(), P = pack(model), F = new Float32Array(P.faces), U = new Uint8Array(P.faces), W = new Uint16Array(P.faces); assert.deepEqual(P.layers, [...new Set(model.faces.map(f => f.layer))]); assert.equal(P.names[0], '');
+    for (const layer of P.layers) {
+      const [first, long] = P.spans[layer], own = model.faces.filter(f => f.layer === layer), f = own[0], colour = [1, 3, 5].map(i => parseInt(f.c.slice(i, i + 2), 16)); assert.equal(long, own.reduce((n, q) => n + (q.p.length - 2) * 3, 0), layer);
+      f.p[0].forEach((v, i) => assert(Math.abs(F[first * 6 + i] - v) < 1e-4)); assert.deepEqual([...U.slice(first * 24 + 16, first * 24 + 19)], colour); assert.equal(P.names[W[first * 12 + 10]], f.who); assert.equal(P.lineSpans[layer][1], model.lines.filter(l => l.layer === layer).length * 2);
+    }
+    assert(F.every((v, i) => i % 6 > 2 || Number.isFinite(v))); assert(P.lines.every(Number.isFinite));
+  }
 });
 
 test('In Portman Street too the model has who is there, and the safe opens on what it holds', () => {

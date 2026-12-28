@@ -145,20 +145,25 @@ export const flows = STREAM.map(s => ({ ...s, line: smooth(s.line, 1.2) }));
 export function distance([x, y], line) {
   let best = Infinity; for (let i = 0; i + 1 < line.length; i++) { const [a, b] = line[i], [c, d] = line[i + 1], dx = c - a, dy = d - b, t = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(x - a - dx * t, y - b - dy * t)); } return best;
 }
-for (const s of flows) { const x = s.line.map(p => p[0]), y = s.line.map(p => p[1]); s.box = [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }
+const boxOf = line => { const x = line.map(p => p[0]), y = line.map(p => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }, STRETCH = 8;
+// The stream in stretches, each with its box: the land asks how far the water is a hundred thousand times.
+for (const s of flows) { s.box = boxOf(s.line); s.parts = Array.from({ length: Math.ceil((s.line.length - 1) / STRETCH) }, (_, i) => { const line = s.line.slice(i * STRETCH, (i + 1) * STRETCH + 1); return { line, box: boxOf(line) }; }); }
+/** The distance from the water, if it is within `far`; otherwise anything over it. */
+const within = (p, parts, far) => { let best = Infinity; for (const { line, box: [a, b, c, d] } of parts) if (p[0] > a - far && p[0] < c + far && p[1] > b - far && p[1] < d + far) best = Math.min(best, distance(p, line)); return best; };
 const soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const near = ({ box: [a, b, c, d], w }, x, y) => { const m = w / 2 + 5.2; return x > a - m && x < c + m && y > b - m && y < d + m; };
-/** How far outside a rectangle a point is, in the plan of its house. */
-function beyond(house, [x, y]) {
-  const { at, turn } = HOUSES[house], a = -turn * Math.PI / 180, dx = x - at[0], dy = y - at[1], p = dx * Math.cos(a) - dy * Math.sin(a), q = dx * Math.sin(a) + dy * Math.cos(a);
-  return Math.min(...HOUSES[house].floors[0].rooms.flatMap(r => r.rects).map(([x0, y0, x1, y1]) => Math.hypot(Math.max(x0 - p, 0, p - x1), Math.max(y0 - q, 0, q - y1))));
+const FEET = Object.fromEntries(Object.entries(HOUSES).map(([key, { at, turn, floors }]) => { const a = -turn * Math.PI / 180, rects = floors[0].rooms.flatMap(r => r.rects); return [key, { at, cos: Math.cos(a), sin: Math.sin(a), rects, reach: Math.max(...rects.flat().map(Math.abs)) * 1.5 }]; }));
+/** How far outside the rooms of a house a point is, in the plan of the house, if it is within `far`; otherwise anything over it. */
+function beyond(house, x, y, far) {
+  const { at, cos, sin, rects, reach } = FEET[house], dx = x - at[0], dy = y - at[1]; if (Math.abs(dx) > reach + far || Math.abs(dy) > reach + far) return Infinity;
+  const p = dx * cos - dy * sin, q = dx * sin + dy * cos; let best = Infinity; for (const [x0, y0, x1, y1] of rects) best = Math.min(best, Math.hypot(Math.max(x0 - p, 0, p - x1), Math.max(y0 - q, 0, q - y1))); return best;
 }
 /** The lie of the land: flat in town, down to the river on the west and to the stream on the
  *  south, with the house of the Browns on its own rise. */
 export function ground(x, y) {
   const garden = 1 - soft(-9, -3, x); let z = -.012 * Math.max(0, -20 - x) - .9 * garden * soft(-44, -66, y) + KNOLL.h * (1 - soft(0, KNOLL.r, Math.hypot(x - KNOLL.at[0], y - KNOLL.at[1])));
-  for (const house in HOUSES) z = mix(HOUSES[house].z - .12, z, soft(house === 'brown' ? 1.5 : .8, house === 'brown' ? 15 : 5, beyond(house, [x, y])));
-  for (const s of flows) if ((!s.culvert || Math.abs(y - s.culvert[1]) > 1.2) && near(s, x, y)) z = mix(Math.min(z, WATER - .7), z, soft(s.w / 2 - .4, s.w / 2 + (s.river ? 5 : 1.7), distance([x, y], s.line)));
+  for (const house in HOUSES) { const far = house === 'brown' ? 15 : 5; z = mix(HOUSES[house].z - .12, z, soft(house === 'brown' ? 1.5 : .8, far, beyond(house, x, y, far))); }
+  for (const s of flows) if ((!s.culvert || Math.abs(y - s.culvert[1]) > 1.2) && near(s, x, y)) { const far = s.w / 2 + (s.river ? 5 : 1.7); z = mix(Math.min(z, WATER - .7), z, soft(s.w / 2 - .4, far, within([x, y], s.parts, far))); }
   const [a, b] = [(x - POOL.at[0]) / POOL.r[0], (y - POOL.at[1]) / POOL.r[1]]; return mix(Math.min(z, WATER - .7), z, soft(.9, 1.5, Math.hypot(a, b)));
 }
 /** Every place with a number: its house and floor, or its spot; its middle, in the big plan. */

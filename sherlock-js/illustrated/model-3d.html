@@ -63,9 +63,9 @@
   </div>
 </main>
 <script type="module">
-import { start } from './area/viewer.mjs';
+// The plans and the data of the game travel together.
 const wait = document.getElementById('wait');
-try { const data = await (await fetch('../data/game.json')).json(); await new Promise(done => setTimeout(done, 30)); window.model = await start(data); wait.hidden = true; } catch (error) { wait.textContent = `Impossibile mostrare il modellino: ${error.message}`; }
+try { const [{ start }, data] = await Promise.all([import('./area/viewer.mjs'), fetch('../data/game.json').then(r => r.json())]); window.model = await start(data); wait.hidden = true; } catch (error) { wait.textContent = `Impossibile mostrare il modellino: ${error.message}`; }
 </script>
 </body>
 </html>
