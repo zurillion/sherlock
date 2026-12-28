@@ -2,22 +2,32 @@
 // fades it in and dresses it with the things, doors and clocks of the moment.
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
 import { offNow, pointAt, thingsNow, waysNow } from './pointing.mjs';
+import { fileOf, pictureOf, WHOLE } from './hours.mjs';
 
-const HERE = import.meta.url;
+// All the files of images/ with the version of this module (tools/version-urls.mjs): the changes of an hour are told
+// from one morning only, and an older one from the memory of the browser would make nonsense.
+const { search: VERSION } = new URL(import.meta.url), urlOf = name => new URL(`./images/${name}${VERSION}`, import.meta.url);
+/** The places that are drawn, with their ways out, and the lights each one is drawn in. */
 export async function loadScenes() {
-  const list = async name => { const r = await fetch(new URL(`./images/${name}`, HERE)); if (!r.ok) throw Error(`${name}: ${r.status}`); return r.json(); };
+  const list = async name => { const r = await fetch(urlOf(name)); if (!r.ok) throw Error(`${name}: ${r.status}`); return r.json(); };
   // Without the outlines of the exits the game is whole all the same: one types.
-  const [{ scenes }, exits] = await Promise.all([list('scenes.json'), list('exits.json').catch(() => ({}))]); return scenes.map(s => ({ ...s, ways: exits[s.room] ?? [] }));
+  const [{ scenes, lights }, exits] = await Promise.all([list('scenes.json'), list('exits.json').catch(() => ({}))]); return { lights, scenes: scenes.map(s => ({ ...s, ways: exits[s.room] ?? [] })) };
 }
 
 const files = new Map();
-function picture(key, light) {
-  const name = `${key}-${light}`;
-  if (!files.has(name)) files.set(name, fetch(new URL(`./images/${name}.svg`, HERE)).then(r => { if (!r.ok) throw Error(r.status); return r.text(); })
-    // Two pictures share the page while one fades into the other: keep their gradients apart.
-    .then(svg => svg.replace(/\bid="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`))
-    .catch(error => { files.delete(name); throw error; }));
+/** A file of images/, asked for once. */
+function read(name, kind) {
+  if (!files.has(name)) files.set(name, fetch(urlOf(name)).then(r => { if (!r.ok) throw Error(r.status); return r[kind](); }).catch(error => { files.delete(name); throw error; }));
   return files.get(name);
+}
+/** The picture of a place at an hour, made from its files. */
+export const drawing = (key, light) => pictureOf(key, light, read);
+/** Asks for the files of a place where one may soon be. */
+const prepare = (key, light) => { for (const hour of new Set([WHOLE, light])) read(fileOf(key, hour), hour === WHOLE ? 'text' : 'json').catch(() => {}); };
+async function picture(key, light) {
+  const svg = await drawing(key, light), name = `${key}-${light}`;
+  // Two pictures share the page while one fades into the other: keep their gradients apart.
+  return svg.replace(/\bid="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`);
 }
 function plate({ name, light }, note) {
   const box = document.createElement('div'); box.className = `scene plate ${light}`;
@@ -63,15 +73,15 @@ export function showTrains(root, trains) {
 }
 
 /** `box` is an element of class "picture"; the result draws a state of the game in it.
- *  Its `night(true)` shows every place by night, whatever the clock says; the game does not know. Nor does it
+ *  Its `light('dawn')` shows every place in that light, whatever the clock says, until `light(null)`; the game does not know. Nor does it
  *  know of the canes: `chance` is drawn here, once for each person in each place we come to. Its `hear(text)`
  *  is for what the text tells and the state does not keep: that Daphne has broken down. With `point`, the ways
  *  out, the people and the things answer to the mouse (pointing.mjs says what it holds). */
 export function createPicture(box, scenes, { chance = Math.random, point = null } = {}) {
   const pointed = point && pointAt(box, point);
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, night = false, tears = null;
-  const stageNow = () => stageOf(now.state, now.entities, scenes, night ? 'night' : undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null;
+  const stageNow = () => stageOf(now.state, now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
   function dress() {
     const stage = stageNow(), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
@@ -103,9 +113,9 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     // The state may have moved on while the file was loading: dress it as it is now.
     const old = [...box.querySelectorAll('.scene')]; box.append(layer); held = {}; if (place !== now.state.room) { place = now.state.room; grips = {}; } dress(); setTimeout(() => old.forEach(o => o.remove()), 500);
     // What may come next: the places beyond the exits, and the inside of a cab or a train that waits.
-    for (const room of [...state.exits.map(e => e.target), ...new Set(stage.cabs.map(id => id === 109 ? 105 : 1)), ...(stage.trains.near ? [state.room >= 22 && ![26, 27, 30, 31].includes(state.room) ? 3 : 2] : [])]) { const next = scenes.find(s => s.room === room); if (next) picture(next.key, stage.light).catch(() => {}); }
+    for (const room of [...state.exits.map(e => e.target), ...new Set(stage.cabs.map(id => id === 109 ? 105 : 1)), ...(stage.trains.near ? [state.room >= 22 && ![26, 27, 30, 31].includes(state.room) ? 3 : 2] : [])]) { const next = scenes.find(s => s.room === room); if (next) prepare(next.key, stage.light); }
   }
   draw.hear = text => { if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
-  draw.night = on => { night = on; return now && draw(now.state, now.entities); };
+  draw.light = key => { light = key; return now && draw(now.state, now.entities); };
   return draw;
 }

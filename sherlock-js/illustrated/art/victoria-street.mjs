@@ -1,7 +1,8 @@
 // Buckingham Palace Road with the station of the District Railway and the Grosvenor Hotel, and the platforms
 // behind and below them, drawn from the plan of area/victoria.mjs: the sources are in ACCURATEZZA-STORICA.md.
 import * as plan from '../area/victoria.mjs';
-import { OUTSIDE, SUN } from './interior.mjs';
+import { OUTSIDE } from './interior.mjs';
+import { NOW, hue } from './light.mjs';
 import { frustum } from './masonry.mjs';
 import { barrow, bench, bookstall, clock, globe, hangingSign, machine, platformScene, shed } from './railway.mjs';
 import { stonework } from './stonework.mjs';
@@ -49,7 +50,7 @@ function canopy(T) {
   for (const y of posts) T.add([-d + .02, y - .16, -d + .34, y + .16], [PAVE, z - .06], s => s.turned([[.15, 0], [.15, .3], [.08, .4], [.06, 1.1], [.09, 1.16], [.055, 1.24], [.05, z - .8], [.14, z - .5], [.14, z - .3]], [-d + .18, y, PAVE], T.tint([-d, y, 1])(IRON), { shine: .4 }), 'column');
   T.add([-d - .12, a - .1, -.12, b + .1], [z - .06, z + 1.7], s => {
     const mid = [-d, 0, z], C = T.tint(mid), k = s.scale(mid), [ex, ey, ez] = s.camera.at, strip = i => { const [p, q] = [P(i), P(i + 1)], m = [-(q[1] - p[1]), q[0] - p[0]]; return { q: [[-d, ...p], [-d, ...q], [-.1, ...q], [-.1, ...p]], over: (ey - p[0]) * m[0] + (ez - p[1]) * m[1] > 0, far: Math.abs(ey - p[0]) }; }, all = Array.from({ length: n }, (_, i) => strip(i)).sort((p, q) => p.over - q.over || q.far - p.far);
-    for (const { q, over } of all) s.poly(q, { fill: T.night ? over ? '#6d7fb8' : '#c99a5c' : C(over ? '#c2d0c8' : '#a9b8ae'), stroke: C(IRON), sw: Math.max(1, k * .035) });
+    for (const { q, over } of all) s.poly(q, { fill: T.night && !over ? '#c99a5c' : NOW.key === 'night' ? '#6d7fb8' : C(over ? hue('#c2d0c8', '#6d7fb8') : '#a9b8ae'), stroke: C(IRON), sw: Math.max(1, k * .035) });
     // The arch in front, with a sun of glass in it, and the board below.
     const f = s.plane([-d - .02, 0, 0], [0, -1, 0]), arch = Array.from({ length: 29 }, (_, i) => { const t = i / 28; return [-(a + (b - a) * t), z + .3 + rise * 4 * t * (1 - t)]; }), top = z + .3 + rise; f.poly([[-a, z + .24], ...arch, [-b, z + .24]], { fill: T.night ? '#ffd890' : C('#d9e0cc'), stroke: C(IRON), sw: 1.2 }); f.lines([-2, -1.2, -.4, .4, 1.2, 2].map(u => [[u * .34, z + .3], [u * 1.25, z + .3 + rise * (1 - (u * 1.25 / 3) ** 2)]]), { stroke: C(IRON), sw: Math.max(1, k * .04) }); f.poly([...arch, ...[...arch].reverse().map(([x, h]) => [x * 1.02, h + .2])], { fill: C(IRON), stroke: INK, sw: .9 }); f.poly([[-.12, top + .16], [.12, top + .16], [.05, top + .6], [-.05, top + .6]], { fill: C(IRON), stroke: INK, sw: .7 });
     const g = f.shift(0, 0, .05); g.rect(-b - .06, z - .22, b - a + .12, .52, { fill: C('#1f2f4a'), stroke: INK, sw: 1.2 }).rect(-b, z - .17, b - a, .42, { stroke: C(STONE), sw: Math.max(.8, k * .02) }).text('BOOKING OFFICE', 0, z - .08, .32, { 'text-anchor': 'middle', 'font-weight': 700, 'letter-spacing': .03, fill: C(STONE) }); if (ey > b) { const e = s.plane([0, b + .04, 0], [-1, 0, 0]); e.rect(.1, z - .22, d, .5, { fill: C(IRON), stroke: INK, sw: 1 }); }
@@ -88,4 +89,4 @@ function all(T) {
   T.sky({ smoke: 1 }); const G = GROUNDS.filter(g => !g.rail), put = g => { if (g.kerbs) T.pavement(g.rect, { kerbs: g.kerbs, z: g.z, run: g.run }); else T.ground(g.kind, g.rect, { z: g.z, run: g.run, color: g.color }); }; G.filter(g => !g.z).forEach(put); T.gutter([STREET.kerb - .4, -92, STREET.kerb, 92], 'y').gutter([STREET.far, -92, STREET.far + .4, 92], 'y'); G.filter(g => g.z).forEach(put);
   station(T); canopy(T); hotel(T); for (const w of WALLS) T.wall(w.a, w.b, w.h, { z: PAVE, color: w.color }); for (const [i, b] of BLOCKS.entries()) terrace(T, { ...b, lit: b.side === 'E' ? 23 : 7, wood: WOODS[(i * 5) % 6], plain: b.body < 'c', head: b.body < 'c' ? 'segment' : 'flat', reach: { [b.side]: .5 } }); for (const p of LAMPS) T.lamp(p);
 }
-export const palaceRoad = townScene(28, 'Buckingham Palace Road', view(28), { sun: SUN, haze: 115 }, T => { all(T); T.cabs({ front: { at: [-9.1, -7], heading: 270 }, back: { at: [-9.1, -.4], heading: 270 } }); T.people(STAND[28], { z: PAVE }); }, { day: '#cbc5c0', warm: [600, 360], wet: 1 });
+export const palaceRoad = townScene(28, 'Buckingham Palace Road', view(28), { haze: 115 }, T => { all(T); T.cabs({ front: { at: [-9.1, -7], heading: 270 }, back: { at: [-9.1, -.4], heading: 270 } }); T.people(STAND[28], { z: PAVE }); }, { day: '#cbc5c0', warm: [600, 360], wet: 1 });

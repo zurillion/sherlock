@@ -1,7 +1,7 @@
 // The plan of kingscross.mjs made solid, for the model on the screen: the front of Lewis Cubitt's station
 // with its two lunettes and the clock tower, the hall behind it, the two platforms of the Metropolitan three
 // metres below the road and, beyond them, the great vault of the Great Northern.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './kingscross.mjs';
 import { BEYOND, CABS, EYES, FRONT, FURNITURE, GNR, HOUSES, IN, LANE, MET, PANCRAS, RANGE, eye, places } from './kingscross.mjs';
 import { solids as railway } from './railway.mjs';

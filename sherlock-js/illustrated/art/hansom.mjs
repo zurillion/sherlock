@@ -2,6 +2,7 @@
 // built in metres on the axis of the carriage: `at(u, v, z)` is u to its right,
 // v forwards from the axle, z up from the road.
 import { INK, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, hue } from './light.mjs';
 import { Figure } from './figure.mjs';
 import { DRIVER } from './bodies.mjs';
 
@@ -85,7 +86,7 @@ function body(s, at, w, panel, night) {
   // Near side: one curved panel, with its window.
   const wall = trace(`M.82 .52 L.46 ${rail} L.5 ${ROOF - .04} L-.62 ${ROOF - .04} C-.66 1.7 -.66 1.3 -.56 1.02 C-.5 .8 -.3 .62 0 .56 Z`, 8); s.poly(wall.map(side(HALF)), { fill: shiny, stroke: INK, sw: 1.3 });
   const low = trace('M.72 .6 L.42 1.16 L-.56 1.16 C-.5 .86 -.3 .68 0 .62 Z', 8); s.poly(low.map(side(HALF + .004)), { fill: panel, stroke: INK, sw: .9 }); s.line([[.44, 1.22], [-.6, 1.22]].map(side(HALF + .006)), { stroke: BRASS, sw: Math.max(.8, w(.014)) });
-  const glass = trace('M.34 1.36 L.36 2.06 C.36 2.12 .32 2.14 .26 2.14 L-.32 2.14 C-.38 2.14 -.4 2.1 -.4 2.04 L-.4 1.36 Z', 5); s.poly(glass.map(side(HALF + .006)), { fill: night ? '#1a2450' : '#6d7a80', stroke: '#6b4a34', sw: Math.max(1.4, w(.04)) }); s.poly([[.1, 1.38], [.3, 1.38], [-.02, 2.12], [-.2, 2.12]].map(side(HALF + .008)), { fill: '#e9e2c8', op: night ? .1 : .35 });
+  const glass = trace('M.34 1.36 L.36 2.06 C.36 2.12 .32 2.14 .26 2.14 L-.32 2.14 C-.38 2.14 -.4 2.1 -.4 2.04 L-.4 1.36 Z', 5); s.poly(glass.map(side(HALF + .006)), { fill: hue('#6d7a80', '#1a2450'), stroke: '#6b4a34', sw: Math.max(1.4, w(.04)) }); s.poly([[.1, 1.38], [.3, 1.38], [-.02, 2.12], [-.2, 2.12]].map(side(HALF + .008)), { fill: '#e9e2c8', op: NOW.key === 'night' ? .1 : .35 });
   // Roof, its front edge and the guide the reins run through.
   s.poly([at(-HALF - .05, .6, ROOF), at(HALF + .05, .6, ROOF), at(HALF + .05, -.66, ROOF), at(-HALF - .05, -.66, ROOF)], { fill: '#3b3840', stroke: INK });
   s.poly([at(HALF + .05, .6, ROOF), at(HALF + .05, -.66, ROOF), at(HALF + .05, -.66, ROOF - .07), at(HALF + .05, .6, ROOF - .07)], { fill: BLACK, stroke: INK }); s.poly([at(-HALF - .05, .6, ROOF), at(HALF + .05, .6, ROOF), at(HALF + .05, .6, ROOF - .1), at(-HALF - .05, .6, ROOF - .1)], { fill: '#2f2c34', stroke: INK });

@@ -5,6 +5,7 @@ import { elevenDriving } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { HORSE, horse, lamp } from './hansom.mjs';
 import { INK, arc, box2, dark, pale, ring, trace } from './kit.mjs';
+import { NOW } from './light.mjs';
 
 const BRASS = '#c79a3f', BLACK = '#201d24', IRON = '#2a272c', LEATHER = '#3a2320', GLASS = '#6d7a80';
 /** The frame of a carriage: where its axes are, how large it looks, and its ways to draw. */
@@ -39,7 +40,7 @@ export function growler(s, place, heading, night) {
   // The closed body: the front, the side with its curved floor, the roof.
   const wall = trace(`M1.36 .78 L1.36 ${ROOF - .06} L-.46 ${ROOF - .06} C-.5 1.7 -.48 1.4 -.42 1.12 C-.36 .82 -.14 .6 .2 .54 L.28 .44 L.9 .44 L.98 .54 C1.14 .58 1.26 .66 1.36 .78 Z`, 6);
   poly([[-HALF, 1.36, .78], [HALF, 1.36, .78], [HALF, 1.36, ROOF - .06], [-HALF, 1.36, ROOF - .06]], { fill: shiny, sw: 1.1 }); for (const [a, b] of [[-HALF + .08, -.05], [.05, HALF - .08]]) poly([[a, 1.365, 1.3], [b, 1.365, 1.3], [b, 1.365, 1.84], [a, 1.365, 1.84]], { fill: glass, stroke: '#4a2b22', sw: Math.max(1.2, w(.03)) });
-  side(HALF, wall, { fill: shiny, sw: 1.3 }); const e = HALF + .004, pane = (v0, v1) => { side(e, box2(v0, 1.27, v1 - v0, .57), { fill: glass, stroke: '#4a2b22', sw: Math.max(1.2, w(.03)) }); side(e + .002, [[v0 + (v1 - v0) * .15, 1.27], [v0 + (v1 - v0) * .45, 1.27], [v0 + (v1 - v0) * .8, 1.84], [v0 + (v1 - v0) * .5, 1.84]], { fill: '#f0ead4', stroke: undefined, sw: undefined, op: night ? .12 : .32 }); };
+  side(HALF, wall, { fill: shiny, sw: 1.3 }); const e = HALF + .004, pane = (v0, v1) => { side(e, box2(v0, 1.27, v1 - v0, .57), { fill: glass, stroke: '#4a2b22', sw: Math.max(1.2, w(.03)) }); side(e + .002, [[v0 + (v1 - v0) * .15, 1.27], [v0 + (v1 - v0) * .45, 1.27], [v0 + (v1 - v0) * .8, 1.84], [v0 + (v1 - v0) * .5, 1.84]], { fill: '#f0ead4', stroke: undefined, sw: undefined, op: NOW.key === 'night' ? .12 : .32 }); };
   side(e, box2(.3, .47, .58, 1.42), { sw: 1.1 }); pane(.37, .81); pane(.97, 1.28); side(e, box2(-.38, 1.27, .56, .57), { fill: dark(BLACK, .25), stroke: '#3a3540', sw: .8 }); line([[e, -.42, 1.18], [e, 1.36, 1.18]], { stroke: BRASS, sw: Math.max(.8, w(.014)) }); poly([[e, .84, 1.06], [e, .76, 1.06], [e, .76, 1.09], [e, .84, 1.09]], { fill: BRASS, sw: .6 }); if (k > 24) royal(T, e + .004, .59, .8, .17);
   poly([[HALF - .02, .32, .3], [HALF + .16, .32, .3], [HALF + .16, .84, .3], [HALF - .02, .84, .3]], { fill: IRON }); line([[HALF, .4, .46], [HALF + .1, .4, .3]], { sw: w(.025), stroke: IRON }); line([[HALF, .78, .46], [HALF + .1, .78, .3]], { sw: w(.025), stroke: IRON });
   poly([[-HALF - .05, 1.44, ROOF], [HALF + .05, 1.44, ROOF], [HALF + .05, -.54, ROOF], [-HALF - .05, -.54, ROOF]], { fill: '#3b3840' }); poly([[HALF + .05, 1.44, ROOF], [HALF + .05, -.54, ROOF], [HALF + .05, -.54, ROOF - .08], [HALF + .05, 1.44, ROOF - .08]], { fill: BLACK }); poly([[-HALF - .05, 1.44, ROOF], [HALF + .05, 1.44, ROOF], [HALF + .05, 1.44, ROOF - .08], [-HALF - .05, 1.44, ROOF - .08]], { fill: '#2f2c34' });

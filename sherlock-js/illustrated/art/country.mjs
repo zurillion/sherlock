@@ -11,6 +11,7 @@ import { MAKE } from './garden-things.mjs';
 import { SUN, land, lightInSky, onPath, veilOf } from './ground.mjs';
 import { OUTSIDE } from './interior.mjs';
 import { INK, Scene, box2, dark, dice, pale, ring, trace } from './kit.mjs';
+import { NOW, at as hours } from './light.mjs';
 import { Masonry } from './masonry.mjs';
 import { Pile, build, rests } from './pile.mjs';
 import { flower, foliage, plant } from './plants.mjs';
@@ -141,9 +142,16 @@ class Country {
 
   all() { return this.houses().walls().hedge().bridge().footbridge().green().things(); }
   paint() { this.pile.paint(); return this; }
-  /** Morning: warm where the sun is. Night: the moon, and the few windows with a lamp behind the curtains. */
+  /** By day: warm where the sun is. In the evening also the few windows with a lamp behind the curtains; by night those, and the moon. */
   light() {
-    const { s, night } = this, sun = lightInSky(s), { hy } = s.camera; if (!night) { s.light('#d9d2ca', () => { s.pool([sun ? sun[0] : 800, hy - 60], 1250, 560, '#fff3d0', 1); s.pool([800, 660], 1150, 260, '#f7e9c2', .85); }); return this; }
+    const { s, night } = this, sun = lightInSky(s), { hy } = s.camera;
+    if (NOW.key !== 'night') {
+      const { all, sky, grass, low, band } = hours({ dawn: { all: '#b4b8cc', sky: '#ffe6d6', grass: '#d8d0d6', low: .99, band: ['#ffd6c6', .4] }, morning: { all: '#d9d2ca', sky: '#fff3d0', grass: '#f7e9c2', low: 1 }, afternoon: { all: '#d8c9b8', sky: '#fff0c4', grass: '#f7e2ae', low: 1 }, evening: { all: '#a48ea2', sky: '#ffd0a0', grass: '#cfa596', low: 1, band: ['#ffc48c', .5] } });
+      // Low in the sky, the sun out of the picture lights it from its own side.
+      const from = sun ? sun[0] : low === 1 ? 800 : SUN[0] * s.cos - SUN[1] * s.sin > 0 ? 1500 : 100, lamps = night ? (uncovered(s, s.glows), s.glows.filter(g => g.seen)) : [], halo = (k, c, d, t) => { for (const g of lamps) { const q = g.k * Math.max(g.w, g.h); s.pool(g.at, q * k, q * k * 1.1, g.dim ? d : c, +(t * g.seen).toFixed(2)); } };
+      s.light(all, () => { s.pool([from, hy - 60], 1250, 560, sky, low); s.pool([800, 660], 1150, 260, grass, .85); if (band) s.pool([800, hy - 10], 1500, 150, ...band); halo(1.4, '#ffd890', '#ffb765', .9); }); halo(1.1, '#ffcf80', '#ffcf80', .4);
+      return this;
+    }
     const moon = sun && { at: sun, from: this.first, points: [sun, ...ring(...sun, 22, 22, 6)] }; uncovered(s, moon ? [moon, ...s.glows] : s.glows); const glows = s.glows.filter(g => g.seen), M = moon?.seen ?? 0;
     s.light('#3c4b94', () => { s.pool([sun ? sun[0] : 800, sun ? Math.max(sun[1], 60) : 40], 1100, 620, '#8295d8', +(.55 + .25 * M).toFixed(2)); s.pool([800, hy + 90], 1200, 190, '#5b6cb4', .55); for (const g of glows) { const q = g.k * Math.max(g.w, g.h); s.pool(g.at, q * 1.5, q * 1.7, g.dim ? '#ffb765' : '#ffd890', g.seen); } });
     for (const g of glows) { const q = g.k * Math.max(g.w, g.h); s.pool(g.at, q * 1.1, q * 1.2, '#ffcf80', +((g.dim ? .3 : .45) * g.seen).toFixed(2)); } if (M) s.pool(sun, 130, 120, '#dfe6ff', +(.5 * M).toFixed(2)); return this;

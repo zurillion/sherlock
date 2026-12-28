@@ -3,6 +3,7 @@
 // booking hall lies on y = 0; x runs from the stationmaster's house to the right.
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, SUN, at as hours, heavens, hue, skyGlass } from './light.mjs';
 import { trunk } from './platforms.mjs';
 import { lamp } from './street.mjs';
 
@@ -25,8 +26,8 @@ export function voussoirs(p, c, w, h, t = .34, { n = 13, key = true, line = .7 }
 }
 /** A sash in a round arch. */
 export function sash(p, c, w, b, h, night, { lit = true, bars = 1, frame = .09 } = {}) {
-  p.poly(arched(c, w, b, h), { fill: STONE, stroke: INK, sw: .9 }).poly(arched(c, w - frame, b + frame, h), { fill: night ? lit ? LIT : '#2b3768' : GLASS, stroke: INK, sw: .7 }); const top = h + w - frame;
-  if (!night) p.poly([[c - w + frame, b + (h - b) * .4], [c + w - frame, b + (h - b) * .75], [c + w - frame, h], [c - w + frame, h - .1]], { fill: '#d9dcc4', op: .5 });
+  p.poly(arched(c, w, b, h), { fill: STONE, stroke: INK, sw: .9 }).poly(arched(c, w - frame, b + frame, h), { fill: night && lit ? LIT : hue(GLASS, '#2b3768'), stroke: INK, sw: .7 }); const top = h + w - frame;
+  if (NOW.key !== 'night' && !(night && lit)) p.poly([[c - w + frame, b + (h - b) * .4], [c + w - frame, b + (h - b) * .75], [c + w - frame, h], [c - w + frame, h - .1]], { fill: skyGlass('#d9dcc4'), op: .5 });
   const l = [[[c - w + frame, (b + h) / 2 + .1], [c + w - frame, (b + h) / 2 + .1]]]; for (let i = 1; i <= bars; i++) { const x = c - w + 2 * w * i / (bars + 1); l.push([[x, b + frame], [x, h + Math.sqrt(Math.max(0, (w - frame) ** 2 - (x - c) ** 2))]]); } p.lines(l, { stroke: STONE, sw: 3 }).lines(l, { sw: .5, op: .4 }); return top;
 }
 /** Bricks of two colours laid in zigzags. */
@@ -34,7 +35,7 @@ export function zigzag(p, a, b, w, h, step = .42) { p.rect(a, b, w, h, { fill: B
 
 /** The little tower: shaft, zigzag band, white frieze on brackets, pyramid of tiles. `k`: near enough for its bricks. */
 export function tower(s, [x, y], r, night, { size = 3.2, H = 7.7, k = true, lit = true } = {}) {
-  const w = size, tile = night ? mix(TILE, NIGHT, .15) : TILE;
+  const w = size, tile = NOW.key === 'night' ? mix(TILE, NIGHT, .15) : TILE;
   const face = window => (f, a, h) => { if (k) courses(f, box2(0, 0, a, h), r, { gap: .2, tints: 40 }); f.rect(0, 3.57, a, .2, { fill: STONE, stroke: INK, sw: .8 }); zigzag(f, 0, h - 1, a, .8); if (window) { voussoirs(f, a / 2, .42, 5.6, .24, { n: 9, line: .6 }); sash(f, a / 2, .42, 4.4, 5.6, night, { lit, bars: 0 }); } };
   // The eye is below: point, tiles, eaves, frieze, and last the shaft.
   const o = .3, z = H + .65, q = [[x - o, y - o], [x + w + o, y - o], [x + w + o, y + w + o], [x - o, y + w + o]], c = [x + w / 2, y + w / 2], top = H + 4, eye = s.camera.at, tip = p => [c[0] + (p[0] - c[0]) * .02, c[1] + (p[1] - c[1]) * .02, top];
@@ -109,9 +110,9 @@ export function gabled(s, { at: [x, y], u, n, w, depth, eaves, top, base = 0, ov
 }
 
 /** A tree in leaf: three masses, each darker below, on a trunk. */
-export function tree(s, [x, y], h, night, r, { color = '#7f8a52', wide = .34, fog = 0, veil = '#e9dfb8' } = {}) {
+export function tree(s, [x, y], h, night, r, { color = '#7f8a52', wide = .34, fog = 0, veil = hue('#e9dfb8', '#5468a8') } = {}) {
   s.stand([x, y, 0], () => {
-  const k = s.scale([x, y, 0]), [px, py] = s.project([x, y, 0]), H = h * k, c = q => mix(night ? mix(q, '#33457f', .45) : q, night ? '#5468a8' : veil, fog); s.poly2([[px - H * .03, py], [px + H * .03, py], [px + H * .016, py - H * .55], [px - H * .016, py - H * .55]], { fill: c('#5b4634'), stroke: c(INK), sw: .8 });
+  const k = s.scale([x, y, 0]), [px, py] = s.project([x, y, 0]), H = h * k, c = q => NOW.key === 'night' ? mix(mix(q, '#33457f', .45), '#5468a8', fog) : mix(q, veil, fog); s.poly2([[px - H * .03, py], [px + H * .03, py], [px + H * .016, py - H * .55], [px - H * .016, py - H * .55]], { fill: c('#5b4634'), stroke: c(INK), sw: .8 });
   const mass = (cx, cy, rx, ry, tone) => { const n = 22, pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, q = i % 2 ? 1.05 + r() * .07 : .9 + r() * .06; pts.push([cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q]); } const f = pts.flatMap((p, i) => { const b = pts[(i + 1) % n], m = [(p[0] + b[0]) / 2 + (p[0] - cx) * .06, (p[1] + b[1]) / 2 + (p[1] - cy) * .06]; return [p, m]; }); s.poly2(f, { fill: c(tone), stroke: c('#2c2a18'), sw: Math.min(1.1, .5 + H / 500), join: 'round' }); if (H > 60) { let d = ''; for (let i = 0; i < H / 7; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * .85, X = cx + Math.cos(a) * rx * q, Y = cy + Math.sin(a) * ry * q, t = 2 + H * .012; d += `M${X.toFixed(1)} ${Y.toFixed(1)}q${(t / 2).toFixed(1)} ${(-t * .7).toFixed(1)} ${t.toFixed(1)} 0`; } s.path(d, { stroke: c('#2c2a18'), sw: .8, op: .55, cap: 'round' }); } };
   mass(px - H * wide * .5, py - H * .5, H * wide * .72, H * .2, dark(color, .28)); mass(px + H * wide * .5, py - H * .54, H * wide * .7, H * .21, dark(color, .18)); mass(px, py - H * .74, H * wide * .8, H * .25, color);
   });
@@ -120,8 +121,8 @@ export function tree(s, [x, y], h, night, r, { color = '#7f8a52', wide = .34, fo
 export const grove = (s, list, night, r, look = () => ({})) => { for (const [x, y, h] of [...list].sort((a, b) => s.view([b[0], b[1], 0])[1] - s.view([a[0], a[1], 0])[1])) tree(s, [x, y], h, night, r, look(x, y)); };
 /** The air of the country: clearer than in London, with a few clouds; stars at night. */
 export function sky(s, night, r, horizon) {
-  s.raw(`<rect width="1600" height="720" fill="${night ? s.down([0, '#0e1a52'], [horizon * .6, '#2a4196'], [horizon, '#7f92cf']) : s.down([0, '#8fb0c0'], [horizon * .6, '#dcdcc6'], [horizon, '#f8ebc6'])}"/>`); if (night) { for (let i = 0; i < 110; i++) s.path(`M${Math.round(r.range(0, 1600))} ${Math.round(r.range(0, horizon * 560))}h.01`, { stroke: '#e6ecff', sw: r.range(1, 2.5).toFixed(1), cap: 'round', op: r.range(.3, .9).toFixed(2) }); return; }
-  for (let i = 0; i < 7; i++) { const x = r.range(-60, 1500), y = r.range(30, horizon * 480), w = r.range(130, 320); let d = `M${x.toFixed(0)} ${y.toFixed(0)}`; const n = 5; for (let j = 0; j < n; j++) d += `q${(w / n / 2).toFixed(0)} ${(-r.range(10, 30)).toFixed(0)} ${(w / n).toFixed(0)} ${r.range(-3, 3).toFixed(0)}`; s.path(d + `q-${(w / 2).toFixed(0)} 14 -${w.toFixed(0)} 0Z`, { fill: '#fbf2d8', op: .75 }); s.path(`M${(x + w * .1).toFixed(0)} ${(y + 6).toFixed(0)}h${(w * .6).toFixed(0)}M${(x + w * .3).toFixed(0)} ${(y + 11).toFixed(0)}h${(w * .5).toFixed(0)}`, { stroke: '#7d8d88', sw: 1, op: .5 }); }
+  s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, horizon * .6, horizon], ['#8fb0c0', '#dcdcc6', '#f8ebc6'], ['#0e1a52', '#2a4196', '#7f92cf']))}"/>`); if (night && !NOW.clouds) { for (let i = 0; i < 110; i++) s.path(`M${Math.round(r.range(0, 1600))} ${Math.round(r.range(0, horizon * 560))}h.01`, { stroke: '#e6ecff', sw: r.range(1, 2.5).toFixed(1), cap: 'round', op: r.range(.3, .9).toFixed(2) }); return; }
+  for (let i = 0; i < 7; i++) { const x = r.range(-60, 1500), y = r.range(30, horizon * 480), w = r.range(130, 320); let d = `M${x.toFixed(0)} ${y.toFixed(0)}`; const n = 5; for (let j = 0; j < n; j++) d += `q${(w / n / 2).toFixed(0)} ${(-r.range(10, 30)).toFixed(0)} ${(w / n).toFixed(0)} ${r.range(-3, 3).toFixed(0)}`; s.path(d + `q-${(w / 2).toFixed(0)} 14 -${w.toFixed(0)} 0Z`, { fill: NOW.clouds?.[0] ?? '#fbf2d8', op: .75 }); s.path(`M${(x + w * .1).toFixed(0)} ${(y + 6).toFixed(0)}h${(w * .6).toFixed(0)}M${(x + w * .3).toFixed(0)} ${(y + 11).toFixed(0)}h${(w * .5).toFixed(0)}`, { stroke: NOW.clouds?.[1] ?? '#7d8d88', sw: 1, op: .5 }); }
 }
 export const halo = (s, { at, k }) => { s.pool(at, k * 1.3, k * 1.3, '#ffdf9a', .6); s.pool(at, k * .34, k * .34, '#fffbe2', .95); };
 /** A gas globe that hangs from a roof by a rod. */
@@ -141,14 +142,17 @@ export function station(light) {
   bench(s, -5.9); roof(s, night, lamps); wing(s, night, r); s.box([X1, -4.9, 0], [7, 3.4, .14], '#b9a06c', { hatch: false }); lamp(s, [-9.1, -7.5], night, 0, '#e9dfb8', lamps);
   churn(s, [1.7, -4.8 - .7, 0]); churn(s, [2.15, -5.3 - .6, 0]); churn(s, [2.5, -5.5 + .1, 0]); trunk(s, [-6.9, -6.3, 0], [1.15, .65, .5], '#6a3f28'); trunk(s, [-6.75, -6.25, .5], [.75, .5, .32], '#4c5a48');
   standing(s, 'street', { holmes: [-1.1, -7.6], watson: [-2.75, -7.15], lestrade: [1.05, -7.05], straker: [2.05, -7.75, true], basil: [3.25, -7.2, true], tricia: [-3.9, -7.6], german: [.05, -6.6] });
-  if (night) {
-    s.light('#4d5fa8', () => { for (const l of lamps) { s.pool(l.at, l.k * 4.6, l.k * 4, '#ffd28a', Math.min(1, .6 + l.k / 160)); s.pool(l.foot, l.k * 3.4, l.k * 1, '#ffcf8a', .75); } s.pool([700, 560], 620, 170, '#ffcf80', .75); s.pool([1330, 380], 230, 200, '#ffcf80', .8); s.pool([190, 330], 130, 110, '#ffcf80', .6); }); for (const l of lamps) halo(s, l);
+  // The sun of the evening goes down behind the trees on the left; the one of the dawn is behind us, on the right.
+  if (NOW.key === 'dawn') s.light('#adb1c8', () => { s.pool([1500, 260], 1100, 560, '#ffdccb', 1); s.pool([200, 440], 900, 240, '#ffd6c6', .7); s.pool([900, 660], 1100, 240, '#dccdd0', .8); });
+  else if (NOW.key === 'afternoon') s.light('#bfaea6', () => { s.pool([420, 260], 1100, 500, '#ffeab8', 1); s.pool([900, 640], 1000, 240, '#f0d49e', .85); s.pool([1340, 260], 360, 340, '#ffe2a8', .7); });
+  else if (night) {
+    const dusk = NOW.key === 'evening'; s.light(dusk ? '#93819b' : '#4d5fa8', () => { if (dusk) { s.pool([-40, 440], 1150, 560, '#ffc890', 1); s.pool([800, 440], 1300, 180, '#ffc890', .4); s.pool([800, 680], 1100, 220, '#c79a92', .7); } for (const l of lamps) { s.pool(l.at, l.k * 4.6, l.k * 4, '#ffd28a', Math.min(1, .6 + l.k / 160)); s.pool(l.foot, l.k * 3.4, l.k * 1, '#ffcf8a', .75); } s.pool([700, 560], 620, 170, '#ffcf80', .75); s.pool([1330, 380], 230, 200, '#ffcf80', .8); s.pool([190, 330], 130, 110, '#ffcf80', .6); }); for (const l of lamps) halo(s, l);
   } else s.light('#b9b0b2', () => { s.pool([640, 240], 1000, 460, '#fff2cc', 1); s.pool([900, 640], 1000, 240, '#f4e0b0', .85); s.pool([1340, 260], 360, 340, '#ffedc0', .7); });
   return s.svg('Leatherhead station, from the forecourt');
 }
 
 function country(s, night, r) {
-  const c = night ? '#4a5fae' : '#a9b592', f = [[0, 452], [120, 440], [260, 452], [420, 446], [600, 470], [600, 520], [0, 520]]; s.poly2(f, { fill: c, stroke: dark(c, .2), sw: .8 });
+  const c = hue('#a9b592', '#4a5fae'), f = [[0, 452], [120, 440], [260, 452], [420, 446], [600, 470], [600, 520], [0, 520]]; s.poly2(f, { fill: c, stroke: dark(c, .2), sw: .8 });
   grove(s, [[-66, 9, 11], [-58, 5, 9], [-52, 2.6, 9.5], [-47, 0, 8], [-41, -1, 7], [-45, 12, 9]], night, r, x => ({ fog: Math.min(.6, -x / 95) }));
 }
 function forecourt(s, night, r) {

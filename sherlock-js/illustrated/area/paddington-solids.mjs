@@ -1,6 +1,6 @@
 // The plan of paddington.mjs made solid, for the model on the screen: the street with its low station of
 // stone, and behind it, five metres below, the two platforms under their bow girders.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './paddington.mjs';
 import { BACKS, EYES, HOUSES, IN, RAILWAY, eye, places } from './paddington.mjs';
 import { solids as railway } from './railway.mjs';

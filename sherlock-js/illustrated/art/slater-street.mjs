@@ -6,10 +6,11 @@
 import { ARCADE, BIRDS, BLOCKS, CORNER, COURT, GROUNDS, HOUSES, LAMPS, SIGN, STREET, TURN, view } from '../area/slater.mjs';
 import { gateway } from './facades.mjs';
 import { OUTSIDE } from './interior.mjs';
-import { INK, PAVE, WOODS, arc, box2, bricks, dark, dice, lantern, pane, ring, slates, sunIn, terrace, tiers, Town, townScene } from './town.mjs';
+import { NOW, hue } from './light.mjs';
+import { INK, PAVE, WOODS, arc, box2, bricks, dark, dice, lantern, pane, ring, slates, terrace, tiers, Town, townScene } from './town.mjs';
 import { brush } from './writing.mjs';
 
-const SUN = sunIn(TURN), H = HOUSES.den, OCHRE = '#bf9a4c', BLUE = '#3a6284', BLACK = '#34333b', WOOD = '#8a6238', D = COURT.deep;
+const H = HOUSES.den, OCHRE = '#bf9a4c', BLUE = '#3a6284', BLACK = '#34333b', WOOD = '#8a6238', D = COURT.deep;
 
 // ------------------------------------------------------------------ birds
 /** The front of a cage: a wooden box with wires, a perch, and who is in it. */
@@ -38,7 +39,7 @@ function corner(T) {
 function birds(T) {
   const { rect: [x0, , x1] } = BIRDS; terrace(T, { ...BIRDS, parapet: .7, trim: BLACK, wood: WOODS[2], reach: { S: .16 }, stacks: [[6.8, 1.8, .7, 1.8, 11]], front: (p, v) => {
     // Shelves of cages behind the glass.
-    const C = q => v.c(q), a = x0 + 1.42, b = x1 - .36, r = dice(9); for (const [j, z] of [.76, 1.42, 2.08].entries()) for (let x = a, i = j; x < b - .4; i++) { const w = .42 + r() * .16; if (x + w > b) break; wires(p, x, z, w, .56, q => C(dark(q, .1)), v.ink, v.k, TONES[(i * 2 + j) % 6]); x += w + .05; } if (!v.night) p.poly([[a, 1.3], [a + 2, 2.7], [a + 2.7, 2.7], [a, .8]], { fill: '#f6f3e2', op: .13 });
+    const C = q => v.c(q), a = x0 + 1.42, b = x1 - .36, r = dice(9); for (const [j, z] of [.76, 1.42, 2.08].entries()) for (let x = a, i = j; x < b - .4; i++) { const w = .42 + r() * .16; if (x + w > b) break; wires(p, x, z, w, .56, q => C(dark(q, .1)), v.ink, v.k, TONES[(i * 2 + j) % 6]); x += w + .05; } if (NOW.key !== 'night') p.poly([[a, 1.3], [a + 2, 2.7], [a + 2.7, 2.7], [a, .8]], { fill: '#f6f3e2', op: .13 });
   } });
   for (const [i, x] of [4.85, 5.45, 6.1, 6.8].entries()) cage(T, [x, -.36, 2.86 - (i % 2) * .08], i, { w: i === 2 ? .46 : .36, h: i === 2 ? .5 : .4 }); hutch(T, [5.9, -.5], 2); hutch(T, [6.95, -.5], 3);
 }
@@ -77,12 +78,12 @@ function arcade(T) {
 function all(T, { bare = false, id } = {}) {
   T.sky({ smoke: 1.3 }); const put = g => { if (g.kerbs) T.pavement(g.rect, { kerbs: g.kerbs, z: g.z }); else T.ground(g.kind, g.rect, { z: g.z, run: g.run, color: g.color }); }; GROUNDS.filter(g => !g.z).forEach(put); T.gutter([-56, STREET.kerb - .4, 38, STREET.kerb]).gutter([-56, STREET.far, 38, STREET.far + .4]); GROUNDS.filter(g => g.z).forEach(put);
   // The gutter down the middle of the court, and the damp round it.
-  { const f = T.s.floor(PAVE + .002), m = COURT.wide / 2; f.rect(m - .16, -.4, .32, D + .3, { fill: T.veil('#7a7060', 9), stroke: INK, sw: .8 }).rect(m - .07, -.4, .14, D + .3, { fill: T.veil(T.night ? '#6a86c8' : '#8a968e', 9) }); } T.shade([[0, 0], [COURT.wide, 0], [COURT.wide, D], [0, D]], .24, PAVE + .003);
+  { const f = T.s.floor(PAVE + .002), m = COURT.wide / 2; f.rect(m - .16, -.4, .32, D + .3, { fill: T.veil('#7a7060', 9), stroke: INK, sw: .8 }).rect(m - .07, -.4, .14, D + .3, { fill: T.veil(hue('#8a968e', '#6a86c8'), 9) }); } T.shade([[0, 0], [COURT.wide, 0], [COURT.wide, D], [0, D]], .24, PAVE + .003);
   for (const [i, b] of BLOCKS.entries()) if (b.side !== 'E' || !bare) terrace(T, { ...b, parapet: .8, plain: true, trim: '#cbbf9f', wood: WOODS[(i * 5) % 6], step: .3, reach: { [b.side]: b.shop ? .6 : .5 }, front: b.long ? (p, v, m, q) => loom(p, v, q, i) : undefined });
   corner(T); birds(T); if (bare) arcade(T); else { den(T, { gates: id === 12 ? [29] : [] }); board(T); } lantern(T, [.72, D - .34, 2.3], .13, .36, [.72, D]); clutter(T); for (const [x, y] of LAMPS) T.lamp([x, y]); cage(T, [-3.6, -.3, 5.35], 4); cage(T, [-13.2, -.3, 5.3], 0);
 }
-OUTSIDE.of.den = (s, { night }) => { const keep = s.glows; const T = new Town(s, { night, sun: SUN, seed: 6 }); all(T, { bare: true }); T.paint(); s.glows = keep; };
+OUTSIDE.of.den = (s, { night }) => { const keep = s.glows; const T = new Town(s, { night, turn: TURN, seed: 6 }); all(T, { bare: true }); T.paint(); s.glows = keep; };
 
 /** Before the mouth of the court, and along the shop. */
 export const STAND = { 12: { holmes: [1.75, -1.2], watson: [.85, -1.35, false], lestrade: [3.95, -.95, true], tricia: [-.4, -1], major: [4.85, -1.15, true] } };
-export const slaterStreet = townScene(12, 'Slater Street', view(12), { sun: SUN, gates: [29], haze: 95 }, T => { all(T, { id: 12 }); T.cabs({ front: { at: [-8.2, -3.2], heading: 0 }, back: { at: [-14.8, -3.2], heading: 0 } }); T.people(STAND[12], { z: PAVE }); }, { warm: [420, 360], wet: 1, mist: [[980, 470, 120, 40, .4], [300, 470, 420, 26, .5]] });
+export const slaterStreet = townScene(12, 'Slater Street', view(12), { turn: TURN, gates: [29], haze: 95 }, T => { all(T, { id: 12 }); T.cabs({ front: { at: [-8.2, -3.2], heading: 0 }, back: { at: [-14.8, -3.2], heading: 0 } }); T.people(STAND[12], { z: PAVE }); }, { warm: [420, 360], wet: 1, mist: [[980, 470, 120, 40, .4], [300, 470, 420, 26, .5]] });

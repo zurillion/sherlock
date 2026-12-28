@@ -1,6 +1,7 @@
 // Trees, bushes and flowers, flat to the eye like the wings of a stage, each on its own spot. All
 // of them are made of leafy lumps: the shade below, the colour, and the side where the light is.
 import { INK, box2, dark, mix, pale, ring } from './kit.mjs';
+import { SUN } from './light.mjs';
 
 const BARK = '#5f4a36', LEAF = '#3a3f1e';
 /** An outline of small round lobes. */
@@ -10,7 +11,7 @@ function lobes(cx, cy, rx, ry, r, n = 11, deep = .13, steps = 3) {
 }
 /** What every plant draws with: `u` across and `v` up, in metres from its foot. */
 class Growth {
-  constructor(s, at, { veil = c => c, night = false, sun = [.676, -.568, .469], r }) {
+  constructor(s, at, { veil = c => c, night = false, sun = SUN, r }) {
     this.s = s; this.k = s.scale(at); [this.x, this.y] = s.project(at); const d = s.view(at)[1]; this.c = q => veil(q, d); this.r = r; this.night = night; this.side = Math.max(-1, Math.min(1, (sun[0] * s.cos - sun[1] * s.sin) * 1.25)); this.sw = +Math.max(.45, Math.min(1.2, this.k / 40)).toFixed(2);
   }
   p([u, v]) { return [this.x + u * this.k, this.y - v * this.k]; }

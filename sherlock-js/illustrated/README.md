@@ -7,7 +7,7 @@ gioco sono quelle di `src/`; qui ci sono le immagini e la pagina che le mostra.
   illustrato** nel menu Motore della pagina generale (`/?engine=illustrated`).
 - **Giocare a schermo intero**: `/illustrated/`.
 - **Guardare solo le immagini**: `/illustrated/gallery.html`. «Tutte insieme» le mostra in una
-  pagina sola, di giorno o di notte (`?scene=all&light=night`).
+  pagina sola, nella luce che si sceglie (`?scene=all&light=evening`).
 - **Guardare i personaggi**: `/illustrated/characters.html`. Tutti in fila, con le altezze a confronto, e poi
   uno per uno con ogni posa; da ogni posa si passa al luogo in cui si vede (`?who=basil`).
   Holmes e Basil hanno due modi di tenere il bastone: nel gioco `picture.mjs` ne sceglie uno per ciascuno a ogni
@@ -64,10 +64,10 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 - **Cliccare**: su un’uscita, un cab, un treno, una persona o un oggetto, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini).
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
-- **Luce**: notte dalle 20:00 alle 6:00, le ore in cui per le regole è buio;
-  altrimenti mattina, l’unica luce diurna disegnata finora. Nella pagina generale il
-  pulsante «Debug: notte», sotto le opzioni in alto, mostra le immagini notturne anche di giorno:
-  cambia solo l’immagine, non l’ora né le regole, e resta acceso finché la scheda è aperta.
+- **Luce**: cinque, con gli orari delle fasce che il gioco usa già nei suoi testi (`World.timeClass`): alba dalle 6,
+  mattina dalle 7, pomeriggio dalle 13, sera dalle 19, notte dalle 20 alle 6. Solo di notte, per le regole, è buio.
+  Nella pagina generale il menu «Debug, luce», sotto le opzioni in alto, mostra tutti i luoghi nella luce che si sceglie:
+  cambia solo l’immagine, non l’ora né le regole, e la scelta resta finché la scheda è aperta. Vedi [Le ore](#le-ore).
 - **Oggetti**: visibili finché nessuno li porta o li indossa.
 - **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco. La porta
   d’ingresso di Baker Street può aprirsi e chiudersi da sola: nel gioco è la
@@ -208,7 +208,8 @@ Le fonti di tutte le immagini, che cosa è documentato e che cosa è inventato, 
    fanno lo stesso con `art/pile.mjs`: `art/interior.mjs` legge muri, porte e finestre dal plastico,
    `art/furniture.mjs` ha i mobili, `art/brown.mjs`, `art/basil.mjs` e `art/jones.mjs` arredano le case. Per i
    luoghi all’aperto `art/country.mjs` legge dal plastico terreno, case, piante e arredi.
-3. **Immagini** con `node illustrated/build.mjs`: un SVG per luce in `images/`, e i contorni delle uscite.
+3. **Immagini** con `node illustrated/build.mjs`: in `images/` l’SVG della mattina, intero, e per ogni altra ora un elenco di
+   ciò che cambia ([Le ore](#le-ore)); poi i contorni delle uscite.
 4. **Controllo**: `npm start`, poi `/illustrated/gallery.html` e, per le figure, `/illustrated/characters.html`.
 
 Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
@@ -220,7 +221,32 @@ strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto ch
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il
 catalogo, una per posa: `node illustrated/build.mjs characters` le scrive in `images/characters/`.
 
-Gli SVG non si modificano a mano: si rigenerano.
+Gli SVG e gli elenchi delle ore non si modificano a mano: si rigenerano.
+
+## Le ore
+
+Il disegno di un luogo è uno solo; `art/light.mjs` dice che cosa cambia con l’ora.
+
+| Luce | Ore | Il sole | Lampade |
+| --- | --- | --- | --- |
+| Alba | 6 | Basso, a est; cielo rosa e lilla, un velo di nebbia sui prati e sull’acqua | Spente |
+| Mattina | 7–12 | Alto, a sudest | Spente |
+| Pomeriggio | 13–18 | Alto, a sudovest; luce dorata | Spente |
+| Sera | 19 | Basso, a ovest; cielo arancio e viola | Accese |
+| Notte | 20–5 | La luna | Accese |
+
+- **Le fasce sono del gioco**, i colori sono nostri. Il gioco non dice in che mese siamo, e le sue ore di luce sono le
+  stesse tutto l’anno.
+- **Mattina e notte sono i due disegni di partenza.** Ogni colore è scritto per loro, a coppie, e `hue` ne ricava le altre
+  tre ore. Ciò che non si può ricavare, come un cielo o un orologio, ha un valore per ora (`at`).
+- **Il sole si sposta davvero**: ombre, facciate chiare e macchie sul pavimento vengono dalla sua direzione. All’alba e alla
+  sera entra così basso che nelle case di campagna disegna la finestra sulla parete di fronte; a Londra lo fermano i tetti.
+- **I file** in `images/`: di ogni luogo la mattina è intera (`-morning.svg`); `-dawn.json`, `-afternoon.json`, `-evening.json` e
+  `-night.json` dicono solo che cosa è diverso. `hours.mjs` li scrive e ne rifà l’immagine, lettera per lettera, anche nel
+  browser. Un’ora in più pesa in media un quindicesimo di un’immagine: cinque luci occupano 197 MB, due intere ne occupavano 311.
+- **Una versione sola**: gli elenchi valgono per la loro mattina. Per questo `picture.mjs` chiede tutte le immagini con la
+  versione del sito con cui è stato pubblicato.
+- **I plastici** hanno ancora due luci, giorno e notte.
 
 ## Stile
 
@@ -259,7 +285,7 @@ a tratto nero sopra colori piatti e pieni.
 - **Quello che è dipinto nello sfondo non è un oggetto del gioco**: se non si
   può prendere né nominare, può stare nello sfondo; se si può, è un livello.
 - **Una luce, una mappa.** Il disegno è lo stesso a ogni ora: cambiano la mappa
-  di luce moltiplicata sopra, il cielo e ciò che splende. La luce copre anche
+  di luce moltiplicata sopra, il cielo, la direzione del sole e ciò che splende ([Le ore](#le-ore)). La luce copre anche
   oggetti e personaggi.
 - **Coerenza di un edificio**: i materiali della casa sono definiti una volta
   sola, all’inizio della descrizione, e valgono per tutte le sue stanze.

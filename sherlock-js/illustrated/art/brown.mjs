@@ -5,6 +5,7 @@ import { BLUE, BRASS, BUST, COPPER, IRON, MAHOGANY, MARBLE, OAK, PINE, WALNUT, P
 import { asleep, lounging } from './cast.mjs';
 import { DRESS, LOOKS, breast, stand } from './interior.mjs';
 import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
+import { hue } from './light.mjs';
 
 const hang = (v, side, c, z, w, h, what, o) => v.hang(side, c, (p, t) => frame(p, t(c) - w / 2, z, w, h, PICTURES[what], o));
 
@@ -17,7 +18,7 @@ export const heavy = ({ wood = '#5b3520', n = 5, arch = false, glass = false, st
   p.poly(leaf, { fill: wood, stroke: INK, sw: 1.3 }); v.s.clip2(leaf.map(q => p.screen(...q)), () => {
     for (let i = 0; i < n; i++) p.rect(a + i * w / n, 0, w / n, h, { fill: i % 2 ? pale(wood, .05) : dark(wood, .06), stroke: INK, sw: .9 }); p.hatch(box2(a, 0, w, h), { angle: 90, gap: .05, op: .2 });
     if (straps) for (const z of arch ? [.35, h * .58] : [.3, h * .74]) { const l = trace(`M${a} ${z - .035} L${a + w * .72} ${z - .02} C${a + w * .8} ${z - .09} ${a + w * .84} ${z - .05} ${a + w * .8} ${z} C${a + w * .84} ${z + .05} ${a + w * .8} ${z + .09} ${a + w * .72} ${z + .02} L${a} ${z + .035} Z`, 5); p.poly(l, { fill: IRON, stroke: INK, sw: .9 }).polys([.1, .25, .4, .55].map(k => ring(a + w * k, z, .014, .014, 7)), { fill: '#77747e' }); }
-    if (glass) for (const m of [0, 1]) { const x = a + w * (m ? .57 : .15), k = w * .28, z0 = h * .64, z1 = h * .86, g = [[x, z0], [x + k, z0], [x + k, z1 - .12], [x + k / 2, z1], [x, z1 - .12]], C = v.night ? ['#5a2030', '#2c4a5a', '#7a6030'] : ['#c8455a', '#4f8a9a', '#e6b84a']; p.poly(g, { fill: C[2], stroke: INK, sw: 1.6 }); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) p.poly([[x + k * (i + .5) / 3, z0 + .02 + j * .15], [x + k * (i + 1) / 3 - .01, z0 + .09 + j * .15], [x + k * (i + .5) / 3, z0 + .16 + j * .15], [x + k * i / 3 + .01, z0 + .09 + j * .15]], { fill: C[(i + j) % 2], stroke: '#1c1512', sw: 1.2 }); }
+    if (glass) for (const m of [0, 1]) { const x = a + w * (m ? .57 : .15), k = w * .28, z0 = h * .64, z1 = h * .86, g = [[x, z0], [x + k, z0], [x + k, z1 - .12], [x + k / 2, z1], [x, z1 - .12]], C = [['#c8455a', '#5a2030'], ['#4f8a9a', '#2c4a5a'], ['#e6b84a', '#7a6030']].map(q => hue(...q)); p.poly(g, { fill: C[2], stroke: INK, sw: 1.6 }); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) p.poly([[x + k * (i + .5) / 3, z0 + .02 + j * .15], [x + k * (i + 1) / 3 - .01, z0 + .09 + j * .15], [x + k * (i + .5) / 3, z0 + .16 + j * .15], [x + k * i / 3 + .01, z0 + .09 + j * .15]], { fill: C[(i + j) % 2], stroke: '#1c1512', sw: 1.2 }); }
   }); const kx = a + w * .9; p.shift(0, 0, .03).poly(ring(kx, h * (arch ? .4 : .45), .05, .05, 16), { stroke: INK, sw: 5 }).poly(ring(kx, h * (arch ? .4 : .45), .05, .05, 16), { stroke: '#8d8a94', sw: 2.6 });
 };
 /** The ornate door: white, with gilt mouldings and a carved head. */

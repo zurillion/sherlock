@@ -5,9 +5,9 @@
 import { BLOCKS, CHURCH, GROUNDS, HOUSES, LAMPS, RAILS, STEPS, STREET, TREES, TURN, view } from '../area/sidmouth.mjs';
 import { OUTSIDE } from './interior.mjs';
 import './masonry.mjs';
-import { arc, IRON, PAVE, PORTLAND, WOODS, ashlar, bricks, dark, doorway, paint, pane, slates, sunIn, terrace, tiers, Town, townScene } from './town.mjs';
+import { arc, IRON, PAVE, PORTLAND, WOODS, ashlar, bricks, dark, doorway, paint, pane, slates, terrace, tiers, Town, townScene } from './town.mjs';
 
-const SUN = sunIn(TURN), H = HOUSES.sidmouth, STEP = '#cdc0a0', ROWS = [[4.6, 2.1], [8.15, 1.65], [11.05, 1.3]];
+const H = HOUSES.sidmouth, STEP = '#cdc0a0', ROWS = [[4.6, 2.1], [8.15, 1.65], [11.05, 1.3]];
 
 /** The flagstones that carry each front door over the area. */
 function bridge(T, x, side, z = .45, w = .72) {
@@ -53,8 +53,8 @@ function all(T, { bare = false, id } = {}) {
   church(T); { const r = RAILS[3]; T.rails(r.a, r.b, r.h, { z: .1 }); } for (const [x, y] of LAMPS) T.lamp([x, y]); for (const [x, y, h] of TREES) T.tree([x, y], h); T.pillarBox([-9.4, -3.75]);
   if (!bare) lodgings(T, { gates: id === 40 ? [48] : [] }); approach(T);
 }
-OUTSIDE.of.sidmouth = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, sun: SUN, seed: 6 }); all(T, { bare: true }); T.paint(); }); s.glows = keep; };
+OUTSIDE.of.sidmouth = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, turn: TURN, seed: 6 }); all(T, { bare: true }); T.paint(); }); s.glows = keep; };
 
 /** On the pavement, before the railings. */
 export const STAND = { 40: { holmes: [5.1, -3.3], watson: [3.9, -3.6, false], lestrade: [6.5, -2.6], tricia: [5.95, -3.8, true], major: [2.5, -2.9, false] } };
-export const sidmouthStreet = townScene(40, 'Sidmouth Street', view(40), { sun: SUN, gates: [48], haze: 120 }, T => { all(T, { id: 40 }); T.cabs({ front: { at: [-3.6, -6.3], heading: 0 }, back: { at: [-10.8, -6.3], heading: 0 } }); T.people(STAND[40], { z: PAVE }); }, { warm: [560, 380], wet: .8 });
+export const sidmouthStreet = townScene(40, 'Sidmouth Street', view(40), { turn: TURN, gates: [48], haze: 120 }, T => { all(T, { id: 40 }); T.cabs({ front: { at: [-3.6, -6.3], heading: 0 }, back: { at: [-10.8, -6.3], heading: 0 } }); T.people(STAND[40], { z: PAVE }); }, { warm: [560, 380], wet: .8 });

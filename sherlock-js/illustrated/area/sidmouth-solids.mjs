@@ -1,6 +1,6 @@
 // The plan of sidmouth.mjs made solid, for the model on the screen: the boarding-house of Major Ffoulkes,
 // the houses of Sidmouth Street, and the church with two towers in Regent Square.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './sidmouth.mjs';
 import { CHURCH, EYES, HOUSES, STEPS, T, eye, places } from './sidmouth.mjs';
 import { house, pawns } from './solids.mjs';

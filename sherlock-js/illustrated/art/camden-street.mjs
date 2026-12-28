@@ -5,15 +5,16 @@
 import { BLOCKS, CHURCH, GROUNDS, HOUSES, LAMPS, PLOT, RAILS, SCREENS, STREET, TREES, TURN, WALLS, YARD, view } from '../area/camden.mjs';
 import { OUTSIDE } from './interior.mjs';
 import './masonry.mjs';
-import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, dice, doorway, leaf, paint, pale, pane, ring, slates, sunIn, terrace, tiers, Town, townScene } from './town.mjs';
+import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, dice, doorway, leaf, paint, pale, pane, ring, slates, terrace, tiers, Town, townScene } from './town.mjs';
 import { gateway } from './facades.mjs';
+import { hue, turned } from './light.mjs';
 
-const SUN = sunIn(TURN), H = HOUSES.camden, HOME = '#e6dcc0', PLINTH = '#c9bb98';
+const H = HOUSES.camden, HOME = '#e6dcc0', PLINTH = '#c9bb98';
 
 /** A sash that the game can open: the lower half goes up behind the upper one, and the room shows. */
 function opening(p, c, b, w, h, v, id, gate) {
   const a = c - w / 2, q = p.shift(0, b), all = (P, o = {}) => pane(P, c, 0, w, h, v, { trim: CREAM, curtain: '#c86a4a', ...o }); pane(q, c, 0, w, h, v, { trim: CREAM, curtain: null, bars: false });
-  gateway(H, q, a, w, h, v, { id, gate, shut: () => all(q), ajar: beyond => { beyond(); const half = h / 2, f = .055; for (const t of [0, .05]) q.shift(0, 0, .01 + t).rect(a, half + t * .6, w, half - t * .6, { fill: v.night ? v.c('#2c3a6c') : v.c('#8d9b96'), op: .5 }).polys([box2(a, half + t * .6, w, f), box2(a, h - f, w, f), box2(a, half, f, half), box2(a + w - f, half, f, half), box2(c - .018, half, .036, half), box2(a, half * 1.5 - .016, w, .032)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); q.polys([box2(a - .02, 0, .05, h), box2(a + w - .03, 0, .05, h)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); } });
+  gateway(H, q, a, w, h, v, { id, gate, shut: () => all(q), ajar: beyond => { beyond(); const half = h / 2, f = .055; for (const t of [0, .05]) q.shift(0, 0, .01 + t).rect(a, half + t * .6, w, half - t * .6, { fill: v.c(hue('#8d9b96', '#2c3a6c')), op: .5 }).polys([box2(a, half + t * .6, w, f), box2(a, h - f, w, f), box2(a, half, f, half), box2(a + w - f, half, f, half), box2(c - .018, half, .036, half), box2(a, half * 1.5 - .016, w, .032)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); q.polys([box2(a - .02, 0, .05, h), box2(a + w - .03, 0, .05, h)], { fill: v.c(CREAM), stroke: v.ink, sw: .7 }); } });
 }
 /** The walls that shut the passages beside the house: planks as in the yard, a lock, and on the inside two bolts. They are blocks
  *  of the house itself, so that each hides of the other what it should. */
@@ -51,7 +52,7 @@ function chapel(T) {
 }
 /** A round step, face by face, so that whatever stands on it is behind its front edge and before its back one. */
 function steps(s, [x, y], r, z0, z1, color, n = 28) {
-  const e = s.camera.at, p = i => [x + Math.cos(i / n * 2 * Math.PI) * r, y + Math.sin(i / n * 2 * Math.PI) * r]; for (let i = 0; i < n; i++) { const [a, b] = [p(i), p(i + 1)], m = (i + .5) / n * 2 * Math.PI; if (Math.cos(m) * (e[0] - a[0]) + Math.sin(m) * (e[1] - a[1]) <= 0) continue; const q = dark(color, .12 + .16 * Math.max(0, -(Math.cos(m) * SUN[0] + Math.sin(m) * SUN[1]))); s.poly([[...a, z0], [...b, z0], [...b, z1], [...a, z1]], { fill: q, stroke: q, sw: .8 }).line([[...a, z0], [...b, z0]], { sw: .8 }); }
+  const sun = turned(TURN), e = s.camera.at, p = i => [x + Math.cos(i / n * 2 * Math.PI) * r, y + Math.sin(i / n * 2 * Math.PI) * r]; for (let i = 0; i < n; i++) { const [a, b] = [p(i), p(i + 1)], m = (i + .5) / n * 2 * Math.PI; if (Math.cos(m) * (e[0] - a[0]) + Math.sin(m) * (e[1] - a[1]) <= 0) continue; const q = dark(color, .12 + .16 * Math.max(0, -(Math.cos(m) * sun[0] + Math.sin(m) * sun[1]))); s.poly([[...a, z0], [...b, z0], [...b, z1], [...a, z1]], { fill: q, stroke: q, sw: .8 }).line([[...a, z0], [...b, z0]], { sw: .8 }); }
   s.poly(Array.from({ length: n }, (_, i) => [...p(i), z1]), { fill: color, stroke: INK, sw: .8 });
 }
 /** What is in the yard: the earth closet, the ash bin, the line, the tubs. */
@@ -71,8 +72,8 @@ function yard(T, { main }) {
 /** The heap of rubbish that the game lets one search, and the torn note on it. */
 function heap(T) {
   const [cx, cy] = YARD.pile, z = PLOT.z; T.add(ring(cx, cy, .88, .7, 16), [z, z + 1.1], s => {
-    s.group({ 'data-object': 80 }, () => { const r = dice(80); s.poly(ring(cx - .12, cy, 1, .75, 26).map(p => [...p, z + .003]), { fill: '#241a2c', op: .3 });
-      const mound = (R, h, c, a, b) => { const e = s.camera.at, n = 11, P = (t, k) => { const q = t * 2 * Math.PI / n, w = R * k * (.88 + .2 * Math.sin(t * 2.3 + a)); return [cx + a + Math.cos(q) * w, cy + b + Math.sin(q) * w * .8, z + h * (1 - k * k) + .03 * Math.sin(t * 3.1) * k]; }, F = []; for (let t = 0; t < n; t++) for (const [k0, k1] of [[1, .62], [.62, .25], [.25, 0]]) F.push([P(t, k0), P(t + 1, k0), P(t + 1, k1), P(t, k1)]); F.sort((p, q) => Math.hypot(q[0][0] - e[0], q[0][1] - e[1]) - Math.hypot(p[0][0] - e[0], p[0][1] - e[1])); for (const f of F) { const u = [f[1][0] - f[0][0], f[1][1] - f[0][1], f[1][2] - f[0][2]], v = [f[3][0] - f[0][0], f[3][1] - f[0][1], f[3][2] - f[0][2]], N = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...N) || 1, lit = (N[0] * SUN[0] + N[1] * SUN[1] + N[2] * SUN[2]) / l; if (N[0] * (e[0] - f[0][0]) + N[1] * (e[1] - f[0][1]) + N[2] * (e[2] - f[0][2]) <= 0) continue; const C = lit > .5 ? pale(c, .16) : lit > .2 ? c : dark(c, .28); s.poly(f, { fill: C, stroke: C, sw: 1 }); const d = [[], []]; for (let i = 0; i < 9; i++) { const a = r(), b = r(), m = f[0].map((p, j) => p + (f[1][j] - p) * a + (f[3][j] - p) * b); d[i % 2].push(ring(m[0], m[1], .02 + r() * .025, .02, 6).map(p => [...p, m[2] + .004])); } for (const [i, q] of d.entries()) for (const o of q) s.poly(o, { fill: i ? pale(C, .35) : dark(C, .4), stroke: INK, sw: .4 }); } };
+    s.group({ 'data-object': 80 }, () => { const r = dice(80), sun = turned(TURN); s.poly(ring(cx - .12, cy, 1, .75, 26).map(p => [...p, z + .003]), { fill: '#241a2c', op: .3 });
+      const mound = (R, h, c, a, b) => { const e = s.camera.at, n = 11, P = (t, k) => { const q = t * 2 * Math.PI / n, w = R * k * (.88 + .2 * Math.sin(t * 2.3 + a)); return [cx + a + Math.cos(q) * w, cy + b + Math.sin(q) * w * .8, z + h * (1 - k * k) + .03 * Math.sin(t * 3.1) * k]; }, F = []; for (let t = 0; t < n; t++) for (const [k0, k1] of [[1, .62], [.62, .25], [.25, 0]]) F.push([P(t, k0), P(t + 1, k0), P(t + 1, k1), P(t, k1)]); F.sort((p, q) => Math.hypot(q[0][0] - e[0], q[0][1] - e[1]) - Math.hypot(p[0][0] - e[0], p[0][1] - e[1])); for (const f of F) { const u = [f[1][0] - f[0][0], f[1][1] - f[0][1], f[1][2] - f[0][2]], v = [f[3][0] - f[0][0], f[3][1] - f[0][1], f[3][2] - f[0][2]], N = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...N) || 1, lit = (N[0] * sun[0] + N[1] * sun[1] + N[2] * sun[2]) / l; if (N[0] * (e[0] - f[0][0]) + N[1] * (e[1] - f[0][1]) + N[2] * (e[2] - f[0][2]) <= 0) continue; const C = lit > .5 ? pale(c, .16) : lit > .2 ? c : dark(c, .28); s.poly(f, { fill: C, stroke: C, sw: 1 }); const d = [[], []]; for (let i = 0; i < 9; i++) { const a = r(), b = r(), m = f[0].map((p, j) => p + (f[1][j] - p) * a + (f[3][j] - p) * b); d[i % 2].push(ring(m[0], m[1], .02 + r() * .025, .02, 6).map(p => [...p, m[2] + .004])); } for (const [i, q] of d.entries()) for (const o of q) s.poly(o, { fill: i ? pale(C, .35) : dark(C, .4), stroke: INK, sw: .4 }); } };
       mound(.95, .66, '#6f6353', 0, 0); const top = (x, y) => z + .66 * Math.max(0, 1 - ((x * x + y * y / .64) / .88)); const bits = [[-.62, .1, '#8f9f5c'], [.6, .3, '#c9b48a'], [-.5, .42, '#7c3a5a'], [.05, -.35, '#a7adb0'], [-.4, .15, '#c9b48a'], [.34, .22, '#5f7f4a'], [.12, .42, '#b8452e'], [-.18, .4, '#e6dcc0'], [.45, -.02, '#3f6a66'], [-.02, .12, '#a5815a'], [.2, .05, '#d9a441'], [-.3, -.1, '#8a4a34']]; for (const [x, y, c] of bits) { const a = r.range(0, 6), h = top(x, y) + .02; s.poly([0, 1, 2, 3].map(i => { const q = a + i * 1.57; return [cx + x + Math.cos(q) * .13, cy + y + Math.sin(q) * .1, h + (i > 1 ? .07 : 0)]; }), { fill: c, stroke: INK, sw: .9 }); }
       s.turned([[.055, 0], [.06, .16], [.025, .22], [.03, .28]], [cx + .28, cy + .34, top(.28, .34)], '#3f5c44'); s.turned([[.09, 0], [.1, .17]], [cx - .42, cy + .3, top(-.42, .3)], '#a7adb0', { cap: '#4a4038' }); const e = [[cx - .3, cy + .05, top(-.3, .05) + .06], [cx + .06, cy - .1, top(.06, -.1) + .4]]; s.line(e, { sw: 5 }).line(e, { sw: 3, stroke: '#7a5636' }); });
     s.group({ 'data-object': 81 }, () => { const f = s.plane([cx + .02, cy + .34, top81()], [-.92, .2, .12], [.1, .32, 1]); for (const [d, u] of [[-.13, -.01], [.02, .03]]) { f.poly([[d, u], [d + .11, u + .01], [d + .11, u + .17], [d + .07, u + .15], [d + .03, u + .19], [d, u + .16]], { fill: '#fbf4dc', stroke: INK, sw: 1.1 }).lines([.04, .075, .11].map(b => [[d + .02, u + b], [d + .09, u + b]]), { sw: 1, stroke: '#26334f' }); } });
@@ -94,7 +95,7 @@ function all(T, { bare = false, id } = {}) {
   for (const r of RAILS) T.rails(r.a, r.b, r.h, { z: PAVE }); for (const [x, y] of LAMPS) T.lamp([x, y]); for (const [x, y, h] of TREES) T.tree([x, y], h); T.pillarBox([-5.6, -5.5]);
   garden(T); yard(T, { main: id === 39 }); if (!bare) home(T, { gates: { 32: [91], 102: [79], 39: [74] }[id] });
 }
-OUTSIDE.of.camden = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, sun: SUN, seed: 5 }); all(T, { bare: true }); T.paint(); }); s.glows = keep; };
+OUTSIDE.of.camden = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, turn: TURN, seed: 5 }); all(T, { bare: true }); T.paint(); }); s.glows = keep; };
 
 /** Where they stand: on the pavement before the railings, on the grass before the wall, on the bricks of the yard. */
 export const STAND = {
@@ -102,5 +103,5 @@ export const STAND = {
   102: { holmes: [5.3, -1.55], watson: [2.9, -2.6, false], lestrade: [3.05, -1.5], tricia: [5.6, -2.3, false], basil: [2.3, -2.2] },
   39: { holmes: [3.6, 15], watson: [2.5, 16.6, true], lestrade: [.4, 17, true], tricia: [4, 16.4], basil: [.9, 13.4] },
 };
-const scene = (id, title, light) => townScene(id, title, view(id), { sun: SUN, gates: { 32: [91], 102: [79], 39: [74] }[id] }, T => { all(T, { id }); if (id === 32) T.cabs({ front: { at: [-3, -7.3], heading: 0 }, back: { at: [-10.4, -7.3], heading: 0 } }); T.people(STAND[id], { z: id === 32 ? PAVE : PLOT.z }); }, light);
+const scene = (id, title, light) => townScene(id, title, view(id), { turn: TURN, gates: { 32: [91], 102: [79], 39: [74] }[id] }, T => { all(T, { id }); if (id === 32) T.cabs({ front: { at: [-3, -7.3], heading: 0 }, back: { at: [-10.4, -7.3], heading: 0 } }); T.people(STAND[id], { z: id === 32 ? PAVE : PLOT.z }); }, light);
 export const camdenStreet = scene(32, 'Camden Street', { warm: [520, 380] }), frontYard = scene(102, 'Basil’s front yard', { warm: [420, 380], wet: .6, mist: [] }), backYard = scene(39, 'Basil’s back yard', { warm: [760, 420], wet: 0, mist: [] });

@@ -1,6 +1,6 @@
 // The plan of oldmill.mjs made solid, for the model on the screen: the road and its bridge, the stream
 // that comes to the wheel, the mill with the house of the miller, the barn, the hedges and the trees.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './oldmill.mjs';
 import { BARN, BRIDGE, EYES, HEDGES, HOUSE, HOUSES, MILESTONE, MILL, PLANTS, POLES, SIGNPOST, STREAM, TROUGH, WHEEL, eye, places } from './oldmill.mjs';
 import { TREES, pawns } from './solids.mjs';

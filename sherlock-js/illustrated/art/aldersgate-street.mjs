@@ -1,7 +1,8 @@
 // Aldersgate Street with the front of its station, and the platforms behind and below it, drawn from the
 // plan of area/aldersgate.mjs: the sources are in ACCURATEZZA-STORICA.md.
 import * as plan from '../area/aldersgate.mjs';
-import { OUTSIDE, SUN } from './interior.mjs';
+import { OUTSIDE } from './interior.mjs';
+import { NOW, hue } from './light.mjs';
 import { platformScene, shed, globe, clock, hangingSign, bench, machine, barrow, bookstall } from './railway.mjs';
 import { INK, PAVE, Town, WOODS, arc, ashlar, box2, bricks, dark, hole, leaf, paint, pane, ring, terrace, tiers, townScene } from './town.mjs';
 
@@ -46,7 +47,7 @@ function canopy(T) {
   const { x: [a, b], out: d, low: z, posts } = CANOPY, Z = z + H.z, up = Z + .82; T.shade([[a, 0], [b, 0], [b, -d], [a, -d]], .3, PAVE + .004);
   for (const x of posts) T.add([x - .16, -d + .1, x + .16, -d + .42], [PAVE, Z - .3], s => s.turned([[.15, 0], [.15, .28], [.08, .38], [.06, 1.1], [.09, 1.16], [.055, 1.24], [.05, Z - .82], [.13, Z - .56], [.13, Z - .46]], [x, -d + .26, PAVE], T.tint([x, -d, 1])(IRON), { shine: .4 }), 'column');
   T.add([a - .05, -d - .06, b + .05, -.17], [Z - .34, up], s => {
-    const C = T.tint([(a + b) / 2, -d, Z]), k = s.scale([(a + b) / 2, -d, Z]), glass = T.night ? '#6d7fb8' : C('#bccac2'), i = 1.5, top = [[a + i, -.17, up], [b - i, -.17, up]], P = [[a, -.17, Z], [a, -d, Z], [b, -d, Z], [b, -.17, Z]]; if (s.camera.at[2] < Z) s.poly(P, { fill: C(dark('#8a9a92', .3)), stroke: INK, sw: .8 });
+    const C = T.tint([(a + b) / 2, -d, Z]), k = s.scale([(a + b) / 2, -d, Z]), glass = NOW.key === 'night' ? '#6d7fb8' : C(hue('#bccac2', '#6d7fb8')), i = 1.5, top = [[a + i, -.17, up], [b - i, -.17, up]], P = [[a, -.17, Z], [a, -d, Z], [b, -d, Z], [b, -.17, Z]]; if (s.camera.at[2] < Z) s.poly(P, { fill: C(dark('#8a9a92', .3)), stroke: INK, sw: .8 });
     for (const q of [[P[2], P[3], top[1]], [P[0], P[1], top[0]], [P[1], P[2], top[1], top[0]]]) s.poly(q, { fill: glass, stroke: C(IRON), sw: 1.2 }); const n = 18, l = Array.from({ length: n - 1 }, (_, j) => { const x = a + (b - a) * (j + 1) / n, t = Math.max(a + i, Math.min(b - i, x)), f = x < a + i ? (x - a) / i : x > b - i ? (b - x) / i : 1; return [[x, -d, Z], [t === x ? x : x, -d + (d - .17) * f, Z + .82 * f]]; }); for (const q of l) s.line(q, { stroke: C(IRON), sw: Math.max(.9, k * .03) });
     const lace = (p, u0, u1, end) => { p.rect(u0, Z - .14, u1 - u0, .2, { fill: C(IRON), stroke: INK, sw: .9 }); const m = Math.round((u1 - u0) / .24), g = (u1 - u0) / m, o = [[u0, Z - .14]]; for (let j = 0; j < m; j++) o.push(...arc(u0 + (j + .5) * g, Z - .18, g / 2, .15, 180, 360, 6)); o.push([u1, Z - .14]); p.poly(o, { fill: C(IRON), stroke: INK, sw: .8 }).polys(Array.from({ length: m }, (_, j) => ring(u0 + (j + .5) * g, Z - .2, .035, .035, 7)), { fill: C('#b9ab8c') }); if (!end && k > 14) p.text('METROPOLITAN RAILWAY', (u0 + u1) / 2, Z - .11, .17, { 'text-anchor': 'middle', 'font-weight': 700, fill: C('#e9c56a') }); };
     lace(s.plane([a, 0, 0], [0, -1, 0]), .17, d, true); lace(s.plane([0, -d, 0]), a, b);
@@ -58,4 +59,4 @@ function all(T) {
   station(T); canopy(T); terrace(T, { ...HOTEL, trim: '#e0d2ae', wood: WOODS[2], plain: false, head: 'segment', reach: { S: .5 }, front: (p, v, m, { a, w }) => { if (v.k > 5) p.shift(0, 0, .13).rect(a + w - 2.75, 3.44, 2.4, .66, { fill: v.c('#3a2420'), stroke: v.ink, sw: 1 }).text('HOTEL', a + w - 1.55, 3.61, .42, { 'text-anchor': 'middle', 'font-weight': 700, fill: v.c('#e9c56a') }); } });
   for (const [i, b] of BLOCKS.entries()) terrace(T, { ...b, lit: b.side === 'N' ? 23 : 7, wood: WOODS[(i * 5) % 6], plain: b.body < 'c', reach: { [b.side]: b.shop?.blind ? 1.1 : .5 } }); for (const [x, y] of LAMPS) T.lamp([x, y]);
 }
-export const aldersgateStreet = townScene(14, 'Aldersgate Street', view(14), { sun: SUN, haze: 110 }, T => { all(T); T.cabs({ front: { at: [20.4, -4.7], heading: 0 }, back: { at: [13.8, -4.7], heading: 0 } }); T.people(STAND[14], { z: PAVE }); }, { warm: [620, 360], wet: 1 });
+export const aldersgateStreet = townScene(14, 'Aldersgate Street', view(14), { haze: 110 }, T => { all(T); T.cabs({ front: { at: [20.4, -4.7], heading: 0 }, back: { at: [13.8, -4.7], heading: 0 } }); T.people(STAND[14], { z: PAVE }); }, { warm: [620, 360], wet: 1 });

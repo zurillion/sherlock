@@ -7,6 +7,7 @@ import { seen } from '../area/kingscross.mjs';
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { carriages } from './carriages.mjs';
+import { NOW, at as hours, hue, roofGlass } from './light.mjs';
 import { metropolitan } from './metropolitan.mjs';
 import { single } from './single.mjs';
 import { steam } from './stock.mjs';
@@ -26,7 +27,7 @@ export const STAND = Object.fromEntries([1, 2, 3, 4].map(n => [19 + n, Object.fr
 export const platform = number => light => {
   const g = PLAN[number], { m } = g, night = light === 'night', met = m > 0;
   const s = new Scene({ camera: { at: [0, 0, 1.6], f: 720, hy: 424, cx: met ? 590 : 1010 }, seed: 20 + number }), r = s.random, X = x => m * x, v = { s, g, m, met, night, r, X, number, lamps: [] };
-  s.raw(`<rect width="1600" height="720" fill="${night ? s.down([0, '#0f1a4c'], [.6, '#3a4f9e']) : s.down([0, '#dfd3ab'], [.6, '#fbf0cd'])}"/>`);
+  s.raw(`<rect width="1600" height="720" fill="${(([a, b]) => s.down([0, a], [.6, b]))(hours({ dawn: ['#c3b4c4', '#ffdfce'], morning: ['#dfd3ab', '#fbf0cd'], afternoon: ['#cdd6c0', '#ffe8b0'], evening: ['#a4738a', '#ffbe80'], night: ['#0f1a4c', '#3a4f9e'] }))}"/>`);
   if (number === 4) outside(v); else end(v);
   vault(v); sideWall(v, false); rails(v); if (met) bridge(v);
   // Lamps beyond the rails shine from behind whatever stands in between.
@@ -49,14 +50,14 @@ export const platform = number => light => {
 function vault({ s, g, X, night, met }) {
   const cx = (g.wall + g.other) / 2, R = (g.other - g.wall) / 2, N = met ? 18 : 26, p = i => { const t = 180 * i / N; return [cx - R * Math.cos(t * Math.PI / 180), g.spring + g.rise * Math.sin(t * Math.PI / 180), t]; };
   for (let y = g.depth; y > -g.bay; y -= g.bay) {
-    const a = y, b = y - g.bay, fade = Math.min(.55, a / 120), sky = night ? '#141d4a' : '#f3e7bf', board = night ? '#4a4036' : '#7c6446';
+    const a = y, b = y - g.bay, fade = Math.min(.55, a / 120), sky = hours({ dawn: roofGlass()[0], morning: '#f3e7bf', afternoon: roofGlass()[0], evening: roofGlass()[0], night: '#141d4a' }), board = hue('#7c6446', '#4a4036');
     for (let i = 0; i < N; i++) {
-      const u = p(i), w = p(i + 1), t = (u[2] + w[2]) / 2, glazed = t > g.glass[0] && t < g.glass[1], fill = mix(glazed ? sky : dark(board, .1 + .3 * Math.abs(Math.cos(t * Math.PI / 180))), night ? '#39457e' : '#eadcb4', fade);
+      const u = p(i), w = p(i + 1), t = (u[2] + w[2]) / 2, glazed = t > g.glass[0] && t < g.glass[1], fill = mix(glazed ? sky : dark(board, .1 + .3 * Math.abs(Math.cos(t * Math.PI / 180))), hue('#eadcb4', '#39457e'), fade);
       s.poly([[X(u[0]), a, u[1]], [X(w[0]), a, w[1]], [X(w[0]), b, w[1]], [X(u[0]), b, u[1]]], { fill, stroke: glazed ? IRON : dark(board, .5), sw: glazed ? 1 : .7 });
     }
     const l = []; for (let i = 0; i <= N; i++) if (p(i)[2] > g.glass[0] && p(i)[2] < g.glass[1]) for (const k of [1, 2]) { const y1 = b + (a - b) * k / 3; if (i < N) l.push([[X(p(i)[0]), y1, p(i)[1]], [X(p(i + 1)[0]), y1, p(i + 1)[1]]]); } for (const q of l) s.line(q, { sw: .7, op: .5 });
     // The rib, deep enough to have an underside.
-    if (b > .2) { const o = Array.from({ length: N * 2 + 1 }, (_, i) => p(i / 2)), k = .955, inner = o.map(([x, z]) => [cx + (x - cx) * k, g.spring + (z - g.spring) * k]); s.poly([...o.map(([x, z]) => [X(x), b, z]), ...inner.reverse().map(([x, z]) => [X(x), b, z])], { fill: mix(IRON, night ? '#39457e' : '#cbbd94', fade), stroke: INK, sw: 1 }); }
+    if (b > .2) { const o = Array.from({ length: N * 2 + 1 }, (_, i) => p(i / 2)), k = .955, inner = o.map(([x, z]) => [cx + (x - cx) * k, g.spring + (z - g.spring) * k]); s.poly([...o.map(([x, z]) => [X(x), b, z]), ...inner.reverse().map(([x, z]) => [X(x), b, z])], { fill: mix(IRON, hue('#cbbd94', '#39457e'), fade), stroke: INK, sw: 1 }); }
     if (!met && b > 6) for (const q of [.3, .5, .7]) { const a1 = p(N * q); s.line([[X(a1[0]), b, a1[1] * .96], [X(a1[0]), b - g.bay, a1[1] * .96]], { sw: 1.2, op: .6 }); }
   }
 }
@@ -113,7 +114,7 @@ function passage(v, a, w, z) {
 
 /** The end of a station: the tunnel of the Metropolitan, or the head of the great shed. */
 function end(v) {
-  const { s, g, X, met, night } = v, p = s.plane([0, g.depth, 0]), x0 = Math.min(X(g.wall), X(g.other)), w = g.other - g.wall, top = g.spring + g.rise + .5, map = l => l; brick(v, p, map, x0, x0 + w, RAIL - .2, top, mix(mix(BRICK, SOOT, met ? .5 : .1), night ? '#39457e' : '#eadcb4', met ? .2 : .15));
+  const { s, g, X, met, night } = v, p = s.plane([0, g.depth, 0]), x0 = Math.min(X(g.wall), X(g.other)), w = g.other - g.wall, top = g.spring + g.rise + .5, map = l => l; brick(v, p, map, x0, x0 + w, RAIL - .2, top, mix(mix(BRICK, SOOT, met ? .5 : .1), hue('#eadcb4', '#39457e'), met ? .2 : .15));
   if (met) { const c = X(6.6), hole = arc(c, .6, 3.7, 4, 0, 180, 24); p.poly([[c + 4.1, RAIL], ...arc(c, .6, 4.1, 4.4, 0, 180, 24), [c - 4.1, RAIL]], { fill: WHITE, stroke: INK }).poly([[c + 3.7, RAIL], ...hole, [c - 3.7, RAIL]], { fill: '#0b090c', stroke: INK }); if (night) for (const m of [-1, 1]) s.pool(p.screen(c + 1.7 * m, 1.9), 9, 9, m > 0 ? '#8fe08a' : '#ff8a6a', 1); return; }
   const c = X((g.wall + g.other) / 2), glow = night ? '#f3b863' : '#fbf1cf'; p.poly([[c - 13, 7.2], [c + 13, 7.2], ...arc(c, 7.2, 13, 11.4, 0, 180, 30)], { fill: glow, stroke: INK, sw: 1.4 }); const bars = []; for (let x = -12; x <= 12; x += 1.5) bars.push([[c + x, 7.2], [c + x, 7.2 + 11.4 * Math.sqrt(1 - (x / 13) ** 2)]]); for (const h of [10, 13, 16]) { const q = 13 * Math.sqrt(1 - ((h - 7.2) / 11.4) ** 2); bars.push([[c - q, h], [c + q, h]]); } p.lines(bars, { stroke: SOOT, sw: 2 });
   for (let x = -14; x < 14; x += 4) p.poly([[c + x + .5, 0], [c + x + 3.5, 0], [c + x + 3.5, 3], ...arc(c + x + 2, 3, 1.5, 1.3, 0, 180, 10), [c + x + .5, 3]], { fill: night ? '#c98a48' : '#4b3a2c', stroke: INK });
@@ -124,9 +125,9 @@ function end(v) {
 const WOOD_ = '#6d3f26';
 /** Platform four looks out of the shed: open sky, signals, chimneys, a gasholder. */
 function outside({ s, g, X, night }) {
-  const y = g.depth + 50, c = night ? '#4c62b2' : '#cdb98a', at = (x, z) => [X(x), y, z]; for (const [a, w, h] of [[-26, 14, 9], [-10, 9, 6], [20, 12, 8], [34, 16, 12]]) s.poly([at(a, -3), at(a + w, -3), at(a + w, h), at(a, h)], { fill: c, stroke: dark(c, .2), sw: .7 }); for (const x of [-22, -16, 24, 38, 44]) s.poly([at(x, 0), at(x + 1.2, 0), at(x + 1, 17), at(x + .2, 17)], { fill: c, stroke: dark(c, .2), sw: .7 });
+  const y = g.depth + 50, c = hue('#cdb98a', '#4c62b2'), at = (x, z) => [X(x), y, z]; for (const [a, w, h] of [[-26, 14, 9], [-10, 9, 6], [20, 12, 8], [34, 16, 12]]) s.poly([at(a, -3), at(a + w, -3), at(a + w, h), at(a, h)], { fill: c, stroke: dark(c, .2), sw: .7 }); for (const x of [-22, -16, 24, 38, 44]) s.poly([at(x, 0), at(x + 1.2, 0), at(x + 1, 17), at(x + .2, 17)], { fill: c, stroke: dark(c, .2), sw: .7 });
   const h = [at(2, 0), at(16, 0), at(16, 13), at(2, 13)]; s.poly(h, { fill: mix(c, '#7a6a58', .3), stroke: dark(c, .3), sw: .8 }); for (let x = 2; x <= 16; x += 2) s.line([at(x, 0), at(x, 18)], { stroke: dark(c, .3), sw: 1.2 }); s.line([at(2, 18), at(16, 18)], { stroke: dark(c, .3), sw: 1.4 });
-  s.poly([[X(-60), 60, RAIL - .15], [X(90), 60, RAIL - .15], [X(90), g.depth + 50, RAIL - .15], [X(-60), g.depth + 50, RAIL - .15]], { fill: night ? '#39477f' : '#b7a67e' });
+  s.poly([[X(-60), 60, RAIL - .15], [X(90), 60, RAIL - .15], [X(90), g.depth + 50, RAIL - .15], [X(-60), g.depth + 50, RAIL - .15]], { fill: hue('#b7a67e', '#39477f') });
   // A gantry of semaphores just outside.
   const d = g.depth + 8; s.line([[X(2.5), d, 0], [X(2.5), d, 9]], { sw: 3 }).line([[X(11), d, 0], [X(11), d, 9]], { sw: 3 }).line([[X(2.5), d, 7], [X(11), d, 7]], { sw: 3.4 }); for (const [x, up] of [[4.6, 1], [8.4, 0]]) { s.line([[X(x), d, 7], [X(x), d, 9.6]], { sw: 2 }); s.poly([[X(x), d, 9.1], [X(x) + 1.7, d, 9.1 - up], [X(x) + 1.7, d, 9.45 - up], [X(x), d, 9.45]], { fill: '#b8342a', stroke: INK, sw: .8 }); if (night) s.pool(s.project([X(x) - .2, d, 9.2]), 9, 9, up ? '#8fe08a' : '#ff7a5a', 1); }
 }
@@ -134,7 +135,7 @@ function outside({ s, g, X, night }) {
 export function rails({ s, X, g, r, night }) {
   const f = s.floor(RAIL - .15), y0 = 1.2; f.poly([[X(EDGE), y0], [X(ACROSS), y0], [X(ACROSS), g.depth + (g.depth > 80 ? 60 : 0)], [X(EDGE), g.depth + (g.depth > 80 ? 60 : 0)]], { fill: '#6b6054', stroke: INK }); const stones = [];
   for (let i = 0; i < 420; i++) { const y = 1.4 + r() ** 2 * 26, x = r.range(EDGE, ACROSS); stones.push([[X(x), y], [X(x + .12), y], [X(x + .08), y + .1]]); } f.polys(stones, { fill: '#a3957f', op: .55 });
-  for (const c of [NEAR, FAR]) { const ties = [], end = g.depth - (g.depth === 51 ? 6 : 0); for (let y = Math.min(end, 44); y > 1.2; y -= .8) ties.push([[X(c - 1.3), y], [X(c + 1.3), y], [X(c + 1.3), y + .26], [X(c - 1.3), y + .26]]); f.polys(ties, { fill: '#46372b', stroke: INK, sw: .8 }); for (const m of [-.72, .72]) s.floor(RAIL).poly([[X(c + m - .04), 1.2], [X(c + m + .04), 1.2], [X(c + m + .04), end], [X(c + m - .04), end]], { fill: night ? '#c7cde0' : '#d9d4c6', stroke: INK, sw: .9 }); }
+  for (const c of [NEAR, FAR]) { const ties = [], end = g.depth - (g.depth === 51 ? 6 : 0); for (let y = Math.min(end, 44); y > 1.2; y -= .8) ties.push([[X(c - 1.3), y], [X(c + 1.3), y], [X(c + 1.3), y + .26], [X(c - 1.3), y + .26]]); f.polys(ties, { fill: '#46372b', stroke: INK, sw: .8 }); for (const m of [-.72, .72]) s.floor(RAIL).poly([[X(c + m - .04), 1.2], [X(c + m + .04), 1.2], [X(c + m + .04), end], [X(c + m - .04), end]], { fill: hue('#d9d4c6', '#c7cde0'), stroke: INK, sw: .9 }); }
 }
 
 export function floor({ s, g, X, m }) {
@@ -175,10 +176,13 @@ const halo = (s, { at, k }) => { s.pool(at, k * 1.1, k * 1.1, '#ffdf9a', .6); s.
 function shine({ s, met, m, night, lamps }, { near, far, coaches }) {
   const cx = met ? 590 : 1010, train = (key, draw) => s.group({ 'data-train': key, display: 'none' }, draw);
   if (!night) {
-    s.light(met ? '#8f8690' : '#a79da2', () => { s.pool([cx + m * 60, 150], met ? 620 : 900, met ? 330 : 420, '#fff2cf', 1); s.pool([cx + m * 420, 470], 700, 340, '#efdcb4', .8); s.pool([cx - m * 60, 640], 620, 190, '#f1ddb2', .8); });
-    s.group({ filter: s.soft(16), style: 'mix-blend-mode:screen', op: .16 }, () => { for (const a of [-120, 60, 260]) s.poly2([[cx + m * a, 0], [cx + m * (a + 90), 0], [cx + m * (a - 170), 720], [cx + m * (a - 420), 720]], { fill: '#ffeec2' }); }); return;
+    // From the glass of the roof: pale at dawn, and with the sun on the other side after noon.
+    const day = met ? '#8f8690' : '#a79da2', { all, glass, side, floor, ray, u, o } = hours({ dawn: { all: mix(day, '#7f86ae', .4), glass: '#ffe0d6', side: '#d9c2c8', floor: '#d8c6c8' }, morning: { all: day, glass: '#fff2cf', side: '#efdcb4', floor: '#f1ddb2', ray: '#ffeec2', u: 1, o: 0 }, afternoon: { all: mix(day, '#d8a070', .22), glass: '#ffe9b0', side: '#f0d09c', floor: '#f2d29a', ray: '#ffd98c', u: -1, o: 60 } });
+    s.light(all, () => { s.pool([cx + m * 60, 150], met ? 620 : 900, met ? 330 : 420, glass, 1); s.pool([cx + m * 420, 470], 700, 340, side, .8); s.pool([cx - m * 60, 640], 620, 190, floor, .8); });
+    if (ray) s.group({ filter: s.soft(16), style: 'mix-blend-mode:screen', op: .16 }, () => { for (const a of [-120, 60, 260]) s.poly2([[cx + m * (u * a + o), 0], [cx + m * (u * (a + 90) + o), 0], [cx + m * (u * (a - 170) + o), 720], [cx + m * (u * (a - 420) + o), 720]], { fill: ray }); }); return;
   }
-  s.light('#434c86', () => {
+  const dusk = NOW.key === 'evening'; s.light(dusk ? met ? '#6f6282' : '#7f6f8e' : '#434c86', () => {
+    if (dusk) { s.pool([cx + m * 60, 130], met ? 640 : 920, met ? 340 : 430, '#ffb68c', 1); s.pool([cx + m * 420, 470], 700, 340, '#b98c94', .7); s.pool([cx - m * 60, 640], 700, 220, '#bd9288', .7); }
     for (const l of lamps) s.pool(l.at, l.k * 4.4, l.k * 3.8, '#ffd08a', Math.min(1, .55 + l.k / 160)); s.pool([cx - m * 70, 620], 560, 230, '#d9a566', .75); s.pool([cx - m * 20, 470], 420, 260, '#d9a566', .55);
     train('near', () => { for (const p of near.lamps) s.pool(p, 170, 140, '#ffdf9a', .9); for (const c of coaches.glow) s.pool(c.at, c.k * 4, c.k * 2, '#ffcf80', .8); s.pool([near.chimney[0], near.chimney[1] + 160], 420, 300, '#c08a62', .6); });
     train('far', () => { for (const c of far.glow) s.pool(c.at, c.k * 4, c.k * 1.6, '#ffcf80', .8); s.pool(far.lamp, 64, 64, '#ffb09a', .9); });

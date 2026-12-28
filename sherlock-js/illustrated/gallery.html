@@ -42,7 +42,7 @@
   <p><a href="./">Gioca la versione illustrata</a> · <a href="./characters.html">I personaggi</a> · <a href="./model-3d.html?follow=no">I modellini delle aree</a></p>
 </main>
 <script type="module">
-import { showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
+import { drawing, showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 6: 'Basil e la sua carrozza, dal finestrino', 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio', 104: 'Agente tedesco, dal finestrino',
   46: 'Corpo di donna', 47: 'Biglietto accartocciato', 60: 'Divano di felpa', 61: 'Scrivania', 64: 'Libretto di banca', 65: 'Biglietto', 67: 'Vestiti insanguinati', 71: 'Divano insanguinato', 72: 'Corpo', 76: 'Letto di Basil', 77: 'Pianoforte di Basil', 78: 'Grammofono', 80: 'Mucchio di rifiuti', 81: 'Biglietto strappato', 82: 'Cestino', 83: 'Biglietto a pezzi', 85: 'Biglietto che brucia', 87: 'Biglietto nella cassaforte', 88: 'Cartella dei piani militari', 90: 'Lettere' };
@@ -89,10 +89,10 @@ function apply() {
   for (const g of $('picture').querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === open.has(g.dataset.gate) ? 'inline' : 'none');
 }
 async function show() {
-  const mine = ++turn, url = `./images/${scene.key}-${light.key}.svg`;
+  const mine = ++turn;
   remember(); document.body.classList.toggle('all', scene === ALL); if (scene === ALL) return overview();
   try {
-    const answer = await fetch(url); if (!answer.ok) throw Error(answer.status); const svg = await answer.text(); if (mine !== turn) return;
+    const svg = await drawing(scene.key, light.key); if (mine !== turn) return;
     $('picture').innerHTML = svg; $('picture').setAttribute('aria-label', `${scene.name}, ${light.name.toLowerCase()}`); $('status').textContent = '';
   } catch { if (mine === turn) $('status').textContent = 'L’immagine non si è caricata. Ricarica la pagina per riprovare.'; return; }
   const ids = name => [...new Set([...$('picture').querySelectorAll(`[data-${name}]`)].map(g => g.dataset[name]))];
@@ -101,10 +101,13 @@ async function show() {
     ...ids('gate').map(id => toggle(GATES[id], open.has(id), on => on ? open.add(id) : open.delete(id))));
   apply();
 }
-/** Every place at once, in the light that is chosen; a click opens it. */
+/** Every place at once, in the light that is chosen, each made when it comes near; a click opens it. */
+let coming = null;
 function overview() {
+  const mine = turn, make = async image => { try { const url = URL.createObjectURL(new Blob([await drawing(image.dataset.key, light.key)], { type: 'image/svg+xml' })); image.onload = () => URL.revokeObjectURL(url); if (mine === turn) image.src = url; } catch { /* Its name is there all the same. */ } };
+  coming?.disconnect(); coming = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (isIntersecting) { coming.unobserve(target); make(target); } }, { rootMargin: '600px' });
   $('status').textContent = ''; $('all').replaceChildren(...scenes.map(item => {
-    const b = document.createElement('button'), image = new Image(), name = document.createElement('span'); b.type = 'button'; image.loading = 'lazy'; image.src = `./images/${item.key}-${light.key}.svg`; image.alt = ''; name.textContent = item.name;
+    const b = document.createElement('button'), image = new Image(), name = document.createElement('span'); b.type = 'button'; image.dataset.key = item.key; coming.observe(image); image.alt = ''; name.textContent = item.name;
     b.append(image, name); b.onclick = () => { scene = item; list(); show(); scrollTo(0, 0); }; return b;
   }));
 }

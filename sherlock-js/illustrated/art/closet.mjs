@@ -1,6 +1,7 @@
 // Room 9. Seen from its door, looking north. The dressing room of an actor.
 import { standing } from './cast.mjs';
 import { INK, Scene, WAVE, arc, box2, dark, pale, ring, trace } from './kit.mjs';
+import { NOW, at as hours } from './light.mjs';
 import { BRASS, PALMETTE, ROOM, WOOD, boards, stick } from './house-221b.mjs';
 
 const W = 1.5, D = 2.35, LOW = 2.3, HIGH = 2.95, PAPER = '#8a5630', WAVES = '#5a3118', N = -.2;
@@ -30,11 +31,12 @@ export function closet(light) {
   threshold(s);
   standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true], tricia: [.05, 1.75] });
   if (night) {
-    s.light('#2c3260', () => { for (const c of candles) s.pool(c, 760, 560, '#ffcf86', .8); s.pool([800, 700], 800, 330, '#c98a4c', .5); });
+    const dusk = NOW.key === 'evening'; s.light(dusk ? '#665672' : '#2c3260', () => { if (dusk) s.pool([800, 460], 900, 620, '#b98478', .6); for (const c of candles) s.pool(c, 760, 560, '#ffcf86', .8); s.pool([800, 700], 800, 330, '#c98a4c', .5); });
     for (const c of candles) s.pool(c, 80, 80, '#ffdc90', .85);
   } else {
     const soft = s.soft(16), door = box2(-.6, 0, 1.2, 1.95).map(p => back.screen(...p)), floor = [[-.62, D], [.62, D], [.56, .3], [-.56, .3]].map(([x, y]) => s.project([x, y, 0]));
-    s.light('#a89aa6', () => { s.poly2(door, { fill: '#fff0d2', op: .95, filter: soft, style: 'mix-blend-mode:screen' }); s.poly2(floor, { fill: '#ffefcf', op: .9, filter: soft, style: 'mix-blend-mode:screen' }); s.pool([800, 420], 900, 620, '#ffe2b4', .6); });
+    const { all, way, boards, air } = hours({ dawn: { all: '#8f8dac', way: '#f6dcd2', boards: '#f0d6ce', air: '#dcc6c8' }, morning: { all: '#a89aa6', way: '#fff0d2', boards: '#ffefcf', air: '#ffe2b4' }, afternoon: { all: '#ae9c98', way: '#ffe8bc', boards: '#ffe6b4', air: '#ffd8a0' } });
+    s.light(all, () => { s.poly2(door, { fill: way, op: .95, filter: soft, style: 'mix-blend-mode:screen' }); s.poly2(floor, { fill: boards, op: .9, filter: soft, style: 'mix-blend-mode:screen' }); s.pool([800, 420], 900, 620, air, .6); });
   }
   return s.svg('Small closet, 221B Baker Street');
 }

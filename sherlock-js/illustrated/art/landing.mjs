@@ -1,6 +1,7 @@
 // Room 7, "hall": the first-floor landing, from its south end. East is right.
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, air, at as hours } from './light.mjs';
 import { BRASS, HALL, PALMETTE, ROOM, WOOD, baluster, beyond, boards, ceiling, cornice, gas, newel, picture } from './house-221b.mjs';
 
 const E = 2.75, N = 5.1, H = 3.1, RAIL = .12, WEST = -1.25;
@@ -16,8 +17,8 @@ export function landing(light) {
   // The stair window.
   const wx = .15, ww = 1.05, wz = 1.05, wh = 1.25, open = [[wx, wz], [wx + ww, wz], ...arc(wx + ww / 2, wz + wh, ww / 2, ww / 2, 0, 180, 18)], glass = ['#b8323a', '#2f5fa8', '#d99a2b', '#3f8a5c'];
   north.poly(open.map(([a, b]) => [wx + ww / 2 + (a - wx - ww / 2) * 1.16, b < wz + .01 ? b - .05 : b + .07]), { fill: WOOD, stroke: INK, sw: 1.4 });
-  north.poly(open, { fill: night ? s.down([0, '#1c2c6e'], [1, '#5068b4']) : s.down([0, '#f3e2b4'], [1, '#fff4d6']), stroke: INK, sw: 1.2 });
-  if (night) north.poly(ring(wx + .72, wz + 1.25, .1), { fill: '#f1ecd2' }); else north.hatch(open, { angle: 90, gap: .12, op: .1 });
+  north.poly(open, { fill: s.down(...air([[0, '#f3e2b4'], [1, '#fff4d6']], [[0, '#1c2c6e'], [1, '#5068b4']], [0, .6, 1])), stroke: INK, sw: 1.2 });
+  if (NOW.key === 'night') north.poly(ring(wx + .72, wz + 1.25, .1), { fill: '#f1ecd2' }); else north.hatch(open, { angle: 90, gap: .12, op: .1 });
   const b = .13; for (let i = 0; i < 9; i++) for (const a of [wx, wx + ww - b]) north.rect(a, wz + i * wh / 9, b, wh / 9, { fill: glass[(i + (a > wx ? 2 : 0)) % 4], stroke: INK, sw: 1.6, fo: .92 });
   for (let i = 0; i < 4; i++) north.rect(wx + b + i * (ww - 2 * b) / 4, wz, (ww - 2 * b) / 4, b, { fill: glass[(i + 2) % 4], stroke: INK, sw: 1.6, fo: .92 });
   for (let i = 0; i < 9; i++) north.poly([...arc(wx + ww / 2, wz + wh, ww / 2, ww / 2, i * 20, i * 20 + 20, 4), ...arc(wx + ww / 2, wz + wh, ww / 2 - b, ww / 2 - b, i * 20 + 20, i * 20, 4)], { fill: glass[(i + 1) % 4], stroke: INK, sw: 1.6, fo: .92 });
@@ -47,17 +48,17 @@ export function landing(light) {
   clock(s, night);
   // Runner.
   const f = s.floor(.006); f.rect(.85, S, 1.0, N - S - .5, { fill: '#22365e', stroke: INK }).rect(.91, S, .88, N - S - .56, { fill: '#c79a4a' }).rect(.94, S, .82, N - S - .59, { fill: '#8c2a2a', stroke: INK, sw: .7 }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z'), trace('M.5 .3 L.65 .5 L.5 .7 L.35 .5 Z')], { size: .23, fill: 'none', stroke: '#c79a4a', sw: 1.2, half: false }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z')], { size: .23, half: false, stroke: '#c79a4a', sw: 1.3 }).hatch(box2(.85, S, 1, N - S - .5), { angle: 0, gap: .05, op: .22 });
-  if (!night) coloured(s, wx, ww, wz, wh, glass);
+  if (NOW.key === 'morning' || NOW.key === 'afternoon') coloured(s, wx, ww, wz, wh, glass);
   stairwell(s, r);
   standing(s, 'indoors', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true], tricia: [.48, 3] });
 
   if (night) {
-    s.light('#39406e', () => { s.pool(lamp, 720, 560, '#ffd58a', 1); s.pool([lamp[0], lamp[1] + 120], 1300, 760, '#c98f5a', .55); s.pool(north.screen(wx + ww / 2, wz + .8), 330, 330, '#7f97e0', .5); });
+    const dusk = NOW.key === 'evening', w = north.screen(wx + ww / 2, wz + .8); s.light(dusk ? '#75627e' : '#39406e', () => { if (dusk) { s.pool(w, 620, 520, '#ffae7c', .9); s.pool(w, 270, 360, '#ffe2cc', 1, { hold: .28 }); } s.pool(lamp, 720, 560, '#ffd58a', 1); s.pool([lamp[0], lamp[1] + 120], 1300, 760, '#c98f5a', .55); if (!dusk) s.pool(w, 330, 330, '#7f97e0', .5); });
     s.pool(lamp, 100, 100, '#ffe7a8', .9);
   } else {
-    const w = north.screen(wx + ww / 2, wz + .9);
-    s.light('#a4949c', () => { s.pool(w, 800, 620, '#fff0cc', .8); s.pool([1150, 420], 760, 560, '#f0cfa0', .5); s.pool([700, 640], 700, 240, '#ffe2b0', .5); });
-    s.pool(w, 260, 260, '#fff2cc', .4);
+    const w = north.screen(wx + ww / 2, wz + .9), { all, pane, side, floor, glare } = hours({ dawn: { all: '#8d8ba8', pane: '#ffe0d2', side: '#ccb8c0', floor: '#d8c4c8', glare: '#ffdccc' }, morning: { all: '#a4949c', pane: '#fff0cc', side: '#f0cfa0', floor: '#ffe2b0', glare: '#fff2cc' }, afternoon: { all: '#ac9890', pane: '#ffe8b4', side: '#f0c88c', floor: '#ffd898', glare: '#ffe8b0' } });
+    s.light(all, () => { s.pool(w, 800, 620, pane, .8); s.pool([1150, 420], 760, 560, side, .5); s.pool([700, 640], 700, 240, floor, .5); });
+    s.pool(w, 260, 260, glare, .4);
   }
   return s.svg('Hall on the first floor, 221B Baker Street');
 }
@@ -69,7 +70,7 @@ function closetWall(s) {
 
 /** Coloured light thrown on the boards by the stair window. */
 function coloured(s, wx, ww, wz, wh, glass) {
-  const land = (a, z) => { const t = z / .8; return [a + .12 * t, N - .72 * t, .008]; }, q = [], tint = (a, z, w, h, c) => q.push([box2(a, z, w, h).map(p => land(...p)), c]);
+  const land = (a, z) => { const t = z / .8; return [a + (NOW.key === 'afternoon' ? -.1 : .12) * t, N - .72 * t, .008]; }, q = [], tint = (a, z, w, h, c) => q.push([box2(a, z, w, h).map(p => land(...p)), c]);
   for (let i = 0; i < 9; i++) for (const [a, o] of [[wx, 0], [wx + ww - .13, 2]]) tint(a, wz + i * wh / 9, .13, wh / 9, glass[(i + o) % 4]); for (let i = 0; i < 4; i++) tint(wx + .13 + i * (ww - .26) / 4, wz, (ww - .26) / 4, .13, glass[(i + 2) % 4]);
   s.group({ style: 'mix-blend-mode:screen', filter: s.soft(2.5) }, () => { for (const [a, z, w, h] of [[wx + .15, wz + .15, ww / 2 - .17, .53], [wx + ww / 2 + .02, wz + .15, ww / 2 - .17, .53], [wx + .15, wz + .72, ww / 2 - .17, .5], [wx + ww / 2 + .02, wz + .72, ww / 2 - .17, .5]]) s.poly(box2(a, z, w, h).map(p => land(...p)), { fill: '#ffe6ae', op: .55 }); for (const [p, c] of q) s.poly(p, { fill: c, op: .75 }); });
 }
@@ -78,7 +79,7 @@ function clock(s, night) {
   const x = -.98, w = .28, y = N - w, d = .46, c = '#5b2c1a'; s.box([x, y, 0], [d, w, .5], c); s.box([x + .05, y + .04, .5], [d - .1, w - .04, 1.05], c); s.box([x, y, 1.55], [d, w, .5], c);
   const p = s.plane([x, y, 0]); // From below, the moulding hides the foot of the hood.
   s.loft([y + .1, y + .01].map(b => [[x, b, 2.11], [x + d, b, 2.11], [x + d / 2 + .03, b, 2.3], [x + d / 2 - .03, b, 2.3]]), c, { line: 1.2, gap: 9 }); s.box([x - .03, y - .03, 2.05], [d + .06, w + .03, .06], pale(c, .1));
-  p.poly(ring(d / 2, 1.8, .19, .19, 28), { fill: BRASS, stroke: INK, sw: 1.2 }).poly(ring(d / 2, 1.8, .165, .165, 28), { fill: '#f0e4c2', stroke: INK, sw: .8 }); const t = []; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; t.push([[d / 2 + Math.cos(a) * .13, 1.8 + Math.sin(a) * .13], [d / 2 + Math.cos(a) * .155, 1.8 + Math.sin(a) * .155]]); } p.lines(t, { sw: 1.8 }); p.hands(d / 2, 1.8, .165, night ? 11 : 8, night ? 10 : 5);
+  p.poly(ring(d / 2, 1.8, .19, .19, 28), { fill: BRASS, stroke: INK, sw: 1.2 }).poly(ring(d / 2, 1.8, .165, .165, 28), { fill: '#f0e4c2', stroke: INK, sw: .8 }); const t = []; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; t.push([[d / 2 + Math.cos(a) * .13, 1.8 + Math.sin(a) * .13], [d / 2 + Math.cos(a) * .155, 1.8 + Math.sin(a) * .155]]); } p.lines(t, { sw: 1.8 }); p.hands(d / 2, 1.8, .165, ...hours({ dawn: [6, 20], morning: [8, 5], afternoon: [3, 25], evening: [7, 15], night: [11, 10] }));
   const q = p.shift(0, 0, -.04); q.poly(trace(`M.1 .62 L.36 .62 L.36 1.36 C.34 1.48 .12 1.48 .1 1.36 Z`, 14), { fill: '#1a0e0b', stroke: BRASS, sw: 1.8 }).lines([[[d / 2, 1.42], [d / 2 + .02, .86]], [[.17, 1.4], [.17, 1.05]], [[.29, 1.4], [.29, .98]]], { stroke: BRASS, sw: 1.6 }).poly(ring(d / 2 + .02, .82, .055), { fill: BRASS, stroke: INK }); for (const [a, z] of [[.17, .95], [.29, .88]]) q.rect(a - .022, z, .044, .12, { fill: BRASS, stroke: INK, sw: .8 }); p.panel(.08, .1, d - .16, .3, c);
 }
 

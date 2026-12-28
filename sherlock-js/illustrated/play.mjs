@@ -128,7 +128,7 @@ const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: 
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
-  const [data, scenes] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point }); words = commandWords(data.dictionary);
+  const [data, { scenes }] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point }); words = commandWords(data.dictionary);
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');

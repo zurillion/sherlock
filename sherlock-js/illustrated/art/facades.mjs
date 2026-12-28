@@ -4,6 +4,7 @@
 import { HOUSES, ground } from '../area/leatherhead.mjs';
 import { LOOKS, Interior } from './interior.mjs';
 import { INK, arc, box2, dark, dice, mix, pale, ring } from './kit.mjs';
+import { NOW, at, hue } from './light.mjs';
 import { Masonry, block, chimney, cutBy, within } from './masonry.mjs';
 
 const STONE = '#dccfa8', OAK = '#5b3520', IRON = '#2a2830', LAMPLIGHT = '#ffcd76';
@@ -44,9 +45,10 @@ const framed = (fill, z, { step = .82, posts = true, brace = [] } = {}) => (p, q
 export const lancet = (c, h, z, rise, n = 7) => { const R = (h * h + rise * rise) / (2 * h), at = m => Array.from({ length: n + 1 }, (_, i) => { const y = rise * i / n; return [c + m * (h - R + Math.sqrt(Math.max(0, R * R - y * y))), z + y]; }); return [...at(1), ...at(-1).reverse().slice(1)]; };
 function glazing(p, a, b, w, h, v, { lit, frame = '#efe6cb', panes = [1, 1], curtain = '#e9dfc2', lattice, dim, wood }) {
   const f = Math.min(.07, w * .09), day = '#56645f', c = q => v.c(q), glow = lit && v.night, S = v.house.s; p.rect(a, b, w, h, { fill: c(frame), stroke: v.ink, sw: .9 }); const x = a + f, y = b + f, W = w - 2 * f, H = h - 2 * f;
-  p.rect(x, y, W, H, { fill: glow ? dim ? '#b8803c' : LAMPLIGHT : v.night ? c('#2a3a6e') : v.house.s.gradient('linear', [[0, c('#8fa3a0')], [.5, c(day)], [1, c('#39433f')]], { x1: .2, y1: 0, x2: .6, y2: 1 }), stroke: v.ink, sw: .6 });
-  if (v.k > 9 && curtain) { if (glow) p.lines(Array.from({ length: 7 }, (_, i) => [[x + W * (i + .7) / 7.4, y], [x + W * (i + .7) / 7.4, y + H]]), { stroke: '#a0661f', sw: .9, op: .6 }); else for (const m of [0, 1]) { const X = t => m ? x + W - t : x + t; p.poly([[X(0), y], [X(W * .1), y], [X(W * .16), y + H * .45], [X(W * .3), y + H], [X(0), y + H]], { fill: c(v.night ? '#4a5686' : curtain), stroke: v.ink, sw: .5 }); } }
-  if (!v.night) p.poly([[x + W * .08, y + H * .5], [x + W * .55, y + H], [x + W * .8, y + H], [x + W * .08, y + H * .2]], { fill: '#f3f0dc', op: .26 });
+  p.rect(x, y, W, H, { fill: glow ? dim ? '#b8803c' : LAMPLIGHT : NOW.key === 'night' ? c('#2a3a6e') : v.house.s.gradient('linear', [[0, c(hue('#8fa3a0', '#5a6ab0'))], [.5, c(hue(day, '#2a3a6e'))], [1, c(hue('#39433f', '#1b2450'))]], { x1: .2, y1: 0, x2: .6, y2: 1 }), stroke: v.ink, sw: .6 });
+  if (v.k > 9 && curtain) { if (glow) p.lines(Array.from({ length: 7 }, (_, i) => [[x + W * (i + .7) / 7.4, y], [x + W * (i + .7) / 7.4, y + H]]), { stroke: '#a0661f', sw: .9, op: .6 }); else for (const m of [0, 1]) { const X = t => m ? x + W - t : x + t; p.poly([[X(0), y], [X(W * .1), y], [X(W * .16), y + H * .45], [X(W * .3), y + H], [X(0), y + H]], { fill: c(hue(curtain, '#4a5686')), stroke: v.ink, sw: .5 }); } }
+  // The sky in the glass, and the low sun that sets it on fire.
+  const fire = v.sun > .3 && { dawn: ['#ffc9a8', .6], evening: ['#ffa354', .75] }[NOW.key]; if (NOW.key !== 'night' && (!glow || !v.night)) p.poly([[x + W * .08, y + H * .5], [x + W * .55, y + H], [x + W * .8, y + H], [x + W * .08, y + H * .2]], { fill: fire ? fire[0] : '#f3f0dc', op: fire ? fire[1] : .26 });
   if (lattice) { const l = [], g = clear(v, .13, 6), n = Math.ceil((W * 1.5 + H) / g); for (let i = 0; i <= n; i++) for (const m of [1, -1]) { const s = i * g, q = [[0, s], [s / 1.5, 0]]; let [[x0, y0], [x1, y1]] = q; if (y0 > H) { x0 = (s - H) / 1.5; y0 = H; } if (x1 > W) { y1 = s - W * 1.5; x1 = W; } if (y1 > H || x0 > W) continue; l.push([[m > 0 ? x + x0 : x + W - x0, y + y0], [m > 0 ? x + x1 : x + W - x1, y + y1]]); } p.lines(l, { sw: .9, op: .85, stroke: v.ink }); }
   const [m, n] = panes, l = []; for (let i = 1; i < m; i++) l.push([x + W * i / m - .02, y, x + W * i / m + .02, y + H]); for (let i = 1; i < n; i++) l.push([x, y + H * i / n - .018, x + W, y + H * i / n + .018]); if (!lattice || m > 1) p.polys(l.map(([x0, y0, x1, y1]) => box2(x0, y0, x1 - x0, y1 - y0)), { fill: c(wood ?? frame), stroke: v.ink, sw: .5 });
   // The light of this window, and five points of it: what is painted from here on may hide them.

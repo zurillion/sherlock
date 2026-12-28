@@ -4,11 +4,12 @@
 // the yard, the stables and the van are ours: the arch is the one of the picture of the first game.
 // Everything stands where area/parliament.mjs puts it: x to the east, y to the north.
 import { BLOCKS, CLOCK, CLUB, GATE, GROUNDS, LAMPS, LION, MANSARD, PAVILIONS, POLICE, STABLES, STREET, TREES, TURN, VAN, WALLS, view } from '../area/parliament.mjs';
+import { hue } from './light.mjs';
 import { drum, frustum } from './masonry.mjs';
 import { Pile } from './pile.mjs';
-import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, doorway, leaf, paint, pale, pane, lantern, ring, slates, sunIn, terrace, tiers, townScene } from './town.mjs';
+import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, doorway, leaf, paint, pale, pane, lantern, ring, slates, terrace, tiers, townScene } from './town.mjs';
 
-const SUN = sunIn(TURN), STONE = '#e2d9c0', RED = '#a04a33', GRANITE = '#aaa69c', LEAD = '#5b5f6b', GOLD = '#e9c56a';
+const STONE = '#e2d9c0', RED = '#a04a33', GRANITE = '#aaa69c', LEAD = '#5b5f6b', GOLD = '#e9c56a';
 /** The courses of stone in the brick of the police, from the top of the granite upwards. */
 const stripes = (from, to, gap = 1.5, h = .46) => Array.from({ length: Math.ceil((to - from) / gap) }, (_, i) => [from + i * gap, h, STONE]);
 const banded = (from, to, gap, h) => bricks(RED, { bands: stripes(from, to, gap, h) });
@@ -51,7 +52,7 @@ function club(T) {
     fronts: Object.fromEntries([['W', -y1, y1 - y0, 3], ['N', -x1, x1 - x0, 6]].map(([side, a, w, n]) => [side, (p, v, m) => {
       const at = Array.from({ length: n }, (_, i) => a + w * (i + .5) / n), C = q => v.c(q), door = side === 'N' ? 4 : -1; at.forEach((x, i) => { if (i === door) doorway(null, p, x, PAVE + .3, 1.5, 2.6, v, { style: 'fan', trim: pale(c, .2), wood: '#2a3a34', lit: true }); else pane(p, x, 1.5, 1.75, 1.95, v, { head: 'round', trim: pale(c, .15), lit: i % 2 === 0, curtain: '#7a2a30', rows: 4 });
         const z = 6.05; pane(p, x, z, 1.6, 2.75, v, { trim: pale(c, .15), lit: i !== 1, curtain: '#7a2a30', rows: 4, sill: false }); const g = p.shift(0, 0, .12), t = z + 2.98; g.rect(x - 1.15, t, 2.3, .14, { fill: C(pale(c, .1)), stroke: v.ink, sw: .8 }); g.poly(i % 2 ? [[x - 1.15, t + .14], [x + 1.15, t + .14], [x, t + .72]] : [[x - 1.15, t + .14], [x + 1.15, t + .14], ...arc(x, t + .1, 1.15, .52, 5, 175, 12)], { fill: C(c), stroke: v.ink, sw: .8 }); for (const s of [-1, 1]) p.shift(0, 0, .06).rect(x + s * 1 - .11, z - .1, .22, 3.08, { fill: C(pale(c, .1)), stroke: v.ink, sw: .7 });
-        pane(p, x, 11, 1.4, 1.85, v, { trim: pale(c, .15), lit: i === 1, curtain: '#e9dfc2', hood: pale(c, .1) }); p.poly(ring(x, 14.5, .78, .5, 24), { fill: C(pale(c, .12)), stroke: v.ink, sw: .8 }).poly(ring(x, 14.5, .56, .34, 20), { fill: v.night ? C('#27346a') : C('#5d6966'), stroke: v.ink, sw: .8 }); if (v.k > 14) p.lines([[[x - .56, 14.5], [x + .56, 14.5]], [[x, 14.16], [x, 14.84]]], { stroke: C(CREAM), sw: 1.4 }); });
+        pane(p, x, 11, 1.4, 1.85, v, { trim: pale(c, .15), lit: i === 1, curtain: '#e9dfc2', hood: pale(c, .1) }); p.poly(ring(x, 14.5, .78, .5, 24), { fill: C(pale(c, .12)), stroke: v.ink, sw: .8 }).poly(ring(x, 14.5, .56, .34, 20), { fill: C(hue('#5d6966', '#27346a')), stroke: v.ink, sw: .8 }); if (v.k > 14) p.lines([[[x - .56, 14.5], [x + .56, 14.5]], [[x, 14.16], [x, 14.84]]], { stroke: C(CREAM), sw: 1.4 }); });
       // Brackets under the cornice; balusters over it, and on the balcony.
       if (v.k > 7) { const q = p.shift(0, 0, .2), l = []; for (let u = a + .25; u < a + w; u += .62) l.push(box2(u, low - .62, .2, .5)); q.polys(l, { fill: C(pale(c, .08)), stroke: v.ink, sw: .6 }); const b = []; for (let u = a + .2; u < a + w - .2; u += .34) if (Math.abs(((u - a) / (w / n)) % 1 - .5) < .4) b.push(box2(u, low + .55, .16, .72)); p.polys(b, { fill: C(dark(c, .3)), stroke: v.ink, sw: .5 }); }
       void m; }])) });
@@ -71,7 +72,7 @@ function clock(T) {
 function range(T) {
   const [x0, y0, x1, y1] = GATE.range, { half, spring, crown } = GATE.arch, wall = banded(5.3, GATE.low, 1.3, .3), under = '#2a211f';
   T.house({ name: 'range of the arch', rect: GATE.range, low: GATE.low, base: 0, roof: { axis: 'y', top: GATE.low + 3, over: .3 }, wall, tiles: slates(LEAD), edge: STONE, reach: { W: .3, E: .3 }, seed: 31, fronts: { W: (p, v) => { const s = p.scene, hole = (r, up) => [[-r, 0], [r, 0], ...arc(0, spring, r, crown - spring + up, 0, 180, 18)];
-    p.poly(hole(half + .55, .55), { fill: v.c(STONE), stroke: v.ink, sw: .9 }).poly(hole(half, 0), { fill: v.c(under), stroke: v.ink, sw: .9 }); s.clip2(hole(half, 0).map(([a, b]) => p.screen(a, b)), () => { const far = [[x1, -half, 0], [x1, half, 0], ...arc(0, spring, half, crown - spring, 0, 180, 18).map(([y, z]) => [x1, y, z])], F = q => s.poly(q, { fill: v.night ? v.c('#3a4a86') : v.c('#e6d9b2') }); F(far); s.poly([[x1, -half, 0], [x1, half, 0], [x1, half, 1.45], [x1, -half, 1.45]], { fill: v.c(v.night ? '#4a4660' : '#cdb27c') });
+    p.poly(hole(half + .55, .55), { fill: v.c(STONE), stroke: v.ink, sw: .9 }).poly(hole(half, 0), { fill: v.c(under), stroke: v.ink, sw: .9 }); s.clip2(hole(half, 0).map(([a, b]) => p.screen(a, b)), () => { const far = [[x1, -half, 0], [x1, half, 0], ...arc(0, spring, half, crown - spring, 0, 180, 18).map(([y, z]) => [x1, y, z])], F = q => s.poly(q, { fill: v.c(hue('#e6d9b2', '#3a4a86')) }); F(far); s.poly([[x1, -half, 0], [x1, half, 0], [x1, half, 1.45], [x1, -half, 1.45]], { fill: v.c(hue('#cdb27c', '#4a4660')) });
     s.poly([[x0, -half, 0], [x0, half, 0], [x1, half, 0], [x1, -half, 0]], { fill: v.c('#5d564e') }); }); p.lines(Array.from({ length: 6 }, (_, i) => [[half, i * .48 + .4], [half + .55, i * .48 + .4]]).concat(Array.from({ length: 6 }, (_, i) => [[-half, i * .48 + .4], [-half - .55, i * .48 + .4]])), { sw: .8, stroke: v.ink }); if (v.k > 6) p.text('METROPOLITAN POLICE', 0, 5.72, .42, { 'text-anchor': 'middle', fill: v.c('#3a2a22'), 'font-weight': 700 }); for (const y of [-2.6, 0, 2.6]) pane(p, y, 6.5, 1.1, 1.7, v, { trim: STONE, lit: y === 0 }); } } });
 }
 /** The offices of 1890: granite, stripes, turrets on the corners, a gable on the south front, three rows of dormers. */
@@ -148,5 +149,5 @@ export const STAND = {
   10: { holmes: [-13.7, -3.4], watson: [-13.75, -2.5], lestrade: [-13.9, -4.6], tricia: [-14.3, -5.4], basil: [-14.9, -6.4], major: [-15.2, -8] },
   11: { holmes: [46.6, -.1], watson: [45.2, .8], lestrade: [48, -1.1], tricia: [47.1, -2.7], basil: [47.6, 3], major: [50.3, -3] },
 };
-export const parliamentStreet = townScene(10, 'Parliament Street', view(10), { sun: SUN, haze: 135 }, T => { street(T); T.cabs({ front: { at: [-12.1, -12.4], heading: 90 }, back: { at: [-12.1, -19.4], heading: 90 } }); T.people(STAND[10], { z: PAVE }); }, { warm: [620, 360] });
-export const scotlandYard = townScene(11, 'Scotland Yard', view(11), { sun: SUN, haze: 135 }, T => { yard(T); T.people(STAND[11], { z: 0 }); }, { warm: [760, 420], wet: .5, mist: [[1000, 505, 300, 18, .5]] });
+export const parliamentStreet = townScene(10, 'Parliament Street', view(10), { turn: TURN, haze: 135 }, T => { street(T); T.cabs({ front: { at: [-12.1, -12.4], heading: 90 }, back: { at: [-12.1, -19.4], heading: 90 } }); T.people(STAND[10], { z: PAVE }); }, { warm: [620, 360] });
+export const scotlandYard = townScene(11, 'Scotland Yard', view(11), { turn: TURN, haze: 135 }, T => { yard(T); T.people(STAND[11], { z: 0 }); }, { warm: [760, 420], wet: .5, mist: [[1000, 505, 300, 18, .5]] });

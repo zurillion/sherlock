@@ -9,11 +9,12 @@ import { Figure } from './figure.mjs';
 import { phaeton, police } from './four-wheels.mjs';
 import { hills } from './ground.mjs';
 import { sky } from './leatherhead.mjs';
+import { NOW, at as hours, hue } from './light.mjs';
 import { block } from './masonry.mjs';
 import { flower, foliage, plant } from './plants.mjs';
-import { CREAM, INK, bricks, boarded, box2, dark, dice, mix, paint, pale, pane, ring, slates, sunIn, tiers, Town, townScene } from './town.mjs';
+import { CREAM, INK, bricks, boarded, box2, dark, dice, mix, paint, pale, pane, ring, slates, tiers, Town, townScene } from './town.mjs';
 
-const SUN = sunIn(TURN), BRICK = '#a5583c', BOARD = '#d9d0b8', TAR = '#4b433d', OAK = '#7a5c3e', STONE = '#d9d0b8', GREEN = '#66793c', MEADOW = '#8b9a52', EARTH = '#7d6a48', WATER = '#5d7f82', POST = '#e9e4d3';
+const BRICK = '#a5583c', BOARD = '#d9d0b8', TAR = '#4b433d', OAK = '#7a5c3e', STONE = '#d9d0b8', GREEN = '#66793c', MEADOW = '#8b9a52', EARTH = '#7d6a48', WATER = '#5d7f82', POST = '#e9e4d3';
 /** Who the game can bring here, where the picture gives them room: [x, y, turned to the left, ground]. */
 export const STAND = { 103: { holmes: [-.7, 3.3], watson: [-1.85, 2.35], lestrade: [1.95, 3.3, true], straker: [-3.1, 2.3], basil: [.75, 9.3], german: [1.75, 9.7, true] } };
 /** Where the carriages stand: the back axle, and where they look. */
@@ -29,8 +30,8 @@ function ground(T) {
   for (const y of YARD) T.ground('gravel', y, { run: 'y' });
   // The bank on the side of the mill, the stream, and the meadow that comes down to it.
   for (const [a, b] of [[-90, MILL.rect[0]], [MILL.rect[2], b0], [b1, 90]]) piece([[a, w1, z], [b, w1, z], [b, w1 + steep, 0], [a, w1 + steep, 0]], mix(EARTH, MEADOW, .35));
-  for (const [a, b] of [[-90, b0], [b1, 90]]) T.ground('water', [a, w0, b, w1], { z, color: WATER });
-  { const f = s.floor(z), [m0, , m1] = MILL.rect, q = T.veil(night ? '#2c2f45' : mix(WATER, BRICK, .42), 16); f.poly([[m0, 10.2], [m1 - .3, 10.2], [m1, w1 + .2], [m0, w1 + .2]], { fill: q, stroke: undefined, sw: undefined, op: .75 }); const l = (n, x0, x1, y0, y1, w) => Array.from({ length: n }, () => { const x = r.range(x0, x1), y = r.range(y0, y1); return [[x, y], [x + w * (.5 + r()), y]]; }); f.lines(l(60, -30, -.6, w0 + .1, w1 - .1, .9), { stroke: T.veil(pale(WATER, .55), 12), sw: 1.2, op: .7 }).lines(l(40, -30, -.6, w0 + .1, w1 - .1, 1.2), { stroke: T.veil(dark(WATER, .4), 12), sw: 1.1, op: .55 }); }
+  for (const [a, b] of [[-90, b0], [b1, 90]]) T.ground('water', [a, w0, b, w1], { z, color: hours({ dawn: '#97a1ae', morning: WATER, afternoon: '#6a898a', evening: '#c08f8c', night: WATER }) });
+  { const f = s.floor(z), [m0, , m1] = MILL.rect, q = T.veil(hue(mix(WATER, BRICK, .42), '#2c2f45'), 16); f.poly([[m0, 10.2], [m1 - .3, 10.2], [m1, w1 + .2], [m0, w1 + .2]], { fill: q, stroke: undefined, sw: undefined, op: .75 }); const l = (n, x0, x1, y0, y1, w) => Array.from({ length: n }, () => { const x = r.range(x0, x1), y = r.range(y0, y1); return [[x, y], [x + w * (.5 + r()), y]]; }); f.lines(l(60, -30, -.6, w0 + .1, w1 - .1, .9), { stroke: T.veil(pale(WATER, .55), 12), sw: 1.2, op: .7 }).lines(l(40, -30, -.6, w0 + .1, w1 - .1, 1.2), { stroke: T.veil(dark(WATER, .4), 12), sw: 1.1, op: .55 }); }
   const chop = [-90, -40, -26, -18, -12, -7, V]; for (let i = 0; i + 1 < chop.length; i++) for (const [t0, t1, c] of [[0, .4, MEADOW], [.4, .8, dark(MEADOW, .07)], [.8, 1, mix(MEADOW, EARTH, .5)]]) { const P = (x, t) => [x, slope + (w0 - slope) * t, z * t]; piece([P(chop[i], t0), P(chop[i + 1], t0), P(chop[i + 1], t1), P(chop[i], t1)], c); }
   piece([[7.8, east, 0], [90, east, 0], [90, w0, z], [7.8, w0, z]], dark(MEADOW, .06)); T.ground('grass', [-90, -60, 0, slope], { color: MEADOW, run: 'y' }).ground('grass', [V, slope, 0, d0], { color: MEADOW, run: 'y' }).ground('grass', [6, -60, 120, 1.4], { color: MEADOW }).ground('grass', [6, 5, 120, east], { color: MEADOW }).ground('grass', [6, east, 7.8, d0], { color: MEADOW, run: 'y' });
   // The flat grass beside the road hides the foot of the bank from here.
@@ -121,17 +122,17 @@ function carriages(T) {
   T.add(foot(P, .85, 4.9), [0, 2.9], s => T.waiting.push(police(s, P, T.night)), 'cab of the police');
   T.add(foot(B, .95, 4.9), [0, 2.4], s => s.group({ 'data-who': 6, 'data-at': 'standing', 'data-pose': 'alone', display: 'none' }, () => phaeton(s, B.at, B.heading, T.night)), 'phaeton');
 }
-export const oldMillRoad = townScene(103, 'Old Mill Road', view(103), { sun: SUN, haze: 150, air: '#e6e0c2', dusk: '#6b7fc0' }, (T, s) => {
+export const oldMillRoad = townScene(103, 'Old Mill Road', view(103), { turn: TURN, haze: 150, air: '#e6e0c2', dusk: '#6b7fc0' }, (T, s) => {
   ground(T); mill(T); wheel(T); farm(T); bridge(T); HEDGES.forEach(h => { if (T.deep([h.rect[0], h.rect[3], 0]) > 1) hedge(T, h); }); signpost(T); milestone(T); telegraph(T); carriages(T);
-  PLANTS.map((p, i) => [p, i]).sort(([a], [b]) => T.deep([...b.at, 0]) - T.deep([...a.at, 0])).forEach(([p, i]) => { const at = [...p.at, p.at[1] > STREAM.slope && p.at[1] < 8.6 && (p.at[0] < 0 || p.at[1] > STREAM.east) ? STREAM.z * (p.at[1] - 2.4) / 6.2 : 0]; if (T.deep(at) > 1) T.add(ring(...p.at, p.r / 2, p.r / 2, 10), [at[2], p.h], () => plant(s, p, at, { veil: T.veil, night: T.night, sun: SUN, r: dice(300 + i) }), p.kind); });
-  const g = dice(12); for (const x of [-20.6, -20.1, -19.5, -11.6, -11.2, -10.9, -6.9, -6.5, -4.9, -4.5, -4.2]) { const y = 8.45 + g() * .2; T.add(ring(x, y, .12, .12, 6), [STREAM.z, -.3], () => flower(s, 'rush', [x, y, STREAM.z + .12], .3, { veil: T.veil, night: T.night, sun: SUN, r: g }), 'rush'); }
+  PLANTS.map((p, i) => [p, i]).sort(([a], [b]) => T.deep([...b.at, 0]) - T.deep([...a.at, 0])).forEach(([p, i]) => { const at = [...p.at, p.at[1] > STREAM.slope && p.at[1] < 8.6 && (p.at[0] < 0 || p.at[1] > STREAM.east) ? STREAM.z * (p.at[1] - 2.4) / 6.2 : 0]; if (T.deep(at) > 1) T.add(ring(...p.at, p.r / 2, p.r / 2, 10), [at[2], p.h], () => plant(s, p, at, { veil: T.veil, night: T.night, turn: TURN, r: dice(300 + i) }), p.kind); });
+  const g = dice(12); for (const x of [-20.6, -20.1, -19.5, -11.6, -11.2, -10.9, -6.9, -6.5, -4.9, -4.5, -4.2]) { const y = 8.45 + g() * .2; T.add(ring(x, y, .12, .12, 6), [STREAM.z, -.3], () => flower(s, 'rush', [x, y, STREAM.z + .12], .3, { veil: T.veil, night: T.night, turn: TURN, r: g }), 'rush'); }
   T.people(STAND[103], { z: 0, dress: 'street' });
 }, { day: '#d3cdc4', dusk: '#4356a0', warm: [760, 380], wet: 0, mist: [[420, 560, 420, 16, .4]], pools: [] });
 
 /** The same place from the window of the cab, as it stops before the yard: the mill, and Basil's carriage with the
  *  two of them beside it, for as long as the game leaves them there. The scene has its eye in the cab, that goes north to south. */
 export function fromTheCab(s, night) {
-  const keep = s.glows, T = new Town(s, { night, sun: SUN, seed: 9, haze: 150, air: '#e6e0c2', dusk: '#6b7fc0' }), man = ([x, y], flip, draw) => s.stand([x, y, 0], () => { const [X, Y] = s.project([x, y, 0]), k = s.scale([x, y, 0]) / 100, f = new Figure(s.id('m')); f.grip = 'knob'; f.back = flip; draw(f); s.poly(ring(x, y, .34, .2, 28).map(p => [...p, .003]), { fill: '#100a0c', op: .42 }).raw(`<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})">${f.svg()}</g>`); }), of = id => ({ 'data-in': 103, 'data-object': id });
+  const keep = s.glows, T = new Town(s, { night, turn: TURN, seed: 9, haze: 150, air: '#e6e0c2', dusk: '#6b7fc0' }), man = ([x, y], flip, draw) => s.stand([x, y, 0], () => { const [X, Y] = s.project([x, y, 0]), k = s.scale([x, y, 0]) / 100, f = new Figure(s.id('m')); f.grip = 'knob'; f.back = flip; draw(f); s.poly(ring(x, y, .34, .2, 28).map(p => [...p, .003]), { fill: '#100a0c', op: .42 }).raw(`<g transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})">${f.svg()}</g>`); }), of = id => ({ 'data-in': 103, 'data-object': id });
   T.ground('grass', [-90, 12, 0, 60], { color: MEADOW, run: 'y' }); for (const y of YARD) T.ground('gravel', y, { run: 'y' }); T.ground('road', [0, 0, 6, 60], { run: 'y', color: DUST }); mill(T);
   T.add([-5.6, 14.6, .1, 22], [0, 2.4], () => s.group(of(6), () => phaeton(s, CARRIAGES.basil.at, CARRIAGES.basil.heading, night)), 'phaeton'); T.add(box2(.3, 19.9, .6, .6), [0, 1.95], () => s.group(of(6), () => man([.6, 20.25], true, f => STANDING.basil.street(f))), 'basil'); T.add(box2(.5, 19.1, .6, .6), [0, 1.95], () => s.group(of(104), () => man([.8, 19.45], false, f => STANDING.german.home(f))), 'german'); T.paint(); s.glows = keep;
 }

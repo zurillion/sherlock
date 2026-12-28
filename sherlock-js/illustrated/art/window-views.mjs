@@ -1,6 +1,7 @@
 // What passes, or stands, behind the windows of a train. Each view is drawn on the plane
 // of the window, p: x along the train, z up; the eye is level with z = 1.25.
 import { INK, Scene, arc, box2, dark, mix, pale, ring } from './kit.mjs';
+import { NOW, air, hue } from './light.mjs';
 
 const A = -.86, B = .86, W = B - A;
 const sky = (s, p, stops) => { const [x, y0] = p.screen(A, 2), [x1, y1] = p.screen(B, .96); s.raw(`<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" fill="${s.down(...stops)}"/>`); };
@@ -11,15 +12,15 @@ function tree(p, r, x, z, h, color, night) {
   p.rect(x - h * .035, z, h * .07, h * .4, { fill: '#4a3424', stroke: INK, sw: .6 });
   const blobs = [[0, .62, .3], [-.2, .5, .22], [.2, .5, .22], [-.1, .8, .2], [.12, .78, .2]]; p.polys(blobs.map(([a, b, q]) => ring(x + a * h, z + b * h, q * h, q * h * .9, 14)), { fill: color, stroke: INK, sw: 1.6 }); p.polys(blobs.map(([a, b, q]) => ring(x + a * h, z + b * h, q * h, q * h * .9, 14)), { fill: color });
   p.polys(blobs.slice(1, 4).map(([a, b, q]) => ring(x + a * h + q * h * .25, z + b * h - q * h * .3, q * h * .6, q * h * .5, 12)), { fill: dark(color, .3), op: .7 });
-  const l = []; for (let i = 0; i < 9; i++) { const a = r.range(-.3, .3) * h, b = r.range(.4, .9) * h; l.push(arc(x + a, z + b, h * .05, h * .04, 200, 340, 4)); } p.lines(l, { sw: .6, op: night ? .4 : .65 });
+  const l = []; for (let i = 0; i < 9; i++) { const a = r.range(-.3, .3) * h, b = r.range(.4, .9) * h; l.push(arc(x + a, z + b, h * .05, h * .04, 200, 340, 4)); } p.lines(l, { sw: .6, op: NOW.key === 'night' ? .4 : .65 });
 }
 const wisp = (s, p, list, color, op) => { const f = s.soft(5); s.group({ filter: f, op }, () => { for (const [x, z, a, b] of list) p.poly(ring(x, z, a, b, 18), { fill: color }); }); };
 
 export function country(s, p, night) {
-  const r = s.random, tone = c => night ? mix(c, '#1b2450', .68) : c;
-  sky(s, p, night ? [[0, '#141d52'], [.7, '#33468f'], [1, '#5a6cb0']] : [[0, '#8fb3b8'], [.55, '#e4dcb4'], [.75, '#f6e3b0']]);
-  if (night) { p.poly(ring(.6, 1.6, .035, .035, 20), { fill: '#f6efcc', stroke: INK, sw: .7 }); for (let i = 0; i < 26; i++) p.poly(ring(r.range(A, B), r.range(1.45, 1.98), .0025, .0025, 6), { fill: '#e8ecff' }); }
-  else for (const [x, z, k] of [[-.62, 1.56, 1], [.1, 1.62, .8], [.6, 1.52, 1.1]]) { p.polys([[0, 0, .1, .02], [-.05, .015, .05, .022], [.04, .018, .055, .026]].map(([a, b, q, t]) => ring(x + a * k, z + b * k, q * k, t * k, 16)), { fill: '#fbf2d6' }); p.lines([[[x - .1 * k, z - .012], [x + .1 * k, z - .012]], [[x - .06 * k, z - .02], [x + .05 * k, z - .02]]], { sw: .6, op: .35 }); }
+  const r = s.random, tone = c => hue(c, mix(c, '#1b2450', .68));
+  sky(s, p, air([[0, '#8fb3b8'], [.55, '#e4dcb4'], [.75, '#f6e3b0']], [[0, '#141d52'], [.7, '#33468f'], [1, '#5a6cb0']]));
+  if (NOW.key === 'night') { p.poly(ring(.6, 1.6, .035, .035, 20), { fill: '#f6efcc', stroke: INK, sw: .7 }); for (let i = 0; i < 26; i++) p.poly(ring(r.range(A, B), r.range(1.45, 1.98), .0025, .0025, 6), { fill: '#e8ecff' }); }
+  else for (const [x, z, k] of [[-.62, 1.56, 1], [.1, 1.62, .8], [.6, 1.52, 1.1]]) { p.polys([[0, 0, .1, .02], [-.05, .015, .05, .022], [.04, .018, .055, .026]].map(([a, b, q, t]) => ring(x + a * k, z + b * k, q * k, t * k, 16)), { fill: NOW.clouds?.[0] ?? '#fbf2d6' }); p.lines([[[x - .1 * k, z - .012], [x + .1 * k, z - .012]], [[x - .06 * k, z - .02], [x + .05 * k, z - .02]]], { sw: .6, op: .35 }); }
   // The downs, then the fields between their hedges.
   p.poly(ridge(1.37, .05, 1.1), { fill: tone('#8fa39a'), stroke: INK, sw: .7 }).poly(ridge(1.32, .035, 3.4), { fill: tone('#8d9f62'), stroke: INK, sw: .9 }); p.hatch(ridge(1.32, .035, 3.4), { angle: 20, gap: .02, op: .25 });
   // A village: the church and two roofs among the trees.
@@ -37,13 +38,13 @@ export function country(s, p, night) {
   p.rect(A, .9, W, .165, { fill: tone('#6d7a3c') }); const f = s.soft(1.6), streak = [];
   s.group({ filter: f }, () => { for (let i = 0; i < 40; i++) { const x = r.range(A, B), z = r.range(.96, 1.06), w = r.range(.08, .3); streak.push([[x, z], [x + w, z]]); } p.lines(streak, { stroke: tone('#c6c07a'), sw: 2, op: .5 }); p.rect(-.13, .9, .024, 1.2, { fill: tone('#4a3626'), op: .85 }).rect(-.2, 1.86, .165, .02, { fill: tone('#4a3626'), op: .85 }).rect(-.2, 1.78, .165, .02, { fill: tone('#4a3626'), op: .85 }); });
   for (const z of [1.84, 1.77, 1.62, 1.56]) p.line(Array.from({ length: 25 }, (_, i) => { const x = A + W * i / 24; return [x, z - .16 * (1 - ((x + .12) / 1.1) ** 2) * (Math.abs(x + .12) / 1.1) * 1.4]; }), { sw: .8, op: .75 });
-  wisp(s, p, [[-.7, 1.92, .22, .05], [-.42, 1.87, .24, .055], [-.1, 1.9, .22, .05], [.2, 1.94, .24, .05], [-.62, 1.66, .16, .02]], night ? '#8f9cd0' : '#fffaf0', night ? .4 : .75);
+  wisp(s, p, [[-.7, 1.92, .22, .05], [-.42, 1.87, .24, .055], [-.1, 1.9, .22, .05], [.2, 1.94, .24, .05], [-.62, 1.66, .16, .02]], hue('#fffaf0', '#8f9cd0'), night ? .4 : .75);
 }
 
 /** The engine pushes the train from one platform to the other, past the goods yard. */
 export function siding(s, p, night) {
-  const tone = c => night ? mix(c, '#1b2450', .62) : c, r = s.random;
-  sky(s, p, night ? [[0, '#141d52'], [1, '#46589f']] : [[0, '#9db7b4'], [.7, '#efdfb2']]); p.poly(ridge(1.33, .03, 2), { fill: tone('#93a487'), stroke: INK, sw: .7 }); for (const [x, h] of [[-.8, .18], [-.66, .14], [.78, .2]]) tree(p, r, x, 1.27, h, tone('#64803f'), night);
+  const tone = c => hue(c, mix(c, '#1b2450', .62)), r = s.random;
+  sky(s, p, air([[0, '#9db7b4'], [.7, '#efdfb2']], [[0, '#141d52'], [1, '#46589f']])); p.poly(ridge(1.33, .03, 2), { fill: tone('#93a487'), stroke: INK, sw: .7 }); for (const [x, h] of [[-.8, .18], [-.66, .14], [.78, .2]]) tree(p, r, x, 1.27, h, tone('#64803f'), night);
   // The goods shed and its water tower.
   p.rect(.02, 1.2, .5, .2, { fill: tone('#a5673f'), stroke: INK, sw: .9 }).poly([[-.01, 1.4], [.55, 1.4], [.5, 1.52], [.04, 1.52]], { fill: tone('#6a6f72'), stroke: INK, sw: .9 }); const br = []; for (let z = 1.22; z < 1.4; z += .02) br.push([[.02, z], [.52, z]]); p.lines(br, { sw: .4, op: .5 }); p.poly([[.2, 1.2], [.34, 1.2], [.34, 1.33], ...arc(.27, 1.33, .07, .03, 0, 180, 8)], { fill: '#2a2020', stroke: INK, sw: .8 });
   p.rect(-.47, 1.2, .02, .34, { fill: tone('#3a3436'), stroke: INK, sw: .6 }).rect(-.33, 1.2, .02, .34, { fill: tone('#3a3436'), stroke: INK, sw: .6 }).lines([[[-.46, 1.24], [-.32, 1.5]], [[-.32, 1.24], [-.46, 1.5]]], { sw: 1.4 }).rect(-.51, 1.54, .24, .15, { fill: tone('#7a3a30'), stroke: INK, sw: 1 }); p.lines([1.575, 1.61, 1.645].map(z => [[-.51, z], [-.27, z]]), { sw: .6, op: .6 });
@@ -60,7 +61,7 @@ export function siding(s, p, night) {
 
 /** A platform of any station: a paling, a lamp and the trees beyond. */
 export function station(s, p, night) {
-  const r = s.random, tone = c => night ? mix(c, '#1b2450', .6) : c; sky(s, p, night ? [[0, '#141d52'], [1, '#46589f']] : [[0, '#a6bdb6'], [.7, '#f3e3b6']]); p.poly(ridge(1.36, .03, 4), { fill: tone('#93a487'), stroke: INK, sw: .7 });
+  const r = s.random, tone = c => hue(c, mix(c, '#1b2450', .6)); sky(s, p, air([[0, '#a6bdb6'], [.7, '#f3e3b6']], [[0, '#141d52'], [1, '#46589f']])); p.poly(ridge(1.36, .03, 4), { fill: tone('#93a487'), stroke: INK, sw: .7 });
   for (const [x, z, h] of [[-.76, 1.24, .36], [-.42, 1.24, .28], [.02, 1.24, .3], [.44, 1.24, .4], [.8, 1.24, .3]]) tree(p, r, x, z, h, tone('#5d7a3c'), night);
   const pale_ = []; for (let x = A; x < B; x += .034) pale_.push([[x, 1.1], [x + .022, 1.1], [x + .022, 1.35], [x + .011, 1.372], [x, 1.35]]); p.rect(A, 1.29, W, .02, { fill: tone('#cfc3a2'), stroke: INK, sw: .7 }).rect(A, 1.16, W, .02, { fill: tone('#cfc3a2'), stroke: INK, sw: .7 }).polys(pale_, { fill: tone('#efe6cc'), stroke: INK, sw: .8 });
   p.rect(A, .9, W, .205, { fill: tone('#b5a78a'), stroke: INK, sw: 1 }); p.lines([1.07, 1.03, .99].map(z => [[A, z], [B, z]]), { sw: .8, op: .6 }).lines(Array.from({ length: 14 }, (_, i) => { const x = A + i * .13; return [[x * .9, 1.104], [x * 1.2, .97]]; }), { sw: .8, op: .6 });

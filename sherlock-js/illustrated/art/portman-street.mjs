@@ -5,9 +5,10 @@ import { HOUSES, STREET, eye } from '../area/portman.mjs';
 import { standing } from './cast.mjs';
 import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, dice, mix, pale, ring, trace } from './kit.mjs';
-import { clouds, lamp, reflections, sash } from './street.mjs';
+import { NOW, at as hours, heavens, hue, turned } from './light.mjs';
+import { clouds, lamp, reflections, sash, sunDisc } from './street.mjs';
 
-const KERB = -STREET.kerb, AREA = -STREET.area, IRON = '#1f2024', PAVE = STREET.pave, STONE = '#cbbf9f', BRASS = '#d9a441', FOG = { day: '#e9dfc2', night: '#5d74bd' };
+const KERB = -STREET.kerb, AREA = -STREET.area, IRON = '#1f2024', PAVE = STREET.pave, STONE = '#cbbf9f', BRASS = '#d9a441', FOG = () => hue('#e9dfc2', '#5d74bd');
 const PLAN = HOUSES.portman, Z = PLAN.z, WIDE = PLAN.floors[0].rooms.find(r => r.id === 47).rects[0][2] + 3.8;
 /** The bands of a front, from the plan: sill and top of the windows of each floor, on the road. */
 const ROWS = PLAN.floors.map(f => { const o = f.windows.find(q => q.y === 0 && q.w > 1.15); return [Z + f.z + o.sill, o.top - o.sill, o.w]; });
@@ -18,16 +19,22 @@ const OURS = { x: -WIDE, w: WIDE, doors: PLAN.floors[0].doors.filter(d => d.y ==
 const ROW = [OURS]; { const r = dice(45), looks = [['#b08a60', '#e6dcc0'], ['#ddd0ae', '#e9dfc4'], ['#a07652', '#e0d4b4'], ['#e6dfcb', '#efe8d4'], ['#b7935f', '#d9ccab'], ['#94704f', '#ddd0b0']], wood = ['#5a2430', '#26334f', '#2f4a3a', '#17161a']; let x = 0; for (let i = 0; x < 62; i++) { const n = i % 3 === 1 ? 3 : 2, w = n * 2.9 + .4 + r() * .5, step = w / n, bays = Array.from({ length: n }, (_, j) => step * (j + .5)); ROW.push({ x, w, bays, doors: [{ at: bays[i % 2 ? n - 1 : 0], wood: wood[i % 4] }], body: looks[i % 6][0], base: looks[i % 6][1], k: [.96, 1.02, .93, .99][i % 4], brick: looks[i % 6][0][1] < 'd' }); x += w; } }
 
 export function portmanStreet(light) {
-  const night = light === 'night', { at: [ex, ey, ez], yaw, ...lens } = eye(45), s = new Scene({ camera: { at: [-ex, -ey, ez], yaw: yaw - 180, ...lens }, seed: 45 }), r = s.random, fog = FOG[night ? 'night' : 'day'], glows = [], lit = [];
-  s.raw(`<rect width="1600" height="720" fill="${night ? s.down([0, '#101c58'], [.35, '#263f9c'], [.68, '#8196d6']) : s.down([0, '#9fbccb'], [.35, '#d3dccb'], [.66, '#f8ecc6'])}"/>`);
-  if (night) for (let i = 0; i < 70; i++) s.path(`M${Math.round(r.range(560, 1600))} ${Math.round(r.range(0, 280))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) }); else s.group({ transform: 'translate(700 0)' }, () => clouds(s, r));
+  const night = light === 'night', { at: [ex, ey, ez], yaw, ...lens } = eye(45), s = new Scene({ camera: { at: [-ex, -ey, ez], yaw: yaw - 180, ...lens }, seed: 45 }), r = s.random, fog = FOG(), glows = [], lit = [];
+  s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, night && !NOW.sky ? .68 : .66], ['#9fbccb', '#d3dccb', '#f8ecc6'], ['#101c58', '#263f9c', '#8196d6']))}"/>`); sunDisc(s, 24, turned(180));
+  if (night && !NOW.clouds) for (let i = 0; i < 70; i++) s.path(`M${Math.round(r.range(560, 1600))} ${Math.round(r.range(0, 280))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) }); else s.group({ transform: 'translate(700 0)' }, () => clouds(s, r));
   square(s, night, fog); ground(s, r);
-  for (const h of [...ROW].reverse()) { front(s, h, night, r, lit); const v = Math.min(.9, Math.max(0, (h.x + 1) / 74) ** .8); if (v > .02) veil(s, h, fog, v); }
+  for (const h of [...ROW].reverse()) { front(s, h, night, r, lit); const v = Math.min(.9, Math.max(0, (h.x + 1) * NOW.haze / 74) ** .8); if (v > .02) veil(s, h, fog, v); }
   for (const [i, x] of [40, 27.5, 15.5, 4].entries()) lamp(s, [x, KERB + .42], night, i < 3 ? Math.min(.8, x / 60 + .06) : 0, fog, glows);
-  if (night) reflections(s, glows, r, 1.5); pillarBox(s, [1.3, KERB + .5]);
+  if (night) reflections(s, glows, r, NOW.key === 'night' ? 1.5 : .8); pillarBox(s, [1.3, KERB + .5]);
   const waiting = cabs(s, { front: { at: [5.4, -6.5], heading: 160 }, back: { at: [11.5, -5.2], heading: 172 } }, night);
   standing(s, 'street', { holmes: [-4.85, -3.05], watson: [-5.75, -2.6], lestrade: [-1.6, -3.1, true], tricia: [-3.75, -2.5, true] });
-  if (night) {
+  if (NOW.key === 'evening') {
+    // The sun goes down over the square, at the end of the street.
+    s.light('#8d7c98', () => { s.pool([1500, 430], 1150, 580, '#ffc890', 1); s.pool([760, 660], 1100, 240, '#c79a92', .7); for (const g of glows) { s.pool(g.at, g.k * 3.6, g.k * 3.2, '#ffd595', Math.min(.9, .4 + g.k / 170)); s.pool(g.foot, g.k * 2.6, g.k * .7, '#ffcf8a', .5); } for (const [p, k] of lit) s.pool(p, k * 1.6, k * 1.5, '#ffcf80', .8); cabLights(s, waiting, false); });
+    for (const g of glows) { s.pool(g.at, g.k * 1.2, g.k * 1.2, '#ffdf9a', .5); s.pool(g.at, g.k * .38, g.k * .38, '#fffbe2', .9); } cabLights(s, waiting, true);
+  } else if (NOW.key === 'dawn') s.light('#a2a8c4', () => { s.pool([1500, 400], 900, 480, '#ffe3d6', .9); s.pool([60, 240], 1000, 560, '#ffd9c4', .75); s.pool([800, 700], 1300, 260, '#d2c5cc', .7); });
+  else if (NOW.key === 'afternoon') s.light('#b8aba6', () => { s.pool([1480, 380], 1050, 560, '#ffe9b4', 1); s.pool([800, 700], 1300, 260, '#eccd98', .75); s.pool([380, 200], 700, 420, '#e8d8bc', .5); });
+  else if (night) {
     s.light('#4a5cae', () => { for (const g of glows) { s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7); } for (const [p, k] of lit) s.pool(p, k * 1.7, k * 1.6, '#ffcf80', .9); s.pool([420, 560], 620, 260, '#c3a57e', .5); cabLights(s, waiting, false); });
     for (const g of glows) { s.pool(g.at, g.k * 1.5, g.k * 1.5, '#ffdf9a', .62); s.pool(g.at, g.k * .4, g.k * .4, '#fffbe2', .95); } cabLights(s, waiting, true);
   } else s.light('#bdbac6', () => { s.pool([1500, 380], 900, 520, '#fff2cc', 1); s.pool([800, 700], 1300, 260, '#f3e7cb', .75); s.pool([380, 200], 700, 420, '#efe9dc', .55); });
@@ -37,8 +44,8 @@ export function portmanStreet(light) {
 
 /** Portman Square at the end of the street: its trees over the railings, and the houses beyond them. */
 function square(s, night, fog) {
-  const far = s.plane([118, 40, 0], [0, -1, 0]), c = mix(night ? '#3b509e' : '#b9ad92', fog, .5); for (let i = 0; i < 12; i++) { far.rect(i * 9, 0, 9, 14 + (i % 3) * .8, { fill: c, stroke: dark(c, .14), sw: .7 }); for (const z of [1.4, 5, 8.6]) for (const a of [1.5, 5.6]) far.rect(i * 9 + a, z, 1.7, 2.4, { fill: night && (i + z) % 4 < 1 ? '#f0c070' : dark(c, .12) }); }
-  const d = dice(9); for (const [x, y, h, w] of [[92, -2, 15, 6], [84, -12, 14, 5.5], [76, 3, 15, 6], [74, -20, 13, 5]]) { const k = s.scale([x, y, 0]), [a, b] = s.project([x, y, 0]), t = night ? ['#2b3f86', '#3a529c', '#4b66b0'] : ['#7f9a62', '#9db477', '#bccb8c']; s.line2([[a, b], [a, b - h * .6 * k]], { sw: .5 * k, stroke: night ? '#24326c' : '#8a7a5c' }); for (let i = 0; i < 46; i++) { const u = d.range(0, 6.28), m = Math.sqrt(d()); s.poly2(ring(a + Math.cos(u) * m * w * k, b - (h * .68 + Math.sin(u) * m * h * .3) * k, w * .24 * k, w * .2 * k, 9), { fill: mix(t[i < 18 ? 0 : i < 34 ? 1 : 2], fog, .25), stroke: mix(t[0], INK, .3), sw: .6 }); } }
+  const far = s.plane([118, 40, 0], [0, -1, 0]), c = mix(hue('#b9ad92', '#3b509e'), fog, .5); for (let i = 0; i < 12; i++) { far.rect(i * 9, 0, 9, 14 + (i % 3) * .8, { fill: c, stroke: dark(c, .14), sw: .7 }); for (const z of [1.4, 5, 8.6]) for (const a of [1.5, 5.6]) far.rect(i * 9 + a, z, 1.7, 2.4, { fill: night && (i + z) % 4 < 1 ? '#f0c070' : dark(c, .12) }); }
+  const d = dice(9); for (const [x, y, h, w] of [[92, -2, 15, 6], [84, -12, 14, 5.5], [76, 3, 15, 6], [74, -20, 13, 5]]) { const k = s.scale([x, y, 0]), [a, b] = s.project([x, y, 0]), t = [['#7f9a62', '#2b3f86'], ['#9db477', '#3a529c'], ['#bccb8c', '#4b66b0']].map(c => hue(...c)); s.line2([[a, b], [a, b - h * .6 * k]], { sw: .5 * k, stroke: hue('#8a7a5c', '#24326c') }); for (let i = 0; i < 46; i++) { const u = d.range(0, 6.28), m = Math.sqrt(d()); s.poly2(ring(a + Math.cos(u) * m * w * k, b - (h * .68 + Math.sin(u) * m * h * .3) * k, w * .24 * k, w * .2 * k, 9), { fill: mix(t[i < 18 ? 0 : i < 34 ? 1 : 2], fog, .25), stroke: mix(t[0], INK, .3), sw: .6 }); } }
 }
 
 function ground(s, r) {
@@ -57,7 +64,7 @@ const solid = (s, [x, y, z], [w, d, h], c, near = true) => { s.box([x, y, z], [w
 function front(s, h, night, r, lit) {
   const { x, w, k, body, base, bays, doors } = h, own = h === OURS, near = x < 14, mid = x < 32, p = s.plane([x, 0, 0]), lz = z => PAVE + (z - PAVE) * k, top = lz(TOP), str = lz(STRING), trim = pale(base, .22), n = Math.abs(Math.round(x * 7));
   // Chimneys, over the parapet; the roof does not show from the street.
-  for (const [a, b] of [[.15, 1.3], [w - 1.45, 1.3]]) { s.box([x + a, 1.6, top + PARAPET - .2], [b, .8, 1.9], mix('#a8805c', FOG[night ? 'night' : 'day'], Math.min(.8, Math.max(0, x / 70))), { hatch: near }); if (mid) for (let i = 0; i < 4; i++) s.turned([[.1, 0], [.085, .5], [.11, .56]], [x + a + .2 + i * .3, 2, top + PARAPET + 1.7], '#b5623a', { hatch: false, line: .8 }); }
+  for (const [a, b] of [[.15, 1.3], [w - 1.45, 1.3]]) { s.box([x + a, 1.6, top + PARAPET - .2], [b, .8, 1.9], mix('#a8805c', FOG(), Math.min(.8, Math.max(0, x / 70))), { hatch: near }); if (mid) for (let i = 0; i < 4; i++) s.turned([[.1, 0], [.085, .5], [.11, .56]], [x + a + .2 + i * .3, 2, top + PARAPET + 1.7], '#b5623a', { hatch: false, line: .8 }); }
   p.rect(0, PAVE, w, top - PAVE, { fill: body, stroke: INK, sw: 1.2 }).rect(0, top, w, PARAPET, { fill: base, stroke: INK, sw: 1 });
   if (h.brick && mid) { const l = [], t = [], v = []; for (let z = str + .2, i = 0; z < top; z += near ? .15 : .4, i++) { l.push([[0, z], [w, z]]); if (near) for (let a = (i % 2) * .11; a < w - .2; a += .225) { if (x < 8) v.push([[a, z], [a, z + .15]]); if (r() < .05) t.push(box2(a, z, .225, .15)); } } p.lines(l, { sw: near ? .6 : .5, op: .36 }).lines(v, { sw: .5, op: .26 }).polys(t, { fill: dark(body, .35), op: .4 }); }
   // The ground floor in channelled stucco, and a band over it.
@@ -68,7 +75,7 @@ function front(s, h, night, r, lit) {
   ROWS.forEach(([sill, high, wide], f) => bays.forEach((c, i) => {
     if (!f && doors.some(d => Math.abs(d.at - c) < .8)) return; const W = Math.min(wide, w / bays.length - 1.1), a = c - W / 2, b = lz(sill), H = high * k, on = night && f && (own ? f === 1 && i === 2 : (n + i * 5 + f * 3) % 7 < 2); if (own || !h.brick) p.rect(a - .22, b - .06, W + .44, H + .3, { fill: trim, stroke: INK, sw: .9 }); else p.poly([[a - .1, b + H + .02], [a + W + .1, b + H + .02], [a + W + .2, b + H + .3], [a - .2, b + H + .3]], { fill: '#c07a4c', stroke: INK, sw: .8 });
     // What hangs behind the glass: a half curtain on the ground floor, the drapes with their tie-backs, the pelmet.
-    const hung = () => { const cu = ['#efe6cc', '#c9b48a', '#a9b7a4'][(n + f) % 3], op = night && !on ? .45 : .88; if (!f) p.rect(a, b, W, H * .47, { fill: '#f6efdc', stroke: INK, sw: .6, op: night ? .25 : .55 }); for (const m of [0, 1]) { const X = v => a + W * (m ? 1 - v : v), at = l => l.map(([u, v]) => [X(u), b + v * H]); p.poly(at(trace('M0 1 L.47 1 C.46 .78 .34 .54 .13 .44 C.2 .3 .21 .14 .2 0 L0 0 Z', 7)), { fill: cu, stroke: INK, sw: .7, op }).lines([at([[.14, 1], [.1, .46], [.09, 0]]), at([[.3, 1], [.12, .47], [.15, 0]])], { sw: .6, op: .5 }).line(at([[0, .45], [.13, .44]]), { sw: 2, stroke: '#a5702e' }); } p.rect(a, b + H * .9, W, H * .1, { fill: cu, stroke: INK, sw: .6, op }); };
+    const hung = () => { const cu = ['#efe6cc', '#c9b48a', '#a9b7a4'][(n + f) % 3], op = NOW.key === 'night' && !on ? .45 : .88; if (!f) p.rect(a, b, W, H * .47, { fill: '#f6efdc', stroke: INK, sw: .6, op: NOW.key === 'night' ? .25 : .55 }); for (const m of [0, 1]) { const X = v => a + W * (m ? 1 - v : v), at = l => l.map(([u, v]) => [X(u), b + v * H]); p.poly(at(trace('M0 1 L.47 1 C.46 .78 .34 .54 .13 .44 C.2 .3 .21 .14 .2 0 L0 0 Z', 7)), { fill: cu, stroke: INK, sw: .7, op }).lines([at([[.14, 1], [.1, .46], [.09, 0]]), at([[.3, 1], [.12, .47], [.15, 0]])], { sw: .6, op: .5 }).line(at([[0, .45], [.13, .44]]), { sw: 2, stroke: '#a5702e' }); } p.rect(a, b + H * .9, W, H * .1, { fill: cu, stroke: INK, sw: .6, op }); };
     sash(p, a, b, W, H, { night, lit: on, detail: mid, rows: f === 1 ? 4 : f ? 2 : 4, cols: f === 1 ? 2 : 2, blind: shades[(n + i + f * 2) % 5], inside: near ? hung : null }); if (on) lit.push([p.screen(c, b + H / 2), s.scale(p.at(c, b)) * W]);
     if (f === 1 && mid) { const X = x + a - .3, y = b + H + .26; solid(s, [X - .06, -.32, y], [W + .72, .32, .12], trim, near); for (const u of [0, W + .42]) s.loft([X + u, X + u + .18].map(t => [[0, y], [.26, y], [.24, y - .1], [.1, y - .22], [0, y - .3]].map(([o, z]) => [t, -o, z])), trim, { gap: 9 }); }
   }));
@@ -82,7 +89,7 @@ function front(s, h, night, r, lit) {
 function entrance(s, p, { x }, { at: c, gate, wood = '#24505a' }, night, near, mid, lit) {
   const w = 1.1, a = c - w / 2, b = Z, h = 2.3, fan = [Z + 2.42, .53], trim = '#f1e9d4', q = p.shift(0, 0, .06), others = !gate, g = p.shift(0, 0, .02);
   // The recess, dark, and what is over the door.
-  g.rect(a - .1, b - .02, w + .2, h + .72, { fill: trim, stroke: INK, sw: 1 }).rect(a, b, w, h + .65, { fill: '#17131a', stroke: INK, sw: 1 }).rect(a, b + h, w, .12, { fill: trim, stroke: INK, sw: .8 }).rect(a + .04, fan[0], w - .08, fan[1], { fill: night ? others && x < 0 ? '#ffd27a' : '#33407c' : '#7f8a8c', stroke: trim, sw: near ? 2 : 1 });
+  g.rect(a - .1, b - .02, w + .2, h + .72, { fill: trim, stroke: INK, sw: 1 }).rect(a, b, w, h + .65, { fill: '#17131a', stroke: INK, sw: 1 }).rect(a, b + h, w, .12, { fill: trim, stroke: INK, sw: .8 }).rect(a + .04, fan[0], w - .08, fan[1], { fill: night ? others && x < 0 ? '#ffd27a' : hue('#7f8a8c', '#33407c') : hue('#7f8a8c', '#7f8a8c'), stroke: trim, sw: near ? 2 : 1 });
   if (near) { g.lines([-.36, -.18, 0, .18, .36].map(u => [[c, fan[0]], [c + u * 1.4, fan[0] + fan[1]]]), { stroke: trim, sw: 2 }).poly(arc(c, fan[0], .17, .15, 0, 180, 10), { fill: trim, stroke: INK, sw: .7 }); }
   const leaf = t => { t.rect(0, 0, w, h, { fill: wood, stroke: INK, sw: 1.2 }); if (!near) return; for (const [u, v, m, n] of [[.1, .06, .36, .24], [.54, .06, .36, .24], [.1, .36, .36, .34], [.54, .36, .36, .34], [.1, .76, .36, .18], [.54, .76, .36, .18]]) t.panel(u * w, v * h, m * w, n * h, mix(wood, '#8a8f98', .14), { bevel: .03 }); const k = t.shift(0, 0, .03); k.poly(ring(w / 2, h * .73, .05, .075, 12), { fill: BRASS, stroke: INK, sw: .8 }).poly(ring(w / 2, h * .69, .05, .055, 12), { stroke: INK, sw: 4.6 }).poly(ring(w / 2, h * .69, .05, .055, 12), { stroke: BRASS, sw: 2.8 }).rect(w / 2 - .13, h * .33, .26, .07, { fill: BRASS, stroke: INK, sw: .8 }).poly(ring(w - .1, h * .46, .035, .035, 10), { fill: BRASS, stroke: INK, sw: .8 }); };
   if (gate) {

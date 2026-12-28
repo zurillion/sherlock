@@ -85,6 +85,9 @@ Con questi **sono disegnati tutti i luoghi del gioco**: 104 immagini, ognuna di 
 **Fatto: i modellini in una pagina sola** ([`model-3d.html`](illustrated/model-3d.html)): seguono Holmes da
 un’area all’altra, e un menu ne sceglie uno a mano ([come funzionano](illustrated/README.md#i-modellini)).
 
+**Fatto: le cinque ore.** Alba, mattina, pomeriggio, sera e notte, in tutti i luoghi, con gli orari del gioco
+([come funzionano](illustrated/README.md#le-ore)).
+
 **Deciso:** sfondi senza personaggi, che saranno figure separate e ferme; la luce
 segue l’orologio del gioco; poche immagini chiave disegnate una per una e
 variazioni per i luoghi simili; stile coerente dentro ogni edificio.

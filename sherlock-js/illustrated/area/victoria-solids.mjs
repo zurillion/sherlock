@@ -1,6 +1,6 @@
 // The plan of victoria.mjs made solid, for the model on the screen: the street with the station of the
 // District Railway and the great hotel beside it, and behind them the two platforms under their ribs.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './victoria.mjs';
 import { BACKS, CANOPY, EYES, HOTEL, HOUSES, IN, RAILWAY, eye, places } from './victoria.mjs';
 import { solids as railway } from './railway.mjs';

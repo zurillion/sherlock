@@ -57,9 +57,11 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
   - Da decidere insieme, prima di disegnare: come distinguerle dai personaggi del gioco, che il testo nomina e a cui si
     può parlare; quante e quali a ogni ora, luogo per luogo. Il loro caso va tenuto separato da quello del gioco, perché le
     partite non cambino.
-- [ ] **Altre ore del giorno**, oltre alla mattina e alla notte.
+- [x] **Altre ore del giorno**, idea di chi gioca: alba, pomeriggio e sera, oltre alla mattina e alla notte. Le ore sono
+  quelle del gioco ([Le ore](illustrated/README.md#le-ore)).
+  - [ ] I plastici hanno ancora solo giorno e notte.
 - [x] **Mrs Jones con i capelli sciolti dopo la confessione**: disegnata il 26 dicembre, approvata il 27.
-- [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna di giorno e di notte.
+- [x] **Tutti i luoghi del gioco**: 104 immagini, ognuna in cinque luci.
 - [x] **Tutti i personaggi**, con il [catalogo](illustrated/characters.html).
 
 ## 4. Il suono

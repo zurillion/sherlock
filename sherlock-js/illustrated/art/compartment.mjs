@@ -5,6 +5,7 @@
 import { quilt } from './cab.mjs';
 import { passengers } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring } from './kit.mjs';
+import { NOW, at as hours } from './light.mjs';
 import { country, siding, station, tube, underground } from './window-views.mjs';
 
 const L = 1, W = 3.55, SEAT = .45, FRONT = .44, EYE = 1.25, LOW = 2.05, HIGH = 2.3, NEAR = 1;
@@ -170,9 +171,11 @@ function northern(s, p, K) {
 
 function lights(s, p, holes, { met, night, lit }) {
   const [x, y] = LAMP, c = s.project([x, y, roofAt(y) - .1]);
-  s.light(lit ? met ? '#8a6a6c' : '#6d6480' : '#a49a90', () => {
+  const dusk = !met && NOW.key === 'evening', day = hours({ dawn: { all: '#9a9ab2', sky: '#efdcd8', pane: '#ffe6da' }, morning: { all: '#a49a90', sky: '#f6ead0', pane: '#fff6de' }, afternoon: { all: '#ab9a86', sky: '#f8e4b6', pane: '#ffecba' } });
+  s.light(lit ? met ? '#8a6a6c' : dusk ? '#8c7486' : '#6d6480' : day.all, () => {
+    if (dusk) for (const [a, b, w, h] of holes) s.pool(p.screen(a + w / 2, b + h / 2), 420, 360, '#ffb888', .8);
     if (lit) { s.pool(c, 760, 620, '#ffdf9c', .95); s.pool([c[0], 430], 760, 460, '#f2bd7c', .8); s.pool(c, 220, 180, '#fff4cc', 1); }
-    else { s.pool([c[0], 250], 900, 620, '#f6ead0', .9); for (const [a, b, w, h] of holes) s.pool(p.screen(a + w / 2, b + h / 2), 230, 230, '#fff6de', 1); }
+    else { s.pool([c[0], 250], 900, 620, day.sky, .9); for (const [a, b, w, h] of holes) s.pool(p.screen(a + w / 2, b + h / 2), 230, 230, day.pane, 1); }
     // The world outside has its own light.
     for (const h of holes) s.poly2(round(h).map(q => p.screen(...q)), { fill: '#ffffff' });
   });

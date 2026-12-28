@@ -31,9 +31,9 @@ test('A thing leaves the picture when it is taken and returns when it is dropped
   assert.equal(stage().present(22), false, 'the lamp stayed in the other room');
 });
 
-test('Night falls in the picture when it falls in the rules', () => {
-  const { session } = game(), world = session.game.world;
-  for (let hour = 0; hour < 24; hour++) { world.minutes = hour * 60; assert.equal(lightOf(world.clock()) === 'night', world.timeClass() === 1, `hour ${hour}`); }
+test('The light of the picture changes when the rules change the part of the day', () => {
+  const { session } = game(), world = session.game.world, PARTS = { 1: 'night', 2: 'evening', 3: 'afternoon', 4: 'morning', 5: 'dawn' };
+  for (let minutes = 0; minutes < 1440; minutes += 20) { world.minutes = minutes; assert.equal(lightOf(world.clock()), PARTS[world.timeClass()], `minute ${minutes}`); }
 });
 
 const holmes = (at, pose = 'alone', who = 0) => ({ who, at, pose }), watson = (at, pose = 'alone', paper = true) => ({ who: 3, at, pose, paper });
@@ -261,23 +261,26 @@ test('One time in five a cane is held under its knob: the page draws it once for
   const { createPicture, SHAFT } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], layers = []; assert.equal(SHAFT, .2);
   const layer = () => { const grips = ['0', '6'].flatMap(who => ['knob', 'shaft'].map(grip => ({ dataset: { grip }, closest: () => ({ dataset: { who } }), setAttribute(name, value) { this[name] = value; } }))); return { grips, setAttribute() {}, append() {}, remove() {}, querySelectorAll: what => what === '[data-grip]' ? grips : [] }; };
   const box = { setAttribute() {}, append: l => layers.push(l), querySelectorAll: () => layers.slice(-1) }, held = () => layers.at(-1).grips.filter(g => g.display === 'inline').map(g => `${g.closest().dataset.who} ${g.dataset.grip}`);
-  globalThis.fetch = async () => ({ ok: true, text: async () => '<svg/>' }); globalThis.document = { createElement: layer };
+  globalThis.fetch = async () => ({ ok: true, text: async () => '<svg/>', json: async () => [] }); globalThis.document = { createElement: layer };
   try {
     const { session, play } = game(), draws = [.19, .2, .9, 0]; let asked = 0; const draw = createPicture(box, scenes, { chance: () => draws[asked++] }), show = () => draw({ ...session.request('state'), exits: [] }, session.game.world.entities);
     session.game.teleport(18); const was = JSON.stringify(session.request('state')); await show(); assert.deepEqual(held(), ['0 shaft', '6 knob']); assert.equal(JSON.stringify(session.request('state')), was);
-    play('WAIT'); await show(); await draw.night(true); await draw.night(false); assert.deepEqual(held(), ['0 shaft', '6 knob']); assert.equal(asked, 2);
+    play('WAIT'); await show(); await draw.light('night'); await draw.light(null); assert.deepEqual(held(), ['0 shaft', '6 knob']); assert.equal(asked, 2);
     session.game.teleport(19); await show(); assert.deepEqual(held(), ['0 knob', '6 shaft']); assert.equal(asked, 4);
   } finally { [globalThis.fetch, globalThis.document] = before; }
 });
 
-test('The debug switch shows the night picture by day, and the game does not notice', async () => {
+test('The debug menu shows the pictures in every light at any hour, and the game does not notice', async () => {
   const { createPicture } = await import('../illustrated/picture.mjs'), before = [globalThis.fetch, globalThis.document], asked = [];
-  const element = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: () => [] });
-  globalThis.fetch = async url => { asked.push(String(url).split('/').at(-1)); return { ok: true, text: async () => '<svg/>' }; }; globalThis.document = { createElement: element };
+  const element = () => ({ setAttribute() {}, append() {}, remove() {}, querySelectorAll: () => [] }), layers = [];
+  // A picture of three words, and an hour that puts its name in the place of the second.
+  globalThis.fetch = async url => { const name = String(url).split('/').at(-1); asked.push(name); return { ok: true, text: async () => '<svg fill="day"/>', json: async () => [1, 1, [name.match(/-(\w+)\.json$/)[1]]] }; }; globalThis.document = { createElement: element };
   try {
-    const { session } = game(), state = { ...session.request('state'), exits: [] }, entities = session.game.world.entities, was = JSON.stringify([state, entities]), draw = createPicture(element(), scenes);
-    assert.equal(lightOf(state.clock), 'morning'); await draw(state, entities); await draw.night(true); await draw.night(false);
-    const [day, night] = asked; assert.match(day, /-morning\.svg$/); assert.equal(night, day.replace('morning', 'night')); assert.equal(JSON.stringify([state, entities]), was);
+    const { session } = game(), state = { ...session.request('state'), exits: [] }, entities = session.game.world.entities, was = JSON.stringify([state, entities]), draw = createPicture({ ...element(), append: l => layers.push(l.innerHTML) }, scenes);
+    assert.equal(lightOf(state.clock), 'morning'); await draw(state, entities); for (const light of ['dawn', 'afternoon', 'evening', 'night', null]) await draw.light(light);
+    assert.deepEqual(layers, ['day', 'dawn', 'afternoon', 'evening', 'night', 'day'].map(light => `<svg fill="${light}"/>`));
+    // The drawing comes once; of the other hours, only what changes.
+    const [day, ...rest] = asked; assert.match(day, /-morning\.svg$/); assert.deepEqual(rest, ['dawn', 'afternoon', 'evening', 'night'].map(light => day.replace('morning.svg', `${light}.json`))); assert.equal(JSON.stringify([state, entities]), was);
   } finally { [globalThis.fetch, globalThis.document] = before; }
 });
 

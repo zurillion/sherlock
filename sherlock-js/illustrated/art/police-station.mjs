@@ -2,6 +2,7 @@
 // the front office of a county station of the time. The street door is on the left, near the eye.
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, air, at as hours, hue } from './light.mjs';
 import { mid } from './leatherhead.mjs';
 import { blueLamp } from './leatherhead-street.mjs';
 
@@ -11,8 +12,10 @@ export function policeStation(light) {
   const night = light === 'night', s = new Scene({ camera: { at: [0, 0, 1.58], f: 720, hy: 338, cx: 790 }, seed: 104 }), r = s.random, v = { s, r, night };
   s.raw(`<rect width="1600" height="720" fill="#120d0c"/>`); shell(v); street(v); back(v); beams(s); right(v); counter(v);
   standing(s, 'street', { holmes: [-.45, 4.2], watson: [-1.7, 4.55], lestrade: [.45, 5.1, true], straker: [1.52, 3.95, true], eleven: [-2.9, 4.7], twelve: [1.36, 5.45, true], tricia: [-2.6, 3.5] });
-  if (night) { s.light('#2b3570', () => { s.pool([1000, 436], 330, 200, '#ff9a4a', .85); s.pool([1010, 570], 420, 110, '#e07f3a', .6); s.pool(v.glass, 330, 260, '#7f9cf0', .7); s.pool([420, 640], 420, 120, '#6f8ce6', .6); }); s.pool([1000, 436], 60, 34, '#ff8a3a', .7); s.pool(v.blue, 46, 60, '#7ea8ff', .8); }
-  else s.light('#8f8480', () => { s.pool(v.glass, 640, 520, '#fff2cf', 1); s.pool([700, 320], 720, 380, '#f7e6bd', .8); s.pool([640, 640], 700, 160, '#f3dfb0', .8); s.pool([1000, 436], 170, 110, '#ffb35a', .7); s.pool([1320, 260], 320, 260, '#e9d5a6', .5); });
+  const dusk = NOW.key === 'evening';
+  if (night) { s.light(dusk ? '#63536f' : '#2b3570', () => { if (dusk) { s.pool(v.glass, 720, 560, '#ffae7c', .9); s.pool(v.glass, 270, 320, '#ffe2cc', 1); s.pool([640, 640], 760, 180, '#c08a80', .6); } s.pool([1000, 436], 330, 200, '#ff9a4a', .85); s.pool([1010, 570], 420, 110, '#e07f3a', .6); if (!dusk) { s.pool(v.glass, 330, 260, '#7f9cf0', .7); s.pool([420, 640], 420, 120, '#6f8ce6', .6); } }); s.pool([1000, 436], 60, 34, '#ff8a3a', .7); s.pool(v.blue, 46, 60, '#7ea8ff', .8); }
+  else { const { all, pane, room, floor, far } = hours({ dawn: { all: '#7c7c98', pane: '#ffe2d6', room: '#d8c8cc', floor: '#d6c4c8', far: '#c8bcc8' }, morning: { all: '#8f8480', pane: '#fff2cf', room: '#f7e6bd', floor: '#f3dfb0', far: '#e9d5a6' }, afternoon: { all: '#968574', pane: '#ffeab8', room: '#f8dfa8', floor: '#f4d69a', far: '#ecce94' } });
+    s.light(all, () => { s.pool(v.glass, 640, 520, pane, 1); s.pool([700, 320], 720, 380, room, .8); s.pool([640, 640], 700, 160, floor, .8); s.pool([1000, 436], 170, 110, '#ffb35a', .7); s.pool([1320, 260], 320, 260, far, .5); }); }
   return s.svg('The police station at Leatherhead');
 }
 
@@ -28,7 +31,7 @@ function beams(s) { for (let y = BACK - .9; y > .5; y -= 1.5) s.box([W0, y - .16
 function street(v) {
   const { s, night } = v, p = s.plane([W0, 0, 0], [0, 1, 0]), a = 3.4, w = 1.45, b = 1.1, h = 1.7; p.door(5.3, 0, .98, 2.16, '#1f3560', { frame: .1, split: false, knob: 'left', panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] });
   p.rect(a - .1, b - .1, w + .2, h + .2, { fill: '#5e3f2a', stroke: INK, sw: 1.1 }); const hole = box2(a, b, w, h); s.clip2(hole.map(q => p.screen(...q)), () => {
-    s.poly2([[0, 0], [600, 0], [600, 700], [0, 700]], { fill: night ? '#131d52' : '#dfe0c4' }); const x = -9, q = s.plane([x, 0, 0], [0, 1, 0]); q.poly([[4, 0], [40, 0], [40, 4.6], [4, 4.6]], { fill: night ? '#33406f' : '#e8dcba', stroke: INK }).poly([[4, 4.6], [40, 4.6], [40, 6.4], [4, 6.4]], { fill: night ? '#2b2c50' : '#a5563c', stroke: INK }); for (let y = 9; y < 36; y += 3) q.rect(y, 1.2, 1.3, 1.5, { fill: night ? '#ffcd76' : '#7c8582', stroke: INK });
+    s.poly2([[0, 0], [600, 0], [600, 700], [0, 700]], { fill: NOW.sky ? s.down(...air()) : hue('#dfe0c4', '#131d52') }); const x = -9, q = s.plane([x, 0, 0], [0, 1, 0]); q.poly([[4, 0], [40, 0], [40, 4.6], [4, 4.6]], { fill: hue('#e8dcba', '#33406f'), stroke: INK }).poly([[4, 4.6], [40, 4.6], [40, 6.4], [4, 6.4]], { fill: hue('#a5563c', '#2b2c50'), stroke: INK }); for (let y = 9; y < 36; y += 3) q.rect(y, 1.2, 1.3, 1.5, { fill: night ? '#ffcd76' : '#7c8582', stroke: INK });
     v.blue = blueLamp(s, [W0, 5.79, 2.55], [-1, 0, 0], night);
     { const bars = s.plane([W0 - .15, 0, 0], [0, 1, 0]), l = []; for (let y = a - .3; y < a + w + .3; y += .16) l.push([[y, b - .1], [y, b + h + .1]]); bars.lines(l, { sw: 3 }); } });
   const l = [[[a, b + h / 2], [a + w, b + h / 2]]]; for (const k of [1 / 3, 2 / 3]) l.push([[a + w * k, b], [a + w * k, b + h]]); p.lines(l, { sw: 5 }).lines(l, { sw: 3, stroke: '#efe4c4' }); p.poly(hole, { stroke: INK, sw: 1.2 }); s.box([W0, a - .14, b - .18], [.14, w + .28, .08], '#5e3f2a', { hatch: false }); v.glass = p.screen(a + w / 2, b + h / 2);
@@ -82,7 +85,7 @@ function counter({ s, night }) {
   const t = H + .062, f = s.floor(t); // The book of occurrences, open.
   s.box([x0 + .1, 3.75, t], [.46, .7, .035], '#5e2a22', { hatch: false }); for (const [a, b] of [[3.77, 4.09], [4.11, 4.43]]) { s.floor(t + .05).rect(x0 + .12, a, .42, b - a, { fill: '#f3ead0', stroke: INK, sw: .8 }); const l = []; for (let x = x0 + .17; x < x0 + .52; x += .05) l.push([[x, a + .04], [x, b - .05]]); s.floor(t + .052).lines(l, { sw: .8, op: .6 }); } void f;
   s.turned([[.05, 0], [.055, .02], [.05, .07], [.025, .08]], [x0 + .5, 3.5, t], '#2b3a6a', { shine: .5 }); s.line([[x0 + .5, 3.5, t + .06], [x0 + .62, 3.42, t + .32]], { sw: 2.6, stroke: '#efe6cb' });
-  { const at = [x0 + .24, 3.36, t], k = s.scale(at), [x, y] = s.project([at[0], at[1], t + .12]); s.turned([[.085, 0], [.085, .2], [.1, .21], [.05, .27], [.06, .3], [.03, .33]], at, '#2e2c33', { shine: .35 }); s.poly2(ring(x, y, .065 * k, .065 * k, 22), { fill: BRASS, stroke: INK }).poly2(ring(x, y, .048 * k, .048 * k, 20), { fill: night ? '#3a4a78' : '#cfd6cc', stroke: INK, sw: .8 }).line2([[x - .02 * k, y + .015 * k], [x + .015 * k, y - .025 * k]], { stroke: '#fff', sw: 2 }); }
+  { const at = [x0 + .24, 3.36, t], k = s.scale(at), [x, y] = s.project([at[0], at[1], t + .12]); s.turned([[.085, 0], [.085, .2], [.1, .21], [.05, .27], [.06, .3], [.03, .33]], at, '#2e2c33', { shine: .35 }); s.poly2(ring(x, y, .065 * k, .065 * k, 22), { fill: BRASS, stroke: INK }).poly2(ring(x, y, .048 * k, .048 * k, 20), { fill: hue('#cfd6cc', '#3a4a78'), stroke: INK, sw: .8 }).line2([[x - .02 * k, y + .015 * k], [x + .015 * k, y - .025 * k]], { stroke: '#fff', sw: 2 }); }
   s.turned([[.07, 0], [.066, .025], [.03, .055], [.012, .06], [.014, .08]], [x0 + .3, 4.85, t], BRASS, { shine: .6 });
   // Handcuffs, left on the wood.
   { const g = s.floor(t + .004); for (const y of [5.14, 5.3]) g.lines([ring(x0 + .3, y, .06, .055, 16).concat([[x0 + .36, y]])], { sw: 3 }).lines([ring(x0 + .3, y, .06, .055, 16).concat([[x0 + .36, y]])], { sw: 1.4, stroke: '#a9adb0' }); }

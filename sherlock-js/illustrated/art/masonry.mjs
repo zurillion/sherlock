@@ -2,6 +2,7 @@
 // face only what is outside the other blocks is left; then the eye decides which piece is painted
 // first. So a roof meets a tower where the two really meet, from wherever one looks.
 import { INK, Scene, box2, dark, mix, pale } from './kit.mjs';
+import { SUN, sunlit } from './light.mjs';
 import { KNOTS } from './pile.mjs';
 
 const EPS = 1e-4, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
@@ -17,7 +18,7 @@ export function within(q, [x0, y0, x1, y1]) { for (const l of [[1, 0, -x0], [-1,
 
 export class Masonry {
   /** sun: towards it, in the measures of this building; veil: what the air does to a colour. */
-  constructor(s, { name = 'house', sun = [.676, -.568, .469], night = false, veil = c => c } = {}) { Object.assign(this, { s, name, sun, night, veil, solids: [], details: [], r: s.random }); }
+  constructor(s, { name = 'house', sun = SUN, night = false, veil = c => c } = {}) { Object.assign(this, { s, name, sun, night, veil, solids: [], details: [], r: s.random }); }
   /** faces: [corners, seen from outside anticlockwise, look, key]. A face without a look only closes the block. */
   solid(faces, { ghost = false, soft = false } = {}) {
     const i = this.solids.length, list = faces.map(([p, look, key]) => { const n = unit(p.reduce((n, a, k) => { const b = p[(k + 1) % p.length]; return [n[0] + (a[1] - b[1]) * (a[2] + b[2]), n[1] + (a[2] - b[2]) * (a[0] + b[0]), n[2] + (a[0] - b[0]) * (a[1] + b[1])]; }, [0, 0, 0])); const c = dot(n, p[0]), u = Math.abs(n[2]) > .999 ? unit([1 - n[0] * n[0], -n[0] * n[1], -n[0] * n[2]]) : unit(cross([0, 0, 1], n)), v = cross(n, u), o = n.map(q => q * c); return { n, c, u, v, o, look, key, solid: i, q: p.map(a => { const d = a.map((q, k) => q - o[k]); return [dot(d, u), dot(d, v)]; }) }; });
@@ -55,7 +56,7 @@ export class Masonry {
     const order = [], left = [...list]; while (left.length) { let k = left.findIndex(p => !p.after.size); if (k < 0) { KNOTS.push(`${this.name}: ${left.slice(0, 4).map(p => p.f.key ?? p.f.look.name).join(' | ')}`); k = left.reduce((b, p, i) => p.after.size < left[b].after.size ? i : b, 0); } const [p] = left.splice(k, 1); order.push(p); for (const q of left) q.after.delete(p); }
     // A window belongs to the last piece of its wall that it touches.
     for (const d of this.details) { const p = order.findLast(p => p.f.key === d.key && touch(p.q, d.box)); if (p) (p.details ??= []).push(d); }
-    for (const p of order) { const t = this.tone(p.f), c = (q, k = 0) => this.veil(k < 0 ? pale(dark(q, t), -k) : dark(q, Math.min(.9, t + k)), p.depth), plane = s.plane(p.f.o, p.f.u, p.f.v), v = { c, k: p.k, depth: p.depth, r: this.r, night: this.night, full: p.f.q, ink: this.veil(INK, p.depth), house: this }; p.f.look(plane, p.q, v); this.outline(plane, p, list, v); for (const d of p.details ?? []) d.draw(plane, v); }
+    for (const p of order) { const t = this.tone(p.f), sun = Math.max(0, dot(p.f.n, this.sun)), c = (q, k = 0) => this.veil(sunlit(k < 0 ? pale(dark(q, t), -k) : dark(q, Math.min(.9, t + k)), sun), p.depth), plane = s.plane(p.f.o, p.f.u, p.f.v), v = { c, k: p.k, depth: p.depth, r: this.r, night: this.night, sun, full: p.f.q, ink: this.veil(INK, p.depth), house: this }; p.f.look(plane, p.q, v); this.outline(plane, p, list, v); for (const d of p.details ?? []) d.draw(plane, v); }
     this.solids = []; this.details = []; return this;
   }
   /** Where a piece is on the screen; nothing if it is out of the picture. */

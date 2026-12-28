@@ -21,18 +21,19 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, di giorno e di notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, ciascuno in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
   return picture;
 }
 
-/** For whoever checks the pictures: the night one of every place, also by day. It has a row of
+/** For whoever checks the pictures: every place in the light that one chooses, whatever the hour. It has a row of
  *  its own under the options. The clock and the rules stay as they are. The choice lasts as long as the tab. */
-function nightSwitch(show) {
-  const KEY = 'sherlock-debug-night', button = make('button', { id: 'debug-night', type: 'button', textContent: 'Debug: notte', title: 'Mostra le immagini notturne anche di giorno. Ora e regole del gioco non cambiano.' });
-  const set = on => { button.setAttribute('aria-pressed', on); try { sessionStorage.setItem(KEY, on ? '1' : ''); } catch { /* It just will not survive a reload. */ } return show.night(on); };
-  let kept = false; try { kept = Boolean(sessionStorage.getItem(KEY)); } catch { /* No storage. */ }
-  button.onclick = () => { set(button.getAttribute('aria-pressed') !== 'true'); $('command').focus({ preventScroll: true }); };
-  const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(button); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(kept);
+function lightMenu(show, lights) {
+  const KEY = 'sherlock-debug-light', label = make('label', { title: 'Mostra le immagini nella luce scelta, a qualunque ora. Ora e regole del gioco non cambiano.' }), menu = make('select', { id: 'debug-light' });
+  menu.append(new Option('quella dell’ora', ''), ...lights.map(l => new Option(l.name, l.key))); label.append('Debug, luce: ', menu);
+  const set = key => { menu.dataset.on = Boolean(key); try { sessionStorage.setItem(KEY, key); } catch { /* It just will not survive a reload. */ } return show.light(key || null); };
+  let kept = ''; try { kept = sessionStorage.getItem(KEY) ?? ''; } catch { /* No storage. */ } menu.value = lights.some(l => l.key === kept) ? kept : '';
+  menu.onchange = () => { set(menu.value); $('command').focus({ preventScroll: true }); };
+  const row = make('div', { id: 'debug-tools', className: 'session-tools' }); row.append(label); [...document.querySelectorAll('.session-tools')].at(-1).after(row); set(menu.value);
 }
 
 /** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
@@ -91,10 +92,10 @@ function follow() {
 }
 
 try {
-  const [scenes] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
+  const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: name => putName($('command'), name) };
-  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; nightSwitch(show); follow();
+  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; lightMenu(show, lights); follow();
   const voice = speaker({ go }); modelSwitch(voice.id);
   globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); return drawn = show(state, entities); }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');

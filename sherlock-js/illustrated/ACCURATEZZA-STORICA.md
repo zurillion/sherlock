@@ -50,7 +50,7 @@ niente reticelle del gas rivolte in giù (dal 1897) e niente automobili.
 
 ## 3. Le locazioni già disegnate
 
-In due versioni, giorno e notte. Qui Londra, i treni e il paese di Leatherhead; nella sezione 6 le venticinque
+In cinque luci: alba, mattina, pomeriggio, sera e notte. Qui Londra, i treni e il paese di Leatherhead; nella sezione 6 le venticinque
 stanze delle tre case di Leatherhead e i ventitré luoghi all’aperto.
 
 ### Baker Street (5 locazioni)
@@ -442,7 +442,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Il treno per Leatherhead parte da King’s Cross, con il Great Northern | A Leatherhead arrivavano altre compagnie, da altre stazioni |
 | King’s Cross ha quattro binari in fila verso nordest, due sotterranei | Le due stazioni erano separate, e i binari della Great Northern partivano dalla facciata, non le correvano paralleli |
 | I cab non arrivano a Leatherhead | Il cortile dello Swan era sempre pieno di carrozze |
-| La luce viene a mancare alle 20 in punto, in ogni stagione | Dipende dal mese |
+| La luce viene a mancare alle 20 in punto, in ogni stagione; il sole sorge alle 6 e tramonta alle 19 | Dipende dal mese: a Londra verso l’equinozio il sole sorge intorno alle 6 e tramonta poco dopo le 18 |
 | La porta di Tricia è a sud della strada | Portman Street va da nord a sud: le porte guardano a est e a ovest |
 | La stazione di Aldersgate è a nord-ovest della sua strada | Aldersgate Street va da nord a sud, e la stazione sta a ovest |
 | «Paddington Station» sta in Bishops Road, e vi passano i treni della sotterranea | Bishop’s Road era la stazione della Metropolitan accanto al capolinea |
@@ -480,6 +480,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 28 dicembre 2026 | Alba, pomeriggio e sera in tutti i luoghi. Le ore sono quelle del gioco; la posizione del sole è quella di un giorno vicino all’equinozio, spostata sugli orari del gioco: a est all’alba, a sudest la mattina, a sudovest il pomeriggio, a ovest la sera. I colori del cielo sono nostri. Alle 19 le lampade sono accese, come di notte. Nell’ingresso dei Jones la tenda non copre più la candela |
 | 28 dicembre 2026 | Biblioteca dei Jones: spostati i personaggi, perché nessuno copra il corpo e tutti lo guardino. Nessuna fonte nuova: la disposizione è nostra |
 | 27 dicembre 2026 | Camden Street: i due passaggi ai lati della casa di Basil sono chiusi da un muro con una porta di assi, perché nel gioco dal cortile davanti non si va in quello di dietro. Il cortile davanti si guarda un poco più verso destra |
 | 27 dicembre 2026 | Portman Street: anche qui le tende stanno dietro i listelli dei vetri |

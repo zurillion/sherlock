@@ -33,8 +33,9 @@ import { policeStation } from './police-station.mjs';
 import './portman.mjs';
 import { portmanStreet } from './portman-street.mjs';
 import { sittingRoom } from './sitting-room.mjs';
+import { LIGHTS, within } from './light.mjs';
 import { street } from './street.mjs';
-export const LIGHTS = [{ key: 'morning', name: 'Mattina' }, { key: 'night', name: 'Notte' }];
+export { LIGHTS };
 export const SCENES = [
   { key: 'baker-street-room', room: 8, name: 'Your room', draw: sittingRoom },
   { key: 'baker-street-closet', room: 9, name: 'Small closet', draw: closet },
@@ -137,4 +138,4 @@ export const SCENES = [
   { key: 'sidmouth-lounge', room: 42, name: 'The reading lounge', draw: roomScene(42, 'The reading lounge') },
   { key: 'sidmouth-landing', room: 43, name: 'The first-floor passage of the boarding-house', draw: roomScene(43, 'The first-floor passage of the boarding-house') },
   { key: 'major-room', room: 44, name: 'Major Ffoulkes’ room', draw: roomScene(44, 'Major Ffoulkes’ room') },
-];
+].map(scene => ({ ...scene, draw: light => within(light, base => scene.draw(base)) }));

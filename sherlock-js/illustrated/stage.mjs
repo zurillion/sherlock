@@ -17,10 +17,11 @@ const UNDERGROUND = 2, COUNTRY = 3, SHUNTED = 4, lineOf = id => id >= 36 && id <
 
 const ACROSS = { 16: 17, 17: 16, 20: 21, 21: 20, 22: 23, 23: 22, 26: 27, 27: 26, 30: 31, 31: 30, 54: 55, 55: 54 }; // The platforms of the stations, in pairs with the rails between.
 
-/** Night begins and ends when the rules say it gets dark (World.timeClass). */
+/** The light of the moment: the five parts of the day that the rules know (World.timeClass),
+ * with their own bounds. Only at night, for them, it is dark. */
 export function lightOf({ hour, period }) {
   const h = hour % 12 + (period === 'pm' ? 12 : 0);
-  return h >= 20 || h < 6 ? 'night' : 'morning';
+  return h >= 20 || h < 6 ? 'night' : h === 6 ? 'dawn' : h <= 12 ? 'morning' : h < 19 ? 'afternoon' : 'evening';
 }
 
 /** Who is in the picture, and how: Holmes under the identity of the moment, Watson, and the others

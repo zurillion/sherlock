@@ -1,6 +1,7 @@
 // Room 6, "entrance hallway": from the front door, looking north.
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, at as hours, hue } from './light.mjs';
 import { BRASS, HALL, PALMETTE, WOOD, baluster, ceiling, cornice, gas, newel, picture, stick } from './house-221b.mjs';
 
 const W0 = -1.5, W1 = 1.4, N = 6.6, H = 3.15, STAIR = -.38, OPEN = 3.3, Y0 = 2.35, RUN = .265, RISE = .185;
@@ -16,20 +17,21 @@ export function hallway(light) {
   // The trimmer beam of the opening, in front of the wall that goes on behind it.
   s.plane([0, OPEN, 0]).rect(W0, H - .16, STAIR + .1 - W0, .16, { fill: '#cdb88f', stroke: INK });
   // Mrs Hudson's kitchen door: shut, with an etched pane.
-  north.door(.1, 0, .86, 2.1, WOOD, { panels: [[.12, .08, .76, .3]] }); north.rect(.21, .98, .64, .96, { fill: night ? '#4a3a34' : '#b9b08c', stroke: INK, sw: 1.2 }).hatch(box2(.21, .98, .64, .96), { angle: 45, gap: .05, op: .3 }).poly(ring(.53, 1.46, .16, .26, 20), { stroke: INK, sw: 1, fill: night ? '#7a5a3a' : '#d8cfa8' });
+  north.door(.1, 0, .86, 2.1, WOOD, { panels: [[.12, .08, .76, .3]] }); north.rect(.21, .98, .64, .96, { fill: hue('#b9b08c', '#4a3a34'), stroke: INK, sw: 1.2 }).hatch(box2(.21, .98, .64, .96), { angle: 45, gap: .05, op: .3 }).poly(ring(.53, 1.46, .16, .26, 20), { stroke: INK, sw: 1, fill: hue('#d8cfa8', '#7a5a3a') });
   // East wall, from the far end towards the eye.
   east.door(1.35, 0, .9, 2.12, WOOD, { knob: 'left' }); const lamp = gas(s, east, 2.75, 1.86, .28, night);
   picture(east, 4.72, 1.5, .34, .42, (p, w, h) => { p.hatch(box2(0, h * .4, w, h * .6), { angle: 0, gap: .035, op: .5 }).poly(trace(`M0 ${h * .35} C${w * .3} ${h * .3} ${w * .5} ${h * .42} ${w} ${h * .34} L${w} 0 L0 0 Z`), { fill: '#7f8f8a', stroke: INK, sw: .8 }); p.poly(trace(`M${w * .3} ${h * .36} L${w * .7} ${h * .36} L${w * .62} ${h * .28} L${w * .36} ${h * .28} Z`), { fill: '#3a2a20', stroke: INK }).lines([[[w * .5, h * .36], [w * .5, h * .8]], [[w * .4, h * .36], [w * .4, h * .7]]], { sw: 1.4 }).poly([[w * .5, h * .78], [w * .5, h * .42], [w * .68, h * .45]], { fill: '#efe3c0', stroke: INK, sw: .8 }).poly([[w * .4, h * .68], [w * .4, h * .42], [w * .28, h * .44]], { fill: '#efe3c0', stroke: INK, sw: .8 }); });
   stand(s);
-  if (!night) fan(s);
+  if (NOW.key === 'morning' || NOW.key === 'afternoon') fan(s);
   staircase(s, r);
   standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true], tricia: [-.95, 2.02] });
 
   if (night) {
-    s.light('#363d6c', () => { s.pool(lamp, 700, 560, '#ffd58a', 1); s.pool([lamp[0] - 100, lamp[1] + 160], 1200, 760, '#c98f5a', .55); s.pool([800, 780], 900, 240, '#5a6cb4', .5); });
+    const dusk = NOW.key === 'evening'; s.light(dusk ? '#72607c' : '#363d6c', () => { s.pool(lamp, 700, 560, '#ffd58a', 1); s.pool([lamp[0] - 100, lamp[1] + 160], 1200, 760, '#c98f5a', .55); s.pool([800, 780], 900, dusk ? 340 : 240, dusk ? '#e8a07c' : '#5a6cb4', dusk ? .7 : .5); });
     s.pool(lamp, 95, 95, '#ffe7a8', .9);
   } else {
-    s.light('#a5949a', () => { s.pool([790, 620], 1000, 460, '#fff0cc', .85); s.pool([800, 300], 1100, 520, '#ecd0a4', .55); });
+    const { all, floor, high } = hours({ dawn: { all: '#8c8aa6', floor: '#f2d6cc', high: '#c8b8c2' }, morning: { all: '#a5949a', floor: '#fff0cc', high: '#ecd0a4' }, afternoon: { all: '#ad988e', floor: '#ffe6b0', high: '#ecc890' } });
+    s.light(all, () => { s.pool([790, 620], 1000, 460, floor, .85); s.pool([800, 300], 1100, 520, high, .55); });
   }
   return s.svg('Entrance hallway, 221B Baker Street');
 }

@@ -1,6 +1,6 @@
 // The plan of baker.mjs made solid, for the model on the screen: the house of Holmes with what always
 // stands in it, and the twin houses of Baker Street with their balconies, steps and railings.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './baker.mjs';
 import { CHURCH, EYES, FURNITURE, HOUSE, HOUSES, IN, STREET, TERRACE, eye, places } from './baker.mjs';
 import { Body, house, pawns } from './solids.mjs';

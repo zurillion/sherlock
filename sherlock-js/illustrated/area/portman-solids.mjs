@@ -1,6 +1,6 @@
 // The plan of portman.mjs made solid, for the model on the screen (viewer.mjs): the house of Tricia
 // Fender with its street before it and its yard behind, and plain blocks for the houses around.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import { EYES, HOUSES, STREET, YARD, eye, places } from './portman.mjs';
 import { Body, house, pawns } from './solids.mjs';
 

@@ -5,9 +5,12 @@ import { Figure } from './figure.mjs';
 import { LIVERY } from './hansom.mjs';
 import { stoutHead, thinHead } from './heads.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, at as hours, hue } from './light.mjs';
 
 const W = .66, BACK = 1.15, ROOF = 2.1, EYE = 1.5, FLOOR = .8, LEATHER = '#8a2f2f', WOOD = '#6d3f26', BRASS = '#c79a3f';
 const BEAM = [[1240, 150], [1600, 20], [1180, 720], [600, 720], [440, 520], [520, 300]];
+/** What runs past along the street, in the morning and by night. */
+const STREAKS = [['#6f7a78', '#262c5a'], ['#d9c79c', '#55639f'], ['#7a5636', '#1b2048'], ['#efe2bf', '#55639f']];
 const LAMPS = [[301, 214], [1203, 262]];
 const TRAP = [-.21, .78, .42, .3];
 const CAMERA = { at: [0, 0, EYE], f: 520, hy: 440, cx: 800 };
@@ -25,18 +28,20 @@ export function cab(light) {
   doors(s);
 
   // Light.
-  if (night) s.light('#46549c', () => {
+  const dusk = NOW.key === 'evening';
+  if (night) s.light(dusk ? '#75648a' : '#46549c', () => {
+    if (dusk) { s.pool([60, 260], 760, 520, '#ffb888', .9); s.pool([1540, 250], 620, 460, '#c896a0', .8); }
     for (const x of [60, 1540]) s.pool([x, 300], 620, 480, '#e8b878', .8); s.pool([800, 90], 300, 220, '#ffd08a', .85); s.pool([620, 380], 260, 230, '#e0a468', .6); s.pool([985, 390], 260, 230, '#e0a468', .6);
     s.group({ 'data-ride': 'still' }, () => { for (const p of LAMPS) s.pool(p, 260, 240, '#ffe0a0', 1); });
   });
   else {
-    const soft = s.soft(9);
-    s.light('#a2939c', () => {
-      s.pool([1540, 250], 760, 520, '#fff0cc', .95); s.pool([60, 260], 560, 440, '#e9dcc4', .8); s.pool([800, 90], 320, 230, '#fff2d6', .85);
-      // Sunshine through the window beside Watson, across both faces.
-      s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly2(BEAM, { fill: '#ffe7ae', op: .75 }));
+    // Sunshine through the window beside Watson, across both faces; after noon it comes from the side of Holmes, and at dawn it does not reach the street.
+    const soft = s.soft(9), { all, right, left, above, beam, sun } = hours({ dawn: { all: '#9193b2', right: '#ffdccf', left: '#d2c6d2', above: '#f0dcd8' }, morning: { all: '#a2939c', right: '#fff0cc', left: '#e9dcc4', above: '#fff2d6', beam: BEAM, sun: '#ffe7ae' }, afternoon: { all: '#ab958e', right: '#ecd2a4', left: '#ffe6ae', above: '#ffeabc', beam: BEAM.map(([x, y]) => [1600 - x, y]), sun: '#ffd894' } });
+    s.light(all, () => {
+      s.pool([1540, 250], 760, 520, right, .95); s.pool([60, 260], 560, 440, left, .8); s.pool([800, 90], 320, 230, above, .85);
+      if (beam) s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly2(beam, { fill: sun, op: .75 }));
     });
-    s.group({ filter: soft, style: 'mix-blend-mode:screen', op: .1 }, () => s.poly2(BEAM, { fill: '#ffe2a0' }));
+    if (beam) s.group({ filter: soft, style: 'mix-blend-mode:screen', op: .1 }, () => s.poly2(beam, { fill: '#ffe2a0' }));
   }
   if (night) s.group({ 'data-ride': 'still' }, () => { for (const p of LAMPS) { s.pool(p, 120, 120, '#ffdf9a', .6); s.pool(p, 34, 38, '#fffbe2', .95); } });
   return s.svg('Inside a hansom cab');
@@ -72,7 +77,7 @@ function side(s, m, night, r) {
   const hole = [[w[0], z[0]], [w[1], z[0]], [w[1], z[1] - .05], [w[1] - .05, z[1]], [w[0], z[1]]];
   s.clip2(s.cut(q(hole), true), () => {
     for (const ride of ['still', 'moving']) s.group({ 'data-ride': ride, ...(ride === 'moving' && { display: 'none' }) }, () => outside(s, m, night, r, ride === 'moving'));
-    s.poly(q([[.5, z[0]], [.62, z[0]], [.86, z[1]], [.74, z[1]]]), { fill: '#fff8e0', op: night ? .06 : .16 });
+    s.poly(q([[.5, z[0]], [.62, z[0]], [.86, z[1]], [.74, z[1]]]), { fill: '#fff8e0', op: NOW.key === 'night' ? .06 : .16 });
   });
   // Leather below, wood round the glass; the wall goes on past the eye.
   const plane = m < 0 ? s.plane([-W, 0, 0], [0, 1, 0]) : s.plane([W, 0, 0], [0, 1, 0]);
@@ -91,22 +96,22 @@ function side(s, m, night, r) {
 
 /** London through the glass: a terrace that could be in any of the streets where a cab stops. */
 function outside(s, m, night, r, moving) {
-  const X = 3.6, fog = night ? '#33468f' : '#ead9ab', wall = night ? '#3a3f6c' : '#b08d5c', trim = night ? '#6a78b0' : '#e2d5b4', at = (y, z, o = 0) => [m * (X - o), y, z], q = l => l.map(p => at(...p)), rect = (y, z, w, h, style) => s.poly(q([[y, z], [y + w, z], [y + w, z + h], [y, z + h]]), style);
-  s.raw(`<rect width="1600" height="720" fill="${night ? '#1c2a6c' : '#f3e4b8'}"/>`);
+  const X = 3.6, fog = hue('#ead9ab', '#33468f'), wall = hue('#b08d5c', '#3a3f6c'), trim = hue('#e2d5b4', '#6a78b0'), at = (y, z, o = 0) => [m * (X - o), y, z], q = l => l.map(p => at(...p)), rect = (y, z, w, h, style) => s.poly(q([[y, z], [y + w, z], [y + w, z + h], [y, z + h]]), style);
+  s.raw(`<rect width="1600" height="720" fill="${hue('#f3e4b8', '#1c2a6c')}"/>`);
   if (moving) {
     // Everything drawn out along the way we are going.
     rect(0, 0, 14, 7, { fill: wall }); const f = s.soft(2.2);
     s.group({ filter: f }, () => {
-      rect(0, 0, 14, 1.15, { fill: night ? '#22284f' : '#8a7a62' }); rect(0, 2.75, 14, .16, { fill: trim, op: .8 });
-      for (let i = 0; i < 46; i++) { const z = r.range(.9, 5.4), y = r.range(.6, 8), w = r.range(.8, 3.4), on = night && r() < .3; rect(y, z, w, r.range(.03, on ? .2 : .26), { fill: on ? '#ffcc74' : r.pick(night ? ['#262c5a', '#55639f', '#1b2048'] : ['#6f7a78', '#d9c79c', '#7a5636', '#efe2bf']), op: r.range(.35, .8).toFixed(2) }); }
+      rect(0, 0, 14, 1.15, { fill: hue('#8a7a62', '#22284f') }); rect(0, 2.75, 14, .16, { fill: trim, op: .8 });
+      for (let i = 0; i < 46; i++) { const z = r.range(.9, 5.4), y = r.range(.6, 8), w = r.range(.8, 3.4), on = night && r() < .3; rect(y, z, w, r.range(.03, on ? .2 : .26), { fill: on ? '#ffcc74' : hue(...r.pick(night ? STREAKS.slice(0, 3) : STREAKS)), op: r.range(.35, .8).toFixed(2) }); }
       for (const [y, k] of [[2.5, 1], [4.4, .8]]) if (night) rect(y, 2.35, 1.5 * k, .13, { fill: '#fff1b8' }); else rect(y, .8, .5, 2, { fill: '#29473a', op: .35 });
     });
-    const l = []; for (let i = 0; i < 40; i++) { const z = r.range(.9, 5), y = r.range(.5, 7), w = r.range(.6, 2.6); l.push(s.cut(q([[y, z], [y + w, z]]), false)); } s.path(l.map(p => Scene.d(p)).join(''), { stroke: night ? '#9fb0ea' : '#fff3d2', sw: 1.2, op: .5, cap: 'round' });
+    const l = []; for (let i = 0; i < 40; i++) { const z = r.range(.9, 5), y = r.range(.5, 7), w = r.range(.6, 2.6); l.push(s.cut(q([[y, z], [y + w, z]]), false)); } s.path(l.map(p => Scene.d(p)).join(''), { stroke: hue('#fff3d2', '#9fb0ea'), sw: 1.2, op: .5, cap: 'round' });
   } else {
     rect(0, 0, 14, 7, { fill: wall }); const p = m < 0 ? s.plane([-X, 0, 0], [0, 1, 0]) : s.plane([X, 0, 0], [0, 1, 0]), l = []; for (let z = 2.9; z < 6; z += .16) l.push([[0, z], [14, z]]); p.lines(l, { sw: .6, op: .4 });
     rect(0, 0, 14, 2.75, { fill: mix(wall, trim, .65), stroke: INK, sw: .8 }).poly(q([[0, 2.75], [14, 2.75], [14, 2.92], [0, 2.92]]), { fill: trim, stroke: INK, sw: .9 });
     for (let i = 0, y = m < 0 ? 1.1 : 1.7; y < 13; y += 1.75, i++) {
-      const door = i % 3 === 1, on = night && (i + (m > 0 ? 1 : 0)) % 2 === 0, glass = on ? '#ffc866' : night ? '#1d2450' : '#707c7c';
+      const door = i % 3 === 1, on = night && (i + (m > 0 ? 1 : 0)) % 2 === 0, glass = on ? '#ffc866' : hue('#707c7c', '#1d2450');
       if (door) { s.poly(q([[y, .3], [y + .95, .3], [y + .95, 2.1], ...arc(y + .475, 2.1, .475, .4, 0, 180, 8), [y, 2.1]]), { fill: trim, stroke: INK, sw: .9 }).poly(q([[y + .1, .3], [y + .85, .3], [y + .85, 2.02], [y + .1, 2.02]]), { fill: m < 0 ? '#24352f' : '#4a1f22', stroke: INK, sw: .9 }).poly(q(arc(y + .475, 2.1, .36, .28, 0, 180, 8)), { fill: glass, stroke: INK, sw: .8 }); }
       for (const [z, h] of door ? [[3.3, 1.7]] : [[.95, 1.4], [3.3, 1.7]]) { rect(y - .07, z - .07, 1.04, h + .14, { fill: trim, stroke: INK, sw: .8 }); rect(y, z, .9, h, { fill: glass, stroke: INK, sw: .7 }); p.lines([[[y + .45, z], [y + .45, z + h]], [[y, z + h / 2], [y + .9, z + h / 2]]], { stroke: trim, sw: 2 }); }
     }
@@ -122,7 +127,7 @@ function roof(s, night) {
   const c = s.plane([0, 0, ROOF], [1, 0, 0], [0, 1, 0]), [a, b, w, h] = TRAP, cloth = '#b9a681';
   c.rect(-W, .2, 2 * W, BACK - .2, { fill: cloth, stroke: INK }); c.hatch(box2(-W, .2, 2 * W, BACK - .2), { angle: 0, gap: .03, op: .28 }); c.lines([-.44, .44].map(x => [[x, .2], [x, BACK]]), { sw: 1, op: .6 });
   // The trap: a wooden frame with a thickness, and the driver looking down through it.
-  c.rect(a - .045, b - .035, w + .09, h + .07, { fill: pale(WOOD, .1), stroke: INK, sw: 1.3 }); c.rect(a, b, w, h, { fill: night ? '#16215a' : '#f0dfae', stroke: INK, sw: 1.2 });
+  c.rect(a - .045, b - .035, w + .09, h + .07, { fill: pale(WOOD, .1), stroke: INK, sw: 1.3 }); c.rect(a, b, w, h, { fill: hue('#f0dfae', '#16215a'), stroke: INK, sw: 1.2 });
   const hole = box2(a, b, w, h).map(p => c.screen(...p)), [x, y] = s.project([.0, b + h, ROOF]);
   s.clip2(hole, () => {
     for (const id of [30, 33]) { const f = new Figure(`t${id}`), stout = id === 30, coat = stout ? '#6b4a34' : '#5a6250';

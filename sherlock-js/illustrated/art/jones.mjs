@@ -33,7 +33,7 @@ const ragRug = (f, x, y, rx, ry, seed = 1) => { const r = dice(seed), c = ['#a54
 Object.assign(DRESS, {
   96: v => {
     beams(v, 'x', [-1.3, -3, -4.7], .15, 3.66); bench(v, [.04, -1.75], 90, { w: 1.35 }); longcase(v, [3.38, -.03], 0, { h: 2, color: WALNUT }); v.rug(f => ragRug(f, 2.3, -2.1, .95, .6, 3)); v.hang('N', 1.85, (p, t) => pegs(p, t(1.85) - .2, 1.6, .4, [['shawl', '#7a3f5a'], ['hat', '#dcc07a']])); hang(v, 'W', -4.75, 1.45, .4, .5, 'sampler', { color: OAK, cord: .1 });
-    v.put('window table', [1, -.23], 0, [-.4, -.36, .4, 0], .76, (q, o) => { for (const x of [-.34, .34]) for (const y of [-.3, -.05]) q.box([x - .02, y - .02, 0], [.04, .04, .7], OAK); q.box([-.4, -.36, .7], [.8, .36, .03], OAK); flowers(q, [-.12, -.18, .73], o.r, { pot: '#c9a26a' }); candle(o, [.22, -.2, .73], q, { reach: 3.6 }); });
+    v.put('window table', [1, -.23], 0, [-.4, -.36, .4, 0], 1.1, (q, o) => { for (const x of [-.34, .34]) for (const y of [-.3, -.05]) q.box([x - .02, y - .02, 0], [.04, .04, .7], OAK); q.box([-.4, -.36, .7], [.8, .36, .03], OAK); flowers(q, [-.12, -.18, .73], o.r, { pot: '#c9a26a' }); candle(o, [.22, -.2, .73], q, { reach: 3.6 }); });
   },
   97: v => {
     beams(v, 'y', [-1.1, -2.5, -3.9]); const k = [[-1, -6], [0, -5], [0, -6]]; v.breasts.push([-1, -6, 0, -5]); v.pile.add(k, [0, v.high], () => { const p = v.s.plane([-1, -6, 0], [1, 1, 0]).shift(0, 0, 0), f = v.s.plane([0, -5, 0], [-1, -1, 0]); void p; hangings(f, 0, Math.SQRT2, v.high, { ...LOOKS[97], over: null, curtain: null }, .06, v.r); f.shift(0, 0, .02).rect(0, 1.3, Math.SQRT2, .16, { fill: BEAM, stroke: INK, sw: 1.1 }); plates(f.shift(0, 0, .04), [[.3, 1.72, .12], [.7, 1.76, .14], [1.1, 1.72, .12]]); }, 'corner');

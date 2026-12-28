@@ -6,6 +6,7 @@ import { HOUSES, eye } from '../area/plans.mjs';
 import { person } from './cast.mjs';
 import { flight } from './furniture.mjs';
 import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, SUN, at as hours, hue, turned } from './light.mjs';
 import { Pile, build } from './pile.mjs';
 
 export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {} }; // What is out of the windows: the country, or what a house has of its own.
@@ -14,8 +15,6 @@ export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {}
 export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, ...(straker ? [{ who: 4, at: straker }] : []), ...others.flatMap(q => q.who === 13 ? [q, { ...q, who: 95 }] : [q])]; };
 /** What everybody looks at in a room, instead of at each other: what lies there. */
 export const TOWARDS = {};
-/** Towards the sun of the morning: from the south-east, still low. */
-export const SUN = [.676, -.568, .469];
 
 // ------------------------------------------------------------------ the plan
 export function whereIs(id) {
@@ -68,7 +67,7 @@ export function hangings(p, a, w, H, look, tone = 0, r = () => .5) {
 // ------------------------------------------------------------------ a room
 export class Interior {
   constructor(s, id, { night = false, main = true, from = null } = {}) {
-    const w = whereIs(id); Object.assign(this, { s, id, night, main, from, ...w, r: s.random, glows: [], panes: [], shadows: [], hung: [], rugs: [], breasts: [], pile: new Pile(s, `room ${id}`) });
+    const w = whereIs(id); Object.assign(this, { s, id, night, main, from, ...w, r: s.random, glows: [], panes: [], rays: [], shadows: [], hung: [], rugs: [], breasts: [], pile: new Pile(s, `room ${id}`) });
     this.look = LOOKS[id] ?? LOOKS[w.house]; this.high = w.room.h ?? w.f.h; this.walls = wallsOf(w.room); this.base = w.H.z + w.f.z; this.key = w.room.well ? 'well' : w.room.id;
     const top = w.house === 'brown' ? 2.3 : 2; for (const q of this.walls) { q.plane = s.plane([...q.a, 0], [q.b[0] - q.a[0], q.b[1] - q.a[1], 0]); q.H = this.high;
       const mine = l => (l ?? []).filter(o => q.flat ? Math.abs(o.y - q.at) < 1e-6 && o.x > q.lo && o.x < q.hi : Math.abs(o.x - q.at) < 1e-6 && o.y > q.lo && o.y < q.hi).map(o => ({ ...o, c: q.t(q.flat ? o.x : o.y) }));
@@ -110,7 +109,7 @@ export class Interior {
   /** The hole over a staircase, from under it: the thickness of the floor, then the walls of the floor above. */
   stairhead([x0, y0, x1, y1], z, h) {
     const { s, night } = this, hole = s.cut([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], true); if (hole.length < 3) return;
-    s.clip2(hole, () => { s.frame([0, 0, h], 0, () => { const v = new Interior(s, `${this.house}-well`, { night, main: false, from: 'below' }); v.paint(); this.glows.push(...v.glows.map(g => ({ ...g, far: true }))); this.panes.push(...v.panes); }); this.slab([x0, y0, x1, y1], z, h); s.line([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]], { sw: 2.4 }); const mine = this.pile; this.pile = new Pile(s, 'stairs'); this.stairs(true); this.pile.paint(); this.pile = mine; });
+    s.clip2(hole, () => { s.frame([0, 0, h], 0, () => { const v = new Interior(s, `${this.house}-well`, { night, main: false, from: 'below' }); v.paint(); this.glows.push(...v.glows.filter(g => within(g.at, hole)).map(g => ({ ...g, far: true }))); /* The others are over the ceiling. */ this.panes.push(...v.panes); }); this.slab([x0, y0, x1, y1], z, h); s.line([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]], { sw: 2.4 }); const mine = this.pile; this.pile = new Pile(s, 'stairs'); this.stairs(true); this.pile.paint(); this.pile = mine; });
   }
   slab([x0, y0, x1, y1], z, h) { const { s, look } = this, [x, y] = s.camera.at, side = (a, b, on) => { if (on) s.poly([[...a, z], [...b, z], [...b, h], [...a, h]], { fill: dark(look.trim ?? look.wood ?? '#6b4a30', .1), stroke: INK, sw: 1 }).line([[...a, (z + h) / 2], [...b, (z + h) / 2]], { sw: .8, op: .5 }); }; side([x0, y0], [x1, y0], y > y0); side([x0, y1], [x1, y1], y < y1); side([x0, y0], [x0, y1], x > x0); side([x1, y0], [x1, y1], x < x1); }
   /** The same hole from above: the hall at the bottom, the walls, and the stairs that come up. */
@@ -125,7 +124,7 @@ export class Interior {
   tone(w) { const c = this.s.camera, a = c.yaw * Math.PI / 180, k = Math.abs(w.n[0] * Math.sin(a) + w.n[1] * Math.cos(a)); return .02 + .15 * (1 - k); }
   paintWall(w) {
     const { s, look } = this, p = w.plane, tone = this.tone(w); w.look = look.sides?.[w.side] ?? look; hangings(p, 0, w.len, w.H, w.look, tone, this.r); look.over?.(p, w, this);
-    for (const [q, draw] of this.hung) if (q === w) draw(p.shift(0, 0, .02), w.t, w);
+    for (const [q, draw] of this.hung) if (q === w) draw(p.shift(0, 0, .02), w.t, w); this.lowSun(p, w);
     for (const o of w.windows) this.window(p, w, o); for (const d of w.doors) this.door(p, w, d);
   }
   /** What is beyond an opening, seen from the same eye. */
@@ -139,7 +138,7 @@ export class Interior {
   /** An opening of a wall on the screen, or nothing when it is behind the eye or out of the picture. */
   opening(p, a, b, w, h) { const l = this.s.cut(box2(a, b, w, h).map(q => p.at(...q)), true); return l.length > 2 && this.s.shows(l) ? l : null; }
   outside() {
-    const { s } = this, c = s.camera; s.poly2([[-60, -60], [s.width + 60, -60], [s.width + 60, s.height + 60], [-60, s.height + 60]], { fill: this.night ? '#1b2a66' : '#dcdcc6' });
+    const { s } = this, c = s.camera; s.poly2([[-60, -60], [s.width + 60, -60], [s.width + 60, s.height + 60], [-60, s.height + 60]], { fill: hue('#dcdcc6', '#1b2a66') });
     const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { draw(s, { night: this.night, house: this.house }); } finally { s.look(c); } }
   }
   door(p, w, d) {
@@ -150,10 +149,10 @@ export class Interior {
     if (d.gate === undefined) { shut(); return; } s.group({ 'data-gate': d.gate, 'data-state': 'closed' }, shut); s.group({ 'data-gate': d.gate, 'data-state': 'open', display: 'none' }, ajar);
   }
   window(p, w, o) {
-    const { s, look, night } = this, a = o.c - o.w / 2, b = o.sill, T = .24, c = night ? dark(look.sash ?? '#efe6cb', .1) : look.sash ?? '#efe6cb', trim = look.trim ?? look.wood ?? '#6b4a30', f = .1; if (s.camera.at && !this.faces(w)) return;
+    const { s, look, night } = this, a = o.c - o.w / 2, b = o.sill, T = .24, c = NOW.key === 'night' ? dark(look.sash ?? '#efe6cb', .1) : look.sash ?? '#efe6cb', trim = look.trim ?? look.wood ?? '#6b4a30', f = .1; if (s.camera.at && !this.faces(w)) return;
     p.rect(a - f, b - .02, o.w + 2 * f, o.h + f + .02, { fill: trim, stroke: INK, sw: 1.1 }).lines([[[a - f * .5, b], [a - f * .5, b + o.h + f * .5], [a + o.w + f * .5, b + o.h + f * .5], [a + o.w + f * .5, b]]], { op: .5 });
     const hole = this.opening(p, a, b, o.w, o.h); if (!hole) return; s.clip2(hole, () => { this.outside();
-      const g = p.shift(0, 0, -T), m = Math.max(1, Math.round(o.w / .75)), bars = look.lattice ? [] : null, q = (u, z, k) => p.at(u, z, -k); const sheen = (z0, z1) => { if (!night) g.polys(Array.from({ length: m }, (_, i) => { const x = a + o.w * i / m, k = o.w / m, z = u => b + o.h * (z0 + (z1 - z0) * u); return [[x + k * .15, z(.2)], [x + k * .45, z(.2)], [x + k * .85, z(.85)], [x + k * .55, z(.85)]]; }), { fill: '#fffdf0', op: .22 }); }; if (o.gate === undefined) sheen(0, 1);
+      const g = p.shift(0, 0, -T), m = Math.max(1, Math.round(o.w / .75)), bars = look.lattice ? [] : null, q = (u, z, k) => p.at(u, z, -k); const sheen = (z0, z1) => { if (NOW.key !== 'night') g.polys(Array.from({ length: m }, (_, i) => { const x = a + o.w * i / m, k = o.w / m, z = u => b + o.h * (z0 + (z1 - z0) * u); return [[x + k * .15, z(.2)], [x + k * .45, z(.2)], [x + k * .85, z(.85)], [x + k * .55, z(.85)]]; }), { fill: '#fffdf0', op: .22 }); }; if (o.gate === undefined) sheen(0, 1);
       if (bars) { const l = [], u = .16; for (let k = -Math.ceil(o.h / u); k < Math.ceil(o.w / u); k++) for (const g2 of [1, -1]) { const pts = [[0, 0], [o.h * .62, o.h]].map(([x, z]) => [g2 > 0 ? a + k * u + x : a + o.w - k * u - x, b + z]); l.push(pts); } g.lines(l, { sw: 1.3, stroke: '#3a3630' }); }
       const wide = .055, stile = (x0, x1, z0, z1) => g.poly(box2(x0, z0, x1 - x0, z1 - z0), { fill: c, stroke: INK, sw: .9 }); for (let i = 1; i < m; i++) stile(a + o.w * i / m - wide, a + o.w * i / m + wide, b, b + o.h);
       // Shut, or with the lower sashes pushed up behind the upper ones.
@@ -166,13 +165,23 @@ export class Interior {
   }
   faces(w) { const [x, y] = this.s.camera.at; return (x - w.a[0]) * w.n[0] + (y - w.a[1]) * w.n[1] > 0; }
   /** The sun in the plan of this house, and whether it comes in through a wall. */
-  sun() { const a = -this.H.turn * Math.PI / 180, [x, y, z] = SUN; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), z]; }
+  sun() { return turned(this.H.turn); }
   sunny(w) { const [x, y] = this.sun(); return -(x * w.n[0] + y * w.n[1]) > .12; }
   /** The panes that the sun draws on the floor, cut at the walls. */
   sunlight() {
-    if (this.night || this.look.dim) return; const { s } = this, S = this.sun(), list = [], fall = q => [q[0] - S[0] * q[2] / S[2], q[1] - S[1] * q[2] / S[2]];
+    if (this.night || this.look.dim || SUN[2] < .3 && OUTSIDE.of[this.house]) return; const { s } = this, S = this.sun(), list = [], fall = q => [q[0] - S[0] * q[2] / S[2], q[1] - S[1] * q[2] / S[2]];
     for (const w of this.walls) if (this.sunny(w)) for (const o of w.windows) { const a = o.c - o.w / 2, m = Math.max(1, Math.round(o.w / .75)), n = 2, in_ = this.curtained(o) ? .18 : .05; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const x0 = a + o.w * i / m + (i ? .06 : in_), x1 = a + o.w * (i + 1) / m - (i === m - 1 ? in_ : .06), z0 = o.sill + o.h * j / n + .06, z1 = o.sill + o.h * (j + 1) / n - .05; let q = box2(x0, z0, x1 - x0, z1 - z0).map(p => fall(w.plane.at(p[0], p[1], -.24))); for (const t of this.room.rects) { const k = clip(q, t); if (k.length > 2) list.push(k); } } }
     const d = list.map(l => Scene.d(s.cut(l.map(p => [...p, .003]), true), true)).join(''); if (d) s.path(d, { fill: '#ffdf9a', op: .55, style: 'mix-blend-mode:screen', filter: s.soft(1.3) }).path(d, { fill: '#fff3cf', op: .5, style: 'mix-blend-mode:overlay', filter: s.soft(1.3) });
+  }
+  /** The sun at the horizon, at dawn and in the evening: through a window that looks at it, it reaches the wall across the room, and what stands there is before
+   * it. Only where the country is open; in the streets the houses in front keep it out. */
+  lowSun(p, w) {
+    if (!this.main || SUN[2] > .3 || this.look.dim || OUTSIDE.of[this.house]) return; const S = this.sun(), down = S[0] * w.n[0] + S[1] * w.n[1]; if (down < .05) return; const { s } = this, list = [], inside = (x, y) => this.room.rects.some(q => x > q[0] - .02 && x < q[2] + .02 && y > q[1] - .02 && y < q[3] + .02) && !this.breasts.some(q => x > q[0] && x < q[2] && y > q[1] && y < q[3]);
+    const fall = ([x, y, z]) => { const t = ((x - w.a[0]) * w.n[0] + (y - w.a[1]) * w.n[1]) / down, a = [x - S[0] * t, y - S[1] * t]; return { from: [x, y], to: a, u: ((a[0] - w.a[0]) * (w.b[0] - w.a[0]) + (a[1] - w.a[1]) * (w.b[1] - w.a[1])) / w.len, z: z - S[2] * t }; };
+    for (const v of this.walls) if (v !== w && this.sunny(v)) for (const o of v.windows) { const a = o.c - o.w / 2, m = Math.max(1, Math.round(o.w / .75)), in_ = this.curtained(o) ? .2 : .05; for (let i = 0; i < m; i++) for (let j = 0; j < 2; j++) {
+      const x0 = a + o.w * i / m + (i ? .06 : in_), x1 = a + o.w * (i + 1) / m - (i === m - 1 ? in_ : .06), q = box2(x0, o.sill + o.h * j / 2 + .06, x1 - x0, o.h / 2 - .11).map(c => fall(v.plane.at(c[0], c[1], -.24))), clear = q.every(({ from, to }) => [.15, .3, .5, .7, .85, .97].every(t => inside(from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t)));
+      if (clear) { const l = clip(q.map(c => [c.u, c.z]), [0, .02, w.len, w.H]); if (l.length > 2) list.push(l); } } }
+    if (!list.length) return; const [c, op] = hours({ dawn: ['#ffc0a0', .5], evening: ['#ff9a4c', .62] }); p.polys(list, { fill: c, op, style: 'mix-blend-mode:screen', filter: s.soft(1.6) }); this.rays.push(...list.map(l => l.map(q => p.screen(...q))));
   }
   curtained(o) { return this.look.curtain && o.sill !== undefined && !this.look.curtain.not?.(o); }
 
@@ -191,13 +200,20 @@ export class Interior {
   /** The light over everything: the sun and the sky through the windows, or lamps, candles and fires. */
   light() {
     const { s, night, look } = this, W = s.width; if (look.smoke) s.group({ filter: s.soft(24), op: night ? .3 : .42 }, () => { for (const [x, y, rx, ry, o] of look.smoke) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${look.haze ?? '#cfc3a4'}" opacity="${o}"/>`); });
+    const dusk = NOW.key === 'evening';
     if (night) {
       const REACH = { oil: 2.6, lamp: 3.4, hanging: 4, candle: 2.2, fire: 2.8, moon: 1.5, embers: 1.6 }, TINT = { oil: '#ffc070', lamp: '#ffd890', hanging: '#ffdc9a', candle: '#ffcf8a', fire: '#ff9a4a', moon: '#7f9cf0', embers: '#ff7a3a' };
       // Two lights in one picture: with the lamps lit, and as the game has it when it says that it is dark.
-      s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light('#1d2346', () => { for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), look.curtain ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
-      s.group({ 'data-dark': 'no' }, () => s.light(look.dusk ?? '#36406f', () => { for (const g of this.glows) { const q = (g.reach ?? REACH[g.kind]) * g.k * (g.far ? .7 : 1); s.pool(g.at, Math.min(1500, q), Math.min(1000, q * .72), TINT[g.kind], g.kind === 'moon' ? .5 : 1); if (g.kind !== 'moon') s.pool([g.at[0], g.at[1] + q * .1], Math.min(1900, q * 1.9), Math.min(1100, q * 1.1), '#b97f55', .5); } for (const q of this.panes) if (!this.look.curtain) s.pool(q.at, q.k * q.w * 1.3, q.k * q.h, '#6f8ce6', .55); }));
-    } else s.light(look.day ?? '#b4a4a4', () => { for (const q of this.panes) s.pool(q.at, Math.min(1300, q.k * (q.w + 2.6)), Math.min(900, q.k * (q.h + 1.4)), q.sunny ? '#fff0cc' : '#f2e8d2', q.sunny ? 1 : .8); s.pool([W / 2, 640], 1100, 420, '#ffe6c0', .62); s.pool([W / 2, 250], 1000, 420, '#f6e2be', .5); for (const g of this.glows) if (['fire', 'embers', 'oil'].includes(g.kind)) s.pool(g.at, g.k * (g.kind === 'oil' ? g.reach ?? 1.5 : 1.3), g.k * (g.kind === 'oil' ? (g.reach ?? 1.5) * .7 : .9), '#ffb35a', .7); });
+      s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light(dusk ? '#48395c' : '#1d2346', () => { if (dusk) this.sunset(.8); else for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), look.curtain ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
+      s.group({ 'data-dark': 'no' }, () => s.light(dusk ? mix(look.dusk ?? '#36406f', '#a5838f', .6) : look.dusk ?? '#36406f', () => { if (dusk) this.sunset(1); for (const g of this.glows) { const q = (g.reach ?? REACH[g.kind]) * g.k * (g.far ? .7 : 1); s.pool(g.at, Math.min(1500, q), Math.min(1000, q * .72), TINT[g.kind], g.kind === 'moon' ? .5 : 1); if (g.kind !== 'moon') s.pool([g.at[0], g.at[1] + q * .1], Math.min(1900, q * 1.9), Math.min(1100, q * 1.1), '#b97f55', .5); } if (!dusk) for (const q of this.panes) if (!this.look.curtain) s.pool(q.at, q.k * q.w * 1.3, q.k * q.h, '#6f8ce6', .55); }));
+    } else { const day = look.day ?? '#b4a4a4', { all, sun, sky, floor, high } = hours({ dawn: { all: mix(day, '#7c84b0', .5), sun: '#ffdccb', sky: '#dcd6e2', floor: '#d6c4ca', high: '#cbc0d0' }, morning: { all: day, sun: '#fff0cc', sky: '#f2e8d2', floor: '#ffe6c0', high: '#f6e2be' }, afternoon: { all: mix(day, '#d89a64', .2), sun: '#ffe6ac', sky: '#f2dfba', floor: '#ffdca8', high: '#f6dba8' } });
+      s.light(all, () => { for (const l of this.rays) s.poly2(l, { fill: '#ffe2d2', op: .8, filter: s.soft(5) }); for (const q of this.panes) s.pool(q.at, Math.min(1300, q.k * (q.w + 2.6)), Math.min(900, q.k * (q.h + 1.4)), q.sunny ? sun : sky, q.sunny ? 1 : .8); s.pool([W / 2, 640], 1100, 420, floor, .62); s.pool([W / 2, 250], 1000, 420, high, .5); for (const g of this.glows) if (['fire', 'embers', 'oil'].includes(g.kind)) s.pool(g.at, g.k * (g.kind === 'oil' ? g.reach ?? 1.5 : 1.3), g.k * (g.kind === 'oil' ? (g.reach ?? 1.5) * .7 : .9), '#ffb35a', .7); }); }
     return this;
+  }
+  /** What the evening still gives through the windows: more, and redder, where they look at the sun. */
+  sunset(op) {
+    const { s } = this; for (const q of this.panes) { s.pool(q.at, Math.min(1000, q.k * (q.w + 1.9)), Math.min(760, q.k * (q.h + 1.1)), q.sunny ? '#ffae74' : '#c68f98', op * (q.sunny ? .9 : .7)); s.pool(q.at, q.k * q.w * 1.35, q.k * q.h * 1.3, '#ffe2cc', op, { hold: .28 }); }
+    for (const l of this.rays) s.poly2(l, { fill: '#ffc48e', op: .9 * op, filter: s.soft(5) });
   }
 }
 
@@ -214,14 +230,16 @@ export function breast(v, [x0, y0, x1, y1], face, { over, plain } = {}) {
 
 /** A rectangle less another one, in at most four pieces. */
 export function minus([x0, y0, x1, y1], [a, b, c, d]) { const X0 = Math.max(x0, a), X1 = Math.min(x1, c), Y0 = Math.max(y0, b), Y1 = Math.min(y1, d); if (X0 >= X1 || Y0 >= Y1) return [[x0, y0, x1, y1]]; return [[x0, y0, x1, Y0], [x0, Y1, x1, y1], [x0, Y0, X0, Y1], [X1, Y0, x1, Y1]].filter(q => q[2] - q[0] > .01 && q[3] - q[1] > .01); }
+/** Whether a point is inside a convex outline. */
+const within = ([x, y], q) => { const side = q.map((a, i) => { const b = q[(i + 1) % q.length]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]); }); return side.every(v => v >= 0) || side.every(v => v <= 0); };
 /** A convex outline cut to a rectangle. */
 export function clip(q, [x0, y0, x1, y1]) { for (const [i, v, m] of [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, y1, -1]]) { const out = []; q.forEach((a, k) => { const b = q[(k + 1) % q.length], p = (a[i] - v) * m, t = (b[i] - v) * m; if (p >= 0) out.push(a); if (p * t < 0) { const u = p / (p - t); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); } }); q = out; } return q; }
 
 /** How much of the wall a window has to itself: up to the corners, or to a chimney breast. */
 function free(v, w, o) { let a = 0, b = w.len; for (const [x0, y0, x1, y1] of v.breasts) { if (w.flat ? w.at < y0 - .3 || w.at > y1 + .3 : w.at < x0 - .3 || w.at > x1 + .3) continue; const [p, q] = (w.flat ? [x0, x1] : [y0, y1]).map(w.t).sort((m, n) => m - n), out = (w.flat ? x0 : y0) > w.hi || (w.flat ? x1 : y1) < w.lo; if (out) continue; if (q <= o.c) a = Math.max(a, q); if (p >= o.c) b = Math.min(b, p); } return [a, b]; }
-/** Curtains on a pole, tied back by day and drawn at night; or short ones on a wire. Those of a doorway stay `tied`. */
+/** Curtains on a pole, tied back by day and until the evening, and drawn at night; or short ones on a wire. Those of a doorway stay `tied`. */
 export function drapes(v, w, o) {
-  const { s, night } = v, { color, trim = '#d9a441', kind = 'long', pole = '#d9a441', valance = true, drop = .06 } = v.look.curtain, D = .2, over = kind === 'long' ? .26 : .1, [a0, a1] = free(v, w, o), x0 = Math.max(a0 + .08, o.c - o.w / 2 - over), x1 = Math.min(a1 - .08, o.c + o.w / 2 + over), top = Math.min(o.sill + o.h + .2, w.H - (v.look.cornice ?? .2) - .03 - (v.look.over ? .22 : 0)), foot = kind === 'long' ? .04 : o.sill - drop, at = (t, k) => { const p = w.plane.at(t, 0, k); return [p[0], p[1]]; };
+  const { s } = v, night = NOW.key === 'night', { color, trim = '#d9a441', kind = 'long', pole = '#d9a441', valance = true, drop = .06 } = v.look.curtain, D = .2, over = kind === 'long' ? .26 : .1, [a0, a1] = free(v, w, o), x0 = Math.max(a0 + .08, o.c - o.w / 2 - over), x1 = Math.min(a1 - .08, o.c + o.w / 2 + over), top = Math.min(o.sill + o.h + .2, w.H - (v.look.cornice ?? .2) - .03 - (v.look.over ? .22 : 0)), foot = kind === 'long' ? .04 : o.sill - drop, at = (t, k) => { const p = w.plane.at(t, 0, k); return [p[0], p[1]]; };
   v.pile.add([at(x0 - .06, .02), at(x1 + .06, .02), at(x1 + .06, D), at(x0 - .06, D)], [foot, top + .08], () => {
     const q = w.plane.shift(0, 0, .13), wide = x1 - x0, cloth = (shape, folds, tone = 0) => { const c = dark(color, tone + v.tone(w)); q.poly(shape, { fill: c, stroke: INK, sw: 1.3 }); q.lines(folds, { sw: 1, op: .75 }).lines(folds.map(l => l.map(([a, b]) => [a + .014, b])), { sw: 2, stroke: pale(c, .3), op: .3 }); };
     if (night && !o.tied || kind === 'shut') { const n = Math.round(wide / .13), hem = Array.from({ length: n + 1 }, (_, i) => [x0 + wide * i / n, foot + (i % 2) * .025]), folds = Array.from({ length: n - 1 }, (_, i) => { const a = x0 + wide * (i + 1) / n, k = Math.sin(i * 2.4) * .02; return [[a, top], [a + k, (top + foot) / 2], [a + k * .4, foot + .02]]; }); cloth([[x0, top], ...hem, [x1, top]], folds); q.line([[(x0 + x1) / 2, top], [(x0 + x1) / 2 + .01, foot]], { sw: 1.8 }); }

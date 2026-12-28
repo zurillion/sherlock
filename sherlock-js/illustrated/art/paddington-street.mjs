@@ -1,7 +1,7 @@
 // Bishop's Road with the front of the first Paddington station of the Metropolitan Railway, and its platforms
 // behind and below it, drawn from the plan of area/paddington.mjs: the sources are in ACCURATEZZA-STORICA.md.
 import * as plan from '../area/paddington.mjs';
-import { OUTSIDE, SUN } from './interior.mjs';
+import { OUTSIDE } from './interior.mjs';
 import { barrow, bench, bookstall, clock, globe, hangingSign, machine, platformScene, shed } from './railway.mjs';
 import { PAVE, Town, WOODS, ashlar, box2, dark, hole, leaf, paint, pale, pane, ring, slates, terrace, townScene } from './town.mjs';
 import { block } from './masonry.mjs';
@@ -58,4 +58,4 @@ function all(T) {
   T.sky({ smoke: 1 }); const G = GROUNDS.filter(g => !g.rail), put = g => { if (g.kerbs) T.pavement(g.rect, { kerbs: g.kerbs, z: g.z, run: g.run }); else T.ground(g.kind, g.rect, { z: g.z, run: g.run, color: g.color }); }; G.filter(g => !g.z).forEach(put); T.gutter([STREET.kerb - .4, -92, STREET.kerb, 92], 'y').gutter([STREET.far, -92, STREET.far + .4, 92], 'y'); G.filter(g => g.z).forEach(put);
   station(T); for (const w of WALLS) T.wall(w.a, w.b, w.h, { z: PAVE, color: w.color }); for (const [i, b] of BLOCKS.entries()) terrace(T, { ...b, lit: b.side === 'E' ? 23 : 7, wood: WOODS[(i * 5) % 6], plain: b.body < 'c', head: 'segment', reach: { [b.side]: .5 } }); for (const p of LAMPS) T.lamp(p);
 }
-export const bishopsRoad = townScene(24, 'Bishop’s Road', view(24), { sun: SUN, haze: 115 }, T => { all(T); T.cabs({ front: { at: [-8.7, -13], heading: 270 }, back: { at: [-8.7, -6.4], heading: 270 } }); T.people(STAND[24], { z: PAVE }); }, { day: '#cbc5c0', warm: [560, 360], wet: 1 });
+export const bishopsRoad = townScene(24, 'Bishop’s Road', view(24), { haze: 115 }, T => { all(T); T.cabs({ front: { at: [-8.7, -13], heading: 270 }, back: { at: [-8.7, -6.4], heading: 270 } }); T.people(STAND[24], { z: PAVE }); }, { day: '#cbc5c0', warm: [560, 360], wet: 1 });

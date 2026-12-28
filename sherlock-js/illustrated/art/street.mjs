@@ -4,6 +4,7 @@ import { standing } from './cast.mjs';
 import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
+import { NOW, SUN, at as hours, heavens, hue } from './light.mjs';
 
 const HOUSE = 6.1, EAST = .1, KERB = -3.75, AREA = -1.35, TOP = 12.6, GROUND = 3.75;
 const STUCCO = '#e4d8ba', BRICK = '#a98352', IRON = '#1c1a1b', GREEN = '#29473a';
@@ -13,15 +14,15 @@ export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], 
 
 export function street(light) {
   const s = new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 }), night = light === 'night', r = s.random;
-  const fog = night ? '#5d74bd' : '#ead9ab', glows = [];
-  s.raw(`<rect width="1600" height="720" fill="${night ? s.down([0, '#101c58'], [.35, '#263f9c'], [.68, '#8196d6']) : s.down([0, '#a9b0aa'], [.35, '#dccfa2'], [.68, '#f8e6b4'])}"/>`);
-  if (!night) clouds(s, r); else for (let i = 0; i < 60; i++) s.path(`M${Math.round(r.range(0, 900))} ${Math.round(r.range(0, 260))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) });
+  const fog = hue('#ead9ab', '#5d74bd'), glows = [];
+  s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, .68], ['#a9b0aa', '#dccfa2', '#f8e6b4'], ['#101c58', '#263f9c', '#8196d6']))}"/>`);
+  sunDisc(s); if (!night || NOW.clouds) clouds(s, r); else for (let i = 0; i < 60; i++) s.path(`M${Math.round(r.range(0, 900))} ${Math.round(r.range(0, 260))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) });
   skyline(s, night, fog); ground(s, night, r);
 
   // The terrace, from the far end to our door; each house a little more in the fog.
   const count = 11; for (let i = count; i >= 0; i--) {
     const x = EAST - HOUSE * (i + 1), far = -x; house(s, x, i, night, r, glows);
-    const veil = Math.min(.93, Math.max(0, (far - 7) / 62) ** .72); if (veil) { // Exactly the house and what juts out of it, as one shape: no seams between one veil and the next.
+    const veil = Math.min(.93, Math.max(0, (far - 7) * NOW.haze / 62) ** .72); if (veil) { // Exactly the house and what juts out of it, as one shape: no seams between one veil and the next.
       const X = x + HOUSE, g = GROUND, b = g + 1.05, D = -.85, parts = [[[x, 0, 0], [X, 0, 0], [X, 0, TOP + .02], [x, 0, TOP + .02]], [[x, D, g], [X, D, g], [X, D, b], [x, D, b]], [[x, 0, g], [X, 0, g], [X, D, g], [x, D, g]], [[x, AREA, 0], [X, AREA, 0], [X, AREA, i < 3 ? 1.4 : 1.27], [x, AREA, i < 3 ? 1.4 : 1.27]], [[x, 0, 0], [X, 0, 0], [X, AREA, 0], [x, AREA, 0]]];
       if (i < 3) for (const u of [.5, .66]) parts.push([[x + u, 0, g], [x + u, D + .12, g], [x + u, D + .12, g - .1], [x + u, 0, g - .44]]);
       const turn = q => q.reduce((a, [u, v], n) => { const [m, o] = q[(n + 1) % q.length]; return a + u * o - m * v; }, 0) < 0 ? q.reverse() : q;
@@ -35,7 +36,17 @@ export function street(light) {
   standing(s, 'street', STAND[5]);
 
   // Light.
-  if (night) {
+  if (NOW.key === 'evening') {
+    // The sun goes down at the end of the street, and only the tops of the houses still have some of it.
+    const p = s.plane([0, 0, 0]);
+    s.light('#8d7c98', () => {
+      s.pool([150, 430], 1000, 560, '#ffcf98', 1); s.group({ filter: s.soft(16), style: 'mix-blend-mode:screen' }, () => s.poly([[-80, 6.2], [-20, 8.2], [EAST + 1, 9.6], [EAST + 1, TOP], [-80, TOP]].map(([a, b]) => p.at(a, b)), { fill: '#d08a5c' })); s.pool([760, 650], 1100, 240, '#c79a92', .7);
+      for (const g of glows) { s.pool(g.at, g.k * 3.6, g.k * 3.2, '#ffd595', Math.min(.9, .4 + g.k / 170)); s.pool(g.foot, g.k * 2.6, g.k * .7, '#ffcf8a', .5); }
+      s.pool(lit, 200, 180, '#ffcf80', .85); s.pool(landing, 100, 140, '#e9a75c', .6); s.pool([1010, 330], 300, 260, '#ffd9a0', .5); cabLights(s, waiting, false);
+    });
+    for (const g of glows) { s.pool(g.at, g.k * 1.2, g.k * 1.2, '#ffdf9a', .5); s.pool(g.at, g.k * .38, g.k * .38, '#fffbe2', .9); }
+    cabLights(s, waiting, true); reflections(s, glows.filter(g => !behind(g)), r, .7);
+  } else if (night) {
     s.light('#4d5fb0', () => {
       for (const g of glows) s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); for (const g of glows) s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7);
       s.pool(lit, 210, 190, '#ffcf80', .95); s.pool(landing, 110, 150, '#e9a75c', .8); s.pool([1010, 330], 300, 260, '#ffd9a0', .55); cabLights(s, waiting, false);
@@ -43,21 +54,30 @@ export function street(light) {
     for (const g of glows) { s.pool(g.at, g.k * 1.5, g.k * 1.5, '#ffdf9a', .62); s.pool(g.at, g.k * .4, g.k * .4, '#fffbe2', .95); }
     cabLights(s, waiting, true); reflections(s, glows.filter(g => !behind(g)), r);
   } else {
-    const p = s.plane([0, 0, 0]), sun = [[-80, 5.2], [-7, 5.1], [-6, 4.4], [EAST + 1, 4.2], [EAST + 1, TOP], [-80, TOP]], soft = s.soft(6);
-    s.light('#a79fae', () => { s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly(sun.map(([a, b]) => p.at(a, b)), { fill: '#ffeec2' })); s.pool([220, 420], 760, 460, '#ffedbf', .95); s.pool([900, 640], 1100, 260, '#e6cda2', .55); s.pool([1200, 420], 520, 330, '#dcc6a2', .5); });
+    // How far down the sun comes on the fronts: the houses across the street are in its way.
+    const p = s.plane([0, 0, 0]), low = hours({ dawn: [7.6, 7.4, 6.9, 6.6], morning: [5.2, 5.1, 4.4, 4.2], afternoon: [3.2, 3.3, 3.7, 3.9] }), sun = [[-80, low[0]], [-7, low[1]], [-6, low[2]], [EAST + 1, low[3]], [EAST + 1, TOP], [-80, TOP]], soft = s.soft(NOW.key === 'dawn' ? 16 : 6);
+    if (NOW.key === 'dawn') s.light('#9aa1bd', () => { s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly(sun.map(([a, b]) => p.at(a, b)), { fill: '#c99c86' })); s.pool([200, 380], 900, 480, '#ffe3d6', .9); s.pool([900, 640], 1100, 260, '#cdbfc8', .6); s.pool([1500, 300], 640, 520, '#ffd9c4', .55); });
+    else if (NOW.key === 'afternoon') s.light('#b3a6a2', () => { s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly(sun.map(([a, b]) => p.at(a, b)), { fill: '#ffe4a6' })); s.pool([160, 400], 900, 520, '#ffe9b4', 1); s.pool([800, 640], 1100, 260, '#ecc992', .65); s.pool([1200, 420], 520, 330, '#e0c092', .5); });
+    else s.light('#a79fae', () => { s.group({ filter: soft, style: 'mix-blend-mode:screen' }, () => s.poly(sun.map(([a, b]) => p.at(a, b)), { fill: '#ffeec2' })); s.pool([220, 420], 760, 460, '#ffedbf', .95); s.pool([900, 640], 1100, 260, '#e6cda2', .55); s.pool([1200, 420], 520, 330, '#dcc6a2', .5); });
   }
   mist(s, night, fog, false);
   return s.svg('Baker Street, outside number 221B');
 }
 
-export function clouds(s, r) { const f = s.soft(14); for (let i = 0; i < 9; i++) s.raw(`<ellipse cx="${Math.round(r.range(0, 900))}" cy="${Math.round(r.range(20, 300))}" rx="${Math.round(r.range(120, 300))}" ry="${Math.round(r.range(8, 26))}" fill="${r.pick(['#fff0c8', '#8f979a', '#f3dda4'])}" opacity=".45" filter="${f}"/>`); }
+/** The low sun of the morning and of the evening, where the street lets it be seen: behind whatever stands before it. */
+export function sunDisc(s, R = 24, SUN = NOW.sun) {
+  const v = [SUN[0] * s.cos - SUN[1] * s.sin, SUN[0] * s.sin + SUN[1] * s.cos, SUN[2]]; if (!NOW.disc || v[1] < .2) return; const [x, y] = s.flat(v); if (x < -R * 4 || x > s.width + R * 4 || y < -R) return;
+  s.pool([x, y], R * 14, R * 11, NOW.disc[1], .8, { mode: 'normal' }); s.poly2(ring(x, y, R, R, 30), { fill: NOW.disc[0] });
+}
+
+export function clouds(s, r) { const f = s.soft(14); for (let i = 0; i < 9; i++) s.raw(`<ellipse cx="${Math.round(r.range(0, 900))}" cy="${Math.round(r.range(20, 300))}" rx="${Math.round(r.range(120, 300))}" ry="${Math.round(r.range(8, 26))}" fill="${r.pick(NOW.clouds ?? ['#fff0c8', '#8f979a', '#f3dda4'])}" opacity=".45" filter="${f}"/>`); }
 
 function skyline(s, night, fog) {
-  const c = night ? '#4e64b2' : '#d3c08f', c2 = night ? '#3b509e' : '#bda877';
+  const c = hue('#d3c08f', '#4e64b2'), c2 = hue('#bda877', '#3b509e');
   // A steeple and chimneys at the end of the road, then the far side of the street.
   s.poly2([[232, 494], [232, 372], [238, 366], [247, 296], [256, 366], [262, 372], [262, 494]], { fill: c, stroke: c2, sw: 1 }); s.line2([[247, 296], [247, 284]], { stroke: c2, sw: 1.5 }).line2([[242, 289], [252, 289]], { stroke: c2, sw: 1.5 }); s.poly2(ring(247, 388, 5, 5), { stroke: c2, sw: 1 });
   s.poly2([[150, 494], [150, 412], [170, 412], [170, 402], [178, 402], [178, 412], [205, 412], [205, 424], [290, 424], [290, 494]], { fill: c, stroke: c2, sw: .8 });
-  const p = s.plane([0, -19, 0], [-1, 0, 0]); for (let i = 26; i >= 9; i--) { const a = i * HOUSE, h = TOP + (i % 3) * .5; p.rect(a, 0, HOUSE, h, { fill: mix(c2, night ? '#1b2a6a' : '#8d7a58', Math.max(0, (22 - i) / 24)), stroke: c2, sw: .8 }); for (const z of [1, 4.4, 7.6, 10]) for (const q of [.8, 3.4]) p.rect(a + q, z, 1.3, 1.9, { fill: night && (i * 3 + z * 2 + q) % 5 < 1.3 ? '#f0c070' : c2, op: .75 }); p.rect(a + .4, h, 1.4, 1.3, { fill: c2 }); }
+  const p = s.plane([0, -19, 0], [-1, 0, 0]); for (let i = 26; i >= 9; i--) { const a = i * HOUSE, h = TOP + (i % 3) * .5; p.rect(a, 0, HOUSE, h, { fill: mix(c2, hue('#8d7a58', '#1b2a6a'), Math.max(0, (22 - i) / 24)), stroke: c2, sw: .8 }); for (const z of [1, 4.4, 7.6, 10]) for (const q of [.8, 3.4]) p.rect(a + q, z, 1.3, 1.9, { fill: night && (i * 3 + z * 2 + q) % 5 < 1.3 ? '#f0c070' : c2, op: .75 }); p.rect(a + .4, h, 1.4, 1.3, { fill: c2 }); }
 }
 
 function ground(s, night, r) {
@@ -72,10 +92,12 @@ function ground(s, night, r) {
   p.lines(flag, { sw: 1, op: .65 }); const stain = []; for (let i = 0; i < 26; i++) stain.push(box2(-r.range(1, 14), r.range(KERB + .3, AREA - .5), r.range(.3, .8), r.range(.2, .5))); p.polys(stain, { fill: '#7f755f', op: .2 });
 }
 
+/** The sky that a pane shows. */
+const glass = () => hours({ dawn: '#f0c6b8', evening: '#f2a878', morning: '#d8cfae', night: '#d8cfae' });
 /** A sash window. `inside` draws what hangs behind the glass: from the street the bars are in front of it. */
 export function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = true, blind, inside } = {}) {
-  p.rect(a - .1, b - .02, w + .2, h + .12, { fill: '#e9dfc4', stroke: INK, sw: .9 }); p.rect(a, b, w, h, { fill: lit ? '#ffcb6b' : night ? '#27346f' : '#6e7470', stroke: INK, sw: .8 });
-  if (!lit && !night) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h], [a, b + h]], { fill: '#d8cfae', op: .55 });
+  p.rect(a - .1, b - .02, w + .2, h + .12, { fill: '#e9dfc4', stroke: INK, sw: .9 }); p.rect(a, b, w, h, { fill: lit ? '#ffcb6b' : hue('#6e7470', '#27346f'), stroke: INK, sw: .8 });
+  if (!lit && NOW.key !== 'night') p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h], [a, b + h]], { fill: glass(), op: .55 });
   if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: lit ? '#ffe2a2' : '#cfc09a', stroke: INK, sw: .6 }); inside?.();
   const bars = []; for (let i = 1; i < cols; i++) bars.push([[a + w * i / cols, b], [a + w * i / cols, b + h]]); for (let i = 1; i < rows; i++) bars.push([[a, b + h * i / rows], [a + w, b + h * i / rows]]); if (detail) p.lines(bars, { stroke: '#e9dfc4', sw: 2.6 }).lines(bars, { sw: .5, op: .5 }); p.rect(a, b + h / 2 - .025, w, .05, { fill: '#e9dfc4', stroke: INK, sw: .5 });
   p.rect(a - .16, b - .2, w + .32, .1, { fill: '#3a2c22', op: .4 }); p.shift(0, 0, .08).rect(a - .16, b - .12, w + .32, .1, { fill: STUCCO, stroke: INK, sw: .9 });
@@ -84,7 +106,7 @@ export function sash(p, a, b, w, h, { lit, night, rows = 4, cols = 3, detail = t
 function house(s, x, i, night, r, glows) {
   const p = s.plane([x, 0, 0]), near = i < 3, mid = i < 6, own = i === 0, brick = mix(BRICK, ['#8a5a3a', '#6f5a3e', '#b9965e'][i % 3], own ? 0 : .3), stucco = mix(STUCCO, ['#c9b48a', '#d8d2c0', '#bfae92'][i % 3], own ? 0 : .55);
   // Chimneys stand on the party walls, already the colour of the fog that covers them.
-  const veiled = c => mix(c, night ? '#5d74bd' : '#ead9ab', Math.min(.93, Math.max(0, (-x - 7) / 62) ** .72));
+  const veiled = c => mix(c, hue('#ead9ab', '#5d74bd'), Math.min(.93, Math.max(0, (-x - 7) * NOW.haze / 62) ** .72));
   for (const [a, w] of [[.2, 1.1], [HOUSE - 1.3, 1.1]]) { if (mid) for (let k = 0; k < 4; k++) s.turned([[.09, 0], [.08, .4], [.1, .45]], [x + a + .16 + k * .26, .6, TOP + 1.3], veiled('#b5623a'), { hatch: false, line: .8 }); s.box([x + a, .3, TOP - .4], [w, .6, 1.7], veiled(brick), { hatch: near }); }
   p.rect(0, .14, HOUSE, TOP - .14, { fill: brick, stroke: INK, sw: 1.2 });
   if (mid) { const l = []; for (let z = GROUND + .3; z < (near ? 9.5 : TOP); z += near ? .15 : .4) l.push([[0, z], [HOUSE, z]]); p.lines(l, { sw: near ? .7 : .5, op: near ? .38 : .3 }); }
@@ -126,7 +148,7 @@ function door(s, g, x, i, night, near, own, glows) {
   if (near) g.shift(0, 0, .05).poly([[cx - .09, spring + R - .02], [cx + .09, spring + R - .02], [cx + .13, spring + R + .28], [cx - .13, spring + R + .28]], { fill: '#f3ead2', stroke: INK });
   g.poly(arch(0), { fill: '#0e0d10', stroke: INK, sw: 1.4 });
   // Fanlight with the number.
-  g.poly(arc(cx, spring + .06, R - .05, R - .06, 0, 180, 18), { fill: night ? (own ? '#ffd27a' : '#33407c') : own ? '#2f3a40' : '#8f9488', stroke: '#efe5ca', sw: near ? 2.4 : 1 }); if (near && !own) { g.lines([30, 60, 90, 120, 150].map(t => [[cx + Math.cos(t / 57.3) * .2, spring + .06 + Math.sin(t / 57.3) * .2], [cx + Math.cos(t / 57.3) * (R - .06), spring + .06 + Math.sin(t / 57.3) * (R - .07)]]), { stroke: own ? '#efe5ca' : IRON, sw: 1.8 }).poly(arc(cx, spring + .06, .2, .2, 0, 180, 10), { fill: night && own ? '#ffe7a8' : '#b9b8a4', stroke: own ? '#efe5ca' : IRON, sw: 1.6 }); }
+  g.poly(arc(cx, spring + .06, R - .05, R - .06, 0, 180, 18), { fill: night && own ? '#ffd27a' : own ? '#2f3a40' : hue('#8f9488', '#33407c'), stroke: '#efe5ca', sw: near ? 2.4 : 1 }); if (near && !own) { g.lines([30, 60, 90, 120, 150].map(t => [[cx + Math.cos(t / 57.3) * .2, spring + .06 + Math.sin(t / 57.3) * .2], [cx + Math.cos(t / 57.3) * (R - .06), spring + .06 + Math.sin(t / 57.3) * (R - .07)]]), { stroke: own ? '#efe5ca' : IRON, sw: 1.8 }).poly(arc(cx, spring + .06, .2, .2, 0, 180, 10), { fill: night && own ? '#ffe7a8' : '#b9b8a4', stroke: own ? '#efe5ca' : IRON, sw: 1.6 }); }
   const leaf = () => {
     g.rect(a + .05, b, w - .1, h, { fill: color, stroke: INK, sw: 1.2 }); if (!near) return;
     for (const [u, v, pw, ph] of [[.1, .1, .36, .42], [.54, .1, .36, .42], [.1, .62, .36, .78], [.54, .62, .36, .78], [.1, 1.5, .36, .48], [.54, 1.5, .36, .48]]) g.panel(a + .05 + u * (w - .1), b + v, pw * (w - .1), ph, mix(color, '#6a6a74', .16), { bevel: .03 });

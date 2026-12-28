@@ -1,6 +1,6 @@
 // The plan of slater.mjs made solid, for the model on the screen: the court, the den at the end of it, the
 // houses of the weavers with their wide windows under the roof, and the wall of the goods station.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './slater.mjs';
 import { ARCADE, BIRDS, BLOCKS, CORNER, COURT, EYES, HOUSES, SIGN, eye, places } from './slater.mjs';
 import { house, pawns } from './solids.mjs';

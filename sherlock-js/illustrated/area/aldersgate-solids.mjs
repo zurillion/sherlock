@@ -1,6 +1,6 @@
 // The plan of aldersgate.mjs made solid, for the model on the screen: the street with its station, and
 // behind it, five metres below, the platforms between their walls under one arch of iron and glass.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './aldersgate.mjs';
 import { BACKS, CANOPY, EYES, HOTEL, HOUSES, IN, RAILWAY, eye, places } from './aldersgate.mjs';
 import { solids as railway } from './railway.mjs';

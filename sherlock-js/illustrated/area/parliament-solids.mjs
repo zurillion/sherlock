@@ -1,6 +1,6 @@
 // The plan of parliament.mjs made solid, for the model on the screen: Parliament Street from Whitehall
 // to the Clock Tower, Derby Gate with its arch, and the yard under the offices of the police.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './parliament.mjs';
 import { CLOCK, CLUB, EYES, GATE, HOUSES, LION, MANSARD, OFFICES, PAVILIONS, POLICE, STABLES, VAN, eye, places } from './parliament.mjs';
 import { pawns } from './solids.mjs';

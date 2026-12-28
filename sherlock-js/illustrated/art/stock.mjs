@@ -2,6 +2,7 @@
 // itself: a across it, growing towards the eye; v forwards from the front buffers,
 // so mostly negative; h up from the rails. The same drawing serves both hands.
 import { INK, Scene, arc, dark, mix, pale, ring } from './kit.mjs';
+import { hue } from './light.mjs';
 
 export const STEEL = '#b9b7bd', BLACK = '#242228', BRASS = '#d9a93c';
 /** Half the distance between the wheels: their inner and their outer face. */
@@ -152,7 +153,7 @@ export const steps = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b
 /** White steam: soft clouds, denser near where it comes out. */
 export function steam(s, list, night, op = 1) {
   const f = s.soft(9), g = s.soft(3); s.group({ op }, () => {
-    for (const [x, y, r] of list) s.raw(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="${night ? '#a7b0d8' : '#fbf3e0'}" opacity=".5" filter="${f}"/>`);
-    for (const [x, y, r] of list) s.raw(`<circle cx="${(x - r * .15).toFixed(0)}" cy="${(y - r * .2).toFixed(0)}" r="${(r * .62).toFixed(0)}" fill="${night ? '#c4cbea' : '#fffaf0'}" opacity=".42" filter="${g}"/>`);
+    for (const [x, y, r] of list) s.raw(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="${hue('#fbf3e0', '#a7b0d8')}" opacity=".5" filter="${f}"/>`);
+    for (const [x, y, r] of list) s.raw(`<circle cx="${(x - r * .15).toFixed(0)}" cy="${(y - r * .2).toFixed(0)}" r="${(r * .62).toFixed(0)}" fill="${hue('#fffaf0', '#c4cbea')}" opacity=".42" filter="${g}"/>`);
   });
 }

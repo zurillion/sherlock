@@ -6,6 +6,7 @@ import { police as policeCab } from './four-wheels.mjs';
 import { cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRICK, BUFF, CREAM, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, courses, gabled, halo, mid, sash, sky, stack, tower, grove, voussoirs } from './leatherhead.mjs';
+import { NOW, hue, skyGlass } from './light.mjs';
 import { lamp } from './street.mjs';
 
 const LINE = 13, KERB = .14, INN = -4.6, POLICE = 5, WASH = '#f0e8d2', BLUE = '#2f62c4';
@@ -17,8 +18,10 @@ export function mainStreet(light) {
   // On Wednesday the cab of the police stands before their door, with the policeman on the box.
   const waiting = [policeCab(s, { at: [5.8, 10.3], heading: 0 }, night)];
   standing(s, 'street', { holmes: [1.75, 5.7], watson: [.6, 6.2], lestrade: [3.7, 6.6, true], straker: [4.35, 5.6, true], basil: [2.7, 7.4, true], major: [-.75, 6.6], eleven: [-2.1, 6.9], twelve: [5.6, 7.2, true], tricia: [-.3, 5.6], german: [-2.2, 7.2] });
-  if (night) {
-    s.light('#42519c', () => { for (const l of lamps) { s.pool(l.at, l.k * 4.4, l.k * 4, '#ffd28a', 1); s.pool(l.foot, l.k * 4, l.k * 1.1, '#ffcf8a', .85); } s.pool(v.blue, 190, 170, '#8fb4ff', .85); s.pool([170, 330], 260, 200, '#ffcf80', .6); s.pool([850, 640], 460, 130, '#e8bd84', .6); s.pool([1430, 400], 120, 110, '#ffcf80', .6); cabLights(s, waiting, false); });
+  if (NOW.key === 'dawn') s.light('#adb1c8', () => { s.pool([1600, 340], 1100, 560, '#ffdccb', 1); s.pool([760, 380], 1300, 240, '#ffd6c6', .7); s.pool([800, 660], 1100, 240, '#dccdd0', .85); });
+  else if (NOW.key === 'afternoon') s.light('#bfaea6', () => { s.pool([460, 260], 1100, 500, '#ffeab8', 1); s.pool([800, 640], 1000, 240, '#f2d6a0', .9); });
+  else if (night) {
+    const dusk = NOW.key === 'evening'; s.light(dusk ? '#93819b' : '#42519c', () => { if (dusk) { s.pool([-20, 400], 1100, 560, '#ffc890', 1); s.pool([800, 430], 1300, 190, '#ffc890', .45); s.pool([800, 670], 1100, 230, '#c79a92', .75); } for (const l of lamps) { s.pool(l.at, l.k * 4.4, l.k * 4, '#ffd28a', 1); s.pool(l.foot, l.k * 4, l.k * 1.1, '#ffcf8a', .85); } s.pool(v.blue, 190, 170, '#8fb4ff', .85); s.pool([170, 330], 260, 200, '#ffcf80', .6); s.pool([850, 640], 460, 130, '#e8bd84', .6); s.pool([1430, 400], 120, 110, '#ffcf80', .6); cabLights(s, waiting, false); });
     for (const l of lamps) halo(s, l); s.pool(v.blue, 60, 60, '#7ea8ff', .85); s.pool(v.blue, 16, 16, '#e4eeff', .95); cabLights(s, waiting, true);
   } else s.light('#b7afb2', () => { s.pool([760, 250], 1000, 460, '#fff2cc', 1); s.pool([800, 640], 1000, 240, '#f6e6bc', .9); });
   return s.svg('Main Street, Leatherhead');
@@ -26,12 +29,12 @@ export function mainStreet(light) {
 
 /** A sash window, square, with its small panes. */
 function pane(p, a, b, w, h, night, { lit = true, frame = '#fbf6e6', bars = [2, 2], blind = 0 } = {}) {
-  p.rect(a - .07, b - .07, w + .14, h + .14, { fill: frame, stroke: INK, sw: .9 }).rect(a, b, w, h, { fill: night ? lit ? LIT : '#27336a' : '#6f7a78', stroke: INK, sw: .7 }); if (!night) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h * .92], [a, b + h * .6]], { fill: '#d5dac6', op: .5 }); if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: night && lit ? '#ffdca0' : '#d9cba4', stroke: INK, sw: .6 });
+  p.rect(a - .07, b - .07, w + .14, h + .14, { fill: frame, stroke: INK, sw: .9 }).rect(a, b, w, h, { fill: night && lit ? LIT : hue('#6f7a78', '#27336a'), stroke: INK, sw: .7 }); if (NOW.key !== 'night' && !(night && lit)) p.poly([[a, b + h * .3], [a + w, b + h * .62], [a + w, b + h * .92], [a, b + h * .6]], { fill: skyGlass('#d5dac6'), op: .5 }); if (blind) p.rect(a, b + h * (1 - blind), w, h * blind, { fill: night && lit ? '#ffdca0' : '#d9cba4', stroke: INK, sw: .6 });
   const l = [[[a, b + h / 2], [a + w, b + h / 2]]]; for (let i = 1; i <= bars[0]; i++) l.push([[a + w * i / (bars[0] + 1), b], [a + w * i / (bars[0] + 1), b + h]]); for (let i = 1; i < bars[1] * 2; i++) if (i !== bars[1]) l.push([[a, b + h * i / bars[1] / 2], [a + w, b + h * i / bars[1] / 2]]); p.lines(l, { stroke: frame, sw: 1.8 }); p.shift(0, 0, .1).rect(a - .12, b - .16, w + .24, .1, { fill: frame, stroke: INK, sw: .8 });
 }
 
 function stationRoad(v) {
-  const { s, r, night } = v, c = night ? '#4a5fae' : '#b3bd92'; s.poly2([[380, 420], [640, 408], [900, 414], [1200, 420], [1200, 470], [380, 470]], { fill: c, stroke: dark(c, .2), sw: .8 });
+  const { s, r, night } = v, c = hue('#b3bd92', '#4a5fae'); s.poly2([[380, 420], [640, 408], [900, 414], [1200, 420], [1200, 470], [380, 470]], { fill: c, stroke: dark(c, .2), sw: .8 });
   // The station closes the road: the little tower, the hall and its white fringe.
   const y = 66; grove(s, [[-15, 78, 12], [-9, 84, 13], [18, 80, 13], [12, 88, 12]], night, r, (x, y) => ({ fog: .3 }));
   gabled(s, { at: [-9.4, y - 1], u: [1, 0, 0], n: [0, 1, 0], w: 6.4, depth: 6, eaves: 6, top: 8.8, gap: 9, front: p => { for (const a of [1.6, 3.6]) p.rect(a, 1, 1, 1.7, { fill: night ? LIT : '#7c8582', stroke: INK, sw: .6 }); } }); tower(s, [-2.9, y - .6], r, night, { k: false });
@@ -54,7 +57,7 @@ function ground(v) {
 }
 /** The tower and the stack of the Swan Brewery, built by the Moores in 1874. */
 function brewery({ s, r, night }) {
-  const c = q => mix(q, night ? '#4a5fae' : '#d9d3ae', .22), [x, y] = s.project([-13.6, 58, 23.6]); if (!night) { let d = `M${x - 3} ${y}`; for (const [a, b] of [[30, -16], [38, -8], [46, -12], [44, 2]]) d += `q${a / 2} ${b - 12} ${a} ${b}`; s.path(d + 'q-20 16 -60 14q-60 6 -92 20Z', { fill: '#cfc8b4', op: .6 }); }
+  const c = q => mix(q, hue('#d9d3ae', '#4a5fae'), .22), [x, y] = s.project([-13.6, 58, 23.6]); if (NOW.key !== 'night') { let d = `M${x - 3} ${y}`; for (const [a, b] of [[30, -16], [38, -8], [46, -12], [44, 2]]) d += `q${a / 2} ${b - 12} ${a} ${b}`; s.path(d + 'q-20 16 -60 14q-60 6 -92 20Z', { fill: hue('#cfc8b4', '#8a90b8'), op: .6 }); }
   gabled(s, { at: [-23, 62], u: [1, 0, 0], n: [0, 1, 0], w: 7.4, depth: 7, eaves: 13, top: 15.4, wall: c('#a5603f'), roof: c('#76706c'), gap: 9, front: p => { p.lines(Array.from({ length: 24 }, (_, i) => [[0, 5 + i * .33], [7.4, 5 + i * .33]]), { sw: .4, op: .4 }); for (const q of [1.1, 3.1, 5.1]) p.poly(arched(q + .6, .6, 9.4, 11.2), { fill: night ? LIT : '#59605c', stroke: INK, sw: .7 }); } }); void r;
   s.turned([[1.1, 0], [.66, 22.4], [.86, 22.6], [.86, 23.3], [.64, 23.5]], [-13.6, 58, 0], c('#a9583a'), { hatch: false });
 }
@@ -101,7 +104,7 @@ function police(v) {
   for (const a of [6.05, 8.15]) { p.rect(a - .15, 4.0, 1.3, .1, { fill: STONE }); pane(p, a, 4.05, 1, 1.35, night, { lit: a > 7, bars: [1, 1] }); p.rect(a - .15, 5.45, 1.3, .16, { fill: STONE, stroke: INK, sw: .8 }); } p.poly(ring(m, 6.75, .36, .36, 24), { fill: STONE, stroke: INK }).text('V R', m, 6.66, .26, { ...mid });
   p.shift(0, 0, .05).rect(7.02, 3.03, 3.02, .44, { fill: STONE, stroke: INK }).text('COUNTY POLICE', 8.53, 3.14, .28, { ...mid });
   // The door, its two steps, and the bill beside it.
-  s.box([5.5, LINE - .55, .14], [1.7, .55, .2], STONE, { hatch: false }); p.door(5.85, .34, 1, 2.1, '#1f3560', { frame: .13, split: false, panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] }); p.rect(5.85, 2.62, 1, .3, { fill: night ? '#6a86c8' : '#6f7a78', stroke: INK, sw: .8 }); barred(p, 8.25, 1.1, 1.25, 1.7, night, true); p.shift(0, 0, .04).rect(7.28, 1.3, .62, .85, { fill: '#efe6cb', stroke: INK }).text('NOTICE', 7.59, 1.96, .13, { ...mid }).lines(Array.from({ length: 6 }, (_, i) => [[7.35, 1.86 - i * .08], [7.83, 1.86 - i * .08]]), { sw: .8, op: .7 });
+  s.box([5.5, LINE - .55, .14], [1.7, .55, .2], STONE, { hatch: false }); p.door(5.85, .34, 1, 2.1, '#1f3560', { frame: .13, split: false, panels: [[.14, .06, .72, .3], [.14, .42, .72, .24], [.14, .72, .72, .22]] }); p.rect(5.85, 2.62, 1, .3, { fill: NOW.key === 'night' ? '#6a86c8' : hue('#6f7a78', '#6a86c8'), stroke: INK, sw: .8 }); barred(p, 8.25, 1.1, 1.25, 1.7, night, true); p.shift(0, 0, .04).rect(7.28, 1.3, .62, .85, { fill: '#efe6cb', stroke: INK }).text('NOTICE', 7.59, 1.96, .13, { ...mid }).lines(Array.from({ length: 6 }, (_, i) => [[7.35, 1.86 - i * .08], [7.83, 1.86 - i * .08]]), { sw: .8, op: .7 });
   v.blue = blueLamp(s, [6.35, LINE, 2.55], [0, -1, 0], night);
 }
 function barred(p, a, b, w, h, night, lit = false) { p.rect(a - .14, b - .14, w + .28, h + .28, { fill: STONE, stroke: INK, sw: .9 }).rect(a, b, w, h, { fill: night ? lit ? '#c99a56' : '#1c2550' : '#555f60', stroke: INK }); const l = []; for (let x = a + .12; x < a + w; x += .16) l.push([[x, b], [x, b + h]]); p.lines(l, { sw: 2.6 }).line([[a, b + h / 2], [a + w, b + h / 2]], { sw: 2.6 }); }

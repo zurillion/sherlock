@@ -1,6 +1,6 @@
 // The plan of camden.mjs made solid, for the model on the screen: the house of Basil in Camden Street
 // with its yard before and its yard behind, the houses of the street and the chapel at the corner.
-import { SUN } from '../art/interior.mjs';
+import { SUN } from '../art/light.mjs';
 import * as plan from './camden.mjs';
 import { CHURCH, EYES, HOUSES, PLOT, SCREENS, STREET, T, YARD, eye, places } from './camden.mjs';
 import { house, pawns } from './solids.mjs';

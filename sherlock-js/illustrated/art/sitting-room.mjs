@@ -1,9 +1,12 @@
 // Room 8. Seen from the closet door, looking south: right is west.
 import { sitters, standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { NOW, at as hours, hue } from './light.mjs';
 import { BRASS, HALL, PALMETTE, ROOM, WOOD, armchair, beyond, boards, books, ceiling, cornice, gas, papers, picture, sofa } from './house-221b.mjs';
 
-const W = 2.9, D = 5.2, H = 3.3, WINDOWS = [-2.36, 1.16], WW = 1.2, SILL = .72, WH = 2.12, SUN = [.36, -.95, -.74];
+const W = 2.9, D = 5.2, H = 3.3, WINDOWS = [-2.36, 1.16], WW = 1.2, SILL = .72, WH = 2.12;
+/** The way the sun comes in: we look south, and the east is on our left. In the afternoon it has gone round to the other side. */
+const beam = () => hours({ morning: [.36, -.95, -.74], afternoon: [-.15, -.96, -.68] });
 
 export function sittingRoom(light) {
   const s = new Scene({ camera: { at: [0, 0, 1.55], f: 700, hy: 326 }, seed: 8 }), night = light === 'night', r = s.random;
@@ -34,12 +37,13 @@ export function sittingRoom(light) {
   s.group({ 'data-gate': 21, 'data-state': 'open', display: 'none' }, () => right.door(1.62, 0, .84, 2.12, WOOD, { open: p => beyond(p, 1.62, .84, 2.12, { depth: 4, look: HALL, more: rail }) }));
 
   // East wall: chimney breast.
+  if (NOW.key === 'afternoon') sunlight(s, back); // It comes as far as the hearth, and what stands there is before it.
   corner(s, r);
-  const fire = fireplace(s, r, night); if (night) glow.push(gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24, true)); else gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24);
+  const fire = fireplace(s, r, night, () => { if (NOW.key === 'afternoon') sunlight(s, back, .03); }); if (night) glow.push(gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24, true)); else gas(s, s.plane([-2.55, 0, 0], [0, 1, 0]), 3.16, 1.86, .24);
   couch(s);
   stool(s, r);
   bookcase(s, r);
-  if (!night) sunlight(s, back);
+  if (NOW.key === 'morning') sunlight(s, back);
   chemistry(s, r);
 
   // Pedestal table: the lamp stands on it while it is in the room.
@@ -57,7 +61,25 @@ export function sittingRoom(light) {
   standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true], tricia: [1.95, 2.9, true] });
 
   // Light.
-  if (night) {
+  if (NOW.key === 'evening') {
+    // The last of the day is still at the windows, and the lamps are already lit.
+    const panes = WINDOWS.map(x => back.screen(x + WW / 2, SILL + WH / 2));
+    s.light('#6a587c', () => {
+      for (const p of panes) { s.pool(p, 320, 420, '#ffd2a2', 1, { hold: .28 }); s.pool([p[0], p[1] + 210], 520, 330, '#c98a72', .5); }
+      s.pool(fire, 620, 410, '#ff9a4a', 1); s.pool(glow[0], 740, 500, '#ffd58a', 1); s.pool([glow[0][0], glow[0][1] + 40], 1500, 700, '#c98f5a', .5);
+      s.group({ 'data-object': 22 }, () => s.pool(s.project([T[0], T[1], 1.05]), 500, 350, '#ffd890', .9));
+    });
+    for (const p of panes) s.pool([p[0], p[1] + 20], 190, 250, '#ff9a5c', .2); s.pool(fire, 190, 130, '#ff7a2a', .55); s.pool(glow[0], 90, 90, '#ffe7a8', .85);
+    s.group({ 'data-object': 22 }, () => s.pool(s.project([T[0], T[1], 1.08]), 110, 100, '#ffe09a', .7));
+  } else if (NOW.key === 'dawn') {
+    // The first rays go along the street, and only a little of them comes in: a pale light round the windows, and the fire.
+    const panes = WINDOWS.map(x => back.screen(x + WW / 2, SILL + WH / 2));
+    s.light('#75769c', () => {
+      for (const p of panes) { s.pool(p, 330, 330, '#ffe2d6', 1); s.pool([p[0] + 40, p[1] + 260], 620, 380, '#dbb9bd', .75); } s.pool([800, 60], 1000, 260, '#b7a4b6', .5); s.pool(fire, 420, 280, '#ff9a4a', .85);
+    });
+    for (const p of panes) { const [x, y] = p, w = 108, h = 150; s.poly2([[x - w, y - h], [x + w, y - h], [x + w + 190, y + 330], [x - w + 40, y + 330]], { fill: s.down([.1, '#ffdccd', .34], [.5, '#ffd0c0', .13], [.9, '#ffd0c0', 0]), filter: s.soft(18), style: 'mix-blend-mode:screen' }); }
+    s.pool(fire, 150, 100, '#ff7a2a', .5);
+  } else if (night) {
     s.light('#3a4576', () => {
       s.pool(fire, 640, 420, '#ff9a4a', 1); s.pool(glow[0], 760, 520, '#ffd58a', 1); s.pool([glow[0][0], glow[0][1] + 40], 1500, 700, '#c98f5a', .55);
       s.group({ 'data-object': 22 }, () => s.pool(s.project([T[0], T[1], 1.05]), 520, 360, '#ffd890', .95));
@@ -67,7 +89,7 @@ export function sittingRoom(light) {
   } else {
     const beams = [];
     for (const x of WINDOWS) { const w = box2(x + .24, SILL + .1, WW - .48, WH - .2); beams.push([...[3, 2].map(i => back.screen(...w[i])), ...[2, 1, 0].map(i => s.project(landing_(back.at(...w[i])))), back.screen(...w[0])]); }
-    s.light('#b7a3ab', () => {
+    s.light(hours({ morning: '#b7a3ab', afternoon: '#b39a94' }), () => {
       s.pool([350, 300], 700, 520, '#ffe6b8', .7); s.pool([1230, 300], 760, 560, '#ffe6b8', .7); s.pool([820, 640], 1000, 380, '#ffe0b0', .55); s.pool(fire, 260, 170, '#ff9a4a', .5);
     });
     for (const b of beams) s.poly2(b, { fill: s.down([0, '#fff0c0', .4], [.5, '#ffe3a0', .17], [1, '#ffe3a0', .02]), filter: s.soft(9), style: 'mix-blend-mode:screen' });
@@ -78,12 +100,12 @@ export function sittingRoom(light) {
 }
 
 /** Where a sunbeam leaving a point of the window ends: on the floor or on the west wall. */
-function landing_(p) { const t = Math.min(p[2] / -SUN[2], (W - p[0]) / SUN[0]); return p.map((v, i) => v + SUN[i] * t); }
+function landing_(p, floor = 0) { const B = beam(), t = Math.min((p[2] - floor) / -B[2], B[0] > 0 ? (W - p[0]) / B[0] : Infinity); return p.map((v, i) => v + B[i] * t); }
 /** The panes drawn by the sun, under the furniture that stands in front of them. */
-function sunlight(s, back) {
-  const list = [], onDoor = [], cells = 5;
+function sunlight(s, back, hearth = 0) {
+  const list = [], onDoor = [], cells = 5, gone = beam()[0] < 0 && (([x, y]) => hearth ? x > -2.05 || x < -2.45 || y < 3.1 || y > 4.55 : x < -2.05 && y > 3.1 && y < 4.55 || x < (y > 2.95 ? -2.45 : -2.56)); // The hearth is a step higher than the floor; behind it is the wall.
   for (const x of WINDOWS) for (let c = 0; c < 3; c++) for (let q = 0; q < 4; q++) for (let i = 0; i < cells; i++) for (let j = 0; j < cells; j++)
-    { const piece = box2(x + .05 + c * .385 + i * .33 / cells, SILL + .07 + q * .52 + j * .44 / cells, .335 / cells, .445 / cells).map(p => landing_(back.at(...p))); (piece.some(q => q[0] > W - .01 && q[2] < 2.12 && q[1] > D - 2.46 && q[1] < D - 1.62) ? onDoor : list).push(piece); }
+    { const piece = box2(x + .05 + c * .385 + i * .33 / cells, SILL + .07 + q * .52 + j * .44 / cells, .335 / cells, .445 / cells).map(p => landing_(back.at(...p), hearth)); if (gone && piece.some(gone)) continue; (piece.some(q => q[0] > W - .01 && q[2] < 2.12 && q[1] > D - 2.46 && q[1] < D - 1.62) ? onDoor : list).push(piece); }
   const draw = part => { const d = part.map(l => Scene.d(l.map(p => s.project(p)), true)).join('');
   s.path(d, { fill: '#ffdf9a', op: .5, style: 'mix-blend-mode:screen', filter: s.soft(1.2) }).path(d, { fill: '#fff3cf', op: .5, style: 'mix-blend-mode:overlay', filter: s.soft(1.2) }); };
   draw(list); s.group({ 'data-gate': 21, 'data-state': 'closed' }, () => draw(onDoor));
@@ -97,20 +119,20 @@ function bookcase(s, r) {
 }
 
 function across(s, night) {
-  const p = s.plane([0, 17, -4]), sky = night ? s.down([0, '#16245c'], [1, '#4a5fae']) : s.down([0, '#d9d2b4'], [.6, '#f4e2ae'], [1, '#f7e9c4']);
+  const p = s.plane([0, 17, -4]), sky = s.down(...hours({ dawn: [[0, '#b9b9d2'], [.6, '#f2cfc4'], [1, '#fbe3d0']], morning: [[0, '#d9d2b4'], [.6, '#f4e2ae'], [1, '#f7e9c4']], afternoon: [[0, '#a9c2c6'], [.6, '#efe2b6'], [1, '#fbeac0']], evening: [[0, '#8a7ba8'], [.5, '#e79a7c'], [1, '#ffc98a']], night: [[0, '#16245c'], [1, '#4a5fae']] }));
   s.raw(`<rect width="${s.width}" height="${s.height}" fill="${sky}"/>`);
-  const wall = night ? '#26336a' : '#cdb487', ink = night ? '#111a44' : '#8d7650', pane = night ? '#1a2554' : '#a8946c';
+  const wall = hue('#cdb487', '#26336a'), ink = hue('#8d7650', '#111a44'), pane = hue('#a8946c', '#1a2554');
   for (let i = -5; i < 6; i++) {
     const x = i * 3.4, h = 10.2 + (i * 7 % 3) * .5; p.rect(x, 0, 3.4, h, { fill: mix(wall, ink, (i & 1) * .12), stroke: ink, sw: 1 });
     p.lines([[[x, h - .5], [x + 3.4, h - .5]], [[x, h - .3], [x + 3.4, h - .3]]], { stroke: ink });
     p.rect(x + .4, h, 1.1, 1.3, { fill: wall, stroke: ink }); for (const k of [.5, .8, 1.1]) p.rect(x + k, h + 1.3, .2, .4, { fill: ink });
     for (const fz of [2.6, 5.4, 7.7]) for (const fx of [.55, 2]) { const lit = night && (i * 5 + fz * 3 + fx) % 7 < 1.2; p.rect(x + fx, fz, .95, fz < 4 ? 2 : 1.6, { fill: lit ? '#f2b95a' : pane, stroke: ink }); p.lines([[[x + fx + .47, fz], [x + fx + .47, fz + 1.7]], [[x + fx, fz + .85], [x + fx + .95, fz + .85]]], { stroke: ink }); }
   }
-  s.raw(`<rect width="${s.width}" height="${s.height}" fill="${s.down([0, night ? '#4a5fae' : '#fdf0cc', .1], [.45, night ? '#6f86d0' : '#fdf0cc', night ? .35 : .5], [1, night ? '#8fa2e0' : '#fff6de', .7])}"/>`);
+  s.raw(`<rect width="${s.width}" height="${s.height}" fill="${s.down(...hours({ dawn: [[0, '#f6dcd6', .15], [.45, '#f6dcd6', .5], [1, '#fdeee6', .75]], evening: [[0, '#ffa066', .2], [.45, '#ff9c60', .5], [1, '#ffc486', .65]], morning: [[0, '#fdf0cc', .1], [.45, '#fdf0cc', .5], [1, '#fff6de', .7]], night: [[0, '#4a5fae', .1], [.45, '#6f86d0', .35], [1, '#8fa2e0', .7]] }))}"/>`);
 }
 
 function sash(p, x, night) {
-  const c = night ? '#cbbf9e' : '#efe2bf', f = .09, bar = .022;
+  const c = hue('#efe2bf', '#cbbf9e'), f = .09, bar = .022;
   for (const [a, b, w, h] of [[x - f, SILL - .02, f, WH + f], [x + WW, SILL - .02, f, WH + f], [x - f, SILL + WH, WW + 2 * f, f], [x - f * 1.6, SILL - .09, WW + 3.2 * f, .08]]) p.rect(a, b, w, h, { fill: c, stroke: INK, sw: 1.1 });
   p.rect(x, SILL + WH / 2 - .03, WW, .06, { fill: c, stroke: INK, sw: 1 });
   for (const k of [1, 2]) p.rect(x + WW * k / 3 - bar / 2, SILL, bar, WH, { fill: c, stroke: INK, sw: .7 });
@@ -187,7 +209,7 @@ function rail(far) {
   const p = far.shift(0, 0, 1.4), l = []; for (let a = -4; a < 8; a += .15) l.push([[a, 0], [a, .88]]); p.lines(l, { sw: 6 }).lines(l, { sw: 3.6, stroke: WOOD }).rect(-4, .88, 12, .07, { fill: pale(WOOD, .1), stroke: INK });
 }
 
-function fireplace(s, r, night) {
+function fireplace(s, r, night, onHearth) {
   const X = -2.55, y0 = 2.95, y1 = 4.72, p = s.plane([X, 0, 0], [0, 1, 0]), end = s.plane([-W, y0, 0]);
   // Breast.
   end.rect(0, .9, .35, H - 1.12, { fill: dark(ROOM.paper, .1), stroke: INK }); end.paper(box2(0, 1.02, .35, H - 1.3), PALMETTE, { size: .34, half: false, fill: ROOM.ink, stroke: dark(ROOM.ink, .4), sw: .5 }).hatch(box2(0, .95, .35, H - 1.2), { angle: 90, gap: .035, op: .4 }); end.rect(0, 0, .35, .95, { fill: ROOM.dado, stroke: INK });
@@ -195,6 +217,7 @@ function fireplace(s, r, night) {
   cornice(p, y0, y1 - y0, H); cornice(end, 0, .35, H);
   // Hearth stone, surround, fire.
   s.floor(.03).rect(X, 3.1, .5, 1.45, { fill: '#6c6a66', stroke: INK, sw: 1.2 }).hatch(box2(X, 3.1, .5, 1.45), { angle: 90, gap: .06, op: .4 });
+  onHearth();
   // The surround stands a hand's breadth in front of the breast; its end can be seen.
   const T = X + .09, m = s.plane([T, 0, 0], [0, 1, 0]); s.plane([X, 3.08, 0]).rect(0, 0, .09, 1.2, { fill: dark(WOOD, .3), stroke: INK, sw: 1.1 }).hatch(box2(0, 0, .09, 1.2), { angle: 90, gap: .02, op: .4 });
   m.rect(3.08, 0, 1.5, 1.2, { fill: WOOD, stroke: INK, sw: 1.2 }); m.panel(3.14, .1, .24, .84, WOOD); m.panel(4.28, .1, .24, .84, WOOD); m.panel(3.44, .98, .78, .16, WOOD);
@@ -214,7 +237,7 @@ function fireplace(s, r, night) {
   // Fender: a brass kerb on three sides of the hearth.
   s.box([X + .09, 4.52, .03], [.41, .03, .13], BRASS, { hatch: false }); s.box([X + .47, 3.1, .03], [.03, 1.45, .13], BRASS, { hatch: false, faces: { right: (f, w, h) => f.hatch(box2(0, .02, w, h - .04), { angle: 90, gap: .05, op: .8, jitter: 0 }) } }); s.box([X + .09, 3.1, .03], [.41, .03, .13], BRASS, { hatch: false });
   // Mirror over the shelf.
-  p.panel(3.42, 1.5, 1.06, 1.12, '#b98632', { bevel: .1, sunk: true }); p.poly(trace('M3.52 1.6 L4.38 1.6 L4.38 2.42 C4.2 2.58 3.7 2.58 3.52 2.42 Z'), { fill: s.across([0, night ? '#5a4a3c' : '#b7a88c'], [.5, night ? '#8a6a44' : '#dccfae'], [1, night ? '#4a3a34' : '#a08e74']), stroke: INK, sw: 1 });
+  p.panel(3.42, 1.5, 1.06, 1.12, '#b98632', { bevel: .1, sunk: true }); p.poly(trace('M3.52 1.6 L4.38 1.6 L4.38 2.42 C4.2 2.58 3.7 2.58 3.52 2.42 Z'), { fill: s.across([0, hue('#b7a88c', '#5a4a3c')], [.5, hue('#dccfae', '#8a6a44')], [1, hue('#a08e74', '#4a3a34')]), stroke: INK, sw: 1 });
   p.hatch(box2(3.54, 1.62, .82, .8), { angle: 62, gap: .07, op: .28 }); p.poly(trace('M3.79 2.62 C3.81 2.8 4.09 2.8 4.11 2.62 Z'), { fill: '#b98632', stroke: INK });
   // Shelf and what lies on it.
   s.box([X, 3.0, 1.2], [.27, 1.66, .06], pale(WOOD, .05)); const top = 1.26, on = (y, z = top, d = .12) => [X + d, y, z];

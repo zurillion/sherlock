@@ -32,7 +32,8 @@ Fino al 27 dicembre 2026 il sito pubblicava anche una copia di tutti i file trac
 sotto `archivio/`, con un elenco in `archivio/manifest.json`. Nessuna pagina vi portava, e con
 le immagini illustrate il pacchetto era arrivato a circa 935 MB, vicino al limite di 1 GB per
 sito dichiarato da GitHub Pages. Per decisione del proprietario la copia è stata tolta: il
-pacchetto è di circa 331 MB, quasi tutti di immagini illustrate. Gli indirizzi sotto
+pacchetto è sceso a circa 331 MB, quasi tutti di immagini illustrate; dal 28 dicembre, con le ore
+salvate come differenze ([Le ore](sherlock-js/illustrated/README.md#le-ore)), a circa 212 MB. Gli indirizzi sotto
 `archivio/` non rispondono più; il percorso che li seguiva è lo stesso nel repository.
 
 ```sh
