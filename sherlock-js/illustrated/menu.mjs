@@ -1,8 +1,10 @@
 // The menu of the right button: what one can do with the person, the thing or the way out that is under the mouse. Presentation
 // only: every line is a command that one could type, and the game gets that text. The menu says no more than the picture and
-// the text do: a door that is locked still has OPEN, and what somebody knows is for the player to ask.
+// the text do: a door that is locked still has OPEN, and what somebody knows is for the player to ask, unless they want to be told (inquiry.mjs).
 import { account, formatMoney } from '../src/cab-economy.mjs';
 import { boarding, nameOf, wordOf } from './pointing.mjs';
+import { questions, rides, theories } from './inquiry.mjs';
+import { minutesOf } from './stage.mjs';
 
 const PASSABLE = 32 | 8, VISIBLE = 128, WATSON = 3;
 /** The actions of the game that only some things have a rule for, by their number. */
@@ -37,22 +39,27 @@ function himself(at) {
   const { state, entities, moving } = at, me = entities[state.player_id], seat = me.parent === null ? null : entities[me.parent];
   return [
     ...(!seat ? [] : can(seat, SIT) ? [{ command: `GET OUT OF ${seat.name.toUpperCase()}` }] : moving ? [] : [{ command: 'CLIMB OUT' }]), ...(me.id in WORN ? [{ command: `TAKE OFF ${entities[WORN[me.id]].name.toUpperCase()}` }] : []),
-    { command: 'INVENTORY' }, ...carried(me.id, entities).filter(e => e.id !== WORN[me.id]).map(e => ({ label: wordOf(e.id, entities).toUpperCase(), entries: thing(e.id, at) })), { command: 'WAIT' },
+    { command: 'INVENTORY' }, ...carried(me.id, entities).filter(e => e.id !== WORN[me.id]).map(e => ({ label: wordOf(e.id, entities).toUpperCase(), entries: thing(e.id, at) })), { command: 'WAIT' }, { label: 'WAIT UNTIL …', entries: hoursFrom(state.clock).map(time => ({ label: time, command: `WAIT UNTIL ${time}` })) },
   ];
 }
+/** The times that one may want to wait for: the next hour by quarters, then hour by hour for half a day. */
+export function hoursFrom(clock) {
+  const now = minutesOf(clock), first = (Math.floor(now / 15) + 1) * 15, hour = Math.floor((first + 45) / 60 + 1) * 60, all = [0, 15, 30, 45].map(n => first + n); for (let t = hour; t - now < 720; t += 60) all.push(t);
+  return all.map(t => { const h = Math.floor(t / 60) % 24; return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')}${h < 12 ? 'AM' : 'PM'}`; });
+}
 
-const say = (name, words) => ({ command: `SAY TO ${name} "${words}"` });
+const say = (name, words) => ({ command: `SAY TO ${name} "${words}"` }), behind = (label, entries) => (entries.length ? [{ label, entries }] : []);
 function person(who, at) {
-  const { state, entities, moving, fare } = at, name = nameOf(who, entities).toUpperCase(), speak = (text = '') => ({ label: `SAY TO ${name} ${text ? `"${text}…"` : '…'}`, say: { who, name, text } });
+  const { state, entities, moving, fare, hints } = at, name = nameOf(who, entities).toUpperCase(), speak = (text = '') => ({ label: `SAY TO ${name} ${text ? `"${text}…"` : '…'}`, say: { who, name, text } });
   if (who === state.player_id) return himself(at);
   // Whoever sleeps, or is knocked out, is a thing for the game: one can even try to take them.
   if (!entities[who].person) return thing(who, at);
   if (who in HANSOM) return [
     ...(fare === who && owed(who, entities) ? [{ command: `PAY ${owed(who, entities)} TO ${name}` }] : []),
-    ...(entities[state.player_id].parent === HANSOM[who] && !moving ? [speak('GO TO ')] : []), say(name, 'HELLO.'), say(name, 'WAIT HERE.'), speak(),
+    ...(entities[state.player_id].parent !== HANSOM[who] || moving ? [] : hints ? ['GO TO', 'FURIOUSLY GO TO'].flatMap(how => behind(`SAY TO ${name} "${how} …"`, rides(name, HANSOM[who], how, at))) : [speak('GO TO ')]), say(name, 'HELLO.'), say(name, 'WAIT HERE.'), speak(),
   ];
   // Of two that have one name, the game always asks which one to go after, also when the other is far away.
-  const shared = entities.some(e => e?.person && e.id !== who && e.name === entities[who].name); return [say(name, 'HELLO.'), say(name, 'FOLLOW ME.'), ...(who === WATSON ? [say(name, 'WAIT HERE.')] : []), speak(), ...(shared ? [] : [{ command: `FOLLOW ${name}` }])];
+  const shared = entities.some(e => e?.person && e.id !== who && e.name === entities[who].name); return [say(name, 'HELLO.'), say(name, 'FOLLOW ME.'), ...(who === WATSON ? [say(name, 'WAIT HERE.')] : []), ...(hints ? [...behind(`SAY TO ${name} "TELL ME ABOUT …"`, questions(who, name, at)), ...behind(`SAY TO ${name} WHAT YOU THINK …`, theories(who, name, at))] : []), speak(), ...(shared ? [] : [{ command: `FOLLOW ${name}` }])];
 }
 
 /** The door, the stairs or the bridge that a way out goes by, if one sees it. */
@@ -73,7 +80,8 @@ export function creditor(text, state, entities, before = null) {
 }
 
 /** The menu for what pointing.mjs finds under the mouse: `{ title, entries }`. An entry is a command, or has more entries behind its label, or something to say to
- * somebody, still to be written. `at` is `{ state, entities, moving, cabs, fare }`: the cabs that wait here, if the one he is in is on its way, and which cabbie has asked for his money. */
+ * somebody, still to be written. `at` is `{ state, entities, moving, cabs, fare, hints }`: the cabs that wait here, if the one he is in is on its way, which cabbie has asked for his money, and,
+ * for who wants also what there is to ask and to state, what inquiry.mjs needs. */
 export function menuOf(found, at) {
   const { state, entities, cabs = [] } = at, name = id => nameOf(id, entities).toUpperCase();
   if (found.street) return { title: state.name.toUpperCase(), entries: [{ command: 'HAIL CAB' }] };

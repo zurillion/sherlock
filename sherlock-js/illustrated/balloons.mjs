@@ -148,8 +148,8 @@ export function speechIn(box, { say = () => {}, ready = () => true, complete = (
     again(state) { if (!now) return; if (now.room !== state.room || !now.field.value.trim() || !state.dark && !state.visible.some(e => e.id === now.who)) close(); else { now.me = state.player_id; put(); } },
   };
 }
-/** The box to tick, where the choice is remembered. */
-export function balloonsOption(box, after = () => {}) {
-  try { box.checked = localStorage.getItem(BALLOONS_KEY) === 'true'; } catch { /* No storage. */ }
-  box.addEventListener('change', () => { try { localStorage.setItem(BALLOONS_KEY, String(box.checked)); } catch { /* It just will not be remembered. */ } after(); });
+/** A box to tick, off at first, whose choice is remembered. */
+export function rememberedBox(box, key, after = () => {}) {
+  try { box.checked = localStorage.getItem(key) === 'true'; } catch { /* No storage. */ }
+  box.addEventListener('change', () => { try { localStorage.setItem(key, String(box.checked)); } catch { /* It just will not be remembered. */ } after(); });
 }

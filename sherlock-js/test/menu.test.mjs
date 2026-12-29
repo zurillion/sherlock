@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
-import { createMenu, creditor, menuOf, owed } from '../illustrated/menu.mjs';
+import { createMenu, creditor, hoursFrom, menuOf, owed } from '../illustrated/menu.mjs';
+import { REMARKS, THEORIES, caseOf } from '../illustrated/inquiry.mjs';
+import { waitUntilCost } from '../src/wait-until.mjs';
 import { roadNow, thingsNow, waysNow } from '../illustrated/pointing.mjs';
 import { spoken } from '../illustrated/balloons.mjs';
 import { stageOf } from '../illustrated/stage.mjs';
@@ -51,7 +53,7 @@ test('For a thing: only what the game lets one do with it', () => {
   // What somebody holds is asked from them.
   assert.deepEqual(g.lines({ id: 25 }), ['SAY TO WATSON "GIVE ME THE DAILY CHRONICLE."']); assert.match(g.play(g.lines({ id: 25 })[0]), /Watson gives the daily chronicle to you/);
   // Holmes has with him what no picture shows.
-  const { title, entries } = g.menu({ who: 0 }), paper = entries.find(e => e.label === 'DAILY CHRONICLE'); assert.equal(title, 'ME'); assert.deepEqual(shown(entries), ['INVENTORY', 'DAILY CHRONICLE', 'YOUR MONEY', 'WAIT']); assert.deepEqual(shown(paper.entries), ['EXAMINE DAILY CHRONICLE', 'EXAMINE CLOSELY DAILY CHRONICLE', 'DROP DAILY CHRONICLE']);
+  const { title, entries } = g.menu({ who: 0 }), paper = entries.find(e => e.label === 'DAILY CHRONICLE'); assert.equal(title, 'ME'); assert.deepEqual(shown(entries), ['INVENTORY', 'DAILY CHRONICLE', 'YOUR MONEY', 'WAIT', 'WAIT UNTIL …']); assert.deepEqual(shown(paper.entries), ['EXAMINE DAILY CHRONICLE', 'EXAMINE CLOSELY DAILY CHRONICLE', 'DROP DAILY CHRONICLE']);
   // In the dark one takes a thing but does not look at it.
   const dark = { ...g.at(), state: { ...g.state(), dark: true } }; assert.deepEqual(shown(menuOf({ id: 22 }, dark).entries), ['TAKE OIL LAMP']);
 });
@@ -97,6 +99,63 @@ test('Who asks for the money, and from whom', () => {
 test('What is written in the balloon becomes something said to that person', () => {
   assert.equal(spoken('WATSON', 'follow me'), 'SAY TO WATSON "FOLLOW ME."'); assert.equal(spoken('WATSON', ' Hello. '), 'SAY TO WATSON "HELLO."'); assert.equal(spoken('CABBIE', 'go to "kings cross road"'), 'SAY TO CABBIE "GO TO KINGS CROSS ROAD."');
   for (const nothing of ['', '  ', '"', '.']) assert.equal(spoken('WATSON', nothing), null, JSON.stringify(nothing)); assert.match(game().play(spoken('WATSON', 'follow me')), /You talk to Watson/);
+});
+
+test('One can wait for an hour by choosing it', () => {
+  assert.deepEqual(hoursFrom({ day: 0, hour: 8, minute: 1, period: 'am' }), ['8:15AM', '8:30AM', '8:45AM', '9:00AM', '10:00AM', '11:00AM', '12:00PM', '1:00PM', '2:00PM', '3:00PM', '4:00PM', '5:00PM', '6:00PM', '7:00PM', '8:00PM']);
+  assert.deepEqual(hoursFrom({ day: 1, hour: 11, minute: 45, period: 'pm' }).slice(0, 6), ['12:00AM', '12:15AM', '12:30AM', '12:45AM', '1:00AM', '2:00AM']);
+  // The game takes every one of them for the next time that the clock shows it, at any minute of the day.
+  for (let now = 0; now < 1440; now++) {
+    const h = Math.floor(now / 60), clock = { day: 0, hour: h % 12 || 12, minute: now % 60, period: h < 12 ? 'am' : 'pm' }; let last = 0;
+    for (const time of hoursFrom(clock)) { const [, hour, minute, half] = time.match(/^(\d+):(\d\d)([AP])M$/), cost = waitUntilCost(hour << 8 | minute | (half === 'A' ? 16384 : 64), clock), then = (now + cost) % 1440; assert(cost > last && cost <= 720, `${now} ${time}`); last = cost; assert.equal(then, (hour % 12 + (half === 'P' ? 12 : 0)) * 60 + Number(minute)); }
+  }
+  const g = game(); g.play(commands(g.menu({ who: 0 }).entries).find(c => c.startsWith('WAIT UNTIL'))); assert.match(g.state().clock.label, /08:15am/);
+});
+
+// --- What there is to ask and to state, for who wants it -------------------
+const hints = caseOf(data), hinted = (g, found, change = {}) => menuOf(found, { ...g.at(), hints, ...change }).entries, behind = (entries, label) => entries.find(e => e.label?.includes(label))?.entries ?? [];
+/** Somebody comes to Baker Street, for the time of a question. */
+const visit = (g, who) => { const e = g.entities()[who]; e.parent = null; e.rooms = [8]; e.attributes |= 128; e.person = true; };
+
+test('The option adds what there is to ask and to state, and without it the menu keeps quiet', () => {
+  const g = game(); visit(g, 5); const plain = g.menu({ who: 5 }).entries, more = hinted(g, { who: 5 }); assert(!plain.some(e => e.entries)); assert.deepEqual(more.filter(e => !e.entries), plain);
+  assert.deepEqual(behind(more, 'TELL ME ABOUT'), [['WHAT HAPPENED'], ['YOUR ALIBI'], ['TRICIA FENDER'], ['MAJOR PERCIVAL FFOULKES']].map(([about]) => ({ label: about, command: `SAY TO DAPHNE STRACHAN "TELL ME ABOUT ${about}."` })));
+  // Nobody has seen anything yet: there is nothing to say to Watson, nor to ask him.
+  assert.deepEqual(hinted(g, { who: 3 }), g.menu({ who: 3 }).entries); for (const id of [0, 11]) assert.deepEqual(shown(hinted(g, { who: id })), g.lines({ who: id }));
+});
+
+test('Every question of the menu has an answer, and none is left out', () => {
+  let asked = 0; for (const who of Object.keys(data.conversationTopics).map(Number).filter(who => who < 254)) {
+    const g = game(), lady = [13, 95].includes(who); if (lady) { visit(g, 13); assert.deepEqual(behind(hinted(g, { who: 13 }), 'TELL ME ABOUT'), [], 'without the clothes there is nothing to show'); g.go(95); g.play('TAKE BLOODSTAINED CLOTHES'); g.go(8); } visit(g, lady ? 13 : who);
+    // Mrs Jones is there only once Tricia has owned up.
+    if (who === 95) g.play(commands(behind(hinted(g, { who: 13 }), 'TELL ME ABOUT'))[0]);
+    const start = g.dump(), lines = commands(behind(hinted(again(start), { who }), 'TELL ME ABOUT')); assert.equal(lines.length, Object.keys(data.conversationTopics[who]).length, `${who}`);
+    for (const line of lines) { const said = again(start).play(line).replace(/^You talk to .*?\. /, ''); asked++; assert.match(said, /["”“]/, line); assert(!/\[error\]|cannot help you with that|Don't be silly/.test(said), `${line} → ${said}`); }
+  }
+  assert.equal(asked, 23);
+});
+
+test('The theories are those that Lestrade can judge, the right ones with the wrong ones, each after what it is about', () => {
+  const g = game(), facts = data.randomInputs.worldLayout.facts.map(f => f.start); assert.deepEqual(THEORIES.map(t => t.fact).sort(), [0x996B, ...facts].sort(), 'all the hypotheses of the game, with the premise of the first');
+  const said = who => commands(behind(hinted(g, { who }), 'WHAT YOU THINK')).map(c => c.match(/"(.*)\."/)[1]), sees = (id, bit = 64) => { g.entities()[id].status |= bit; }; visit(g, 2); assert.deepEqual([said(2), said(3)], [[], []]);
+  sees(46, 128); assert.deepEqual(said(2), [], 'to have seen the corpse is not to have examined it'); sees(46); assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF']); sees(72); assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF']); sees(67);
+  assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF', 'TRICIA KILLED MRS BROWN', 'TRICIA KILLED MRS JONES', 'MRS JONES KILLED TRICIA']); assert.deepEqual(said(3).slice(4), ['BOOKCASE HID CLOTHES', 'TRICIA OWNS CLOTHES']);
+  // One has to hear of the den before the night, when Lestrade goes and arrests the Major there.
+  sees(7, 128); assert(said(2).includes('MAJOR FFOULKES VISIT OPIUM DEN') && said(2).includes('MAJOR FFOULKES IS INNOCENT')); assert(!said(2).includes('SALE LOCATION IS OLD MILL ROAD')); for (const id of [47, 65, 78, 85, 88, 90]) sees(id);
+  assert.deepEqual(said(2), THEORIES.map(t => t.words)); assert.deepEqual(said(3), [...THEORIES, ...REMARKS].map(t => t.words)); visit(g, 6); sees(6, 128); assert.deepEqual(behind(hinted(g, { who: 6 }), 'WHAT YOU THINK'), [], 'only to the two who work on the case');
+  const start = g.dump(); for (const line of commands(behind(hinted(g, { who: 2 }), 'WHAT YOU THINK'))) assert.match(again(start).play(line), /evidence|What proof/, line);
+  // Watson has something to say of everything, sooner or later.
+  for (const line of commands(behind(hinted(g, { who: 3 }), 'WHAT YOU THINK'))) { const h = again(start), told = h.play(line); assert(!/\[error\]/.test(told), `${line} → ${told}`); assert.match(told, /You talk to Watson/); }
+});
+
+test('The cabbie has all the streets behind one line', () => {
+  const g = game(); g.go(18); g.play('HAIL CAB'); const [cab] = g.at().cabs, who = { 30: 31, 33: 34 }[cab], lines = how => behind(hinted(g, { who }), `"${how}`); assert.deepEqual(lines('GO TO'), []); g.play('CLIMB INTO CAB'); const start = g.dump();
+  for (const how of ['GO TO', 'FURIOUSLY GO TO']) { const all = commands(lines(how)); assert.equal(all.length, data.cab.streets.length - 1); assert(!all.some(c => c.includes('KINGS CROSS'))); for (const line of all) { const h = again(start); assert.match(h.play(line), /You talk to the cabbie/); assert(h.at().moving, line); } }
+});
+
+test('Both pages have the option, off at first, and hand the menu what it needs', async () => {
+  const [play, general, page, app, build] = await Promise.all(['../illustrated/play.mjs', '../illustrated/page.mjs', '../illustrated/index.html', '../src/app.mjs', '../tools/build-pages.mjs'].map(p => readFile(new URL(p, import.meta.url), 'utf8')));
+  assert.match(page, /<input type="checkbox" id="hints"> Suggerimenti</); for (const text of [play, general]) { assert.match(text, /rememberedBox\([^;]*HINTS_KEY/); assert.match(text, /caseOf\(data\)/); } assert.match(app, /Object\.assign\(STAGE,\{words:WORDS,data:bundle\}\)/); assert(!/illustrated\/inquiry/.test(app)); assert.match(build, /'illustrated\/inquiry\.mjs'/);
 });
 
 test('On the page a menu gives one choice, opens what is behind a line, and goes away by itself', async () => {

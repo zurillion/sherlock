@@ -82,7 +82,7 @@ export function showTrains(root, trains) {
 export function createPicture(box, scenes, { chance = Math.random, point = null } = {}) {
   // What is said to somebody is written in a balloon: then a click writes a name there, and not in the line.
   const speech = point && speechIn(box, { ...point, say: point.exit }), menu = point && createMenu(entry => { if (entry.say) speech.open(entry.say, now.state); else point.exit(entry.command); });
-  const pointed = point && pointAt(box, { ...point, person: name => point.person(name, speech.field), ask: (found, at, after) => { const { moving, cabs } = stageNow(); for (const bill of bills.splice(0)) fare = creditor(bill, now.state, now.entities, fare); menu.open(menuOf(found, { ...now, moving, cabs, fare }), at, after); } });
+  const pointed = point && pointAt(box, { ...point, person: name => point.person(name, speech.field), ask: (found, at, after) => { const { moving, cabs } = stageNow(); for (const bill of bills.splice(0)) fare = creditor(bill, now.state, now.entities, fare); menu.open(menuOf(found, { ...now, moving, cabs, fare, hints: point.hints?.() }), at, after); } });
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
   let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, fare = null, bills = [];
   const stageNow = () => stageOf(now.state, now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };

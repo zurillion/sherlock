@@ -75,5 +75,5 @@ test('A balloon waits for a click or a key, one after the other, and nothing els
 
 test('Both pages have the option, and it is off until somebody turns it on', async () => {
   const read = path => readFile(new URL(path, import.meta.url), 'utf8'), [page, play, general, app] = await Promise.all(['../illustrated/index.html', '../illustrated/play.mjs', '../illustrated/page.mjs', '../src/app.mjs'].map(read));
-  assert.match(page, /<input type="checkbox" id="balloons">/); assert(!/id="balloons"[^>]*checked/.test(page)); for (const text of [play, general]) assert.match(text, /balloonsOption\(/); assert.match(general, /id: 'balloons', type: 'checkbox'/); assert.match(app, /STAGE\?\.say&&!options\.turbo/); assert(!/illustrated\/|balloons/.test(app), 'the engine page does not know them');
+  assert.match(page, /<input type="checkbox" id="balloons">/); assert(!/id="balloons"[^>]*checked/.test(page)); for (const text of [play, general]) assert.match(text, /rememberedBox\([^;]*BALLOONS_KEY/); assert.match(general, /id: 'balloons', type: 'checkbox'/); assert.match(app, /STAGE\?\.say&&!options\.turbo/); assert(!/illustrated\/|balloons/.test(app), 'the engine page does not know them');
 });

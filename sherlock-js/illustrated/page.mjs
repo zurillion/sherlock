@@ -4,7 +4,8 @@
 import { createPicture, loadScenes } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
-import { balloonsIn, balloonsOption } from './balloons.mjs';
+import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
+import { HINTS_KEY, caseOf } from './inquiry.mjs';
 import { speaker } from './area/live.mjs';
 import { completeField } from '../src/completion.mjs';
 import { TOUCH } from '../src/idle-clock.mjs';
@@ -40,7 +41,14 @@ function lightMenu(show, lights) {
 /** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
 function balloonsSwitch(picture) {
   const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
-  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); balloonsOption(box, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked);
+  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked);
+}
+
+/** What to ask and to state, in the menu of the right button: off at first too. The answer is what inquiry.mjs needs, or nothing. */
+function hintsSwitch() {
+  const label = make('label', { title: 'Il menu del pulsante destro offre anche che cosa chiedere e che cosa sostenere: le domande a cui ciascuno sa rispondere, le tesi per Lestrade e per Watson man mano che Holmes trova gli indizi (giuste e sbagliate insieme), le strade per il vetturino. Toglie un po’ del gusto di arrivarci da soli' }), box = make('input', { id: 'menu-hints', type: 'checkbox' });
+  label.append(box, ' Suggerimenti nel menu'); $('balloons').closest('label').after(label); rememberedBox(box, HINTS_KEY, () => $('command').focus({ preventScroll: true })); let theCase = null;
+  return () => { const { data } = globalThis.sherlockStage; return box.checked && data ? theCase ??= caseOf(data) : null; };
 }
 
 /** The right panel shows the graph of the game or the model of the area where Holmes is, which follows
@@ -98,7 +106,7 @@ try {
   const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab-completion').checked) completeField(event, globalThis.sherlockStage.words ?? []); } };
-  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); let drawn; lightMenu(show, lights); follow();
+  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');

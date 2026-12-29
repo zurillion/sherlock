@@ -1,6 +1,6 @@
 # Cose da fare
 
-Aggiornato il 28 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Aggiornato il 29 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
 Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
 lavoro ne fa nascere una nuova, si aggiunge.
 
@@ -15,8 +15,23 @@ lavoro ne fa nascere una nuova, si aggiunge.
 
 ## 2. L’interfaccia
 
-Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché toccano le stesse parti della pagina.
+Idee di chi gioca, dal 27 dicembre 2026. Vanno progettate insieme, perché toccano le stesse parti della pagina.
 
+**L’obiettivo**, detto da chi gioca il 29 dicembre 2026: poter giocare tutta l’avventura quasi senza toccare la parte
+testuale, e forse nemmeno la tastiera.
+
+- [x] **Una partita intera col solo mouse**: si può vincere con i clic e con le voci dei menu, senza scrivere niente. Il percorso
+  è in `test/fixtures/mouse-victory.txt`, 535 comandi, e `test/mouse-victory.test.mjs` lo rigioca controllando che ognuno sia offerto
+  da un clic o da un menu.
+- [ ] **Che cosa chiede ancora la tastiera**:
+  - [ ] le domande del gioco, come `WHICH CABBIE ?`: le risposte possibili potrebbero essere pulsanti;
+  - [ ] le frasi libere, cioè tutto ciò che si può dire e che nei menu non c’è.
+- [ ] **Selettore di difficoltà a più strati**, «a cipolla»: ogni livello accende un gruppo di aiuti in più rispetto a quello
+  prima. In alternativa al selettore, un **pannello su misura** dove gli aiuti si accendono e si spengono uno per uno.
+  - Da decidere insieme: quali strati, e che cosa mettere in ciascuno. Candidati: clic sulle immagini, menu, suggerimenti
+    dell’indagine, fumetti, Tab, TURBO, tempo che passa da solo, plastico, mappa, «no spoiler», «porte separate».
+- [ ] **Vedere l’inventario**: che cosa Holmes ha con sé, a colpo d’occhio. Oggi si legge con `INVENTORY`, che costa un minuto di
+  gioco, o nel menu del pulsante destro su Holmes.
 - [ ] **Ridisegnare l’interfaccia**: togliere le scritte inutili o dannose e capire come usare bene tutti i pannelli.
 - [ ] **Riordinare le opzioni**, in modo più razionale e facile da capire. Un gruppo raccoglie gli aspetti che si
   allontanano dall’originale o lo migliorano, ciascuno selezionabile: per esempio TURBO, Tab che completa le parole,
@@ -43,7 +58,10 @@ Idee di chi gioca, del 27 dicembre 2026. Vanno progettate insieme, perché tocca
 - [x] **Menu del pulsante destro**, idea di chi gioca, del 28 dicembre 2026: su persone, oggetti, uscite, cab e treni compaiono i
   comandi adatti; `SAY TO …` apre un fumetto su Holmes dove scrivere; sulla strada c’è `HAIL CAB`
   ([Il menu del pulsante destro](illustrated/README.md#il-menu-del-pulsante-destro)).
-  - [ ] Decidere, dopo averlo usato, se mancano voci. Le domande dell’indagine per ora non ci sono, per non suggerirle.
+  - [x] **Domande e affermazioni dell’indagine**, chieste il 29 dicembre 2026: che cosa domandare a ciascuno, che cosa sostenere con
+    Lestrade e con Watson, dove farsi portare in cab. È l’opzione «Suggerimenti», spenta all’inizio
+    ([I suggerimenti dell’indagine](illustrated/README.md#i-suggerimenti-dellindagine)).
+  - [x] **`WAIT UNTIL …`** nel menu di Holmes, sempre: aspettare un’ora precisa serve per vincere.
 - [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 
 ## 3. Le immagini
@@ -91,6 +109,11 @@ Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
   - [ ] ogni edificio ha le sue porte: aprirne una non ne apre altre altrove;
   - [ ] in casa Brown `SIDE DOOR` e `BEDROOM DOOR` rispondono al loro nome;
   - [ ] la porta fra il salotto e la cucina di Tricia si può aprire e chiudere da lì.
+- [ ] **Due cab in viaggio insieme**, un difetto dell’originale, trovato il 29 dicembre 2026 e per ora conservato. Se un cab con
+  un altro passeggero parte mentre Holmes è già in viaggio nel suo, la destinazione di quel cab va persa: Lestrade finisce per
+  sempre in un treno, Basil nell’ingresso di Baker Street, e la partita non si può più vincere. Con Lestrade succede
+  uguale nel programma del 1984 ([Trasporti](TRASPORTI.md)). Per evitarlo basta partire prima o dopo di loro.
+  - [ ] Decidere se correggerlo con un’opzione, come le porte.
 - [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
   imitare un guasto. Capita di rado.
 

@@ -199,18 +199,38 @@ quel testo: il menu non aggiunge regole. È un’aggiunta nostra, in `menu.mjs`,
 - **Oggetti**: `TAKE`, `EXAMINE`, `EXAMINE CLOSELY`, e secondo l’oggetto `SIT IN`, `OPEN` o `CLOSE`, `WEAR`, `COUNT`, `DROP`. Le voci vengono dalle
   regole che il gioco ha per quell’oggetto; `TAKE` non c’è per ciò che pesa più di quanto Holmes possa portare. Ciò che è in
   mano a un’altra persona si chiede: `SAY TO WATSON "GIVE ME THE DAILY CHRONICLE."`. Al buio non si esamina niente.
-- **Holmes**: `INVENTORY`, `WAIT`, come alzarsi o scendere, il travestimento da togliere, e le cose che ha con sé, che nessuna
+- **Holmes**: `INVENTORY`, `WAIT`, `WAIT UNTIL …` con i prossimi quattro quarti d’ora e poi le ore, fino a mezza giornata, come alzarsi o scendere, il travestimento da togliere, e le cose che ha con sé, che nessuna
   immagine mostra: ognuna apre un altro menu.
 - **Uscite, cab e treni**: ciò che fa il pulsante sinistro, e in più `LOOK THROUGH`, `CLOSE` ed `EXAMINE` quando servono.
 - **La strada**: `HAIL CAB`, nelle dieci strade dove il gioco fa passare i cab (`data.cab.streets`) e finché non ce n’è già uno.
   Lì anche il pulsante sinistro apre il menu, perché la strada non ha altro da fare. Non si illumina, perché prende mezzo
   quadro: cambia solo il cursore. I contorni vengono dalla pianta, come quelli delle uscite (`street` in `exits.json`).
 - **Che cosa non dice**: niente che l’immagine e il testo non dicano già. Una porta chiusa a chiave ha `OPEN` come le altre,
-  e il menu non suggerisce le domande dell’indagine: sono di chi gioca.
+  e il menu non suggerisce le domande dell’indagine, se non si accende l’opzione qui sotto.
 - **Tastiera**: frecce, Invio ed Esc; freccia a destra e a sinistra per i menu dentro il menu. Un clic fuori lo chiude e non
   fa altro.
 
 `test/menu.test.mjs` prova nel gioco ogni comando di ogni menu, luogo per luogo.
+
+### I suggerimenti dell’indagine
+
+Idea di chi gioca: un’opzione delle due pagine («Suggerimenti»), spenta all’inizio e ricordata dal browser, perché arrivare da soli
+alle domande giuste è parte del gioco. Il codice è in `inquiry.mjs`. Aggiunge al menu:
+
+- **Domande**, `SAY TO … "TELL ME ABOUT …"`: per ogni persona gli argomenti a cui sa rispondere, presi dalla tabella del gioco
+  (`data.conversationTopics`). Quella sui vestiti compare solo quando i vestiti ci sono.
+- **Affermazioni**, `SAY TO … WHAT YOU THINK …`: le dodici tesi che Lestrade sa giudicare. A Watson si possono dire anche altre otto
+  osservazioni, scelte da noi con parole che il gioco conosce: non contano per risolvere il caso.
+- **Strade**, `SAY TO CABBIE "GO TO …"` e `"FURIOUSLY GO TO …"`: le strade dove il cab può andare, senza scriverne il nome.
+
+Due scelte nostre:
+
+- **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha visto le persone ed esaminato le cose di cui parla. Quelle sul
+  maggiore bastano dopo averlo visto, o dopo essere stati nella fumeria: più tardi Lestrade lo arresterebbe prima di sentirle.
+- **Giuste e sbagliate stanno insieme.** Il menu non dice quali sono vere: lo dice Lestrade.
+
+Con l’opzione accesa si può vincere senza scrivere niente. Lo prova `test/mouse-victory.test.mjs`, che rigioca una partita di 535
+comandi (`test/fixtures/mouse-victory.txt`) controllando che ognuno sia offerto da un clic o da un menu.
 
 ## I fumetti
 
