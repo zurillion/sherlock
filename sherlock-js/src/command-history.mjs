@@ -9,7 +9,9 @@ export const idleText=minutes=>minutes===null?'time':'';
 // when nobody types for a minute, takes five.
 export const IDLE_MINUTES=1;
 export class CommandHistory {
- constructor(meta,{complete=true,origin='startup'}={}){this.meta=structuredClone(meta);this.complete=complete;this.origin=origin;this.entries=[];}
+ constructor(meta,{complete=true,origin='startup'}={}){this.meta=structuredClone(meta);this.complete=complete;this.origin=origin;this.entries=[];this.heard=[];}
+ // The streets that the text has named so far, by room number: what whoever plays has read, not what the world knows.
+ hear(rooms){for(const id of rooms)if(!this.heard.includes(id))this.heard.push(id);}
  begin(kind,text,world){const entry={number:this.entries.length+1,kind,text,before:{clock:world.clock().label,room:world.roomOf()},after:null,outcome:'running',errors:[]};this.entries.push(entry);return entry;}
  finish(entry,world,{outcome='ok',errors=[]}={}){entry.after={clock:world.clock().label,room:world.roomOf()};entry.outcome=outcome;entry.errors=[...errors];}
  recover(commands){if(this.complete||this.entries.length||!commands?.length)return;this.origin='recovered-tab';for(const text of commands)this.entries.push({number:this.entries.length+1,kind:'command',text,before:null,after:null,outcome:'recovered',errors:[]});}
@@ -27,11 +29,11 @@ export class CommandHistory {
   }
   return lines.join('\n')+'\n';
  }
- dump(){return {version:1,meta:structuredClone(this.meta),complete:this.complete,origin:this.origin,entries:structuredClone(this.entries)};}
+ dump(){return {version:1,meta:structuredClone(this.meta),complete:this.complete,origin:this.origin,entries:structuredClone(this.entries),heard:[...this.heard]};}
  static load(saved,meta){
   if(!saved)return new CommandHistory(meta,{complete:false,origin:'legacy-save'});
   const point=p=>p===null||p&&typeof p.clock==='string'&&Number.isInteger(p.room)&&p.room>=0&&p.room<106;
-  if(saved.version!==1||!saved.meta||typeof saved.complete!=='boolean'||typeof saved.origin!=='string'||!Array.isArray(saved.entries)||saved.entries.some((e,i)=>e.number!==i+1||!['command','teleport','interrupt','idle'].includes(e.kind)||typeof e.text!=='string'||!point(e.before)||!point(e.after)||typeof e.outcome!=='string'||!Array.isArray(e.errors)||!e.errors.every(x=>typeof x==='string')))throw Error('Cronologia nel salvataggio non valida.');
-  const h=new CommandHistory(meta,{complete:saved.complete,origin:saved.origin});h.entries=structuredClone(saved.entries);return h;
+  if(saved.version!==1||!saved.meta||typeof saved.complete!=='boolean'||typeof saved.origin!=='string'||!Array.isArray(saved.entries)||saved.entries.some((e,i)=>e.number!==i+1||!['command','teleport','interrupt','idle'].includes(e.kind)||typeof e.text!=='string'||!point(e.before)||!point(e.after)||typeof e.outcome!=='string'||!Array.isArray(e.errors)||!e.errors.every(x=>typeof x==='string'))||saved.heard!==undefined&&!(Array.isArray(saved.heard)&&saved.heard.every(id=>Number.isInteger(id)&&id>0&&id<106)))throw Error('Cronologia nel salvataggio non valida.');
+  const h=new CommandHistory(meta,{complete:saved.complete,origin:saved.origin});h.entries=structuredClone(saved.entries);h.hear(saved.heard??[]);return h;
  }
 }

@@ -44,5 +44,8 @@ const ready = ({ after }, at) => after.every(list => list.some(id => known(id, a
 export const theories = (who, name, at) => (![LESTRADE, WATSON].includes(who) ? [] : [...THEORIES, ...(who === WATSON ? REMARKS : [])].filter(t => ready(t, at)).map(({ words }) => say(name, words, `“${words}”`)));
 
 // --- Streets ---------------------------------------------------------------
+/** Where Tricia, Basil and the Major live in London: these the menu offers only once the text has named them, or Holmes has been there. The others,
+ *  with the stations, Baker Street and Scotland Yard, are how one goes about London. To whoever types the name a cabbie answers in any case. */
+const ADDRESSES = [45, 32, 40], named = (id, { heard_streets: heard = [], visited = [] }) => !ADDRESSES.includes(id) || heard.includes(id) || visited.includes(id);
 /** Where a cabbie can go from here; `how` is GO TO, or FURIOUSLY GO TO for who is in a hurry and pays three times as much. */
-export const rides = (name, cab, how, { entities, hints }) => hints.streets.filter(({ id }) => !entities[cab].rooms.includes(id)).map(street => say(name, `${how} ${street.name.toUpperCase()}`, street.name.toUpperCase()));
+export const rides = (name, cab, how, { state, entities, hints }) => hints.streets.filter(({ id }) => named(id, state) && !entities[cab].rooms.includes(id)).map(street => say(name, `${how} ${street.name.toUpperCase()}`, street.name.toUpperCase()));

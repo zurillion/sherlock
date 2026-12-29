@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
 import { createMenu, creditor, hoursFrom, menuOf, owed } from '../illustrated/menu.mjs';
-import { REMARKS, THEORIES, caseOf } from '../illustrated/inquiry.mjs';
+import { REMARKS, THEORIES, caseOf, rides } from '../illustrated/inquiry.mjs';
 import { waitUntilCost } from '../src/wait-until.mjs';
 import { roadNow, thingsNow, waysNow } from '../illustrated/pointing.mjs';
 import { spoken } from '../illustrated/balloons.mjs';
@@ -148,9 +148,22 @@ test('The theories are those that Lestrade can judge, the right ones with the wr
   for (const line of commands(behind(hinted(g, { who: 3 }), 'WHAT YOU THINK'))) { const h = again(start), told = h.play(line); assert(!/\[error\]/.test(told), `${line} → ${told}`); assert.match(told, /You talk to Watson/); }
 });
 
-test('The cabbie has all the streets behind one line', () => {
-  const g = game(); g.go(18); g.play('HAIL CAB'); const [cab] = g.at().cabs, who = { 30: 31, 33: 34 }[cab], lines = how => behind(hinted(g, { who }), `"${how}`); assert.deepEqual(lines('GO TO'), []); g.play('CLIMB INTO CAB'); const start = g.dump();
-  for (const how of ['GO TO', 'FURIOUSLY GO TO']) { const all = commands(lines(how)); assert.equal(all.length, data.cab.streets.length - 1); assert(!all.some(c => c.includes('KINGS CROSS'))); for (const line of all) { const h = again(start); assert.match(h.play(line), /You talk to the cabbie/); assert(h.at().moving, line); } }
+test('The cabbie has the streets behind one line, and three of them only once Holmes knows of them', () => {
+  const g = game(); g.go(18); g.play('HAIL CAB'); const [cab] = g.at().cabs, who = { 30: 31, 33: 34 }[cab], lines = how => behind(hinted(g, { who }), `"${how}`), PRIVATE = /PORTMAN|CAMDEN|SIDMOUTH/; assert.deepEqual(lines('GO TO'), []); g.play('CLIMB INTO CAB'); const start = g.dump();
+  assert.deepEqual(lines('GO TO').map(l => l.label).sort(), ['ALDERGATE STREET', 'BAKER STREET', 'BISHOPS ROAD', 'BUCKINGHAM PALACE ROAD', 'PARLIAMENT STREET', 'SLATER STREET']);
+  g.session.game.history.hear([32, 40, 45]);
+  for (const how of ['GO TO', 'FURIOUSLY GO TO']) { const all = commands(lines(how)); assert.equal(all.length, data.cab.streets.length - 1); assert.equal(all.filter(c => PRIVATE.test(c)).length, 3); assert(!all.some(c => /KINGS CROSS|OLD MILL/.test(c))); for (const line of all) { const h = again(start); assert.match(h.play(line), /You talk to the cabbie/); assert(h.at().moving, line); } }
+});
+
+test('A private address is known once somebody says it or Holmes has been there, and a save keeps it', async () => {
+  const streets = g => rides('CABBIE', 30, 'GO TO', { ...g.at(), hints }).map(l => l.label).filter(l => /PORTMAN|CAMDEN|SIDMOUTH/.test(l)); assert.deepEqual(streets(game()), []);
+  for (const [who, about, street] of [[5, 'TRICIA FENDER', 'PORTMAN STREET'], [6, 'YOUR ADDRESS', 'CAMDEN STREET'], [7, 'YOUR ADDRESS', 'SIDMOUTH STREET']]) {
+    const g = game(); visit(g, who); const { command } = behind(hinted(g, { who }), 'TELL ME ABOUT').find(l => l.label === about); let told = g.play(command); if (!told.toUpperCase().includes(street)) told = g.play('INVENTORY'); assert.match(told.toUpperCase(), new RegExp(street)); assert.deepEqual(streets(g), [street]);
+    // In the file of a game, and in the tab.
+    const { save } = await g.session.request('save'), other = open(2); await other.request('load', { save: JSON.parse(JSON.stringify(save)) }); assert.deepEqual(streets(game(2, other)), [street]); other.request('reset', { seed: 3 }); assert.deepEqual(streets(game(3, other)), []);
+  }
+  // The question alone tells nothing, and a game saved before this says at least where Holmes has been.
+  const g = game(); g.play('SAY TO WATSON "TELL ME ABOUT CAMDEN STREET."'); assert.deepEqual(streets(g), []); g.go(45); const old = g.dump(); delete old.command_history.heard; assert.deepEqual(streets(again(old)), ['PORTMAN STREET']); old.command_history.heard = ['x']; assert.throws(() => again(old), /Cronologia/);
 });
 
 test('Both pages have the option, off at first, and hand the menu what it needs', async () => {

@@ -30,7 +30,7 @@ test('The whole adventure can be won with the mouse alone: every command is in a
       if (fare !== null || /guv'nor/.test(last)) { const now = session.request('state'); for (const { text } of messages) fare = creditor(text, now, session.game.world.entities, fare); }
     }
   }
-  assert.equal(done, 535); assert(session.request('state').game_over); assert.match(last, /you have solved this case/);
+  assert.equal(done, 566); assert(session.request('state').game_over); assert.match(last, /you have solved this case/);
   // Without the option only what to say is missing: where to go, what to ask and what to state.
   assert.deepEqual([...quiet].sort(), ['BASIL HAS', 'GO TO', 'MAJOR FFOULKES', 'MRS BROWN', 'MRS JONES', 'SALE LOCATION', 'TELL']);
 });

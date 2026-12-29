@@ -21,7 +21,7 @@ Idee di chi gioca, dal 27 dicembre 2026. Vanno progettate insieme, perché tocca
 testuale, e forse nemmeno la tastiera.
 
 - [x] **Una partita intera col solo mouse**: si può vincere con i clic e con le voci dei menu, senza scrivere niente. Il percorso
-  è in `test/fixtures/mouse-victory.txt`, 535 comandi, e `test/mouse-victory.test.mjs` lo rigioca controllando che ognuno sia offerto
+  è in `test/fixtures/mouse-victory.txt`, 566 comandi, e `test/mouse-victory.test.mjs` lo rigioca controllando che ognuno sia offerto
   da un clic o da un menu.
 - [ ] **Che cosa chiede ancora la tastiera**:
   - [ ] le domande del gioco, come `WHICH CABBIE ?`: le risposte possibili potrebbero essere pulsanti;
@@ -61,6 +61,9 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Domande e affermazioni dell’indagine**, chieste il 29 dicembre 2026: che cosa domandare a ciascuno, che cosa sostenere con
     Lestrade e con Watson, dove farsi portare in cab. È l’opzione «Suggerimenti», spenta all’inizio
     ([I suggerimenti dell’indagine](illustrated/README.md#i-suggerimenti-dellindagine)).
+  - [x] **Portman, Camden e Sidmouth Street** nell’elenco del vetturino solo dopo averle scoperte. Le altre sette ci sono sempre.
+  - [ ] **Elenco delle destinazioni** (per esempio Leatherhead: `GO TO KINGS CROSS ROAD`): da decidere. Il manuale spiega come si
+    raggiungono le quattro stazioni e Leatherhead, ma non dice dove sta Scotland Yard.
   - [x] **`WAIT UNTIL …`** nel menu di Holmes, sempre: aspettare un’ora precisa serve per vincere.
 - [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 

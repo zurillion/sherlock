@@ -221,15 +221,23 @@ alle domande giuste è parte del gioco. Il codice è in `inquiry.mjs`. Aggiunge 
   (`data.conversationTopics`). Quella sui vestiti compare solo quando i vestiti ci sono.
 - **Affermazioni**, `SAY TO … WHAT YOU THINK …`: le dodici tesi che Lestrade sa giudicare. A Watson si possono dire anche altre otto
   osservazioni, scelte da noi con parole che il gioco conosce: non contano per risolvere il caso.
-- **Strade**, `SAY TO CABBIE "GO TO …"` e `"FURIOUSLY GO TO …"`: le strade dove il cab può andare, senza scriverne il nome.
+- **Strade**, `SAY TO CABBIE "GO TO …"` e `"FURIOUSLY GO TO …"`: le strade dove il cab può andare, senza scriverne il nome. Sette ci
+  sono sempre. Portman Street, Camden Street e Sidmouth Street compaiono quando si scoprono.
 
-Due scelte nostre:
+Tre scelte nostre:
+
+- **Un indirizzo privato si scopre.** Vale dopo che il testo ha nominato la strada, o dopo esserci stati. Nel gioco lo dicono solo
+  tre risposte: Daphne su Tricia (Portman Street), Basil sul suo indirizzo (Camden Street) e il maggiore sul suo (Sidmouth
+  Street). Basil e Daphne si trovano dai Brown già lunedì mattina. Il maggiore arriva dai Jones lunedì verso le 13:30 e riparte
+  verso le 14:30: così in nove partite con semi diversi. Chi conosce già il nome può scriverlo, e il vetturino ci va lo stesso.
+  Le strade nominate restano con la partita, nella sua cronologia (`src/command-history.mjs`): passano per i salvataggi, per la
+  scheda ricaricata e da una pagina all’altra. Una partita salvata prima di questa modifica conosce solo quelle visitate.
 
 - **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha visto le persone ed esaminato le cose di cui parla. Quelle sul
   maggiore bastano dopo averlo visto, o dopo essere stati nella fumeria: più tardi Lestrade lo arresterebbe prima di sentirle.
 - **Giuste e sbagliate stanno insieme.** Il menu non dice quali sono vere: lo dice Lestrade.
 
-Con l’opzione accesa si può vincere senza scrivere niente. Lo prova `test/mouse-victory.test.mjs`, che rigioca una partita di 535
+Con l’opzione accesa si può vincere senza scrivere niente. Lo prova `test/mouse-victory.test.mjs`, che rigioca una partita di 566
 comandi (`test/fixtures/mouse-victory.txt`) controllando che ognuno sia offerto da un clic o da un menu.
 
 ## I fumetti
