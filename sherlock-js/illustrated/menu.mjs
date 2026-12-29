@@ -108,15 +108,19 @@ export function createMenu(choose) {
   function close(back = true) {
     if (!now) return; const { root, before, after, stop } = now; now = null; stop(); root.remove(); if (back) before?.focus?.({ preventScroll: true }); after();
   }
+  // One line at a time is lit, the one that has the focus: the arrows move it, and so does the mouse.
+  const lineOf = target => { const line = target?.closest?.('button'); return line && now.root.contains(line) ? line : null; }, light = line => { const it = line ?? now.root; if (document.activeElement !== it) it.focus({ preventScroll: true }); };
+  /** What is lit in a menu that has just come: the first line for who uses the keys, the one below the mouse for who clicked, none for a finger. */
+  const start = e => light(!e?.detail ? now.root.querySelector('button') : e.pointerType === 'touch' ? null : lineOf(document.elementFromPoint(e.clientX, e.clientY)));
   function fill({ title, entries }, from = null) {
-    const { root, x, y } = now, head = make('div', 'title', title); if (from) { head.className = 'title back'; head.onclick = from; }
-    const lines = entries.map(entry => { const b = make('button', entry.entries ? 'more' : '', entry.label ?? entry.command); b.type = 'button'; b.setAttribute('role', 'menuitem'); if (entry.entries) b.setAttribute('aria-haspopup', 'menu'); b.onclick = () => { if (entry.entries) { fill({ title: entry.label, entries: entry.entries }, () => fill({ title, entries }, from)); root.querySelector('button').focus(); } else { close(); choose(entry); } }; return b; });
+    const { root, x, y } = now, head = make('div', 'title', title); if (from) { head.className = 'title back'; head.onclick = e => { from(); start(e); }; }
+    const lines = entries.map(entry => { const b = make('button', entry.entries ? 'more' : '', entry.label ?? entry.command); b.type = 'button'; b.setAttribute('role', 'menuitem'); if (entry.entries) b.setAttribute('aria-haspopup', 'menu'); b.onclick = e => { if (entry.entries) { fill({ title: entry.label, entries: entry.entries }, () => fill({ title, entries }, from)); start(e); } else { close(); choose(entry); } }; return b; });
     root.setAttribute('aria-label', title); root.replaceChildren(head, ...lines); now.from = from; root.style.left = root.style.top = '0'; const { width, height } = root.getBoundingClientRect(), w = document.documentElement.clientWidth, h = innerHeight;
     root.style.left = `${Math.max(EDGE, Math.min(x + 2, w - width - EDGE))}px`; root.style.top = `${Math.max(EDGE, y + 2 + height + EDGE > h && y - 2 - height >= EDGE ? y - 2 - height : Math.min(y + 2, h - height - EDGE))}px`; root.scrollTop = 0;
   }
   function key(e) {
     const { root, from } = now, all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), to = { ArrowDown: (i + 1) % all.length, ArrowUp: i <= 0 ? all.length - 1 : i - 1, Home: 0, End: all.length - 1 }[e.key]; e.stopPropagation(); if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (to !== undefined) { e.preventDefault(); all[to].focus(); } else if (e.key === 'ArrowRight' && all[i]?.classList.contains('more')) { e.preventDefault(); all[i].click(); } else if (from && ['ArrowLeft', 'Backspace'].includes(e.key)) { e.preventDefault(); from(); now.root.querySelector('button').focus(); } else if (['Escape', 'Tab'].includes(e.key)) { e.preventDefault(); close(); }
+    if (to !== undefined) { e.preventDefault(); all[to].focus(); } else if (e.key === 'ArrowRight' && all[i]?.classList.contains('more')) { e.preventDefault(); all[i].click(); } else if (from && ['ArrowLeft', 'Backspace'].includes(e.key)) { e.preventDefault(); from(); start(); } else if (['Escape', 'Tab'].includes(e.key)) { e.preventDefault(); close(); }
   }
   return {
     get isOpen() { return now !== null; }, close,
@@ -124,7 +128,7 @@ export function createMenu(choose) {
       close(); const root = make('div', 'picture-menu'); root.setAttribute('role', 'menu'); root.tabIndex = -1;
       const away = e => { if (root.contains(e.target)) return; if (e.type === 'pointerdown' && e.button === 0 && e.target.closest?.('.picture')) spend(); close(e.type === 'pointerdown'); }, gone = () => close(false), all = [['pointerdown', away], ['wheel', away], ['resize', gone], ['blur', e => { if (e.target === window) gone(); }]]; for (const [kind, f] of all) addEventListener(kind, f, { capture: true, passive: true });
       now = { root, x, y, before: document.activeElement, after, from: null, stop: () => { for (const [kind, f] of all) removeEventListener(kind, f, true); } };
-      root.addEventListener('keydown', key); root.addEventListener('contextmenu', e => e.preventDefault()); document.body.append(root); fill(menu); root.focus({ preventScroll: true });
+      root.addEventListener('keydown', key); root.addEventListener('contextmenu', e => e.preventDefault()); root.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') light(lineOf(e.target)); }); root.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && now?.root === root) light(null); }); document.body.append(root); fill(menu); root.focus({ preventScroll: true });
     },
   };
 }

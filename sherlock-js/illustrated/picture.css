@@ -39,7 +39,8 @@
 .picture-menu .title { flex: none; margin-bottom: .3em; padding: .3em .8em .35em; color: #efe3c0; background: #17100d; font-size: .85em; letter-spacing: .06em; }
 .picture-menu .title.back { cursor: pointer; } .picture-menu .title.back::before { content: '‹ '; }
 .picture-menu button { all: unset; flex: none; box-sizing: border-box; padding: .32em .8em; cursor: pointer; overflow-wrap: anywhere; }
-.picture-menu button:hover, .picture-menu button:focus { color: #efe3c0; background: #8a2a1c; }
+/* Not :hover, or two lines would be lit: the mouse moves the focus (menu.mjs). */
+.picture-menu button:active, .picture-menu button:focus { color: #efe3c0; background: #8a2a1c; }
 .picture-menu button.more::after { content: ' ▸'; }
 @media (pointer: coarse) { .picture-menu button { padding-block: .6em; } }
 /* The balloons of who speaks (balloons.mjs): the outline is a drawing under the words. */
