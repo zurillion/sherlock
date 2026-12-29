@@ -18,7 +18,7 @@ export async function loadScenes() {
 
 const files = new Map();
 /** A file of images/, asked for once. */
-function read(name, kind) {
+export function read(name, kind) {
   if (!files.has(name)) files.set(name, fetch(urlOf(name)).then(r => { if (!r.ok) throw Error(r.status); return r[kind](); }).catch(error => { files.delete(name); throw error; }));
   return files.get(name);
 }
@@ -39,8 +39,9 @@ function plate({ name, light }, note) {
 
 /** Shows, of all the figures drawn in a scene, the ones of this cast. */
 export function showCast(root, cast) {
-  for (const g of root.querySelectorAll('[data-who]')) {
-    const { who, at, pose, paper } = g.dataset, on = cast.some(c => String(c.who) === who && String(c.at) === at && c.pose === pose && (!paper || (paper === 'yes') === Boolean(c.paper)));
+  const all = [...root.querySelectorAll('[data-who]')], bent = all.find(g => g.dataset.pose === 'lens'); // He who looks through his lens stays so until he has finished (lens.mjs).
+  for (const g of all) {
+    const { who, at, pose, paper } = g.dataset, on = bent?.dataset.who === who ? g === bent : cast.some(c => String(c.who) === who && String(c.at) === at && c.pose === pose && (!paper || (paper === 'yes') === Boolean(c.paper)));
     g.setAttribute('display', on ? 'inline' : 'none');
   }
 }
@@ -111,7 +112,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     if (want === shown) { dress(); return; }
     const mine = ++turn; shown = want; let layer;
     if (stage.key) {
-      try { const svg = await picture(stage.key, stage.light); layer = document.createElement('div'); layer.className = 'scene'; layer.innerHTML = svg; }
+      try { const svg = await picture(stage.key, stage.light); layer = document.createElement('div'); layer.className = 'scene'; layer.setAttribute('data-key', stage.key); layer.innerHTML = svg; }
       catch { layer = plate(stage, 'L’immagine non si è caricata.'); if (mine === turn) shown = ''; }
     } else layer = plate(stage, 'Immagine non ancora disegnata');
     if (mine !== turn) return;

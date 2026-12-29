@@ -127,6 +127,7 @@ test('The catalogue shows every character of the pictures in each of its poses, 
   for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
   for (const { key, who, poses } of PORTRAITS) for (const { key: name, see } of poses) {
     const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60', out: 'ground' }[pose] ?? 'standing', how = { lap: 'lap', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night', out: 'out', hurt: 'hurt' }[pose] ?? 'alone';
+    if (typeof see.lens === 'number') assert(new RegExp(`data-(?:object|gate|thing)="${see.lens}"`).test(svg), `${key} ${pose}: nothing to look at in ${see.scene}`); assert.equal(Boolean(see.lens), pose.startsWith('lens'));
     if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
     assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
   }

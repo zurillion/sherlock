@@ -98,7 +98,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 /** How a picture marks its things: what can go away, what opens and shuts, and what is always there. */
 const THING = '[data-object], [data-gate], [data-thing]', idOf = g => +(g.dataset.thing ?? g.dataset.object ?? g.dataset.gate);
 /** Neither a mere line, nor light, shade or what is seen through: what hides the things behind it. */
-const solid = e => e.getAttribute('fill') !== 'none' && !e.getAttribute('filter') && +(e.getAttribute('opacity') ?? 1) >= .6 && !e.closest('[style*="mix-blend"]');
+export const solid = e => e.getAttribute('fill') !== 'none' && !e.getAttribute('filter') && +(e.getAttribute('opacity') ?? 1) >= .6 && !e.closest('[style*="mix-blend"]');
 /** What is smaller than this, in points of the screen, answers also from a little way off. */
 const SMALL = 32;
 /** How long a finger stays on something to ask, in milliseconds: a little less than what the phones take for themselves. */

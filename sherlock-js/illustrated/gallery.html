@@ -46,7 +46,8 @@
   <p><a href="./">Gioca la versione illustrata</a> · <a href="./characters.html">I personaggi</a> · <a href="./model-3d.html?follow=no">I modellini delle aree</a></p>
 </main>
 <script type="module">
-import { drawing, showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
+import { lensIn } from './lens.mjs';
+import { drawing, read, showCabs, showCast, showGrips, showRide, showTrains } from './picture.mjs';
 const $ = id => document.getElementById(id);
 const OBJECTS = { 6: 'Basil e la sua carrozza, dal finestrino', 14: 'Travestimento da cinese', 22: 'Lampada a olio', 23: 'Poltrona di Holmes', 24: 'Poltrona di Watson', 101: 'Travestimento da vecchio', 104: 'Agente tedesco, dal finestrino',
   46: 'Corpo di donna', 47: 'Biglietto accartocciato', 60: 'Divano di felpa', 61: 'Scrivania', 64: 'Libretto di banca', 65: 'Biglietto', 67: 'Vestiti insanguinati', 71: 'Divano insanguinato', 72: 'Corpo', 76: 'Letto di Basil', 77: 'Pianoforte di Basil', 78: 'Grammofono', 80: 'Mucchio di rifiuti', 81: 'Biglietto strappato', 82: 'Cestino', 83: 'Biglietto a pezzi', 85: 'Biglietto che brucia', 87: 'Biglietto nella cassaforte', 88: 'Cartella dei piani militari', 90: 'Lettere' };
@@ -87,7 +88,14 @@ function toggle(text, checked, change) {
   const label = document.createElement('label'), input = document.createElement('input'); input.type = 'checkbox'; input.checked = checked;
   input.onchange = () => { change(input.checked); apply(); }; label.append(input, text); return label;
 }
+/** With `lens` in the address, as the catalogue of the characters writes it, Holmes looks at that thing, or at what he has in his hand, until something else is chosen. */
+let asked = query.get('lens'), lens = null;
+async function bend() {
+  const mine = turn, id = Number(asked), one = { name: asked === 'paper' ? 'note' : 'thing', rooms: [], size: 1, weight: 1, parent: null, id: id || -1 }; asked = null; $('picture').dataset.key = scene.key;
+  const now = await lensIn($('picture'), read)(one.name, [one]).catch(() => null); if (mine === turn) lens = now;
+}
 function apply() {
+  lens?.back(); lens = null;
   for (const g of $('picture').querySelectorAll('[data-object]')) g.style.display = hidden.has(g.dataset.object) ? 'none' : '';
   const cabs = pose.cabs.split('-').map(Number), [front, back] = cabs; showCast($('picture'), cast()); showGrips($('picture'), () => pose.cane); showCabs($('picture'), { front, back, inside: front || 30, police: cabs.find(id => id === 109) }); showRide($('picture'), pose.ride);
   const trains = pose.trains.split('-'); showTrains($('picture'), { near: trains.includes('near'), far: trains.includes('far') });
@@ -122,7 +130,7 @@ async function show() {
   $('layers').replaceChildren(
     ...ids('object').map(id => toggle(OBJECTS[id], !hidden.has(id), on => on ? hidden.delete(id) : hidden.add(id))),
     ...ids('gate').map(id => toggle(GATES[id], open.has(id), on => on ? open.add(id) : open.delete(id))));
-  apply();
+  apply(); if (asked) await bend();
 }
 /** Every place at once, in the light that is chosen, each made when it comes near; a click opens it. */
 let coming = null;

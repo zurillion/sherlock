@@ -8,6 +8,7 @@ import { flight } from './furniture.mjs';
 import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, SUN, at as hours, hue, turned } from './light.mjs';
 import { Pile, build } from './pile.mjs';
+import { walk } from './walk.mjs';
 
 export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {} }; // What is out of the windows: the country, or what a house has of its own.
 /** Where they stand in a room, in the plan of its house: Holmes, whoever he is today, Watson, Lestrade, Straker
@@ -196,7 +197,7 @@ export class Interior {
     if (this.steps !== false && !room.well) this.stairs(); if (!room.well) { this.floors(); for (const g of this.rugs) g(s.floor(.002)); if (this.main) this.sunlight(); for (const g of this.shadows) g(); } this.ceilings();
     // The walls come first: what is built against them, or into them, goes over.
     const past = l => { if (!this.across) return true; const o = this.across.at(0, 0), n = this.across.at(0, 0, 1).map((v, i) => v - o[i]); return l.every(([x, y]) => (x - o[0]) * n[0] + (y - o[1]) * n[1] < .01); }, dressed = this.pile.parts.filter(q => past(q.foot)); this.pile.parts = []; for (const w of this.walls) if (this.faces(w) && past([w.a, w.b])) this.pile.add([w.a, w.b], [0, w.H], () => this.paintWall(w), `wall ${w.side}${w.at}`); this.pile.parts.push(...dressed);
-    if (this.main && PEOPLE[this.id]) { const all = PEOPLE[this.id], across = q => { const [x, y] = s.view([...q.at, 0]); return x / y; }, middle = TOWARDS[this.id] ? across({ at: TOWARDS[this.id] }) : (across(all[0]) + across(all[3])) / 2; for (const q of all) this.pile.add(ring(...q.at, .24, .24, 8), [0, 1.9], () => person(s, q.dress ?? 'street', q.who, [...q.at, across(q) > middle], 0), 'person'); } // They look at each other, or at what lies there.
+    if (this.main && PEOPLE[this.id]) { walk(s, this.id, this.pile.parts, PEOPLE[this.id][0].at); const all = PEOPLE[this.id], across = q => { const [x, y] = s.view([...q.at, 0]); return x / y; }, middle = TOWARDS[this.id] ? across({ at: TOWARDS[this.id] }) : (across(all[0]) + across(all[3])) / 2; for (const q of all) this.pile.add(ring(...q.at, .24, .24, 8), [0, 1.9], () => person(s, q.dress ?? 'street', q.who, [...q.at, across(q) > middle], 0), 'person'); } // They look at each other, or at what lies there.
     this.pile.paint(); return this;
   }
   /** The light over everything: the sun and the sky through the windows, or lamps, candles and fires. */

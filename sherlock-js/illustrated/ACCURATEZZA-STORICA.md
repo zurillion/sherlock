@@ -263,6 +263,7 @@ Vedi [old-mill-road.md](locations/old-mill-road.md).
 | *Daily Chronicle* | Il giornale del gioco | Impaginazione inventata |
 | Tabellone di King’s Cross | Gli orari veri del gioco, letti dal motore | Documentato dal gioco |
 | Lampada azzurra della polizia | Uso dell’epoca | Ricostruito |
+| Lente d’ingrandimento di Holmes | In *A Study in Scarlet*, capitolo III, Holmes toglie di tasca un metro a nastro e [una grande lente rotonda](https://www.gutenberg.org/files/244/244-h/244-h.htm), gira per la stanza, si ferma, ogni tanto si inginocchia. Misure e forma dalla [lente di Sidney Paget](https://www.bestofsherlock.com/sidney-paget-memorabilia.htm), l’illustratore: 23 centimetri in tutto, 10 il vetro, manico di legno scuro tornito. Paget disegna Holmes di profilo con la lente alzata in [*The Norwood Builder*](https://victorianweb.org/art/illustration/pagets/275.html) | Documentata; ottone del cerchio e colori nostri |
 
 Ogni mobile è fatto dei suoi pezzi, non della sua sagoma: è una regola di disegno, ma aiuta anche
 la storia, perché obbliga a sapere come stava insieme.
@@ -273,7 +274,7 @@ Descrizioni complete in [characters.md](characters.md); le figure, una per posa,
 
 | Chi | Da dove viene | Che cosa è nostro |
 | --- | --- | --- |
-| **Holmes** | Doyle: più di un metro e ottanta, magro, naso da falco, mento squadrato (*A Study in Scarlet*); veste da camera (*The Empty House*); mantello e berretto da viaggio (*The Boscombe Valley Mystery*, *Silver Blaze*) | I colori; la sciarpa cremisi viene dalla pubblicità del gioco |
+| **Holmes** | Doyle: più di un metro e ottanta, magro, naso da falco, mento squadrato (*A Study in Scarlet*); veste da camera (*The Empty House*); mantello e berretto da viaggio (*The Boscombe Valley Mystery*, *Silver Blaze*) | I colori; la sciarpa cremisi viene dalla pubblicità del gioco. Le cinque pose con la lente: il gioco dice solo che esamina |
 | **Watson** | Doyle: statura media, robusto, mascella quadrata, baffi (*Charles Augustus Milverton*) | Tweed, panciotto senape, bombetta |
 | **Lestrade** | Doyle: piccolo, asciutto, viso da furetto, spolverino e gambali in campagna (*The Boscombe Valley Mystery*). [Paget](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg): bombetta, senza baffi | Il taccuino, i colori |
 | **Straker** | È un personaggio del gioco. Prende gli anni di servizio e il passato in mare da un capo vero della polizia del Surrey, [Hastings](https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/captain-howard-c-hastings), in carica dal 1851 al 1899. Uniforme da [una fotografia di Hull del 1890](https://commons.wikimedia.org/wiki/File:Hull_City_Police_officers_with_Chief_Constable_(presumed)_1890_(archive_ref_POL-4-10-2-3)_(31980138251).jpg) | Il viso, i guanti, la catenella. L’uniforme del Surrey non l’abbiamo trovata |
@@ -494,6 +495,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: aggiunte le fonti della lente e dei gesti. Le pose, il bastone sotto il braccio o a terra e l’altra mano dietro la schiena sono nostri |
 | 28 dicembre 2026 | Alba, pomeriggio e sera in tutti i luoghi. Le ore sono quelle del gioco; la posizione del sole è quella di un giorno vicino all’equinozio, spostata sugli orari del gioco: a est all’alba, a sudest la mattina, a sudovest il pomeriggio, a ovest la sera. I colori del cielo sono nostri. Alle 19 le lampade sono accese, come di notte. Nell’ingresso dei Jones la tenda non copre più la candela |
 | 28 dicembre 2026 | Le cinque luci anche nei modellini, con lo stesso sole delle immagini, le ombre e, per chi guarda da una locazione, il cielo |
 | 28 dicembre 2026 | Biblioteca dei Jones: spostati i personaggi, perché nessuno copra il corpo e tutti lo guardino. Nessuna fonte nuova: la disposizione è nostra |

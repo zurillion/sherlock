@@ -278,6 +278,17 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
   `YOU CANNOT GO NORTH.` Le parole sono quelle del gioco: si toglie solo la frase che ripete il comando e il «You see»
   iniziale («The window. A very small piece of cloth is caught on the window frame.»). Se intanto qualcuno parla, come
   Lestrade al ruscello, il pensiero racconta quello che fa e le sue parole restano nel suo fumetto.
+- **Holmes con la lente**, idea di chi gioca, del 29 dicembre 2026: finché c’è il pensiero di `EXAMINE` o `EXAMINE CLOSELY`,
+  al posto di Holmes in piedi c’è Holmes chino sulla cosa, con la lente d’ingrandimento. Poi torna com’era.
+  - **Come si china** dipende da quanto è in alto la cosa: quasi dritto per un quadro o una finestra, piegato per un tavolo,
+    con un ginocchio a terra per ciò che sta in basso, come il corpo sul divano. Se la cosa è lontana e non ci arriva, la guarda in piedi.
+  - **Dove va**: le si avvicina di lato, alla stessa distanza da noi, dalla parte che copre meno la cosa e le altre persone. Fin
+    dove può camminare senza entrare in un mobile lo dice la pianta (`art/walk.mjs`); per sei luoghi senza pianta degli arredi i
+    limiti li abbiamo letti dall’immagine, e negli altri si gira senza spostarsi.
+  - **Ciò che ha con sé**, come i soldi o un biglietto, lo tiene davanti alla lente. Ciò che sta in un mobile aperto e non si vede
+    lo cerca nel mobile. Di una porta alle nostre spalle non c’è niente da guardare: resta in piedi com’è, e così da seduto, in cab e in treno.
+  - La lente è sempre nella mano destra, anche quando è girato a sinistra: per questo ogni posa ha due disegni. Le pose sono
+    in `art/lens.mjs`, i file in `images/lens/` (`node illustrated/build.mjs lens`), e la pagina li carica solo quando servono (`lens.mjs`).
 - **Che cosa non è un fumetto**: la descrizione dei luoghi, ciò che dice Holmes, quello che si vede già (aprire, prendere,
   camminare), gli avvenimenti senza parole e gli errori di scrittura del comando. Un biglietto letto ad alta voce da un altro
   resta dentro il discorso di chi lo legge.
@@ -310,7 +321,7 @@ Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
 `art/suspects.mjs`, Daphne in `art/daphne.mjs`, Tricia Fender in `art/tricia.mjs`, i due agenti in `art/constables.mjs`,
 i domestici in `art/servants.mjs`, l’agente tedesco in `art/german.mjs`;
 mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
-strumenti di `art/figure.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
+strumenti di `art/figure.mjs`. Holmes che guarda con la lente è in `art/lens.mjs`, con le teste di profilo di `art/profiles.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il
 catalogo, una per posa: `node illustrated/build.mjs characters` le scrive in `images/characters/`.
 

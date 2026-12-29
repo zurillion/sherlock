@@ -5,6 +5,7 @@ import { AROUND, HEDGE, HOUSES, WALLS, WATER, eye, ground, place } from '../area
 import { BRIDGE, CHIP, PLANKS, deck, opening } from '../area/bridge.mjs';
 import { THINGS, flowers, plants } from '../area/garden.mjs';
 import { POSTS, THINGS as PROPS, slots } from '../area/cast.mjs';
+import { walk } from './walk.mjs';
 import { fallen, person, spotOf } from './cast.mjs';
 import { brick, facade, paint, townHouse } from './facades.mjs';
 import { MAKE } from './garden-things.mjs';
@@ -115,7 +116,7 @@ class Country {
 
   // ---------------------------------------------------------------- who and what the game puts here
   people(id) {
-    const spots = whereabouts(id, this.s), spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
+    const spots = whereabouts(id, this.s), spot = spotOf(spots), me = spot(0).slice(0, 2); walk(this.s, id, this.pile.parts, me, surface(...me) + .02); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
     const { room, down } = POSTS[11]; if (room === id) { const [x, y] = down, z = surface(x, y) + .02; this.put([x - 1.05, y - .3, x + 1.05, y + .3], [z, z + .45], () => fallen(this.s, down, z), 'person 11, down'); } return this;
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */

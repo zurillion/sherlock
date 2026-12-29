@@ -57,6 +57,10 @@ Blaze*.
   un’arma. Vale anche per Basil. Lo decide la pagina quando si arriva in un luogo: il gioco non lo sa.
 - **In treno**: è girato di lato, e la mantellina con lui: si apre verso chi gli siede di fronte, e il
   lembo vicino cade dietro il gomito.
+- **Con la lente**, mentre esamina qualcosa: è di profilo, chino sulla cosa. Cinque pose: quasi dritto, piegato, con un ginocchio
+  a terra, con un biglietto davanti al vetro, con una cosa piccola nel pugno. La lente è sempre nella destra. La sinistra tiene il
+  bastone; in ginocchio il bastone è a terra, e con un biglietto in mano sta sotto il braccio. Senza bastone la mano va dietro la
+  schiena o sul ginocchio. Vale anche per i due travestimenti.
 - **Seduto**: schiena appoggiata, pipa in mano. Gambe accavallate: la coscia vicina passa
   sopra il ginocchio lontano, lo stinco scende oltre e il piede resta sospeso. La veste si
   apre sulle gambe e cade ai due lati, davanti al sedile.

@@ -1,7 +1,8 @@
 // Entry point of the general page when ?engine=illustrated: the same engine and
 // the same game as the JavaScript one, with the picture of the place above the
 // text in the left panel. The interface, the map and the saves are src/app.mjs.
-import { createPicture, loadScenes } from './picture.mjs';
+import { lensIn } from './lens.mjs';
+import { createPicture, loadScenes, read } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
@@ -42,7 +43,7 @@ function lightMenu(show, lights) {
 /** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
 function balloonsSwitch(picture) {
   const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa, e quello che Holmes scopre in un fumetto di pensiero. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
-  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked);
+  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked, lensIn(picture, read));
 }
 
 /** What to ask and to state, in the menu of the right button: off at first too. The answer is what inquiry.mjs needs, or nothing. */

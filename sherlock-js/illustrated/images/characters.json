@@ -79,6 +79,69 @@
       "holmes": 0,
       "cane": "shaft"
      }
+    },
+    {
+     "key": "lenshigh",
+     "name": "Con la lente, in piedi",
+     "see": {
+      "holmes": 0,
+      "scene": "camden-front-yard",
+      "lens": 79
+     }
+    },
+    {
+     "key": "lensmid",
+     "name": "Con la lente, chinato",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street",
+      "lens": 19
+     }
+    },
+    {
+     "key": "lenslow",
+     "name": "Con la lente, in ginocchio",
+     "see": {
+      "holmes": 0,
+      "scene": "jones-library",
+      "lens": 72
+     }
+    },
+    {
+     "key": "lenspaper",
+     "name": "Con la lente, un biglietto",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street",
+      "lens": "paper"
+     }
+    },
+    {
+     "key": "lenshand",
+     "name": "Con la lente, una cosa piccola",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street",
+      "lens": "hand"
+     }
+    },
+    {
+     "key": "lenshome",
+     "name": "In camera, con la lente",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street-room",
+      "lens": 22
+     }
+    },
+    {
+     "key": "lensindoors",
+     "name": "Sul pianerottolo, con la lente",
+     "see": {
+      "holmes": 0,
+      "scene": "baker-street-landing",
+      "lens": 21
+     }
     }
    ],
    "facts": [
@@ -137,6 +200,24 @@
       "scene": "underground-train",
       "holmes": 1
      }
+    },
+    {
+     "key": "lensmid",
+     "name": "Con la lente, chinato",
+     "see": {
+      "holmes": 1,
+      "scene": "baker-street-closet",
+      "lens": 101
+     }
+    },
+    {
+     "key": "lenslow",
+     "name": "Con la lente, in ginocchio",
+     "see": {
+      "holmes": 1,
+      "scene": "camden-library",
+      "lens": 82
+     }
     }
    ],
    "facts": [
@@ -194,6 +275,24 @@
      "see": {
       "scene": "underground-train",
       "holmes": 100
+     }
+    },
+    {
+     "key": "lensmid",
+     "name": "Con la lente, chinato",
+     "see": {
+      "holmes": 100,
+      "scene": "camden-bedroom",
+      "lens": 84
+     }
+    },
+    {
+     "key": "lenslow",
+     "name": "Con la lente, in ginocchio",
+     "see": {
+      "holmes": 100,
+      "scene": "camden-back-yard",
+      "lens": 80
      }
     }
    ],

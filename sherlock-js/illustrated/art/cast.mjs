@@ -11,6 +11,8 @@
 //              for Daphne "sobbing" and, in the evening, "night"; for the policeman 11 "out", on
 //              the ground, and "hurt", when he is on his feet again
 //   data-paper Watson with the Daily Chronicle in his hands, or without
+//   data-dress what Holmes wears on his feet, "home" or "indoors", where it is not the coat of the street:
+//              the page needs it to put in his place who looks through the lens (lens.mjs)
 import { elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
@@ -39,7 +41,7 @@ export function standing(s, dress, { z = 0, ...spots }) {
 /** One of them, on their feet at a point: [x, y, turned to the left]. */
 export function person(s, dress, who, [x, y, flip = false], z = 0) {
   for (const pose of ['alone', ...MOODS[who] ?? []]) papers(who, paper => {
-    const set = STANDING[WHO[who]]; place(s, `w${who}${pose === 'alone' ? '' : pose[0]}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': pose, ...sheet(paper) }, f => (set[pose] ?? set[dress] ?? set.home)(f, paper),
+    const set = STANDING[WHO[who]]; place(s, `w${who}${pose === 'alone' ? '' : pose[0]}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': pose, ...sheet(paper), ...(who === 0 && dress !== 'street' && { 'data-dress': dress }) }, f => (set[pose] ?? set[dress] ?? set.home)(f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
   });
 }

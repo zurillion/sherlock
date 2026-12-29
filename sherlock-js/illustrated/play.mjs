@@ -5,7 +5,8 @@ import { Game } from '../src/game.mjs';
 import { isQuestion } from '../src/command-window.mjs';
 import { commandWords, completeField } from '../src/completion.mjs';
 import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
-import { createPicture, loadScenes } from './picture.mjs';
+import { lensIn } from './lens.mjs';
+import { createPicture, loadScenes, read } from './picture.mjs';
 import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
@@ -17,7 +18,7 @@ const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1'
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
 const voice = speaker(); // For the models, in a window of their own.
-const talk = balloonsIn($('picture'), () => $('balloons').checked);
+const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read));
 let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [], theCase = null;
 
 // --- Text ----------------------------------------------------------------

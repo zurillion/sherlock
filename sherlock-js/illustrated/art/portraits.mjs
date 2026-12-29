@@ -11,6 +11,7 @@ import { LIVERY } from './hansom.mjs';
 import { armchair } from './house-221b.mjs';
 import { DRESS, Interior, cameraOf } from './interior.mjs';
 import { INK, Scene, dark, pale } from './kit.mjs';
+import { looking } from './lens.mjs';
 
 const svg = ([x, y, w, h], body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${defs && `<defs>${defs}</defs>`}${body}</svg>\n`;
 const drawn = (draw, grip = 'knob') => { const f = new Figure('f'); f.grip = grip; draw(f); return f.svg(); };
@@ -56,17 +57,27 @@ const feet = (key, name, draw, see) => ({ key, name, see, feet: true, draw: () =
 /** The same pose with the cane held under its knob, as the page shows it one time in five. */
 const rare = (pose, name, draw, on) => ({ ...pose, key: `${pose.key}-shaft`, name: `${name}, una volta su cinque`, see: { ...pose.see, cane: 'shaft' }, draw: () => on(draw, 'shaft') });
 
+/** With his lens, wider and in the same measure: `level` is how he bends, `lens` the thing of that place that he looks at so. He has more of these than of the others, and only while his
+ * thought is there: the catalogue has all five in the coat of the street, and of the other dresses the ones that one sees most. */
+const lens = (key, name, dress, level, see) => ({ key: `lens${key}`, name, see, draw: () => svg([-70, -206, 156, 214], drawn(f => looking(f, dress, level))) });
+const LENS = {
+  0: [lens('high', 'Con la lente, in piedi', 'street', 'high', sherlock(0, { scene: 'camden-front-yard', lens: 79 })), lens('mid', 'Con la lente, chinato', 'street', 'mid', sherlock(0, { scene: STREET, lens: 19 })), lens('low', 'Con la lente, in ginocchio', 'street', 'low', sherlock(0, { scene: 'jones-library', lens: 72 })), lens('paper', 'Con la lente, un biglietto', 'street', 'paper', sherlock(0, { scene: STREET, lens: 'paper' })),
+    lens('hand', 'Con la lente, una cosa piccola', 'street', 'hand', sherlock(0, { scene: STREET, lens: 'hand' })), lens('home', 'In camera, con la lente', 'home', 'mid', sherlock(0, { scene: 'baker-street-room', lens: 22 })), lens('indoors', 'Sul pianerottolo, con la lente', 'indoors', 'mid', sherlock(0, { scene: 'baker-street-landing', lens: 21 }))],
+  1: [lens('mid', 'Con la lente, chinato', 'china-man', 'mid', sherlock(1, { scene: 'baker-street-closet', lens: 101 })), lens('low', 'Con la lente, in ginocchio', 'china-man', 'low', sherlock(1, { scene: 'camden-library', lens: 82 }))],
+  100: [lens('mid', 'Con la lente, chinato', 'old-man', 'mid', sherlock(100, { scene: 'camden-bedroom', lens: 84 })), lens('low', 'Con la lente, in ginocchio', 'old-man', 'low', sherlock(100, { scene: 'camden-back-yard', lens: 80 }))],
+};
+
 /** `short` is the name on a button, `cm` the height without the hat; `see` is where the gallery of the places shows the same pose. */
 export const PORTRAITS = [
   { key: 'holmes', who: 0, name: 'Sherlock Holmes', short: 'Holmes', game: 'you', cm: 185, line: 'È chi gioca.',
     poses: [feet('street', 'In strada', S.holmes.street, sherlock(0, { scene: STREET })), rare(feet('street', '', S.holmes.street, sherlock(0, { scene: STREET })), 'In strada', S.holmes.street, standing), feet('home', 'In camera', S.holmes.home, sherlock(0, { scene: 'baker-street-room' })), feet('indoors', 'Sul pianerottolo', S.holmes.indoors, sherlock(0, { scene: 'baker-street-landing' })),
-      { key: 'chair', name: 'In poltrona', see: sherlock(0, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [0, 'alone']) }, cab('holmes', RIDING.holmes, sherlock(0)), train('holmes', PASSENGER.holmes, sherlock(0)), rare(train('holmes', PASSENGER.holmes, sherlock(0)), 'In treno', PASSENGER.holmes, seated)],
+      { key: 'chair', name: 'In poltrona', see: sherlock(0, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [0, 'alone']) }, cab('holmes', RIDING.holmes, sherlock(0)), train('holmes', PASSENGER.holmes, sherlock(0)), rare(train('holmes', PASSENGER.holmes, sherlock(0)), 'In treno', PASSENGER.holmes, seated), ...LENS[0]],
     facts: [['Aspetto', 'Alto e magrissimo, naso da falco, mento squadrato, capelli neri stempiati.'], ['Da dove viene', 'Da Conan Doyle. La sciarpa cremisi è il colore della mantella nella pubblicità del gioco.'], ['Nostro', 'I colori, e gli abiti che cambiano da una stanza all’altra: il gioco non dice che cosa indossa.']] },
   { key: 'china-man', who: 1, name: 'Il cinese', game: 'china man', cm: 185, line: 'È Holmes, travestito.',
-    poses: [feet('street', 'In piedi', S['china-man'].street, sherlock(1, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(1, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [1, 'alone']) }, cab('china-man', RIDING['china-man'], sherlock(1)), train('china-man', PASSENGER['china-man'], sherlock(1))],
+    poses: [feet('street', 'In piedi', S['china-man'].street, sherlock(1, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(1, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [1, 'alone']) }, cab('china-man', RIDING['china-man'], sherlock(1)), train('china-man', PASSENGER['china-man'], sherlock(1)), ...LENS[1]],
     facts: [['Aspetto', 'Il viso, il naso e la pelle restano quelli di Holmes: cambia solo il costume, con una treccia finta e due baffi incollati.'], ['Nel gioco', 'L’abito è appeso nello sgabuzzino di Baker Street. Quando Holmes lo indossa, sparisce dalla parete.'], ['Nostro', 'L’abito, senza una fonte precisa. È un travestimento e si deve capire: nessuna caricatura.']] },
   { key: 'old-man', who: 100, name: 'Il vecchio', game: 'old man', cm: 175, line: 'È ancora Holmes, piegato sul bastone.',
-    poses: [feet('street', 'In piedi', S['old-man'].street, sherlock(100, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(100, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [100, 'alone']) }, cab('old-man', RIDING['old-man'], sherlock(100)), train('old-man', PASSENGER['old-man'], sherlock(100))],
+    poses: [feet('street', 'In piedi', S['old-man'].street, sherlock(100, { scene: 'baker-street-closet' })), { key: 'chair', name: 'In poltrona', see: sherlock(100, { scene: 'baker-street-room', at: 23 }), draw: () => chair(23, [100, 'alone']) }, cab('old-man', RIDING['old-man'], sherlock(100)), train('old-man', PASSENGER['old-man'], sherlock(100)), ...LENS[100]],
     facts: [['Aspetto', 'Schiena curva, barba e capelli finti, occhiali tondi, un cappotto a quadri rattoppato troppo grande.'], ['Nel gioco', 'È il secondo costume dello sgabuzzino.'], ['Da dove viene', 'Dal vecchio libraio curvo di «The Empty House».']] },
   { key: 'watson', who: 3, name: 'Il dottor Watson', short: 'Watson', game: 'watson', cm: 174, line: 'Segue Holmes ovunque, tranne quando è travestito.',
     poses: [feet('street', 'In strada', f => S.watson.street(f, false), { scene: STREET, watson: 'standing', paper: 'no' }), feet('home', 'In casa, con il giornale', f => S.watson.home(f, true), { scene: 'baker-street-room', watson: 'standing' }), { key: 'chair', name: 'In poltrona', see: { scene: 'baker-street-room', watson: 24 }, draw: () => chair(24, [3, 'alone', 'yes']) },

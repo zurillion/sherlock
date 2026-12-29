@@ -69,7 +69,7 @@ function holmesIndoors(f) {
   f.put({ x: 0, y: 158 }, () => holmesHead(f));
 }
 
-const GLOVES = '#4a3024';
+export const GLOVES = '#4a3024';
 /** A sleeve of the travelling coat, with the checks that turn round it. */
 const tweed = (f, line) => { let long = 0; line.forEach((p, i) => { if (i) long += Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]); }); const [a, b] = edges(line); return tube(f, line, CAPE, { pattern: s => plaid(f, s, a, b, { across: 3, along: Math.round(long / 4.6), bow: -1, op: .7 }) }); };
 /** The palm on the gold knob, the arm a little away from the body: the cane stands by itself under it. */
@@ -103,9 +103,9 @@ function caped(f) {
   f.put({ x: 0, y: 158 }, () => holmesHead(f, { hat: true }));
 }
 
-const MEDAL = (f, s, edge) => f.inside(s, () => { let k = 0; const [x0, x1, y0, y1] = box(s); for (let y = y0; y < y1; y += 8.6, k++) for (let x = x0 + (k % 2) * 4.6; x < x1; x += 9.2) f.raw(`<circle cx="${x.toFixed(1)}" cy="${(-y).toFixed(1)}" r="3" fill="none" stroke="#6f9ad4" stroke-width=".4"/><circle cx="${x.toFixed(1)}" cy="${(-y).toFixed(1)}" r="1.2" fill="none" stroke="#6f9ad4" stroke-width=".35"/>`); }, { sw: edge });
+export const MEDAL = (f, s, edge) => f.inside(s, () => { let k = 0; const [x0, x1, y0, y1] = box(s); for (let y = y0; y < y1; y += 8.6, k++) for (let x = x0 + (k % 2) * 4.6; x < x1; x += 9.2) f.raw(`<circle cx="${x.toFixed(1)}" cy="${(-y).toFixed(1)}" r="3" fill="none" stroke="#6f9ad4" stroke-width=".4"/><circle cx="${x.toFixed(1)}" cy="${(-y).toFixed(1)}" r="1.2" fill="none" stroke="#6f9ad4" stroke-width=".35"/>`); }, { sw: edge });
 const box = s => [Math.min(...s.poly.map(p => p[0])), Math.max(...s.poly.map(p => p[0])), Math.min(...s.poly.map(p => p[1])), Math.max(...s.poly.map(p => p[1]))];
-const gold = (f, line, w = 2) => f.line(line, { sw: w + 1 }).line(line, { sw: w, stroke: GOLD });
+export const gold = (f, line, w = 2) => f.line(line, { sw: w + 1 }).line(line, { sw: w, stroke: GOLD });
 const toggles = (f, list) => { for (const [x, y, t = 0] of list) f.put({ x, y, turn: t }, () => { f.line([[-4.6, 0], [4.6, 0]], { sw: 2 }).line([[-4.6, 0], [4.6, 0]], { sw: 1.2, stroke: GOLD }); f.dot(0, 0, 1.3, '#a3262b', .4); }); };
 
 function chineseStanding(f) {
