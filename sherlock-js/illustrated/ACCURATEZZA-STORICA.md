@@ -263,7 +263,7 @@ Vedi [old-mill-road.md](locations/old-mill-road.md).
 | *Daily Chronicle* | Il giornale del gioco | Impaginazione inventata |
 | Tabellone di King’s Cross | Gli orari veri del gioco, letti dal motore | Documentato dal gioco |
 | Lampada azzurra della polizia | Uso dell’epoca | Ricostruito |
-| Lente d’ingrandimento di Holmes | In *A Study in Scarlet*, capitolo III, Holmes toglie di tasca un metro a nastro e [una grande lente rotonda](https://www.gutenberg.org/files/244/244-h/244-h.htm), gira per la stanza, si ferma, ogni tanto si inginocchia. Misure e forma dalla [lente di Sidney Paget](https://www.bestofsherlock.com/sidney-paget-memorabilia.htm), l’illustratore: 23 centimetri in tutto, 10 il vetro, manico di legno scuro tornito. Paget disegna Holmes di profilo con la lente alzata in [*The Norwood Builder*](https://victorianweb.org/art/illustration/pagets/275.html) | Documentata; ottone del cerchio e colori nostri |
+| Lente d’ingrandimento di Holmes | Misure e forma dalla [lente di Sidney Paget](https://www.bestofsherlock.com/sidney-paget-memorabilia.htm), l’illustratore: 23 centimetri in tutto, 10 il vetro, manico di legno scuro tornito. In famiglia la chiamavano la lente di Sherlock Holmes. In *A Study in Scarlet* quella di Holmes è [grande e rotonda](https://www.gutenberg.org/files/244/244-h/244-h.htm), e la tiene in tasca. Come la usa: [qui sotto](#5-i-personaggi) | Documentata; ottone del cerchio e colori nostri |
 
 Ogni mobile è fatto dei suoi pezzi, non della sua sagoma: è una regola di disegno, ma aiuta anche
 la storia, perché obbliga a sapere come stava insieme.
@@ -295,6 +295,25 @@ Descrizioni complete in [characters.md](characters.md); le figure, una per posa,
 Holmes, Basil e il vecchio. Impugnato sotto il pomo diventa un’arma: Holmes e Basil lo fanno una volta su cinque, per
 scelta di chi gioca; il maggiore sempre, perché il suo è un bastone da difesa. Un manuale o un’illustrazione
 dell’epoca che mostrino bene la mano non li abbiamo trovati: la presa e la frequenza sono quindi nostre.
+
+**Come esamina con la lente.** Il gioco dice solo che Holmes esamina; i gesti vengono da Doyle, e le pose del disegno li seguono.
+
+| Posa | Da dove viene |
+| --- | --- |
+| Quasi dritto, la lente all’altezza degli occhi | In *The Beryl Coronet* esamina con la lente [il davanzale di una finestra](https://www.gutenberg.org/files/1661/1661-h/1661-h.htm). Paget lo disegna di profilo, in piedi, con la lente alzata verso il muro in [*The Norwood Builder*](https://victorianweb.org/art/illustration/pagets/275.html) |
+| Piegato | In *The Speckled Band* prova con la lente [i cardini delle imposte](https://www.gutenberg.org/files/1661/1661-h/1661-h.htm). Quanto si piega lo diciamo noi |
+| Un ginocchio a terra | In *A Study in Scarlet* gira per la stanza e [ogni tanto si inginocchia](https://www.gutenberg.org/files/244/244-h/244-h.htm); in *The Red-Headed League* cade in ginocchio [con la lanterna e la lente](https://www.gutenberg.org/files/1661/1661-h/1661-h.htm) per guardare fra le pietre. Nel racconto le ginocchia a terra sono due; una sola è una scelta nostra |
+| Un foglio davanti al vetro | In *The Adventure of Black Peter* esamina così la copertina di un taccuino; nella [tavola di Paget](https://victorianweb.org/victorian/art/illustration/pagets/305.html) però è seduto a un tavolo |
+| Una cosa piccola nel pugno | **Nostra**, per ciò che Holmes ha con sé, come i soldi |
+
+- *Che cosa non mostriamo*: in *The Boscombe Valley Mystery* e in *The Speckled Band* Holmes si stende a terra con la lente.
+- *Date*: *The Norwood Builder* è uscito sullo *Strand* nel [novembre 1903](https://en.wikipedia.org/wiki/The_Adventure_of_the_Norwood_Builder),
+  *Black Peter* nel [marzo 1904](https://en.wikipedia.org/wiki/The_Adventure_of_Black_Peter): le due tavole sono quindi di dieci anni
+  dopo il nostro gioco. Il sito che le ospita le data 1893 e 1894. Da loro prendiamo solo il gesto. Gli altri testi sono di prima:
+  il romanzo del [1887](https://en.wikipedia.org/wiki/A_Study_in_Scarlet), i racconti usciti
+  [fra l’agosto 1891 e il maggio 1892](https://en.wikipedia.org/wiki/The_Adventures_of_Sherlock_Holmes).
+- *Nostri*: la lente sempre nella mano destra, il bastone nella sinistra, sotto il braccio o a terra, la mano dietro la schiena quando
+  il bastone non c’è, e le stesse pose anche con i due travestimenti.
 
 Le tavole di Paget, uscite dal 1891, fissano l’aspetto più noto: berretto con i paraorecchi e mantello
 **solo in viaggio e in campagna**. In città Paget veste Holmes da città. Noi gli lasciamo il mantello in tutte le strade, anche a Londra, perché
@@ -495,7 +514,9 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
-| 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: aggiunte le fonti della lente e dei gesti. Le pose, il bastone sotto il braccio o a terra e l’altra mano dietro la schiena sono nostri |
+| 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: le fonti della lente, e quelle dei gesti posa per posa, con le date vere delle due tavole di Paget |
+| 29 dicembre 2026 | La tastiera del pianoforte di Basil e quella del pianino di Sidmouth Street, rifatte a misura vera su due Broadwood del 1808 e del 1827 |
+| 29 dicembre 2026 | Camera di Basil, scrivania di Brown, libreria dei Jones, siepe, vestiti insanguinati: spostati i personaggi, perché nessuno copra un indizio. Nessuna fonte nuova: la disposizione è nostra |
 | 28 dicembre 2026 | Alba, pomeriggio e sera in tutti i luoghi. Le ore sono quelle del gioco; la posizione del sole è quella di un giorno vicino all’equinozio, spostata sugli orari del gioco: a est all’alba, a sudest la mattina, a sudovest il pomeriggio, a ovest la sera. I colori del cielo sono nostri. Alle 19 le lampade sono accese, come di notte. Nell’ingresso dei Jones la tenda non copre più la candela |
 | 28 dicembre 2026 | Le cinque luci anche nei modellini, con lo stesso sole delle immagini, le ombre e, per chi guarda da una locazione, il cielo |
 | 28 dicembre 2026 | Biblioteca dei Jones: spostati i personaggi, perché nessuno copra il corpo e tutti lo guardino. Nessuna fonte nuova: la disposizione è nostra |
