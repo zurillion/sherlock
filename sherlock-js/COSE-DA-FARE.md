@@ -113,7 +113,11 @@ Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
   un altro passeggero parte mentre Holmes è già in viaggio nel suo, la destinazione di quel cab va persa: Lestrade finisce per
   sempre in un treno, Basil nell’ingresso di Baker Street, e la partita non si può più vincere. Con Lestrade succede
   uguale nel programma del 1984 ([Trasporti](TRASPORTI.md)). Per evitarlo basta partire prima o dopo di loro.
-  - [ ] Decidere se correggerlo con un’opzione, come le porte.
+  Chi gioca ha deciso, il 29 dicembre 2026, che va corretto; prima però vuole capire perché succede.
+  - [ ] **Studiare la causa nel codice del 1984**: quale variabile viene riusata, o quale valore finisce al posto di un altro.
+    Seguire nell’emulatore la partenza del secondo cab, istruzione per istruzione, fino al byte sbagliato, e raccontarlo in un
+    documento. C’è già una traccia da verificare ([Trasporti](TRASPORTI.md)).
+  - [ ] **Correggerlo**, e decidere come: con un’opzione, come le porte, o sempre.
 - [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
   imitare un guasto. Capita di rado.
 
