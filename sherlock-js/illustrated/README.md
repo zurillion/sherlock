@@ -240,6 +240,24 @@ Tre scelte nostre:
 Con l’opzione accesa si può vincere senza scrivere niente. Lo prova `test/mouse-victory.test.mjs`, che rigioca una partita di 566
 comandi (`test/fixtures/mouse-victory.txt`) controllando che ognuno sia offerto da un clic o da un menu.
 
+## Il foglio degli orari
+
+Nella scatola del gioco, col manuale, c’era un foglio con gli orari dei treni e le strade delle stazioni. Era il modo per sapere
+che a Leatherhead si va da Kings Cross Road. Il pulsante «Orari» («Orari dei treni» nella pagina generale) lo apre sopra la pagina;
+Esc, la croce o un clic fuori lo chiudono. C’è sempre, qualunque opzione sia accesa: non è un suggerimento. Mentre lo si legge il
+tempo non passa da solo. Il codice è in `timetable.mjs`.
+
+- **Il contenuto è quello stampato**, preso dalla trascrizione del manuale (`Sherlock manual.txt`): la linea di Leatherhead, la
+  metropolitana e le strade delle quattro stazioni. Abbiamo completato le righe interrotte e corretto tre refusi evidenti: due
+  partenze uguali all’arrivo e un `:46` al posto di `:41`. Il disegno del foglio è nostro.
+- **I treni passano prima.** Nel gioco ogni treno arriva e parte due minuti prima dell’ora stampata, uno solo alla partenza da
+  Paddington. È così anche nell’originale, provato nell’emulatore il lunedì mattina. Il foglio conserva gli orari stampati e una
+  nota in fondo avverte.
+- **Che cosa non dice.** Dove sta Scotland Yard, da quale binario si parte, e che la metropolitana gira anche nell’altro senso. Nel
+  manuale non c’è, e si scopre giocando.
+
+`test/timetable.test.mjs` confronta il foglio col manuale e con i treni del motore, minuto per minuto.
+
 ## I fumetti
 
 È un esperimento, idea di chi gioca: un’opzione delle due pagine («Fumetti»), spenta all’inizio e ricordata dal browser.

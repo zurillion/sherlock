@@ -62,8 +62,8 @@ testuale, e forse nemmeno la tastiera.
     Lestrade e con Watson, dove farsi portare in cab. È l’opzione «Suggerimenti», spenta all’inizio
     ([I suggerimenti dell’indagine](illustrated/README.md#i-suggerimenti-dellindagine)).
   - [x] **Portman, Camden e Sidmouth Street** nell’elenco del vetturino solo dopo averle scoperte. Le altre sette ci sono sempre.
-  - [ ] **Elenco delle destinazioni** (per esempio Leatherhead: `GO TO KINGS CROSS ROAD`): da decidere. Il manuale spiega come si
-    raggiungono le quattro stazioni e Leatherhead, ma non dice dove sta Scotland Yard.
+  - [x] **Elenco delle destinazioni** (per esempio Leatherhead: `GO TO KINGS CROSS ROAD`): deciso il 29 dicembre 2026 di non farlo.
+    Al suo posto c’è il [foglio degli orari](illustrated/README.md#il-foglio-degli-orari) che stava nella scatola del gioco.
   - [x] **`WAIT UNTIL …`** nel menu di Holmes, sempre: aspettare un’ora precisa serve per vincere.
 - [x] **L’altra banchina quando c’è un treno**, difetto trovato da chi gioca: ora si illumina e si clicca lo stesso.
 

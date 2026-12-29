@@ -10,6 +10,7 @@ import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
+import { timetableButton } from './timetable.mjs';
 import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
@@ -90,7 +91,7 @@ async function save() {
   setBusy(false); text.scrollTop = text.scrollHeight; focus();
 }
 const choose = () => { if (!busy) { $('file').value = ''; $('file').click(); } };
-$('model').onclick = () => { open(`./model-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose;
+$('model').onclick = () => { open(`./model-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose; timetableButton($('times'), focus);
 $('file').onchange = async () => {
   const file = $('file').files[0]; if (!file || busy) return; setBusy(true);
   try {
@@ -120,7 +121,7 @@ addEventListener('keydown', event => { if (event.key === 'Enter' && !event.repea
 const TAB = 'sherlock-tab-completion'; try { $('tab').checked = localStorage.getItem(TAB) !== 'false'; } catch { /* No storage. */ }
 $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').checked)); } catch { /* It just will not be remembered. */ } focus(); };
 // A minute without touching anything, if the option is on: a line half written stays. Not while there is text to read.
-const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() }).start();
+const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() && !document.querySelector('dialog[open]') }).start();
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
 rememberedBox($('balloons'), BALLOONS_KEY, focus); rememberedBox($('hints'), HINTS_KEY, focus);
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };

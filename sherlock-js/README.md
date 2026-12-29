@@ -34,6 +34,8 @@ Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
 - **Atlante**: il grafo delle locazioni, da esplorare senza consumare tempo.
 - **Salva, Carica, Cronologia, Trascrizione**: file della partita, comandi dati
   ed eventi, testo scaricabile.
+- **Orari dei treni**, nella versione illustrata: il foglio del manuale con gli
+  orari e le strade delle stazioni.
 
 ## La versione illustrata
 

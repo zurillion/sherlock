@@ -6,6 +6,7 @@ import { tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
+import { timetableButton } from './timetable.mjs';
 import { speaker } from './area/live.mjs';
 import { completeField } from '../src/completion.mjs';
 import { TOUCH } from '../src/idle-clock.mjs';
@@ -49,6 +50,12 @@ function hintsSwitch() {
   const label = make('label', { title: 'Il menu del pulsante destro offre anche che cosa chiedere e che cosa sostenere: le domande a cui ciascuno sa rispondere, le tesi per Lestrade e per Watson man mano che Holmes trova gli indizi (giuste e sbagliate insieme), le strade per il vetturino. Toglie un po’ del gusto di arrivarci da soli' }), box = make('input', { id: 'menu-hints', type: 'checkbox' });
   label.append(box, ' Suggerimenti nel menu'); $('balloons').closest('label').after(label); rememberedBox(box, HINTS_KEY, () => $('command').focus({ preventScroll: true })); let theCase = null;
   return () => { const { data } = globalThis.sherlockStage; return box.checked && data ? theCase ??= caseOf(data) : null; };
+}
+
+/** The sheet that came with the manual, beside the history of the game. */
+function timetable() {
+  const button = make('button', { id: 'show-times', type: 'button', textContent: 'Orari dei treni', title: 'Il foglio che stava nella scatola del gioco: gli orari dei treni e le strade delle stazioni' });
+  $('show-history').after(button); timetableButton(button, () => $('command').focus({ preventScroll: true }));
 }
 
 /** The right panel shows the graph of the game or the model of the area where Holmes is, which follows
@@ -106,7 +113,7 @@ try {
   const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab-completion').checked) completeField(event, globalThis.sherlockStage.words ?? []); } };
-  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); follow();
+  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   globalThis.sherlockStage = { show: (state, entities) => { voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); }, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
