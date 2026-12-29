@@ -10,6 +10,7 @@ import { carriages } from './carriages.mjs';
 import { NOW, at as hours, hue, roofGlass } from './light.mjs';
 import { metropolitan } from './metropolitan.mjs';
 import { single } from './single.mjs';
+import { TRAIN, beside } from './spots.mjs';
 import { steam } from './stock.mjs';
 
 const EDGE = 3.3, RAIL = -.62, NEAR = 4.85, FAR = 8.35, ACROSS = 9.9, IRON = '#2c3a36', BRICK = '#b08a56', SOOT = '#5d4a38', SLAB = '#b9ab8c', WHITE = '#efe6cc';
@@ -41,7 +42,7 @@ export const platform = number => light => {
     const [x, y] = seen.near.chimney, [a, b] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([x - m * (i * i * 2.1 + r.range(-6, 14)), y - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([a - m * r.range(-10, 60), b + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8);
   });
   floor(v); sideWall(v, true); furniture(v);
-  standing(s, 'street', Object.fromEntries(Object.entries(PEOPLE).map(([who, [x, y, flip = false]]) => [who, [X(x), y, met ? flip : !flip]])));
+  beside(s, TRAIN, [X(EDGE - .55), 7.4], m, [1, 2]); standing(s, 'street', Object.fromEntries(Object.entries(PEOPLE).map(([who, [x, y, flip = false]]) => [who, [X(x), y, met ? flip : !flip]])));
   shine(v, seen);
   return s.svg(`King's Cross, platform ${['', 'one', 'two', 'three', 'four'][number]}`);
 };

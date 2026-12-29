@@ -5,7 +5,7 @@ import { AROUND, HEDGE, HOUSES, WALLS, WATER, eye, ground, place } from '../area
 import { BRIDGE, CHIP, PLANKS, deck, opening } from '../area/bridge.mjs';
 import { THINGS, flowers, plants } from '../area/garden.mjs';
 import { POSTS, THINGS as PROPS, slots } from '../area/cast.mjs';
-import { walk } from './walk.mjs';
+import { spots, watch } from './spots.mjs';
 import { fallen, person, spotOf } from './cast.mjs';
 import { brick, facade, paint, townHouse } from './facades.mjs';
 import { MAKE } from './garden-things.mjs';
@@ -116,8 +116,14 @@ class Country {
 
   // ---------------------------------------------------------------- who and what the game puts here
   people(id) {
-    const spots = whereabouts(id, this.s), spot = spotOf(spots), me = spot(0).slice(0, 2); walk(this.s, id, this.pile.parts, me, surface(...me) + .02); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
+    const spot = spotOf(this.spots = whereabouts(id, this.s)); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
     const { room, down } = POSTS[11]; if (room === id) { const [x, y] = down, z = surface(x, y) + .02; this.put([x - 1.05, y - .3, x + 1.05, y + .3], [z, z + .45], () => fallen(this.s, down, z), 'person 11, down'); } return this;
+  }
+  /** Where Holmes goes to look at the things of this place: on the ground, out of the water. At the stream he goes to the bank. */
+  beside(id) {
+    const { holmes, ...others } = this.spots, water = (x, y) => { if (flowing(x, y)) return 0; for (let r = .1; r < 1.2; r += .1) for (let a = 0; a < 6.28; a += .5) if (flowing(x + Math.cos(a) * r, y + Math.sin(a) * r)) return r; return 9; };
+    const more = [...(STREAM.includes(id) ? [{ id: 59, near: water, low: WATER, high: WATER }] : []), ...([88, 89].includes(id) ? [{ id: 57, part: 'bridge' }] : []), ...([90, 91].includes(id) ? [{ id: 58, part: 'footbridge' }] : [])];
+    spots(this.s, this.pile, { floor: (x, y) => flowing(x, y) ? null : surface(x, y) + .02, start: holmes.slice(0, 2), people: [others.watson, ...Object.values(others)].map(q => q.slice(0, 2)), open: true, more }); return this;
   }
   /** The dead woman by the bridge, on her side, her back to us, covered to the neck; by her hand the note. */
   body() {
@@ -179,6 +185,8 @@ export function uncovered(s, lights) {
   }
   for (const g of lights) g.seen = +(g.left.length / g.points.length).toFixed(2);
 }
+/** Where the game has the stream. */
+const STREAM = [79, 87, 88, 89, 90, 91];
 const flowing = (x, y) => ground(x, y) < WATER;
 
 /** What climbs on a house. */
@@ -202,7 +210,7 @@ export function whereabouts(id, s = new Scene({ camera: eye(id) })) {
   return { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), ...(POSTS[11].room === id && { eleven: POSTS[11].at }), ...(POSTS[12].room === id && { twelve: POSTS[12].at }), ...Object.fromEntries(Object.entries({ ...STAND[id], ...(AT_WORK[id] && { gardener: AT_WORK[id] }) }).map(([who, q]) => [who, spot(q)])) };
 }
 export function outdoors(id, title) {
-  return light => { const night = light === 'night', s = new Scene({ camera: eye(id), seed: id, cull: true }), C = new Country(s, { night, gates: GATES[id] }); C.all(); if (id === 88) C.body(); C.people(id).paint().light(); return s.svg(title); };
+  return light => { const night = light === 'night', s = new Scene({ camera: eye(id), seed: id, cull: true }), C = new Country(watch(s), { night, gates: GATES[id] }); C.all(); if (id === 88) C.body(); C.people(id).paint().beside(id).light(); return s.svg(title); };
 }
 /** What one sees through a window: the same country, without its people. */
 OUTSIDE.draw = (s, { night, house }) => { const keep = s.glows; new Country(s, { night, bare: true, home: house }).all().paint(); s.glows = keep; };

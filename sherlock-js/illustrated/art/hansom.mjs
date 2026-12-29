@@ -40,8 +40,7 @@ export function hansom(s, [x, y], heading, id, night) {
   body(s, at, w, panel, night);
   wheel(s, at, TRACK, w); guard(s, at);
   lamp(s, at(HALF + .1, .34, 1.42), k, night);
-  horse(s, at, w, coat, mane, tube);
-  reins(s, at, w);
+  { const draw = () => { horse(s, at, w, coat, mane, tube); reins(s, at, w); }; s.unnamed ? s.unnamed(draw) : draw(); } // Who looks at the cab goes to the cab, not to the horse.
   return { lamp: px(at(HALF + .1, .34, 1.52)), k, foot: px(at(.5, 1.2, 0)) };
 }
 
@@ -154,9 +153,9 @@ function reins(s, at, w) {
 
 /** The places where cabs stop in a street, each drawn for either cab and hidden until
  *  the game sends one there: the first to come takes the front, the other waits behind. */
-export function cabs(s, slots, night) {
+export function cabs(s, slots, night, after) {
   const seen = [];
-  for (const slot of ['back', 'front']) for (const id of [30, 33]) s.group({ 'data-cab': id, 'data-slot': slot, display: 'none' }, () => seen.push({ id, slot, ...hansom(s, slots[slot].at, slots[slot].heading, id, night) }));
+  for (const slot of ['back', 'front']) { for (const id of [30, 33]) s.group({ 'data-cab': id, 'data-slot': slot, display: 'none' }, () => seen.push({ id, slot, ...hansom(s, slots[slot].at, slots[slot].heading, id, night) })); after?.(slot); }
   return seen;
 }
 /** Inside the light map, and again over it: what the lamps of each cab light up. */

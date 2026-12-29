@@ -268,6 +268,7 @@ export class Scene {
   soft(sd) { const id = this.id('b'); this.defs.push(`<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${sd}"/></filter>`); return `url(#${id})`; }
 
   svg(title, attrs = {}) {
+    for (const { i, text } of (this.marks ?? []).sort((a, b) => b.i - a.i)) this.out.splice(i, 0, text); this.marks = [];
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-label="${title}"${Scene.attrs(attrs)}>\n<defs>${this.defs.join('\n')}</defs>\n${this.out.join('\n')}\n</svg>\n`;
   }
 }

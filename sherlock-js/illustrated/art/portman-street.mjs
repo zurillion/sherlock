@@ -6,6 +6,7 @@ import { standing } from './cast.mjs';
 import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, dice, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, at as hours, heavens, hue, turned } from './light.mjs';
+import { around, cabRoom, watch } from './spots.mjs';
 import { clouds, lamp, reflections, sash, sunDisc } from './street.mjs';
 
 const KERB = -STREET.kerb, AREA = -STREET.area, IRON = '#1f2024', PAVE = STREET.pave, STONE = '#cbbf9f', BRASS = '#d9a441', FOG = () => hue('#e9dfc2', '#5d74bd');
@@ -19,15 +20,16 @@ const OURS = { x: -WIDE, w: WIDE, doors: PLAN.floors[0].doors.filter(d => d.y ==
 const ROW = [OURS]; { const r = dice(45), looks = [['#b08a60', '#e6dcc0'], ['#ddd0ae', '#e9dfc4'], ['#a07652', '#e0d4b4'], ['#e6dfcb', '#efe8d4'], ['#b7935f', '#d9ccab'], ['#94704f', '#ddd0b0']], wood = ['#5a2430', '#26334f', '#2f4a3a', '#17161a']; let x = 0; for (let i = 0; x < 62; i++) { const n = i % 3 === 1 ? 3 : 2, w = n * 2.9 + .4 + r() * .5, step = w / n, bays = Array.from({ length: n }, (_, j) => step * (j + .5)); ROW.push({ x, w, bays, doors: [{ at: bays[i % 2 ? n - 1 : 0], wood: wood[i % 4] }], body: looks[i % 6][0], base: looks[i % 6][1], k: [.96, 1.02, .93, .99][i % 4], brick: looks[i % 6][0][1] < 'd' }); x += w; } }
 
 export function portmanStreet(light) {
-  const night = light === 'night', { at: [ex, ey, ez], yaw, ...lens } = eye(45), s = new Scene({ camera: { at: [-ex, -ey, ez], yaw: yaw - 180, ...lens }, seed: 45 }), r = s.random, fog = FOG(), glows = [], lit = [];
+  const night = light === 'night', { at: [ex, ey, ez], yaw, ...lens } = eye(45), s = watch(new Scene({ camera: { at: [-ex, -ey, ez], yaw: yaw - 180, ...lens }, seed: 45 })), r = s.random, fog = FOG(), glows = [], lit = [];
   s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, night && !NOW.sky ? .68 : .66], ['#9fbccb', '#d3dccb', '#f8ecc6'], ['#101c58', '#263f9c', '#8196d6']))}"/>`); sunDisc(s, 24, turned(180));
   if (night && !NOW.clouds) for (let i = 0; i < 70; i++) s.path(`M${Math.round(r.range(560, 1600))} ${Math.round(r.range(0, 280))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) }); else s.group({ transform: 'translate(700 0)' }, () => clouds(s, r));
   square(s, night, fog); ground(s, r);
   for (const h of [...ROW].reverse()) { front(s, h, night, r, lit); const v = Math.min(.9, Math.max(0, (h.x + 1) * NOW.haze / 74) ** .8); if (v > .02) veil(s, h, fog, v); }
   for (const [i, x] of [40, 27.5, 15.5, 4].entries()) lamp(s, [x, KERB + .42], night, i < 3 ? Math.min(.8, x / 60 + .06) : 0, fog, glows);
   if (night) reflections(s, glows, r, NOW.key === 'night' ? 1.5 : .8); pillarBox(s, [1.3, KERB + .5]);
-  const waiting = cabs(s, { front: { at: [5.4, -6.5], heading: 160 }, back: { at: [11.5, -5.2], heading: 172 } }, night);
-  standing(s, 'street', { holmes: [-4.85, -3.05], watson: [-5.75, -2.6], lestrade: [-1.6, -3.1, true], tricia: [-3.75, -2.5, true] });
+  const people = { holmes: [-4.85, -3.05], watson: [-5.75, -2.6], lestrade: [-1.6, -3.1, true], tricia: [-3.75, -2.5, true] }, go = { floor: (x, y) => y > AREA - .1 ? null : y > KERB ? PAVE : 0, start: people.holmes, people: [people.watson, people.lestrade, people.tricia].map(q => q.slice(0, 2)) }, slots = { front: { at: [5.4, -6.5], heading: 160 }, back: { at: [11.5, -5.2], heading: 172 } }; around(s, [], go);
+  const waiting = cabs(s, slots, night, slot => around(s, [cabRoom(slots[slot].at, slots[slot].heading)], { ...go, avoid: Object.values(slots).map(q => cabRoom(q.at, q.heading)) }));
+  standing(s, 'street', people);
   if (NOW.key === 'evening') {
     // The sun goes down over the square, at the end of the street.
     s.light('#8d7c98', () => { s.pool([1500, 430], 1150, 580, '#ffc890', 1); s.pool([760, 660], 1100, 240, '#c79a92', .7); for (const g of glows) { s.pool(g.at, g.k * 3.6, g.k * 3.2, '#ffd595', Math.min(.9, .4 + g.k / 170)); s.pool(g.foot, g.k * 2.6, g.k * .7, '#ffcf8a', .5); } for (const [p, k] of lit) s.pool(p, k * 1.6, k * 1.5, '#ffcf80', .8); cabLights(s, waiting, false); });

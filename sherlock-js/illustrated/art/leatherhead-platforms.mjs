@@ -5,6 +5,7 @@
 // station stands across the rails, as on the photographs of it.
 import { carriages } from './carriages.mjs';
 import { standing } from './cast.mjs';
+import { TRAIN, beside } from './spots.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring } from './kit.mjs';
 import { BRICK, BUFF, CREAM, DOOR, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, churn, column, courses, gabled, halo, hanging, mid, sash, sky, stack, tower, grove, valance, voussoirs } from './leatherhead.mjs';
 import { floor, rails, trunk } from './platforms.mjs';
@@ -25,7 +26,7 @@ export const leatherhead = number => light => {
     const [x, y] = seen.near.chimney, [a, b] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([x + (i * i * 2.1 + r.range(-6, 14)), y - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([a + r.range(-10, 60), b + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8);
   });
   const own = []; floor(v); wall(v); canopy(v); furniture(v, own);
-  standing(s, 'street', { holmes: [.75, 4.7, true], watson: [-.75, 5.15], lestrade: [-.1, 6.6, true], straker: [1.75, 5.7, true], basil: [.75, 7.6, true], tricia: [-1.75, 5.9], german: [2.75, 6.3, true] });
+  beside(s, TRAIN, [X(2.75), 7.4], -1, [1, 2]); standing(s, 'street', { holmes: [.75, 4.7, true], watson: [-.75, 5.15], lestrade: [-.1, 6.6, true], straker: [1.75, 5.7, true], basil: [.75, 7.6, true], tricia: [-1.75, 5.9], german: [2.75, 6.3, true] });
   shine(v, seen, own); return s.svg(`Leatherhead station, platform ${one ? 'one' : 'two'}`);
 };
 

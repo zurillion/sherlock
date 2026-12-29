@@ -10,6 +10,7 @@ import { tree } from './leatherhead.mjs';
 import { NOW, SUN, at as hours, heavens, hue, turned } from './light.mjs';
 import { Masonry, block, chimney, cutBy } from './masonry.mjs';
 import { Pile } from './pile.mjs';
+import { spots, watch } from './spots.mjs';
 import { lamp, reflections, sunDisc } from './street.mjs';
 
 export const PAVE = .14, IRON = '#23252b', CREAM = '#efe6cb', STUCCO = '#e6dcc0', PORTLAND = '#e3dcc6', STOCK = ['#b08a60', '#a07652', '#b7935f', '#94704f', '#a88a62'], RED = '#9c4a34', WOODS = ['#5a2430', '#26334f', '#2f4a3a', '#17161a', '#5b3520', '#6d4a1e'];
@@ -83,7 +84,7 @@ export function shop(p, a, b, w, v, { name = '', color = '#2f4a3a', ink = '#e9c5
 export class Town {
   /** `eye`: the camera in the frame of the plan, which is turned by `turn` from the compass; `sun`: another one, in the same frame; `gates`: the doors of this picture; `keep`: draws into a scene that is already there, seen through a window. */
   constructor(s, { night = false, turn = 0, sun = turned(turn), gates = [], haze = 105, clean = 10, most = .8, air = '#e3d8bb', dusk = '#5d74bd', seed = 1 } = {}) {
-    Object.assign(this, { s, night, sun, gates, Masonry, air: hue(air, dusk), lamps: [], waiting: [], r: dice(seed), pile: new Pile(s, 'town') }); s.glows = []; this.first = s.out.length;
+    Object.assign(this, { s, night, sun, gates, Masonry, air: hue(air, dusk), lamps: [], waiting: [], floors: [], r: dice(seed), pile: new Pile(s, 'town') }); s.glows = []; this.first = s.out.length;
     this.veil = (c, d = 0) => { const t = most * (1 - Math.exp(-Math.max(0, d - clean) * NOW.haze / haze)), q = NOW.key === 'night' ? mix(c, '#33457f', .16) : c; return t > .004 ? mix(q, this.air, t) : q; };
   }
   deep(at) { return this.s.view(at)[1]; }
@@ -100,6 +101,7 @@ export class Town {
   near([x0, y0, x1, y1], d) { const [x, y] = this.s.camera.at, q = [Math.max(x0, x - d), Math.max(y0, y - d), Math.min(x1, x + d), Math.min(y1, y + d)]; return q[0] < q[2] && q[1] < q[3] ? q : null; }
   /** A flat piece of ground: `run` is the way of the street, along x or along y. A colour fades with the distance in a few bands. */
   ground(kind, rect, { z = 0, run = 'x', color, seed = 3, bands = 7 } = {}) {
+    if (kind !== 'water') this.floors.push({ rect, z });
     const { s, r } = this, f = s.floor(z), tone = color ?? { road: '#8a7f70', flags: '#bdb29a', setts: '#7f776c', earth: '#8a7355', gravel: '#c4ad7e', grass: '#7f8f4e', bricks: '#a86a4c', planks: '#8a6b48', water: '#55706e', cinders: '#5d5550' }[kind], X = run === 'x', [ex, ey] = s.camera.at, put = ([u0, v0, u1, v1]) => X ? box2(u0, v0, u1 - u0, v1 - v0) : box2(v0, u0, v1 - v0, u1 - u0), [u0, v0, u1, v1] = X ? rect : [rect[1], rect[0], rect[3], rect[2]], q = X ? [u0, v0, u1, v1] : [u0, v0, u1, v1], [eu, ev] = X ? [ex, ey] : [ey, ex];
     // Bands across the way of the street, each with its own share of haze.
     const cuts = [0, 6, 14, 24, 38, 58, 90, 140, 400].slice(0, bands + 2), edges = [...new Set([u0, u1, ...cuts.flatMap(c => [eu - c, eu + c])].filter(u => u >= u0 && u <= u1))].sort((a, b) => a - b); for (let i = 0; i + 1 < edges.length; i++) { const [a, b] = [edges[i], edges[i + 1]], m = (a + b) / 2, mid = X ? [m, Math.max(v0, Math.min(v1, ev)), z] : [Math.max(v0, Math.min(v1, ev)), m, z], c = this.veil(tone, Math.max(0, this.deep(mid))); f.poly(put([a, v0, b, v1]), { fill: c, stroke: c, sw: .8 }); }
@@ -158,10 +160,15 @@ export class Town {
   /** The two places where cabs stop: each drawn for either cab. */
   cabs(slots) { for (const slot of ['back', 'front']) { const { at: [x, y], heading } = slots[slot], a = heading * Math.PI / 180, F = [Math.cos(a), Math.sin(a)], U = [F[1], -F[0]], q = [[-.85, -1], [.85, -1], [.85, 4], [-.85, 4]].map(([u, v]) => [x + U[0] * u + F[0] * v, y + U[1] * u + F[1] * v]); this.add(q, [0, 2.7], s => { for (const id of [30, 33]) s.group({ 'data-cab': id, 'data-slot': slot, display: 'none' }, () => this.waiting.push({ id, slot, ...hansom(s, [x, y], heading, id, this.night) })); }, `cab ${slot}`); } return this; }
   /** Who the game may put here: `spots` by name, [x, y, turned to the left, height of the ground]. */
-  people(spots, { z = PAVE, dress = 'street' } = {}) { this.spots = spots; const spot = spotOf(spots); for (const who of [0, 1, 100, 3, 2, 4, 5, 6, 7, 11, 12, 13, 95, 104].filter(spot)) { const [x, y, f, h = z] = spot(who); this.add([x - .3, y - .3, x + .3, y + .3], [h, h + 1.95], s => person(s, dress, who, [x, y, f ?? s.project([x, y, 0])[0] > 800], h), `person ${who}`); } return this; }
+  people(where, { z = PAVE, dress = 'street' } = {}) { this.spots = where; const spot = spotOf(where); for (const who of [0, 1, 100, 3, 2, 4, 5, 6, 7, 11, 12, 13, 95, 104].filter(spot)) { const [x, y, f, h = z] = spot(who); this.add([x - .3, y - .3, x + .3, y + .3], [h, h + 1.95], s => person(s, dress, who, [x, y, f ?? s.project([x, y, 0])[0] > 800], h), `person ${who}`); } return this; }
 
   // ---------------------------------------------------------------- the end of it
   paint() { this.pile.paint(); return this; }
+  /** Where Holmes goes to look at the things of this place: on the pavements, the road and the yards. */
+  beside() {
+    if (!this.spots) return this; const { holmes, ...others } = this.spots, floor = (x, y) => { const l = this.floors.filter(({ rect: [a, b, c, d] }) => x > a && x < c && y > b && y < d); return l.length ? Math.max(...l.map(q => q.z)) : null; };
+    spots(this.s, this.pile, { floor, start: holmes.slice(0, 2), people: Object.values(others).map(q => q.slice(0, 2)), open: true }); return this;
+  }
   light({ day = '#bdbac6', dusk = '#46579f', warm = [800, 380], glow = 1, wet = 1.2, pools = [], mist = [[1200, 500, 460, 30, .5]] } = {}) {
     const { s, night, waiting, r } = this, fog = this.air; if (night) uncovered(s, this.lamps); const lamps = night ? this.lamps.filter(g => g.seen > .3) : []; if (night && wet) reflections(s, lamps, r, wet);
     const f = s.soft(26); if (mist.length) s.group({ filter: f, op: hours({ dawn: .8, evening: .5, morning: .42, night: .4 }) }, () => { for (const [x, y, rx, ry, o] of mist) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
@@ -208,5 +215,5 @@ export function lantern(T, [x, y, z], r, h, wall) {
     for (const [a, b] of sides) s.poly([P(...a, r * 1.2, h), P(...b, r * 1.2, h), P(...b, r * .35, h + .2), P(...a, r * .35, h + .2)], { fill: iron, stroke: INK, sw: .8 }); s.line([[x, y, z + h + .18], [x, y, up]], { stroke: iron, sw: Math.max(1.4, k * .04) }); for (const [a, b] of sides) s.poly([P(...a, r * .74, -.05), P(...b, r * .74, -.05), P(...b, r * .7, .02), P(...a, r * .7, .02)], { fill: iron }); if (T.night) { const m = [x, y, z + h / 2]; s.glows.push({ at: s.project(m), k, w: .5, h: .6, from: s.out.length, points: [s.project(m)] }); } }, 'lantern');
 }
 /** A whole picture. `make(T, s)` puts everything in its place; `light` are the options of the light. */
-export function townScene(id, title, camera, options, make, light = {}) { return key => { const night = key === 'night', s = new Scene({ camera, seed: id, cull: true }), T = new Town(s, { night, seed: id, ...options }); make(T, s); T.paint().light(light); return s.svg(title); }; }
+export function townScene(id, title, camera, options, make, light = {}) { return key => { const night = key === 'night', s = watch(new Scene({ camera, seed: id, cull: true })), T = new Town(s, { night, seed: id, ...options }); make(T, s); T.paint().beside().light(light); return s.svg(title); }; }
 export { INK, Pile, Scene, arc, box2, dark, dice, mix, pale, ring, stock as bricks, trace };

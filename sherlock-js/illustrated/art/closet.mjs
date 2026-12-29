@@ -2,12 +2,13 @@
 import { standing } from './cast.mjs';
 import { INK, Scene, WAVE, arc, box2, dark, pale, ring, trace } from './kit.mjs';
 import { NOW, at as hours } from './light.mjs';
+import { beside, watch } from './spots.mjs';
 import { BRASS, PALMETTE, ROOM, WOOD, boards, stick } from './house-221b.mjs';
 
 const W = 1.5, D = 2.35, LOW = 2.3, HIGH = 2.95, PAPER = '#8a5630', WAVES = '#5a3118', N = -.2;
 
 export function closet(light) {
-  const s = new Scene({ camera: { at: [0, -.72, 1.42], f: 735, hy: 318 }, seed: 9 }), night = light === 'night', r = s.random;
+  const s = watch(new Scene({ camera: { at: [0, -.72, 1.42], f: 735, hy: 318 }, seed: 9 })), night = light === 'night', r = s.random;
   const back = s.plane([0, D, 0]), left = s.plane([-W, 0, 0], [0, 1, 0]), right = s.plane([W, D, 0], [0, -1, 0]), top = y => LOW + (D - y) * (HIGH - LOW) / D;
   // Shell: sloping boarded ceiling, waves on the walls as in the 1984 advertisement.
   boards(s, -W, W, N, D, '#7a5230', .15);
@@ -26,7 +27,7 @@ export function closet(light) {
   s.group({ 'data-object': 101 }, () => ulster(back.shift(.27, 0, .13)));
   // The knobs of the pegs come out through the loops of what hangs from them.
   for (const x of [pegs[0], pegs[1], pegs[4]]) { const k = back.shift(x, 1.655, .16), stem = [back.screen(x, 1.66), k.screen(0, 0)]; s.line2(stem, { sw: 11 }).line2(stem, { sw: 8, stroke: dark(BRASS, .1) }); k.poly(ring(0, 0, .021, .021, 14), { fill: BRASS, stroke: INK }).poly(ring(-.006, .007, .007, .007, 8), { fill: pale(BRASS, .6) }); }
-  const boots = shelves(s, r), candles = dressing(s, r, night); trunk(s); sticks(s, r);
+  const boots = shelves(s, r), candles = dressing(s, r, night); beside(s, 14, [.3, 2], -1, [.55, 1.75]); beside(s, 101, [-.3, 2], 1, [.4, 1.8]); trunk(s); sticks(s, r);
 
   threshold(s);
   standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true], tricia: [.05, 1.75] });

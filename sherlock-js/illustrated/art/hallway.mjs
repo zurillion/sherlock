@@ -2,12 +2,13 @@
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, at as hours, hue } from './light.mjs';
+import { beside, watch } from './spots.mjs';
 import { BRASS, HALL, PALMETTE, WOOD, baluster, ceiling, cornice, gas, newel, picture, stick } from './house-221b.mjs';
 
 const W0 = -1.5, W1 = 1.4, N = 6.6, H = 3.15, STAIR = -.38, OPEN = 3.3, Y0 = 2.35, RUN = .265, RISE = .185;
 
 export function hallway(light) {
-  const s = new Scene({ camera: { at: [.12, -.9, 1.5], f: 800, hy: 322, cx: 800 }, seed: 6 }), night = light === 'night', r = s.random, S = -.2;
+  const s = watch(new Scene({ camera: { at: [.12, -.9, 1.5], f: 800, hy: 322, cx: 800 }, seed: 6 })), night = light === 'night', r = s.random, S = -.2;
   const north = s.plane([0, N, 0]), west = s.plane([W0, 0, 0], [0, 1, 0]), east = s.plane([W1, N, 0], [0, -1, 0]);
   tiles(s, S); ceiling(s, W0, W1, S, N, H); upstairs(s, night);
   for (const [i, [p, a, w]] of [[north, W0, W1 - W0], [west, S, N - S], [east, 0, N - S]].entries()) {
@@ -24,6 +25,7 @@ export function hallway(light) {
   stand(s);
   if (NOW.key === 'morning' || NOW.key === 'afternoon') fan(s);
   staircase(s, r);
+  beside(s, 20, [.32, 2.5], -1, [0, 2]);
   standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true], tricia: [-.95, 2.02] });
 
   if (night) {

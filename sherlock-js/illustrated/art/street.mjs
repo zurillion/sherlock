@@ -3,6 +3,7 @@
 import { standing } from './cast.mjs';
 import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { around, cabRoom, watch } from './spots.mjs';
 import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
 import { NOW, SUN, at as hours, heavens, hue } from './light.mjs';
 
@@ -13,7 +14,7 @@ const STUCCO = '#e4d8ba', BRICK = '#a98352', IRON = '#1c1a1b', GREEN = '#29473a'
 export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], tricia: [-4.69, -2.23] } };
 
 export function street(light) {
-  const s = new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 }), night = light === 'night', r = s.random;
+  const s = watch(new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 })), night = light === 'night', r = s.random;
   const fog = hue('#ead9ab', '#5d74bd'), glows = [];
   s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, .68], ['#a9b0aa', '#dccfa2', '#f8e6b4'], ['#101c58', '#263f9c', '#8196d6']))}"/>`);
   sunDisc(s); if (!night || NOW.clouds) clouds(s, r); else for (let i = 0; i < 60; i++) s.path(`M${Math.round(r.range(0, 900))} ${Math.round(r.range(0, 260))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) });
@@ -32,7 +33,9 @@ export function street(light) {
   const front = s.plane([EAST - HOUSE, 0, 0]), lit = front.screen(3.75 + .62, 5.3), landing = front.screen(.95 + .62, 5.5);
   // The far fog and the far lamps on the wet road lie behind whatever stops at the kerb.
   const behind = g => g.foot[0] < 480; mist(s, night, fog, true); if (night) reflections(s, glows.filter(behind), r, 1.5);
-  const waiting = cabs(s, { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }, night);
+  // Where Holmes goes to look at the door, on the pavement before the railings, and at the cabs, on the road.
+  const go = { floor: (x, y) => y < AREA - .1 ? 0 : null, start: STAND[5].holmes.slice(0, 2), people: [STAND[5].watson, STAND[5].tricia].map(q => q.slice(0, 2)) }, slots = { front: { at: [-9.9, -6.9], heading: 25 }, back: { at: [-12.6, -4.75], heading: 10 } }; around(s, [], go);
+  const waiting = cabs(s, slots, night, slot => around(s, [cabRoom(slots[slot].at, slots[slot].heading)], { ...go, avoid: Object.values(slots).map(q => cabRoom(q.at, q.heading)) }));
   standing(s, 'street', STAND[5]);
 
   // Light.

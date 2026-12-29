@@ -2,12 +2,13 @@
 import { standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, air, at as hours } from './light.mjs';
+import { beside, watch } from './spots.mjs';
 import { BRASS, HALL, PALMETTE, ROOM, WOOD, baluster, beyond, boards, ceiling, cornice, gas, newel, picture } from './house-221b.mjs';
 
 const E = 2.75, N = 5.1, H = 3.1, RAIL = .12, WEST = -1.25;
 
 export function landing(light) {
-  const s = new Scene({ camera: { at: [.75, -.75, 1.55], yaw: 13, f: 760, hy: 306, cx: 800 }, seed: 7 }), night = light === 'night', r = s.random;
+  const s = watch(new Scene({ camera: { at: [.75, -.75, 1.55], yaw: 13, f: 760, hy: 306, cx: 800 }, seed: 7 })), night = light === 'night', r = s.random;
   const north = s.plane([0, N, 0]), east = s.plane([E, N, 0], [0, -1, 0]), west = s.plane([WEST, 0, 0], [0, 1, 0]), S = -.4;
   boards(s, WEST, E, S, N, '#6d3d24', .16); ceiling(s, WEST, E, S, N, H);
   for (const [i, [p, a, w]] of [[north, WEST, E - WEST], [west, S, N - S], [east, 0, N - S]].entries()) {
@@ -50,6 +51,7 @@ export function landing(light) {
   const f = s.floor(.006); f.rect(.85, S, 1.0, N - S - .5, { fill: '#22365e', stroke: INK }).rect(.91, S, .88, N - S - .56, { fill: '#c79a4a' }).rect(.94, S, .82, N - S - .59, { fill: '#8c2a2a', stroke: INK, sw: .7 }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z'), trace('M.5 .3 L.65 .5 L.5 .7 L.35 .5 Z')], { size: .23, fill: 'none', stroke: '#c79a4a', sw: 1.2, half: false }).paper(box2(1, S, .7, N - S - .65), [trace('M.5 .1 L.8 .5 L.5 .9 L.2 .5 Z')], { size: .23, half: false, stroke: '#c79a4a', sw: 1.3 }).hatch(box2(.85, S, 1, N - S - .5), { angle: 0, gap: .05, op: .22 });
   if (NOW.key === 'morning' || NOW.key === 'afternoon') coloured(s, wx, ww, wz, wh, glass);
   stairwell(s, r);
+  beside(s, 21, [2.15, 2.3], 1, [0, 2.15]); beside(s, 20, [.8, 2.6], -1, [0, 1.05]);
   standing(s, 'indoors', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true], tricia: [.48, 3] });
 
   if (night) {

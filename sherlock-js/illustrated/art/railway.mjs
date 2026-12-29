@@ -7,6 +7,7 @@ import { carriages } from './carriages.mjs';
 import { uncovered } from './country.mjs';
 import { NOW, at as hours, hue, roofGlass } from './light.mjs';
 import { metropolitan } from './metropolitan.mjs';
+import { TRAIN, beside, under } from './spots.mjs';
 import { steam } from './stock.mjs';
 import { INK, Scene, Town, arc, box2, bricks, dark, dice, mix, paint, pale, ring, tiers } from './town.mjs';
 
@@ -165,6 +166,11 @@ function trains(T, R, bed) {
   T.add(foot(near, 4.6, run - 1), [z + BED, z + 3.62], () => s.group({ 'data-train': 'near', display: 'none' }, () => local(() => { const x = u(near), place = { x, y: 4.9, z: RAIL, side: -1 }; shadow(x, 4.6, run - 6); seen.coaches = carriages(s, place, -9.75, { kind: 'met', count: count(15) - 1, night }); seen.near = metropolitan(s, place, night); const [a, b] = seen.near.chimney, [c, d] = seen.near.cock, puffs = []; for (let i = 0; i < 13; i++) puffs.push([a + (i * i * 2.1 + r.range(-6, 14)), b - 8 - i * 17 + r.range(-6, 6), 13 + i * 6]); for (let i = 0; i < 7; i++) puffs.push([c + r.range(-10, 60), d + r.range(-6, 34), r.range(12, 30)]); steam(s, puffs, night, .8); })), 'near train');
   return seen;
 }
+/** Where Holmes goes to look at the train that is at this platform: beside the engine. */
+function byTrain(T, R, bed) {
+  const { s } = T, cam = s.camera, turned = Math.abs(cam.yaw) > 90 ? -1 : 1, x = turned > 0 ? bed[1] + .55 : bed[0] - .55, y = cam.at[1] + 7.4 * turned;
+  beside(s, TRAIN, [x, y, R.z], -1, [R.z + 1, R.z + 2], 0, under(s, T.pile, [x, y], [R.z, R.z + 1.8]));
+}
 /** Everything that makes the station itself; `things(T)` adds what is on its platforms. */
 export function shed(T, R, { skip, things, without } = {}) {
   const e = T.s.camera, far = Math.abs(e.yaw) > 90 ? 'S' : 'N'; T.floor = R.z; end(T, R, far); vault(T, R); ground(T, R); walls(T, R, skip, without); for (const S of R.stairs ?? []) stair(T, R, S); for (const B of R.bridges ?? []) bridge(T, R, B); things?.(T);
@@ -173,7 +179,7 @@ const halo = (s, { at, k }) => { s.pool(at, k * 1.1, k * 1.1, '#ffdf9a', .6); s.
 export function platformScene(id, title, plan, { bed, people, things, sun = [.12, -.1, .98], air = '#e0cc9a', haze = 95, skip }) {
   const R = plan.RAILWAY; return light => {
     const night = light === 'night', s = new Scene({ camera: plan.view(id), seed: id, cull: true }), T = new Town(s, { night, sun, seed: id, haze, air, dusk: '#4a5a9e', most: .7 }), m = s.camera.cx; s.raw(`<rect width="1600" height="720" fill="${hue('#cdbb8c', '#26305e')}"/>`);
-    shed(T, R, { skip, things }); const seen = trains(T, R, bed); T.people(people, { z: R.z }); T.paint(); const lamps = T.lamps; if (night) { uncovered(s, lamps); uncovered(s, s.glows); }
+    shed(T, R, { skip, things }); const seen = trains(T, R, bed); T.people(people, { z: R.z }); T.paint(); byTrain(T, R, bed); const lamps = T.lamps; if (night) { uncovered(s, lamps); uncovered(s, s.glows); }
     const on = lamps.filter(l => (l.seen ?? 1) > .3), train = (key, draw) => s.group({ 'data-train': key, display: 'none' }, draw);
     if (!night) {
       // From the glass of the roof: pale at dawn, and with the sun on the other side after noon.

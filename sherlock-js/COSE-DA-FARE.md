@@ -55,8 +55,9 @@ testuale, e forse nemmeno la tastiera.
   compaiono sopra la testa, e si va avanti con un clic ([I fumetti](illustrated/README.md#i-fumetti)).
   - [x] I pensieri di Holmes, idea di chi gioca, del 29 dicembre 2026: ciò che scopre da solo (esaminare, contare i soldi,
     guardare attraverso una porta, l’inventario) e i comandi rifiutati, con i pallini al posto della punta.
-  - [x] **Holmes con la lente**, idea di chi gioca, del 29 dicembre 2026: mentre esamina qualcosa si china sulla cosa con la lente
-    d’ingrandimento, finché c’è il fumetto. La lente sta sempre nella mano destra.
+  - [x] **Holmes con la lente**, idea di chi gioca, del 29 dicembre 2026: mentre esamina qualcosa va accanto alla cosa,
+    in prospettiva e girato verso di lei, e si china con la lente d’ingrandimento finché c’è il fumetto. Vale per tutti i luoghi
+    e tutte le cose che si vedono. La lente sta sempre nella mano destra.
   - [ ] Da decidere: gli avvenimenti senza parole, come Watson che rianima il poliziotto, potrebbero avere una didascalia.
   - [ ] Decidere, dopo averli usati, se restano così.
 - [x] **Oggetti cliccabili**, idea di chi gioca: si illuminano col loro nome sopra, e il clic lo scrive nel comando.

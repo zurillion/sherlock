@@ -312,7 +312,7 @@ dell’epoca che mostrino bene la mano non li abbiamo trovati: la presa e la fre
   dopo il nostro gioco. Il sito che le ospita le data 1893 e 1894. Da loro prendiamo solo il gesto. Gli altri testi sono di prima:
   il romanzo del [1887](https://en.wikipedia.org/wiki/A_Study_in_Scarlet), i racconti usciti
   [fra l’agosto 1891 e il maggio 1892](https://en.wikipedia.org/wiki/The_Adventures_of_Sherlock_Holmes).
-- *Nostri*: la lente sempre nella mano destra, il bastone nella sinistra, sotto il braccio o a terra, la mano dietro la schiena quando
+- *Nostri*: il punto dove si mette accanto a ogni cosa, trovato sulla pianta della stanza; la lente sempre nella mano destra, il bastone nella sinistra, sotto il braccio o a terra, la mano dietro la schiena quando
   il bastone non c’è, e le stesse pose anche con i due travestimenti.
 
 Le tavole di Paget, uscite dal 1891, fissano l’aspetto più noto: berretto con i paraorecchi e mantello
@@ -514,6 +514,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 29 dicembre 2026 | Holmes con la lente va accanto a ogni cosa che esamina, in tutti i luoghi: in *A Study in Scarlet*, già fra le fonti, gira per la stanza e si inginocchia. Nessuna fonte nuova: i posti sono nostri |
 | 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: le fonti della lente, e quelle dei gesti posa per posa, con le date vere delle due tavole di Paget |
 | 29 dicembre 2026 | La tastiera del pianoforte di Basil e quella del pianino di Sidmouth Street, rifatte a misura vera su due Broadwood del 1808 e del 1827 |
 | 29 dicembre 2026 | Camera di Basil, scrivania di Brown, libreria dei Jones, siepe, vestiti insanguinati: spostati i personaggi, perché nessuno copra un indizio. Nessuna fonte nuova: la disposizione è nostra |

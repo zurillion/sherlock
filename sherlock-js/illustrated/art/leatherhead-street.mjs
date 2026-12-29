@@ -7,17 +7,18 @@ import { cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { BRICK, BUFF, CREAM, IRON, LIT, SIGN, SOOT, STONE, TILE, arched, courses, gabled, halo, mid, sash, sky, stack, tower, grove, voussoirs } from './leatherhead.mjs';
 import { NOW, hue, skyGlass } from './light.mjs';
+import { around, cabRoom, watch } from './spots.mjs';
 import { lamp } from './street.mjs';
 
 const LINE = 13, KERB = .14, INN = -4.6, POLICE = 5, WASH = '#f0e8d2', BLUE = '#2f62c4';
 
 export function mainStreet(light) {
-  const night = light === 'night', s = new Scene({ camera: { at: [3.5, 0, 1.62], yaw: -12, f: 655, hy: 470, cx: 800 }, seed: 50 }), r = s.random, lamps = [], v = { s, r, night, lamps };
+  const night = light === 'night', s = watch(new Scene({ camera: { at: [3.5, 0, 1.62], yaw: -12, f: 655, hy: 470, cx: 800 }, seed: 50 })), r = s.random, lamps = [], v = { s, r, night, lamps };
   sky(s, night, r, .62); brewery(v); stationRoad(v); ground(v); inn(v); cottages(v); police(v); post(v); trough(v);
   lamp(s, [-5.2, 11.5], night, 0, '#e9dfb8', lamps); lamp(s, [9.9, 11.9], night, 0, '#e9dfb8', lamps);
   // On Wednesday the cab of the police stands before their door, with the policeman on the box.
-  const waiting = [policeCab(s, { at: [5.8, 10.3], heading: 0 }, night)];
-  standing(s, 'street', { holmes: [1.75, 5.7], watson: [.6, 6.2], lestrade: [3.7, 6.6, true], straker: [4.35, 5.6, true], basil: [2.7, 7.4, true], major: [-.75, 6.6], eleven: [-2.1, 6.9], twelve: [5.6, 7.2, true], tricia: [-.3, 5.6], german: [-2.2, 7.2] });
+  const waiting = [policeCab(s, { at: [5.8, 10.3], heading: 0 }, night)], people = { holmes: [1.75, 5.7], watson: [.6, 6.2], lestrade: [3.7, 6.6, true], straker: [4.35, 5.6, true], basil: [2.7, 7.4, true], major: [-.75, 6.6], eleven: [-2.1, 6.9], twelve: [5.6, 7.2, true], tricia: [-.3, 5.6], german: [-2.2, 7.2] };
+  around(s, [cabRoom([5.8, 10.3], 0)], { floor: (x, y) => y > 4.6 && y < 11.6 ? 0 : KERB, start: people.holmes, people: Object.entries(people).filter(([who]) => who !== 'holmes').map(([, q]) => q.slice(0, 2)) }); standing(s, 'street', people);
   if (NOW.key === 'dawn') s.light('#adb1c8', () => { s.pool([1600, 340], 1100, 560, '#ffdccb', 1); s.pool([760, 380], 1300, 240, '#ffd6c6', .7); s.pool([800, 660], 1100, 240, '#dccdd0', .85); });
   else if (NOW.key === 'afternoon') s.light('#bfaea6', () => { s.pool([460, 260], 1100, 500, '#ffeab8', 1); s.pool([800, 640], 1000, 240, '#f2d6a0', .9); });
   else if (night) {

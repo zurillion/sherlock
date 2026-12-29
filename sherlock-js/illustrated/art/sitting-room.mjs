@@ -2,6 +2,7 @@
 import { sitters, standing } from './cast.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, at as hours, hue } from './light.mjs';
+import { beside, watch } from './spots.mjs';
 import { BRASS, HALL, PALMETTE, ROOM, WOOD, armchair, beyond, boards, books, ceiling, cornice, gas, papers, picture, sofa } from './house-221b.mjs';
 
 const W = 2.9, D = 5.2, H = 3.3, WINDOWS = [-2.36, 1.16], WW = 1.2, SILL = .72, WH = 2.12;
@@ -9,7 +10,7 @@ const W = 2.9, D = 5.2, H = 3.3, WINDOWS = [-2.36, 1.16], WW = 1.2, SILL = .72, 
 const beam = () => hours({ morning: [.36, -.95, -.74], afternoon: [-.15, -.96, -.68] });
 
 export function sittingRoom(light) {
-  const s = new Scene({ camera: { at: [0, 0, 1.55], f: 700, hy: 326 }, seed: 8 }), night = light === 'night', r = s.random;
+  const s = watch(new Scene({ camera: { at: [0, 0, 1.55], f: 700, hy: 326 }, seed: 8 })), night = light === 'night', r = s.random;
   const back = s.plane([0, D, 0]), left = s.plane([-W, 0, 0], [0, 1, 0]), right = s.plane([W, D, 0], [0, -1, 0]);
   const glow = [];
 
@@ -58,6 +59,8 @@ export function sittingRoom(light) {
   const lamp = [T[0], T[1], .69];
   s.group({ 'data-object': 22 }, () => oilLamp(s, lamp, night));
 
+  // Where he goes to look at each thing: he stands before them all, on the carpet.
+  beside(s, 21, [2.3, 3.1], 1, [0, 2.12]); beside(s, 22, [-.6, 3.62], 1, [.69, 1.2]); beside(s, 22, [.62, 3.3], -1, [.69, 1.2], .5); beside(s, 23, [-.52, 3.4], -1, [0, 1.1]); beside(s, 24, [.32, 3.05], 1, [0, 1.1]); beside(s, 24, [1.98, 3.1], -1, [0, 1.1], .3);
   standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true], tricia: [1.95, 2.9, true] });
 
   // Light.

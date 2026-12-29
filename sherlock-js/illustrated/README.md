@@ -279,14 +279,22 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
   iniziale («The window. A very small piece of cloth is caught on the window frame.»). Se intanto qualcuno parla, come
   Lestrade al ruscello, il pensiero racconta quello che fa e le sue parole restano nel suo fumetto.
 - **Holmes con la lente**, idea di chi gioca, del 29 dicembre 2026: finché c’è il pensiero di `EXAMINE` o `EXAMINE CLOSELY`,
-  al posto di Holmes in piedi c’è Holmes chino sulla cosa, con la lente d’ingrandimento. Poi torna com’era.
-  - **Come si china** dipende da quanto è in alto la cosa: quasi dritto per un quadro o una finestra, piegato per un tavolo,
-    con un ginocchio a terra per ciò che sta in basso, come il corpo sul divano. Se la cosa è lontana e non ci arriva, la guarda in piedi.
-  - **Dove va**: le si avvicina di lato, alla stessa distanza da noi, dalla parte che copre meno la cosa e le altre persone. Fin
-    dove può camminare senza entrare in un mobile lo dice la pianta (`art/walk.mjs`); per sei luoghi senza pianta degli arredi i
-    limiti li abbiamo letti dall’immagine, e negli altri si gira senza spostarsi.
-  - **Ciò che ha con sé**, come i soldi o un biglietto, lo tiene davanti alla lente. Ciò che sta in un mobile aperto e non si vede
-    lo cerca nel mobile. Di una porta alle nostre spalle non c’è niente da guardare: resta in piedi com’è, e così da seduto, in cab e in treno.
+  Holmes è accanto alla cosa, chino su di lei con la lente d’ingrandimento. Poi torna dov’era.
+  - **Dove va**: davvero accanto alla cosa, dovunque sia nella stanza, nella strada o nel parco. Lì è grande quanto si è a quella distanza,
+    è girato verso la cosa e tiene la lente sopra di lei. Un mobile più vicino a noi gli passa davanti, come a chiunque.
+  - **Come si china** dipende da quanto è in alto la cosa: quasi dritto per una finestra, piegato per un tavolo o una serratura,
+    con un ginocchio a terra per ciò che sta in basso, come il corpo sul divano. Il ruscello lo guarda dalla riva, il cab accanto
+    alla carrozza e non al cavallo, il treno fermo al binario accanto alla locomotiva.
+  - **I posti** li trova `art/spots.mjs` sulla pianta, quando si disegna la scena: sul pavimento, fuori dai mobili, dai muri e
+    dall’acqua, dove il viso e la lente si vedono e la cosa resta scoperta il più possibile. Ne scrive fino a cinque per ogni cosa,
+    come segni che non si vedono (`<g data-spot="102" data-put="x y scala verso posa costo"/>`), ognuno fra i pezzi già dipinti e
+    quelli che gli stanno davanti. La pagina (`lens.mjs`) sceglie fra questi con le persone che ci sono in quel momento, così
+    Watson non lo nasconde. Nelle poche scene che non passano da `art/pile.mjs`, come Baker Street e le strade, i posti li dà la scena.
+  - **Ciò che ha con sé**, come i soldi o un biglietto, lo tiene davanti alla lente senza spostarsi. Ciò che sta in un mobile aperto e
+    non si vede lo cerca nel mobile; ciò che un altro ha in mano lo guarda accanto a lui.
+  - **Quando non si sposta**: di una porta alle nostre spalle non c’è niente da guardare, e resta in piedi com’è, solo col pensiero. Sono la
+    porta a est della cucina dei Brown, quella semplice di Baker Street e del ripostiglio, la porta d’ingresso vista dal corridoio
+    di sotto, la scala della camera di Basil e il cancello del suo cortile. Così anche da seduto, in cab e in treno.
   - La lente è sempre nella mano destra, anche quando è girato a sinistra: per questo ogni posa ha due disegni. Le pose sono
     in `art/lens.mjs`, i file in `images/lens/` (`node illustrated/build.mjs lens`), e la pagina li carica solo quando servono (`lens.mjs`).
 - **Che cosa non è un fumetto**: la descrizione dei luoghi, ciò che dice Holmes, quello che si vede già (aprire, prendere,
@@ -321,7 +329,7 @@ Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
 `art/suspects.mjs`, Daphne in `art/daphne.mjs`, Tricia Fender in `art/tricia.mjs`, i due agenti in `art/constables.mjs`,
 i domestici in `art/servants.mjs`, l’agente tedesco in `art/german.mjs`;
 mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
-strumenti di `art/figure.mjs`. Holmes che guarda con la lente è in `art/lens.mjs`, con le teste di profilo di `art/profiles.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
+strumenti di `art/figure.mjs`. Holmes che guarda con la lente è in `art/lens.mjs`, con le teste di profilo di `art/profiles.mjs`, e i posti dove va in `art/spots.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il
 catalogo, una per posa: `node illustrated/build.mjs characters` le scrive in `images/characters/`.
 

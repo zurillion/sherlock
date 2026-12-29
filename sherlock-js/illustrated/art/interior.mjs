@@ -8,7 +8,7 @@ import { flight } from './furniture.mjs';
 import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { NOW, SUN, at as hours, hue, turned } from './light.mjs';
 import { Pile, build } from './pile.mjs';
-import { walk } from './walk.mjs';
+import { away, spots, watch } from './spots.mjs';
 
 export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {} }; // What is out of the windows: the country, or what a house has of its own.
 /** Where they stand in a room, in the plan of its house: Holmes, whoever he is today, Watson, Lestrade, Straker
@@ -16,6 +16,8 @@ export const LOOKS = {}, DRESS = {}, PEOPLE = {}, OUTSIDE = { draw: null, of: {}
 export const stand = (id, holmes, watson, lestrade, straker, ...others) => { PEOPLE[id] = [...[0, 1, 100].map(who => ({ who, at: holmes })), { who: 3, at: watson }, { who: 2, at: lestrade }, ...(straker ? [{ who: 4, at: straker }] : []), ...others.flatMap(q => q.who === 13 ? [q, { ...q, who: 95 }] : [q])]; };
 /** What everybody looks at in a room, instead of at each other: what lies there. */
 export const TOWARDS = {};
+/** The stairs that the game knows, by room: they have no name in the drawing. */
+const STAIRS = { 41: 20, 43: 20, 56: 20, 61: 20, 96: 20, 100: 20, 64: 44, 69: 44 };
 
 // ------------------------------------------------------------------ the plan
 export function whereIs(id) {
@@ -197,8 +199,18 @@ export class Interior {
     if (this.steps !== false && !room.well) this.stairs(); if (!room.well) { this.floors(); for (const g of this.rugs) g(s.floor(.002)); if (this.main) this.sunlight(); for (const g of this.shadows) g(); } this.ceilings();
     // The walls come first: what is built against them, or into them, goes over.
     const past = l => { if (!this.across) return true; const o = this.across.at(0, 0), n = this.across.at(0, 0, 1).map((v, i) => v - o[i]); return l.every(([x, y]) => (x - o[0]) * n[0] + (y - o[1]) * n[1] < .01); }, dressed = this.pile.parts.filter(q => past(q.foot)); this.pile.parts = []; for (const w of this.walls) if (this.faces(w) && past([w.a, w.b])) this.pile.add([w.a, w.b], [0, w.H], () => this.paintWall(w), `wall ${w.side}${w.at}`); this.pile.parts.push(...dressed);
-    if (this.main && PEOPLE[this.id]) { walk(s, this.id, this.pile.parts, PEOPLE[this.id][0].at); const all = PEOPLE[this.id], across = q => { const [x, y] = s.view([...q.at, 0]); return x / y; }, middle = TOWARDS[this.id] ? across({ at: TOWARDS[this.id] }) : (across(all[0]) + across(all[3])) / 2; for (const q of all) this.pile.add(ring(...q.at, .24, .24, 8), [0, 1.9], () => person(s, q.dress ?? 'street', q.who, [...q.at, across(q) > middle], 0), 'person'); } // They look at each other, or at what lies there.
-    this.pile.paint(); return this;
+    if (this.main && PEOPLE[this.id]) { const all = PEOPLE[this.id], across = q => { const [x, y] = s.view([...q.at, 0]); return x / y; }, middle = TOWARDS[this.id] ? across({ at: TOWARDS[this.id] }) : (across(all[0]) + across(all[3])) / 2; for (const q of all) this.pile.add(ring(...q.at, .24, .24, 8), [0, 1.9], () => person(s, q.dress ?? 'street', q.who, [...q.at, across(q) > middle], 0), 'person'); } // They look at each other, or at what lies there.
+    this.pile.paint(); if (this.main && s.named && PEOPLE[this.id]) this.beside(); return this;
+  }
+  /** Where Holmes goes to look at the things of this room: on its floor, off its walls. */
+  beside() {
+    const { rects } = this.room, inside = (x, y) => rects.some(q => x > q[0] - .01 && x < q[2] + .01 && y > q[1] - .01 && y < q[3] + .01), all = PEOPLE[this.id];
+    spots(this.s, this.pile, { floor: (x, y) => inside(x, y) && this.walls.every(w => away([w.a, w.b], [x, y]) > .24) ? 0 : null, rooms: inside, start: all[0].at, people: all.slice(3).map(q => q.at), more: STAIRS[this.id] ? [{ id: STAIRS[this.id], ...this.down() ?? { part: 'stairs' } }] : [] });
+  }
+  /** From above the stairs are what one sees through the opening over them: the nearest one that is before us, and what is built there. He bends to look down. */
+  down() {
+    const { s } = this, all = this.f.doors.filter(d => d.ids.includes(this.id) && d.ids.includes('well')).flatMap(d => this.walls.filter(w => away([w.a, w.b], [d.x, d.y]) < .05).map(w => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = [(w.b[0] - w.a[0]) / l, (w.b[1] - w.a[1]) / l], at = q => [d.x + u[0] * q * d.w / 2, d.y + u[1] * q * d.w / 2]; return { points: [-1, 1].flatMap(q => [[...at(q), .5], [...at(q), 1.1]]), depth: s.view([d.x, d.y, 0])[1], parts: [`wall ${w.side}${w.at}`, 'balusters'] }; }));
+    return all.filter(q => q.depth > .3).sort((a, b) => a.depth - b.depth)[0] ?? null;
   }
   /** The light over everything: the sun and the sky through the windows, or lamps, candles and fires. */
   light() {
@@ -260,5 +272,5 @@ export function drapes(v, w, o) {
 export const cameraOf = id => { const w = whereIs(id); return localCamera(w.house, w.H.z + w.f.z, eye(id)); };
 /** The whole picture of a room. */
 export function roomScene(id, title) {
-  return light => { const night = light === 'night', s = new Scene({ camera: cameraOf(id), seed: id, cull: true }); s.raw('<rect width="1600" height="720" fill="#120d0c"/>'); new Interior(s, id, { night }).paint().light(); return s.svg(title); };
+  return light => { const night = light === 'night', s = new Scene({ camera: cameraOf(id), seed: id, cull: true }); watch(s); s.raw('<rect width="1600" height="720" fill="#120d0c"/>'); new Interior(s, id, { night }).paint().light(); return s.svg(title); };
 }

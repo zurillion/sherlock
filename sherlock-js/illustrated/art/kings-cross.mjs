@@ -7,6 +7,7 @@ import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring } from './kit.mjs';
 import { NOW, SUN, at as hours, heavens, hue, roofGlass, sunlit } from './light.mjs';
 import { trunk } from './platforms.mjs';
+import { around, cabRoom, watch } from './spots.mjs';
 import { clouds, lamp, reflections } from './street.mjs';
 
 const STOCK = '#c3a266', STONE = '#e2d5b0', SLATE = '#5a5d66', IRON = '#2c3a36', WOOD = '#6d3f26', WHITE = '#efe6cc';
@@ -22,7 +23,7 @@ const PEOPLE = { holmes: [1.75, 5.6], watson: [3.3, 5.2, true], lestrade: [2.62,
 export const STAND = { 18: Object.fromEntries(Object.entries(PEOPLE).map(([who, at]) => [who, seen(18, at)])) };
 const KERB = .16, FRONT = 54, MID = -4;
 export function road(light) {
-  const night = light === 'night', s = new Scene({ camera: { at: [0, 0, 1.62], yaw: -7, f: 720, hy: 486, cx: 800 }, seed: 18 }), r = s.random, fog = hue('#ead9ab', '#5d74bd'), glows = [];
+  const night = light === 'night', s = watch(new Scene({ camera: { at: [0, 0, 1.62], yaw: -7, f: 720, hy: 486, cx: 800 }, seed: 18 })), r = s.random, fog = hue('#ead9ab', '#5d74bd'), glows = [];
   s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, .68], ['#a9b0aa', '#dccfa2', '#f8e6b4'], ['#101c58', '#263f9c', '#8196d6']))}"/>`);
   if (!night || NOW.clouds) clouds(s, r); else for (let i = 0; i < 70; i++) s.path(`M${Math.round(r.range(0, 1600))} ${Math.round(r.range(0, 240))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) });
   pancras(s, night); neighbours(s, night); setts(s, night, r); houses(s, night); facade(s, night, r);
@@ -33,7 +34,8 @@ export function road(light) {
   const kerb = [[1.0, 2.6], [.75, 3.4], [.85, 6.4], [1.5, 7.3], [2.4, 7.6], [30, 7.6], [30, 2.6]], at = z => kerb.map(p => [...p, z]); for (let i = 0; i < 5; i++) s.poly([[...kerb[i], 0], [...kerb[i + 1], 0], [...kerb[i + 1], .14], [...kerb[i], .14]], { fill: '#8f8571', stroke: INK }); s.poly(at(.14), { fill: '#b3a78e', stroke: INK, sw: 1.3 });
   const f = s.floor(.14), l = []; for (const y of [3.3, 4.2, 5.1, 6, 6.9]) l.push([[1.05, y], [30, y]]); for (let k = 0; k < 4; k++) for (let x = 1.9 + k * .37; x < 16; x += 1.15) l.push([[x, 3.3 + k * .9], [x, 4.2 + k * .9]]); f.lines(l, { sw: 1, op: .6 }).line([[1.25, 2.6], [1.0, 3.45], [1.1, 6.3], [1.65, 7.05], [2.5, 7.32], [30, 7.32]], { sw: 1.1, op: .8 }); const st = []; for (let i = 0; i < 18; i++) st.push(box2(r.range(1.4, 9), r.range(2.8, 6.6), r.range(.3, .8), r.range(.2, .5))); f.polys(st, { fill: '#7f755f', op: .2 });
   // At the end of the game the cab of the police comes too: it queues behind the first hansom, where nobody stands before it.
-  const third = police(s, { at: [-12.35, 10.27], heading: -20 }, night), waiting = [...cabs(s, { front: { at: [-5.3, 7.7], heading: -20 }, back: { at: [-2.9, 14.4], heading: -20 } }, night), third];
+  const island = (x, y) => y > 2.6 && y < 7.6 && x > 1.1, go = { floor: (x, y) => island(x, y) ? .14 : 0, start: PEOPLE.holmes, people: Object.entries(PEOPLE).filter(([who]) => who !== 'holmes').map(([, q]) => q.slice(0, 2)) }, slots = { front: { at: [-5.3, 7.7], heading: -20 }, back: { at: [-2.9, 14.4], heading: -20 }, police: { at: [-12.35, 10.27], heading: -20 } }, look = slot => around(s, [cabRoom(slots[slot].at, slots[slot].heading)], { ...go, avoid: Object.values(slots).map(q => cabRoom(q.at, q.heading)) });
+  const third = police(s, slots.police, night); look('police'); const waiting = [...cabs(s, slots, night, look), third];
   lamp(s, [5.2, 7], night, 0, fog, glows);
   standing(s, 'street', { ...PEOPLE, z: .14 });
   if (NOW.key === 'evening') {

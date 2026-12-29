@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { balloonsIn, speeches } from '../illustrated/balloons.mjs';
-import { aim } from '../illustrated/lens.mjs';
+import { BEHIND, HEIGHTS, besides, choose, inTheWay, poseFor } from '../illustrated/lens.mjs';
+import { pictureOf } from '../illustrated/hours.mjs';
 import { showCast } from '../illustrated/picture.mjs';
 import { DRESSES, LEVELS, drawings, reach } from '../illustrated/art/lens.mjs';
 
@@ -21,26 +22,48 @@ test('Holmes with his lens is drawn in every dress and at every height, with the
   }
 });
 
-test('In every place Holmes can walk from where he stands, and he does it in the dress that he has there', async () => {
-  for (const { key } of scenes) {
-    const svg = await read(`../illustrated/images/${key}-morning.svg`), at = svg.indexOf('<g data-who="0" data-at="standing"'); if (at < 0) { assert(!sheet.walks[key], key); continue; }
-    const piece = svg.slice(at, at + 1500), dress = piece.match(/^[^>]*data-dress="([^"]+)"/)?.[1] ?? 'street', x = +piece.match(/translate\(([-\d.]+) /)[1], [from, to] = sheet.walks[key] ?? [x, x];
-    assert.equal(dress, { 'baker-street-room': 'home', 'baker-street-closet': 'home', 'baker-street-landing': 'indoors' }[key] ?? 'street', key); assert(from <= x + 1 && x - 1 <= to && from >= -20 && to <= 1620, `${key}: ${from} ${x} ${to}`);
+/** The places beside the things of a picture, as they are written in it. */
+const places = svg => [...svg.matchAll(/<g data-spot="(\d+|train)"(?: data-slot="(\w+)")? data-put="([^"]+)"\/>/g)].map(m => { const [x, y, k, side, pose, cost] = m[3].split(' '); return { id: m[1] === 'train' ? m[1] : +m[1], slot: m[2], x: +x, y: +y, k: +k, side: +side, pose, cost: +cost, at: m.index }; });
+const pictures = new Map(await Promise.all(scenes.map(async s => [s.room, { ...s, svg: await read(`../illustrated/images/${s.key}-morning.svg`) }])));
+
+test('In every place there is somewhere beside each thing that one sees there, as large as he is at that distance', () => {
+  const missing = [], uneven = /^(?:bridge|footbridge|garden)-|^(?:brown|jones)-(?:door|gate)$/, byId = new Map(entities.filter(Boolean).map(e => [e.id, e])), stairs = [20, 44], CABS = [30, 33, 109]; let n = 0;
+  for (const { room, key, svg } of pictures.values()) {
+    const marks = places(svg); if (!svg.includes('<g data-who="0" data-at="standing"')) { assert.equal(marks.length, 0, `${key}: he sits there`); continue; }
+    // What is there: things and doors of this room, not of the one that is seen through a door.
+    for (const e of byId.values()) if (!e.person && e.rooms.includes(room) && (svg.includes(` data-object="${e.id}"`) || svg.includes(` data-gate="${e.id}"`) || svg.includes(` data-thing="${e.id}"`) || stairs.includes(e.id) || [57, 58, 59].includes(e.id)) && !marks.some(m => m.id === e.id)) missing.push(`${room} ${e.name}`);
+    for (const slot of new Set([...svg.matchAll(/ data-cab="\d+" data-slot="(\w+)"|data-slot="(\w+)" data-cab="\d+"/g)].map(m => m[1] ?? m[2]))) if (slot !== 'inside') assert(marks.some(m => m.slot === slot && CABS.includes(m.id)), `${key}: the cab at the ${slot}`);
+    // The trains come and go: at every platform there is a place beside the one that stands there.
+    assert.equal(marks.filter(m => m.id === 'train').length, svg.includes(' data-train="near"') ? 1 : 0, key);
+    // How high the eye is, from two people who stand there; his feet are then on the same floor, or on the step of a door.
+    const people = [...svg.matchAll(/<g data-who="\d+" data-at="standing"[^>]*>\s*(?:<(?:path|ellipse)[^>]*>\s*)*<g transform="translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/g)].map(m => ({ y: +m[1], k: Math.abs(m[2]) })).sort((a, b) => a.k - b.k), [far, near] = [people[0], people.at(-1)], eye = (near.y - far.y) / (near.k - far.k);
+    for (const m of marks) {
+      const what = `${key} ${JSON.stringify(m)}`; n++; assert(m.id === 'train' || byId.has(m.id) && !byId.get(m.id).person, what); assert(m.x > 0 && m.x < 1600 && m.k > .2 && m.k <= 3.9 && Math.abs(m.side) === 1 && m.pose in HEIGHTS && m.cost >= 0 && m.cost <= 16, what);
+      if (near.k > far.k * 1.2 && !uneven.test(key)) assert(Math.abs(eye - (m.y - (far.y - far.k * eye)) / m.k) < 25, what);
+    }
   }
+  // The one is in the hands of Watson; the others are behind who looks at the picture, and he thinks of them where he is.
+  assert.deepEqual(missing.sort(), ['61 stairway', '65 plain door', '8 daily chronicle']); assert(n > 500, `${n}`);
 });
 
-test('He goes beside the thing, turns to it and bends as low as it is', () => {
-  const glass = sheet.glass.street, me = { x: 800, y: 700, k: 2 }, walk = [300, 1300], look = (left, top, right, bottom, ...more) => aim(me, { left, top, right, bottom }, glass, walk, ...more), lens = ({ x, side, pose }) => x + side * glass[pose][0] * me.k;
-  for (const [thing, pose] of [[[1000, 380, 1060, 430], 'high'], [[1000, 500, 1100, 560], 'mid'], [[1000, 640, 1100, 690], 'low'], [[1000, 300, 1100, 700], 'mid']]) {
-    const right = look(...thing), left = look(1600 - thing[2], thing[1], 1600 - thing[0], thing[3]); assert.equal(right.pose, pose); assert.equal(left.pose, pose); assert.equal(right.side, 1); assert.equal(left.side, -1); assert.equal(Math.round(right.x + left.x), 1600);
-    assert(lens(right) >= thing[0] && lens(right) <= thing[2], 'the glass is over it'); assert(right.x < thing[0], 'and he is not');
-  }
-  // Somebody stands on that side: he goes to the other one.
-  assert.equal(look(1000, 500, 1100, 560, [{ left: 840, top: 300, right: 960, bottom: 700 }]).side, -1);
-  // He goes no farther than he can, and what is out of reach he looks at without bending; and he stays whole in the picture.
-  const stuck = aim(me, { left: 1400, top: 640, right: 1500, bottom: 690 }, glass, [780, 820]); assert.deepEqual(stuck, { x: 820, side: 1, pose: 'high' });
-  assert.deepEqual(aim(me, { left: 200, top: 640, right: 260, bottom: 690 }, glass), { x: 800, side: -1, pose: 'high' }, 'he does not walk where nobody has said how far');
-  const edge = aim(me, { left: 1540, top: 640, right: 1600, bottom: 700 }, glass, [300, 1600]); assert(edge.x + edge.side * glass[edge.pose][0] * me.k <= 1600);
+test('The places are the same at every hour, and before the light', async () => {
+  const load = (name, kind) => read(`../illustrated/images/${name}`).then(t => kind === 'json' ? JSON.parse(t) : t);
+  for (const key of ['baker-street', 'basil-bedroom', 'bridge-east', 'jones-library', 'kings-cross-road']) { const morning = places(await pictureOf(key, 'morning', load)).map(({ at, ...m }) => m); assert(morning.length); for (const light of ['afternoon', 'evening', 'night', 'dawn']) assert.deepEqual(places(await pictureOf(key, light, load)).map(({ at, ...m }) => m), morning, `${key} ${light}`); }
+});
+
+test('He turns to the thing and holds the glass over it: the bed, the piano and the window of Basil', () => {
+  const { svg } = pictures.get(61), glass = sheet.glass.street, best = id => choose(places(svg).filter(m => m.id === id), [], glass), lens = p => [p.x + p.side * glass[p.pose][0] * p.k, p.y - glass[p.pose][1] * p.k];
+  const [bed, piano, pane] = [76, 77, 102].map(best); for (const [p, side, [l, r, t, b]] of [[bed, 1, [960, 1600, 330, 720]], [piano, -1, [130, 640, 290, 720]], [pane, 1, [730, 990, 260, 520]]]) { assert.equal(p.side, side); const [x, y] = lens(p); assert(x > l - 40 && x < r + 40 && y > t && y < b, `${x} ${y}`); }
+  assert(pane.k < piano.k && piano.k < bed.k, 'the window is the farthest and the bed is the nearest'); assert.equal(pane.pose, 'high');
+});
+
+test('He bends as low as the thing is, and goes where nobody is in his way', () => {
+  assert.deepEqual([[140, 170], [80, 100], [0, 20], [0, 200], [60, 75], [-5, 0]].map(q => poseFor(...q)), ['high', 'mid', 'low', 'mid', 'mid', 'low']);
+  const glass = sheet.glass.street, a = { x: 600, y: 600, k: 1.5, side: 1, pose: 'mid', cost: .2 }, b = { ...a, x: 900, side: -1, cost: .6 }, watson = { x: 700, k: 2 }; assert.equal(choose([a, b], [], glass), a); assert.equal(choose([a, b], [watson], glass), b, 'he is behind Watson there'); assert.equal(choose([a, b], [{ ...watson, x: 1300 }], glass), a); assert.equal(choose([], [], glass), null);
+  assert(inTheWay(a, { x: 600, k: 2 }, glass.mid[0]) > 3 && inTheWay(a, { x: 600, k: 1 }, glass.mid[0]) < 1, 'who is nearer to us hides him, who is farther does not');
+  // What somebody has in their hands he looks at beside them, as far away as they are.
+  const who = { x: 800, y: 700, k: 2 }, two = besides(who, { left: 780, right: 840, top: 380, bottom: 440 }, glass); assert.deepEqual(two.map(p => p.side), [1, -1]); for (const p of two) { assert.equal(p.k, 2); assert.equal(p.y, 700); assert.equal(p.pose, 'high'); assert((p.x - who.x) * p.side <= -46 * 2 && p.cost === 0); }
+  assert(besides({ ...who, x: 60 }, { left: 40, right: 100, top: 380, bottom: 440 }, glass)[0].cost > 0, 'out of the picture'); assert.deepEqual(Object.keys(BEHIND), Object.keys(HEIGHTS));
 });
 
 test('What he looks at is what the game says that he has examined, and only that', () => {
