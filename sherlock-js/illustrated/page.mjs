@@ -41,7 +41,7 @@ function lightMenu(show, lights) {
 
 /** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
 function balloonsSwitch(picture) {
-  const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
+  const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa, e quello che Holmes scopre in un fumetto di pensiero. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
   label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked);
 }
 

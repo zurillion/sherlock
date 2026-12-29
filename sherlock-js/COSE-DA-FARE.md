@@ -53,6 +53,9 @@ testuale, e forse nemmeno la tastiera.
   scala, che si può cliccare.
 - [x] **Fumetti**, esperimento, idea di chi gioca: un’opzione spenta all’inizio. Quando un personaggio parla le sue parole
   compaiono sopra la testa, e si va avanti con un clic ([I fumetti](illustrated/README.md#i-fumetti)).
+  - [x] I pensieri di Holmes, idea di chi gioca, del 29 dicembre 2026: ciò che scopre da solo (esaminare, contare i soldi,
+    guardare attraverso una porta, l’inventario) e i comandi rifiutati, con i pallini al posto della punta.
+  - [ ] Da decidere: gli avvenimenti senza parole, come Watson che rianima il poliziotto, potrebbero avere una didascalia.
   - [ ] Decidere, dopo averli usati, se restano così.
 - [x] **Oggetti cliccabili**, idea di chi gioca: si illuminano col loro nome sopra, e il clic lo scrive nel comando.
 - [x] **Menu del pulsante destro**, idea di chi gioca, del 28 dicembre 2026: su persone, oggetti, uscite, cab e treni compaiono i
@@ -75,7 +78,15 @@ testuale, e forse nemmeno la tastiera.
 - [x] **Tende di Portman Street e di Baker Street**: ora stanno dietro i listelli dei vetri, come si vedono da fuori.
 - [x] **Il corpo nella biblioteca dei Jones**, difetto trovato da chi gioca: Holmes lo copriva e guardava dall’altra parte. Ora
   nessuno gli sta davanti e tutti guardano il divano.
+- [x] **Persone davanti agli indizi**, difetto trovato da chi gioca nella camera di Basil: Holmes copriva la finestra, e si poteva
+  cliccare solo sui listelli. Ora è libera e si clicca tutta, vetri compresi. Controllati Holmes, Watson e Lestrade in tutte le
+  stanze con oggetti: spostati anche per i vestiti insanguinati, il cassetto di Mr Brown, la libreria dei Jones e il passaggio
+  nella siepe, che ora si clicca per intero.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
+  - [ ] **Il bastone di Holmes cambia mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra è
+    il disegno di Holmes che guarda a destra, riflesso. Da decidere in quale mano sta il bastone, e tenerlo sempre lì.
+    - Tutte le figure in piedi e sedute si girano così (`flip` in `illustrated/art/cast.mjs`). Con la stessa revisione vanno
+      guardati il bastone degli altri che lo portano, ciò che si tiene in mano, le abbottonature e la fede di Mrs Jones.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.

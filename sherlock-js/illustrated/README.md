@@ -272,9 +272,16 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
 - **Chi parla** si ricava dalla frase: la prima persona nominata prima delle virgolette, con un verbo come *says* o
   *remarks*. Con un pronome («As he comes to he says») vale la prima persona del capoverso. È una nostra lettura del testo, non
   un dato del gioco: controllata su tutte le frasi del programma e su 150 testi raccolti giocando.
-- **Che cosa non è un fumetto**: ciò che si legge (biglietti, etichette), ciò che dice Holmes e gli errori dei comandi. Un
-  biglietto letto ad alta voce resta dentro il discorso di chi lo legge.
-- **Dove sta**: sopra la testa se c’è posto, altrimenti di fianco, spostato per non coprire le altre facce. Se chi parla non è
+- **I pensieri di Holmes**, idea di chi gioca, del 29 dicembre 2026: ciò che Holmes scopre da solo, e che l’immagine non mostra,
+  compare in corsivo sopra di lui, con tre pallini al posto della punta. Sono le risposte a `EXAMINE`, `EXAMINE CLOSELY`,
+  `LOOK THROUGH`, `COUNT` e `INVENTORY`, compresi i biglietti che legge, e i comandi che il gioco capisce ma rifiuta, come
+  `YOU CANNOT GO NORTH.` Le parole sono quelle del gioco: si toglie solo la frase che ripete il comando e il «You see»
+  iniziale («The window. A very small piece of cloth is caught on the window frame.»). Se intanto qualcuno parla, come
+  Lestrade al ruscello, il pensiero racconta quello che fa e le sue parole restano nel suo fumetto.
+- **Che cosa non è un fumetto**: la descrizione dei luoghi, ciò che dice Holmes, quello che si vede già (aprire, prendere,
+  camminare), gli avvenimenti senza parole e gli errori di scrittura del comando. Un biglietto letto ad alta voce da un altro
+  resta dentro il discorso di chi lo legge.
+- **Dove sta**: sopra la testa se c’è posto, altrimenti di fianco e largo quanto lo spazio che c’è, spostato per non coprire le altre facce. Se chi parla non è
   nell’immagine (è buio, o è già andato via) il fumetto sta in basso, senza punta, con il nome. Chi parla e poi se ne va nello
   stesso turno parla nell’immagine di prima. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
 - **Con TURBO non ci sono**: serve a far passare in fretta ciò che non interessa seguire.

@@ -57,6 +57,18 @@ test('In the library nobody hides the body on the sofa, and all look at it', () 
   for (const { who, at } of bodies) if (turned.has(who)) { const [x, y] = s.view([...at, 0]); assert.equal(turned.get(who), x / y > right, `${who} looks at the sofa`); }
 });
 
+test('Neither Holmes nor Watson stands before a thing that one has to look at closely', () => {
+  // The window of Basil, the clothes in the secret room, the drawer of the desk, the bookcase that opens, and the passage through the hedge.
+  for (const [key, thing] of [['basil-bedroom', 'data-thing="102"'], ['jones-secret-room', 'data-object="67"'], ['brown-study', 'data-gate="62"'], ['jones-library', 'data-gate="66" data-state="closed">\n<path'], ['garden-hedge', 'data-gate="75"']]) {
+    const svg = SCENES.find(s => s.key === key).draw('morning'), from = svg.indexOf(`<g ${thing}`); assert(from > 0, key); let to = from, deep = 0; for (const tag of svg.slice(from).matchAll(/<(\/?)g\b/g)) if (!(deep += tag[1] ? -1 : 1)) { to += tag.index; break; } // Its own end, after those of its parts.
+    const across = [...svg.slice(from, to).matchAll(/ d="([^"]+)"/g)].flatMap(([, d]) => [...d.matchAll(/[ML](-?[\d.]+) /g)].map(m => +m[1])), [left, right] = [Math.min(...across), Math.max(...across)];
+    for (const who of [0, 3]) {
+      const [, x, k] = svg.slice(svg.indexOf(`<g data-who="${who}" data-at="standing"`)).match(/translate\((-?[\d.]+) [^)]*\) scale\(-?([\d.]+)/), half = 25 * k, hidden = Math.min(right, +x + half) - Math.max(left, x - half); // Half a metre of a figure, as its scale has it.
+      assert(hidden < (right - left) / 3, `${key}: ${who} hides ${Math.round(hidden)} of ${Math.round(right - left)}`);
+    }
+  }
+});
+
 test('The forty-eight places of Leatherhead are all drawn', async () => {
   const data = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), here = data.rooms.map(r => r.id).filter(id => id >= 50 && id <= 101), drawn = new Set(SCENES.map(s => s.room));
   assert.deepEqual(here.filter(id => !drawn.has(id)), []); assert.equal(Object.keys({ ...HOUSES, ...OPEN }).length, 48);

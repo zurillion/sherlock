@@ -1,4 +1,5 @@
-// What the people of the game say, in balloons over their heads: an experiment, an option of the two pages that is off at first.
+// What the people of the game say, in balloons over their heads, and what Holmes finds out, in balloons of his own with bubbles in place of
+// the tail, as of a thought: an experiment, an option of the two pages that is off at first.
 // The game knows nothing of it: the words are looked for in the text that it has already printed, which stays whole in its
 // place. While a balloon is there the page waits: a click anywhere, ENTER or the space bar goes on, ESC skips what is left.
 import { bodyOf, headOf } from './pointing.mjs';
@@ -23,13 +24,27 @@ function speaker(before, people) {
   const first = text => people.map(p => ({ p, at: text.search(p.found) })).filter(q => q.at >= 0).sort((a, b) => a.at - b.at)[0]?.p; return first(last) ?? first(paragraph) ?? NOBODY;
 }
 const clean = text => text.replace(/\s+/g, ' ').replace(/ ([.,!?’])/g, '$1').replace(/‘ /g, '‘').trim();
-/** What is said in the messages of the game, in order: { who, name, text }, `who` being the entities that have that name. */
+/** Holmes, whatever he wears: of these entities the picture shows one. */
+const HOLMES = [0, 1, 100];
+/** What Holmes does to know something: what comes after it is what he finds, that no picture shows. And what he has on him. */
+const FINDS = /^You (?:closely )?(?:examine|look through|count) .*\.(?:\n|$)/, HAS = /^You are carrying /;
+/** The answers that a thing cannot be done; not those to words that the game does not know, which are for who has written them. */
+const REFUSED = /^(?:YOU CANNOT|I SEE NO|SORRY IT IS TOO DARK)|\b(?:IS|ARE) (?:OPEN|CLOSED|LOCKED|UNLOCKED|EMPTY)\W*$/;
+/** The words of the game as a thought: what he sees, without saying that he sees it. */
+const thought = text => {
+  const words = clean(text.split(/\n\s*\n/)[0]).replace(/" *([^"]*?) *"\.?/g, '“$1”').replace(/(^|[.!?] )You (?:can )?see (\w)/g, (_, end, first) => end + first.toUpperCase());
+  return { who: HOLMES, name: 'Sherlock Holmes', text: /\w$/.test(words) ? `${words}.` : words, thought: true };
+};
+/** What is said in the messages of the game, in order: { who, name, text }, `who` being the entities that have that name; and, with `thought`, what Holmes finds out. */
 export function speeches(messages, entities) {
-  const people = named(entities), out = []; let open = null;
+  const people = named(entities), out = []; let open = null, looking = false;
   // The full stop of the last sentence is after the marks: here it goes with the words.
   const add = (by, text) => { text = clean(text); if (by && /\w/.test(text)) out.push({ who: by.who, name: by.name, text: /[.!?]’?$/.test(text) ? text : `${text}.` }); };
   for (const m of messages) {
-    if (m.kind !== 'narrative' || !m.text?.trim()) continue; const parts = m.text.replace(/\r\n?/g, '\n').replace(/\x08/g, '').split('"');
+    if (m.kind === 'error' && REFUSED.test(m.text?.trim())) out.push(thought(m.text)); if (m.kind !== 'narrative' || !m.text?.trim()) continue;
+    const text = m.text.replace(/\r\n?/g, '\n').replace(/\x08/g, '').trimStart(), parts = text.split('"'), done = text.match(FINDS)?.[0], found = done ? text.slice(done.length) : looking || HAS.test(text) ? text : '';
+    // Of a close look what he finds is in the next message. If somebody then says something about it, that is theirs.
+    looking = Boolean(done) && !found.trim(); if (found.trim()) { const at = parts.findIndex((_, i) => i % 2 && speaker(parts[i - 1], people)), own = at < 0 ? found : parts.slice(0, at).join('"').slice(text.length - found.length).replace(/,?(?: and)? \w+\s*$/, ''); if (own.trim()) out.push(thought(own)); }
     // The game may open the marks at the end of a message: the words are in the next one.
     if (open) { add(open, parts[0]); open = null; if (parts.length < 3) continue; }
     for (let i = 1; i < parts.length; i += 2) {
@@ -54,20 +69,25 @@ export function split(text, fits) {
 }
 
 // --- Where it goes ---------------------------------------------------------
-const TAIL = 26, EDGE = 8, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const TAIL = 26, BUBBLES = 46, EDGE = 8, NARROW = 220, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /** Where a balloon of this size goes in a picture: over the head of who speaks, or beside it when there is no room, off the heads of the others; at the bottom
- * for a voice whose owner one does not see. `head` is { x, y, half }: the middle of its top, and half its width. The result has the point of the tail too. */
-export function placeOf({ width, height }, { w, h }, head, others = []) {
+ * for a voice whose owner one does not see. `head` is { x, y, half }: the middle of its top, and half its width. The result has the point of the tail too, and `tail` is how long that is, or less where there is not so much room. */
+export function placeOf({ width, height }, { w, h }, head, others = [], tail = TAIL) {
   if (!head) return { x: (width - w) / 2, y: height - h - 3 * EDGE, tip: null };
   const over = (x, y, o) => Math.max(0, Math.min(x + w, o.right) - Math.max(x, o.left)) * Math.max(0, Math.min(y + h, o.bottom) - Math.max(y, o.top)), own = { left: head.x - head.half, right: head.x + head.half, top: head.y, bottom: head.y + head.half * 2.6 };
   const covered = ({ x, y }) => others.reduce((a, o) => a + over(x, y, o), 9 * over(x, y, own)), least = list => list.reduce((a, b) => (covered(b) < covered(a) - 1 ? b : a)), across = x => clamp(x, EDGE, Math.max(EDGE, width - w - EDGE)), down = y => clamp(y, EDGE, Math.max(EDGE, height - h - EDGE));
-  if (head.y - TAIL - h >= EDGE) return { ...least([-.5, -.35, -.65, -.2, -.8].map(k => ({ x: across(head.x + k * w), y: head.y - TAIL - h }))), tip: { x: clamp(head.x, EDGE, width - EDGE), y: Math.max(head.y - 5, EDGE) } };
+  const up = Math.min(tail, head.y - h - EDGE); if (up >= TAIL) return { ...least([-.5, -.35, -.65, -.2, -.8].map(k => ({ x: across(head.x + k * w), y: head.y - up - h }))), tip: { x: clamp(head.x, EDGE, width - EDGE), y: Math.max(head.y - 5, EDGE) } };
   const sides = width - head.x > head.x ? [1, -1] : [-1, 1], at = side => ({ x: head.x + side * (head.half + 3), y: clamp(head.y + head.half * 1.3, EDGE, height - EDGE) });
-  const { side, ...place } = least(sides.flatMap(side => [-.2, -.5, .1, -.8].map(k => ({ side, x: across(side > 0 ? at(side).x + TAIL : at(side).x - TAIL - w), y: down(head.y + k * h) })))); return { ...place, tip: at(side) };
+  const { side, ...place } = least(sides.flatMap(side => [-.2, -.5, .1, -.8].map(k => ({ side, x: across(side > 0 ? at(side).x + tail : at(side).x - tail - w), y: down(head.y + k * h) })))); return { ...place, tip: at(side) };
 }
-/** The outline of a balloon: a rectangle with round corners, and a tail to its point if it has one. */
-export function outline({ x, y, tip }, { w, h }) {
-  const r = Math.min(16, w / 4, h / 4), base = Math.min(11, w / 4 - 1, h / 4 - 1), X = x + w, Y = y + h, n = v => Math.round(v * 10) / 10, side = !tip ? '' : tip.y > Y ? 'bottom' : tip.y < y ? 'top' : tip.x < x ? 'left' : tip.x > X ? 'right' : '';
+/** The outline of a balloon: a rectangle with round corners, and a tail to its point if it has one; or three bubbles, always smaller, if it is a thought; two where they are too near. */
+export function outline({ x, y, tip }, { w, h }, thought = false) {
+  if (thought && tip) {
+    const X = x + w, Y = y + h; if (tip.x >= x && tip.x <= X && tip.y >= y && tip.y <= Y) return outline({ x, y, tip: null }, { w, h }, true); const from = [clamp(tip.x, x + Math.min(24, w / 3), X - Math.min(24, w / 3)), clamp(tip.y, y + Math.min(24, h / 3), Y - Math.min(24, h / 3))]; if (tip.y > Y) from[1] = Y; else if (tip.y < y) from[1] = y; else from[0] = tip.x < x ? x : X;
+    const [dx, dy] = [tip.x - from[0], tip.y - from[1]], long = Math.hypot(dx, dy) || 1, n = v => Math.round(v * 10) / 10, sizes = long < 34 ? [7, 4.5] : [8, 5.5, 3.8], room = q => q.reduce((a, r) => a + 2 * r, -q.at(-1)), all = sizes.map(q => q * Math.min(1.2, long / (room(sizes) + 10))), gap = (long - room(all)) / all.length; let at = 0;
+    return outline({ x, y, tip: null }, { w, h }, true) + all.map(q => { at += gap + q; const cx = from[0] + dx * at / long, cy = from[1] + dy * at / long; at += q; return `M${n(cx - q)} ${n(cy)}A${n(q)} ${n(q)} 0 1 1 ${n(cx + q)} ${n(cy)}A${n(q)} ${n(q)} 0 1 1 ${n(cx - q)} ${n(cy)}Z`; }).join('');
+  }
+  const r = Math.min(thought ? 26 : 16, w / 4, h / (thought ? 2.5 : 4)), base = Math.min(11, w / 4 - 1, h / 4 - 1), X = x + w, Y = y + h, n = v => Math.round(v * 10) / 10, side = !tip ? '' : tip.y > Y ? 'bottom' : tip.y < y ? 'top' : tip.x < x ? 'left' : tip.x > X ? 'right' : '';
   // The tail starts on the side that faces the head, as near as the corners let it.
   const u = side === 'bottom' || side === 'top' ? clamp(tip.x, x + r + base, X - r - base) : side ? clamp(tip.y, y + r + base, Y - r - base) : 0, to = side && `L${n(tip.x)} ${n(tip.y)}`, corner = (a, b) => `A${n(r)} ${n(r)} 0 0 1 ${n(a)} ${n(b)}`;
   return `M${n(x + r)} ${n(y)}${side === 'top' ? `H${n(u - base)}${to}L${n(u + base)} ${n(y)}` : ''}H${n(X - r)}${corner(X, y + r)}${side === 'right' ? `V${n(u - base)}${to}L${n(X)} ${n(u + base)}` : ''}V${n(Y - r)}${corner(X - r, Y)}${side === 'bottom' ? `H${n(u + base)}${to}L${n(u - base)} ${n(Y)}` : ''}H${n(x + r)}${corner(x, Y - r)}${side === 'left' ? `V${n(u + base)}${to}L${n(x)} ${n(u - base)}` : ''}V${n(y + r)}${corner(x + r, y)}Z`;
@@ -101,18 +121,20 @@ function headsIn(box, who) {
  * game. `before` comes first, while it still shows the old one: who speaks and then goes away has a balloon there, with whatever is said before that. */
 export function balloonsIn(box, on = () => true) {
   const heads = who => headsIn(box, who), room = () => ({ width: box.clientWidth, height: box.clientHeight });
-  async function say({ who, name, text }) {
-    const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), balloon = make('div', 'balloon'), words = make('p', 'said'), by = make('strong', 'by', name), size = () => ({ w: balloon.offsetWidth, h: balloon.offsetHeight });
+  async function say({ who, name, text, thought = false }) {
+    const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), balloon = make('div', thought ? 'balloon thought' : 'balloon'), words = make('p', 'said'), by = make('strong', 'by', name), size = () => ({ w: balloon.offsetWidth, h: balloon.offsetHeight });
     line.setAttribute('class', 'balloon-line'); line.append(path); balloon.append(by, words, make('span', 'on', 'continue ▸')); for (const e of [line, balloon]) e.setAttribute('aria-hidden', 'true'); box.append(line, balloon); // The text of the game already says it.
-    let at; const look = () => { at = heads(who); by.hidden = !!at.head; }, put = () => { const s = size(), place = placeOf(room(), s, at.head, at.others); balloon.style.left = `${place.x}px`; balloon.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s)); };
-    // As high as there is over the head, if at least three lines fit there; otherwise it goes beside it, where there is more.
-    look(); words.textContent = 'M'; const least = size().h + 2 * parseFloat(getComputedStyle(words).lineHeight), over = at.head ? at.head.y - TAIL - EDGE : 0, high = Math.max(least, over >= least ? Math.min(room().height * .42, over) : room().height * .6), again = () => { look(); put(); };
+    let at; const look = () => { at = heads(who); by.hidden = thought || !!at.head; }, tail = thought ? BUBBLES : TAIL, put = () => { const s = size(), place = placeOf(room(), s, at.head, at.others, tail); balloon.style.left = `${place.x}px`; balloon.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s, thought)); };
+    // As high as there is over the head, if at least three lines fit there; otherwise it goes beside it, as wide as there is on the larger side, unless that is
+    // too narrow, as on a telephone: then over the head again, even one line at a time.
+    look(); words.textContent = 'M'; const one = size().h, least = one + 2 * parseFloat(getComputedStyle(words).lineHeight), over = at.head ? at.head.y - TAIL - EDGE : 0, beside = at.head ? Math.max(at.head.x, room().width - at.head.x) - at.head.half - 3 - tail - EDGE : Infinity, above = over >= least || beside < NARROW && over >= one, high = above ? Math.min(Math.max(least, room().height * .42), over) : room().height * .6; if (!above && at.head) balloon.style.maxWidth = `min(${Math.max(beside, NARROW / 2)}px, 31em, 78cqw)`;
+    const again = () => { look(); put(); };
     addEventListener('resize', again); try { for (const page of split(text, t => { words.textContent = t; return size().h <= high; })) { words.textContent = page; put(); if (!await turned()) return false; } return true; } finally { removeEventListener('resize', again); line.remove(); balloon.remove(); }
   }
   let left = null; const all = async list => { for (const speech of list) if (!await say(speech)) return false; return true; };
   return {
     async before(messages, state, entities) {
-      left = null; if (!on() || !state || state.dark) return; const list = speeches(messages, entities), here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who }) => who.length && !who.some(id => here.has(id)) && heads(who).head);
+      left = null; if (!on() || !state || state.dark) return; const list = speeches(messages, entities), here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who.length && !who.some(id => here.has(id)) && heads(who).head);
       left = { messages, list: [] }; if (await all(list.slice(0, gone + 1))) left.list = list.slice(gone + 1);
     },
     async after(messages, entities) { const list = left?.messages === messages ? left.list : speeches(messages, entities); left = null; if (on()) await all(list); },

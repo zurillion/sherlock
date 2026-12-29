@@ -161,6 +161,8 @@ export class Interior {
       for (const [x0, x1] of [[a, a + wide], [a + o.w - wide, a + o.w]]) stile(x0, x1, b, b + o.h); stile(a, a + o.w, b, b + .07); stile(a, a + o.w, b + o.h - .06, b + o.h);
       s.poly([q(a, b, 0), q(a, b + o.h, 0), q(a, b + o.h, T), q(a, b, T)], { fill: dark(trim, .2), stroke: INK, sw: .9 }).poly([q(a + o.w, b, 0), q(a + o.w, b + o.h, 0), q(a + o.w, b + o.h, T), q(a + o.w, b, T)], { fill: dark(trim, .1), stroke: INK, sw: .9 }).poly([q(a, b + o.h, 0), q(a + o.w, b + o.h, 0), q(a + o.w, b + o.h, T), q(a, b + o.h, T)], { fill: dark(trim, .35), stroke: INK, sw: .9 }).poly([q(a, b, 0), q(a + o.w, b, 0), q(a + o.w, b, T), q(a, b, T)], { fill: pale(trim, .16), stroke: INK, sw: .9 });
     });
+    // The mouse finds the whole of a window that has a name, with its frame, and not only the sashes: this is not seen.
+    if (o.gate !== undefined) { const l = s.cut([[a - f, b - .02], [a + o.w + f, b - .02], [a + o.w + f, b + o.h + f], [a - f, b + o.h + f]].map(q => p.at(...q)), true); if (l.length > 2) s.group({ 'data-thing': o.gate }, () => s.raw(`<path d="M${l.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="#000" fill-opacity="0"/>`)); }
     const e = [w.plane.at(a + o.w / 2, b + o.h / 2), w, o]; this.panes.push({ at: p.screen(a + o.w / 2, b + o.h / 2), k: s.scale(e[0]), w: o.w, h: o.h, sunny: this.sunny(w) });
   }
   faces(w) { const [x, y] = this.s.camera.at; return (x - w.a[0]) * w.n[0] + (y - w.a[1]) * w.n[1] > 0; }

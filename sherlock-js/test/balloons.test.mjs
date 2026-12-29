@@ -17,8 +17,8 @@ test('Who speaks is whoever the sentence before the words names first', () => {
     // A pronoun is whoever the paragraph names first.
     ['Seeing the unconscious police man, Watson attempts to revive him. As he comes to he says " It was the Major, he came from behind. ".', 'Local police man: It was the Major, he came from behind.'],
     ['As you search the river Lestrade comes over to help. He stumbles and exclaims " Excellent Holmes, excellent. ".', 'Inspector Lestrade: Excellent Holmes, excellent.'],
-    // What one reads, and what Holmes says, is nobody's speech.
-    ['You examine the unfinished note.\nIt is addressed to Mrs Brown and reads " Meet me by the bridge at... ".'], ['They are labelled " Tricia. Fender. ".'], ['You say to Watson " Hello ".'], ['You wait.'],
+    // What is written, and what Holmes says, is nobody's speech.
+    ['They are labelled " Tricia. Fender. ".'], ['You say to Watson " Hello ".'], ['You wait.'],
     // The marks inside those of who reads a note aloud, and those that the game forgets to close.
     ['Chief Constable Straker says " We found a note reading " Meet me by the bridge ". As if that were all. ".', 'Chief Constable Straker: We found a note reading ‘Meet me by the bridge’. As if that were all.'],
     ['Inspector Lestrade says " Right then Holmes we must hurry.', 'Inspector Lestrade: Right then Holmes we must hurry.'],
@@ -26,6 +26,27 @@ test('Who speaks is whoever the sentence before the words names first', () => {
   ]) assert.deepEqual(said(text), expected, text);
   assert.deepEqual(said('Inspector Lestrade remarks "', 'Very good Holmes, I shall return.', 'Watson enters.'), ['Inspector Lestrade: Very good Holmes, I shall return.'], 'the words are in the next message');
   assert.deepEqual(speeches([{ kind: 'error', text: 'Watson says " no ".' }], people), []); assert.deepEqual(speeches(narrative('A local police man says " Halt. ".'), people)[0].who, [11, 12], 'two have the same name: the picture shows which');
+});
+
+test('What Holmes finds out by himself, and what he cannot do, is a thought of his', () => {
+  const thoughts = (...texts) => speeches(texts.map(t => typeof t === 'string' ? { kind: 'narrative', text: t } : t), people).map(({ who, text, thought }) => { assert.deepEqual(who, thought ? [0, 1, 100] : [2]); return `${thought ? '~' : '>'} ${text}`; }), error = text => ({ kind: 'error', text });
+  for (const [texts, ...expected] of [
+    [['You count your money.\nIt totals £5 4/-'], '~ It totals £5 4/-'], [['You are carrying your money.'], '~ You are carrying your money.'],
+    // What he sees, without saying that he sees it: also where the answer is in the next message, as after a close look.
+    [['You examine the oil lamp.\nYou see an oil lamp.'], '~ An oil lamp.'], [['You closely examine the window.', 'You see the window. A very small piece of cloth is caught on the window frame.', 'Watson enters.'], '~ The window. A very small piece of cloth is caught on the window frame.'],
+    [['You look through the plain door.\nYou can see a small closet. You can see a china mans disguise.'], '~ A small closet. A china mans disguise.'],
+    [['You examine the unfinished note.\nIt is addressed to Mrs Brown and reads " Meet me by the bridge at... ".'], '~ It is addressed to Mrs Brown and reads “Meet me by the bridge at...”'],
+    // Lestrade helps with the stream: what he does is seen, what he says is his.
+    [['You closely examine the deep stream.', 'As you search the river Lestrade comes over to help. Reaching in he pulls out a gun and exclaims " Excellent Holmes, excellent. ".', 'You see a deep stream.'], '~ As you search the river Lestrade comes over to help. Reaching in he pulls out a gun.', '> Excellent Holmes, excellent.'],
+    [[error('YOU CANNOT GO NORTH.')], '~ YOU CANNOT GO NORTH.'], [[error('YOUR DOOR IS OPEN')], '~ YOUR DOOR IS OPEN.'],
+    // Not what the picture shows, nor the words that the game does not know, or waits for.
+    [['You open your door.', 'You go north.', 'You are at Browns Front Door. To the south there is a large oak door.', 'Watson is carrying the daily chronicle.']], [[error('I DO NOT KNOW THE WORD"XYZZY "'), error('OPEN WHAT ?')]],
+  ]) assert.deepEqual(thoughts(...texts), expected);
+});
+
+test('Every clue that a close look gives in the game is a thought', () => {
+  const session = game(), { world } = session.game; for (const [room, command, clue] of [[61, 'WINDOW', /piece of cloth is caught on the window frame\.$/], [61, 'BASILS BED', /a very small tear\.$/], [61, 'GRAMAPHONE', /Chopin Nocturnes\.$/], [72, 'DRAWER', /a false bottom\.$/], [88, 'SANDSTONE BRIDGE', /has struck it\.$/], [88, 'FEMALE CORPSE', /powder burns\.$/]]) {
+    session.game.teleport(room); const { messages } = session.request('start-command', { command: `TURBO EXAMINE CLOSELY ${command}` }), list = speeches(messages, world.entities).filter(s => s.thought); assert.equal(list.length, 1, command); assert.match(list[0].text, clue); }
 });
 
 test('What the game prints when somebody speaks becomes a balloon of theirs', () => {
@@ -48,6 +69,13 @@ test('A balloon stays in the picture, points at the head of who speaks, and leav
     assert(Math.abs(p.tip.x - x) <= 30 && Math.abs(p.tip.y - y) <= 30, 'the tail ends at the head'); assert.match(outline(p, size), /^M[-\d. HVLAZ]+Z$/);
   }
   const other = { left: 430, right: 470, top: 60, bottom: 110 }; assert(!over(placeOf(frame, size, { x: 560, y: 180, half: 20 }, [other]), other));
+  // A thought has three bubbles, smaller and smaller, from the balloon to the head, in place of the tail; two where there is little room.
+  for (const [head, bubbles] of [[{ x: 500, y: 300, half: 20 }, 3], [{ x: 980, y: 260, half: 20 }, 3], [{ x: 500, y: 20, half: 20 }, 3], [{ x: 500, y: size.h + 38, half: 20 }, 2]]) {
+    const p = placeOf(frame, size, head, [], 46); if (bubbles === 2) assert.equal(p.y + size.h, head.y - 30, 'over the head, though it is a little near');
+    const d = outline(p, size, true), all = [...d.matchAll(/M([-\d.]+) ([-\d.]+)A([\d.]+) [\d.]+ 0 1 1/g)].map(([, x, y, r]) => ({ x: +x + +r, y: +y, r: +r })), far = q => Math.hypot(q.x - p.tip.x, q.y - p.tip.y); assert(!d.includes('L') && !/NaN/.test(d)); assert.equal(all.length, bubbles);
+    all.forEach((q, i) => { assert(!(q.x > p.x && q.x < p.x + size.w && q.y > p.y && q.y < p.y + size.h), 'out of the balloon'); if (i) assert(q.r < all[i - 1].r && far(q) < far(all[i - 1]) && Math.hypot(q.x - all[i - 1].x, q.y - all[i - 1].y) > q.r + all[i - 1].r, 'apart'); });
+  }
+  assert(!outline(placeOf(frame, size, null), size, true).includes(' 0 1 1'), 'nor bubbles, if one does not see him');
   assert.equal(placeOf(frame, size, null).tip, null, 'a voice has no tail'); assert(!outline(placeOf(frame, size, null), size).includes('L')); assert(!/NaN/.test(outline(placeOf(frame, { w: 40, h: 20 }, { x: 9, y: 9, half: 3 }), { w: 40, h: 20 })));
 });
 
