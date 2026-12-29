@@ -82,6 +82,8 @@ testuale, e forse nemmeno la tastiera.
   cliccare solo sui listelli. Ora è libera e si clicca tutta, vetri compresi. Controllati Holmes, Watson e Lestrade in tutte le
   stanze con oggetti: spostati anche per i vestiti insanguinati, il cassetto di Mr Brown, la libreria dei Jones e il passaggio
   nella siepe, che ora si clicca per intero.
+- [x] **Tastiera del pianoforte di Basil**, difetto trovato da chi gioca, del 29 dicembre 2026: tasti troppo lunghi e neri invisibili.
+  Rifatta a misura vera, sul modello di due Broadwood del Metropolitan Museum. Corretto anche il pianino di Sidmouth Street.
 - [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
   - [ ] **Il bastone di Holmes cambia mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra è
     il disegno di Holmes che guarda a destra, riflesso. Da decidere in quale mano sta il bastone, e tenerlo sempre lì.

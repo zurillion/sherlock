@@ -392,6 +392,20 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
   trovato una prova che quei brani fossero in catalogo: comanda il gioco.
 - **Il pianoforte (77)**: a coda, come nell’originale. Le misure da salotto vanno
   [da 1,70 a 2,20 metri](https://en.wikipedia.org/wiki/Piano). Lo spartito è di musica barocca, lo dice il gioco.
+- **La tastiera** (rifatta il 29 dicembre 2026: prima i tasti erano troppo larghi e troppo lunghi, e i neri, sottili come le
+  righe fra i bianchi, non si vedevano). Ora ha 85 tasti, 50 bianchi e 35 neri, sette ottave da La a La, come
+  [certi pianoforti vecchi](https://en.wikipedia.org/wiki/Piano): che questo sia fra quelli lo diciamo noi. I neri sono a
+  gruppi di due e di tre.
+  - *Larghezza*: un’ottava è di 164 mm, un tasto nero di
+    [13,7](https://en.wikipedia.org/wiki/Musical_keyboard). È anche la misura di un
+    [Broadwood a coda del 1808](https://commons.wikimedia.org/wiki/File:Grand_piano_John_Broadwood_%26_Sons.jpg) del
+    Metropolitan Museum: tre ottave in 49,1 cm.
+  - *Lunghezza*: del bianco si vedono 150 mm, del nero 95. Sono i valori più comuni oggi; le fonti trovate sono divulgative
+    e non vanno del tutto d’accordo. Che i neri sporgano di un centimetro lo diciamo noi.
+  - *Intorno*: i fianchi che scendono in curva verso chi suona, il listello davanti ai tasti e i due blocchi ai lati seguono
+    un [Broadwood a coda del 1827](https://commons.wikimedia.org/wiki/File:John_Broadwood_%26_Sons_Grand_Piano.jpg), senza i
+    suoi intagli. Avorio per i bianchi ed [ebano per i neri](https://en.wikipedia.org/wiki/Piano).
+  - La stessa tastiera è nel pianino della pensione di Sidmouth Street, dove i tasti erano larghi una volta e mezza il vero.
 - **La cassaforte a muro (58)**: di ferro. Chubb faceva
   [casseforti a Londra dal 1837](https://en.wikipedia.org/wiki/Chubb_Locks). Com’erano quelle da muro non lo abbiamo trovato.
 - **La scrivania di Brown (72)**: [a due cassettiere](https://en.wikipedia.org/wiki/Pedestal_desk), piano di pelle

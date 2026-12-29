@@ -1,3 +1,4 @@
+import { KEYS, keyboard } from '../illustrated/art/furniture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -131,4 +132,15 @@ test('The catalogue shows every character of the pictures in each of its poses, 
   }
   for (const scene of SCENES) for (const f of figures(await image(scene))) { const [who, at, how] = f.split('/'); if (how !== 'under') drawn.add(`${who}/${at === '23' || at === '24' ? 'chair' : at}/${how}`); }
   assert.deepEqual([...listed].sort(), [...drawn].sort());
+});
+
+test('The keys of a piano have the true measures, with the black ones in twos and threes', () => {
+  const polys = [], strokes = [], plane = { rect: (a, b, w, h) => { plane.size ??= [w, h]; return plane; }, lines: list => { strokes.push(list.length); return plane; } };
+  const pile = { add: (foot, z, draw) => { draw({ camera: { at: [2, 1, 1.5] }, plane: () => plane, poly: (points, style) => polys.push({ points, fill: style.fill }) }); return foot; } };
+  const foot = keyboard(pile, [0, 0, .7]), tops = polys.filter(p => p.fill === '#2b2529').map(p => p.points), at = tops.map(p => (p[0][0] + p[1][0]) / 2).sort((a, b) => a - b), { step } = KEYS;
+  assert.ok(Math.abs(foot[2] - 50 * .0234) < 1e-9); assert.ok(Math.abs(foot[3] - .15) < 1e-9); assert.deepEqual(strokes, [49]); assert.equal(tops.length, 35);
+  for (const p of tops) { const y = p.map(q => q[1]); assert.ok(Math.abs(Math.max(...y) - .15) < 1e-9); assert.ok(Math.min(...y) > .05 && Math.min(...y) < .07); }
+  // From A: one, then two and three over and over; between two groups there are two white keys side by side.
+  const groups = [1]; at.slice(1).forEach((x, i) => { if (x - at[i] > 1.5 * step) groups.push(1); else groups[groups.length - 1]++; });
+  assert.deepEqual(groups, [1, ...Array.from({ length: 13 }, (_, i) => i % 2 ? 3 : 2), 2].slice(0, groups.length)); assert.equal(groups.reduce((a, b) => a + b), 35);
 });

@@ -120,7 +120,7 @@ retro (74) e porta del salotto (50). Carta lavabile a mattonelle.
 ### 61, camera
 È l’unica stanza che il gioco descrive: **grande, arredata con sfarzo, un’ampia finestra** sulla
 stradina. Dall’originale: pareti **magenta**, pavimento **verde**, **pianoforte a coda nero** a sinistra
-con il coperchio aperto, **tende blu**, mobile basso **rosso** sotto la finestra, **grammofono** a tromba a
+con il coperchio aperto e la tastiera a misura vera (85 tasti), **tende blu**, mobile basso **rosso** sotto la finestra, **grammofono** a tromba a
 destra. In più il **letto (76)** disfatto, con il lenzuolo stropicciato e uno strappo nell’angolo; un paravento
 con le gru, penne di pavone, lanterna di carta, porcellane sul camino di ebano. Musica barocca sul leggio.
 
