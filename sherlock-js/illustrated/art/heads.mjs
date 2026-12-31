@@ -1,35 +1,43 @@
 // The heads, turned three quarters to the right. Origin: the point of the neck
 // under the chin. Centimetres, y upwards; the crown is about 25 above it.
 import { INK } from './kit.mjs';
-const SKIN = '#e9bd94', RUDDY = '#e6b08a', LIP = '#a9614b', WHITE = '#f3ead6';
+const SKIN = '#e9bd94', RUDDY = '#e6b08a', LIP = '#a9614b', WHITE = '#f3ead6', HAIR = '#241c22', DARK = '#1a0f1c';
 
-/** Holmes: narrow face, high forehead, hawk nose. Every disguise keeps it. */
+/** The nose of Holmes, thin and aquiline: the bone comes forward just under the eyes, then the ridge goes down almost
+ *  straight and the tip hangs a little under the wing. From the root to the lip. In profiles.mjs it is the same nose from the side. */
+const NOSE = [[5, 14.5], [5.6, 13.6], [6.6, 12.6], [7.1, 11.6], [7.7, 9.9], [8.3, 8.3], [8.15, 7.5], [7.5, 7.2], [6.4, 7.45]], WING = [[5.1, 9], [4.35, 8.2], [4.7, 7.3], [5.7, 7.55]];
+/** It stands before the far cheek, and before what the disguises put on the face: whiskers and spectacles. */
+export function nose(f) {
+  f.shape([[4.2, 14.4], ...NOSE, ...[...WING].reverse(), [4.7, 11.6]], SKIN, { sw: 0 });
+  // The side turned to us, a little darker, and what is under it.
+  f.shape([[4.3, 13.8], [5.2, 12.8], [6.1, 10.8], [6.3, 9], [5.7, 7.6], WING[1], WING[0], [4.6, 11.6]], DARK, { sw: 0, op: .1 });
+  f.shape([[5.2, 8.3], [6.6, 8.3], [7.95, 7.8], ...NOSE.slice(-3), WING[3], WING[2]], DARK, { sw: 0, op: .22 });
+  f.line(NOSE, { sw: .56 }).line(WING, { sw: .42 });
+}
+/** Holmes: narrow face, high forehead, hawk nose, hollow cheeks, square chin. Every disguise keeps it. */
 export function face(f, { brow = 0, gaze = 0 } = {}) {
-  const skin = f.shape([[-7, 8], [-7.4, 15], [-5, 21], [1, 23.6], [6, 22], [7.7, 18.5], [7.7, 15.6], [6.7, 13.6], [7.2, 11], [6.2, 8], [6, 4.5], [5.7, 1.2], [4.4, -.5], [2.2, -.7], [-1.4, 1], [-5, 4]], SKIN);
-  f.shade(skin, [[-9, 24], [-3.4, 21], [-3.4, 12], [-.6, 7.6], [.6, 3.4], [2, -.4], [0, -4], [-10, -2]], { tone: .2, angle: 62, gap: 1.1, op: .45 });
-  // The hollow of the cheek, and the eye sockets under the brows.
-  f.shape([[.2, 10.4], [2.4, 7.8], [2.6, 4.6], [1, 6.2], [-.6, 9]], '#1a0f1c', { sw: 0, op: .16 });
-  f.shape([[.1, 14.7], [2, 15.3], [4.4, 14.5], [4, 12.7], [1.6, 12.2]], '#1a0f1c', { sw: 0, op: .14 });
+  const skin = f.shape([[-7, 8], [-7.4, 15], [-5, 21], [1, 23.6], [6, 22], [7.7, 18.5], [7.8, 15.8], [6.9, 14], [7.2, 12.2], [7, 10.4], [6, 8], [5.95, 6.6], [6.4, 5.3], [6.1, 4.2], [5.8, 2.8], [6.3, 1.2], [6, -.6], [4.6, -1.5], [2, -1.4], [-1.6, .2], [-4.6, 2.9], [-6.2, 5.6]], SKIN);
+  f.shade(skin, [[-9, 24], [-3.4, 21], [-3.4, 12], [-1.4, 7.6], [-.8, 4], [1, 1], [3.6, -.6], [4.6, -2.4], [0, -4], [-10, -2]], { tone: .2, angle: 62, gap: 1.1, op: .45 });
+  // The hollow of the cheek, under the bone, and the socket of the eye.
+  f.shape([[-1.6, 10.3], [.8, 9.5], [2.5, 7.8], [2.5, 4.8], [1, 5.4], [-.8, 7.4]], DARK, { sw: 0, op: .15 });
+  f.shape([[-.1, 14.7], [2, 15.3], [4.4, 14.6], [4.2, 12.7], [1.6, 12.1]], DARK, { sw: 0, op: .14 });
   // Eyes: grey, narrow.
-  for (const [x, w] of [[2.2, 1.55], [6.2, .95]]) {
-    const y = 13.4; f.shape([[x - w, y, 1], [x - w * .2, y + .72], [x + w, y - .05, 1], [x, y - .6]], WHITE, { sw: .16 });
-    f.dot(x + .3 + gaze, y + .05, .58, '#59666b').dot(x + .3 + gaze, y + .05, .3); f.line([[x - w - .15, y + .02], [x - w * .1, y + .85], [x + w + .1, y]], { sw: .42 });
+  for (const [x, w] of [[2.1, 1.55], [6.2, .95]]) {
+    const y = 13.4; f.shape([[x - w, y - .05, 1], [x - w * .2, y + .68], [x + w, y + .05, 1], [x, y - .6]], WHITE, { sw: .16 });
+    f.dot(x + .3 + gaze, y + .05, .58, '#59666b').dot(x + .3 + gaze, y + .05, .3); f.line([[x - w - .15, y - .05], [x - w * .1, y + .8], [x + w + .1, y + .1]], { sw: .42 });
   }
-  f.line([[.2, 14.6 + brow * .4], [2.2, 15.7 + brow], [4.1, 14.9 + brow * .5]], { sw: .95 }).line([[5.3, 14.7], [6.4, 15.4], [7.5, 15]], { sw: .8 });
-  // The nose stands out past the far cheek.
-  const nose = f.shape([[4.4, 14.4], [5.6, 14.3], [7.2, 12.4], [9, 10], [9.7, 8.6], [8.9, 7.8], [7.2, 7.9], [5.4, 7.7], [4.3, 8.4], [4.9, 9.6]], SKIN, { sw: 0 });
-  f.shape([[5.2, 8.7], [7.4, 8.8], [9.2, 8.2], [7.2, 7.9], [5.4, 7.7], [4.3, 8.4]], '#1a0f1c', { sw: 0, op: .25 });
-  f.line([[5.4, 14.4], [7, 12.5], [9, 10], [9.7, 8.6], [8.9, 7.75], [7.4, 7.95]], { sw: .6 }).line([[4.9, 9.7], [4.2, 8.6], [5.2, 7.7], [6.2, 8.1]], { sw: .45 });
-  f.line([[3.6, 7.6], [2.7, 6], [2.6, 4.8]], { sw: .32, op: .8 });
+  f.line([[.9, 12], [2, 11.7], [3.1, 12]], { sw: .26, op: .65 }).lines([[[-.2, 13.5], [-1.4, 14.1]], [[-.2, 12.9], [-1.5, 12.8]]], { sw: .24, op: .65 });
+  f.shape([[-.4, 14.9 + brow * .4], [1.4, 16.2 + brow], [3.4, 15.7 + brow], [5, 14.7 + brow * .5], [4.6, 14.1 + brow * .5], [2.9, 14.9 + brow], [1.2, 15.2 + brow]], HAIR, { sw: .3 });
+  f.shape([[5.6, 14.6], [6.5, 15.6], [7.7, 15.4], [7.6, 14.8], [6.5, 14.8]], HAIR, { sw: .28 });
+  nose(f); f.line([[4, 8.1], [3, 6.6], [2.6, 4.9]], { sw: .32, op: .8 });
   // Mouth and chin.
-  f.line([[3.1, 4.6], [5, 5], [6.7, 4.7]], { sw: .55 }).line([[4.2, 3.6], [5.2, 3.4], [6, 3.6]], { sw: .3, stroke: LIP }).line([[3.7, 2], [4.6, 2.2], [5.3, 1.9]], { sw: .28, op: .7 });
+  f.line([[3.1, 4.75], [4.6, 5], [5.5, 4.85], [6.2, 4.95]], { sw: .5 }).line([[4.3, 3.7], [5.3, 3.5], [5.9, 3.7]], { sw: .28, stroke: LIP }).line([[4, 2.4], [4.9, 2.6], [5.6, 2.4]], { sw: .28, op: .7 });
   ear(f, SKIN); return skin;
 }
 export function ear(f, skin, x = -4.4, y = 11.6) {
   f.shape([[x - .9, y + 2.4], [x + .7, y + 2.6], [x + 1.2, y + .6], [x + .6, y - 1.6], [x - .3, y - 2.8], [x - 1.1, y - 1.4]], skin, { sw: .45 });
   f.line([[x - .3, y + 1.7], [x + .5, y + 1.2], [x + .2, y - .4], [x - .2, y - 1.2]], { sw: .3 });
 }
-const HAIR = '#241c22';
 function hair(f) {
   const h = f.shape([[7.4, 18.4, 1], [5.6, 20.6], [3.2, 19.4, 1], [.6, 20.6], [-1.8, 18.6], [-2.6, 15.2], [-3.3, 12.2, 1], [-4.2, 14.4], [-6, 13.4], [-5.8, 9], [-5.4, 4.8, 1], [-8.2, 8.4], [-9.8, 15], [-8.6, 21], [-4, 25], [1.6, 25.6], [6, 23.4]], HAIR);
   f.lines([[[2.6, 20.6], [-2, 22.4], [-6.4, 19.6], [-8.4, 14]], [[4.6, 21.8], [0, 23.8], [-5.6, 22], [-8.8, 17]], [[-2.8, 19], [-5.4, 17.4], [-7.6, 12]]], { sw: .4, stroke: '#7c8597', op: .9 }); return h;
@@ -56,7 +64,7 @@ export function chineseHead(f, mood = {}) {
   face(f, mood);
   f.shape([[-2.4, 19], [-2.7, 15], [-3.3, 12.2, 1], [-4.2, 14.4], [-6, 13.4], [-6.4, 9.6], [-7.6, 7.6, 1], [-9.2, 12], [-9.2, 18], [-6, 20]], HAIR);
   // False moustache: two threads glued beside the nose.
-  f.line([[6.2, 6.6], [4.2, 6.2], [2.9, 3.6], [2.7, .4], [3, -2.4]], { sw: .7 }).line([[6.8, 6.6], [7.4, 5.4], [7.3, 2.4], [7, .2]], { sw: .6 });
+  f.line([[5.9, 6.6], [4.1, 6.2], [2.9, 3.6], [2.7, .2], [3, -2.9]], { sw: .7 }).line([[6.3, 6.6], [7, 5.4], [7, 2.4], [6.8, -.2]], { sw: .6 });
   const cap = f.shape([[-9.6, 17], [-8.8, 22.6], [-4, 26.8], [1, 27.4], [6, 25], [8.4, 20.4], [8.2, 17.8], [2, 18.4], [-4, 17.8]], '#17151c');
   f.inside(cap, () => f.lines([[[-6, 18], [-4.6, 23], [-.4, 27.4]], [[-1.4, 18], [-1.2, 23], [0, 27.4]], [[3.2, 18], [3, 23], [.4, 27.4]], [[6.8, 18], [5.6, 23], [.8, 27.4]]], { sw: .45, stroke: '#6c7088' }));
   f.shape([[-9.7, 17.2], [-4, 18], [2, 18.5], [8.4, 18], [8.5, 20], [2, 20.6], [-4, 20], [-9.6, 19.4]], '#2c2935', { sw: .5 }); f.dot(-.1, 28.3, 1.35, '#a3262b', .5); f.dot(-.5, 28.8, .35, '#e58f7a');

@@ -42,7 +42,9 @@ Blaze*.
 
 - **Corpo**: 185 cm, spalle strette, gambe lunghe. Testa un ottavo dell’altezza.
 - **Viso**: di tre quarti. Fronte alta, capelli neri lisci pettinati indietro,
-  stempiato; sopracciglia dritte e basse; guance scavate; bocca sottile.
+  stempiato; sopracciglia basse; guance scavate; bocca sottile; mento squadrato. Naso aquilino e
+  sottile, come nei ritratti di Paget: gobba alta e leggera, poi il dorso quasi verticale e la punta
+  più bassa della narice. È lo stesso di profilo e nei travestimenti.
 - **In casa**: veste da camera grigio-azzurra, risvolti e polsini trapuntati blu
   notte, cordone d’oro; colletto bianco, cravatta cremisi; pantaloni scuri,
   pantofole. In piedi, una mano stringe il fornello della pipa; l’altra è infilata nella

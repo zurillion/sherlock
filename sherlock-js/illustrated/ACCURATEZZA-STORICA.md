@@ -274,8 +274,8 @@ Descrizioni complete in [characters.md](characters.md); le figure, una per posa,
 
 | Chi | Da dove viene | Che cosa è nostro |
 | --- | --- | --- |
-| **Holmes** | Doyle: più di un metro e ottanta, magro, naso da falco, mento squadrato (*A Study in Scarlet*); veste da camera (*The Empty House*); mantello e berretto da viaggio (*The Boscombe Valley Mystery*, *Silver Blaze*) | I colori; la sciarpa cremisi viene dalla pubblicità del gioco. Le cinque pose con la lente: il gioco dice solo che esamina |
-| **Watson** | Doyle: statura media, robusto, mascella quadrata, baffi (*Charles Augustus Milverton*) | Tweed, panciotto senape, bombetta |
+| **Holmes** | Doyle: più di un metro e ottanta, magro, naso sottile e da falco, mento squadrato (*A Study in Scarlet*): [qui sotto](#il-naso-di-holmes); veste da camera (*The Empty House*); mantello e berretto da viaggio (*The Boscombe Valley Mystery*, *Silver Blaze*) | I colori; la sciarpa cremisi viene dalla pubblicità del gioco. Le cinque pose con la lente: il gioco dice solo che esamina |
+| **Watson** | Doyle: statura media, robusto, mascella quadrata, collo forte, baffi (*Charles Augustus Milverton*). Paget: bombetta, baffi folti, capelli corti e chiari: [qui sotto](#il-viso-di-watson) | Il castano dei capelli, il tweed, il panciotto senape, un po’ di pancia |
 | **Lestrade** | Doyle: piccolo, asciutto, viso da furetto, spolverino e gambali in campagna (*The Boscombe Valley Mystery*). [Paget](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg): bombetta, senza baffi | Il taccuino, i colori |
 | **Straker** | È un personaggio del gioco. Prende gli anni di servizio e il passato in mare da un capo vero della polizia del Surrey, [Hastings](https://www.surrey-pcc.gov.uk/175th-anniversary-of-surrey-police/captain-howard-c-hastings), in carica dal 1851 al 1899. Uniforme da [una fotografia di Hull del 1890](https://commons.wikimedia.org/wiki/File:Hull_City_Police_officers_with_Chief_Constable_(presumed)_1890_(archive_ref_POL-4-10-2-3)_(31980138251).jpg) | Il viso, i guanti, la catenella. L’uniforme del Surrey non l’abbiamo trovata |
 | **Daphne Strachan** | È un personaggio del gioco. L’abito riprende [un modello di Liberty del 1894 circa](https://collections.vam.ac.uk/item/O15543/dress-liberty--co/), al Victoria and Albert Museum: velluto verde scuro, vita alta, maniche ampie di damasco, bordi ricamati; si portava in casa. Altezza, pallore e capelli rosso rame ricordano [Elizabeth Siddal](https://victorianweb.org/painting/siddal/), la modella dei preraffaelliti | Tutto l’aspetto: il gioco non lo descrive. L’abito è di qualche anno dopo il 1890. Il nastro nero con il giaietto per le prime ore del lutto, prima che arrivi l’abito nero, è una nostra idea: una fonte non l’abbiamo trovata. Nostre anche la vestaglia dopo le otto e la spazzola |
@@ -290,6 +290,26 @@ Descrizioni complete in [characters.md](characters.md); le figure, una per posa,
 | **Il vecchio** | Il libraio curvo di *The Empty House* | Il cappotto rattoppato |
 | **Il cinese** | Solo il gioco. Il viso resta quello di Holmes: è un travestimento, non una caricatura | L’abito, senza una fonte precisa |
 | **I due cabbie** | Uso dell’epoca | Tutto il resto |
+
+### Il naso di Holmes
+
+Aquilino, scelto da chi gioca il 31 dicembre 2026 fra quattro proposte. È lo stesso di tre quarti e di profilo, a capo scoperto, col berretto e nei due travestimenti.
+
+- *Doyle*: «thin, hawk-like nose» in [*A Study in Scarlet*](https://www.gutenberg.org/files/244/244-h/244-h.htm), con il mento sporgente e squadrato; naso da falco anche in [*The Red-Headed League*](https://www.gutenberg.org/files/1661/1661-h/1661-h.htm), e lineamenti aquilini in *The Man with the Twisted Lip*.
+- *Paget*: due ritratti di tre quarti, come i nostri, [uno del dicembre 1904](https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_Portrait_Paget.jpg) e [uno a inchiostro](https://commons.wikimedia.org/wiki/File:Portrait_of_Sherlock_Holmes_by_Sidney_Paget-Cropped.jpg). La gobba è alta, appena sotto gli occhi; poi il dorso scende quasi verticale e la punta sta più in basso della narice. Guancia scavata, solco profondo, mento quadrato.
+- *Anatomia*: la gobba sta [sul dorso](https://elementsofmorphology.nih.gov/anatomy-nose.shtml), dove l’osso incontra la cartilagine.
+- *Nostro*: quanto sporge. Leggera, perché Doyle lo vuole anche sottile.
+
+### Il viso di Watson
+
+Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambiato.
+
+- *Doyle*: di ritorno dall’Afghanistan è magrissimo e abbronzato, e tiene rigido il braccio sinistro ([*A Study in Scarlet*](https://www.gutenberg.org/files/244/244-h/244-h.htm)); in [*The Sign of the Four*](https://www.gutenberg.org/ebooks/2097) la ferita è invece a una gamba. Sposato, ingrassa ([*A Scandal in Bohemia*](https://www.gutenberg.org/files/1661/1661-h/1661-h.htm)).
+  Il ritratto più preciso è in [*Charles Augustus Milverton*](https://www.gutenberg.org/ebooks/108): un testimone descrive un ladro di statura media, robusto, mascella quadrata, collo grosso e baffi, e Holmes scherza che potrebbe essere Watson. E in effetti è lui.
+  In [*The Red Circle*](https://www.gutenberg.org/ebooks/2350) i baffi sono modesti; nel 1914, in *His Last Bow*, è pesante e i baffi sono grigi. Ha giocato a rugby nel Blackheath (*The Sussex Vampire*) e piace alle donne (*The Retired Colourman*), entrambi nel [*Case-Book*](https://www.gutenberg.org/ebooks/69700).
+- *Che cosa non abbiamo trovato in Doyle*: il colore dei capelli e degli occhi.
+- *Paget*: in [*Silver Blaze*](https://commons.wikimedia.org/wiki/File:Strand_paget.jpg) porta la bombetta; in [*The Greek Interpreter*](https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_%26_Watson_-_The_Greek_Interpreter_-_Sidney_Paget.jpg) e in [*The Naval Treaty*](https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Naval_Treaty_01.jpg) si vedono capelli corti e chiari, baffi folti con le punte, colletto alto. È asciutto e serio: più snello che in Doyle.
+- *Cinema*: il Watson anziano e pasticcione viene [dai film](https://en.wikipedia.org/wiki/Dr._Watson) con Basil Rathbone e Nigel Bruce, [dal 1939 al 1946](https://en.wikipedia.org/wiki/Sherlock_Holmes_(1939_film_series)). Non è quello di Doyle, e non è il nostro.
 
 **Come si tiene il bastone.** Il palmo sta sul pomo, e il bastone regge da solo sotto la mano: così lo tengono
 Holmes, Basil e il vecchio. Impugnato sotto il pomo diventa un’arma: Holmes e Basil lo fanno una volta su cinque, per
@@ -514,6 +534,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 31 dicembre 2026 | Il naso di Holmes, aquilino, e il viso di tre quarti rifatto su quello di profilo: Doyle, i due ritratti di Paget, l’anatomia. Raccolte le fonti sul viso di Watson, che resta com’è; la bombetta passa da nostra a documentata in Paget |
 | 29 dicembre 2026 | Holmes con la lente va accanto a ogni cosa che esamina, in tutti i luoghi: in *A Study in Scarlet*, già fra le fonti, gira per la stanza e si inginocchia. Nessuna fonte nuova: i posti sono nostri |
 | 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: le fonti della lente, e quelle dei gesti posa per posa, con le date vere delle due tavole di Paget |
 | 29 dicembre 2026 | La tastiera del pianoforte di Basil e quella del pianino di Sidmouth Street, rifatte a misura vera su due Broadwood del 1808 e del 1827 |

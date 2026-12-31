@@ -1,6 +1,6 @@
 # Cose da fare
 
-Aggiornato il 29 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Aggiornato il 31 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
 Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
 lavoro ne fa nascere una nuova, si aggiunge.
 
@@ -87,7 +87,9 @@ testuale, e forse nemmeno la tastiera.
   nella siepe, che ora si clicca per intero.
 - [x] **Tastiera del pianoforte di Basil**, difetto trovato da chi gioca, del 29 dicembre 2026: tasti troppo lunghi e neri invisibili.
   Rifatta a misura vera, sul modello di due Broadwood del Metropolitan Museum. Corretto anche il pianino di Sidmouth Street.
-- [ ] **Dettagli dei personaggi** che chi gioca vorrà correggere, ora che ci sono tutti.
+- [ ] **Revisione dei personaggi**, cominciata il 31 dicembre 2026 da chi gioca.
+  - [x] **Il naso di Holmes**: aquilino, scelto fra quattro proposte. Rifatto anche il viso di tre quarti, sul modello di
+    quello di profilo; vale anche per il cinese e per il vecchio.
   - [ ] **Il bastone di Holmes cambia mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra è
     il disegno di Holmes che guarda a destra, riflesso. Da decidere in quale mano sta il bastone, e tenerlo sempre lì.
     - Tutte le figure in piedi e sedute si girano così (`flip` in `illustrated/art/cast.mjs`). Con la stessa revisione vanno

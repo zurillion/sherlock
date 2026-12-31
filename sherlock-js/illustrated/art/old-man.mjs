@@ -2,7 +2,7 @@
 // collar and coat in one place, because every pose has to put them together in the same way.
 // Centimetres, y upwards. The head and the collar have their origin at the point of the chin.
 import { INK } from './kit.mjs';
-import { face } from './heads.mjs';
+import { face, nose } from './heads.mjs';
 import { SKIN, ULSTER, grip, resting, shoe, tube } from './parts.mjs';
 import { edges } from './figure.mjs';
 
@@ -76,7 +76,7 @@ export function oldHead(f, mood = {}) {
   // Bushy brows, then the spectacles: the far glass is behind the nose.
   f.shape([[-.8, 14.7 + up * .4], [.4, 16.5 + up], [2.4, 17 + up], [4.4, 16.1 + up * .7], [4.9, 14.8 + up * .4], [3.4, 15.2 + up * .8], [1.4, 15.1 + up * .7]], '#f7f1e2', { sw: .4 }); f.shape([[5.5, 14.9], [6, 16.2], [7.3, 16.5], [8.3, 15.2], [7.2, 15.1]], '#f7f1e2', { sw: .38 }); f.lines([[[.8, 15.7 + up], [1.2, 16.6 + up]], [[2.2, 15.7 + up], [2.7, 16.7 + up]], [[3.5, 15.6 + up], [3.9, 16.3 + up]]], { sw: .26, op: .7 });
   f.raw(`<ellipse cx="7.3" cy="-12.7" rx="1.35" ry="2.15" fill="rgba(214,230,226,.3)" stroke="${INK}" stroke-width=".46"/>`);
-  f.shape([[5.5, 14.2], [6.9, 12.5], [8.2, 11], [7.4, 10.2], [5.4, 11]], SKIN, { sw: 0 }); f.line([[5.4, 14.4], [7, 12.5], [9, 10]], { sw: .6 });
+  nose(f);
   f.raw(`<ellipse cx="2.45" cy="-12.8" rx="2.4" ry="2.5" fill="rgba(214,230,226,.3)" stroke="${INK}" stroke-width=".5"/>`); f.line([[4.75, 13.4], [5.6, 13.9], [6.3, 13.2]], { sw: .5 }).line([[.1, 13.2], [-1.8, 13.1], [-4.2, 12.8]], { sw: .5 }).line([[1.1, 13.9], [2.2, 14.6]], { sw: .4, stroke: '#ffffff', op: .8 });
   // The hat, down on the forehead: its shadow, crown, band and the limp brim.
   f.put({ x: -.3, y: 1.5, turn: 1 }, () => {
