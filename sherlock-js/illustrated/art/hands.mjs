@@ -167,6 +167,7 @@ const ball = (p, r) => [p[0], p[1], r], mean = list => list.reduce((s, p) => s +
 /** Draws a hand. `hold`: what it holds, `{ at: a point of the hand, draw }`, painted between what is behind it and what is in front;
  *  `join`: it goes in up to the root of the thumb, so that the flesh goes on round it without a line.
  *  `bare`: the forearm of who has no sleeve there, `[how far from the wrist, how thick]`, that goes on from the hand without a line.
+ *  `wraps`: the fingers go round what it holds, so that each is in two pieces, the first behind it and the rest before it.
  *  `glove`: no nails nor creases, but the seams on the back. Returns its bones. */
 export function hand(f, spec) {
   const { skin = SKIN, glove = false, hold = [], sw = .5 } = spec, h = bones(spec), elbow = unit(spec.elbow ? [spec.elbow[0] - h.at[0], spec.elbow[1] - h.at[1], spec.elbow[2] ?? 0] : spec.fore ?? h.Y.map(v => -v)), { fingers, thumb, put, R, Z, size, W } = h, parts = [];
@@ -180,7 +181,7 @@ export function hand(f, spec) {
     const pts = [from, ...g.joints.slice(what === 'thumb' ? 2 : 1)], r = what === 'thumb' ? g.thick.slice(1) : g.thick, sizes = [from[3] ?? r[0], ...r.slice(1)], runs = [[0]];
     for (let i = 1; i < pts.length; i++) {
       const run = runs.at(-1); run.push(i); if (i === pts.length - 1) break; const a = [pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]], b = [pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]], l = Math.hypot(...a), m = Math.hypot(...b);
-      if (l > .5 * size && m > .5 * size && (a[0] * b[0] + a[1] * b[1]) / l / m < .1) runs.push([i]);
+      if ((spec.wraps && what !== 'thumb' && i === 1) || (l > .5 * size && m > .5 * size && (a[0] * b[0] + a[1] * b[1]) / l / m < .1)) runs.push([i]);
     }
     let prev; for (const run of runs) { const balls = run.map(i => ball(pts[i], sizes[i])), list = balls.slice(1).map((b, i) => cone(balls[i], b)), part = { what, g, run, pts, sizes, depth: mean(run.map(i => pts[i])), balls, field: soft(list, R(.25)) }; part.from = prev ?? parts[0]; if (!prev) { part.stub = pts[0]; part.reach = Math.hypot(...[0, 1, 2].map(i => pts[1][i] - pts[0][i])); } parts.push(part); prev = part; }
   };

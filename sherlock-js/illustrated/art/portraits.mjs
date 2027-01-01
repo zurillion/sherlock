@@ -61,7 +61,7 @@ const rare = (pose, name, draw, on) => ({ ...pose, key: `${pose.key}-shaft`, nam
 /** With his lens, wider and in the same measure: `level` is how he bends, `lens` the thing of that place that he looks at so. He has more of these than of the others, and only while his
  * thought is there: the catalogue has all five in the coat of the street, and of the other dresses the ones that one sees most. */
 /** Two people in one drawing, at the gate of Mrs Jones (acts.mjs). */
-const blow = (key, name) => ({ key, name, see: { scene: 'jones-gate', major: key }, draw: () => svg([-76 - APART, -262, 204 + APART, 276], shadow(50 - APART, 40) + shadow(50, 34) + drawn(f => struck(f, key === 'struck'))) });
+const blow = (key, name) => ({ key, name, see: { scene: 'jones-gate', major: key }, draw: () => svg([-76 - APART, -300, 204 + APART, 314], shadow(50 - APART, 40) + shadow(50, 34) + drawn(f => struck(f, key === 'struck'))) });
 const lens = (key, name, dress, level, see) => ({ key: `lens${key}`, name, see, draw: () => svg([-70, -206, 156, 214], drawn(f => looking(f, dress, level))) });
 const LENS = {
   0: [lens('high', 'Con la lente, in piedi', 'street', 'high', sherlock(0, { scene: 'camden-front-yard', lens: 79 })), lens('mid', 'Con la lente, chinato', 'street', 'mid', sherlock(0, { scene: STREET, lens: 19 })), lens('low', 'Con la lente, in ginocchio', 'street', 'low', sherlock(0, { scene: 'jones-library', lens: 72 })), lens('paper', 'Con la lente, un biglietto', 'street', 'paper', sherlock(0, { scene: STREET, lens: 'paper' })),

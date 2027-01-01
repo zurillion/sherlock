@@ -236,8 +236,8 @@ porcino di Carl Barks: qui restano solo lo spunto e il carattere, in un corpo um
   verdi, cravatta a farfalla verde a pallini, bombetta chiara. Alla catena dell’orologio un
   artiglio di tigre.
 - **In mano**: un bastone nodoso con la testa di legno appesantita col piombo.
-- **Il colpo**: al cancello, verso le due e venti, sta dietro l’agente. Alza il bastone tenendolo dalla parte sottile, così tutto il peso del pomo va avanti; poi fa un passo e lo abbatte sull’elmetto a braccio teso, che gli passa davanti alla faccia. Il pollice è verso il pomo, il palmo dalla nostra parte. Il
-  lampo e le stelline sono quelli dei fumetti. È una scena in tre parti, che va avanti col mouse.
+- **Il colpo**: al cancello, verso le due e venti, sta dietro l’agente. Alza il bastone tenendolo dalla parte sottile, così tutto il peso del pomo va avanti; poi salta e lo abbatte sull’elmetto a braccio teso, che gli passa davanti alla faccia. I piedi sono staccati da terra apposta: un ginocchio avanti, l’altra gamba distesa dietro, le falde del cappotto che volano, l’ombra rimasta giù. Il pollice è verso il pomo, il palmo dalla
+  nostra parte: le dita partono da dietro il legno, gli passano sopra e si chiudono davanti. La scia del bastone, i trattini e la polvere del salto, il lampo e le stelline sono quelli dei fumetti. È una scena in tre parti, che va avanti col mouse.
 - **Sconvolto**: nella biblioteca di Mrs Jones (94) è pallido e sudato, la bombetta in mano, un fazzoletto
   nell’altra.
 - **In cab**: le due mani sul pomo del bastone, il soprabito che invade il posto degli altri.

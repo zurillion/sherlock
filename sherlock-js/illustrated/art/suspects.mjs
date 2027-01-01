@@ -2,7 +2,7 @@
 // and Major Ffoulkes. Same measures as the others: centimetres, feet at the origin.
 import { INK } from './kit.mjs';
 import { ear, bowler, topHat } from './heads.mjs';
-import { VIEW, cigarette, folded, gloves, pocketWatch, reach, ring, BUILD, knob } from './hands.mjs';
+import { VIEW, cigarette, folded, gloves, hand, pocketWatch, reach, ring, BUILD, knob } from './hands.mjs';
 import { GOLD, tube, shoe, neck, checks, sideLegs, sideSkirt, waist } from './parts.mjs';
 
 const WHITE = '#f3ead6', DARK = '#1a0f1c';
@@ -195,13 +195,13 @@ function bow(f, x, y, { loose = false } = {}) {
   f.put({ x, y, turn: loose ? -16 : 0 }, () => { for (const k of [-1, 1]) { const s = f.shape([[k * 1.4, 1.4], [k * 5, 4.4], [k * 10.4, 5.4], [k * 11.4, 0], [k * 10, loose ? -7 : -5], [k * 5, -3.6], [k * 1.4, -1.6]], GREEN, { sw: .5 }); f.inside(s, () => { for (const a of [4, 7.6]) for (const b of [-3, .4, 3.6]) f.dot(k * a, b, .55, WHITE); }, { sw: .5 }); f.line([[k * 2.4, 0], [k * 6, .9]], { sw: .34 }); } f.shape([[-2, 2], [2, 2], [2.2, -2.2], [-2.2, -2.2]], '#24543a', { sw: .5 }); });
 }
 const flap = [[[14, 128], [22.6, 137.4], [21, 143], [17, 152.6], [11.6, 157], [9, 153.6], [12.6, 146], [12.4, 138]], [[-14, 127.6], [-23.4, 137], [-21.4, 143], [-17.6, 153], [-12, 157.6], [-9.2, 153.6], [-13, 146], [-12.6, 138]]], LOW = [[[13.6, 146], [19.8, 142.6], [25.6, 131, 1], [22.4, 98, 1], [18.4, 116], [13, 134]], [[-13.6, 146], [-20.4, 142.6], [-26.6, 131, 1], [-22.6, 97, 1], [-19, 116], [-13, 134]]];
-/** The coat, wide open: a big collar turned up, broad lapels. */
-function majorCoat(f) {
-  const right = f.shape([[9, 151], [18, 147.6], [28.4, 139.6], [30.4, 124], [30, 106], [31.4, 78], [32.4, 50, 1], [19, 46.6, 1], [20.6, 74], [22.4, 98], [21, 118], [15, 134]], RUST); f.shade(right, [[12, 150], [20, 134], [25, 118], [25.4, 98], [23.6, 44], [14, 44]], { op: 0, tone: .16 });
-  const left = f.shape([[-9, 151], [-18, 147.6], [-29.4, 139.6], [-32, 124], [-31.6, 106], [-33.4, 78], [-34.6, 50, 1], [-19.4, 45.6, 1], [-20.4, 74], [-22.6, 98], [-21.4, 118], [-15, 134]], RUST); f.shade(left, [[-42, 154], [-20, 148], [-22, 124], [-24.6, 100], [-27, 40], [-44, 40]], { tone: .3, gap: 1.8 });
-  f.lines([[[-25.4, 94], [-27, 70], [-27, 50]], [[26.4, 94], [27.4, 70], [27.4, 51]]], { sw: .45, op: .8 }); for (const y of [92, 78, 64]) { f.dot(24.8, y, 1.6, '#4a2a1a', .4); f.dot(-23.6, y, 1.6, '#4a2a1a', .4); }
-  const low = LOW;
-  for (const [i, l] of low.entries()) { const s = f.shape(l, RUST2, { sw: .56 }); if (i) f.shade(s, [[-30, 146], [-19, 140], [-20, 96], [-30, 96]], { op: 0, tone: .2, sw: .56 }); }
+/** The coat, wide open: a big collar turned up, broad lapels. `fly`: how far its skirts are blown behind him, when he leaps. */
+function majorCoat(f, fly = 0) {
+  const blown = l => fly ? l.map(([x, y, ...r]) => { const k = Math.max(0, (112 - y) / 62); return [x - fly * k ** 1.4, y + fly * .4 * k ** 1.6, ...r]; }) : l;
+  const right = f.shape(blown([[9, 151], [18, 147.6], [28.4, 139.6], [30.4, 124], [30, 106], [31.4, 78], [32.4, 50, 1], [19, 46.6, 1], [20.6, 74], [22.4, 98], [21, 118], [15, 134]]), RUST); f.shade(right, blown([[12, 150], [20, 134], [25, 118], [25.4, 98], [23.6, 44], [14, 44]]), { op: 0, tone: .16 });
+  const left = f.shape(blown([[-9, 151], [-18, 147.6], [-29.4, 139.6], [-32, 124], [-31.6, 106], [-33.4, 78], [-34.6, 50, 1], [-19.4, 45.6, 1], [-20.4, 74], [-22.6, 98], [-21.4, 118], [-15, 134]]), RUST); f.shade(left, blown([[-42, 154], [-20, 148], [-22, 124], [-24.6, 100], [-27, 40], [-44, 40]]), { tone: .3, gap: 1.8 });
+  f.lines([[[-25.4, 94], [-27, 70], [-27, 50]], [[26.4, 94], [27.4, 70], [27.4, 51]]].map(blown), { sw: .45, op: .8 }); for (const y of [92, 78, 64]) for (const x of [24.8, -23.6]) { const [[u, v]] = blown([[x, y]]); f.dot(u, v, 1.6, '#4a2a1a', .4); }
+  for (const [i, l] of LOW.entries()) { const s = f.shape(l, RUST2, { sw: .56 }); if (i) f.shade(s, [[-30, 146], [-19, 140], [-20, 96], [-30, 96]], { op: 0, tone: .2, sw: .56 }); }
   for (const i of [0, 1]) majorCollar(f, i);
 }
 function majorCollar(f, i) {
@@ -240,22 +240,35 @@ export function majorRaising(f) {
   f.line([[-31.8, 129], [-35.4, 131.8], [-39.6, 135.4]], { sw: .62 }).line([[-31, 131], [-26, 136.6], [-23.6, 145]], { sw: .4, op: .75 }); majorCollar(f, 1);
 }
 const majorFarArm = f => reach(f, { ...VIEW.hangFar, at: [37, 88], elbow: [38, 110, -2], ...FAT, cuff: [], skin: BRICK, pose: 'fist' }, (end, z) => tube(f, [[22, 139.6, 6], [34, 125, 7.8], [38, 109, 8], ...end], RUST, { tone: .22, sleeve: true, end: z }), { w: 6.6, turnup: { from: 2.2, to: 8, r: 7.4, fill: RUST2, sw: .55 } });
-/** The blow: a long step, all his weight behind the arm, which is stretched before his own face, and the lead of the knob at the end of it.
- *  The thumb is towards the knob, so that the palm is on our side, with the fingers that close before it. */
-export function majorStriking(f) {
-  // The far leg is forward and bears him, the near one pushes from behind.
-  const plaid = s => checks(f, s, { gap: 4.4, sw: .3, op: .55, edge: 0 });
-  shoe(f, 27.4, 9.4, { fill: '#4a2a1a', size: 1.08 }); shoe(f, -27.6, 9.6, { fill: '#4a2a1a', size: 1.08, turn: -14 }); f.shape([[-4, 98, 1], [14, 98, 1], [12, 72, 1], [-5, 72, 1]], DRILL, { sw: 0 });
-  tube(f, [[15, 100, 12.8], [20, 76, 12.4], [25.6, 44, 10], [27, 7, 8.4]], DRILL, { op: 0, pattern: plaid }); tube(f, [[-2.6, 98, 12], [-10, 77, 12.6], [-20, 44, 10.4], [-28.4, 7, 8.8]], DRILL, { op: 0, pattern: plaid }); f.lines([[[5, 77], [-2, 72]], [[5.6, 78], [11, 75]]], { sw: .4 });
-  f.put({ x: -8, y: 1, turn: -12 }, () => {
-    majorTrunk(f); majorCoat(f); bow(f, 1, 141); majorFarArm(f); f.put({ x: .6, y: 152, turn: -2 }, () => majorHead(f));
-    const grip = [32.7, 162.5], k = 71, top = swing(grip, -37.8, k);
-    reach(f, { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', bend: [[58, 84, 46], [60, 88, 48], [62, 90, 48], [66, 90, 46]], lean: [3, 1, -1, -3], thumb: [[.5, .62, -.6], [.1, .62, -.78], [-.42, .6, -.68]], point: [-.4, .9, 0], back: [.1, 0, -.99], elbow: [5, 144.5, -6], hold: [{ at: [0, 7.6, -2.6], over: -1.6, draw: f => f.put(top, () => penang(f)) }] },
-      (end, z) => tube(f, [[-24, 131, 9.6], [-9.5, 138.3, 9], [5, 144.5, 8.2], ...end], RUST, { tone: .3, sleeve: 'whole', end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
-    // The end of the stick comes out of the fist on the side of the palm, which is ours: it passes before the sleeve.
-    f.put(top, () => { const y0 = -k - 4.4, x = -1.6 + (y0 + 48) * .0375, edge = s => [[x + s, y0, 1], [-3.4 + s, -95.4, 1]], [a, b] = [edge(-1.45), edge(1.45)]; f.shape([...a, ...[...b].reverse()], '#7a4a26', { sw: 0 }); f.line(a, { sw: .55 }).line(b, { sw: .55 }); f.line([[-3.35, -90.6], [-3.5, -96.2]], { sw: 3.5 }).line([[-3.35, -90.8], [-3.5, -96]], { sw: 2.5, stroke: '#bdb9ae' }); });
-    // The seam goes round the shoulder, from the top of it to the armpit; the cloth pulls from there.
-    f.line([[-28.4, 140], [-22.6, 141.2], [-13.6, 146.4]], { sw: .62 }).line([[-28.8, 139.8], [-24.3, 130.9], [-19.7, 122.3]], { sw: .5 }).lines([[[-17, 128.4], [-9, 133], [-2, 135.4]], [[2, 139], [7, 141.6]]], { sw: .4, op: .7 });
+/** The blow: he leaps, with all his weight behind the arm, which is stretched before his own face, and the lead of the knob at the end of it.
+ *  The thumb is towards the knob and the palm on our side: the fingers come up behind the wood, go over it and close before it, and the
+ *  thumb closes on them. `aim`: where the knob begins, on the paper outside; `lift`: how high he leaps. */
+export function majorStriking(f, { aim, lift }) {
+  const plaid = s => checks(f, s, { gap: 4.4, sw: .3, op: .55, edge: 0 }), boot = (x, y, turn) => shoe(f, x, y, { fill: '#4a2a1a', size: 1.08, turn }), lean = 15, base = [-8, 1];
+  // The far knee comes up before him, the near leg trails behind the leap.
+  boot(33, 33, -24); f.shape([[0, 98, 1], [20, 98, 1], [9, 85, 1]], DRILL, { sw: 0 }); tube(f, [[14, 100, 12.8], [30, 78, 12.6], [35.4, 64, 11.4], [32.6, 31, 8.4]], DRILL, { op: 0, pattern: plaid });
+  boot(-37.6, 21.6, -52); tube(f, [[-2.6, 98, 12.4], [-9, 76, 12.6], [-18, 52, 11], [-35.6, 20.6, 8.6]], DRILL, { op: 0, pattern: plaid }); f.lines([[[5, 80], [-2, 74]], [[24, 70], [31, 66], [37, 67]], [[-24, 54], [-17, 50], [-10, 52]]], { sw: .4 });
+  f.put({ x: base[0], y: base[1], turn: -lean }, () => {
+    majorTrunk(f); majorCoat(f, 15); bow(f, 1, 141); majorFarArm(f); f.put({ x: 1, y: 154, turn: 4 }, () => majorHead(f));
+    const a = lean * Math.PI / 180, [p, q] = [aim[0] - base[0], aim[1] - lift - base[1]], knob = [p * Math.cos(a) - q * Math.sin(a), p * Math.sin(a) + q * Math.cos(a)];
+    // The arm: from the shoulder, up and forward, as long as it is.
+    const up = 31 * Math.PI / 180, u = [Math.cos(up), Math.sin(up)], on = (k, w = 0) => [-23 + u[0] * k - u[1] * w, 131 + u[1] * k + u[0] * w], elbow = on(30), grip = on(62, 2.4), k = Math.hypot(knob[0] - grip[0], knob[1] - grip[1]), top = swing(grip, -Math.atan2(knob[0] - grip[0], knob[1] - grip[1]) * 180 / Math.PI, k), held = [0, 5.1, -2.9];
+    // Where the hand points, across the wood and a little away from us, and where its back looks, so that the wood lies along the palm.
+    const rod = [(knob[0] - grip[0]) / k, (knob[1] - grip[1]) / k, 0], along = (88 + lean) * Math.PI / 180, point = [Math.cos(along) * .954, Math.sin(along) * .954, -.3], c = point[0] * rod[0] + point[1] * rod[1], s = Math.sqrt(1 - c * c), side = rod.map((v, i) => (v - c * point[i]) / s), back = [point[1] * side[2] - point[2] * side[1], point[2] * side[0] - point[0] * side[2], point[0] * side[1] - point[1] * side[0]];
+    const sleeve = ([a]) => {
+      const rim = ([x, y, w], s) => [x - u[1] * w * s, y + u[0] * w * s], over = [[-28.8, 140.2, 1], [-23.4, 145], on(13.5, 11.2), on(30, 8.8), [...rim(a, 1), 1]], under = [[-24.4, 115.4, 1], on(7.5, -12.4), on(17, -9.8), on(30, -8.6), [...rim(a, -1), 1]], seam = [[-28.8, 140.2], [-29.4, 133], [-28.4, 125], [-24.4, 115.4]];
+      const s = f.shape([...over, ...[...under].reverse(), seam[2], seam[1]], RUST, { sw: 0 }); f.shade(s, [[-30, 112], on(7, -4), on(18, -2.6), on(32, -2.4), on(56, -2), on(56, -14), on(20, -18)], { tone: .24, gap: 1.6, op: .45, sw: 0 });
+      f.line(over, { sw: .62 }).line(under, { sw: .62 }).line(seam, { sw: .45, op: .85 });
+      // The cloth pulls from the armpit, in the sleeve and in the coat.
+      f.lines([[[-23.6, 117.4], on(8, -6), on(15, -2)], [[-25, 119.6], on(3.4, -3), on(7, 2)], [[-24.6, 114.6], [-26.2, 108], [-26.4, 102]], [on(26, 7.4), on(29, 2.4), on(28.4, -1.6)], [on(33, -7.6), on(31.4, -3)]], { sw: .4, op: .7 });
+    };
+    const fist = { side: 'right', on: [grip, held], ...FAT, cuff: [], skin: BRICK, pose: 'rod', wraps: true, lean: [5, 1, -1, -2], thumb: [[.5, .62, -.6], [-.1, .7, -.7], [-.6, .66, -.45]], point, back, elbow: [...elbow, 3], hold: [{ at: held, over: -2.5, join: true, draw: f => f.put(top, () => penang(f)) }] };
+    reach(f, fist, sleeve, { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+    // The end of the stick comes out of the fist on the side of the palm, which is ours: it passes before the sleeve, and the fingers are still over it.
+    f.put(top, () => { const y0 = -k - 1, x = -1.6 + (y0 + 48) * .0375, edge = s => [[x + s, y0, 1], [-3.4 + s, -95.4, 1]], [a, b] = [edge(-1.45), edge(1.45)]; f.shape([...a, ...[...b].reverse()], '#7a4a26', { sw: 0 }); f.line(a, { sw: .55 }).line(b, { sw: .55 }); f.line([[-3.35, -90.6], [-3.5, -96.2]], { sw: 3.5 }).line([[-3.35, -90.8], [-3.5, -96]], { sw: 2.5, stroke: '#bdb9ae' }); });
+    const h = hand(f, { ...fist, only: 'after' });
+    // The lower side of the thumb and the ball of it, on the palm.
+    f.line([[1.5, 6.7], [2.2, 4.4], [2.1, 2.2], [1.5, .2]].map(([x, y]) => h.put([x, y, -2.4]).slice(0, 2)), { sw: .4, op: .75 });
   });
 }
 /** In front of the body, or among the pipes of the den: no swagger left. Pale, wet, the bow askew;

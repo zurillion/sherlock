@@ -334,7 +334,7 @@ Il gioco racconta in una riga che il maggiore stordisce l’agente da dietro, e 
 |---|---|
 | **Il brandy a chi è svenuto** | Dai racconti. In *The Empty House* Watson sviene, e rinviene con il sapore del brandy sulle labbra e Holmes chino su di lui con la fiaschetta in mano ([il testo](https://gutenberg.org/cache/epub/221/pg221-images.html)) |
 | **Il bastone pesante** | È quello che il maggiore ha sempre: un bastone appesantito col piombo c’è in *Silver Blaze* |
-| **Nostro** | La fiaschetta di Straker, di vetro in un fodero di cuoio; lui in ginocchio dietro l’agente; il lampo e le stelline del colpo, presi dai fumetti; il modo in cui gli agenti portano i corpi, in braccio e a piedi. Non abbiamo cercato fonti su come si portava via un corpo in campagna |
+| **Nostro** | La fiaschetta di Straker, di vetro in un fodero di cuoio; lui in ginocchio dietro l’agente; il salto del maggiore; il lampo, le stelline, la scia del bastone e la polvere del colpo, presi dai fumetti; il modo in cui gli agenti portano i corpi, in braccio e a piedi. Non abbiamo cercato fonti su come si portava via un corpo in campagna |
 
 ### Il viso di Watson
 

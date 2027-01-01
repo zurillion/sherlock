@@ -63,7 +63,7 @@ export const BLOW = APART / 100;
 /** The Major behind the policeman, who is on his feet at this point: the stick in the air, and then on the helmet. */
 export function blow(s, [x, y], z = 0) {
   const at = u => [x + u * s.cos, y - u * s.sin]; for (const pose of ['raised', 'struck']) place(s, `w7${pose[0]}`, [...at(-.5), z], false, { 'data-who': 7, 'data-at': 'gate', 'data-pose': pose }, f => struck(f, pose === 'struck'),
-    () => { for (const u of [-BLOW, 0]) s.poly(ring(...at(u), .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }); });
+    () => { for (const u of [-BLOW, 0]) s.poly(ring(...at(u), pose === 'struck' && u ? .28 : .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }); });
 }
 
 /** Everybody who can sit in an armchair. `frame` turns a point of the chair, (towards its near

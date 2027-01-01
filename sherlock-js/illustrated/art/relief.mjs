@@ -5,6 +5,7 @@ import { FLUSH, SHEEN, strakerTunic } from './bodies.mjs';
 import { elevenRaised, elevenStanding, elevenStruck } from './constables.mjs';
 import { BUILD, SHIRT, hand, reach } from './hands.mjs';
 import { strakerHead } from './heads.mjs';
+import { INK } from './kit.mjs';
 import { NAVY, tube } from './parts.mjs';
 import { majorRaising, majorStriking } from './suspects.mjs';
 
@@ -40,10 +41,28 @@ export function revived(f) {
 const star = (f, [x, y], n, r0, r1, fill, sw, turn = 0) => f.shape(Array.from({ length: 2 * n }, (_, i) => { const t = i * Math.PI / n + turn, r = i % 2 ? r0 : n > 5 ? r1 * (1 + .18 * Math.sin(i * 2.3)) : r1; return [x + Math.cos(t) * r, y + Math.sin(t) * r, 1]; }), fill, { sw });
 /** How far from each other their feet are: an arm, a stick and a step. */
 export const APART = 132;
-/** The Major behind the policeman, who hears nothing: the stick in the air, and then on the helmet, with the burst of the comics. */
+/** Ink that grows from nothing along an arc and ends full: the way that something has come. Round `c`, `r` from it, from the angle `a` to `b`, in degrees. */
+const swoosh = (f, [x, y], r, a, b, w, fill, op) => { const at = (t, q) => { const g = (a + (b - a) * t) * Math.PI / 180; return [x + Math.cos(g) * q, y + Math.sin(g) * q]; }, l = Array.from({ length: 9 }, (_, i) => i / 8); f.shape([...l.map(t => at(t, r + w * t / 2)), ...[...l].reverse().map(t => at(t, r - w * t / 2))].map((p, i) => i === 0 || i === 8 || i === 9 || i === 17 ? [...p, 1] : p), fill, { sw: 0, op }); };
+/** The Major behind the policeman, who hears nothing: the stick in the air, and then, with a leap, on the helmet, with the burst and the
+ *  lines of the comics: where the knob has passed, and where his feet have left the ground. */
 export function struck(f, down = true) {
-  const at = [30, 205]; if (down) { star(f, at, 11, 16, 29, '#f0b93a', .7, .2); star(f, at, 11, 10, 18, '#fff3c4', .45, .34); }
-  f.put({ x: 50 - APART, y: 6 }, () => down ? majorStriking(f) : majorRaising(f));
+  const at = [30, 205], x = 50 - APART, lift = 15;
+  if (down) {
+    const c = [x - 2, 146 + lift], r = Math.hypot(at[0] + 5 - c[0], at[1] + 3 - c[1]), now = Math.atan2(at[1] + 3 - c[1], at[0] + 5 - c[0]) * 180 / Math.PI;
+    f.shape([...Array.from({ length: 9 }, (_, i) => { const g = (now + 74 - i * 7.9) * Math.PI / 180; return [c[0] + Math.cos(g) * (r + 5), c[1] + Math.sin(g) * (r + 5)]; }), ...Array.from({ length: 9 }, (_, i) => { const g = (now + 10.8 + i * 7.9) * Math.PI / 180, q = r - 30 + 34 * (i / 8) ** 1.5; return [c[0] + Math.cos(g) * q, c[1] + Math.sin(g) * q]; })], '#fff3c4', { sw: 0, op: .5 });
+    for (const [q, a, w] of [[6, 80, 1.5], [-5, 70, 1.3], [-16, 56, 1.1], [-27, 42, .9]]) swoosh(f, c, r + q, now + a, now + 9, w, INK, .85);
+    star(f, at, 11, 16, 29, '#f0b93a', .7, .2); star(f, at, 11, 10, 18, '#fff3c4', .45, .34);
+  }
+  f.put({ x, y: down ? lift : 0 }, () => down ? majorStriking(f, { aim: [at[0] - x, at[1]], lift }) : majorRaising(f));
   f.put({ x: 50 }, () => down ? elevenStruck(f) : elevenStanding(f)); if (!down) return;
   for (const [x, y, r, t] of [[68, 208, 4.6, .3], [78, 195, 3.6, .7], [77, 214, 3, .1]]) star(f, [x, y], 5, r * .42, r, '#f0b93a', .45, t);
+  leap(f, x);
+}
+/** What the leap leaves behind: the dust where he took off, and the air under his soles. */
+function leap(f, x) {
+  for (const [a, b, c, w] of [[[-66, 6], [-58, 14], [-46, 23], 2], [[-54, 3], [-45, 11], [-33, 18], 2.1], [[-34, 2], [-27, 8], [-18, 13], 1.7], [[6, 6], [13, 15], [23, 25], 2], [[20, 5], [26, 13], [34, 21], 1.7]]) { const p = [a, b, c].map(([u, v]) => [x + u, v]), n = (q, k) => [q[0] - .6 * k, q[1] + .8 * k]; f.shape([[...p[0], 1], n(p[1], w * .4), [...n(p[2], w / 2), 1], [...n(p[2], -w / 2), 1], n(p[1], -w * .4)], '#fff3c4', { sw: .42 }); }
+  // A cloud is one line round many balls.
+  const cloud = l => { for (const [u, v, q] of l) f.dot(x + u, v, q, '#e9dbb6', .9); for (const [u, v, q] of l) f.dot(x + u, v, q - .2, '#e9dbb6'); };
+  cloud([[-84, 2.6, 2.6], [-79.6, 4, 3.8], [-73.4, 5.4, 5], [-66.6, 3.8, 4], [-61.6, 2.2, 2.6]]); cloud([[-91, 6.4, 1.5], [-88.8, 7.2, 1.9]]); cloud([[-67, 12.6, 1.8], [-64, 14, 2.3], [-60.8, 13.4, 1.7]]);
+  f.lines([[[-76.6, 4.4], [-74.6, 7.4], [-71.4, 7]], [[-68, 3.4], [-66, 5.2], [-64, 4.4]]].map(l => l.map(([u, v]) => [x + u, v])), { sw: .4, op: .7 });
 }
