@@ -110,7 +110,7 @@ export function oldStanding(f) {
   shoe(f, 11.6, 9.4, { fill: BOOT }); shoe(f, -9.4, 8.4, { fill: BOOT }); tube(f, [[9.4, 40, 8.2], [11.8, 25, 7.8], [11.2, 7.4, 7.2]], TROUSERS); tube(f, [[-9.4, 40, 8.8], [-8, 25, 8.4], [-9, 6.4, 7.8]], TROUSERS);
   f.lines([[[6, 13], [11, 11], [17, 12.6]], [[8, 18], [13, 16.4]], [[-15, 12.4], [-9, 10], [-3, 11.4]], [[-12, 17.6], [-6, 16]]], { sw: .42, op: .8 });
   // The far arm, behind the chest and the stick.
-  const knob = [25.8, 103], foot = [30.6, .6]; leaning(f, knob, foot, { far: [[18, 133, 6.6], [29.4, 121, 7.4], [34.4, 108, 6.8]] });
+  const knob = [25.8, 103], foot = [30.6, .6]; leaning(f, knob, foot, { far: [[18, 133, 6.6], [29.4, 121, 7.4], [34.4, 108, 6.8]] }); if (f.back) patch(f, 33, 109.4, 3.8, 4.6, -14, MOSS);
   f.put({ x: 13, y: 139 }, () => collar.behind(f));
   const coat = f.shape([[2, 142.6], [-5, 142], [-13, 137], [-18.8, 128], [-20.6, 115], [-18.8, 101], [-18.6, 84], [-20.4, 60], [-23, 38], [-24, 27, 1], [-15, 23.8], [-5, 22], [4, 21.6], [9.4, 21.8, 1], [15, 22.4], [22.4, 25, 1], [22, 42], [19.8, 62], [17, 84], [16.6, 98], [19, 112], [21.6, 124], [21, 131.6], [16, 137], [9, 141]], ULSTER);
   plaid(f, coat, [[-16, 142], [-21, 116], [-19, 86], [-22, 54], [-25, 22]], [[20, 140], [21.6, 116], [17, 86], [21, 54], [23, 21]], { across: 8, along: 22, bow: 1.6 });
@@ -118,12 +118,12 @@ export function oldStanding(f) {
   f.inside(coat, () => f.shape([[-24, 96], [20, 98], [19, 88.6], [4, 85], [-24, 85]], SHADE, { sw: 0, op: .22 }), { sw: .62 });
   // The edge of the front, the buttons, and the folds that fall from the chest and the seat.
   f.line([[10.6, 109], [8.6, 90], [8.4, 60], [9.4, 22]], { sw: .62 }).lines([[[-8, 86], [-10.6, 60], [-13, 28]], [[1.4, 84], [-.4, 58], [-1, 30]], [[15, 84], [16.6, 58], [18, 30]], [[-15.4, 80], [-17.4, 58], [-19.4, 38]]], { sw: .44, op: .8 });
-  for (const y of [82, 66, 50]) { f.dot(12.2, y, 1.5, '#2c1c12', .4); f.dot(11.8, y + .4, .4, '#8b7355'); }
-  patch(f, -6.4, 47, 4.6, 5.6, 6, RUST); patch(f, 15.4, 38.6, 3.4, 4.4, -5, MOSS);
+  for (const y of [82, 66, 50]) { const x = f.back ? 5 : 12.2; f.dot(x, y, 1.5, '#2c1c12', .4); f.dot(x - .4, y + .4, .4, '#8b7355'); }
+  f.own(-1, () => patch(f, -6.4, 47, 4.6, 5.6, 6, RUST)); f.own(-1, () => patch(f, 15.4, 38.6, 3.4, 4.4, -5, MOSS));
   f.put({ x: 13, y: 139 }, () => collar.front(f));
   // The near arm: down to the elbow, then forward to the knob.
   leaning(f, knob, foot, { near: [[-11, 133, 7], [-17.4, 116, 7.6], [-13, 98, 7.6]] });
-  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-21, 108], [-17.4, 106.6]]], { sw: .42, op: .85 }); patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
+  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-21, 108], [-17.4, 106.6]]], { sw: .42, op: .85 }); if (!f.back) patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
   f.put({ x: 13, y: 139, turn: -4 }, () => oldHead(f));
 }
 
@@ -132,7 +132,7 @@ export function oldStanding(f) {
 const flank = (f, points) => { f.shade(f.shape(points, ULSTER, { sw: 0 }), points.map(([x, y]) => [x * 1.2 - 4, y * 1.2 - 16]), { op: .35, tone: .42, sw: 0 }); };
 export function oldSeated(f, { knob, foot, lap }) {
   const chin = [9, 101], [x, y] = knob; flank(f, [[12, 96], [18, 95], [Math.max(29, x + 11) - 3, 82], [Math.max(29, x + 12) - 3, 66], [22, 52], [8, 52]]); f.put({ x: chin[0], y: chin[1] }, () => trunk(f, { lean: 1, low: -48 })); lap();
-  leaning(f, knob, foot, { below: 16, size: .96, seated: true, far: [[16.4, 93, 5], [Math.max(29, x + 11), 80, 6.6], [Math.max(29, x + 12), 68, 6.6]], near: [[-12.8, 94.6, 5.4], [-19.4, 81, 7.6], [-16, 68.6, 7.2]] }); patch(f, -20.4, 72, 3.6, 4.2, 24, MOSS); f.put({ x: chin[0], y: chin[1] }, () => seam(f)); f.put({ x: chin[0], y: chin[1], turn: -3 }, () => oldHead(f));
+  leaning(f, knob, foot, { below: 16, size: .96, seated: true, far: [[16.4, 93, 5], [Math.max(29, x + 11), 80, 6.6], [Math.max(29, x + 12), 68, 6.6]], near: [[-12.8, 94.6, 5.4], [-19.4, 81, 7.6], [-16, 68.6, 7.2]] }); patch(f, ...(f.back ? [Math.max(29, x + 12) + 1, 72, 3.3, 4, -8] : [-20.4, 72, 3.6, 4.2, 24]), MOSS); f.put({ x: chin[0], y: chin[1] }, () => seam(f)); f.put({ x: chin[0], y: chin[1], turn: -3 }, () => oldHead(f));
 }
 /** On a bench, from the side. */
 export function oldPassenger(f, { lap }) {

@@ -172,7 +172,7 @@ di un cab o di un treno resta fermo lì sopra.
   guarda o di lato, e per quella che starebbe nel quadro ma è nascosta da un muro o da un mobile. Il clic fa come per le
   altre: apre la porta, anche se non si vede, poi la attraversa. La freccia è disegnata come se fosse sul pavimento e punta
   dove sta l’uscita secondo la pianta (`behind` in `exits.json`, in gradi). Quando è accesa vince su chi le sta sotto. Dove le
-  uscite che non si vedono sono due (60, 73 e 79) le frecce sono due, una accanto all’altra: quella puntata si accende,
+  uscite che non si vedono sono due (73 e 79) le frecce sono due, una accanto all’altra: quella puntata si accende,
   l’altra resta velata, e il cartellino dice la direzione.
 - **Quante**: si arriva con un clic dovunque porti un’uscita del gioco. Su 199 ne manca una, il NORTH del corridoio a
   pianterreno dei Brown (69): porta dove porta già la scala, che si può cliccare.
@@ -236,8 +236,9 @@ Tre scelte nostre:
   Le strade nominate restano con la partita, nella sua cronologia (`src/command-history.mjs`): passano per i salvataggi, per la
   scheda ricaricata e da una pagina all’altra. Una partita salvata prima di questa modifica conosce solo quelle visitate.
 
-- **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha visto le persone ed esaminato le cose di cui parla. Quelle sul
-  maggiore bastano dopo averlo visto, o dopo essere stati nella fumeria: più tardi Lestrade lo arresterebbe prima di sentirle.
+- **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha visto le persone ed esaminato le cose di cui parla. Che il
+  maggiore frequenti la fumeria si può dire solo dopo esserci stati: è un’ipotesi, che lui conferma di notte. Aspettare la sua
+  confessione di solito sarebbe tardi, perché Lestrade sta già arrivando.
 - **Giuste e sbagliate stanno insieme.** Il menu non dice quali sono vere: lo dice Lestrade.
 
 Con l’opzione accesa si può vincere senza scrivere niente. Lo prova `test/mouse-victory.test.mjs`, che rigioca una partita di 566

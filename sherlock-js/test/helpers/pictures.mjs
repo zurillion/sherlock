@@ -18,7 +18,7 @@ const LAYERS = { 8: { object: [22, 23, 24], gate: [21] }, 9: { object: [14, 101]
 // The houses of Leatherhead: also what shows through a door, an opening or the hole of the stairs.
 export const HOUSES = { 56: [[76, 77], [19, 69]], 57: [[90], [50, 69, 89]], 58: [[90], [89]], 59: [[], [50, 74]], 61: [[76, 77, 78], [102]], 64: [[60], [45, 48]], 65: [[], [50]], 66: [[], []], 67: [[60], [48, 49]], 68: [[60], [49, 50]], 69: [[61], [52, 54]], 70: [[], [51, 53, 55]], 71: [[], [55]], 72: [[61, 64, 65], [54, 56, 62]], 73: [[61], [51, 56]], 74: [[], [52]], 75: [[], [53]], 94: [[67, 71, 72], [66, 68]], 95: [[67, 71], [66]], 96: [[], [19, 49, 69]], 97: [[71, 72], [68, 69]], 98: [[], [50]], 99: [[], [49, 50]], 100: [[], [70]], 101: [[], [70]] };
 // The places in the open air of Leatherhead: only what is seen from there has a layer.
-export const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [74]], 62: [[], []], 63: [[], [45]], ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => [76 + i, [[], []]])), 81: [[], [75]], 88: [[46, 47], []], 93: [[], [19]] };
+export const OPEN = { 51: [[], [19]], 52: [[], [73, 75]], 60: [[], [73, 74]], 62: [[], []], 63: [[], [45]], ...Object.fromEntries(Array.from({ length: 18 }, (_, i) => [76 + i, [[], []]])), 81: [[], [75]], 88: [[46, 47], []], 93: [[], [19]] };
 // Portman Street, and the rooms of Tricia Fender.
 export const PORTMAN = { 45: [[], [103]], 46: [[], [55, 103]], 47: [[87, 88], [50, 51, 55, 86]], 48: [[], [50]], 49: [[], [51]] };
 // The other streets and stations of London, and the houses that open on them.

@@ -7,7 +7,7 @@ export const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a5
 /** A sleeve, a trouser leg: the left side of it in shade. A sleeve grows out of the
  *  shoulder: it begins at the armhole, a thin seam, and its inner edge is drawn only from the armpit down. */
 export function tube(f, points, fill, { tone = .24, gap = 1.6, op = .45, k = .1, sleeve = false, pattern, end = 0 } = {}) {
-  const [a, b] = edges(points), hem = rim(points, end), down = points.at(-1)[1] < points[0][1], left = down ? b : a; let [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b];
+  const [a, b] = edges(points), hem = rim(points, end), down = points.at(-1)[1] < points[0][1], left = down !== !!f.swapped ? b : a; let [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b];
   // A sleeve is sewn to the coat: it begins at the armhole, from the top of the shoulder to the armpit, and never covers the lapel.
   // `whole`: one whose beginning is hidden by something else keeps its whole length.
   const top = sleeve && sleeve !== 'whole' && f.shoulder(fill, points[0], outer, [...outer, ...[...armpit].reverse()]); if (top) { outer = [...top, ...outer.slice(1)]; armpit = [[armpit[1][0], armpit[1][1], 1], ...armpit.slice(2)]; }
@@ -40,7 +40,7 @@ export function forearm(f, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6, en
  *  the shoulder. It gives the line of the shoulder, from the seam outwards, that goes on without a break along the arm. */
 export function limb(f, points, fill, { tone = .22, gap = 1.5, op = .42, pattern, round = .8, set } = {}) {
   const [a, b] = edges(points), [[x, y, w], [u, v]] = points, l = Math.hypot(x - u, y - v) || 1, plain = q => q.map(([p, r], i) => i ? [p, r, ...(i === q.length - 1 ? [1] : [])] : [p, r]);
-  const tip = [x + (x - u) / l * w * round, y + (y - v) / l * w * round], sw = set ? 0 : .62, [outer, armpit] = x < 0 ? [b, a] : [a, b], s = f.shape(set ? [...set, ...plain(outer).slice(1), ...plain(armpit).reverse()] : [tip, ...plain(a), ...plain(b).reverse()], fill, { sw }), left = points.at(-1)[1] < y ? b : a;
+  const tip = [x + (x - u) / l * w * round, y + (y - v) / l * w * round], sw = set ? 0 : .62, [outer, armpit] = x < 0 ? [b, a] : [a, b], s = f.shape(set ? [...set, ...plain(outer).slice(1), ...plain(armpit).reverse()] : [tip, ...plain(a), ...plain(b).reverse()], fill, { sw }), left = points.at(-1)[1] < y !== !!f.swapped ? b : a;
   if (pattern) f.inside(s, () => pattern(points), { sw });
   const out = points.map(([p, r], i) => [p + (left[i][0] - p) * 2.2, r + (left[i][1] - r) * 2.2]), mid = points.map(([p, r], i) => [p + (left[i][0] - p) * .1, r + (left[i][1] - r) * .1]); out[0][1] += w; mid[0][1] += w;
   f.shade(s, [...out, ...mid.reverse()], { tone, gap, op, sw });
@@ -64,11 +64,14 @@ export function neck(f, x, y, skin, w = 5.4) {
   const k = w / 5.4, s = f.shape([[x - 4.5 * k, y + 8], [x - 4.1 * k, y + 3], [x - 4.3 * k, y - 2], [x - 5.8 * k, y - 6.4], [x + 4.4 * k, y - 6.4], [x + 3.1 * k, y - 2], [x + 3 * k, y + 2], [x + 4 * k, y + 5]], skin, { sw: .5 });
   f.inside(s, () => f.shape([[x - 7, y + 9], [x + 6, y + 6], [x + 5, y + 1.4], [x, y - .6], [x - 2.4, y - 3], [x - 3, y - 7], [x - 8, y - 7]], '#1a0f1c', { sw: 0, op: .28 }), { sw: .5 });
 }
-/** Standing collar and tie; origin at the neck. */
-export function collar(f, x, y, tie) {
+/** Standing collar and tie; origin at the neck. `shirt` is what shows of the shirt, a shape already drawn: the tie goes down in it, and ends where the waistcoat or the coat closes over it. */
+export function collar(f, x, y, tie, shirt) {
+  f.inside(shirt, () => f.put({ x, y }, () => {
+    const s = f.shape([[-.8, -5, 1], [2.8, -5, 1], [3.3, -10], [4.4, -18], [5.2, -40, 1], [-3.6, -40, 1], [-2.5, -18], [-1.3, -10]], tie, { sw: .5 }); f.shade(s, [[-6, -4], [-.4, -6], [-.3, -18], [-1, -42], [-8, -42]], { op: 0, tone: .24, sw: .5 }); f.line([[1.4, -7.6], [2.2, -12.4]], { sw: .36 }); f.dot(1.2, -14, .7, GOLD, .3);
+  }), { sw: .5 });
   f.put({ x, y }, () => {
     f.shape([[-5, 1.8], [-5.8, -3.6], [-1.6, -7.4], [1.4, -5.4], [5, -6.6], [4.2, -.2], [1.8, -2.4], [-1.8, -1.4]], LINEN, { sw: .5 });
-    f.shape([[-1.2, -3.8], [2.4, -3.8], [3, -7], [4.6, -15], [1, -19], [-2, -15], [-1, -7]], tie, { sw: .5 }); f.line([[-1, -7], [1.2, -6.4], [3, -7]], { sw: .4 }); f.dot(1.4, -11, .7, GOLD, .3);
+    f.shape([[-1.5, -3.6], [2.7, -3.6], [3, -5.4], [2.3, -8.6], [-.3, -8.6], [-1.6, -5.6]], tie, { sw: .5 });
   });
 }
 export const checks = (f, s, { gap = 5, sw = .3, op = .7, edge } = {}) => f.inside(s, () => { f.hatch(s, { angle: 90, gap, sw, op }); f.hatch(s, { angle: 0, gap, sw, op }); }, { sw: edge });

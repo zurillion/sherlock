@@ -26,9 +26,14 @@ export function inTheWay({ x, k, side, pose }, other, far) {
   const half = 27 * other.k, cover = (at, w) => Math.max(0, Math.min(at + w, other.x + half) - Math.max(at - w, other.x - half)) / (2 * w), body = cover(x, BEHIND[pose] * k), near = 1 - Math.min(1, Math.abs(other.k / k - 1) / .12);
   return other.k < k * .96 ? .5 * body * near + .12 * body : 1.4 * body + 4 * Math.max(0, body - .5) + 1.6 * cover(x + side * far * k, 7 * k) + 1.6 * cover(x + side * (far - 24) * k, 10 * k);
 }
+/** If he would be painted on the wrong side of another person: `after(o)` says whether his place in the drawing comes after them. Who is nearer to us has to come later, where the two touch. */
+export function outOfOrder({ x, k, side, pose, after }, o, far) {
+  if (!after || Math.abs(o.k / k - 1) < .04) return false; const reach = side * (far + 6) * k, back = -side * BEHIND[pose] * k, half = 30 * o.k;
+  return o.x + half > x + Math.min(reach, back) && o.x - half < x + Math.max(reach, back) && after(o) === o.k > k;
+}
 /** Of the places beside a thing, { x, y, k, side, pose, cost }, the best with the people who are there now. `glass` is how far before him and how high the lens is in each pose. */
 export function choose(places, others, glass) {
-  const cost = p => p.cost + others.reduce((sum, o) => sum + inTheWay(p, o, glass[p.pose][0]), 0); return places.reduce((best, p) => !best || cost(p) < cost(best) ? p : best, null);
+  const cost = p => p.cost + others.reduce((sum, o) => sum + inTheWay(p, o, glass[p.pose][0]) + (outOfOrder(p, o, glass[p.pose][0]) ? 3 : 0), 0); return places.reduce((best, p) => !best || cost(p) < cost(best) ? p : best, null);
 }
 /** Beside somebody who holds the thing, on the one side or on the other: as far from us as they are. `thing` is the rectangle round it. */
 export function besides(who, thing, glass, width = 1600) {
@@ -46,14 +51,14 @@ export function lensIn(box, read) {
     const scene = [...box.querySelectorAll('.scene')].at(-1) ?? box, svg = scene.querySelector('svg'), people = svg ? [...svg.querySelectorAll('[data-who]')].filter(g => shows(g) && there(g)) : [], me = people.find(g => g.dataset.at === 'standing' && g.dataset.who in HOLMES), at = me && standing(me); if (!at) return null;
     const { glass } = await read('lens/lens.json', 'json'), inverse = svg.getScreenCTM().inverse(), dress = HOLMES[me.dataset.who] ?? me.dataset.dress ?? 'street', table = glass[dress];
     const round = list => { const l = list.flatMap(g => bodyOf(g).filter(solid).map(e => e.getBoundingClientRect())).filter(b => b.width && b.height); if (!l.length) return null; const [p, q] = [new DOMPoint(Math.min(...l.map(b => b.left)), Math.min(...l.map(b => b.top))), new DOMPoint(Math.max(...l.map(b => b.right)), Math.max(...l.map(b => b.bottom)))].map(v => v.matrixTransform(inverse)); const r = { left: Math.max(0, p.x), top: Math.max(0, p.y), right: Math.min(1600, q.x), bottom: Math.min(720, q.y) }; return r.right > r.left && r.bottom > r.top ? r : null; };
-    const others = people.filter(g => !(g.dataset.who in HOLMES)).map(g => { const p = g.dataset.at === 'standing' && standing(g); if (p) return p; const r = round([g]); return r && { x: (r.left + r.right) / 2, k: (r.bottom - r.top) / 130 }; }).filter(Boolean);
+    const others = people.filter(g => !(g.dataset.who in HOLMES)).map(g => { const p = g.dataset.at === 'standing' && standing(g); if (p) return { ...p, node: g }; const r = round([g]); return r && { x: (r.left + r.right) / 2, k: (r.bottom - r.top) / 130 }; }).filter(Boolean);
     // The places of a thing are good while it is there; a staircase or a bridge has no name in the drawing, and is always there.
     const train = e => / train$/.test(e.name), drawn = e => train(e) ? [...svg.querySelectorAll('[data-train="near"]')].filter(g => !g.getAttribute('filter')) : [e.id].flatMap(id => [...svg.querySelectorAll(`[data-object="${id}"], [data-gate="${id}"], [data-thing="${id}"], [data-cab="${id}"]`)]);
     const look = e => {
       if (!e || e.person) return null; const all = drawn(e), here = all.filter(there), held = here.map(g => g.closest('[data-who]')).find(Boolean); if (all.length && !here.length) return look(entities.find(o => o?.id === e.parent));
       const thing = round(here), slots = here.map(g => g.dataset.slot), marks = [...svg.querySelectorAll(`[data-spot="${train(e) ? 'train' : held?.closest('[data-object]')?.dataset.object ?? e.id}"]`)].filter(g => !g.dataset.slot || slots.includes(g.dataset.slot));
       // What somebody has in their hands he looks at beside them.
-      const holder = held?.dataset.at === 'standing' && thing && standing(held), places = holder ? besides(holder, thing, table).map(p => ({ ...p, before: held.nextSibling })) : marks.map(g => { const [x, y, k, side, pose, cost] = g.dataset.put.split(' '); return { x: +x, y: +y, k: +k, side: +side, pose, cost: +cost, before: g }; });
+      const holder = held?.dataset.at === 'standing' && thing && standing(held), places = holder ? besides(holder, thing, table).map(p => ({ ...p, before: held.nextSibling })) : marks.map(g => { const [x, y, k, side, pose, cost] = g.dataset.put.split(' '); return { x: +x, y: +y, k: +k, side: +side, pose, cost: +cost, before: g, after: o => Boolean(o.node && o.node.compareDocumentPosition(g) & 4) }; });
       const place = choose(places, holder ? others.filter(o => o.x !== holder.x) : others, table); return place ? { place, thing } : look(entities.find(o => o?.id === e.parent));
     };
     // What is not in the picture and is small he has on him, or has taken in his hand; and of the rest there is nothing to look at.

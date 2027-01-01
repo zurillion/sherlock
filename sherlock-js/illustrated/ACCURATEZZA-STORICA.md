@@ -309,6 +309,23 @@ Rifatte tutte il 1º gennaio 2027, dopo la revisione chiesta da chi gioca: prima
 - *Misure*: la mano tipo è lunga 19,2 centimetri e larga 8,7, con le falangi in proporzione, come la media di [uno studio del 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3609902/). È un campione piccolo, cinque giovani uomini di oggi: serve per le proporzioni, non dice nulla sull’epoca.
 - *Nostro*: le mani di tutti gli altri. Seguono il corpo e il mestiere: larghe per i cabbie e per Straker, nodose per il giardiniere, sottili per Basil, Daphne e Tricia.
 
+### Che cosa sta a destra e che cosa a sinistra
+
+Le figure si girano riflettendole. Il 1º gennaio 2027, su richiesta di chi gioca, abbiamo cercato che cosa non deve cambiare lato.
+
+| Che cosa | Dove sta | Da dove viene |
+| --- | --- | --- |
+| Fede di Mrs Jones | Anulare sinistro | Il rito del [*Book of Common Prayer*](https://www.eskimo.com/~lhowell/bcp1662/occasion/marriage.html) |
+| Fascia di servizio degli agenti | Avambraccio sinistro | Dal 1830 al 1968: [Wikipedia](https://en.wikipedia.org/wiki/Duty_armband), [un sito di storia della polizia](https://ploddinthesquaremile.co.uk/the-duty-band) |
+| Abbottonature | Gli uomini la sinistra sopra la destra, le donne il contrario | [Smithsonian](https://www.smithsonianmag.com/smart-news/heres-why-mens-and-womens-clothes-button-opposite-sides-180957361/), [Today I Found Out](https://www.todayifoundout.com/index.php/2014/06/mens-womens-shirts-pants-buttons-opposite-sides-start/) |
+| Fiore di Basil | Risvolto sinistro | [Wikipedia](https://en.wikipedia.org/wiki/Boutonni%C3%A8re) |
+| Veste cinese | Si chiude a destra di chi la porta | [Wikipedia](https://en.wikipedia.org/wiki/Garment_collars_in_hanfu) |
+| Mano destra libera in pubblico | Per salutare | [Un galateo del tempo di Jane Austen](https://janeausten.org/gentlemen-etiquette.php), quindi di molto prima |
+
+*Nostri*: la mano del bastone di Basil e del maggiore, e il lato delle guarnizioni sui cappelli. Per questi non abbiamo trovato una fonte.
+
+**Cravatte**, corrette lo stesso giorno: finivano sul petto con una punta tonda. Ora scendono sotto il panciotto o la giacca, come fa una cravatta annodata; l’errore l’ha visto chi gioca. Nessuna fonte nuova.
+
 ### Il viso di Watson
 
 Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambiato.
@@ -429,7 +446,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | Case Jones: travi, montanti e calce, finestre a piombo, tappeti di stracci, coperta a toppe | Oakhurst, un po’ più agiata |
 | Marca «Broadwood» sul pianoforte | Il costruttore di Londra più noto; che fosse suo lo diciamo noi |
 | Motivi delle carte, quadri, soprammobili, colori dove l’originale tace | **Inventati**, nel gusto del tempo |
-| Il corpo sul divano sotto un lenzuolo, i vestiti sul pavimento | Il gioco dice che ci sono; il modo di mostrarli, senza crudezza, è nostro. Nostri anche i capelli biondi, la manica malva e la mano senza fede |
+| Il corpo sul divano sotto un lenzuolo, i vestiti sul pavimento | Il gioco dice che ci sono; il modo di mostrarli, senza crudezza, è nostro. Nostri anche la posa bocconi, i capelli biondi, il vestito malva e la mano senza fede |
 
 ### Gli oggetti della storia
 
@@ -488,7 +505,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | --- | --- | --- |
 | Panchina di ghisa con le felci (83) | Il modello «Fern and Blackberry», attribuito a Coalbrookdale, seconda metà del secolo: [National Trust](https://www.nationaltrustcollections.org.uk/object/608394.2), [Johnston Collection](https://explore.johnstoncollection.org/objects/1401). La registrazione del 1858 la dice solo [un antiquario](https://www.1stdibs.com/furniture/building-garden/garden-furniture/cast-iron-fern-blackberry-bench/id-f_703929) | Documentato il modello, semplificato il disegno |
 | Davanti alla villa quasi solo prato, con poche aiuole di forma semplice | Frank J. Scott, riassunto dalla [Mississippi State University](https://extension.msstate.edu/publications/landscape-design-for-homes-the-late-victorian-era-1860-1900) (fonte americana); ville inglesi: [English Heritage](https://www.english-heritage.org.uk/learn/story-of-england/victorian/victorians-landscape), [Sunnycroft](https://www.nationaltrust.org.uk/visit/shropshire-staffordshire/sunnycroft/the-garden-at-sunnycroft) | Documentato il gusto |
-| Cortile di Basil: pompa vicino alla porta, gabinetto in fondo, carbone, tinozza di zinco appesa | [Case prima del 1900](https://www.1900s.org.uk/pre-1900s-properties.htm), [la scullery](https://1900s.org.uk/1900s-scullery.htm): ricordi di case di città, un po’ più tarde | Documentato altrove |
+| Cortile di Basil: pompa vicino alla porta, gabinetto contro il muro a ovest, carbone, tinozza di zinco appesa. Che cosa stia dove lo decidiamo noi: dal 1º gennaio 2027 le cose lasciano vedere sia la porta della cucina sia il cancelletto | [Case prima del 1900](https://www.1900s.org.uk/pre-1900s-properties.htm), [la scullery](https://1900s.org.uk/1900s-scullery.htm): ricordi di case di città, un po’ più tarde | Documentato altrove |
 | I mattoni per terra e i fili del bucato nel cortile | Non abbiamo trovato una fonte | Ricostruito |
 | Tetto dei Jones ripido, con tegole piane d’argilla | [Tegole del Surrey e del Sussex](https://buildingconservation.com/articles/hangingtiles/hangingtiles.htm), [consigli del comune di Spelthorne](https://www.spelthorne.gov.uk/sites/default/files/migration/media/2306/Roof-Repairs-to-Historic-Buildings/pdf/advisory_leaflet_5_roof_repairs_to_historic_buildings.pdf) | Documentato |
 | Nessun campo da croquet | Era la moda di prima: [passa alla fine degli anni Settanta](https://www.english-heritage.org.uk/members-area/members-magazine/enjoying-the-outdoors-the-victorian-way/) | Documentato |
@@ -545,6 +562,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 1º gennaio 2027 | Che cosa sta a destra e che cosa a sinistra, con le fonti su fede, fascia di servizio, abbottonature, fiore e veste cinese. Cravatte corrette. La donna sul divano ora è bocconi. Nel cortile di Basil sono spostati pompa, gabinetto, bucato, tinozza e botte |
 | 1º gennaio 2027 | Le mani, rifatte tutte e diverse per ogni personaggio. Aggiunti il passo di Doyle sulle dita di Holmes e la fonte delle misure |
 | 1º gennaio 2027 | Le maniche sono cucite alla spalla e non coprono più baveri, risvolti, colli di pelliccia e pettorine: correzione del disegno, gli abiti restano gli stessi. Nessuna fonte nuova |
 | 1º gennaio 2027 | Holmes di tre quarti: il dorso del naso nasce dal sopracciglio più lontano da noi. Il bastone sta sempre nella mano sinistra, anche quando guarda a destra. Nessuna fonte nuova: la mano è una scelta di chi gioca |

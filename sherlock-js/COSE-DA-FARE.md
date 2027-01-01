@@ -44,10 +44,20 @@ testuale, e forse nemmeno la tastiera.
 - [ ] **Senza «no spoiler», scegliere voce per voce** che cosa vedere e che cosa no.
 - [x] **Attendere con un pulsante**, idea di chi gioca, del 1º gennaio 2027: clessidra, «1 min» e «5 min» prima dell’orologio. Nella
   barra sotto l’immagine per ora non va altro: il resto si decide quando si ridisegna l’interfaccia.
+- [x] **Le uscite che non si vedono**, segnalate da chi gioca il 1º gennaio 2027: in biblioteca (94), nella camera di Mrs Jones (101), sul suo
+  pianerottolo (100) e nel cortile di Basil (60) la vista è cambiata, e la porta o la scala ora si vedono e si cliccano. Anche i
+  cartelli di chi se ne va alle nostre spalle puntano dalla parte giusta.
+- [x] **Il suggerimento sulla fumeria**, segnalato da chi gioca il 1º gennaio 2027: «MAJOR FFOULKES VISIT OPIUM DEN» compare solo dopo che
+  Holmes è stato nella fumeria.
+- [x] **La lente davanti a Watson**, segnalata da chi gioca il 1º gennaio 2027 nella camera di Basil: chi è più lontano ora è disegnato prima, e lì Watson si è
+  spostato dal pianoforte.
 - [x] **Chi se ne va, e dove**, idea di chi gioca, del 1º gennaio 2027: un cartello con nome e direzione sull’uscita presa
   ([Chi se ne va](illustrated/README.md#chi-se-ne-va)).
 - [x] **Fumetti di chi non si vede**, difetto trovato da chi gioca il 1º gennaio 2027: al ponte, alla fine del giro di Lestrade,
   Straker parla nel minuto in cui se ne va. L’immagine era già quella senza di lui. Ora ci resta finché parla.
+- [ ] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entra a
+  prenderla. L’elenco completo dei 68 luoghi, l’uscita che c’è già nell’originale (le lanterne di un cab) e tre proposte sono in
+  [I luoghi bui di notte](LUOGHI-BUI.md). Da decidere quale.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.
@@ -106,12 +116,16 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Mani e polsini**, revisione chiesta da chi gioca il 1º gennaio 2027: dita di numero sbagliato, pose aperte che nessuno
     terrebbe, polsini vuoti, la sigaretta di Basil al contrario. Rifatte tutte, nelle 75 pose del catalogo e in quelle con la
     lente, con uno scheletro in tre dimensioni (`illustrated/art/hands.mjs`) e una misura diversa per ogni personaggio.
-  - [ ] **Che cos’altro cambia mano**: tutte le figure in piedi e sedute si girano riflettendole (`flip` in
-    `illustrated/art/cast.mjs`; il disegno lo sa da `back`). Da guardare il bastone di Basil e del maggiore, ciò che gli altri
-    tengono in mano, le abbottonature e la fede di Mrs Jones.
-  - [ ] **Il giornale di Watson sottobraccio**, e in strada l’altro braccio con la mano in tasca.
-  - [ ] **La testa del cadavere in biblioteca**, segnalata da chi gioca il 1º gennaio 2027: sembra un collo attaccato ai capelli. Il
-    viso non si deve vedere.
+  - [x] **Che cos’altro cambia mano**: bastoni, fede, fascia degli agenti, fiore, abbottonature, attrezzi e numeri ora restano dal loro
+    lato anche nelle figure girate ([le fonti](illustrated/ACCURATEZZA-STORICA.md#che-cosa-sta-a-destra-e-che-cosa-a-sinistra)).
+  - [x] **Il giornale di Watson**: sottobraccio la mano lo regge da sotto; quando lo legge i pollici stanno dietro il foglio.
+  - [x] **Il corpo in biblioteca**, segnalato da chi gioca il 1º gennaio 2027: rifatti la testa, di spalle, e tutto il resto dal collo in giù.
+  - [x] **Le cravatte**, segnalate da chi gioca il 1º gennaio 2027: finivano sul petto. Ora entrano nel panciotto.
+  - [ ] **Gli agenti con i corpi in braccio**, chiesto da chi gioca il 1º gennaio 2027: dalle tre del lunedì, con l’elmetto in testa. Le figure sono
+    disegnate, da approvare e mettere nel gioco.
+  - [ ] **L’agente tramortito, in più parti**, chiesto da chi gioca il 1º gennaio 2027: una scena che va avanti col mouse. L’agente a terra, Straker che si
+    china e lo rianima, l’agente in piedi che racconta. Una scena simile per il colpo del maggiore. Chi arriva prima o dopo vede l’agente
+    com’è in quel momento.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.

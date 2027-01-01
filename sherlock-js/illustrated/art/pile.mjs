@@ -2,7 +2,7 @@
 // eye decides which is painted first. Nothing has to be put in order by hand.
 import { box2 } from './kit.mjs';
 
-const EPS = 2e-3;
+const EPS = 2e-3, PERSON = /^person/;
 /** The pieces that hid each other in a circle, for the test: there must be none. */
 export const KNOTS = [];
 
@@ -33,12 +33,13 @@ export class Pile {
     for (const [i, p] of this.parts.entries()) {
       const v = p.foot.flatMap(([x, y]) => p.z.map(z => s.view([x, y, z]))); if (v.every(q => q[1] < .12)) continue;
       const c = v.map(q => s.flat([q[0], Math.max(q[1], .05), q[2]])), x = c.map(q => q[0]), y = c.map(q => q[1]), seen = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)];
-      if (seen[1] < win[0] || seen[0] > win[2] || seen[3] < win[1] || seen[2] > win[3]) continue; list.push({ ...p, i, seen, after: new Set() });
+      if (seen[1] < win[0] || seen[0] > win[2] || seen[3] < win[1] || seen[2] > win[3]) continue; list.push({ ...p, i, seen, far: Math.min(...v.map(q => q[1])), after: new Set() });
     }
     list.forEach((p, i) => { for (let j = i + 1; j < list.length; j++) { const q = list[j]; if (p.seen[0] > q.seen[1] || q.seen[0] > p.seen[1] || p.seen[2] > q.seen[3] || q.seen[2] > p.seen[3]) continue; let a = rests(p, q, eye), b = rests(q, p, eye); if (!a && !b && (p.core || q.core)) { const m = p.core ?? p, n = q.core ?? q; a = rests(m, n, eye); b = rests(n, m, eye); } if (a && b) continue; if (a || !b) q.after.add(p); else p.after.add(q); } });
+    // People come last, the farthest first, as soon as nothing else can go before them: so whoever goes among them later, bent over a thing, has behind him all that is farther.
     // `painted` keeps where in the drawing each piece begins and ends: who comes to look at a thing is put between two of them (spots.mjs).
     this.painted = []; const left = [...list]; while (left.length) {
-      let k = left.findIndex(p => !p.after.size); if (k < 0) { const walk = [left[0]]; for (;;) { const next = [...walk.at(-1).after][0], i = walk.indexOf(next); if (i >= 0) { KNOTS.push(`${this.name}: ${walk.slice(i).map(p => p.name || p.foot.flat().map(v => +v.toFixed(2)).join(' ')).join(' | ')}`); break; } walk.push(next); } k = left.reduce((b, p, i) => p.after.size < left[b].after.size ? i : b, 0); }
+      let k = left.findIndex(p => !p.after.size && !PERSON.test(p.name)); if (k < 0) k = left.reduce((b, p, i) => (p.after.size || b >= 0 && left[b].far >= p.far ? b : i), -1); if (k < 0) { const walk = [left[0]]; for (;;) { const next = [...walk.at(-1).after][0], i = walk.indexOf(next); if (i >= 0) { KNOTS.push(`${this.name}: ${walk.slice(i).map(p => p.name || p.foot.flat().map(v => +v.toFixed(2)).join(' ')).join(' | ')}`); break; } walk.push(next); } k = left.reduce((b, p, i) => p.after.size < left[b].after.size ? i : b, 0); }
       const [p] = left.splice(k, 1); p.from = s.out.length; p.draw(s); p.to = s.out.length; this.painted.push(p); for (const q of left) q.after.delete(p);
     }
     this.parts = []; return this;

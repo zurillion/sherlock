@@ -62,8 +62,8 @@ function gothicWindow(p, c, b, w, h, room, v, { lit, dim, up }) {
   } else p.rect(a - e - .1, b, w + 2 * e + .2, h + .3, { fill: S, stroke: v.ink, sw: .9 }).lines([[[a - e, z + .04], [a + w + e, z + .04]]], { sw: .7, stroke: v.ink });
   glazing(p, a, b, w, h, v, { lit, dim, panes: [w > 1.3 ? 3 : w > .9 ? 2 : 1, up ? 2 : 3], curtain: '#d9c9a0' });
 }
-/** A sash in a flat frame of stucco, with a small cornice. */
-function sashWindow(p, c, b, w, h, v, { lit }) { const a = c - w / 2, f = .13, C = v.c('#fbf4e0'); p.rect(a - f, b, w + 2 * f, h + f, { fill: C, stroke: v.ink, sw: .9 }); p.shift(0, 0, .08).rect(a - f - .06, b + h + f, w + 2 * f + .12, .1, { fill: C, stroke: v.ink, sw: .9 }).rect(a - f - .04, b - .12, w + 2 * f + .08, .12, { fill: v.c('#e9dfc4'), stroke: v.ink, sw: .9 }); glazing(p, a, b, w, h, v, { lit, dim: true, panes: [w > 1.4 ? 4 : 2, 4], curtain: '#e9e2cc' }); }
+/** A sash in a flat frame of stucco, with a small cornice. Near the eaves it is lower, so that the cornice stays under them: `spare` is what is free above it. */
+function sashWindow(p, c, b, w, room, v, { lit, spare = 99 }) { const h = Math.min(room, room + spare - .23), a = c - w / 2, f = .13, C = v.c('#fbf4e0'); p.rect(a - f, b, w + 2 * f, h + f, { fill: C, stroke: v.ink, sw: .9 }); p.shift(0, 0, .08).rect(a - f - .06, b + h + f, w + 2 * f + .12, .1, { fill: C, stroke: v.ink, sw: .9 }).rect(a - f - .04, b - .12, w + 2 * f + .08, .12, { fill: v.c('#e9dfc4'), stroke: v.ink, sw: .9 }); glazing(p, a, b, w, h, v, { lit, dim: true, panes: [w > 1.4 ? 4 : 2, 4], curtain: '#e9e2cc' }); }
 /** Small leaded panes between oak posts. */
 function casement(p, c, b, w, h, v, { lit }) { const a = c - w / 2, f = .1, O = v.c('#4a3426'), n = Math.max(1, Math.round(w / .55)); p.rect(a - f, b - f, w + 2 * f, h + 2 * f, { fill: O, stroke: v.ink, sw: 1 }); p.shift(0, 0, .07).rect(a - f - .05, b - f - .06, w + 2 * f + .1, .08, { fill: v.c('#5f4632'), stroke: v.ink, sw: .8 }); glazing(p, a, b, w, h, v, { lit, dim: true, lattice: v.k > 14, panes: [n, 1], frame: '#4a3426', curtain: '#b0563c', wood: '#4a3426' }); }
 
@@ -112,7 +112,7 @@ function basil(m, H) {
   const wall = plaster(H.wall, { plinth: .4 }), roof = tiles(H.roof, { gap: .12, wide: .22, ridge: '#54525c' }), soffit = paint('#cfc3a4'), edge = paint('#fbf4e0'), all = blocksOf(H);
   for (const b of all) block(m, b, FOOT, { wall, roof, soffit, edge, over: b.hip ? .45 : .25, verge: .2, tag: b.tag });
   for (const c of H.chimneys) chimney(m, c, FOOT, { brick: brick('#a86a4c', { stone: [[c[4] - 1, .1]] }), cap: paint('#e0d2ae'), pot: paint('#c98a5a') });
-  windows(m, H, all, (p, o, w, q) => sashWindow(p, w.t, o.b, o.w, o.h, q, { lit: o.lit }));
+  windows(m, H, all, (p, o, w, q) => sashWindow(p, w.t, o.b, o.w, o.h, q, { lit: o.lit, spare: w.room(o.b + o.h) }));
   // Down the corners of the front run the pipes of the gutter; a string course marks the floor.
   const D = H.floors[0].doors.find(d => d.gate === 19), W = wallAt(all, D.x, D.y, .1), a = W.t - D.w / 2, green = '#2f5a4a'; m.box([-.62, D.y - .8, FOOT], [-.02, D.y + .8, -.02], plaster('#c9bda0'), paint('#d8ccac'));
   m.detail(W.key, [a, 0, a + D.w, D.top], (p, q) => { const C = q.c('#fbf4e0'), k = p.shift(0, 0, .03); p.rect(a - .3, -.02, D.w + .6, D.top + .72, { fill: C, stroke: q.ink, sw: 1 }).lines([[a - .19, 0], [a - .1, 0], [a + D.w + .1, 0], [a + D.w + .19, 0]].map(([x]) => [[x, 0], [x, D.top + .5]]), { sw: .6, op: .6 }); p.shift(0, 0, .22).rect(a - .42, D.top + .7, D.w + .84, .14, { fill: C, stroke: q.ink, sw: 1 }); p.rect(a, D.top + .08, D.w, .4, { fill: m.night ? LAMPLIGHT : q.c('#66736c'), stroke: q.ink, sw: .8 }).lines([1, 2, 3].map(i => [[a + D.w * i / 4, D.top + .08], [a + D.w * i / 4, D.top + .48]]), { stroke: C, sw: 2.4 });

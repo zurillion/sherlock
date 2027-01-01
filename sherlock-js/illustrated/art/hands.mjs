@@ -61,10 +61,10 @@ const lined = (spec, gap, w, turnup) => ({ ...spec, inside: [{ from: gap, r: w, 
 export function folded(f, upper, r, spec, cloth, { gap = 2.9, w = 5, up = w + .5, turnup, ...look } = {}) {
   const [x, y] = spec.elbow; tube(f, [...upper, [x, y, r]], cloth, { sleeve: true, ...look }); const h = hand(f, lined(spec, gap, w, turnup)); forearm(f, [x, y, r], [h.sleeve(gap + 5, up), h.sleeve(gap, w)], cloth, { ...look, end: h.fore[2] }); if (turnup) band(f, h, turnup); return h;
 }
-/** Both hands on an open paper, closed on its edges: the thumb is on the side of who reads, and of the fingers, one above the other on our
- *  side, the first lies along the page. The arms are behind it. Near side first: `grips` where the hands are, `arms` from the shoulder to the elbow. */
+/** Both hands on an open paper, closed on its edges: the thumb is on the side of who reads, behind the page for us, and the four fingers, one
+ *  above the other, are on our side; the first lies along the page. The arms are behind it. Near side first: `grips` where the hands are, `arms` from the shoulder to the elbow. */
 export function reading(f, { grips, arms, sleeve, ...look }, paper) {
-  const AT = [.6, 8.6, -2.4], hands = [1, 0].map(i => { const k = i ? -1 : 1, spec = { side: i ? 'left' : 'right', point: [.15 * k, .05, 1], back: [-.85 * k, .05, .5], on: [grips[i], AT], pose: 'grip', elbow: [...arms[i].at(-1).slice(0, 2), -70], ...look, inside: [{ from: 2.9, r: 5.2, fill: 'cloth' }], hold: [{ at: AT, over: -2.4 }] }; return [i, spec]; });
+  const AT = [.6, 8.6, -2.4], hands = [1, 0].map(i => { const k = i ? -1 : 1, spec = { side: i ? 'left' : 'right', point: [.15 * k, .05, 1], back: [-.85 * k, .05, .5], on: [grips[i], AT], pose: 'grip', thumb: [[.3, .84, -.4], [.1, .1, -1], [0, .1, -1]], elbow: [...arms[i].at(-1).slice(0, 2), -70], ...look, inside: [{ from: 2.9, r: 5.2, fill: 'cloth' }], hold: [{ at: AT, over: -2.4 }] }; return [i, spec]; });
   for (const [i, spec] of hands) { const h = bones(spec), fore = unit([spec.elbow[0] - h.at[0], spec.elbow[1] - h.at[1], -70]), end = [h.at[0] + fore[0] * 2.9, h.at[1] + fore[1] * 2.9, 5.2]; sleeve([...arms[i], end], fore[2]); hand(f, { ...spec, only: 'before' }); }
   paper(); for (const [, spec] of hands) hand(f, { ...spec, only: 'after' });
 }

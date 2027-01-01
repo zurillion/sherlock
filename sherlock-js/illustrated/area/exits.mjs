@@ -126,7 +126,7 @@ function outlines(room, w, depth) {
   const l = w.world.map(p => s.cut(p, true)).filter(p => p.length > 2); return (w.hull && l.length ? [hull(l.flat())] : l).map(tidy).filter(p => p.length > 2);
 }
 /** Doors that the picture shows so much from the side that nobody would know them. */
-const FAINT = ['67 68', '100 96', '101 100'];
+const FAINT = ['67 68'];
 const known = (room, target) => MORE[`${room} ${target}`]?.() ?? doorway(room, target) ?? flight(room, target) ?? path(room, target);
 const wide = l => { const x = l.map(p => p[0]), y = l.map(p => p[1]); return size(l) > 350 && Math.max(...x) - Math.min(...x) > 15 && Math.max(...y) - Math.min(...y) > 9; };
 /** Where one goes to take a way out: the middle of a door, a path ten metres on, or the place where a road leads. */

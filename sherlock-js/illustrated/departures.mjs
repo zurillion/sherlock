@@ -26,21 +26,22 @@ export function departures(messages, state, entities) {
 export const signsNow = (old, fresh, state, entities) => [...old.filter(s => !fresh.some(f => f.who === s.who) && (s.into !== undefined ? entities[s.who].parent === s.into : s.out || !entities[s.who].rooms.includes(state.room))), ...fresh];
 
 /** Where the arrow of a sign ends, in the 1600 x 720 points of a picture: on a door, in the middle of a path. From `y`, that is the best place, it can go
- * down as far as `low`. A way that the picture does not show is behind who looks: the arrow goes out at the bottom, wherever there is room. Null if it is not drawn at all. */
+ * down as far as `low`. Of a way that the picture does not show one sees only which way it is, `turn` degrees from straight ahead, like the arrow on the floor: the sign is
+ * at the bottom, wherever there is room. Null if it is not drawn at all. */
 export function tipOf({ exit, out }, ways) {
-  const way = ways.find(w => (out ? w.out : exit && w.direction === exit.direction && w.target === exit.target)); if (!way) return null; if ('behind' in way) return { x: 800, y: 712, low: 712, free: true };
+  const way = ways.find(w => (out ? w.out : exit && w.direction === exit.direction && w.target === exit.target)); if (!way) return null; if ('behind' in way) return { x: 800, y: 712, low: 712, free: true, turn: way.behind };
   const points = (way.shapes?.length ? way.shapes : way.beyond ?? []).flat(); if (!points.length) return null; const xs = points.map(p => p[0]), ys = points.map(p => p[1]), top = Math.min(...ys), high = Math.max(...ys) - top, flat = way.kind === 'path' || way.kind === 'street';
   const y = Math.min(690, flat ? top + high / 2 : top + Math.min(high * .3, 70)); return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y, low: Math.max(y, Math.min(690, top + high * (flat ? .5 : .7))) };
 }
 /** Where a sign of this size goes, in the points of the screen: over the end of its arrow, higher up or to one side if somebody stands there. `people` are their rectangles, `taken` those of
- * the other signs. The result has the length of the arrow, and how far from the left side of the sign it starts; without a `tip` there is no arrow, and the sign stays at the bottom. */
+ * the other signs. The result has the length of the arrow, and how far from the left side of the sign it starts; without a `tip`, or with one that is `free`, there is no arrow, and the sign stays at the bottom. */
 export function placeOf({ width, height }, { w, h }, tip, people = [], taken = []) {
   const across = x => Math.max(EDGE, Math.min(Math.max(EDGE, width - w - EDGE), x)), over = (r, o) => Math.max(0, Math.min(r.right, o.right) - Math.max(r.left, o.left)) * Math.max(0, Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top));
   const cost = (left, top, arrow, x) => { const sign = { left, top, right: left + w, bottom: top + h }, stem = { left: x - WIDE / 2, right: x + WIDE / 2, top: top + h, bottom: top + h + arrow };
     // A face counts more than the rest, and another sign more than everything.
     return people.reduce((a, o) => a + over(sign, o) + 4 * over(sign, { ...o, bottom: o.top + (o.bottom - o.top) * .2 }) + .6 * over(stem, o), 0) + taken.reduce((a, o) => a + 40 * (over(sign, o) + over(stem, o)), 0); };
   let best = null; const offer = (left, top, arrow, x, far) => { const c = cost(left, top, arrow, x) + far; if (!best || c < best.c - .5) best = { c, left, top, arrow, at: x - left }; };
-  if (!tip || tip.free) { const arrow = tip ? SHORT : 0, top = height - EDGE - h - arrow; for (let i = 0; i <= 20; i++) { const left = across((width - w) * i / 20); offer(left, top, arrow, left + w / 2, Math.abs(left + w / 2 - (tip?.x ?? width / 2)) * .5); } }
+  if (!tip || tip.free) { const top = height - EDGE - h; for (let i = 0; i <= 20; i++) { const left = across((width - w) * i / 20); offer(left, top, 0, left + w / 2, Math.abs(left + w / 2 - (tip?.x ?? width / 2)) * .5); } }
   else {
     const x = Math.max(EDGE + WIDE, Math.min(width - EDGE - WIDE, tip.x));
     for (const y of [tip.y, (tip.y + tip.low) / 2, tip.low]) for (let arrow = ARROW; y - arrow - h >= EDGE; arrow += 8) for (const k of [.5, .35, .65, .2, .8, .08, .92]) { const left = across(x - k * w); if (x - left >= WIDE / 2 + 2 && left + w - x >= WIDE / 2 + 2) offer(left, y - arrow - h, arrow, x, (arrow - ARROW) * 2 + Math.abs(k - .5) * w * .5 + (y - tip.y)); }
@@ -66,7 +67,7 @@ export function signsOver(box) {
     for (const e of shown.splice(0)) e.remove(); const groups = new Map(), taken = [], people = signs.length ? peopleIn(box) : [];
     for (const s of signs) { const key = s.into ?? (s.out ? 'out' : s.word); groups.set(key, [...groups.get(key) ?? [], s]); }
     for (const group of groups.values()) {
-      const end = ends[signs.indexOf(group[0])], sign = document.createElement('div'), to = document.createElement('b'); sign.className = end ? 'gone' : 'gone plain'; sign.setAttribute('aria-hidden', 'true'); // The text says it already.
+      const end = ends[signs.indexOf(group[0])], sign = document.createElement('div'), to = document.createElement('b'); sign.className = !end ? 'gone plain' : end.free ? 'gone turned' : 'gone'; if (end?.free) sign.style.setProperty('--turn', `${end.turn}deg`); sign.setAttribute('aria-hidden', 'true'); // The text says it already.
       for (const { name } of group) { const row = document.createElement('span'); row.textContent = name; sign.append(row); } to.textContent = `${group[0].into !== undefined ? 'INTO ' : ''}${group[0].word}`; sign.append(to); box.append(sign); shown.push(sign);
       const w = sign.offsetWidth, h = sign.offsetHeight, { left, top, arrow, at } = placeOf({ width: box.clientWidth, height: box.clientHeight }, { w, h }, end && { ...end, x: end.x * k, y: end.y * k, low: (end.low ?? end.y) * k }, people, taken);
       taken.push({ left, right: left + w, top, bottom: top + h + arrow }); sign.style.left = `${left}px`; sign.style.top = `${top}px`; sign.style.setProperty('--tip', `${at}px`); sign.style.setProperty('--long', `${arrow}px`);

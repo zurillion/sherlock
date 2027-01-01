@@ -45,10 +45,10 @@ test('The signs stay until the next command, without those who are back', () => 
 
 test('The arrow ends on the way that was taken, also on those that the picture does not show', () => {
   const [state] = room(), door = { direction: 'SE', target: 12, gate: 20, kind: 'door', shapes: [[[100, 200], [200, 200], [200, 500], [100, 500]]] }, path = { direction: 'W', target: 13, kind: 'path', shapes: [[[0, 600], [300, 600], [300, 700], [0, 700]]] }, back = { direction: 'N', target: 11, kind: 'path', behind: 180 };
-  const at = exit => tipOf({ exit }, [door, path, back]); assert.deepEqual(at(state.exits[1]), { x: 150, y: 270, low: 410 }); assert.deepEqual(at(state.exits[2]), { x: 150, y: 650, low: 650 }); assert(at(state.exits[0]).free, 'behind who looks');
+  const at = exit => tipOf({ exit }, [door, path, back]); assert.deepEqual(at(state.exits[1]), { x: 150, y: 270, low: 410 }); assert.deepEqual(at(state.exits[2]), { x: 150, y: 650, low: 650 }); assert(at(state.exits[0]).free, 'behind who looks'); assert.equal(at(state.exits[0]).turn, 180, 'and the sign says on which side');
   assert.equal(tipOf({ exit: null }, [door]), null); assert.equal(at({ direction: 'E', target: 99 }), null);
   // Every way that a picture has is somewhere in it.
-  for (const [room, ways] of Object.entries(exits)) for (const way of ways.filter(w => !w.out && !w.street && ('behind' in w || w.shapes?.length || w.beyond))) { const p = tipOf({ exit: way }, ways); assert(p && p.low >= p.y && p.x >= 0 && p.x <= 1600 && p.y >= 0 && p.y <= 720, `${room} ${way.direction}`); }
+  for (const [room, ways] of Object.entries(exits)) for (const way of ways.filter(w => !w.out && !w.street && ('behind' in w || w.shapes?.length || w.beyond))) { const p = tipOf({ exit: way }, ways); assert.equal(p?.turn, way.behind); assert(p && p.low >= p.y && p.x >= 0 && p.x <= 1600 && p.y >= 0 && p.y <= 720, `${room} ${way.direction}`); }
 });
 
 test('A sign stays in the picture, off the people if it can, with its arrow on the way', () => {

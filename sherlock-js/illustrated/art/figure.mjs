@@ -29,6 +29,15 @@ export class Figure {
     this.out2in = r => { const [p, q] = out2in(r), u = p - x, v = q - y; return [(c * u + s * v) / k, (c * v - s * u) / size]; };
     this.raw(`<g transform="translate(${n(x)} ${n(-y)})${turn ? ` rotate(${n(-turn)})` : ''}${flip || size !== 1 ? ` scale(${flip ? -size : size} ${size})` : ''}">`); draw(this); Object.assign(this, { in2out, out2in }); return this.raw('</g>');
   }
+  /** What belongs to one side of a person: the cane to the hand that holds it, a flower to the left lapel. Who looks to the left is drawn
+   *  mirrored, `back`; here it is mirrored once more, round the middle of the body, `c`, and stays on its side. `as`: whether it is
+   *  drawn here as it is on somebody mirrored. `swapped`: the light still comes from where it came. */
+  own(c, draw, as = false) {
+    const { back, swapped } = this; if (!!back === as) { draw(this); return this; }
+    Object.assign(this, { back: as, swapped: !swapped }); this.put({ x: 2 * c, flip: true }, draw); return Object.assign(this, { back, swapped });
+  }
+  /** A shape drawn by `own`, as it is outside of it. */
+  mirror({ poly }, c) { const q = poly.map(([x, y]) => [2 * c - x, y, 1]), pieces = curve(q, true); return { d: d(pieces, true), poly: flat(pieces) }; }
   /** What somebody holds that is a thing of the game: the page can point at it by itself. */
   thing(id, draw) { this.raw(`<g data-thing="${id}">`); draw(this); return this.raw('</g>'); }
   /** A closed shape: returned, so that it can be shaded. */

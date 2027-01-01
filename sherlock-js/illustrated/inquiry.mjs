@@ -23,11 +23,12 @@ export function questions(who, name, { state, entities, hints }) {
 // --- Theories --------------------------------------------------------------
 /** The corpse by the stream, the body in the library, and what leads to Tricia (the clothes, the note, the letters, or herself) and to Basil (himself, or the letters, that are in his house). */
 const BROWN = [46], JONES = [72], TRICIA = [CLOTHES, 65, 90, 13, 95], BASIL = [6, 90];
-/** Lestrade has to hear of the den before he meets the Major there, or it is too late: to have seen either of them is enough. */
+/** That the Major goes to the den nobody can think before having been there: then it is a guess, and the Major proves it only at night, when he comes and confesses. To wait for
+ *  that would be too late most of the times, since Lestrade is on his way: he has to hear of it before. */
 const DEN = 99, ROOM = 13;
 /** What Lestrade can judge, and where the game keeps it: `fact` is its address. Of each list in `after` Holmes must have examined one thing, or met one person. */
 export const THEORIES = [
-  { fact: 0x996B, words: 'MAJOR FFOULKES VISIT OPIUM DEN', after: [[MAJOR, DEN]] }, { fact: 0x9965, words: 'MAJOR FFOULKES IS INNOCENT', after: [[MAJOR, DEN, 47]] },
+  { fact: 0x996B, words: 'MAJOR FFOULKES VISIT OPIUM DEN', after: [[DEN]] }, { fact: 0x9965, words: 'MAJOR FFOULKES IS INNOCENT', after: [[MAJOR, DEN, 47]] },
   { fact: 0x9973, words: 'MRS BROWN KILLED HERSELF', after: [BROWN] }, { fact: 0x99CF, words: 'BASIL KILLED MRS BROWN', after: [BROWN, BASIL] }, { fact: 0x99BB, words: 'TRICIA KILLED MRS BROWN', after: [BROWN, TRICIA] },
   { fact: 0x99D9, words: 'BASIL KILLED MRS JONES', after: [JONES, BASIL] }, { fact: 0x99C5, words: 'TRICIA KILLED MRS JONES', after: [JONES, TRICIA] }, { fact: 0x9981, words: 'MRS JONES KILLED TRICIA', after: [JONES, [CLOTHES]] },
   { fact: 0x99F1, words: 'TRICIA BLACKMAIL MRS BROWN', after: [[90, 65]] }, { fact: 0x99E3, words: 'TRICIA HAD PLANS', after: [[88], TRICIA] }, { fact: 0x9997, words: 'BASIL HAS PLANS', after: [[88], BASIL] },

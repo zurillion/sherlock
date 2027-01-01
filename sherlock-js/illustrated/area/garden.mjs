@@ -20,9 +20,9 @@ export const THINGS = {
   arch: { name: 'arco di rose', at: [-16.99, -18.51], turn: 46, size: [2.6, .7], h: 2.7 }, seat: { name: 'panchina di ghisa', at: [-22.4, -33.6], turn: -90, size: [1.7, .6], h: .95 }, sundial: { name: 'meridiana', at: [-35.4, -43.8], turn: 0, size: [.9, .9], h: 1.25 },
   hut: { name: 'capanno rustico', at: [-49.4, -45.6], turn: 118, size: [2.8, 2.8], h: 3.6 }, barrow: { name: 'carriola', at: [-9.6, -55.4], turn: 50, size: [.8, 1.6], h: .7 }, pots: { name: 'campane per il rabarbaro', at: [-7.4, -53.2], turn: 0, size: [1.6, 1], h: .7 }, leaves: { name: 'mucchio di foglie', at: [-8.4, -58.6], turn: 0, size: [2.2, 1.8], h: .7 },
   urnW: { name: 'vaso di pietra', at: [-44.9, -22.7], turn: 0, size: [.8, .8], h: 1.7 }, urnE: { name: 'vaso di pietra', at: [-39.1, -22.7], turn: 0, size: [.8, .8], h: 1.7 },
-  pump: { name: 'pompa', at: [11.1, -46.1], turn: 180, size: [.9, 1], h: 1.5 }, butt: { name: 'botte dell’acqua', at: [14.95, -45.4], turn: 0, size: [.7, .7], h: 1 }, privy: { name: 'gabinetto', at: [15.4, -48.85], turn: 90, size: [1.2, 1.4], h: 2.3 }, coal: { name: 'carbone', at: [19.3, -45.2], turn: 0, size: [1.3, 1.6], h: .8 },
-  linen: { name: 'bucato steso', at: [17.7, -46.9], turn: 90, size: [4.6, .2], h: 2 },
-  bath: { name: 'tinozza di zinco', at: [9.9, -45.17], turn: 180, size: [.7, .26], h: 1.75 },
+  pump: { name: 'pompa', at: [12.6, -45.95], turn: 180, size: [.9, 1], h: 1.5 }, butt: { name: 'botte dell’acqua', at: [14.95, -41.4], turn: 0, size: [.7, .7], h: 1 }, privy: { name: 'gabinetto', at: [7.4, -48.95], turn: 180, size: [1.2, 1.4], h: 2.3 }, coal: { name: 'carbone', at: [19.3, -45.2], turn: 0, size: [1.3, 1.6], h: .8 },
+  linen: { name: 'bucato steso', at: [11, -46.9], turn: 0, size: [4.6, .2], h: 2 },
+  bath: { name: 'tinozza di zinco', at: [13.6, -45.17], turn: 180, size: [.7, .26], h: 1.75 },
   hives: { name: 'alveari di paglia', at: [59.9, -20.4], turn: 0, size: [1.8, .6], h: 1.2 }, bench: { name: 'panca', at: [68.3, -25.75], turn: -22, size: [1.4, .4], h: .5 },
 };
 /** Beds of flowers and tall borders: round ones, [x, y, radius], and strips, from one point to the other, as wide as `w`. */

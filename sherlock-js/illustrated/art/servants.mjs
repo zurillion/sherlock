@@ -69,7 +69,8 @@ export function gardenerHead(f, { hat = false } = {}) {
 function oldBowler(f, { x = 0, y = 0, turn = 0, size = .98 } = {}) {
   f.put({ x, y, turn, size }, () => {
     bowler(f, OLD, { shine: false }); f.lines([[[-5.8, 27.4], [-3.6, 25], [-1, 25.2]], [[3.6, 28], [4, 25.8]]], { sw: .4, op: .85 }); f.shape([[5, 24.4], [7, 23.6], [7.8, 22.2], [5.8, 21.8], [4.2, 22.8]], DARK, { sw: 0, op: .12 });
-    f.put({ x: 5.4, y: 19.4, turn: -24 }, () => { const q = f.shape([[0, 0], [1.6, 3.4], [1.5, 7.4], [0, 10.4, 1], [-1.5, 7.4], [-1.2, 3.4]], '#3f6f9c', { sw: .4 }); f.inside(q, () => { for (let i = 0; i < 6; i++) f.line([[-2, 2 + i * 1.5], [2, 2.8 + i * 1.5]], { sw: .55, stroke: i % 2 ? '#1c2b3e' : '#cfe0ea' }); }, { sw: .4 }); f.line([[0, -1], [0, 9.6]], { sw: .3 }); });
+    // The feather is on the left.
+    f.own(-.6, () => f.put({ x: 5.4, y: 19.4, turn: -24 }, () => { const q = f.shape([[0, 0], [1.6, 3.4], [1.5, 7.4], [0, 10.4, 1], [-1.5, 7.4], [-1.2, 3.4]], '#3f6f9c', { sw: .4 }); f.inside(q, () => { for (let i = 0; i < 6; i++) f.line([[-2, 2 + i * 1.5], [2, 2.8 + i * 1.5]], { sw: .55, stroke: i % 2 ? '#1c2b3e' : '#cfe0ea' }); }, { sw: .4 }); f.line([[0, -1], [0, 9.6]], { sw: .3 }); }));
   });
 }
 /** Boots, corduroys tied under the knee to keep them out of the mud, and the apron of green baize. */
@@ -80,12 +81,12 @@ function gardenerLegs(f) {
 function gardenerBody(f, sleeves) {
   gardenerLegs(f);
   const torso = f.shape([[-6, 149], [-12, 147], [-17, 141], [-16.6, 124], [-14.6, 110], [-14, 92], [14, 92], [14, 110], [15.6, 124], [16, 141], [11.6, 147], [6, 149.4]], SHIRT); f.inside(torso, () => { for (let x = -18; x < 18; x += 2.6) f.line([[x, 90], [x, 150]], { sw: .5, stroke: '#7f8fa3', op: .75 }); });
-  neck(f, .8, 150.6, TAN, 5.2); for (const q of sleeves) { limb(f, q, SHIRT, { pattern: stripes(f) }); f.line([[q[1][0] - 4.6, q[1][1] + 3.4], [q[1][0] + 1, q[1][1] + 1.4], [q[1][0] + 4.4, q[1][1] + 2.6]], { sw: .36, op: .7 }); }
+  neck(f, .8, 150.6, TAN, 5.2); f.own(-.2, () => { for (const q of sleeves) { limb(f, q, SHIRT, { pattern: stripes(f) }); f.line([[q[1][0] - 4.6, q[1][1] + 3.4], [q[1][0] + 1, q[1][1] + 1.4], [q[1][0] + 4.4, q[1][1] + 2.6]], { sw: .36, op: .7 }); } });
   // The waistcoat of moleskin, the watch on a bootlace, one button that is not its own.
   const w = f.shape([[-8.6, 148.6, 1], [-13.4, 146.2, 1], [-12.8, 139], [-13.4, 132], [-15.4, 122], [-14.8, 104], [-15.2, 88, 1], [-5, 85.6], [2.4, 84, 1], [5, 86], [14.8, 88.4, 1], [14.2, 104], [14.6, 122], [12.8, 132], [12.2, 139], [12.8, 146.4, 1], [8.8, 148.8, 1], [6.6, 139], [2.8, 131, 1], [-3, 138]], MOLE);
   f.shade(w, [[-20, 150], [-11, 148], [-8.6, 128], [-9.4, 106], [-9, 82], [-20, 82]], { tone: .24, op: .42 }); f.line([[2.8, 131], [3.4, 112], [3, 85]], { sw: .5 });
-  f.lines([[[-8.6, 148], [-5, 139.6], [2, 130.4]], [[-13, 108.6], [-6, 107.4]], [[8, 107.4], [13.6, 108.8]], [[9.4, 120], [13, 121]]], { sw: .45, op: .85 }); for (const [y, c] of [[126, LEATHER], [118, LEATHER], [110, '#d9d2c0'], [102, LEATHER]]) f.dot(5, y, 1, c, .4);
-  f.line([[5.2, 118], [8.6, 111.6], [11.4, 108]], { sw: .7, stroke: LEATHER });
+  f.lines([[[-8.6, 148], [-5, 139.6], [2, 130.4]], [[-13, 108.6], [-6, 107.4]], [[8, 107.4], [13.6, 108.8]], [[9.4, 120], [13, 121]]], { sw: .45, op: .85 }); f.own(3.2, () => { for (const [y, c] of [[126, LEATHER], [118, LEATHER], [110, '#d9d2c0'], [102, LEATHER]]) f.dot(5, y, 1, c, .4);
+  f.line([[5.2, 118], [8.6, 111.6], [11.4, 108]], { sw: .7, stroke: LEATHER }); });
   // The kerchief: tied once, by somebody who had other things to do.
   const k = f.shape([[-6.4, 150.4], [-7.6, 146.4], [-3, 142.4], [1.6, 141.4], [6, 143.4], [8.6, 147.4], [7, 150.6], [4.4, 146.8], [0, 145.4], [-4, 147]], KERCHIEF); f.inside(k, () => sprigs(f, [-9, 140, 10, 152], '#f1dfc6', { gap: 3, size: .42 }));
   for (const o of [[[1.4, 144], [4.8, 143.8], [8, 138], [6.4, 134.6, 1], [3.4, 138.6]], [[1.6, 144], [.8, 139], [-1.8, 134.4], [-3.6, 136.4, 1], [-1.8, 141]]]) f.inside(f.shape(o, KERCHIEF), () => sprigs(f, [-5, 132, 10, 146], '#f1dfc6', { gap: 3, size: .42 })); f.shape([[-.2, 144.8], [2.6, 145.6], [3.4, 143.2], [1.6, 141.6], [-.4, 142.6]], KERCHIEF, { sw: .5 });
@@ -93,7 +94,7 @@ function gardenerBody(f, sleeves) {
   f.lines([[[-4, 92], [-5.4, 80]], [[-10.6, 93], [-12.4, 76]], [[9.6, 93], [11.4, 78]], [[12, 66], [13, 51]], [[-6.4, 60], [-7, 49]]], { sw: .42, op: .8 });
   // The pocket holds what a garden asks for: twine, a label, and the knife on its string.
   const p = f.shape([[-7, 82.4, 1], [2, 81], [11, 82.4, 1], [11, 66, 1], [9, 64], [-5, 64], [-7, 66, 1]], '#466140'); f.line([[-6, 80.2], [2, 79], [10, 80.2]], { sw: .34, stroke: '#9fb48e' }); void p;
-  f.put({ x: 6.4, y: 81.4 }, () => { f.shape([[-3, -1.4], [-3.6, 1.6], [-1.6, 4], [1.8, 3.8], [3.4, 1.4], [2.8, -1.4]], '#c6a669', { sw: .45 }); f.lines([[[-3, 2.6], [0, 1], [3, 2.8]], [[-3.4, 1], [0, -.6], [3.4, 1]], [[-1.4, 3.8], [.6, 1.6], [1, -1]]], { sw: .34, stroke: '#6f5426' }); }); f.shape([[-4.6, 81.4, 1], [-2.6, 80.9, 1], [-2.8, 87.6, 1], [-3.7, 88.8, 1], [-4.7, 87.8, 1]], '#e9dfc4', { sw: .38 }); f.line([[-3.6, 86.6], [-3.6, 83.4]], { sw: .28 });
+  f.own(2, () => { f.put({ x: 6.4, y: 81.4 }, () => { f.shape([[-3, -1.4], [-3.6, 1.6], [-1.6, 4], [1.8, 3.8], [3.4, 1.4], [2.8, -1.4]], '#c6a669', { sw: .45 }); f.lines([[[-3, 2.6], [0, 1], [3, 2.8]], [[-3.4, 1], [0, -.6], [3.4, 1]], [[-1.4, 3.8], [.6, 1.6], [1, -1]]], { sw: .34, stroke: '#6f5426' }); }); f.shape([[-4.6, 81.4, 1], [-2.6, 80.9, 1], [-2.8, 87.6, 1], [-3.7, 88.8, 1], [-4.7, 87.8, 1]], '#e9dfc4', { sw: .38 }); f.line([[-3.6, 86.6], [-3.6, 83.4]], { sw: .28 }); });
   f.shape([[-15.8, 97.6], [-5, 95.4], [6, 95.2], [15.4, 97.8], [15.4, 95.4], [6, 92.8], [-5, 93], [-15.8, 95.2]], '#d8c9a2', { sw: .45 });
 }
 const stripes = f => points => { for (let i = -10; i <= 10; i += 2.6) f.line(points.map(([x, y]) => [x + i, y + (points[0][0] < 0 ? -i : i) * .3]), { sw: .5, stroke: '#7f8fa3', op: .75 }); };
@@ -109,15 +110,15 @@ export function gardenerStanding(f) {
   for (const k of ['left', 'right']) hand(f, { skin: TAN, bare: [[12, 3.6], [22, 4.2]], ...side(k, 'before') }); hat(); for (const k of ['left', 'right']) hand(f, { skin: TAN, ...side(k, 'after') }); for (const s of SLEEVES.hat) turned(f, s, '#efe8d6', { deep: 7 });
   f.put({ x: 2.6, y: 150.2, turn: -6 }, () => gardenerHead(f));
 }
-/** In the garden: the hat on, and the spade under his hand. */
+/** In the garden: the hat on, and the spade under his right hand. */
 export function gardenerDigging(f) {
-  f.put({ x: -31, y: 0 }, () => {
+  f.own(-.2, () => f.put({ x: -31, y: 0 }, () => {
     const b = f.shape([[-9, 27, 1], [9, 27, 1], [8.8, 8], [6, 1, 1], [0, -1.4], [-6, 1, 1], [-8.8, 8]], '#8f979b'); f.shade(b, [[-12, 30], [-4, 30], [-4.4, -4], [-12, -4]], { tone: .24, op: 0 }); f.shape([[-8.4, 9], [-3, 11.4], [3, 8.6], [8.4, 10.6], [6, 1], [0, -1.4], [-6, 1]], '#6b5336', { sw: 0, op: .9 }); f.line([[7, 25], [7, 13]], { sw: .5, stroke: '#dfe5e6' });
     f.shape([[-2.6, 24, 1], [-1.9, 44, 1], [1.9, 44, 1], [2.6, 24, 1], [0, 17, 1]], '#7a8286', { sw: .5 }); f.dot(0, 38, .5).dot(0, 30, .5); tube(f, [[0, 94, 1.7], [0, 43, 1.8]], '#a87a45', { op: 0 }); f.shape([[-7.4, 98, 1], [7.4, 98, 1], [7.6, 94.6], [2, 92.6], [-2, 92.6], [-7.6, 94.6]], '#a87a45', { sw: .55 });
-  });
+  }));
   gardenerBody(f, SLEEVES.spade);
-  bare(f, SLEEVES.spade[1], { ...VIEW.hangFar, at: [20, 99], point: [-.2, -.97, .1], back: [.7, 0, .7], elbow: [23.6, 116, 3], bare: [[10, 3.6], [17, 4.2]] });
-  bare(f, SLEEVES.spade[0], { side: 'right', on: [[-31, 95.6], [.2, 7.6, -2.6]], point: [-.1, -.42, .9], back: [-.1, .86, .5], pose: 'rod', elbow: [-29, 120, -7], bare: [[10, 3.5], [18, 4.3]] });
+  f.own(-.2, () => { bare(f, SLEEVES.spade[1], { ...VIEW.hangFar, at: [20, 99], point: [-.2, -.97, .1], back: [.7, 0, .7], elbow: [23.6, 116, 3], bare: [[10, 3.6], [17, 4.2]] });
+  bare(f, SLEEVES.spade[0], { side: 'right', on: [[-31, 95.6], [.2, 7.6, -2.6]], point: [-.1, -.42, .9], back: [-.1, .86, .5], pose: 'rod', elbow: [-29, 120, -7], bare: [[10, 3.5], [18, 4.3]] }); });
   f.put({ x: 2.6, y: 150.2, turn: -2 }, () => gardenerHead(f, { hat: true }));
 }
 

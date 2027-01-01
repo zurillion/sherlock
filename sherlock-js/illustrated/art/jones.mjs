@@ -5,7 +5,7 @@ import { DRESS, LOOKS, TOWARDS, breast, hangings, stand, minus } from './interio
 import { INK, arc, box2, dark, dice, pale, ring, trace } from './kit.mjs';
 import { build } from './pile.mjs';
 import { Figure } from './figure.mjs';
-import { triciaArm, triciaFallen } from './tricia.mjs';
+import { sheeted, triciaArm, triciaBack, triciaFallen } from './tricia.mjs';
 
 const hang = (v, side, c, z, w, h, what, o) => v.hang(side, c, (p, t) => frame(p, t(c) - w / 2, z, w, h, PICTURES[what], o)), BEAM = '#5a3a24';
 
@@ -39,12 +39,12 @@ Object.assign(DRESS, {
     beams(v, 'y', [-1.1, -2.5, -3.9]); const k = [[-1, -6], [0, -5], [0, -6]]; v.breasts.push([-1, -6, 0, -5]); v.pile.add(k, [0, v.high], () => { const p = v.s.plane([-1, -6, 0], [1, 1, 0]).shift(0, 0, 0), f = v.s.plane([0, -5, 0], [-1, -1, 0]); void p; hangings(f, 0, Math.SQRT2, v.high, { ...LOOKS[97], over: null, curtain: null }, .06, v.r); f.shift(0, 0, .02).rect(0, 1.3, Math.SQRT2, .16, { fill: BEAM, stroke: INK, sw: 1.1 }); plates(f.shift(0, 0, .04), [[.3, 1.72, .12], [.7, 1.76, .14], [1.1, 1.72, .12]]); }, 'corner');
     hearth(v, [-.5, -5.5], -135, { w: 1.2, h: 1.2, style: 'brick', brass: false, on: (q, z) => { mantelClock(q, [0, -.12, z], WALNUT, .2); for (const x of [-.42, .42]) jug(q, [x, -.12, z], BLUE, .55); } }); v.rug(f => ragRug(f, -1.75, -4.1, .95, .75, 5));
     chair(v, [-1.05, -4.25], -75, { kind: 'windsor', color: OAK }); wing(v, [-2.35, -5.1], 122, '#5f6b3c'); sewing(v, [-1.3, -3.7]); basket(v, [-.25, -4.62], { r: .19 }); bench(v, [-4, -5.97], 180, { w: 1.5 }); hang(v, 'E', -2.45, 1.45, .55, .62, 'sampler', { color: OAK });
-    pedestal(v, [-3.05, -4.55], { r: .3, color: OAK }); v.put('on the little table', [-3.05, -4.55, .72], 0, ring(0, 0, .26, .26, 10), .55, (q, o) => { lamp(o, [.02, .06, 0], q, { shade: '#e6dcb8', k: .85 }); books(q, [-.06, -.14, 0], ['#5a1f1c'], .15, .1); });
+    pedestal(v, [-3.16, -4.5], { r: .3, color: OAK }); v.put('on the little table', [-3.16, -4.5, .72], 0, ring(0, 0, .26, .26, 10), .55, (q, o) => { lamp(o, [.02, .06, 0], q, { shade: '#e6dcb8', k: .85 }); books(q, [-.06, -.14, 0], ['#5a1f1c'], .15, .1); });
   },
   94: v => {
     breast(v, [-.6, -6.5, .7, -5.5], 'S', { over: (p, w) => { p.rect(0, 1.28, w, .16, { fill: BEAM, stroke: INK, sw: 1.1 }); frame(p, w / 2 - .4, 1.55, .8, .5, PICTURES.hills, { cord: .1 }); } }); beams(v, 'y', [-3.1, -1.7, -.2, 1.3, 2.7]); hearth(v, [.05, -6.5], 0, { w: 1.24, h: 1.16, style: 'brick', on: (q, z) => { for (const x of [-.4, .4]) candle(v, [x, -.12, z], q, { reach: 1.6 }); } });
     turning(v); bookcase(v, [-3.97, -6.95], 90, { w: 1.5, d: .32, h: 2.15, base: .6, color: '#5a3a24', shelves: 4 }); bookcase(v, [-3.97, -10], 90, { w: 1.5, d: .32, h: 2.15, base: .6, color: '#5a3a24', shelves: 4 });
-    couch(v, [.4, -10.24], 180, { w: 2, color: '#5b6f78', trim: '#c9b48a', object: 71, more: q => stained(q) }); table(v, [-1.9, -8.6], 90, { w: 1.4, d: .8, color: OAK }); chair(v, [-1.2, -8.75], 78, { kind: 'windsor', color: OAK }); v.rug(f => ragRug(f, -.4, -8.9, 1.9, 1, 8));
+    couch(v, [-.45, -9.8], 145, { w: 2, color: '#5b6f78', trim: '#c9b48a', object: 71, more: q => stained(q) }); table(v, [-1.9, -8.6], 90, { w: 1.4, d: .8, color: OAK }); chair(v, [-1.2, -8.75], 78, { kind: 'windsor', color: OAK }); v.rug(f => ragRug(f, -.4, -8.9, 1.9, 1, 8));
     v.put('on the table', [-1.9, -8.6, .75], 0, [-.36, -.62, .36, .62], .55, (q, o) => { lamp(o, [-.1, .2, 0], q, { shade: '#4a7a52' }); books(q, [.05, -.3, 0], ['#26334f', '#5a1f1c', '#6d4a1e']); });
   },
   95: v => {
@@ -63,18 +63,18 @@ Object.assign(DRESS, {
     sideboard(v, [3.63, -8.7], 90, { w: 1.7, d: .48, h: .95, color: OAK, mirror: false }); v.put('on the sideboard', [3.65, -8.7, .95], 90, [-.7, -.4, .7, -.1], .4, q => { jug(q, [-.5, -.24, 0], CHINA); q.turned([[.08, 0], [.17, .1], [.175, .11]], [0, -.25, 0], BLUE, { cap: '#dfe8ea' }); for (const x of [.42, .58]) jar(q, [x, -.24, 0], PEW, .9); }); v.hang('W', -8.7, (p, t) => plates(p, [[t(-9.3), 1.65, .14], [t(-8.7), 1.72, .17], [t(-8.1), 1.65, .14]])); hang(v, 'N', 7.75, 1.4, .42, .52, 'roses', { color: OAK, cord: .1 });
   },
   100: v => {
-    beams(v, 'y', [4.15, 5.4], .12); v.rug(f => ragRug(f, 4.5, -.56, .8, .3, 11)); hang(v, 'W', -1.72, 1.25, .42, .34, 'hills', { color: OAK, cord: .08 });
-    v.put('bracket', [4.62, -.02, 1.32], 0, [-.12, -.18, .12, 0], .35, (q, o) => { q.box([-.12, -.17, 0], [.24, .17, .025], OAK); q.box([-.02, -.1, -.12], [.04, .1, .12], OAK); candle(o, [0, -.09, .025], q, { h: .1, reach: 3 }); });
+    beams(v, 'y', [4.15, 5.4], .12); v.rug(f => ragRug(f, 4.5, -.56, .8, .3, 11)); hang(v, 'S', 5.36, 1.2, .5, .4, 'hills', { color: OAK, cord: .08 });
+    v.put('bracket', [4.82, -1.66, 1.32], 90, [-.12, -.18, .12, 0], .35, (q, o) => { q.box([-.12, -.17, 0], [.24, .17, .025], OAK); q.box([-.02, -.1, -.12], [.04, .1, .12], OAK); candle(o, [0, -.09, .025], q, { h: .1, reach: 3 }); });
   },
   101: v => {
-    beams(v, 'x', [-1.6, -3.2, -4.8], .12); bed(v, [.05, -3.45], 90, { w: 1.3, l: 2, kind: 'brass', tall: 1.2, foot: .85, quilt: '#8a3a4a', patch: ['#a5402e', '#26334f', '#d8b26a', '#efe4c8', '#5b8a5a', '#8a5a7a'] }); v.rug(f => ragRug(f, 1.7, -1.75, .75, .5, 2)); washstand(v, [.52, -.03], 0, { w: .8, d: .45, color: PINE, tiles: '#e9d2c4' }); chest(v, [3.37, -2.25], -90, { w: 1, d: .45, color: OAK }); chair(v, [2.05, -.5], 12, { kind: 'ladder', color: PINE });
+    beams(v, 'x', [-1.6, -3.2, -4.8], .12); bed(v, [.05, -3.45], 90, { w: 1.3, l: 2, kind: 'brass', tall: 1.2, foot: .85, quilt: '#8a3a4a', patch: ['#a5402e', '#26334f', '#d8b26a', '#efe4c8', '#5b8a5a', '#8a5a7a'] }); v.rug(f => ragRug(f, 1.7, -1.75, .75, .5, 2)); washstand(v, [.44, -.03], 0, { w: .74, d: .45, color: PINE, tiles: '#e9d2c4' }); chest(v, [3.37, -2.25], -90, { w: 1, d: .45, color: OAK }); chair(v, [2.05, -.5], 12, { kind: 'ladder', color: PINE });
     v.put('on the chest', [3.35, -2.25, .95], -90, [-.45, -.4, .45, -.05], .5, (q, o) => { candle(o, [-.28, -.22, 0], q, { reach: 3.4 }); flowers(q, [.22, -.2, 0], o.r, { pot: '#a5c0c8', h: .15 }); }); hang(v, 'W', -3.45, 1.45, .5, .42, 'hills', { color: OAK, cord: .1 }); v.put('night table', [.06, -4.45], 90, [-.18, -.36, .18, 0], .62, (q, o) => { for (const x of [-.14, .14]) for (const y of [-.32, -.04]) q.box([x - .015, y - .015, 0], [.03, .03, .58], PINE); q.box([-.18, -.36, .58], [.36, .36, .025], PINE); books(q, [0, -.18, .605], ['#26222c'], .13, .1); void o; });
   },
 });
 const PEW = '#a9adb0';
 // Holmes, Watson, Lestrade, Straker.
-// Nobody stands before the sofa: the body lies there, and all look at it.
-TOWARDS[94] = [-.3, -10.2]; stand(94, [-.3, -8.55], [-1.2, -6.75], [-1.65, -10.3], [-2.9, -9.3], { who: 7, at: [-2, -7.25], dress: 'shaken' }, { who: 11, at: [1.8, -10.64] }, { who: 13, at: [-2, -7.25] }); stand(95, [-6.24, -9.5], [-4.65, -9.75], [-6.4, -8.6], [-4.5, -8.9], { who: 13, at: [-4.38, -8.3] }); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }, { who: 13, at: [3.05, -4.05] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }, { who: 13, at: [-.95, -2.45] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8], { who: 13, at: [5.82, -1.86] }); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9], { who: 13, at: [4.62, -9.02] }); stand(100, [4.55, -.42], [3.7, -.78], [4.23, -.86], [3.9, -.3], { who: 13, at: [3.9, -.3] }); stand(101, [2.1, -2.1], [1.1, -1.4], [2.8, -3.3], [.6, -2], { who: 13, at: [3.06, -.9] });
+// Nobody stands before the sofa, where the body lies and all look, nor before the door by the fire.
+TOWARDS[94] = [-.6, -9.7]; stand(94, [-.3, -8.35], [-1.3, -6.95], [-1.65, -10.3], [-2.9, -9.3], { who: 7, at: [-3.2, -9.98], dress: 'shaken' }, { who: 11, at: [-2.5, -7.3] }, { who: 13, at: [-3.2, -9.98] }); stand(95, [-6.24, -9.5], [-4.65, -9.75], [-6.4, -8.6], [-4.5, -8.9], { who: 13, at: [-4.38, -8.3] }); stand(96, [2.3, -2.7], [1.4, -2], [3.1, -3.1], [2.7, -1.2], { who: 7, at: [3.05, -4.05] }, { who: 11, at: [.8, -1.6] }, { who: 13, at: [3.05, -4.05] }); stand(97, [-1.9, -3.4], [-.6, -3.3], [-3.5, -4.9], [-2.9, -3.6], { who: 7, at: [-.95, -2.45] }, { who: 11, at: [-4.2, -5.2] }, { who: 13, at: [-.95, -2.45] }); stand(98, [7.6, -4.7], [5.7, -3.75], [6.6, -4.9], [5.73, -2.8], { who: 13, at: [5.82, -1.86] }); stand(99, [7.2, -6.7], [6.6, -7.2], [7.9, -6.6], [6.9, -8.9], { who: 13, at: [4.62, -9.02] }); stand(100, [5.1, -2.35], [5.66, -3.1], [5.12, -3.9], [5.7, -4.5], { who: 13, at: [5.1, -4.9] }); stand(101, [2.05, -2.2], [1.1, -1.4], [2.8, -3.3], [.6, -2], { who: 13, at: [1.72, -1.05] });
 
 // ------------------------------------------------------------------ pieces of this house
 /** The bookcase on a hinge: shut, it stands in line with the others; open, it has swung into the library. */
@@ -86,11 +86,17 @@ function turning(v) {
 function stained(q) {
   q.add([-.8, -.4, .8, .19], [.47, .9], s => {
     const blot = (f, x, y, k, seed) => { const r = dice(seed); f.poly(Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, d = k * r.range(.7, 1.25); return [x + Math.cos(a) * d * 1.3, y + Math.sin(a) * d]; }), { fill: '#6d1a1c', stroke: '#3a0d10', sw: .8, op: .9 }); }; blot(s.plane([0, .185, .5]), .52, .14, .1, 4); blot(s.floor(.485), .5, -.1, .13, 9);
-    s.group({ 'data-object': 72 }, () => { // Lying on her back, her head on the arm of the sofa, covered to the chin.
-      const rows = [[-.84, .05, .05], [-.8, .11, .17], [-.7, .12, .14], [-.4, .13, .13], [-.1, .16, .17], [.12, .15, .16], [.32, .18, .2], [.46, .16, .16], [.53, .08, .1]], sheet = '#e6e2d6', cut = ([x, w, h]) => [[x, -.12 - w - .05, .47], ...arc(-.12, 0, w, h, 180, 0, 8).reverse().reverse().map(([y, z]) => [x, y, .5 + z]), [x, -.12 + w + .05, .47]];
+    s.group({ 'data-object': 72 }, () => { // On her face, her head on the arm of the sofa and turned to its back; the near arm has fallen over the edge. The sheet comes up to her waist.
+      const sheet = '#e6e2d6', Y = -.12, cut = (lift = 0, low = .47) => ([x, w, h]) => [[x, Y - w - .03 - lift, low], ...arc(Y, 0, w + lift, h + lift, 180, 0, 8).map(([y, z]) => [x, y, .5 + z]), [x, Y + w + .03 + lift, low]];
       const part = (p, draw, turn = 0) => { const [x, y] = s.project(p), k = s.scale(p) / 100, f = new Figure(s.id('t')); draw(f, q => { const [a, b] = s.project(q); return [(a - x) / k, (y - b) / k]; }); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
-      // They dressed her as Mrs Jones, and her hair is the hair of Mrs Jones. The sheet goes over the shoulder.
-      part([.665, -.12, .595], triciaFallen, 6); part([.1, -.47, .25], (f, at) => triciaArm(f, [[.27, -.28, .56, 5], [.2, -.4, .5, 5], [.13, -.46, .4, 4.4], [.1, -.47, .28, 3.4]].map(([x, y, z, w]) => [...at([x, y, z]), w]))); s.loft(rows.map(cut), sheet, { gap: .05, crease: .8 }); });
+      // They dressed her as Mrs Jones, and her hair is the hair of Mrs Jones.
+      const back = [[-.06, .15, .14], [.06, .145, .15], [.18, .165, .17], [.3, .19, .185], [.4, .195, .19], [.47, .165, .175], [.53, .1, .15], [.57, .06, .13]]; s.loft(back.map(cut()), '#7c7390', { crease: .8 });
+      part([.3, Y, .69], (f, at) => triciaBack(f, at, back, Y));
+      part([.34, -.47, .25], (f, at) => triciaArm(f, [[.42, -.2, .665, 5.6], [.425, -.32, .62, 6.6], [.41, -.42, .54, 5.4], [.38, -.46, .43, 4.2], [.34, -.47, .28, 3.4]].map(([x, y, z, w]) => [...at([x, y, z]), w]))); part([.64, Y, .6], triciaFallen, 6);
+      // The sheet, with the legs and the feet under it, and its edge turned down over her waist.
+      const rows = [[-.88, .05, .05], [-.85, .1, .15], [-.79, .11, .17], [-.72, .11, .135], [-.55, .115, .12], [-.35, .14, .15], [-.18, .162, .178], [-.06, .163, .18], [.04, .156, .168], [.1, .153, .162]]; s.loft(rows.map(cut(.014)), sheet, { gap: .05, crease: .8 });
+      part([-.3, Y, .66], (f, at) => sheeted(f, at, rows, Y));
+    });
   });
 }
 /** The clothes that Tricia Fender wore, thrown on the floor of the hidden room: a red dress with a

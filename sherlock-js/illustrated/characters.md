@@ -373,6 +373,9 @@ Non fanno parte dello sfondo: per il gioco sono **oggetti**, e nell’immagine h
 
 - **Mrs Brown** (46, *female corpse*), a est del ponte (88), con un biglietto addosso (47). Si può esaminare, e serve.
 - **La donna sul divano** (72, *body*), nella biblioteca di Mrs Jones (94). Per la polizia è Mrs Jones; è la vera Tricia Fender.
+  È bocconi, la testa sul bracciolo e girata verso lo schienale: il viso, che il gioco dice irriconoscibile, non si vede mai. Si
+  vedono la nuca con i capelli raccolti a metà, la schiena del vestito malva con la cucitura e i bottoncini, il braccio vicino
+  caduto oltre il bordo; il lenzuolo arriva alla vita.
 - **Quando spariscono**: il lunedì, poco dopo le tre del pomeriggio, Straker dà il segnale. L’agente 12 prende il primo e
   l’agente 11 il secondo; li portano al posto di polizia, e verso le tre e mezza non sono più nel gioco. Il divano
   insanguinato resta.
@@ -411,9 +414,17 @@ e per entrambe le poltrone.
   - **Il polsino** è un anello intorno al polso, e dentro si vede la fodera, mai il vuoto. Se l’avambraccio viene verso di
     noi, la manica sta tutta dietro la mano.
   - **In tasca** la mano sparisce sotto il bordo, pollice compreso.
-- **In piedi il giornale è piegato sotto il braccio**: il braccio lo tiene contro il fianco,
-  l’avambraccio viene avanti e la mano ne regge il bordo, con la testata in vista.
+- **In piedi il giornale è piegato sotto il braccio**: la mano lo regge da sotto, quindi si vedono il dorso e il pollice e non le altre
+  quattro dita; la testata resta in vista. **Quando lo legge** i pollici stanno dietro il foglio e le dita davanti.
 - **Il giornale** ha due pagine che si piegano dalla costola. La prima pagina, vista da fuori,
   è sempre quella alla nostra destra; la testata segue il bordo superiore.
+- **Chi guarda a sinistra è la figura di chi guarda a destra, riflessa.** Ciò che appartiene a un lato del corpo però non cambia lato
+  (`own` in `art/figure.mjs`): il bastone di Holmes, di Basil e del maggiore, la fascia di servizio degli agenti sul polso sinistro, la
+  fede, il fiore sul risvolto sinistro, le abbottonature, la veste cinese che si chiude a destra, gli attrezzi e le toppe. Numeri e
+  lettere si leggono sempre dritti. Cambiano ancora mano, per scelta: la pipa di Holmes fra le due poltrone, e quale mano del vecchio sta sopra
+  l’altra sul bastone.
+- **Cravatte**: la gamba scende dentro la camicia e sparisce sotto il panciotto o la giacca; non finisce mai sul petto. Quella larga di
+  Basil riempie tutta l’apertura del panciotto.
+- **Chi è più vicino a noi si disegna dopo**: persone e punti dove Holmes si china con la lente seguono la distanza.
 - Chi siede è disegnato **fra lo schienale e il bracciolo vicino**, che gli passa
   davanti.

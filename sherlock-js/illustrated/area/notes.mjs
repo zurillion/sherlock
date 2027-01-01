@@ -48,10 +48,10 @@ export const NOTES = {
   93: 'La porta è nel timpano alto. Il cottage è più vecchio della strada e le sta un po’ di traverso: così si vedono insieme la facciata e il fianco ovest.',
   96: 'Ingresso quadrato, con la scala lungo il muro est. A ovest il salotto, a sud-est la sala da pranzo.',
   97: 'Nel corpo basso a ovest, con la finestra sotto il portichetto. A sud la porta della biblioteca.',
-  94: 'La stanza lunga dietro, sotto il tetto basso, con una finestra a sud. La libreria che gira è sul muro ovest.',
+  94: 'La stanza lunga dietro, sotto il tetto basso, con una finestra a sud. La libreria che gira è sul muro ovest; la porta del salotto, a nord, è accanto al camino.',
   95: 'Lo stanzino dietro la libreria: nessuna finestra e nessun altro accesso, come nel disegno originale. Da fuori il muro ovest è cieco.',
   99: 'L’angolo sud-est, con finestre a sud e a est. La cucina è a nord.',
   98: 'Accanto all’ingresso, sul davanti; vi si entra solo dalla sala da pranzo.',
-  100: 'Un corridoio stretto attorno alla scala, sotto il tetto a punta. In cima, la porta di Mrs Jones.',
+  100: 'Un corridoio stretto attorno alla scala, sotto il tetto a punta. Da qui si vedono la porta di Mrs Jones e la scala che scende.',
   101: 'La camera sul davanti, nel timpano a graticcio, sopra l’ingresso. Dalla finestra si vede il cancello.',
 };

@@ -42,7 +42,7 @@ test('In the houses nobody stands in the furniture, and the doors are those of t
   const inside = (q, p) => { let c = false; q.forEach((a, i) => { const b = q[(i + 1) % q.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; }); return c; };
   const far = (q, p) => inside(q, p) ? 0 : Math.min(...q.map((a, i) => { const b = q[(i + 1) % q.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t); }));
   for (const id of ROOMS) {
-    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, (id in FLAT ? 4 : id in LONDON ? 3 + [BASIL, MAJOR, TRICIA, GERMAN].filter(rooms => rooms.includes(id)).length : 4 + [BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, [67], [95, 98, 99, 101]].filter(rooms => rooms.includes(id)).length), `room ${id}`);
+    const s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id), who = [...new Map(PEOPLE[id].map(q => [q.at.join(), q.at])).values()]; DRESS[id](room); room.stairs(); assert.equal(who.length, (id in FLAT ? 4 : id in LONDON ? 3 + [BASIL, MAJOR, TRICIA, GERMAN].filter(rooms => rooms.includes(id)).length : 4 + [BASIL, MAJOR, GARDENER, COOK, MAID, ELEVEN, [67], [95, 98, 99, 100, 101]].filter(rooms => rooms.includes(id)).length), `room ${id}`);
     who.forEach((p, i) => {
       for (const q of room.pile.parts) assert(q.z[0] > 1.7 || far(q.foot, p) > .2, `${id}: ${p} is in ${q.name}`); assert(whereIs(id).room.rects.some(([a, b, c, d]) => p[0] > a + .2 && p[0] < c - .2 && p[1] > b + .2 && p[1] < d - .2), `${id}: ${p} is in a wall`);
       const [x, y] = s.view([...p, 0]); assert(y > .8 && (Math.abs(x) + .3) / y * s.camera.f < 800, `${id}: ${p} is not wholly in the picture`); for (const o of who.slice(0, i)) assert(Math.hypot(o[0] - p[0], o[1] - p[1]) > .5, `${id}: two people at ${p}`);
@@ -53,12 +53,13 @@ test('In the houses nobody stands in the furniture, and the doors are those of t
 
 test('In the library nobody hides the body on the sofa, and all look at it', () => {
   const id = 94, s = new Scene({ camera: cameraOf(id), seed: id, cull: true }), room = new Interior(s, id); DRESS[id](room); const sofa = room.pile.parts.find(q => q.name === 'couch').foot.map(p => s.view([...p, 0])), across = sofa.map(([x, y]) => x / y), [left, right] = [Math.min(...across), Math.max(...across)], bodies = PEOPLE[id];
-  const [x, y] = s.view([...TOWARDS[id], 0]); assert(x / y > left && x / y < right, 'what they look at is the sofa'); assert.deepEqual([...new Set(bodies.map(q => q.who))].sort((a, b) => a - b), [0, 1, 2, 3, 4, 7, 11, 13, 95, 100]);
-  // Half a figure is .3 m wide, with its elbows and a cane.
-  for (const { who, at } of bodies) { const [x, y] = s.view([...at, 0]); assert((x - .3) / y > right || (x + .3) / y < left, `${who} stands before the sofa`); }
+  const [x, y] = s.view([...TOWARDS[id], 0]), there = x / y; assert(x / y > left && x / y < right, 'what they look at is the sofa'); assert.deepEqual([...new Set(bodies.map(q => q.who))].sort((a, b) => a - b), [0, 1, 2, 3, 4, 7, 11, 13, 95, 100]);
+  // Half a figure is .3 m wide, with its elbows and a cane. Behind the sofa one hides nothing of it.
+  const back = Math.max(...sofa.map(q => q[1]));
+  for (const { who, at } of bodies) { const [x, y] = s.view([...at, 0]); assert((x - .3) / y > right || (x + .3) / y < left || y > back, `${who} stands before the sofa`); }
   // Drawn looking to the right, a figure is turned round if what it looks at is on the left.
   const svg = SCENES.find(s => s.key === 'jones-library').draw('morning'), turned = new Map([...svg.matchAll(/<g [^>]*data-who="(\d+)"[^>]*>\s*(?:<(?:path|ellipse)[^>]*\/>\s*)*<g transform="[^"]*?scale\((-?)/g)].map(m => [+m[1], m[2] === '-'])); assert(turned.size > 8);
-  for (const { who, at } of bodies) if (turned.has(who)) { const [x, y] = s.view([...at, 0]); assert.equal(turned.get(who), x / y > right, `${who} looks at the sofa`); }
+  for (const { who, at } of bodies) if (turned.has(who)) { const [x, y] = s.view([...at, 0]); assert.equal(turned.get(who), x / y > there, `${who} looks at the sofa`); }
 });
 
 test('Neither Holmes nor Watson stands before a thing that one has to look at closely', () => {
