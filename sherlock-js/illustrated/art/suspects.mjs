@@ -237,9 +237,11 @@ export function majorStriking(f, down) {
     majorTrunk(f); majorCoat(f); bow(f, 1, 141);
     reach(f, { ...VIEW.hangFar, at: [37, 88], elbow: [38, 110, -2], ...FAT, cuff: [], skin: BRICK, pose: 'fist' }, (end, z) => tube(f, [[22, 139.6, 6], [34, 125, 7.8], [38, 109, 8], ...end], RUST, { tone: .22, sleeve: true, end: z }), { w: 6.6, turnup: { from: 2.2, to: 8, r: 7.4, fill: RUST2, sw: .55 } });
     f.put({ x: .6, y: 152, turn: down ? -2 : 2 }, () => majorHead(f));
-    const grip = down ? [27, 156] : [-45, 178], turn = down ? -30 : 58, k = down ? 46 : 78, t = turn * Math.PI / 180, top = { x: grip[0] - Math.sin(t) * k, y: grip[1] + Math.cos(t) * k, turn };
+    const grip = down ? [-12, 188] : [-45, 178], turn = down ? -79.5 : 58, k = down ? 68 : 78, t = turn * Math.PI / 180, top = { x: grip[0] - Math.sin(t) * k, y: grip[1] + Math.cos(t) * k, turn };
     const spec = { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', hold: [{ at: [0, 7.6, -2.6], draw: f => f.put(top, () => penang(f)) }] };
-    reach(f, down ? { ...spec, point: [.84, .3, .42], back: [-.3, .5, .8], elbow: [7, 131, -4] } : { ...spec, point: [.3, .86, .4], back: [-.5, -.2, .84], elbow: [-46, 150, -6] }, (end, z) => tube(f, down ? [[-22, 140, 6.4], [-12, 128, 8.4], [5, 129, 8.2], ...end] : [[-17, 139, 6.6], [-32, 139.6, 8.2], [-44.6, 151, 8], ...end], RUST, { tone: .3, sleeve: true, end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+    reach(f, down ? { ...spec, point: [.1, .92, .36], back: [-.3, -.3, .9], elbow: [-32, 166, -5] } : { ...spec, point: [.3, .86, .4], back: [-.5, -.2, .84], elbow: [-46, 150, -6] }, (end, z) => tube(f, down ? [[-22.6, 131, 8.8], [-26.6, 143, 9], [-32.6, 163, 8], ...end] : [[-19, 135.6, 9], [-32, 140, 8.8], [-44.6, 151, 8], ...end], RUST, { tone: .3, sleeve: 'whole', end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+    // A raised sleeve comes up out of the shoulder: its lower edge goes on into the side of the coat, and the seam goes round it.
+    f.line(down ? [[-31.9, 122], [-31.1, 128.4], [-33.4, 135.6], [-35.4, 141]] : [[-31.8, 129], [-35.4, 131.8], [-39.6, 135.4]], { sw: .62 }).line(down ? [[-31.4, 126], [-24, 126.4], [-16, 131]] : [[-31, 131], [-26, 136.6], [-23.6, 145]], { sw: .4, op: .75 }); majorCollar(f, 1);
   });
 }
 /** In front of the body, or among the pipes of the den: no swagger left. Pale, wet, the bow askew;

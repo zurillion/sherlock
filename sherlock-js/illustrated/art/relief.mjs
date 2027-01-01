@@ -8,30 +8,40 @@ import { strakerHead } from './heads.mjs';
 import { NAVY, tube } from './parts.mjs';
 import { majorStriking } from './suspects.mjs';
 
-/** A flask for brandy, of pewter and leather, held by its body, the neck downwards. */
+/** A flask for brandy, of glass in leather, with its cup of pewter: the origin in the middle of what the hand closes on, the neck upwards. */
 const flask = f => {
-  const b = f.shape([[-4, -9, 1], [-4.4, 4], [-2.6, 6.4], [-1.4, 7, 1], [-1.4, 9.4, 1], [1.4, 9.4, 1], [1.4, 7, 1], [2.6, 6.4], [4.4, 4], [4, -9, 1]], '#c9c6ba', { sw: .55 }); f.inside(b, () => { f.shape([[-6, -11], [6, -11], [6, -2.4, 1], [-6, -2.4, 1]], '#6a3b22', { sw: .45 }); f.line([[-2.4, 4.6], [-2.6, -1.6]], { sw: .8, stroke: '#f6f4ec' }); });
+  const b = f.shape([[-3.6, -8.6, 1], [-3.9, 4.6], [-3, 7.2], [-1.5, 8.4, 1], [-1.4, 12, 1], [1.4, 12, 1], [1.5, 8.4, 1], [3, 7.2], [3.9, 4.6], [3.6, -8.6, 1]], '#6a3b22', { sw: .55 });
+  f.inside(b, () => { f.shape([[-5, -10], [5, -10], [5, -5.4, 1], [-5, -5.4, 1]], '#c9c6ba', { sw: .45 }); f.shape([[-5, 14], [5, 14], [5, 6.4, 1], [-5, 6.4, 1]], '#c9c6ba', { sw: .45 }); f.line([[-2.2, 5], [-2.3, -4]], { sw: .7, stroke: '#a9683f' }); f.line([[-2.1, -6.4], [-2.1, -8]], { sw: .7, stroke: '#f6f4ec' }); });
 };
+/** A leg on its knee, which is at (x, y): the boot with its toes on the ground, the shin, and the thigh that goes up under the tunic. */
+function kneeling(f, x, y, tone = .3) {
+  const b = f.shape([[x - 41, y + 9], [x - 49, y + 8.4], [x - 53.4, y + 3], [x - 54.6, y - 4], [x - 50, y - 6.4, 1], [x - 43.6, y - 5.4], [x - 39, y - 2]], '#1b181d'); f.shade(b, [[x - 58, y], [x - 46, y], [x - 36, y + 3], [x - 36, y - 9], [x - 58, y - 9]], { op: 0, tone: .3 });
+  tube(f, [[x - 4, y + 2.6, 8.4], [x - 20, y + 2.4, 8], [x - 42, y + 2.6, 6.4]], '#20263c', { tone });
+  const k = f.shape([[x - 18, y + 38], [x - 16.6, y + 24], [x - 13, y + 6], [x - 8, y - 4.6], [x + 2, y - 6], [x + 9, y - 2], [x + 10.4, y + 7], [x + 8, y + 22], [x + 7, y + 42]], '#20263c'); f.shade(k, [[x - 30, y + 48], [x - 11, y + 46], [x - 8, y + 20], [x - 2, y + 2], [x + 2, y - 9], [x - 24, y - 9]], { tone });
+  f.lines([[[x - 7, y + 12], [x, y + 9.4], [x + 6, y + 10.6]], [[x - 9, y + 17], [x - 2, y + 15.6]]], { sw: .45, stroke: SHEEN, op: .7 });
+}
 /** Down on both knees behind him, one arm under his shoulders, the brandy at his lips. */
 export function revived(f) {
   // His trunk bends from the hips; `on` tells where a point of his tunic goes.
   const TRUNK = { x: -119, y: -35.5, turn: -14 }, t = TRUNK.turn * Math.PI / 180, on = (x, y) => [TRUNK.x + x * Math.cos(t) - y * Math.sin(t), TRUNK.y + x * Math.sin(t) + y * Math.cos(t)];
   const arm = { build: BUILD.straker, skin: FLUSH, cuff: SHIRT }, far = { ...arm, side: 'left', at: [-57, 27], elbow: [-80, 60, -14], point: [.3, .94, -.1], back: [.1, .1, .98], pose: 'rest' };
   elevenRaised(f, () => {
-    for (const x of [-97, -124]) { const k = f.shape([[x - 11, 47], [x - 12.4, 26], [x - 10.4, 14], [x - 5, 9.6], [x + 5, 9.6], [x + 10.4, 14], [x + 12.2, 26], [x + 12, 47]], '#20263c'); f.shade(k, [[x - 16, 50], [x - 3, 50], [x - 4, 20], [x - 2, 6], [x - 16, 6]], { tone: .34 }); f.lines([[[x - 5, 27], [x + 1, 24.6], [x + 7, 27]], [[x - 3, 21], [x + 3, 20]]], { sw: .45, stroke: SHEEN, op: .7 }); }
+    // Turned as his trunk is: the thighs come down and a little forward, the two knees side by side on the ground, the shins go back from there.
+    kneeling(f, -80, 14, .4); kneeling(f, -103, 8);
     tube(f, [[...on(11, 137), 6], [...on(19, 122), 7], [-80, 62, 7.4], [-58, 29, 5.6]], NAVY, { tone: .3, sleeve: true });
     f.put(TRUNK, () => strakerTunic(f)); const [x, y] = on(1, 148.4); f.put({ x, y, turn: -44 }, () => strakerHead(f));
   }, () => {
-    hand(f, far); const elbow = [-103, 73];
-    reach(f, { ...arm, side: 'right', at: [-60, 74.6], elbow: [...elbow, 4], point: [.92, -.36, .14], back: [-.1, .24, .95], pose: 'rod', hold: [{ at: [0, 9, -3], draw: f => f.put({ x: -49.4, y: 61.4, turn: 146, size: 1.12 }, () => flask(f)) }] }, (end, z) => tube(f, [[...on(-16.4, 140.8), 6.4], [...on(-24, 124), 8.4], [...elbow, 7.8], ...end], NAVY, { tone: .34, sleeve: true, end: z }), { w: 6.4 });
+    // The near hand is closed round the flask, the thumb towards the neck: the palm is on our side, and one sees the four fingers that go round it.
+    hand(f, far); const elbow = [-103, 73], lips = [-56.6, 53.4], tip = 34 * Math.PI / 180, flaskAt = [lips[0] + Math.sin(tip) * 12, lips[1] + Math.cos(tip) * 12], HOLD = [.4, 7.6, -5];
+    reach(f, { ...arm, side: 'right', on: [flaskAt, HOLD], elbow: [...elbow, 4], point: [Math.cos(tip), -Math.sin(tip), .1], back: [.1, .1, -.98], pose: 'grip', bend: [[42, 66, 52], [46, 70, 52], [49, 72, 52], [53, 72, 50]], lean: [3, 1, -1, -3], thumb: [[.62, .5, -.6], [.5, .5, -.72], [.1, .5, -.86]], hold: [{ at: HOLD, over: -1.6, draw: f => f.put({ x: flaskAt[0], y: flaskAt[1], turn: 180 - tip * 180 / Math.PI }, () => flask(f)) }] }, (end, z) => tube(f, [[...on(-16.4, 140.8), 6.4], [...on(-24, 124), 8.4], [...elbow, 7.8], ...end], NAVY, { tone: .34, sleeve: true, end: z }), { w: 6.4 });
   });
 }
 
 const star = (f, [x, y], n, r0, r1, fill, sw, turn = 0) => f.shape(Array.from({ length: 2 * n }, (_, i) => { const t = i * Math.PI / n + turn, r = i % 2 ? r0 : n > 5 ? r1 * (1 + .18 * Math.sin(i * 2.3)) : r1; return [x + Math.cos(t) * r, y + Math.sin(t) * r, 1]; }), fill, { sw });
 /** The Major behind the policeman, who hears nothing: the stick in the air, and then on the helmet, with the burst of the comics. */
 export function struck(f, down = true) {
-  const at = [22, 203]; if (down) { star(f, at, 11, 16, 29, '#f0b93a', .7, .2); star(f, at, 11, 10, 18, '#fff3c4', .45, .34); }
+  const at = [30, 205]; if (down) { star(f, at, 11, 16, 29, '#f0b93a', .7, .2); star(f, at, 11, 10, 18, '#fff3c4', .45, .34); }
   f.put({ x: -46, y: 6 }, () => majorStriking(f, down));
   f.put({ x: 50 }, () => down ? elevenStruck(f) : elevenStanding(f)); if (!down) return;
-  for (const [x, y, r, t] of [[58, 206, 4.6, .3], [70, 194, 3.6, .7], [68, 212, 3, .1]]) star(f, [x, y], 5, r * .42, r, '#f0b93a', .45, t);
+  for (const [x, y, r, t] of [[68, 208, 4.6, .3], [78, 195, 3.6, .7], [77, 214, 3, .1]]) star(f, [x, y], 5, r * .42, r, '#f0b93a', .45, t);
 }
