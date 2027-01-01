@@ -122,10 +122,10 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Il corpo in biblioteca**, segnalato da chi gioca il 1º gennaio 2027: rifatti la testa, di spalle, e tutto il resto dal collo in giù.
   - [x] **Le cravatte**, segnalate da chi gioca il 1º gennaio 2027: finivano sul petto. Ora entrano nel panciotto.
   - [ ] **Gli agenti con i corpi in braccio**, chiesto da chi gioca il 1º gennaio 2027: dalle tre del lunedì, con l’elmetto in testa. Le figure sono
-    disegnate, da approvare e mettere nel gioco.
+    disegnate (`illustrated/art/carried.mjs`), da approvare e mettere nel gioco.
   - [ ] **L’agente tramortito, in più parti**, chiesto da chi gioca il 1º gennaio 2027: una scena che va avanti col mouse. L’agente a terra, Straker che si
     china e lo rianima, l’agente in piedi che racconta. Una scena simile per il colpo del maggiore. Chi arriva prima o dopo vede l’agente
-    com’è in quel momento.
+    com’è in quel momento. Le figure sono disegnate (`illustrated/art/relief.mjs`), da approvare; la scena in più parti è da fare.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.

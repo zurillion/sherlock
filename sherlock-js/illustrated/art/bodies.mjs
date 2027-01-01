@@ -34,7 +34,7 @@ function smoke(f, x, y) { f.line([[x, y], [x + 2, y + 5], [x - 1, y + 10], [x + 
 function holmesHome(f) {
   // Trousers and slippers.
   slipper(f, 10, 9.4, '#7a2430', '#2c2935'); slipper(f, -10, 8.4, '#7a2430', '#2c2935'); tube(f, [[8, 50, 9], [9, 30, 7.8], [9.4, 7, 7.4]], CLOTH); tube(f, [[-9, 50, 9.6], [-9.6, 30, 8.2], [-10, 6, 7.8]], CLOTH);
-  
+
   // The far sleeve, up to the pipe.
   bent(f, [[10, 148, 5], [18, 134, 6.6]], [24.4, 118, 6.3], [[23.2, 130, 6.2], [21, 143.6, 5.6]], GOWN); f.lines([[[19, 119], [23, 118.6], [25.4, 121]]], { sw: .4 });
   const gown = f.shape([[-6, 156], [-14, 152.6], [-20.6, 147], [-22, 134], [-19.4, 116], [-18, 101], [-20, 74], [-23, 44], [-24.6, 21, 1], [-14, 17.6], [-3, 17.4], [4, 19, 1], [11, 18], [18.6, 21, 1], [17.4, 48], [15.4, 78], [13.4, 101], [15.4, 118], [17.4, 136], [16.6, 147], [11, 152.4], [5, 156]], GOWN);
@@ -130,7 +130,7 @@ function chineseStanding(f) {
   const robe = f.shape([[-5, 155], [-14, 151.6], [-20.6, 145], [-21, 126], [-19, 100], [-21, 70], [-24.4, 44, 1], [-12, 41], [0, 40.4], [10, 41], [21, 44, 1], [18, 72], [15.4, 100], [16.6, 126], [16.6, 145], [11, 151.6], [5, 155]], SILK);
   MEDAL(f, robe); f.shade(robe, [[-28, 156], [-14, 153], [-13, 120], [-12, 90], [-14, 36], [-32, 36]], { op: .4 });
   f.lines([[[-8, 92], [-11, 66], [-12, 46]], [[-1, 88], [-1.6, 64], [-1, 46]], [[15, 60], [16.4, 48]]], { sw: .45, op: .8 });
-  gold(f, [[-23.6, 46.4], [-12, 43.6], [0, 43], [10, 43.6], [20.4, 46.4]], 2.4); 
+  gold(f, [[-23.6, 46.4], [-12, 43.6], [0, 43], [10, 43.6], [20.4, 46.4]], 2.4);
   // It closes on his right side.
   f.own(-1, () => { gold(f, [[1, 153], [7, 148], [12.4, 140], [12.6, 118], [12, 90], [13, 66], [14.4, 47]], 1.6); toggles(f, [[6, 148.6, -30], [12.4, 134], [12, 88], [12.8, 70]]); }, true);
   neck(f, 0, 157, SKIN); f.shape([[-6.6, 159], [-7.4, 153], [0, 150.6], [6, 152.4], [6, 157], [1.4, 154.4]], GOLD, { sw: .5 });
@@ -181,7 +181,7 @@ function watsonHome(f, paper) {
   f.shape([[6.6, 149.6], [10.6, 146], [13.6, 136], [11, 132.6], [12.6, 129.4], [8.6, 114, 1], [6.4, 130], [5.6, 142]], '#9a6b43', { sw: .5 }); f.shape([[-7, 149.6], [-12.4, 146], [-14.6, 136], [-11.6, 132.6], [-13, 129], [-6.6, 113, 1], [-5, 130], [-5.8, 142]], '#9a6b43', { sw: .5 });
   // The left hand in the pocket, as in the street; the other hanging, or with the paper under its arm.
   f.own(-1.1, () => { f.inside(f.shape([[22, 150, 1], [60, 150, 1], [60, 80, 1], [22.4, 80, 1], [22.4, 88.4, 1], [11.6, 87.4, 1], [11.6, 110, 1], [18.4, 111.6, 1], [20.4, 114.6, 1], [22, 118, 1]], 'none', { sw: 0 }), () => reach(f, { build: BUILD.watson, ...VIEW.hangFar, at: [20.4, 93.2], point: [-.26, -.96, .1], elbow: [26, 110.4, -5], size: .92, skin: RUDDY, cuff: SHIRT }, (end, z) => tube(f, [[13.4, 139.4, 5.4], [21, 125, 7.4], [26, 110.4, 7.2], ...end], TWEED, { sleeve: true, end: z }), { w: 5.6 }), { sw: 0 });
-    f.line([[22.4, 137.6], [22.2, 128], [22, 118.4], [20.6, 115], [18.4, 111.6]], { sw: .62 }); f.lines([[[30, 117], [26.6, 113.6], [23, 113.4]], [[31, 110.6], [27.4, 108]]], { sw: .42 }); const flap = f.shape([[11.4, 87.4, 1], [22.4, 88.6, 1], [21, 75], [17.6, 73.4], [11.6, 74.4]], TWEED, { sw: .5 }); f.hatch(flap, { angle: 70, gap: 1.8, sw: .22, op: .5 }); f.shape([[11.2, 88.6, 1], [22.8, 89.8, 1], [22.6, 86.4, 1], [11.2, 85.2, 1]], '#9a6b43', { sw: .5 }); 
+    f.line([[22.4, 137.6], [22.2, 128], [22, 118.4], [20.6, 115], [18.4, 111.6]], { sw: .62 }); f.lines([[[30, 117], [26.6, 113.6], [23, 113.4]], [[31, 110.6], [27.4, 108]]], { sw: .42 }); const flap = f.shape([[11.4, 87.4, 1], [22.4, 88.6, 1], [21, 75], [17.6, 73.4], [11.6, 74.4]], TWEED, { sw: .5 }); f.hatch(flap, { angle: 70, gap: 1.8, sw: .22, op: .5 }); f.shape([[11.2, 88.6, 1], [22.8, 89.8, 1], [22.6, 86.4, 1], [11.2, 85.2, 1]], '#9a6b43', { sw: .5 });
   if (paper) tucked(f, { cloth: TWEED, cuff: LINEN, skin: RUDDY });
   else {
       reach(f, { build: BUILD.watson, ...VIEW.hangNear, at: [-26.2, 81.6], elbow: [-27, 106, -3], skin: RUDDY, size: .94, cuff: SHIRT }, (end, z) => tube(f, [[-15.6, 140.4, 5.8], [-23.4, 126, 7.8], [-27, 106, 7.4], ...end], TWEED, { sleeve: true, end: z }), { w: 6.2 }); f.lines([[[-33, 112], [-28, 109], [-25, 110]], [[-29, 96], [-23, 98]]], { sw: .42 });
@@ -240,13 +240,13 @@ function lestradeStanding(f) {
   });
 }
 
-const BRAID = '#0d0f18', SHEEN = '#66739f', FLUSH = '#dd9a78';
+export const BRAID = '#0d0f18', SHEEN = '#66739f', FLUSH = '#dd9a78';
 /** A cord of black braid with the light on it. */
 const cord = (f, list, w = 1.5) => f.lines(list, { sw: w, stroke: BRAID }).lines(list.map(l => l.map(([x, y]) => [x - .1, y + .28])), { sw: .32, stroke: SHEEN });
 /** Straker on his feet, square as on a quarterdeck: chest out, one hand behind his back, the
  *  gloves in the other. The patrol jacket of the officers, with its frogs of braid. */
 /** His frock of blue cloth with six frogs, belt and collar; the neck is in it. */
-function strakerTunic(f) {
+export function strakerTunic(f) {
   const coat = f.shape([[-7, 150], [-17, 146], [-26.4, 138.6], [-27, 120], [-24.6, 104], [-25, 92], [-26.6, 77, 1], [-12, 74.4], [4, 74], [16, 74.6], [26, 77.4, 1], [24.6, 92], [25.8, 104], [25.6, 118], [24.4, 138.6], [16, 146], [7, 150]], NAVY);
   f.shade(coat, [[-36, 154], [-17, 148], [-16, 122], [-14.4, 100], [-16, 70], [-36, 70]], { tone: .34 }); f.lines([[[21.4, 116], [22.6, 107], [22, 98]], [[-15, 92], [-17, 78]], [[15.4, 92], [17, 78]]], { sw: .5, stroke: SHEEN, op: .7 });
   // The edge in the middle, and the frogs on both sides of it: shorter as they go down.

@@ -242,18 +242,20 @@ export function jonesStanding(f) {
 }
 
 // --- The real Tricia, on the sofa of Mrs Jones' library, taken by everybody for Mrs Jones.
+const HAIR = [GOLDEN, HONEY, ROOT, LIGHT];
 /** Her head from behind: the face is turned to the back of the sofa, and nobody sees it. The nape comes out of a high collar; the hair, the same of Mrs Jones, is combed
- *  over the skull down to a low knot, which has come half undone. Of the other side there is only the ear, seen from behind. Origin where the neck begins; the crown is on the right. */
-export function triciaFallen(f) {
+ *  over the skull down to a low knot, which has come half undone. Of the other side there is only the ear, seen from behind. Origin where the neck begins; the crown is on the right.
+ *  `hair`, `collar` and `skin`: the same head for the dead Mrs Brown; `lying: false` when it hangs, without what lies round it. */
+export function triciaFallen(f, { hair: [GOLDEN, HONEY, ROOT, LIGHT] = HAIR, collar = MAUVE, skin = PALE, lying = true } = {}) {
   // The skull is a ball with these half measures; the hair goes along it from every side to the knot, so that its lines show how round it is.
   const C = [10.8, .2], R = [11.2, 8.9], K = [3.6, -4.6], P = (() => { const x = (K[0] - C[0]) / R[0], y = (K[1] - C[1]) / R[1]; return [x, y, Math.sqrt(Math.max(.05, 1 - x * x - y * y))]; })(), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => a.map(v => v / Math.hypot(...a)), U = unit(cross(P, [0, 1, 0])), V = cross(P, U);
   const strand = (deg, from = .5, to = 3) => { const a = deg * Math.PI / 180, d = U.map((u, i) => u * Math.cos(a) + V[i] * Math.sin(a)), l = []; for (let k = from; k <= to; k += .25) { const q = P.map((v, i) => v * Math.cos(k) + d[i] * Math.sin(k)); if (q[2] < -.02) break; l.push([C[0] + q[0] * R[0], C[1] + q[1] * R[1]]); } return l; };
-  f.shape([[-2, -8.4], [5, -10.6], [14, -11.4], [22, -9.6], [25.4, -6.4], [18, -5], [4, -5]], '#1a0f1c', { sw: 0, op: .34 });
+  if (lying) f.shape([[-2, -8.4], [5, -10.6], [14, -11.4], [22, -9.6], [25.4, -6.4], [18, -5], [4, -5]], '#1a0f1c', { sw: 0, op: .34 });
   // The neck, and the ear behind the hair.
-  const n = f.shape([[-3.4, -9.4, 1], [.6, -8.4], [5, -3], [5, 5], [1.6, 5.2], [-2.2, 2.4, 1]], PALE, { sw: .8 }); f.shade(n, [[-16, -6.6], [-6, -5.8], [-1, -4], [1.4, 2], [3, 6], [8, 4], [6, -14], [-16, -14]], { tone: .17, op: 0, sw: .8 });
+  const n = f.shape([[-3.4, -9.4, 1], [.6, -8.4], [5, -3], [5, 5], [1.6, 5.2], [-2.2, 2.4, 1]], skin, { sw: .8 }); f.shade(n, [[-16, -6.6], [-6, -5.8], [-1, -4], [1.4, 2], [3, 6], [8, 4], [6, -14], [-16, -14]], { tone: .17, op: 0, sw: .8 });
   // The high collar of her dress, as one wore it by day.
-  const c = f.shape([[-6.2, -11.8, 1], [-3.2, -10, 1], [-2, -6], [-1.9, -1], [-2.6, 2.9, 1], [-5.2, 3, 1], [-4.9, -1], [-5.1, -6]], MAUVE, { sw: .8 }); f.shade(c, [[-12, -6], [-6, -5], [-1, -3.6], [0, -12], [-12, -13]], { tone: .24, op: 0, sw: .8 }); f.line([[-3, -9.9], [-1.7, -6], [-1.5, -1], [-2.3, 2.8]], { sw: 1.5 }).line([[-3, -9.7], [-1.7, -6], [-1.5, -1], [-2.3, 2.6]], { sw: .9, stroke: '#eee6d6' });
-  const e = f.shape([[1.2, 4], [.2, 5.8], [1, 8], [3.4, 9.9], [6.6, 10.7], [8.4, 9], [6, 5]], PALE, { sw: .7 }); f.inside(e, () => f.shape([[0, 4], [2.4, 6.6], [5, 8], [9, 8.6], [9, 3]], '#1a0f1c', { sw: 0, op: .2 }), { sw: .7 }); f.line([[2, 6.4], [3.6, 7.9], [6.2, 8.8]], { sw: .4 });
+  const c = f.shape([[-6.2, -11.8, 1], [-3.2, -10, 1], [-2, -6], [-1.9, -1], [-2.6, 2.9, 1], [-5.2, 3, 1], [-4.9, -1], [-5.1, -6]], collar, { sw: .8 }); f.shade(c, [[-12, -6], [-6, -5], [-1, -3.6], [0, -12], [-12, -13]], { tone: .24, op: 0, sw: .8 }); f.line([[-3, -9.9], [-1.7, -6], [-1.5, -1], [-2.3, 2.8]], { sw: 1.5 }).line([[-3, -9.7], [-1.7, -6], [-1.5, -1], [-2.3, 2.6]], { sw: .9, stroke: '#eee6d6' });
+  const e = f.shape([[1.2, 4], [.2, 5.8], [1, 8], [3.4, 9.9], [6.6, 10.7], [8.4, 9], [6, 5]], skin, { sw: .7 }); f.inside(e, () => f.shape([[0, 4], [2.4, 6.6], [5, 8], [9, 8.6], [9, 3]], '#1a0f1c', { sw: 0, op: .2 }), { sw: .7 }); f.line([[2, 6.4], [3.6, 7.9], [6.2, 8.8]], { sw: .4 });
   const s = f.shape([[.4, -6.6], [3.4, -8.4], [8.4, -9.3], [13.4, -8.9], [18.2, -6.4], [21.4, -2.2], [21.9, 2], [19.8, 5.9], [15.6, 8.5], [10.6, 9.2], [6.4, 8.5], [3.6, 6.8], [2, 4.2], [.8, 1.2], [.2, -2.4]], GOLDEN, { sw: .8 });
   f.inside(s, () => {
     f.shape([[-1, -2], [4, -2.4], [11, -4.4], [17, -4], [23, -1], [23, -12], [-2, -12]], HONEY, { sw: 0, op: .65 }); f.shape([[2, 4.4], [6, 7], [5.4, 3.6], [8.6, 0], [9.4, -5], [6, -9], [0, -9], [0, 0]], ROOT, { sw: 0, op: .24 });
@@ -262,8 +264,8 @@ export function triciaFallen(f) {
   // Some short hair on the nape.
   f.lines([[[.6, -1.4], [-1.2, -1.8], [-2.4, -1]], [[.4, .8], [-1, 1], [-1.8, 1.8]], [[.4, -3.6], [-1.6, -4.4], [-3.2, -4]]], { sw: .45, stroke: HONEY });
   // What has come out of the knot lies over the cushion, in waves.
-  const tail = f.shape([[3, -6], [3.4, -9.4], [6.8, -12.6], [11.6, -13.4], [15.6, -15.4], [18.4, -18.6, 1], [18.8, -14.8], [16.6, -11.8], [20, -12.6], [23.4, -15.4, 1], [22.6, -11.6], [18.4, -9.4], [12.6, -9.8], [9.4, -8.6], [7.6, -5.6]], GOLDEN, { sw: .8 });
-  f.inside(tail, () => { f.shape([[2, -10], [7, -13], [12, -13.6], [17, -16], [20, -20], [2, -20]], HONEY, { sw: 0, op: .6 }); f.lines([[[4.6, -6.4], [5.4, -9.2], [8.6, -11.2], [13, -11.8], [16.4, -13.8], [17.8, -16.4]], [[6, -6.4], [7.2, -8.8], [10.4, -10.4], [15, -10.8], [19, -11.2], [21.8, -13]]], { sw: .5, stroke: ROOT }); f.lines([[[5.6, -7.6], [7.4, -10], [11.4, -11]], [[15.4, -10.2], [18.6, -10.4], [21, -11.6]]], { sw: .9, stroke: LIGHT }); }, { sw: .8 });
+  if (lying) { const tail = f.shape([[3, -6], [3.4, -9.4], [6.8, -12.6], [11.6, -13.4], [15.6, -15.4], [18.4, -18.6, 1], [18.8, -14.8], [16.6, -11.8], [20, -12.6], [23.4, -15.4, 1], [22.6, -11.6], [18.4, -9.4], [12.6, -9.8], [9.4, -8.6], [7.6, -5.6]], GOLDEN, { sw: .8 });
+  f.inside(tail, () => { f.shape([[2, -10], [7, -13], [12, -13.6], [17, -16], [20, -20], [2, -20]], HONEY, { sw: 0, op: .6 }); f.lines([[[4.6, -6.4], [5.4, -9.2], [8.6, -11.2], [13, -11.8], [16.4, -13.8], [17.8, -16.4]], [[6, -6.4], [7.2, -8.8], [10.4, -10.4], [15, -10.8], [19, -11.2], [21.8, -13]]], { sw: .5, stroke: ROOT }); f.lines([[[5.6, -7.6], [7.4, -10], [11.4, -11]], [[15.4, -10.2], [18.6, -10.4], [21, -11.6]]], { sw: .9, stroke: LIGHT }); }, { sw: .8 }); }
   // The knot: two thick locks, one twisted over the other.
   const low = f.shape([[-.6, -5.6], [1, -8.4], [4.6, -9], [7.8, -7.2], [8.4, -4.6], [5, -4.6], [2, -5]], GOLDEN, { sw: .8 }); f.inside(low, () => { f.shape([[-2, -6.6], [4, -7], [9, -5.6], [9, -10], [-2, -10]], HONEY, { sw: 0, op: .8 }); f.lines([[[.6, -6.2], [2.8, -7.6], [5.6, -7.2], [7.6, -5.4]]], { sw: .45, stroke: ROOT }); }, { sw: .8 });
   const up = f.shape([[-.9, -4.4], [-.4, -1.8], [2.6, -.4], [6, -1.2], [8.6, -3.6], [8, -6.2], [5.2, -5.4], [2.6, -4.8], [.8, -6.4]], GOLDEN, { sw: .8 }); f.inside(up, () => { f.lines([[[.2, -4.2], [1.6, -2.4], [4.4, -2.4], [7.4, -4.6]], [[1, -5.2], [2.8, -3.8], [5.2, -4], [7.2, -5.4]]], { sw: .45, stroke: ROOT }); f.lines([[[.2, -2.9], [2.4, -1.3], [5.2, -1.8]]], { sw: .9, stroke: LIGHT }); }, { sw: .8 });

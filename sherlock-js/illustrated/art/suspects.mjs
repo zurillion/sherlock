@@ -50,7 +50,7 @@ const BRICK = '#dd9674', ASHEN = '#dcc6a8', TAR = '#2b201c';
  *  body, `shaken`: pale and wet, the mouth open, one point of the moustache gone. */
 export function majorHead(f, { shaken = false } = {}) {
   const SKIN = shaken ? ASHEN : BRICK, RED = shaken ? '#b98f7c' : '#bf4a3c';
-  const chin = f.shape([[-8.4, 3], [-8.6, -2], [-5, -6], [1.4, -7], [7, -5], [9, -1.4], [8.4, 3]], SKIN); f.shade(chin, [[-10, 4], [-3, 0], [3, -3], [9, -2.6], [9, 4]], { op: .4, tone: .26 }); 
+  const chin = f.shape([[-8.4, 3], [-8.6, -2], [-5, -6], [1.4, -7], [7, -5], [9, -1.4], [8.4, 3]], SKIN); f.shade(chin, [[-10, 4], [-3, 0], [3, -3], [9, -2.6], [9, 4]], { op: .4, tone: .26 });
   const skin = f.shape([[-9, 6], [-9, 14], [-6.4, 19.8], [0, 21.8], [6.2, 20.6], [8.4, 17], [8.4, 14.6], [8.2, 12.8], [9.8, 10], [10.6, 6.4], [9.9, 2], [7.4, -1.6], [3, -3.2], [-2, -2.8], [-6.6, -.6], [-8.6, 2.6]], SKIN);
   f.shade(skin, [[-11, 24], [-5, 21], [-4.8, 12], [-4, 6], [-2.6, 1], [0, -5], [-12, -4]], { tone: .2, angle: 62, gap: 1.1, op: .45 });
   for (const [k, op] of [[1.4, .14], [1, .16], [.6, .16]]) { f.shape([[-2.4, 0], [0, 2], [2.4, .4], [.2, -2]].map(([x, y]) => [.2 + x * k, 8.6 + y * k]), RED, { sw: 0, op }); f.shape([[-.7, 0], [.2, 1.6], [.9, 0], [.1, -1.6]].map(([x, y]) => [9.4 + x * k, 8.6 + y * k]), RED, { sw: 0, op }); }
@@ -218,12 +218,29 @@ export function majorStanding(f) {
   f.own(-.5, () => majorStick(f));
   f.put({ x: .6, y: 152 }, () => majorHead(f));
 }
+/** His stick in the air, from the knob to the ferrule, with the origin where the knob begins. */
+const penang = (f, { shaft = true, knob = true } = {}) => {
+  if (shaft) { const l = [[.2, 0], [-1.6, -48], [-3.4, -96]]; f.line(l, { sw: 3.5 }).line([l[0], l[1], [-3.4, -94.6]], { sw: 2.4, stroke: '#7a4a26' }); for (const y of [-17, -31, -45, -59, -73]) f.line([[y * .03 - 1.3, y], [y * .02 + .6, y + .8]], { sw: .5 }); f.line([[-3.4, -92], [-3.5, -96.2]], { sw: 2.8, stroke: '#bdb9ae' }); }
+  if (!knob) return; const k = f.shape([[-2.6, -.6], [2.8, -.6], [6, 3.6], [5.6, 8.8], [.4, 11.8], [-5, 9], [-5.6, 3.8]], '#5c3417', { sw: .6 }); f.shade(k, [[-7.4, 13], [-1.4, 11], [-1.4, -2], [-7.4, -2]], { op: 0, tone: .3 }); f.line([[1.2, 9.4], [3.6, 6.6]], { sw: .8, stroke: '#c98d58', op: .9 }); f.shape([[-3, .4], [3.2, .4], [2.8, -1.6], [-2.6, -1.6]], '#bdb9ae', { sw: .45 });
+};
 function majorStick(f) {
   // Planted; the right fist on it just under the knob, that comes in front of the cuff.
   const top = [-37.4, 98], stick = () => { f.line([top, [-39.4, 50], [-41, 1]], { sw: 3.5 }).line([top, [-39.4, 50], [-41, 2.4]], { sw: 2.4, stroke: '#7a4a26' }); for (const y of [80, 66, 52, 38, 24]) f.line([[-39.9 + (y - 24) * .03, y], [-37.6 + (y - 24) * .02, y + .8]], { sw: .5 }); f.line([[-41, 5], [-41.1, .8]], { sw: 2.8, stroke: '#bdb9ae' }); };
   reach(f, { side: 'right', on: [[-38, 85.6], [0, 7.6, -2.6]], point: [.72, -.3, .62], back: [-.6, .1, .78], pose: 'rod', elbow: [-45, 101, -20], ...FAT, cuff: [], skin: BRICK, hold: [{ at: [0, 7.6, -2.6], draw: stick }] }, (end, z) => tube(f, [[-23, 140, 6.2], [-34.4, 126.6, 7.8], [-37.4, 114, 8.4], ...end], RUST, { tone: .3, sleeve: true, end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } }); f.line([[-45, 120], [-40, 116.6], [-36, 118]], { sw: .45, op: .8 });
 
   const knob = f.shape([[-40.2, 96.4], [-34.8, 96.4], [-31.6, 100.6], [-32, 105.8], [-37.2, 108.8], [-42.6, 106], [-43.2, 100.8]], '#5c3417', { sw: .6 }); f.shade(knob, [[-45, 110], [-39, 108], [-39, 95], [-45, 95]], { op: 0, tone: .3 }); f.line([[-36.4, 106.4], [-34, 103.6]], { sw: .8, stroke: '#c98d58', op: .9 }); f.shape([[-40.6, 97.4], [-34.4, 97.4], [-34.8, 95.4], [-40.2, 95.4]], '#bdb9ae', { sw: .45 });
+}
+/** Behind somebody, the stick by its thin end: over his shoulder, and then down with all the lead of the knob. */
+export function majorStriking(f, down) {
+  majorLegs(f);
+  f.put({ x: down ? -8 : 0, y: down ? 1 : 0, turn: down ? -8 : 0 }, () => {
+    majorTrunk(f); majorCoat(f); bow(f, 1, 141);
+    reach(f, { ...VIEW.hangFar, at: [37, 88], elbow: [38, 110, -2], ...FAT, cuff: [], skin: BRICK, pose: 'fist' }, (end, z) => tube(f, [[22, 139.6, 6], [34, 125, 7.8], [38, 109, 8], ...end], RUST, { tone: .22, sleeve: true, end: z }), { w: 6.6, turnup: { from: 2.2, to: 8, r: 7.4, fill: RUST2, sw: .55 } });
+    f.put({ x: .6, y: 152, turn: down ? -2 : 2 }, () => majorHead(f));
+    const grip = down ? [27, 156] : [-45, 178], turn = down ? -30 : 58, k = down ? 46 : 78, t = turn * Math.PI / 180, top = { x: grip[0] - Math.sin(t) * k, y: grip[1] + Math.cos(t) * k, turn };
+    const spec = { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', hold: [{ at: [0, 7.6, -2.6], draw: f => f.put(top, () => penang(f)) }] };
+    reach(f, down ? { ...spec, point: [.84, .3, .42], back: [-.3, .5, .8], elbow: [7, 131, -4] } : { ...spec, point: [.3, .86, .4], back: [-.5, -.2, .84], elbow: [-46, 150, -6] }, (end, z) => tube(f, down ? [[-22, 140, 6.4], [-12, 128, 8.4], [5, 129, 8.2], ...end] : [[-17, 139, 6.6], [-32, 139.6, 8.2], [-44.6, 151, 8], ...end], RUST, { tone: .3, sleeve: true, end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+  });
 }
 /** In front of the body, or among the pipes of the den: no swagger left. Pale, wet, the bow askew;
  *  the hat hangs from one hand, the other pulls a handkerchief. */
