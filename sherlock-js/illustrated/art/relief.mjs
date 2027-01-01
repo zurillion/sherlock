@@ -6,7 +6,7 @@ import { elevenRaised, elevenStanding, elevenStruck } from './constables.mjs';
 import { BUILD, SHIRT, hand, reach } from './hands.mjs';
 import { strakerHead } from './heads.mjs';
 import { NAVY, tube } from './parts.mjs';
-import { majorStriking } from './suspects.mjs';
+import { majorRaising, majorStriking } from './suspects.mjs';
 
 /** A flask for brandy, of glass in leather, with its cup of pewter: the origin in the middle of what the hand closes on, the neck upwards. */
 const flask = f => {
@@ -29,19 +29,21 @@ export function revived(f) {
     // Turned as his trunk is: the thighs come down and a little forward, the two knees side by side on the ground, the shins go back from there.
     kneeling(f, -80, 14, .4); kneeling(f, -103, 8);
     tube(f, [[...on(11, 137), 6], [...on(19, 122), 7], [-80, 62, 7.4], [-58, 29, 5.6]], NAVY, { tone: .3, sleeve: true });
-    f.put(TRUNK, () => strakerTunic(f)); const [x, y] = on(1, 148.4); f.put({ x, y, turn: -44 }, () => strakerHead(f));
+    f.put(TRUNK, () => strakerTunic(f, { nod: true })); const [x, y] = on(1, 148.4); f.put({ x, y, turn: -44 }, () => strakerHead(f));
   }, () => {
     // The near hand is closed round the flask, the thumb towards the neck: the palm is on our side, and one sees the four fingers that go round it.
-    hand(f, far); const elbow = [-103, 73], lips = [-56.6, 53.4], tip = 34 * Math.PI / 180, flaskAt = [lips[0] + Math.sin(tip) * 12, lips[1] + Math.cos(tip) * 12], HOLD = [.4, 7.6, -5];
+    hand(f, far); const elbow = [-103, 73], lips = [-54.7, 51.5], tip = 24 * Math.PI / 180, flaskAt = [lips[0] + Math.sin(tip) * 12, lips[1] + Math.cos(tip) * 12], HOLD = [.4, 7.6, -5];
     reach(f, { ...arm, side: 'right', on: [flaskAt, HOLD], elbow: [...elbow, 4], point: [Math.cos(tip), -Math.sin(tip), .1], back: [.1, .1, -.98], pose: 'grip', bend: [[42, 66, 52], [46, 70, 52], [49, 72, 52], [53, 72, 50]], lean: [3, 1, -1, -3], thumb: [[.62, .5, -.6], [.5, .5, -.72], [.1, .5, -.86]], hold: [{ at: HOLD, over: -1.6, draw: f => f.put({ x: flaskAt[0], y: flaskAt[1], turn: 180 - tip * 180 / Math.PI }, () => flask(f)) }] }, (end, z) => tube(f, [[...on(-16.4, 140.8), 6.4], [...on(-24, 124), 8.4], [...elbow, 7.8], ...end], NAVY, { tone: .34, sleeve: true, end: z }), { w: 6.4 });
   });
 }
 
 const star = (f, [x, y], n, r0, r1, fill, sw, turn = 0) => f.shape(Array.from({ length: 2 * n }, (_, i) => { const t = i * Math.PI / n + turn, r = i % 2 ? r0 : n > 5 ? r1 * (1 + .18 * Math.sin(i * 2.3)) : r1; return [x + Math.cos(t) * r, y + Math.sin(t) * r, 1]; }), fill, { sw });
+/** How far from each other their feet are: an arm, a stick and a step. */
+export const APART = 132;
 /** The Major behind the policeman, who hears nothing: the stick in the air, and then on the helmet, with the burst of the comics. */
 export function struck(f, down = true) {
   const at = [30, 205]; if (down) { star(f, at, 11, 16, 29, '#f0b93a', .7, .2); star(f, at, 11, 10, 18, '#fff3c4', .45, .34); }
-  f.put({ x: -46, y: 6 }, () => majorStriking(f, down));
+  f.put({ x: 50 - APART, y: 6 }, () => down ? majorStriking(f) : majorRaising(f));
   f.put({ x: 50 }, () => down ? elevenStruck(f) : elevenStanding(f)); if (!down) return;
   for (const [x, y, r, t] of [[68, 208, 4.6, .3], [78, 195, 3.6, .7], [77, 214, 3, .1]]) star(f, [x, y], 5, r * .42, r, '#f0b93a', .45, t);
 }

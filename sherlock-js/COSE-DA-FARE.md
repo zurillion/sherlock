@@ -56,8 +56,9 @@ testuale, e forse nemmeno la tastiera.
 - [x] **Fumetti di chi non si vede**, difetto trovato da chi gioca il 1º gennaio 2027: al ponte, alla fine del giro di Lestrade,
   Straker parla nel minuto in cui se ne va. L’immagine era già quella senza di lui. Ora ci resta finché parla.
 - [ ] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entra a
-  prenderla. L’elenco completo dei 68 luoghi, l’uscita che c’è già nell’originale (le lanterne di un cab) e tre proposte sono in
-  [I luoghi bui di notte](LUOGHI-BUI.md). Da decidere quale.
+  prenderla. L’elenco completo dei 68 luoghi e l’uscita che c’è già nell’originale (le lanterne di un secondo cab) sono in
+  [I luoghi bui di notte](LUOGHI-BUI.md). Idea di chi gioca: una versione moderna senza il controllo del buio, e una fedele con la nebbia, le scene scure e
+  il cerchio di luce della lampada. Da confermare prima di cominciare.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.
@@ -121,11 +122,10 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Il giornale di Watson**: sottobraccio la mano lo regge da sotto; quando lo legge i pollici stanno dietro il foglio.
   - [x] **Il corpo in biblioteca**, segnalato da chi gioca il 1º gennaio 2027: rifatti la testa, di spalle, e tutto il resto dal collo in giù.
   - [x] **Le cravatte**, segnalate da chi gioca il 1º gennaio 2027: finivano sul petto. Ora entrano nel panciotto.
-  - [ ] **Gli agenti con i corpi in braccio**, chiesto da chi gioca il 1º gennaio 2027: dalle tre del lunedì, con l’elmetto in testa. Le figure sono
-    disegnate (`illustrated/art/carried.mjs`), da approvare e mettere nel gioco.
-  - [ ] **L’agente tramortito, in più parti**, chiesto da chi gioca il 1º gennaio 2027: una scena che va avanti col mouse. L’agente a terra, Straker che si
-    china e lo rianima, l’agente in piedi che racconta. Una scena simile per il colpo del maggiore. Chi arriva prima o dopo vede l’agente
-    com’è in quel momento. Le figure sono disegnate (`illustrated/art/relief.mjs`), da approvare; la scena in più parti è da fare.
+  - [x] **Gli agenti con i corpi in braccio**, chiesto da chi gioca il 1º gennaio 2027: dalle tre del lunedì, con l’elmetto in testa.
+  - [x] **L’agente tramortito, in più parti**, chiesto da chi gioca il 1º gennaio 2027: una scena che va avanti col mouse. L’agente a terra, Straker che si
+    china e lo rianima, l’agente in piedi che racconta. Una scena simile per il colpo del maggiore
+    ([come funziona](illustrated/README.md#le-scene-in-più-parti)).
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.
@@ -171,6 +171,9 @@ Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
     Seguire nell’emulatore la partenza del secondo cab, istruzione per istruzione, fino al byte sbagliato, e raccontarlo in un
     documento. C’è già una traccia da verificare ([Trasporti](TRASPORTI.md)).
   - [ ] **Correggerlo**, e decidere come: con un’opzione, come le porte, o sempre.
+- [ ] **L’agente svenuto che parla.** Trovato il 1º gennaio 2027. Chi arriva al cancello di Mrs Jones per la prima volta dopo il colpo del maggiore si sente
+  dire dall’agente a terra `I am sorry sir but I have my orders, no one is to get by.` Provato nel nostro motore con tre partite. Da verificare
+  nell’emulatore se succede anche nel programma del 1984.
 - [ ] **SAVE, LOAD, PAUSE, PRINT e NOPRINT dopo AND.** È l’unico dei sei casi limite che si può riprodurre senza
   imitare un guasto. Capita di rado.
 

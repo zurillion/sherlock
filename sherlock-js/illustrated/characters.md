@@ -161,6 +161,8 @@ Capo della polizia della contea. Non viene da Doyle: è un’invenzione del gioc
   fotografia l’uomo al centro, forse il capo, è in borghese: qui vince l’uniforme, perché
   lo si riconosca subito.
 - **In mano**: i guanti bianchi. *Invenzione*, come la catenella del fischietto e i colori.
+- **In ginocchio**, al cancello dei Jones, il lunedì verso le tre: regge l’agente per le spalle e gli avvicina alle labbra una fiaschetta di
+  brandy. Il gioco dice solo che cerca di rianimarlo: il modo è nostro ([da dove viene](ACCURATEZZA-STORICA.md#il-colpo-e-il-soccorso)).
 - **Seduto**, nel cab della polizia: di profilo, il petto in fuori, i pugni sulle cosce e senza guanti, come chi ha già dato gli ordini.
 - **Dove**: in piedi, in tutte le locazioni di Leatherhead, comprese le case, e in Old Mill Road; seduto, nel cab della polizia (105).
 
@@ -234,6 +236,8 @@ porcino di Carl Barks: qui restano solo lo spunto e il carattere, in un corpo um
   verdi, cravatta a farfalla verde a pallini, bombetta chiara. Alla catena dell’orologio un
   artiglio di tigre.
 - **In mano**: un bastone nodoso con la testa di legno appesantita col piombo.
+- **Il colpo**: al cancello, verso le due e venti, sta dietro l’agente. Alza il bastone tenendolo dalla parte sottile, così tutto il peso del pomo va avanti; poi fa un passo e lo abbatte sull’elmetto a braccio teso, che gli passa davanti alla faccia. Il pollice è verso il pomo, il palmo dalla nostra parte. Il
+  lampo e le stelline sono quelli dei fumetti. È una scena in tre parti, che va avanti col mouse.
 - **Sconvolto**: nella biblioteca di Mrs Jones (94) è pallido e sudato, la bombetta in mano, un fazzoletto
   nell’altra.
 - **In cab**: le due mani sul pomo del bastone, il soprabito che invade il posto degli altri.
@@ -286,6 +290,7 @@ diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con
 - **Svenuto**: sulla schiena, davanti al cancello, le punte delle scarpe in fuori. L’elmetto è rotolato via con
   un’ammaccatura: era vuoto in cima, ed è quello che gli ha salvato la testa. Il fischietto è uscito dalla tasca, tardi.
 - **Dopo le tre**: la testa fasciata, una mano sul bernoccolo e nell’altra l’elmetto ammaccato.
+- **Con il corpo**: da poco dopo le tre porta in braccio la donna del divano, con l’elmetto di nuovo in testa. Vedi [I due corpi](#i-due-corpi).
 - **A cassetta**: il mercoledì guida il cab della polizia: Lestrade gli dice dove andare, e in fretta. Ha le redini in mano; la coperta sulle ginocchia è nostra.
 - **Dove**: cancello, porta e stanze dei Jones (92, 93, 94, 96, 97), Main Street (50), posto di polizia (104); sul cab in Main Street e in Old Mill Road (103).
 - **Invenzioni**: tutto l’aspetto, l’elmetto largo e la fasciatura.
@@ -294,6 +299,7 @@ diversi, per riconoscerli. Il numero sul colletto e sull’elmetto è quello con
 
 - **Che cosa dice il gioco**: sta al cancello dei Brown (62) e non lascia passare. Il lunedì alle tre va nel giardino, al
   ponte, davanti alla villa e in Main Street, e poi sparisce.
+- **Con il corpo**: dal ponte in poi porta in braccio Mrs Brown. Vedi [I due corpi](#i-due-corpi).
 - **Corpo**: 172 cm, largo quanto il varco. I bottoni tirano sulla pancia.
 - **Viso**: sulla cinquantina, baffoni grigi spioventi, naso a patata, guance rosse, palpebre a mezz’asta.
 - **Abito**: la stessa uniforme, con il mantello buttato indietro e chiuso da una catena fra due teste di leone. I pollici
@@ -379,7 +385,9 @@ Non fanno parte dello sfondo: per il gioco sono **oggetti**, e nell’immagine h
 - **Quando spariscono**: il lunedì, poco dopo le tre del pomeriggio, Straker dà il segnale. L’agente 12 prende il primo e
   l’agente 11 il secondo; li portano al posto di polizia, e verso le tre e mezza non sono più nel gioco. Il divano
   insanguinato resta.
-- **Che cosa non si vede**: gli agenti camminano senza il corpo fra le braccia. Che lo abbiano preso lo dice il testo.
+- **In braccio agli agenti**: da quando lo prendono a quando spariscono, ognuno ha il corpo fra le braccia, un braccio sotto la schiena e uno
+  sotto le ginocchia, e l’elmetto in testa. La testa di lei è sulla spalla dell’agente, girata verso di lui: il viso non si vede. La donna del
+  divano è avvolta nel lenzuolo, Mrs Brown nel suo scialle. Che li portino così è nostro: il gioco dice solo che li prendono.
 
 ## Uno in braccio all’altro
 

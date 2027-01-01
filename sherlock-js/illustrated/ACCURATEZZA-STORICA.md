@@ -326,6 +326,16 @@ Le figure si girano riflettendole. Il 1º gennaio 2027, su richiesta di chi gioc
 
 **Cravatte**, corrette lo stesso giorno: finivano sul petto con una punta tonda. Ora scendono sotto il panciotto o la giacca, come fa una cravatta annodata; l’errore l’ha visto chi gioca. Nessuna fonte nuova.
 
+### Il colpo e il soccorso
+
+Il gioco racconta in una riga che il maggiore stordisce l’agente da dietro, e in un’altra che Straker lo rianima. Come, non lo dice.
+
+| Che cosa | Da dove viene |
+|---|---|
+| **Il brandy a chi è svenuto** | Dai racconti. In *The Empty House* Watson sviene, e rinviene con il sapore del brandy sulle labbra e Holmes chino su di lui con la fiaschetta in mano ([il testo](https://gutenberg.org/cache/epub/221/pg221-images.html)) |
+| **Il bastone pesante** | È quello che il maggiore ha sempre: un bastone appesantito col piombo c’è in *Silver Blaze* |
+| **Nostro** | La fiaschetta di Straker, di vetro in un fodero di cuoio; lui in ginocchio dietro l’agente; il lampo e le stelline del colpo, presi dai fumetti; il modo in cui gli agenti portano i corpi, in braccio e a piedi. Non abbiamo cercato fonti su come si portava via un corpo in campagna |
+
 ### Il viso di Watson
 
 Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambiato.
@@ -562,6 +572,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 1º gennaio 2027 | Il colpo del maggiore e il soccorso di Straker al cancello dei Jones, con la fonte del brandy; gli agenti con i corpi in braccio. Che cosa è nostro è detto lì |
 | 1º gennaio 2027 | Che cosa sta a destra e che cosa a sinistra, con le fonti su fede, fascia di servizio, abbottonature, fiore e veste cinese. Cravatte corrette. La donna sul divano ora è bocconi. Nel cortile di Basil sono spostati pompa, gabinetto, bucato, tinozza e botte |
 | 1º gennaio 2027 | Le mani, rifatte tutte e diverse per ogni personaggio. Aggiunti il passo di Doyle sulle dita di Holmes e la fonte delle misure |
 | 1º gennaio 2027 | Le maniche sono cucite alla spalla e non coprono più baveri, risvolti, colli di pelliccia e pettorine: correzione del disegno, gli abiti restano gli stessi. Nessuna fonte nuova |

@@ -6,7 +6,7 @@ import { holmesHead, chineseHead, lestradeHead, stoutHead, strakerHead, thinHead
 import { daphneAsleep, daphneNight, daphneOnSofa, daphneSobbing, daphneStanding } from './daphne.mjs';
 import { jonesPassenger, jonesRiding, jonesStanding, triciaHome, triciaPassenger, triciaRiding, triciaStreet } from './tricia.mjs';
 import { basilAsleep, basilHome, basilPassenger, basilRiding, basilStreet, majorRiding, majorShaken, majorStanding } from './suspects.mjs';
-import { elevenHurt, elevenStanding, twelveStanding } from './constables.mjs';
+import { elevenCarrying, elevenHurt, elevenStanding, twelveCarrying, twelveStanding } from './constables.mjs';
 import { germanPassenger, germanRiding, germanStanding } from './german.mjs';
 import { cookStanding, gardenerDigging, gardenerStanding, maidStanding } from './servants.mjs';
 import { edges } from './figure.mjs';
@@ -246,7 +246,7 @@ const cord = (f, list, w = 1.5) => f.lines(list, { sw: w, stroke: BRAID }).lines
 /** Straker on his feet, square as on a quarterdeck: chest out, one hand behind his back, the
  *  gloves in the other. The patrol jacket of the officers, with its frogs of braid. */
 /** His frock of blue cloth with six frogs, belt and collar; the neck is in it. */
-export function strakerTunic(f) {
+export function strakerTunic(f, { nod = false } = {}) {
   const coat = f.shape([[-7, 150], [-17, 146], [-26.4, 138.6], [-27, 120], [-24.6, 104], [-25, 92], [-26.6, 77, 1], [-12, 74.4], [4, 74], [16, 74.6], [26, 77.4, 1], [24.6, 92], [25.8, 104], [25.6, 118], [24.4, 138.6], [16, 146], [7, 150]], NAVY);
   f.shade(coat, [[-36, 154], [-17, 148], [-16, 122], [-14.4, 100], [-16, 70], [-36, 70]], { tone: .34 }); f.lines([[[21.4, 116], [22.6, 107], [22, 98]], [[-15, 92], [-17, 78]], [[15.4, 92], [17, 78]]], { sw: .5, stroke: SHEEN, op: .7 });
   // The edge in the middle, and the frogs on both sides of it: shorter as they go down.
@@ -255,8 +255,8 @@ export function strakerTunic(f) {
   // The belt with its clasp, the chain of the whistle.
   const belt = f.shape([[-25.2, 101.6], [-8, 98.4], [8, 98], [25.6, 101], [25.4, 95.4], [8, 92.2], [-8, 92.6], [-25, 95.8]], '#17151a', { sw: .6 }); f.inside(belt, () => f.line([[-25, 100], [-8, 97], [8, 96.6], [25, 99.4]], { sw: .4, stroke: '#7a7d8e' })); f.shape([[1.4, 98.6, 1], [10, 98.6, 1], [10, 91.6, 1], [1.4, 91.6, 1]], '#cfccc2', { sw: .55 }); f.dot(5.7, 95.1, 2.1, '#a9a69c', .4); f.dot(5.7, 95.1, .8, '#e9e6da', .25);
   f.own(6, () => f.line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: 1.3 }).line([[7, 128], [10.6, 121.6], [15.4, 122.6], [16.6, 127]], { sw: .7, stroke: '#d6d5cf' }));
-  // The stand collar holds the chin up.
-  neck(f, 0, 149, FLUSH, 6.4); const c = f.shape([[-8.6, 150.6], [-7.8, 144], [0, 140.8], [5, 141.6], [8.4, 144.6], [8.6, 150], [4.6, 146.6], [-1, 146.2]], NAVY); f.shade(c, [[-12, 153], [-4, 149], [-3.6, 139], [-12, 139]], { tone: .34, op: 0 }); cord(f, [[[-8, 149], [-1, 144.9], [4.6, 145.3], [8.3, 148.6]]], 1);
+  // The stand collar holds the chin up. When he bends his head, the nape goes forward with it, under the hair.
+  if (nod) f.shade(f.shape([[0, 157], [-2.6, 155], [-4.4, 151.6], [-5.2, 147], [-6.8, 142.6], [5.2, 142.6], [4, 148], [5, 154]], FLUSH, { sw: .5 }), [[-9, 158], [2, 157], [1, 149], [-2, 141], [-9, 141]], { op: 0, tone: .28, sw: .5 }); else neck(f, 0, 149, FLUSH, 6.4); const c = f.shape([[-8.6, 150.6], [-7.8, 144], [0, 140.8], [5, 141.6], [8.4, 144.6], [8.6, 150], [4.6, 146.6], [-1, 146.2]], NAVY); f.shade(c, [[-12, 153], [-4, 149], [-3.6, 139], [-12, 139]], { tone: .34, op: 0 }); cord(f, [[[-8, 149], [-1, 144.9], [4.6, 145.3], [8.3, 148.6]]], 1);
 }
 function strakerStanding(f) {
   shoe(f, 11.4, 9.4, { size: 1.04 }); shoe(f, -11, 8.4, { size: 1.04 }); f.shape([[-20, 96], [19, 96], [19, 80], [6, 66], [-4, 66], [-20.4, 80]], '#20263c', { sw: 0 });
@@ -464,7 +464,7 @@ export const SITTING = { ...SEATED, under: { holmes: UNDER('holmes'), 'china-man
 
 export const STANDING = { holmes: { home: holmesHome, indoors: holmesIndoors, street: holmesStreet }, 'china-man': { home: chineseStanding, street: chineseStanding }, 'old-man': { home: oldStanding, street: oldStanding }, watson: { home: watsonHome, street: watsonStreet }, lestrade: { home: lestradeStanding, street: lestradeStanding }, straker: { home: strakerStanding, street: strakerStanding },
   basil: { home: basilHome, street: basilStreet }, major: { home: majorStanding, street: majorStanding, shaken: majorShaken },
-  daphne: { home: daphneStanding, sobbing: daphneSobbing, night: daphneNight }, eleven: { home: elevenStanding, hurt: elevenHurt }, twelve: { home: twelveStanding },
+  daphne: { home: daphneStanding, sobbing: daphneSobbing, night: daphneNight }, eleven: { home: elevenStanding, hurt: elevenHurt, carrying: elevenCarrying }, twelve: { home: twelveStanding, carrying: twelveCarrying },
   tricia: { home: triciaHome, indoors: triciaStreet, street: triciaStreet }, jones: { home: jonesStanding },
   gardener: { home: gardenerStanding, street: gardenerDigging }, cook: { home: cookStanding }, maid: { home: maidStanding }, german: { home: f => germanStanding(f) } };
 

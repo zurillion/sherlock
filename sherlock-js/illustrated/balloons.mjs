@@ -2,6 +2,7 @@
 // the tail, as of a thought: an experiment, an option of the two pages that is off at first.
 // The game knows nothing of it: the words are looked for in the text that it has already printed, which stays whole in its
 // place. While a balloon is there the page waits: a click anywhere, ENTER or the space bar goes on, ESC skips what is left.
+import { actIn } from './acts.mjs';
 import { bodyOf, headOf } from './pointing.mjs';
 
 export const BALLOONS_KEY = 'sherlock-balloons';
@@ -36,13 +37,15 @@ const thought = (text, seen) => {
   return { who: HOLMES, name: 'Sherlock Holmes', text: /\w$/.test(words) ? `${words}.` : words, thought: true, ...(seen && { seen }) };
 };
 /** What is said in the messages of the game, in order: { who, name, text }, `who` being the entities that have that name; and, with `thought`, what Holmes finds out, `seen` being the thing that he has examined. */
-export function speeches(messages, entities) {
+export const speeches = (messages, entities) => told(messages, entities).filter(s => !s.act);
+/** The same, and in its place, as { act }, what happens in parts (acts.mjs). */
+function told(messages, entities) {
   const people = named(entities), out = []; let open = null, looking = false, seen = null;
   // The full stop of the last sentence is after the marks: here it goes with the words.
   const add = (by, text) => { text = clean(text); if (by && /\w/.test(text)) out.push({ who: by.who, name: by.name, text: /[.!?]’?$/.test(text) ? text : `${text}.` }); };
   for (const m of messages) {
     if (m.kind === 'error' && REFUSED.test(m.text?.trim())) out.push(thought(m.text)); if (m.kind !== 'narrative' || !m.text?.trim()) continue;
-    const text = m.text.replace(/\r\n?/g, '\n').replace(/\x08/g, '').trimStart(), parts = text.split('"'), done = text.match(FINDS)?.[0], found = done ? text.slice(done.length) : looking || HAS.test(text) ? text : '';
+    const text = m.text.replace(/\r\n?/g, '\n').replace(/\x08/g, '').trimStart(), act = actIn(text); if (act) out.push({ act }); const parts = text.split('"'), done = text.match(FINDS)?.[0], found = done ? text.slice(done.length) : looking || HAS.test(text) ? text : '';
     // Of a close look what he finds is in the next message. If somebody then says something about it, that is theirs.
     looking = Boolean(done) && !found.trim(); if (done) seen = done.match(LOOKS)?.[1] ?? null; if (found.trim()) { const at = parts.findIndex((_, i) => i % 2 && speaker(parts[i - 1], people)), own = at < 0 ? found : parts.slice(0, at).join('"').slice(text.length - found.length).replace(/,?(?: and)? \w+\s*$/, ''); if (own.trim()) out.push(thought(own, seen)); seen = null; }
     // The game may open the marks at the end of a message: the words are in the next one.
@@ -120,8 +123,9 @@ function headsIn(box, who) {
 /** Makes the people in a picture talk, if `on` says so: one balloon after the other, until the last one has been read. `after` is for when the picture shows the new state of the
  * game. `before` comes first, while it still shows the old one: who speaks and then goes away has a balloon there, with whatever is said before that. `look` is what Holmes does with the thing
  * that he examines, as long as its balloon is there: from the name of it to { thing, back }, the rectangle round it on the screen and what puts him as he was, or to null (lens.mjs).
- * `keep` is for who was found here, has spoken and is already gone, all in one turn, and is in neither picture: with the entities of each name it shows them in the new one, and with an empty list no longer (picture.mjs). */
-export function balloonsIn(box, on = () => true, look = null, keep = () => {}) {
+ * `keep` is for who was found here, has spoken and is already gone, all in one turn, and is in neither picture: with the entities of each name it shows them in the new one, and with an empty list no longer (picture.mjs).
+ * `act` shows a part of what happens in more than one, or nothing of it any more, and says if the picture has it: that comes also without the balloons, with the words of the game in a corner. */
+export function balloonsIn(box, on = () => true, look = null, keep = () => {}, act = () => false) {
   const heads = who => headsIn(box, who), room = () => ({ width: box.clientWidth, height: box.clientHeight });
   async function say(speech, entities) {
     // Without its drawing, he stands and thinks.
@@ -139,16 +143,25 @@ export function balloonsIn(box, on = () => true, look = null, keep = () => {}) {
     const again = () => { find(); put(); };
     addEventListener('resize', again); try { for (const page of split(text, t => { words.textContent = t; return size().h <= high; })) { words.textContent = page; put(); if (!await turned()) return false; } return true; } finally { removeEventListener('resize', again); line.remove(); paper.remove(); }
   }
-  let left = null; const all = async (list, entities) => { for (const speech of list) if (!await say(speech, entities)) return false; return true; };
+  /** One part after the other: of the last one the picture stays, for who speaks then. */
+  async function play(parts) {
+    for (const part of parts) {
+      if (!act(part)) return true; if (part.said && on()) continue;
+      const paper = make('div', 'caption'), words = make('p', 'said', part.text); words.hidden = !part.text; paper.append(words, make('span', 'on', 'continue ▸')); paper.setAttribute('aria-hidden', 'true'); box.append(paper);
+      try { if (!await turned()) return false; } finally { paper.remove(); }
+    }
+    return true;
+  }
+  let left = null; const all = async (list, entities) => { for (const speech of list) if (speech.act ? !await play(speech.act) : on() && !await say(speech, entities)) return false; return true; }, quiet = list => !on() && !list.some(s => s.act);
   return {
     async before(messages, state, entities) {
-      left = null; if (!on() || !state || state.dark) return; const list = speeches(messages, entities), here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who.length && !who.some(id => here.has(id)) && heads(who).head);
+      left = null; if (!state || state.dark) return; const list = told(messages, entities); if (quiet(list)) return; const here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who?.length && !who.some(id => here.has(id)) && heads(who).head);
       left = { messages, list: [] }; if (await all(list.slice(0, gone + 1), entities)) left.list = list.slice(gone + 1);
     },
     async after(messages, entities) {
-      const list = left?.messages === messages ? left.list : speeches(messages, entities); left = null; if (!on()) return;
-      const gone = list.filter(({ who, thought }) => !thought && who.length && !heads(who).head).map(({ who }) => who); if (gone.length) keep(gone);
-      try { await all(list, entities); } finally { if (gone.length) keep([]); }
+      const list = left?.messages === messages ? left.list : told(messages, entities); left = null; if (quiet(list)) return;
+      const gone = on() ? list.filter(({ who, thought }) => !thought && who?.length && !heads(who).head).map(({ who }) => who) : []; if (gone.length) keep(gone);
+      try { await all(list, entities); } finally { if (gone.length) keep([]); if (list.some(s => s.act)) act(null); }
     },
   };
 }

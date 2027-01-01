@@ -19,7 +19,7 @@ const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1'
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
 const voice = speaker(); // For the models, in a window of their own.
-const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups));
+const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups), part => draw.act(part));
 let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [], theCase = null;
 
 // --- Text ----------------------------------------------------------------

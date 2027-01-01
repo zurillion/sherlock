@@ -6,10 +6,12 @@
 //              policemen, of Mrs Jones' gate and of the Browns', 13 Tricia Fender, 95 the same woman,
 //              when the game has found out that she is Mrs Jones, and 104 the German agent
 //   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
-//              has none, "ground", "cab" or "train"
+//              has none, "ground", "gate" for the blow at the gate of Mrs Jones, "cab" or "train"
 //   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
 //              for Daphne "sobbing" and, in the evening, "night"; for the policeman 11 "out", on
-//              the ground, and "hurt", when he is on his feet again
+//              the ground, and "hurt", when he is on his feet again; for both of them "carrying", with one of
+//              the dead in their arms. Two people are in one drawing, under the name of who does it, while the Major,
+//              "raised" and then "struck", hits the policeman, and Straker, "reviving", brings him round (acts.mjs)
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 //   data-dress what Holmes wears on his feet, "home" or "indoors", where it is not the coat of the street:
 //              the page needs it to put in his place who looks through the lens (lens.mjs)
@@ -17,10 +19,11 @@ import { elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
+import { APART, revived, struck } from './relief.mjs';
 
 const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 8: 'gardener', 9: 'cook', 10: 'maid', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones', 104: 'german' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95, 104];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
-const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt'] };
+const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt', 'carrying'], 12: ['carrying'] };
 
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
@@ -49,6 +52,18 @@ export function person(s, dress, who, [x, y, flip = false], z = 0) {
 /** The policeman of Mrs Jones' gate after the blow of the Major: on his back, along the picture, the middle of him at a point. */
 export function fallen(s, [x, y], z = 0) {
   place(s, 'w11o', [x, y, z], false, { 'data-who': 11, 'data-at': 'ground', 'data-pose': 'out' }, elevenOut, () => s.poly(ring(x, y, 1.02, .3, 36).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
+}
+
+/** The same, with Straker on his knees behind him, who brings him round. */
+export function reviving(s, [x, y], z = 0) {
+  place(s, 'w4r', [x, y, z], false, { 'data-who': 4, 'data-at': 'ground', 'data-pose': 'reviving' }, revived, () => s.poly(ring(x - .2 * s.cos, y + .2 * s.sin, 1.28, .32, 36).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
+}
+/** How far from each other they are while the Major strikes: he stands there also before and after. */
+export const BLOW = APART / 100;
+/** The Major behind the policeman, who is on his feet at this point: the stick in the air, and then on the helmet. */
+export function blow(s, [x, y], z = 0) {
+  const at = u => [x + u * s.cos, y - u * s.sin]; for (const pose of ['raised', 'struck']) place(s, `w7${pose[0]}`, [...at(-.5), z], false, { 'data-who': 7, 'data-at': 'gate', 'data-pose': pose }, f => struck(f, pose === 'struck'),
+    () => { for (const u of [-BLOW, 0]) s.poly(ring(...at(u), .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }); });
 }
 
 /** Everybody who can sit in an armchair. `frame` turns a point of the chair, (towards its near

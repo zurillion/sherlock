@@ -6,7 +6,7 @@ import { BRIDGE, CHIP, PLANKS, deck, opening } from '../area/bridge.mjs';
 import { THINGS, flowers, plants } from '../area/garden.mjs';
 import { POSTS, THINGS as PROPS, slots } from '../area/cast.mjs';
 import { spots, watch } from './spots.mjs';
-import { fallen, person, spotOf } from './cast.mjs';
+import { BLOW, blow, fallen, person, reviving, spotOf } from './cast.mjs';
 import { brick, facade, paint, townHouse } from './facades.mjs';
 import { MAKE } from './garden-things.mjs';
 import { SUN, land, lightInSky, onPath, veilOf } from './ground.mjs';
@@ -117,7 +117,10 @@ class Country {
   // ---------------------------------------------------------------- who and what the game puts here
   people(id) {
     const spot = spotOf(this.spots = whereabouts(id, this.s)); for (const who of [0, 1, 100, 3, 2, 4, 6, 7, 8, 11, 12, 13, 95].filter(spot)) { const [x, y, f] = spot(who), z = surface(x, y) + .02; this.put([x - .3, y - .3, x + .3, y + .3], [z, z + 1.95], () => person(this.s, 'street', who, [x, y, f ?? this.s.project([x, y, 0])[0] > 800], z), `person ${who}`); }
-    const { room, down } = POSTS[11]; if (room === id) { const [x, y] = down, z = surface(x, y) + .02; this.put([x - 1.05, y - .3, x + 1.05, y + .3], [z, z + .45], () => fallen(this.s, down, z), 'person 11, down'); } return this;
+    const { room, at, down } = POSTS[11]; if (room !== id) return this;
+    // What happens to the policeman of this gate: the blow of the Major, where he stands, and then on the ground, alone and with Straker.
+    const wide = ([x, y], a, b) => [[a, -.3], [b, -.3], [b, .3], [a, .3]].map(([u, v]) => [x + u * this.s.cos, y - u * this.s.sin + v]), floor = ([x, y]) => surface(x, y) + .02, z = floor(down), up = floor(at);
+    this.put(wide(at, -1.4, .4), [up, up + 2.5], () => blow(this.s, at, up), 'person 7, the blow'); this.put(wide(down, -1.75, 1.25), [z, z + 1.3], () => { fallen(this.s, down, z); reviving(this.s, down, z); }, 'person 11, down'); return this;
   }
   /** Where Holmes goes to look at the things of this place: on the ground, out of the water. At the stream he goes to the bank. */
   beside(id) {
@@ -200,14 +203,14 @@ const GATES = { 51: [19], 52: [73, 75], 60: [73, 74], 63: [45], 81: [75], 93: [1
  *  the two policemen when they leave their gates. */
 const GUESTS = { 51: ['basil', 'major'], 52: ['major'], 76: ['twelve'], 77: ['twelve'], 78: ['twelve'], 88: ['twelve'], 89: ['twelve'], 92: ['basil', 'major'], 93: ['major', 'eleven'] };
 /** Where people stand better for the eye than in the places the model gives them: how far across the picture, how far away, and if they look to the left. At the two gates everybody is on the pavement, before the wall, where the policeman of the gate can see them and be seen. */
-const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 78: { twelve: [560, 6] }, 81: { holmes: [592, 6.9], lestrade: [470, 6.5] }, 88: { twelve: [800, 6.55, true], holmes: [470, 4.8], watson: [320, 5.5], lestrade: [985, 4.35, true], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], major: [1290, 8.1], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
+const STAND = { 51: { basil: [490, 8], major: [985, 6.2], tricia: [985, 5.4] }, 52: { tricia: [560, 6.4] }, 62: { holmes: [770, 6.1, true], watson: [930, 6.9, true], lestrade: [300, 6.4], straker: [150, 7] }, 76: { twelve: [1090, 5.4, true] }, 77: { twelve: [590, 5.7] }, 78: { twelve: [560, 6] }, 81: { holmes: [592, 6.9], lestrade: [470, 6.5] }, 88: { twelve: [800, 6.55, true], holmes: [470, 4.8], watson: [320, 5.5], lestrade: [985, 4.35, true], straker: [150, 5] }, 89: { holmes: [1120, 4.9], watson: [1000, 4.7], lestrade: [1470, 6.4], straker: [860, 4.3], twelve: [660, 4.2] }, 92: { holmes: [830, 5.9, false], watson: [670, 6.6], lestrade: [1400, 6.1], straker: [505, 6], basil: [330, 7], tricia: [1010, 5.1, true] }, 93: { major: [640, 6.6], eleven: [462, 6.4], tricia: [250, 6] } };
 /** The gardener, who goes round the garden all day: the same measures. */
 const AT_WORK = { 63: [994, 7.4], 76: [200, 4.9], 77: [1455, 4.7], 78: [1435, 4.7], 79: [545, 5], 80: [480, 4.8], 81: [382, 5.8], 82: [478, 4.6], 83: [584, 5.8], 84: [372, 4.6], 85: [531, 5], 86: [485, 4.6], 87: [644, 3.6], 88: [580, 7.6], 89: [1330, 6.9], 90: [659, 5], 91: [226, 4.3] };
 /** Where everybody stands in a place outside, by name: [x, y, turned to the left]. */
 export function whereabouts(id, s = new Scene({ camera: eye(id) })) {
   // The place on the ground at some width of the picture, so far away.
   const S = slots(id), at = i => S[i].at, { at: [x, y], f, cx } = s.camera, spot = ([px, d, ...left]) => { const u = (px - cx) / f * d; return [x + u * s.cos + d * s.sin, y - u * s.sin + d * s.cos, ...left]; };
-  return { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), ...(POSTS[11].room === id && { eleven: POSTS[11].at }), ...(POSTS[12].room === id && { twelve: POSTS[12].at }), ...Object.fromEntries(Object.entries({ ...STAND[id], ...(AT_WORK[id] && { gardener: AT_WORK[id] }) }).map(([who, q]) => [who, spot(q)])) };
+  return { holmes: at(0), watson: at(1), lestrade: at(2), straker: at(3), ...Object.fromEntries((GUESTS[id] ?? []).map((who, i) => [who, at(4 + i)])), ...(POSTS[11].room === id && { eleven: POSTS[11].at, major: [POSTS[11].at[0] - BLOW * s.cos, POSTS[11].at[1] + BLOW * s.sin, false] }), ...(POSTS[12].room === id && { twelve: POSTS[12].at }), ...Object.fromEntries(Object.entries({ ...STAND[id], ...(AT_WORK[id] && { gardener: AT_WORK[id] }) }).map(([who, q]) => [who, spot(q)])) };
 }
 export function outdoors(id, title) {
   return light => { const night = light === 'night', s = new Scene({ camera: eye(id), seed: id, cull: true }), C = new Country(watch(s), { night, gates: GATES[id] }); C.all(); if (id === 88) C.body(); C.people(id).paint().beside(id).light(); return s.svg(title); };

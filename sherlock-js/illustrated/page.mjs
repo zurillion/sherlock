@@ -42,9 +42,9 @@ function lightMenu(show, lights) {
 }
 
 /** The balloons over the heads of who speaks: an option beside those of the page, off at first. */
-function balloonsSwitch(picture, keep) {
+function balloonsSwitch(picture, keep, act) {
   const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa, e quello che Holmes scopre in un fumetto di pensiero. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
-  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked, lensIn(picture, read), keep);
+  label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked, lensIn(picture, read), keep, act);
 }
 
 /** What to ask and to state, in the menu of the right button: off at first too. The answer is what inquiry.mjs needs, or nothing. */
@@ -115,7 +115,7 @@ try {
   const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab-completion').checked) completeField(event, globalThis.sherlockStage.words ?? []); } };
-  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture, show.keep); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
+  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture, show.keep, show.act); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   let clock = null; const canWait = waitButtons(picture.parentElement.querySelector('.location-heading .clock'), minutes => { if (clock && point.ready()) point.exit(waitCommand(minutes, clock)); }), able = () => canWait(point.ready()); new MutationObserver(able).observe($('command'), { attributes: true, attributeFilter: ['disabled'] }); able();
   globalThis.sherlockStage = { show: (state, entities) => { clock = state.clock; voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); show.left(messages); }, begin: show.begin, text: text => { show.hear(text); return tidy(text); } };

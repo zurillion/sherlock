@@ -8,6 +8,8 @@ const OTHERS = [LESTRADE, STRAKER, DAPHNE, BASIL, MAJOR, GARDENER, COOK, MAID, E
 /** The Major strikes on Monday, between twenty and twenty-five past two in the afternoon, and Straker comes towards three. The state keeps
  * nothing of it afterwards: a policeman on his feet later than this has had the blow. */
 const BLOW = 14 * 60 + 30;
+/** The dead whom each policeman takes away in the afternoon: then he has them in his arms. */
+const BODIES = { [ELEVEN]: 72, [TWELVE]: 46 };
 const CABS = [30, 33], TRAVELLING = 1; // The two hansoms, and the room they are in on the way.
 /** The cab of the police, the room it travels through, the three places where it waits, and the one of them that goes by its windows when it stops there. */
 const POLICE = 109, CHASE = 105, MILL = 103, STANDS = [18, 50, MILL];
@@ -46,8 +48,8 @@ function castOf(state, entities, vehicle, at, light) {
   if (state.dark) return cast;
   for (const who of OTHERS) {
     const e = entities[who], there = vehicle === null && !e.rooms.includes(state.room) ? null : vehicle === null && e.parent !== null && e.parent === SOFA[who] ? e.parent : place(e); if (there === null) continue;
-    const pose = who === DAPHNE && light === 'night' ? 'night' : 'alone';
-    if (who === ELEVEN) { if (there === 'standing') cast.push(e.person ? { who, at: there, pose: minutesOf(state.clock) > BLOW ? 'hurt' : 'alone' } : { who, at: 'ground', pose: 'out' }); }
+    const pose = who === DAPHNE && light === 'night' ? 'night' : entities[BODIES[who]]?.parent === who ? 'carrying' : 'alone';
+    if (who === ELEVEN) { if (there === 'standing') cast.push(e.person ? { who, at: there, pose: pose === 'alone' && minutesOf(state.clock) > BLOW ? 'hurt' : pose } : { who, at: 'ground', pose: 'out' }); }
     else if (there === 'standing' || there === SOFA[who]) cast.push(e.person || !BED[who] ? { who, at: there, pose } : { who, at: BED[who], pose: 'asleep' });
     else if (RIDERS[there]?.includes(who) && !(there === 'cab' && cast.some(c => OTHERS.includes(c.who)))) cast.push({ who, at: there, pose: 'alone' });
   }

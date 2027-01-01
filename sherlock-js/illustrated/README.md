@@ -310,6 +310,18 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
   giro di Lestrade, l’immagine lo mostra finché parla (`stillHere` in `stage.mjs`), poi lo toglie. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
 - **Con TURBO non ci sono**: serve a far passare in fretta ciò che non interessa seguire.
 
+## Le scene in più parti
+
+Due fatti del lunedì, al cancello di Mrs Jones, il gioco li racconta in una riga sola, e nell’immagine se ne vedeva soltanto la fine. Ora, se Holmes
+è lì, succedono in tre parti, e si va avanti con un clic, Invio o la barra spaziatrice; Esc salta. Idea di chi gioca, del 1º gennaio 2027.
+
+- **Il colpo**, verso le due e venti: il maggiore col bastone alzato, il colpo, l’agente a terra con il maggiore in piedi dietro di lui.
+- **Il soccorso**, verso le tre: l’agente a terra, Straker in ginocchio che gli fa bere del brandy, l’agente in piedi e Straker al suo posto.
+- **Chi arriva prima o dopo** vede l’agente com’è in quel momento: a terra, oppure già in piedi con la testa fasciata.
+- **Le parole** in alto a sinistra sono quelle del gioco, divise fra le parti; ciò che dice l’agente, con i fumetti accesi, è nel suo fumetto.
+  Le scene ci sono anche con i fumetti spenti. Con TURBO no.
+- **Nel gioco non cambia nulla**: `acts.mjs` le riconosce nel testo già scritto, e durante la scena l’orologio è fermo. Le figure sono in `art/relief.mjs`.
+
 ## Chi se ne va
 
 L’immagine mostra il luogo com’è alla fine del turno, e chi è uscito semplicemente non c’è più. Un cartello con il suo nome e la

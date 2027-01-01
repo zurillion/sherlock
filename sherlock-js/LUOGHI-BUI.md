@@ -25,6 +25,10 @@ non può entrare a prenderla. Nell’originale se ne esce così:
 2. `OPEN DOOR`;
 3. `GO NORTH`: in Baker Street si è nell’ingresso, e la lampada è di sopra. In Sidmouth Street è `GO NORTHWEST`.
 
+**Arrivare in cab non basta**, e l’ha scoperto chi gioca. Chi paga il cabbie prima di scendere, come viene naturale, lo vede ripartire appena mette piede a
+terra: torna il buio e la porta non si apre più. Bisogna chiamare dalla strada un secondo cab, oppure scendere senza aver pagato e aprire la porta mentre il
+cabbie aspetta i soldi. Provato con tre partite diverse, sempre con lo stesso risultato. Nessuno può indovinarlo: di fatto è un vicolo cieco.
+
 Con il cab presente si vede in tutte e dieci le strade di Londra: provato in ciascuna, si entra nelle stazioni e a Scotland Yard, mentre le porte
 chiuse a chiave restano chiuse. Il gioco non lo suggerisce mai. A **Leatherhead** i cab non ci sono: chi resta fuori al buio senza lampada non può nemmeno raggiungere la stazione, e
 può solo aspettare le sei.
@@ -152,7 +156,14 @@ può solo aspettare le sei.
 
 ## Che cosa si può fare
 
-Tre strade, da decidere con chi gioca. La regola dell’originale resta comunque disponibile, perché è quella che il motore ricostruisce.
+**L’idea di chi gioca**, del 1º gennaio 2027, da decidere nei particolari: due versioni a scelta.
+
+- **Moderna**: il controllo del buio non c’è, e la lampada non serve più. La notte resta nelle immagini, illuminata com’è adesso.
+- **Fedele**: la regola dell’originale, ma che si veda. Nelle strade una nebbia fitta che lascia appena intuire lampioni e finestre, e la scena scura. Se Holmes ha
+  la lampada la tiene in mano, e attorno a lui un cerchio di luce rende normale una parte della scena. Lo stesso cerchio lo farebbero le lanterne
+  di un cab: così si vedrebbe anche perché, col cab accanto, la porta si apre.
+
+Prima di questa idea le strade pensate erano tre. La regola dell’originale resta comunque disponibile, perché è quella che il motore ricostruisce.
 
 1. **Solo un suggerimento.** La regola non cambia; al buio, in una strada di Londra, la pagina ricorda che le lanterne di un cab fanno luce. Il vicolo
    cieco ha un’uscita visibile, ma le strade illuminate dei disegni continuano a essere «troppo buie».

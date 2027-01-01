@@ -469,6 +469,14 @@
       "scene": "police-cab",
       "straker": "yes"
      }
+    },
+    {
+     "key": "reviving",
+     "name": "Mentre rianima l’agente",
+     "see": {
+      "scene": "jones-gate",
+      "straker": "reviving"
+     }
     }
    ],
    "facts": [
@@ -690,6 +698,22 @@
      "feet": true
     },
     {
+     "key": "raised",
+     "name": "Un attimo prima del colpo",
+     "see": {
+      "scene": "jones-gate",
+      "major": "raised"
+     }
+    },
+    {
+     "key": "struck",
+     "name": "Il colpo",
+     "see": {
+      "scene": "jones-gate",
+      "major": "struck"
+     }
+    },
+    {
      "key": "cab",
      "name": "Dentro un cab",
      "see": {
@@ -705,7 +729,7 @@
     ],
     [
      "Nel gioco",
-     "Compare a Leatherhead il lunedì, verso l’una e mezza. Nella biblioteca di Mrs Jones ciò che vede lo sconvolge: si toglie il cappello."
+     "Compare a Leatherhead il lunedì, verso l’una e mezza. Nella biblioteca di Mrs Jones ciò che vede lo sconvolge: si toglie il cappello. Verso le due e venti stordisce l’agente al cancello, e se ne va."
     ],
     [
      "Da dove viene",
@@ -876,6 +900,15 @@
      "feet": true
     },
     {
+     "key": "carrying",
+     "name": "Con la donna del divano",
+     "see": {
+      "scene": "jones-hall",
+      "eleven": "carrying"
+     },
+     "feet": true
+    },
+    {
      "key": "box",
      "name": "Alla guida del cab",
      "see": {
@@ -891,7 +924,7 @@
     ],
     [
      "Nel gioco",
-     "Ferma chi vuole entrare dai Jones. Il lunedì, verso le due e venti, il maggiore lo stordisce da dietro: fino alle tre, quando Straker lo rianima, è un oggetto, «unconscious police man». Poi gira per la casa e torna al posto di polizia."
+     "Ferma chi vuole entrare dai Jones. Il lunedì, verso le due e venti, il maggiore lo stordisce da dietro: fino alle tre, quando Straker lo rianima, è un oggetto, «unconscious police man». Poi porta via la donna del divano, attraverso la casa, fino al posto di polizia."
     ],
     [
      "Da dove viene",
@@ -920,6 +953,15 @@
       "twelve": "yes"
      },
      "feet": true
+    },
+    {
+     "key": "carrying",
+     "name": "Con Mrs Brown",
+     "see": {
+      "scene": "garden-path",
+      "twelve": "carrying"
+     },
+     "feet": true
     }
    ],
    "facts": [
@@ -929,7 +971,7 @@
     ],
     [
      "Nel gioco",
-     "Ferma chi vuole entrare dai Brown. Il lunedì alle tre lascia il cancello, passa dal giardino e dal ponte, e se ne va."
+     "Ferma chi vuole entrare dai Brown. Il lunedì alle tre lascia il cancello, va al ponte e porta Mrs Brown al posto di polizia."
     ],
     [
      "Da dove viene",

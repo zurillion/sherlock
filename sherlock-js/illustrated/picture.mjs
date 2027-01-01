@@ -1,5 +1,6 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
+import { acted } from './acts.mjs';
 import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, stillHere, TEARS } from './stage.mjs';
 import { offNow, pointAt, roadNow, thingsNow, waysNow } from './pointing.mjs';
 import { speechIn } from './balloons.mjs';
@@ -86,13 +87,13 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
   const speech = point && speechIn(box, { ...point, say: point.exit }), menu = point && createMenu(entry => { if (entry.say) speech.open(entry.say, now.state); else point.exit(entry.command); });
   const pointed = point && pointAt(box, { ...point, person: name => point.person(name, speech.field), ask: (found, at, after) => { const { moving, cabs } = stageNow(); for (const bill of bills.splice(0)) fare = creditor(bill, now.state, now.entities, fare); menu.open(menuOf(found, { ...now, moving, cabs, fare, hints: point.hints?.() }), at, after); } });
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, fare = null, bills = [], passing = [], gone = [], left = null; const signs = signsOver(box);
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, acting = null, fare = null, bills = [], passing = [], gone = [], left = null; const signs = signsOver(box);
   const stageNow = () => stageOf(now.state, passing.length ? stillHere(now.state, now.entities, passing) : now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
   function dress() {
     const stage = stageNow(), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
     for (const g of root.querySelectorAll('[data-gate]')) g.setAttribute('display', (g.dataset.state === 'open') === stage.open(+g.dataset.gate) ? 'inline' : 'none');
-    showCast(root, weeping() ? inTears(stage.cast) : stage.cast); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
+    showCast(root, acted(weeping() ? inTears(stage.cast) : stage.cast, acting)); showGrips(root, gripOf); showCabs(root, stage.cab === null ? parked : { inside: stage.cab }); showRide(root, stage.ride); showDark(root, stage.dark); dressTrains(root, stage.trains);
     for (const g of root.querySelectorAll('[data-hand]')) g.setAttribute('transform', `rotate(${g.dataset.hand === 'hour' ? (stage.hour % 12) * 30 + stage.minute / 2 : stage.minute * 6})`);
     // From inside a cab or a train one can only get out; where the lamps are out, no way shows.
     const { room, ways = [] } = scenes.find(s => s.key === stage.key) ?? {}, blind = stage.dark && root.querySelector('[data-dark]');
@@ -113,7 +114,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     const next = Math.min(...Object.values(held).map(t => t.until ?? Infinity)); if (next < Infinity) later = setTimeout(dress, next - time);
   }
   async function draw(state, entities) {
-    now = { state, entities }; passing = []; gone = left === state.room ? signsNow(gone, [], state, entities) : []; left = state.room; menu?.close(false); if (fare !== null) fare = creditor('', state, entities, fare); // Its commands were for the moment before.
+    now = { state, entities }; passing = []; acting = null; gone = left === state.room ? signsNow(gone, [], state, entities) : []; left = state.room; menu?.close(false); if (fare !== null) fare = creditor('', state, entities, fare); // Its commands were for the moment before.
     const stage = stageNow();
     if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
     const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
@@ -134,6 +135,11 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
   draw.hear = text => { if (isBill(text)) bills.push(text); if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
   // Who has already gone away stays as long as his balloons: `groups` are the entities that share each name.
   draw.keep = groups => { passing = groups; if (now) dress(); };
+  // One part of what happens at a gate, until the next, or none with null; it says if this picture has its figures.
+  draw.act = part => {
+    const root = [...box.querySelectorAll('.scene')].at(-1); if (!now || part && !(root && !now.state.dark && part.cast.every(c => root.querySelector(`[data-who="${c.who}"][data-at="${c.at}"][data-pose="${c.pose}"]`)))) return false;
+    acting = part; dress(); return true;
+  };
   // Who goes away in this turn has a sign where they went; a new command takes the old ones away.
   draw.left = messages => { if (!now) return; gone = signsNow(gone, departures(messages, now.state, now.entities), now.state, now.entities); signs(gone, tip); };
   draw.begin = () => { gone = []; signs(gone, tip); };

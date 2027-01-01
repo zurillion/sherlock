@@ -230,18 +230,32 @@ function majorStick(f) {
 
   const knob = f.shape([[-40.2, 96.4], [-34.8, 96.4], [-31.6, 100.6], [-32, 105.8], [-37.2, 108.8], [-42.6, 106], [-43.2, 100.8]], '#5c3417', { sw: .6 }); f.shade(knob, [[-45, 110], [-39, 108], [-39, 95], [-45, 95]], { op: 0, tone: .3 }); f.line([[-36.4, 106.4], [-34, 103.6]], { sw: .8, stroke: '#c98d58', op: .9 }); f.shape([[-40.6, 97.4], [-34.4, 97.4], [-34.8, 95.4], [-40.2, 95.4]], '#bdb9ae', { sw: .45 });
 }
-/** Behind somebody, the stick by its thin end: over his shoulder, and then down with all the lead of the knob. */
-export function majorStriking(f, down) {
-  majorLegs(f);
-  f.put({ x: down ? -8 : 0, y: down ? 1 : 0, turn: down ? -8 : 0 }, () => {
-    majorTrunk(f); majorCoat(f); bow(f, 1, 141);
-    reach(f, { ...VIEW.hangFar, at: [37, 88], elbow: [38, 110, -2], ...FAT, cuff: [], skin: BRICK, pose: 'fist' }, (end, z) => tube(f, [[22, 139.6, 6], [34, 125, 7.8], [38, 109, 8], ...end], RUST, { tone: .22, sleeve: true, end: z }), { w: 6.6, turnup: { from: 2.2, to: 8, r: 7.4, fill: RUST2, sw: .55 } });
-    f.put({ x: .6, y: 152, turn: down ? -2 : 2 }, () => majorHead(f));
-    const grip = down ? [-12, 188] : [-45, 178], turn = down ? -79.5 : 58, k = down ? 68 : 78, t = turn * Math.PI / 180, top = { x: grip[0] - Math.sin(t) * k, y: grip[1] + Math.cos(t) * k, turn };
-    const spec = { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', hold: [{ at: [0, 7.6, -2.6], draw: f => f.put(top, () => penang(f)) }] };
-    reach(f, down ? { ...spec, point: [.1, .92, .36], back: [-.3, -.3, .9], elbow: [-32, 166, -5] } : { ...spec, point: [.3, .86, .4], back: [-.5, -.2, .84], elbow: [-46, 150, -6] }, (end, z) => tube(f, down ? [[-22.6, 131, 8.8], [-26.6, 143, 9], [-32.6, 163, 8], ...end] : [[-19, 135.6, 9], [-32, 140, 8.8], [-44.6, 151, 8], ...end], RUST, { tone: .3, sleeve: 'whole', end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
-    // A raised sleeve comes up out of the shoulder: its lower edge goes on into the side of the coat, and the seam goes round it.
-    f.line(down ? [[-31.9, 122], [-31.1, 128.4], [-33.4, 135.6], [-35.4, 141]] : [[-31.8, 129], [-35.4, 131.8], [-39.6, 135.4]], { sw: .62 }).line(down ? [[-31.4, 126], [-24, 126.4], [-16, 131]] : [[-31, 131], [-26, 136.6], [-23.6, 145]], { sw: .4, op: .75 }); majorCollar(f, 1);
+const swing = (grip, turn, k) => { const t = turn * Math.PI / 180; return { x: grip[0] - Math.sin(t) * k, y: grip[1] + Math.cos(t) * k, turn }; };
+/** Behind somebody, the stick by its thin end, over his shoulder: one sees the back of his hand. */
+export function majorRaising(f) {
+  majorLegs(f); majorTrunk(f); majorCoat(f); bow(f, 1, 141); majorFarArm(f); f.put({ x: .6, y: 152, turn: 2 }, () => majorHead(f));
+  const grip = [-45, 178], top = swing(grip, 58, 78);
+  reach(f, { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', hold: [{ at: [0, 7.6, -2.6], draw: f => f.put(top, () => penang(f)) }], point: [.3, .86, .4], back: [-.5, -.2, .84], elbow: [-46, 150, -6] }, (end, z) => tube(f, [[-19, 135.6, 9], [-32, 140, 8.8], [-44.6, 151, 8], ...end], RUST, { tone: .3, sleeve: 'whole', end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+  // A raised sleeve comes up out of the shoulder: its lower edge goes on into the side of the coat, and the seam goes round it.
+  f.line([[-31.8, 129], [-35.4, 131.8], [-39.6, 135.4]], { sw: .62 }).line([[-31, 131], [-26, 136.6], [-23.6, 145]], { sw: .4, op: .75 }); majorCollar(f, 1);
+}
+const majorFarArm = f => reach(f, { ...VIEW.hangFar, at: [37, 88], elbow: [38, 110, -2], ...FAT, cuff: [], skin: BRICK, pose: 'fist' }, (end, z) => tube(f, [[22, 139.6, 6], [34, 125, 7.8], [38, 109, 8], ...end], RUST, { tone: .22, sleeve: true, end: z }), { w: 6.6, turnup: { from: 2.2, to: 8, r: 7.4, fill: RUST2, sw: .55 } });
+/** The blow: a long step, all his weight behind the arm, which is stretched before his own face, and the lead of the knob at the end of it.
+ *  The thumb is towards the knob, so that the palm is on our side, with the fingers that close before it. */
+export function majorStriking(f) {
+  // The far leg is forward and bears him, the near one pushes from behind.
+  const plaid = s => checks(f, s, { gap: 4.4, sw: .3, op: .55, edge: 0 });
+  shoe(f, 27.4, 9.4, { fill: '#4a2a1a', size: 1.08 }); shoe(f, -27.6, 9.6, { fill: '#4a2a1a', size: 1.08, turn: -14 }); f.shape([[-4, 98, 1], [14, 98, 1], [12, 72, 1], [-5, 72, 1]], DRILL, { sw: 0 });
+  tube(f, [[15, 100, 12.8], [20, 76, 12.4], [25.6, 44, 10], [27, 7, 8.4]], DRILL, { op: 0, pattern: plaid }); tube(f, [[-2.6, 98, 12], [-10, 77, 12.6], [-20, 44, 10.4], [-28.4, 7, 8.8]], DRILL, { op: 0, pattern: plaid }); f.lines([[[5, 77], [-2, 72]], [[5.6, 78], [11, 75]]], { sw: .4 });
+  f.put({ x: -8, y: 1, turn: -12 }, () => {
+    majorTrunk(f); majorCoat(f); bow(f, 1, 141); majorFarArm(f); f.put({ x: .6, y: 152, turn: -2 }, () => majorHead(f));
+    const grip = [32.7, 162.5], k = 71, top = swing(grip, -37.8, k);
+    reach(f, { side: 'right', on: [grip, [0, 7.6, -2.6]], ...FAT, cuff: [], skin: BRICK, pose: 'rod', bend: [[58, 84, 46], [60, 88, 48], [62, 90, 48], [66, 90, 46]], lean: [3, 1, -1, -3], thumb: [[.5, .62, -.6], [.1, .62, -.78], [-.42, .6, -.68]], point: [-.4, .9, 0], back: [.1, 0, -.99], elbow: [5, 144.5, -6], hold: [{ at: [0, 7.6, -2.6], over: -1.6, draw: f => f.put(top, () => penang(f)) }] },
+      (end, z) => tube(f, [[-24, 131, 9.6], [-9.5, 138.3, 9], [5, 144.5, 8.2], ...end], RUST, { tone: .3, sleeve: 'whole', end: z }), { w: 6.8, turnup: { from: 2.4, to: 9, r: 7.6, fill: RUST2, sw: .55 } });
+    // The end of the stick comes out of the fist on the side of the palm, which is ours: it passes before the sleeve.
+    f.put(top, () => { const y0 = -k - 4.4, x = -1.6 + (y0 + 48) * .0375, edge = s => [[x + s, y0, 1], [-3.4 + s, -95.4, 1]], [a, b] = [edge(-1.45), edge(1.45)]; f.shape([...a, ...[...b].reverse()], '#7a4a26', { sw: 0 }); f.line(a, { sw: .55 }).line(b, { sw: .55 }); f.line([[-3.35, -90.6], [-3.5, -96.2]], { sw: 3.5 }).line([[-3.35, -90.8], [-3.5, -96]], { sw: 2.5, stroke: '#bdb9ae' }); });
+    // The seam goes round the shoulder, from the top of it to the armpit; the cloth pulls from there.
+    f.line([[-28.4, 140], [-22.6, 141.2], [-13.6, 146.4]], { sw: .62 }).line([[-28.8, 139.8], [-24.3, 130.9], [-19.7, 122.3]], { sw: .5 }).lines([[[-17, 128.4], [-9, 133], [-2, 135.4]], [[2, 139], [7, 141.6]]], { sw: .4, op: .7 });
   });
 }
 /** In front of the body, or among the pipes of the den: no swagger left. Pale, wet, the bow askew;
