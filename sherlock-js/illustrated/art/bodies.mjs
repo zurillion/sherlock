@@ -73,23 +73,29 @@ export const GLOVES = '#4a3024';
 /** A sleeve of the travelling coat, with the checks that turn round it. */
 const tweed = (f, line) => { let long = 0; line.forEach((p, i) => { if (i) long += Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]); }); const [a, b] = edges(line); return tube(f, line, CAPE, { pattern: s => plaid(f, s, a, b, { across: 3, along: Math.round(long / 4.6), bow: -1, op: .7 }) }); };
 /** The palm on the gold knob, the arm a little away from the body: the cane stands by itself under it. */
-function holmesCane(f) {
+function caneKnob(f) {
   f.line([[-31, 87], [-32.4, 45], [-33.8, 1]], { sw: 2.5 }).line([[-31, 87], [-32.4, 45], [-33.7, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-33.7, 3], [-33.8, .6]], { sw: 2, stroke: GOLD });
   f.shape([[-33, 83.4, 1], [-29.4, 83.4, 1], [-29.6, 80.6, 1], [-32.9, 80.6, 1]], GOLD, { sw: .45 }); f.shape([[-34.2, 86.6], [-31.1, 83], [-28, 86.6], [-28.6, 90.4], [-33.6, 90.4]], GOLD, { sw: .45 });
   atop(f, -31, 90, { skin: GLOVES, lean: 2 }); tweed(f, [[-19, 122, 6.6], [-24.4, 109, 6.6], [-28.6, 98.4, 5.6]]);
 }
+/** The glove round the wood, under the knob. */
+function caneShaft(f) {
+  f.line([[-26, 93], [-27.4, 48], [-28.6, 1]], { sw: 2.5 }).line([[-26, 93], [-27.4, 48], [-28.6, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-28.5, 3], [-28.6, .6]], { sw: 2, stroke: GOLD });
+  f.shape([[-28.4, 94], [-23.4, 94], [-23, 97.6], [-25.8, 99.6], [-28.8, 97.6]], GOLD, { sw: .45 }); grip(f, -26, 90, { wx: 4.4, wy: 11, skin: GLOVES, thumb: false }); tweed(f, [[-18.6, 120, 6.6], [-21, 107, 6.4], [-21.6, 98.6, 5.8]]);
+}
+/** The cane is always in his left hand, so that the right one is free for the lens, the purse or the revolver: it is the
+ *  near hand when he looks to the left, and the far one, a little smaller, when he looks to the right. */
 function holmesStreet(f) {
+  const cane = () => f.grips({ knob: () => caneKnob(f), shaft: () => caneShaft(f) });
   shoe(f, 10, 9.4); shoe(f, -9.8, 8.4); tube(f, [[8, 45, 8.6], [8.8, 27, 7.6], [9.4, 7.6, 7.2]], '#4a4148'); tube(f, [[-8, 45, 9], [-9, 27, 8], [-9.6, 6.6, 7.6]], '#4a4148');
-  // The far arm hangs from under the cape, half behind the coat.
-  hand(f, 22.6, 95, { flip: true, turn: 4, skin: GLOVES, curl: .6, size: .98 }); tweed(f, [[18, 124, 6.2], [21.6, 109, 6.4], [22.8, 94, 5.6]]);
+  // The far arm comes from under the cape, half behind the coat.
+  if (f.back) { hand(f, 22.6, 95, { flip: true, turn: 4, skin: GLOVES, curl: .6, size: .98 }); tweed(f, [[18, 124, 6.2], [21.6, 109, 6.4], [22.8, 94, 5.6]]); }
+  else f.put({ x: -.4, y: 1.6, flip: true, size: .98 }, cane);
   const coat = f.shape([[-10, 140], [-17, 112], [-18.4, 84], [-22, 52], [-23.6, 30, 1], [-12, 26.6], [0, 26.6], [4, 28, 1], [12, 27], [20, 30, 1], [18.6, 56], [15.4, 86], [14, 112], [10, 140]], CAPE);
   checks(f, coat); f.shade(coat, [[-28, 142], [-10, 142], [-9, 100], [-11, 64], [-12, 20], [-32, 20]], { op: .4 });
   f.line([[3, 106], [3.4, 66], [3.8, 28]], { sw: .7 }).lines([[[-9, 90], [-11, 60], [-12, 34]], [[9.6, 90], [12, 60], [13, 34]]], { sw: .45, op: .8 }); for (const y of [92, 78, 64]) f.dot(6.4, y, 1.1, '#3b2414', .4);
-  // Cane, and the hand that holds it, under the edge of the cape.
-  f.grips({ knob: () => holmesCane(f), shaft() {
-  f.line([[-26, 93], [-27.4, 48], [-28.6, 1]], { sw: 2.5 }).line([[-26, 93], [-27.4, 48], [-28.6, 3]], { sw: 1.4, stroke: '#6d4122' }); f.line([[-28.5, 3], [-28.6, .6]], { sw: 2, stroke: GOLD });
-  f.shape([[-28.4, 94], [-23.4, 94], [-23, 97.6], [-25.8, 99.6], [-28.8, 97.6]], GOLD, { sw: .45 }); grip(f, -26, 90, { wx: 4.4, wy: 11, skin: GLOVES, thumb: false }); tweed(f, [[-18.6, 120, 6.6], [-21, 107, 6.4], [-21.6, 98.6, 5.8]]);
-  } });
+  // The near one, under the edge of the cape.
+  if (f.back) cane(); else { hand(f, -22.8, 95.4, { turn: -3, skin: GLOVES, curl: .6 }); tweed(f, [[-18, 122, 6.6], [-21.8, 108, 6.6], [-23, 94.2, 5.7]]); }
   caped(f);
 }
 /** The cape, whose hem hides the arms down to the elbow, with the scarf and the head. */

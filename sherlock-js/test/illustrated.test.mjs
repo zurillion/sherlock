@@ -101,6 +101,18 @@ test('Holmes and Basil have two ways to hold a cane, on their feet and in a trai
   assert.deepEqual(await ways('baker-street-room'), {});
 });
 
+test('Holmes keeps his cane in the left hand, whichever way he looks', async () => {
+  const sides = { right: 0, left: 0 };
+  for (const scene of SCENES) for (const [, layer] of (await image(scene)).matchAll(/<g data-who="0" data-at="standing"([\s\S]*?)(?=<g data-who=|$)/g)) {
+    // Seen three quarters from in front, his left is on the right of the picture: there goes the whole cane, down to the ferrule.
+    const turned = +layer.match(/<g transform="translate\([^)]*\) scale\((-?[\d.]+) [\d.]+\)">/)[1] < 0, moved = layer.match(/<g transform="translate\((-?[\d.]+) [^)]*\) scale\((-?[\d.]+) [\d.]+\)"><g data-grip="knob"/), [x, k] = moved ? moved.slice(1).map(Number) : [0, 1];
+    for (const [, grip, stick] of layer.matchAll(/<g data-grip="(\w+)"[^>]*><path d="M([^"]*)" fill="none"/g)) {
+      for (const [, at] of ` ${stick}`.matchAll(/[ C](-?[\d.]+) -?[\d.]+(?=C|$)/g)) assert((turned ? -1 : 1) * (x + k * at) > 20, `${scene.key}, ${grip}`); sides[turned ? 'left' : 'right']++;
+    }
+  }
+  assert(sides.left && sides.right, JSON.stringify(sides));
+});
+
 test('Every way of holding a cane belongs to somebody the page can ask for', async () => {
   for (const scene of SCENES) { const open = []; for (const [tag] of (await image(scene)).matchAll(/<g\b[^>]*>|<\/g>/g)) { if (tag === '</g>') { open.pop(); continue; } if (!tag.endsWith('/>')) open.push(tag); if (tag.includes('data-grip=')) assert(open.some(t => t.includes('data-who=')), `${scene.key}: a cane of nobody`); } }
 });

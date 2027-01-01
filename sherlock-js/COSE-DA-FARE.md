@@ -1,6 +1,6 @@
 # Cose da fare
 
-Aggiornato il 31 dicembre 2026. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Aggiornato il 1º gennaio 2027. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
 Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
 lavoro ne fa nascere una nuova, si aggiunge.
 
@@ -89,11 +89,14 @@ testuale, e forse nemmeno la tastiera.
   Rifatta a misura vera, sul modello di due Broadwood del Metropolitan Museum. Corretto anche il pianino di Sidmouth Street.
 - [ ] **Revisione dei personaggi**, cominciata il 31 dicembre 2026 da chi gioca.
   - [x] **Il naso di Holmes**: aquilino, scelto fra quattro proposte. Rifatto anche il viso di tre quarti, sul modello di
-    quello di profilo; vale anche per il cinese e per il vecchio.
-  - [ ] **Il bastone di Holmes cambia mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra è
-    il disegno di Holmes che guarda a destra, riflesso. Da decidere in quale mano sta il bastone, e tenerlo sempre lì.
-    - Tutte le figure in piedi e sedute si girano così (`flip` in `illustrated/art/cast.mjs`). Con la stessa revisione vanno
-      guardati il bastone degli altri che lo portano, ciò che si tiene in mano, le abbottonature e la fede di Mrs Jones.
+    quello di profilo; vale anche per il cinese e per il vecchio. Il 1º gennaio 2027 corretta l’attaccatura, difetto trovato
+    da chi gioca: di tre quarti il dorso nasce dal sopracciglio sinistro di Holmes, non più dal destro.
+  - [x] **Il bastone di Holmes cambiava mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra
+    è il disegno di Holmes che guarda a destra, riflesso. Ora sta sempre nella sinistra, così la destra è libera. In treno e
+    da vecchio le mani sul bastone sono due, e con la lente era già a sinistra.
+  - [ ] **Che cos’altro cambia mano**: tutte le figure in piedi e sedute si girano riflettendole (`flip` in
+    `illustrated/art/cast.mjs`; il disegno lo sa da `back`). Da guardare il bastone di Basil e del maggiore, ciò che gli altri
+    tengono in mano, le abbottonature e la fede di Mrs Jones.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.

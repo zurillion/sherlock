@@ -299,6 +299,7 @@ Aquilino, scelto da chi gioca il 31 dicembre 2026 fra quattro proposte. È lo st
 - *Paget*: due ritratti di tre quarti, come i nostri, [uno del dicembre 1904](https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_Portrait_Paget.jpg) e [uno a inchiostro](https://commons.wikimedia.org/wiki/File:Portrait_of_Sherlock_Holmes_by_Sidney_Paget-Cropped.jpg). La gobba è alta, appena sotto gli occhi; poi il dorso scende quasi verticale e la punta sta più in basso della narice. Guancia scavata, solco profondo, mento quadrato.
 - *Anatomia*: la gobba sta [sul dorso](https://elementsofmorphology.nih.gov/anatomy-nose.shtml), dove l’osso incontra la cartilagine.
 - *Nostro*: quanto sporge. Leggera, perché Doyle lo vuole anche sottile.
+- *Attaccatura*: di tre quarti il dorso è il contorno del naso dalla parte lontana, e quindi comincia dal sopracciglio più lontano da noi, il sinistro di Holmes. Fino al 31 dicembre partiva dall’altro: l’errore l’ha visto chi gioca, corretto il 1º gennaio 2027.
 
 ### Il viso di Watson
 
@@ -315,6 +316,8 @@ Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambia
 Holmes, Basil e il vecchio. Impugnato sotto il pomo diventa un’arma: Holmes e Basil lo fanno una volta su cinque, per
 scelta di chi gioca; il maggiore sempre, perché il suo è un bastone da difesa. Un manuale o un’illustrazione
 dell’epoca che mostrino bene la mano non li abbiamo trovati: la presa e la frequenza sono quindi nostre.
+Holmes lo tiene **sempre nella sinistra**, da qualunque parte guardi: lo ha deciso chi gioca, perché la destra resti libera
+per la pistola, i soldi o la lente. Non è preso da una fonte.
 
 **Come esamina con la lente.** Il gioco dice solo che Holmes esamina; i gesti vengono da Doyle, e le pose del disegno li seguono.
 
@@ -534,6 +537,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 1º gennaio 2027 | Holmes di tre quarti: il dorso del naso nasce dal sopracciglio più lontano da noi. Il bastone sta sempre nella mano sinistra, anche quando guarda a destra. Nessuna fonte nuova: la mano è una scelta di chi gioca |
 | 31 dicembre 2026 | Il naso di Holmes, aquilino, e il viso di tre quarti rifatto su quello di profilo: Doyle, i due ritratti di Paget, l’anatomia. Raccolte le fonti sul viso di Watson, che resta com’è; la bombetta passa da nostra a documentata in Paget |
 | 29 dicembre 2026 | Holmes con la lente va accanto a ogni cosa che esamina, in tutti i luoghi: in *A Study in Scarlet*, già fra le fonti, gira per la stanza e si inginocchia. Nessuna fonte nuova: i posti sono nostri |
 | 29 dicembre 2026 | Holmes con la lente d’ingrandimento, nei suoi tre abiti e nei due travestimenti: le fonti della lente, e quelle dei gesti posa per posa, con le date vere delle due tavole di Paget |

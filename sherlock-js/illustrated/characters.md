@@ -44,7 +44,8 @@ Blaze*.
 - **Viso**: di tre quarti. Fronte alta, capelli neri lisci pettinati indietro,
   stempiato; sopracciglia basse; guance scavate; bocca sottile; mento squadrato. Naso aquilino e
   sottile, come nei ritratti di Paget: gobba alta e leggera, poi il dorso quasi verticale e la punta
-  più bassa della narice. È lo stesso di profilo e nei travestimenti.
+  più bassa della narice. È lo stesso di profilo e nei travestimenti. Di tre quarti il dorso nasce dal sopracciglio
+  più lontano da noi, e l’occhio da quella parte spunta da dietro; il sopracciglio vicino resta staccato.
 - **In casa**: veste da camera grigio-azzurra, risvolti e polsini trapuntati blu
   notte, cordone d’oro; colletto bianco, cravatta cremisi; pantaloni scuri,
   pantofole. In piedi, una mano stringe il fornello della pipa; l’altra è infilata nella
@@ -53,8 +54,9 @@ Blaze*.
   la stessa cravatta cremisi; una mano sul risvolto. Si cambia in camera, prima di uscire.
 - **In strada**: mantello inverness di tweed bruno chiaro con mantellina, e
   sciarpa cremisi, il colore della mantella nella pubblicità; berretto da cacciatore con
-  i paraorecchi legati in cima; guanti e bastone. Il braccio lontano pende da sotto la mantellina.
-- **Il bastone**: il palmo sta sul pomo e le dita ci scendono sopra, con il braccio un po’ staccato dal
+  i paraorecchi legati in cima; guanti e bastone. L’altro braccio pende da sotto la mantellina.
+- **Il bastone**: sempre nella mano sinistra, così la destra è libera per la lente, i soldi o la pistola: lo ha deciso chi
+  gioca. È la mano lontana quando guarda a destra, quella vicina quando guarda a sinistra. Il palmo sta sul pomo e le dita ci scendono sopra, con il braccio un po’ staccato dal
   corpo; in treno le due mani sono una sull’altra. Una volta su cinque lo impugna sotto il pomo, come
   un’arma. Vale anche per Basil. Lo decide la pagina quando si arriva in un luogo: il gioco non lo sa.
 - **In treno**: è girato di lato, e la mantellina con lui: si apre verso chi gli siede di fronte, e il
