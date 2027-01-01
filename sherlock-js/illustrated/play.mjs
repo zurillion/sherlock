@@ -12,13 +12,14 @@ import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
 import { timetableButton } from './timetable.mjs';
+import { waitButtons, waitCommand } from './waiting.mjs';
 import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
 const voice = speaker(); // For the models, in a window of their own.
-const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read));
+const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups));
 let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [], theCase = null;
 
 // --- Text ----------------------------------------------------------------
@@ -51,7 +52,7 @@ function setBusy(value) {
   busy = value; const ended = Boolean(state?.game_over);
   // While a WAIT runs the field stays alive: Enter interrupts it.
   $('command').disabled = !state || ended; $('command').readOnly = value; $('form').hidden = ended || value;
-  $('save').disabled = $('load').disabled = value || !state; $('restart').disabled = value;
+  $('save').disabled = $('load').disabled = value || !state; $('restart').disabled = value; canWait(Boolean(state) && !value && !ended);
 }
 function remember() {
   try { sessionStorage.setItem(KEY, JSON.stringify({ game: session.game.dump(), rows, history, question })); }
@@ -63,14 +64,14 @@ async function tell(messages) { waiting = false; await drawn; await talk.after(m
 async function run(command, turn = { idle: true }) {
   if (busy || state.game_over) return; const idle = command === null, last = $('log').lastElementChild;
   let first = idle ? null : print('command', `${question ?? PROMPT} ${command}`); if (command) history = [...history, command].slice(-200); at = history.length;
-  if (!idle) { ask(null); $('command').value = ''; } interrupt = false; setBusy(true); if (first) reveal(first);
+  if (!idle) { ask(null); $('command').value = ''; } interrupt = false; setBusy(true); draw.begin(); if (first) reveal(first);
   try {
     let r = await session.request('start-command', idle ? turn : { command });
     for (;;) {
       // In a hurry nobody talks: TURBO is for what one does not want to follow.
       if (r.state && !r.turbo) await talk.before(r.messages, r.state, session.game.world.entities);
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
-      show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) remember(); if (!r.turbo) await tell(r.messages); if (!r.running) break;
+      show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) remember(); if (!r.turbo) { await tell(r.messages); draw.left(r.messages); } if (!r.running) break;
       waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, r.turbo ? 0 : 100));
       const stop = interrupt; interrupt = false; r = await session.request('continue-command', { job: r.job, interrupt: stop });
     }
@@ -92,7 +93,7 @@ async function save() {
   setBusy(false); text.scrollTop = text.scrollHeight; focus();
 }
 const choose = () => { if (!busy) { $('file').value = ''; $('file').click(); } };
-$('model').onclick = () => { open(`./model-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose; timetableButton($('times'), focus);
+$('model').onclick = () => { open(`./model-3d.html?game=${voice.id}`, 'sherlock-model'); }; $('save').onclick = save; $('load').onclick = choose; timetableButton($('times'), focus); const canWait = waitButtons($('clock'), minutes => point.exit(waitCommand(minutes, state.clock)));
 $('file').onchange = async () => {
   const file = $('file').files[0]; if (!file || busy) return; setBusy(true);
   try {

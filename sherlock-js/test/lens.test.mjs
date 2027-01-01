@@ -96,4 +96,4 @@ test('He takes out the lens with the balloon and puts it away with it, also when
   } finally { names.forEach((k, i) => { if (before[i] === undefined) delete globalThis[k]; else globalThis[k] = before[i]; }); }
 });
 
-test('Both pages give the balloons the lens', async () => { for (const page of ['play', 'page']) assert.match(await read(`../illustrated/${page}.mjs`), /balloonsIn\([^;]*lensIn\([^;]*, read\)\)/); });
+test('Both pages give the balloons the lens', async () => { for (const page of ['play', 'page']) assert.match(await read(`../illustrated/${page}.mjs`), /balloonsIn\([^;]*lensIn\([^;]*, read\), /); });

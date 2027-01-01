@@ -144,7 +144,7 @@ async function consumeCommand(result,epoch){
 }
 async function perform(path,body,focus=true){
  if(busy||state?.game_over)return;
- const epoch=++operationEpoch;let completed=false;interruptRequested=false;$('game-status').hidden=true;setBusy(true);
+ const epoch=++operationEpoch;let completed=false;interruptRequested=false;$('game-status').hidden=true;setBusy(true);if(path==='start-command')STAGE?.begin?.();
  try{
   const r=await engineRequest(path,body);if(epoch!==operationEpoch)return;
   if(path==='start-command')await consumeCommand(r,epoch);else{update(r.state);await showMessages(r.messages);}completed=true;

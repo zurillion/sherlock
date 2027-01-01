@@ -42,6 +42,12 @@ testuale, e forse nemmeno la tastiera.
   - [ ] la posizione dei personaggi non si vede;
   - [ ] non si vede nessun’altra informazione sullo stato interno del gioco.
 - [ ] **Senza «no spoiler», scegliere voce per voce** che cosa vedere e che cosa no.
+- [x] **Attendere con un pulsante**, idea di chi gioca, del 1º gennaio 2027: clessidra, «1 min» e «5 min» prima dell’orologio. Nella
+  barra sotto l’immagine per ora non va altro: il resto si decide quando si ridisegna l’interfaccia.
+- [x] **Chi se ne va, e dove**, idea di chi gioca, del 1º gennaio 2027: un cartello con nome e direzione sull’uscita presa
+  ([Chi se ne va](illustrated/README.md#chi-se-ne-va)).
+- [x] **Fumetti di chi non si vede**, difetto trovato da chi gioca il 1º gennaio 2027: al ponte, alla fine del giro di Lestrade,
+  Straker parla nel minuto in cui se ne va. L’immagine era già quella senza di lui. Ora ci resta finché parla.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.
@@ -103,6 +109,9 @@ testuale, e forse nemmeno la tastiera.
   - [ ] **Che cos’altro cambia mano**: tutte le figure in piedi e sedute si girano riflettendole (`flip` in
     `illustrated/art/cast.mjs`; il disegno lo sa da `back`). Da guardare il bastone di Basil e del maggiore, ciò che gli altri
     tengono in mano, le abbottonature e la fede di Mrs Jones.
+  - [ ] **Il giornale di Watson sottobraccio**, e in strada l’altro braccio con la mano in tasca.
+  - [ ] **La testa del cadavere in biblioteca**, segnalata da chi gioca il 1º gennaio 2027: sembra un collo attaccato ai capelli. Il
+    viso non si deve vedere.
 - [ ] **Comparse** nei luoghi pubblici che sembrano vuoti: strade, stazioni, binari. Idea di chi gioca, del 27 dicembre
   2026: passanti (uomini, donne, bambini), animali, addetti. Potrebbero cambiare a caso ogni volta che si rientra nella
   locazione, e variare nel corso della giornata: ore di punta, notte e così via.

@@ -29,6 +29,13 @@
 .scene [data-who].pointed, .scene [data-driver].pointed, .scene [data-cab].pointed, .scene [data-train].pointed, .scene [data-object].pointed, .scene [data-gate].pointed, .scene [data-thing].pointed { filter: brightness(1.12) drop-shadow(0 0 3px #ffe9a8); }
 .picture > .pointed-name { inset: auto; z-index: 2; padding: .15em .6em .2em; color: #17100d; background: #efe3c0; border: 2px solid #17100d; font: 600 15px/1.3 Georgia, 'Times New Roman', serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none; }
 .picture > .pointed-name[hidden] { display: none; }
+/* Who has just gone away (departures.mjs): a sign over the way they took, with an arrow down to it. */
+.picture > .gone { inset: auto; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: .2em .7em .25em; color: #efe3c0; background: #17100d; border: 2px solid #efe3c0; outline: 2px solid #17100d; font: 600 15px/1.25 Georgia, 'Times New Roman', serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none; animation: appear .3s ease-out; }
+.gone b { color: #f0bd5c; font-size: 17px; letter-spacing: .08em; } .gone.plain b::before { content: '▸ '; }
+.gone:not(.plain)::after { content: ''; position: absolute; left: var(--tip); top: 100%; width: 24px; height: var(--long); margin-left: -12px; background: #f0bd5c; clip-path: polygon(34% 0, 66% 0, 66% calc(100% - 13px), 100% calc(100% - 13px), 50% 100%, 0 calc(100% - 13px), 34% calc(100% - 13px)); animation: goes 1s ease-in-out 3; }
+@keyframes goes { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .picture > .gone, .gone::after { animation: none !important; } }
+@container (max-width: 640px) { .picture > .gone { padding: .1em .6em .15em; font-size: 11px; } .gone b { font-size: 12px; } }
 /* The roadway of a street, where one asks for a cab: it never lights up. */
 .ways .road { fill: #fff; opacity: 0; pointer-events: all; }
 /* A finger that stays asks for the menu: it does not select, nor call the one of the phone. */

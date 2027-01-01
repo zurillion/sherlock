@@ -38,13 +38,14 @@ export function lightOf({ hour, period }) {
  * When Tricia Fender confesses that she is Mrs Jones, the rules put another entity in her place: so does the picture. */
 function castOf(state, entities, vehicle, at, light) {
   const player = entities[state.player_id], watson = entities[WATSON];
+  // Who sits in the same cab or train is there, also in the minute in which the rules have moved only some of them to the place where it arrives.
   const place = e => vehicle !== null ? e.parent === vehicle ? at : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;
-  const here = place(player), there = watson.rooms.includes(state.room) ? place(watson) : null, together = ARMCHAIRS.includes(here) && here === there, cast = [];
+  const here = place(player), there = vehicle !== null || watson.rooms.includes(state.room) ? place(watson) : null, together = ARMCHAIRS.includes(here) && here === there, cast = [];
   if (here !== null) cast.push({ who: state.player_id, at: here, pose: together ? 'under' : 'alone' });
   if (there !== null && (together || !state.dark)) cast.push({ who: WATSON, at: there, pose: together ? 'lap' : 'alone', paper: entities[CHRONICLE].parent === WATSON });
   if (state.dark) return cast;
   for (const who of OTHERS) {
-    const e = entities[who], there = !e.rooms.includes(state.room) ? null : vehicle === null && e.parent !== null && e.parent === SOFA[who] ? e.parent : place(e); if (there === null) continue;
+    const e = entities[who], there = vehicle === null && !e.rooms.includes(state.room) ? null : vehicle === null && e.parent !== null && e.parent === SOFA[who] ? e.parent : place(e); if (there === null) continue;
     const pose = who === DAPHNE && light === 'night' ? 'night' : 'alone';
     if (who === ELEVEN) { if (there === 'standing') cast.push(e.person ? { who, at: there, pose: minutesOf(state.clock) > BLOW ? 'hurt' : 'alone' } : { who, at: 'ground', pose: 'out' }); }
     else if (there === 'standing' || there === SOFA[who]) cast.push(e.person || !BED[who] ? { who, at: there, pose } : { who, at: BED[who], pose: 'asleep' });
@@ -78,6 +79,18 @@ export function holdTrains(trains, held, time) {
     else if (train) { const until = train.until ?? Math.max(train.since + STAY, time + LEAVE); if (until > time) next[at] = { since: train.since, until }; }
   }
   return next;
+}
+
+/** Whoever is found in a place, says something and goes away, all in the same turn, is in no picture: not in the one of before, when Holmes was
+ * elsewhere, nor in the one of now. These are the people of the game with them still here; of two with the same name, in `groups`, it is the one who is just
+ * beyond an exit. Whoever is here already, but without a drawing, as in a cab, is not added. */
+export function stillHere(state, entities, groups) {
+  const { parent } = entities[state.player_id], inside = parent === POLICE || CABS.includes(parent) || lineOf(parent) ? parent : null, all = [...entities];
+  for (const ids of groups) {
+    if (!ids.length || ids.some(id => entities[id].rooms.includes(state.room))) continue;
+    const id = ids.find(id => state.exits.some(e => entities[id].rooms.includes(e.target))) ?? ids[0]; all[id] = { ...entities[id], rooms: [state.room], parent: inside };
+  }
+  return all;
 }
 
 /** `scenes` is the list in images/scenes.json. For the rules a street at night is

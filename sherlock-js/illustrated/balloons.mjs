@@ -119,8 +119,9 @@ function headsIn(box, who) {
 }
 /** Makes the people in a picture talk, if `on` says so: one balloon after the other, until the last one has been read. `after` is for when the picture shows the new state of the
  * game. `before` comes first, while it still shows the old one: who speaks and then goes away has a balloon there, with whatever is said before that. `look` is what Holmes does with the thing
- * that he examines, as long as its balloon is there: from the name of it to { thing, back }, the rectangle round it on the screen and what puts him as he was, or to null (lens.mjs). */
-export function balloonsIn(box, on = () => true, look = null) {
+ * that he examines, as long as its balloon is there: from the name of it to { thing, back }, the rectangle round it on the screen and what puts him as he was, or to null (lens.mjs).
+ * `keep` is for who was found here, has spoken and is already gone, all in one turn, and is in neither picture: with the entities of each name it shows them in the new one, and with an empty list no longer (picture.mjs). */
+export function balloonsIn(box, on = () => true, look = null, keep = () => {}) {
   const heads = who => headsIn(box, who), room = () => ({ width: box.clientWidth, height: box.clientHeight });
   async function say(speech, entities) {
     // Without its drawing, he stands and thinks.
@@ -144,7 +145,11 @@ export function balloonsIn(box, on = () => true, look = null) {
       left = null; if (!on() || !state || state.dark) return; const list = speeches(messages, entities), here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who.length && !who.some(id => here.has(id)) && heads(who).head);
       left = { messages, list: [] }; if (await all(list.slice(0, gone + 1), entities)) left.list = list.slice(gone + 1);
     },
-    async after(messages, entities) { const list = left?.messages === messages ? left.list : speeches(messages, entities); left = null; if (on()) await all(list, entities); },
+    async after(messages, entities) {
+      const list = left?.messages === messages ? left.list : speeches(messages, entities); left = null; if (!on()) return;
+      const gone = list.filter(({ who, thought }) => !thought && who.length && !heads(who).head).map(({ who }) => who); if (gone.length) keep(gone);
+      try { await all(list, entities); } finally { if (gone.length) keep([]); }
+    },
   };
 }
 /** What Holmes says to somebody, as the game takes it: one speech in its marks, that are the only ones, with a full stop at the end. Null if there is nothing in it. */

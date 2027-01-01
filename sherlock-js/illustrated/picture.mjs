@@ -1,8 +1,9 @@
 // The picture of the place, for whichever page holds it. It fetches the scene,
 // fades it in and dresses it with the things, doors and clocks of the moment.
-import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, TEARS } from './stage.mjs';
+import { breaksDown, holdTrains, inTears, LEAVE, minutesOf, parkCabs, stageOf, stillHere, TEARS } from './stage.mjs';
 import { offNow, pointAt, roadNow, thingsNow, waysNow } from './pointing.mjs';
 import { speechIn } from './balloons.mjs';
+import { departures, signsNow, signsOver, tipOf } from './departures.mjs';
 import { createMenu, creditor, isBill, menuOf } from './menu.mjs';
 import { fileOf, pictureOf, WHOLE } from './hours.mjs';
 
@@ -85,8 +86,8 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
   const speech = point && speechIn(box, { ...point, say: point.exit }), menu = point && createMenu(entry => { if (entry.say) speech.open(entry.say, now.state); else point.exit(entry.command); });
   const pointed = point && pointAt(box, { ...point, person: name => point.person(name, speech.field), ask: (found, at, after) => { const { moving, cabs } = stageNow(); for (const bill of bills.splice(0)) fare = creditor(bill, now.state, now.entities, fare); menu.open(menuOf(found, { ...now, moving, cabs, fare, hints: point.hints?.() }), at, after); } });
   let grips = {}, place; const gripOf = who => grips[who] ??= chance() < SHAFT ? 'shaft' : 'knob';
-  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, fare = null, bills = [];
-  const stageNow = () => stageOf(now.state, now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
+  let shown = '', turn = 0, now, parked = {}, street = null, held = {}, later, light = null, tears = null, fare = null, bills = [], passing = [], gone = [], left = null; const signs = signsOver(box);
+  const stageNow = () => stageOf(now.state, passing.length ? stillHere(now.state, now.entities, passing) : now.entities, scenes, light ?? undefined), weeping = () => { const gone = tears === null ? NaN : minutesOf(now.state.clock) - tears; return gone >= 0 && gone < TEARS; };
   function dress() {
     const stage = stageNow(), root = [...box.querySelectorAll('.scene')].at(-1); if (!root) return;
     for (const g of root.querySelectorAll('[data-object]')) g.style.display = stage.present(+g.dataset.object, +(g.closest('[data-in]')?.dataset.in ?? now.state.room)) ? '' : 'none';
@@ -97,6 +98,14 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     const { room, ways = [] } = scenes.find(s => s.key === stage.key) ?? {}, blind = stage.dark && root.querySelector('[data-dark]');
     speech?.again(now.state);
     pointed?.(blind ? [] : room !== now.state.room ? offNow(ways, stage.moving) : waysNow(ways, now.state, now.entities), now.entities, { cabs: stage.cabs, train: stage.trains.near, things: thingsNow(now.state, now.entities), room: now.state.room, road: room === now.state.room ? roadNow(ways, stage.cabs) : [] });
+    signs(gone, tip);
+  }
+  /** The end of the arrow for who has gone away: over the cab or the train they are in, or over the way they took. */
+  function tip(sign) {
+    const root = [...box.querySelectorAll('.scene')].at(-1), stage = stageNow(), { ways = [], room } = scenes.find(s => s.key === stage.key) ?? {}; if (!root || root.dataset.key !== stage.key) return null;
+    if (sign.into === undefined) return sign.out || room === now.state.room ? tipOf(sign, ways) : null;
+    const g = [...root.querySelectorAll(`[data-cab="${sign.into}"], [data-train="near"]`)].find(g => g.getAttribute('display') !== 'none' && (g.dataset.cab ? g.querySelector('path') : stage.trains.near && !stage.cabs.includes(sign.into))), r = g?.getBoundingClientRect(), b = box.getBoundingClientRect(), k = 1600 / box.clientWidth;
+    return r?.width ? { x: Math.max(60, Math.min(1540, ((Math.max(r.left, b.left) + Math.min(r.right, b.right)) / 2 - b.left) * k)), y: Math.max(150, (r.top - b.top + r.height * .25) * k) } : null;
   }
   function dressTrains(root, trains) {
     const time = Date.now(); held = holdTrains(trains, held, time); showTrains(root, held); clearTimeout(later);
@@ -104,7 +113,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
     const next = Math.min(...Object.values(held).map(t => t.until ?? Infinity)); if (next < Infinity) later = setTimeout(dress, next - time);
   }
   async function draw(state, entities) {
-    now = { state, entities }; menu?.close(false); if (fare !== null) fare = creditor('', state, entities, fare); // Its commands were for the moment before.
+    now = { state, entities }; passing = []; gone = left === state.room ? signsNow(gone, [], state, entities) : []; left = state.room; menu?.close(false); if (fare !== null) fare = creditor('', state, entities, fare); // Its commands were for the moment before.
     const stage = stageNow();
     if (stage.cab === null) { parked = parkCabs(stage.cabs, street === state.room ? parked : {}); street = state.room; }
     const want = stage.key ? `${stage.key}-${stage.light}` : `plate-${state.room}-${stage.light}`;
@@ -123,6 +132,11 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
   }
   // The text may come before the state that goes with it, or before any picture when a game is taken up again: whose bill it is, the menu looks when it opens.
   draw.hear = text => { if (isBill(text)) bills.push(text); if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
+  // Who has already gone away stays as long as his balloons: `groups` are the entities that share each name.
+  draw.keep = groups => { passing = groups; if (now) dress(); };
+  // Who goes away in this turn has a sign where they went; a new command takes the old ones away.
+  draw.left = messages => { if (!now) return; gone = signsNow(gone, departures(messages, now.state, now.entities), now.state, now.entities); signs(gone, tip); };
+  draw.begin = () => { gone = []; signs(gone, tip); };
   draw.light = key => { light = key; return now && draw(now.state, now.entities); };
   return draw;
 }

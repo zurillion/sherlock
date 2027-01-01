@@ -68,6 +68,9 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 
 - **Cedere il turno**: Maiuscole+Invio a riga vuota fa passare un minuto di gioco senza scrivere niente. Con «Il tempo passa
   da solo», spenta all’inizio, succede anche senza chiederlo: vedi [La finestra dei comandi](../FINESTRA-COMANDI.md#il-tempo-passa-da-solo).
+- **Attendere**: accanto all’orologio, sotto l’immagine, una clessidra e due pulsanti, «1 min» e «5 min». Danno al gioco i comandi
+  che si potrebbero scrivere: `WAIT`, che dura cinque minuti, e per uno solo `WAIT UNTIL` con il minuto dopo. La riga che si stava
+  scrivendo resta. Il codice è in `waiting.mjs`.
 - **Scrivere**: con l’opzione «Tab completa le parole» il tasto Tab finisce la parola che si sta scrivendo, vedi
   [La finestra dei comandi](../FINESTRA-COMANDI.md).
 - **Cliccare**: su un’uscita, un cab, un treno, una persona o un oggetto, vedi [Cliccare nelle immagini](#cliccare-nelle-immagini). Col
@@ -301,9 +304,23 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
   camminare), gli avvenimenti senza parole e gli errori di scrittura del comando. Un biglietto letto ad alta voce da un altro
   resta dentro il discorso di chi lo legge.
 - **Dove sta**: sopra la testa se c’è posto, altrimenti di fianco e largo quanto lo spazio che c’è, spostato per non coprire le altre facce. Se chi parla non è
-  nell’immagine (è buio, o è già andato via) il fumetto sta in basso, senza punta, con il nome. Chi parla e poi se ne va nello
-  stesso turno parla nell’immagine di prima. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
+  nell’immagine (è buio) il fumetto sta in basso, senza punta, con il nome. Chi parla e poi se ne va nello
+  stesso turno parla nell’immagine di prima. Se invece Holmes arriva proprio mentre l’altro se ne va, come Straker al ponte alla fine del
+  giro di Lestrade, l’immagine lo mostra finché parla (`stillHere` in `stage.mjs`), poi lo toglie. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
 - **Con TURBO non ci sono**: serve a far passare in fretta ciò che non interessa seguire.
+
+## Chi se ne va
+
+L’immagine mostra il luogo com’è alla fine del turno, e chi è uscito semplicemente non c’è più. Un cartello con il suo nome e la
+direzione sta sopra l’uscita che ha preso, con una freccia che la indica: `CHIEF CONSTABLE STRAKER · WEST`. Idea di chi gioca.
+
+- **Da dove viene**: dalle frasi del gioco (*goes north*, *goes through the large oak door*, *climbs into the steam train*), e da
+  nient’altro. Per una porta la direzione si prende dall’uscita a cui appartiene. Quello che dice un personaggio non conta, e
+  nemmeno chi è uscito dal luogo che Holmes ha appena lasciato.
+- **Quanto resta**: fino al comando dopo. Durante un’attesa si accumulano, e chi torna perde il suo.
+- **Dove sta**: sulla porta o sul sentiero, in un posto dove non copre le persone; se l’uscita è alle spalle di chi guarda, in
+  basso. Chi prende la stessa strada nello stesso turno ha un cartello solo. Con i fumetti accesi arriva dopo l’ultimo.
+- Il codice è in `departures.mjs`; il gioco non ne sa nulla.
 
 ## Come nasce un’immagine
 
