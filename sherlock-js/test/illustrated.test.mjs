@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
 import { PORTRAITS, catalogue } from '../illustrated/art/portraits.mjs';
 import { Scene } from '../illustrated/art/kit.mjs';
+import { Figure, within } from '../illustrated/art/figure.mjs';
+import { PASSENGER, RIDING, STANDING } from '../illustrated/art/bodies.mjs';
 import { audit } from '../illustrated/check.mjs';
 import { Stock } from '../illustrated/art/stock.mjs';
 import { carriages } from '../illustrated/art/carriages.mjs';
@@ -111,6 +113,23 @@ test('Holmes keeps his cane in the left hand, whichever way he looks', async () 
     }
   }
   assert(sides.left && sides.right, JSON.stringify(sides));
+});
+
+test('No sleeve covers the collar, the lapels or the apron of the one who wears it', () => {
+  // For each cloth, what is sewn or pinned over it, and for how many centimetres from its top no arm may hide it.
+  const OVER = { '#6f7f96': { '#27305a': 26 }, '#2b2831': { '#1c1a22': 26 }, '#8a5e3a': { '#9a6b43': 26 }, '#2b3654': { '#1d2438': 26 }, '#c3ad87': { '#d2be9a': 26, '#b59d75': 26 }, '#1f4e58': { '#163942': 26 }, '#23263a': { '#6a4428': 26 }, '#a4532b': { '#8a4222': 26 }, '#b79cba': { '#cbb88f': 10 }, '#6f86a6': { '#f6f0e2': 16 } };
+// On the armchairs the figures take their measures from the scene: they are left out.
+  const poses = Object.entries({ STANDING, RIDING, PASSENGER }).flatMap(([set, group]) => Object.entries(group).flatMap(([who, all]) => typeof all === 'function' ? [[`${set} ${who}`, all]] : Object.entries(all).map(([pose, draw]) => [`${set} ${who} ${pose}`, draw])));
+  const seen = new Set(), wrong = [];
+  for (const [name, draw] of poses) {
+    const f = new Figure('test'); draw(f);
+    f.pieces.forEach(({ fill, poly }, i) => {
+      const top = Math.max(...poly.map(p => p[1])), cloth = Object.keys(OVER).find(c => OVER[c][fill] && f.pieces.slice(0, i).some(p => p.fill === c)); if (!cloth || top - Math.min(...poly.map(p => p[1])) < 8) return;
+      const edge = poly.filter(p => p[1] > top - OVER[cloth][fill]); seen.add(name.split(' ')[1]);
+      if (f.pieces.slice(i + 1).some(p => p.fill === cloth && edge.some(q => within(p.poly, q)))) wrong.push(`${name}: ${fill} under ${cloth}`);
+    });
+  }
+  assert.deepEqual(wrong, []); assert.deepEqual([...seen].sort(), ['basil', 'cook', 'holmes', 'lestrade', 'maid', 'major', 'watson']);
 });
 
 test('Every way of holding a cane belongs to somebody the page can ask for', async () => {

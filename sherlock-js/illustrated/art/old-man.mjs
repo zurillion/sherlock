@@ -39,9 +39,9 @@ export function leaning(f, knob, foot, { below = 17, size = 1 } = {}) {
   stick(f, knob, foot); grip(f, x - .4, y, { wx: 4.2, wy: 8.6, size: .94 * size, thumb: false }); resting(f, knob[0] - 2.4, knob[1] - 1, { turn: 3, size });
 }
 /** A sleeve along its middle line, with the checks that turn round it. */
-export function sleeve(f, line, { across = 4, bow = -1.4 } = {}) {
+export function sleeve(f, line, { across = 4, bow = -1.4, sleeve = true } = {}) {
   let long = 0; line.forEach((p, i) => { if (i) long += Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]); });
-  const [a, b] = edges(line); return tube(f, line, ULSTER, { sleeve: true, op: .35, pattern: s => plaid(f, s, a, b, { across, along: Math.round(long / 5), bow }) });
+  const [a, b] = edges(line); return tube(f, line, ULSTER, { sleeve, op: .35, pattern: s => plaid(f, s, a, b, { across, along: Math.round(long / 5), bow }) });
 }
 /** The coat from the collar to the lap of somebody who sits: the same stoop as on his feet. Origin at the
  *  point of the chin, which comes before the chest; `lean` moves the hips back. */
@@ -127,13 +127,16 @@ export function oldStanding(f) {
 }
 
 /** In an armchair, both hands on the stick between the knees. `lap` draws the legs and the skirts of the coat. */
+/** The far side of the coat, in shade, between the chest and the far arm: without it one sees through him. */
+const flank = (f, points) => { f.shade(f.shape(points, ULSTER, { sw: 0 }), points.map(([x, y]) => [x * 1.2 - 4, y * 1.2 - 16]), { op: .35, tone: .42, sw: 0 }); };
 export function oldSeated(f, { knob, foot, lap }) {
-  const chin = [9, 101], [x, y] = knob; f.put({ x: chin[0], y: chin[1] }, () => trunk(f, { lean: 1, low: -48 })); lap();
+  const chin = [9, 101], [x, y] = knob; flank(f, [[12, 96], [18, 95], [Math.max(29, x + 11) - 3, 82], [Math.max(29, x + 12) - 3, 66], [22, 52], [8, 52]]); f.put({ x: chin[0], y: chin[1] }, () => trunk(f, { lean: 1, low: -48 })); lap();
   sleeve(f, [[16.4, 93, 5], [Math.max(29, x + 11), 80, 6.6], [Math.max(29, x + 12), 66, 6.6], [x + 6, y - 6, 5.6]], { bow: 1.4 }); leaning(f, knob, foot, { below: 16, size: .96 });
   sleeve(f, [[-12.8, 94.6, 5.4], [-19.4, 81, 7.6], [-16.4, 68.6, 7.2], [-6, y - .6, 6.6], [x - 9.4, y + .6, 5.6]]); patch(f, -20.4, 72, 3.6, 4.2, 24, MOSS); f.put({ x: chin[0], y: chin[1] }, () => seam(f)); f.put({ x: chin[0], y: chin[1], turn: -3 }, () => oldHead(f));
 }
 /** On a bench, from the side. */
 export function oldPassenger(f, { lap }) {
+  flank(f, [[14, 97], [22, 96], [30, 84], [35, 73], [34, 62], [26, 54], [10, 54]]);
   f.put({ x: 13, y: 102 }, () => trunk(f, { lean: 4, low: -56 })); lap(); const knob = [35, 75];
   sleeve(f, [[20, 94, 5], [32, 82, 6.4], [38, 73, 6.2], [40.4, 65, 5.4]], { bow: 1.4 }); leaning(f, knob, [41, -3], { below: 15.6, size: .96 });
   sleeve(f, [[-8.8, 95.6, 5.4], [-14.4, 82, 7.8], [-9, 69, 7.4], [6, 69, 6.8], [24.6, 74.6, 5.8]]); patch(f, -12.4, 71.6, 3.6, 4.2, 30, MOSS); f.put({ x: 13, y: 102 }, () => seam(f)); f.put({ x: 13, y: 102, turn: -3 }, () => oldHead(f));

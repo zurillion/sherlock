@@ -393,6 +393,9 @@ e per entrambe le poltrone.
   prospettiva decide quanto sono grandi.
 - Stesso inchiostro, stessi colori piatti e stessi tratteggi degli sfondi. Luce
   propria neutra: la mappa di luce della scena passa sopra anche a loro.
+- **Le maniche sono cucite alla spalla**: la stoffa segue il contorno della giacca fino all’ascella e comincia fuori da
+  ciò che sta sul petto. Bavero, risvolti, collo di pelliccia, pettorina e bretelle del grembiule restano interi; davanti
+  a loro passano solo l’avambraccio e la mano. Lo controlla `test/illustrated.test.mjs`.
 - Ferme, come in *Monkey Island*: una figura per posa, senza animazione.
 - **Chi siede segue la poltrona**: anche, ginocchia, caviglie, gomiti e mani sono punti della
   poltrona, in metri, e li mette sulla pagina la stessa prospettiva che disegna lei. Le cosce

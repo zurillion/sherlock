@@ -127,7 +127,7 @@ export function elevenDriving(f) {
 export function elevenHurt(f) {
   elevenLegs(f);
   tube(f, [[11.4, 151.4, 5.2], [19.4, 138, 5.8], [23.4, 122, 5.6], [20.4, 108, 5.2]], NAVY, { tone: .3, sleeve: true });
-  tube(f, [[-11.4, 150, 6], [-23, 144.6, 6.4], [-31, 151, 5.8], [-24, 166, 5.2], [-18, 173, 4.8]], NAVY, { tone: .3, sleeve: true }); f.line([[-31.4, 145.4], [-22, 138.6], [-14, 139.4]], { sw: .62 }); hand(f, -16.2, 171.4, { turn: 142, skin: '#efc7a6', curl: .35 });
+  tube(f, [[-11.4, 150, 6], [-23, 144.6, 6.4], [-31, 151, 5.8], [-24, 166, 5.2], [-18, 173, 4.8]], NAVY, { tone: .3, sleeve: 'whole' }); f.line([[-31.4, 145.4], [-22, 138.6], [-14, 139.4]], { sw: .62 }); hand(f, -16.2, 171.4, { turn: 142, skin: '#efc7a6', curl: .35 });
   elevenTunic(f); f.put({ x: 12.6, y: 80.6, turn: -10 }, () => helmet(f, '11', { dent: true })); fist(f, 23, 93.6, { turn: 100, skin: '#efc7a6' });
   f.put({ x: .8, y: 163.6, turn: -7 }, () => elevenHead(f, { helmeted: false, bandage: true, dazed: true }));
 }

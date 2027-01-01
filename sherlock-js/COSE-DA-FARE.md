@@ -94,6 +94,9 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Il bastone di Holmes cambiava mano**, difetto trovato da chi gioca, del 29 dicembre 2026: Holmes che guarda a sinistra
     è il disegno di Holmes che guarda a destra, riflesso. Ora sta sempre nella sinistra, così la destra è libera. In treno e
     da vecchio le mani sul bastone sono due, e con la lente era già a sinistra.
+  - [x] **Le maniche coprivano i baveri**, difetto trovato da chi gioca il 1º gennaio 2027 guardando Holmes in vestaglia. La
+    manica cominciava con un’estremità tonda disegnata sopra il petto. Ora è cucita alla spalla. Corretti anche Watson,
+    Lestrade, Straker, Basil, il maggiore, i due agenti, il cinese, il vecchio, i cabbie, la cameriera e la cuoca.
   - [ ] **Che cos’altro cambia mano**: tutte le figure in piedi e sedute si girano riflettendole (`flip` in
     `illustrated/art/cast.mjs`; il disegno lo sa da `back`). Da guardare il bastone di Basil e del maggiore, ciò che gli altri
     tengono in mano, le abbottonature e la fede di Mrs Jones.

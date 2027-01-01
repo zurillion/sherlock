@@ -537,6 +537,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 1º gennaio 2027 | Le maniche sono cucite alla spalla e non coprono più baveri, risvolti, colli di pelliccia e pettorine: correzione del disegno, gli abiti restano gli stessi. Nessuna fonte nuova |
 | 1º gennaio 2027 | Holmes di tre quarti: il dorso del naso nasce dal sopracciglio più lontano da noi. Il bastone sta sempre nella mano sinistra, anche quando guarda a destra. Nessuna fonte nuova: la mano è una scelta di chi gioca |
 | 31 dicembre 2026 | Il naso di Holmes, aquilino, e il viso di tre quarti rifatto su quello di profilo: Doyle, i due ritratti di Paget, l’anatomia. Raccolte le fonti sul viso di Watson, che resta com’è; la bombetta passa da nostra a documentata in Paget |
 | 29 dicembre 2026 | Holmes con la lente va accanto a ogni cosa che esamina, in tutti i luoghi: in *A Study in Scarlet*, già fra le fonti, gira per la stanza e si inginocchia. Nessuna fonte nuova: i posti sono nostri |

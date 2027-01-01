@@ -6,14 +6,26 @@ export const SKIN = '#e9bd94', RUDDY = '#e6b08a', LINEN = '#f3ead6', GOLD = '#d8
 export const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a58a5e', TWEED = '#8a5e3a', MUSTARD = '#c39a3d', NAVY = '#2b3654', SILK = '#274b86', ULSTER = '#6f6148', DUST = '#c3ad87', SERGE = '#3b3b46', SALLOW = '#dfb583';
 
 /** A sleeve, a trouser leg: the left side of it in shade. A sleeve grows out of the
- *  shoulder without a seam: its inner edge is drawn only from the armpit down. */
+ *  shoulder: it begins at the armhole, a thin seam, and its inner edge is drawn only from the armpit down. */
 export function tube(f, points, fill, { tone = .24, gap = 1.6, op = .45, k = .1, sleeve = false, pattern } = {}) {
-  const [a, b] = edges(points), s = f.shape([...a, ...[...b].reverse()], fill, { sw: sleeve ? 0 : .62 }), down = points.at(-1)[1] < points[0][1], left = down ? b : a;
+  const [a, b] = edges(points), down = points.at(-1)[1] < points[0][1], left = down ? b : a; let [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b];
+  // A sleeve is sewn to the coat: it begins at the armhole, from the top of the shoulder to the armpit, and never covers the lapel.
+  // `whole`: one whose beginning is hidden by something else keeps its whole length.
+  const top = sleeve && sleeve !== 'whole' && f.shoulder(fill, points[0], outer, [...outer, ...[...armpit].reverse()]); if (top) { outer = [...top, ...outer.slice(1)]; armpit = [[armpit[1][0], armpit[1][1], 1], ...armpit.slice(2)]; }
+  const s = f.shape(top ? [...outer, ...[...armpit].reverse()] : [...a, ...[...b].reverse()], fill, { sw: sleeve ? 0 : .62 });
   if (pattern) pattern(s);
   const mid = points.map(([x, y, w], i) => [x + (left[i][0] - x) * k, y + (left[i][1] - y) * k]), out = points.map(([x, y], i) => [x + (left[i][0] - x) * 1.7, y + (left[i][1] - y) * 1.7]);
   f.shade(s, [...out, ...mid.reverse()], { tone, gap, op, sw: sleeve ? 0 : .62 });
-  if (sleeve) { const [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b]; f.line(outer, { sw: .62 }).line(armpit.slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 }); }
+  if (sleeve) { if (top && !pattern) { const p = outer[0], q = armpit[0]; f.line([p, [(p[0] + q[0]) * .47, (p[1] + q[1]) / 2], q], { sw: .4, op: .75 }); } f.line(outer, { sw: .62 }).line(top ? armpit : armpit.slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 }); }
   return s;
+}
+/** An arm that bends: the sleeve down to the elbow, then the forearm over it. The two share the elbow, a circle. */
+export function bent(f, upper, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6 } = {}) {
+  tube(f, [...upper, [ex, ey, r]], cloth, { sleeve: true, tone, gap });
+  const points = [[ex, ey, r], ...fore], [a, b] = edges(points), l = Math.hypot(fore[0][0] - ex, fore[0][1] - ey), dx = (fore[0][0] - ex) / l * r, dy = (fore[0][1] - ey) / l * r, k = Math.SQRT1_2, round = p => p.slice(0, 2);
+  const s = f.shape([round(a[0]), ...a.slice(1), ...[...b].reverse().slice(0, -1), round(b[0]), [ex + (dy - dx) * k, ey - (dx + dy) * k], [ex - dx, ey - dy], [ex - (dx + dy) * k, ey + (dx - dy) * k]], cloth);
+  const side = (a[1][0] + a[1][1] * .4 < b[1][0] + b[1][1] * .4 ? a : b).map(round), mid = points.map(([x, y], i) => [x + (side[i][0] - x) * .1, y + (side[i][1] - y) * .1]), out = points.map(([x, y], i) => [x + (side[i][0] - x) * 1.7, y + (side[i][1] - y) * 1.7]);
+  const e = [ex - dx * 1.6, ey - dy * 1.6]; f.shade(s, [...out, ...mid.reverse(), e], { tone, gap, op: .45 }); return s;
 }
 /** A limb with a round end where it starts, the shoulder or the elbow, and a square one where it stops; the left
  *  side of it, or the lower one, is in shade. `pattern` draws the cloth on it. `set`: the sleeve of a coat, sewn into

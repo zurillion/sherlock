@@ -19,18 +19,35 @@ const d = (pieces, closed) => `M${P(pieces[0][0])}` + pieces.map(([, b, c, e]) =
 const flat = pieces => pieces.flatMap(([a, b, c, e]) => [0, .25, .5, .75].map(t => { const u = 1 - t; return [0, 1].map(k => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * e[k]); }));
 
 export class Figure {
-  constructor(name) { this.name = name; this.out = []; this.ids = 0; }
+  /** `pieces`: the cloth already laid, in the space of the whole figure. `in2out` and `out2in` go there and back. */
+  constructor(name) { this.name = name; this.out = []; this.ids = 0; this.pieces = []; this.out2in = this.in2out = p => p; }
   raw(text) { this.out.push(text); return this; }
   /** Draw inside a moved, turned, mirrored or scaled copy of the paper. */
   put({ x = 0, y = 0, turn = 0, flip = false, size = 1 }, draw) {
-    this.raw(`<g transform="translate(${n(x)} ${n(-y)})${turn ? ` rotate(${n(-turn)})` : ''}${flip || size !== 1 ? ` scale(${flip ? -size : size} ${size})` : ''}">`); draw(this); return this.raw('</g>');
+    const { in2out, out2in } = this, c = Math.cos(turn * Math.PI / 180), s = Math.sin(turn * Math.PI / 180), k = flip ? -size : size;
+    this.in2out = ([p, q]) => in2out([x + c * k * p - s * size * q, y + s * k * p + c * size * q]);
+    this.out2in = r => { const [p, q] = out2in(r), u = p - x, v = q - y; return [(c * u + s * v) / k, (c * v - s * u) / size]; };
+    this.raw(`<g transform="translate(${n(x)} ${n(-y)})${turn ? ` rotate(${n(-turn)})` : ''}${flip || size !== 1 ? ` scale(${flip ? -size : size} ${size})` : ''}">`); draw(this); Object.assign(this, { in2out, out2in }); return this.raw('</g>');
   }
   /** What somebody holds that is a thing of the game: the page can point at it by itself. */
   thing(id, draw) { this.raw(`<g data-thing="${id}">`); draw(this); return this.raw('</g>'); }
   /** A closed shape: returned, so that it can be shaded. */
   shape(points, fill, { sw = .62, stroke = INK, op } = {}) {
-    const pieces = curve(points, true), s = { d: d(pieces, true), poly: flat(pieces) };
+    const pieces = curve(points, true), s = { d: d(pieces, true), poly: flat(pieces) }; this.pieces.push({ fill, poly: s.poly.map(this.in2out) });
     this.raw(`<path d="${s.d}" fill="${fill}"${sw ? ` stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"` : ''}${op ? ` opacity="${op}"` : ''}/>`); return s;
+  }
+  /** The outline of the coat where a sleeve is sewn: from its point nearest to `from`, on the top of the shoulder, outwards and
+   *  down to where the sleeve comes out of it. The coat is the last piece of the same cloth under `at`, where the arm begins. */
+  shoulder(fill, at, [from, next], sleeve) {
+    const coat = this.pieces.findLast(p => p.fill === fill && within(p.poly, this.in2out(at))); if (!coat) return [from];
+    const line = coat.poly.map(this.out2in), there = i => line[(i + line.length) % line.length], far = ([x, y]) => Math.hypot(x - from[0], y - from[1]);
+    let i = line.reduce((best, p, k) => far(p) < far(line[best]) ? k : best, 0); const step = Math.abs(there(i + 1)[0]) > Math.abs(there(i - 1)[0]) ? 1 : -1, top = [[...there(i), 1]];
+    // An arm that lies inside the outline, as along a round back, never comes out of it.
+    while (!within(sleeve, there(i += step))) { if (there(i)[1] < next[1] || top.length > 11) return [from]; top.push(there(i)); }
+    // The shoulder is round: what would be a hollow between the coat and the sleeve is skipped.
+    const side = Math.sign(at[0]) || 1, hollow = ([p, q], [r, s], [t, u]) => ((r - p) * (u - s) - (s - q) * (t - r)) * side > -.3; top.push(next);
+    for (let k = 1; k < top.length - 1;) if (hollow(...top.slice(k - 1, k + 2))) { top.splice(k, 1); k = Math.max(1, k - 1); } else k++;
+    return top.slice(0, -1);
   }
   line(points, { sw = .5, stroke = INK, op } = {}) {
     this.raw(`<path d="${d(curve(points, false), false)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${op ? ` opacity="${op}"` : ''}/>`); return this;
@@ -60,6 +77,8 @@ export class Figure {
   }
   svg() { return this.out.join(''); }
 }
+/** Is a point inside a closed shape? */
+export function within(poly, [x, y]) { let odd = false; poly.forEach(([x1, y1], i) => { const [x2, y2] = poly[(i + 1) % poly.length]; if (y1 > y !== y2 > y && x < x1 + (y - y1) / (y2 - y1) * (x2 - x1)) odd = !odd; }); return odd; }
 export const mirror = points => points.map(([x, ...rest]) => [-x, ...rest]);
 /** The two edges of a limb: points along its middle with half its width there. Its ends are cut square. */
 export function edges(points) {
