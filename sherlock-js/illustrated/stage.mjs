@@ -1,5 +1,8 @@
 // What the picture must show for a state of the game. Presentation only: it
 // reads the state and the entities, and never changes them.
+/** The rules of the original that the illustrated version changes. `darkness: false` is its modern night: one sees everywhere, also without the lamp. */
+export const RULES = { darkness: false };
+
 const PASSABLE = 32, VISIBLE = 128, REACHED = 32 | 8; // The attribute that opening a door sets; what can be seen; what lets see inside itself.
 const FURNITURE = [60, 61, 71, 76, 77, 78]; // Too large to go away in the dark: sofas, desk, bed, piano and gramophone.
 const WATSON = 3, LESTRADE = 2, STRAKER = 4, DAPHNE = 5, BASIL = 6, MAJOR = 7, GARDENER = 8, COOK = 9, MAID = 10, ELEVEN = 11, TWELVE = 12, TRICIA = 13, JONES = 95, GERMAN = 104, CHRONICLE = 25, ARMCHAIRS = [23, 24];

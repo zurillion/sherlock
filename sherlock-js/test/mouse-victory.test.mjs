@@ -5,7 +5,7 @@ import { ClientSession } from '../src/session.mjs';
 import { caseOf } from '../illustrated/inquiry.mjs';
 import { creditor, menuOf } from '../illustrated/menu.mjs';
 import { boarding, offNow, roadNow, thingsNow, waysNow } from '../illustrated/pointing.mjs';
-import { stageOf } from '../illustrated/stage.mjs';
+import { RULES, stageOf } from '../illustrated/stage.mjs';
 
 const read = async path => readFile(new URL(path, import.meta.url), 'utf8');
 const [data, exits, { scenes }] = (await Promise.all(['../data/game.json', '../illustrated/images/exits.json', '../illustrated/images/scenes.json'].map(read))).map(JSON.parse);
@@ -19,8 +19,8 @@ function offered(at) {
   return new Set([...train, ...cabs.map(id => boarding(id, cabs).command), ...found.flatMap(f => [f.command, ...commands(menuOf(f, at).entries)])]);
 }
 
-test('The whole adventure can be won with the mouse alone: every command is in a picture or in a menu when it is needed', () => {
-  const session = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute' }), hints = caseOf(data), quiet = new Set(); let fare = null, last = '', done = 0;
+for (const [night, rules] of [['the night of the illustrated version', RULES], ['the night of the original', {}]]) test(`The whole adventure can be won with the mouse alone, with ${night}: every command is in a picture or in a menu when it is needed`, () => {
+  const session = new ClientSession(data, { npc_profile: 'world-v5', seed: 1, random_model: 'substitute', ...rules }), hints = caseOf(data), quiet = new Set(); let fare = null, last = '', done = 0;
   for (const { command, times } of route) {
     const state = session.request('state'), entities = session.game.world.entities, stage = stageOf(state, entities, scenes), at = { state, entities, stage, moving: stage.moving, cabs: stage.cabs, fare };
     assert(offered({ ...at, hints }).has(command), `${done}, ${state.clock.label}, ${state.name}: ${command}`); if (command.startsWith('SAY') && !offered(at).has(command)) quiet.add(command.match(/"(TELL|[A-Z]+ [A-Z]+|)/)[1]);

@@ -55,10 +55,12 @@ testuale, e forse nemmeno la tastiera.
   ([Chi se ne va](illustrated/README.md#chi-se-ne-va)).
 - [x] **Fumetti di chi non si vede**, difetto trovato da chi gioca il 1º gennaio 2027: al ponte, alla fine del giro di Lestrade,
   Straker parla nel minuto in cui se ne va. L’immagine era già quella senza di lui. Ora ci resta finché parla.
-- [ ] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entra a
-  prenderla. L’elenco completo dei 68 luoghi e l’uscita che c’è già nell’originale (le lanterne di un secondo cab) sono in
-  [I luoghi bui di notte](LUOGHI-BUI.md). Idea di chi gioca: una versione moderna senza il controllo del buio, e una fedele con la nebbia, le scene scure e
-  il cerchio di luce della lampada. Da confermare prima di cominciare.
+- [x] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entrava a
+  prenderla. Ora la versione illustrata ha sempre la notte moderna, in cui si vede dappertutto
+  ([I luoghi bui di notte](LUOGHI-BUI.md#le-due-notti)).
+- [ ] **La notte fedele, e il selettore fra le due**, idea di chi gioca: la regola dell’originale, ma che si veda. Nelle strade nebbia, scene scure e il
+  cerchio di luce della lampada. Negli interni la nebbia non funziona: luci delle case tutte spente, e solo la lampada di Holmes o di Watson a
+  illuminare. Come può venire è da provare su una stanza ([che cosa c’è già](LUOGHI-BUI.md#la-fedele-da-fare-quando-chi-gioca-lo-chiederà)). Da cominciare quando chi gioca lo chiede.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.

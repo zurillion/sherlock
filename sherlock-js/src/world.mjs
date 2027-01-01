@@ -6,7 +6,9 @@ export class UnsupportedFeature extends Error {
 }
 
 export class World {
- constructor(data){this.data=data;this.reset();}
+ // `darkness`: the rule of the original, that by night Holmes needs a light. A
+ // choice of whoever makes the game, not a part of its state: no save imposes it.
+ constructor(data){this.data=data;this.darkness=true;this.reset();}
  reset(){this.entities=structuredClone(this.data.entities);this.rooms=structuredClone(this.data.rooms);this.player=0;this.explored=new Set([8]);this.lastListed=[];this.random=null;this.display=null;this.npcs=null;this.scheduler=playerPromptScheduler(this.data);}
  get tick(){return this.scheduler.tick;}set tick(value){this.scheduler.tick=value;}
  get minutes(){return this.scheduler.minutes;}set minutes(value){this.scheduler.minutes=value;}
@@ -31,7 +33,7 @@ export class World {
  // `viewer` is whoever must see the light: a refusal is written on behalf of
  // Holmes, who while disguised is nowhere near (CB4A).
  dark(actor=this.player,perceptionRoom=this.roomOf(actor),viewer=actor){
-  const a=this.entity(actor);if(!(a.properties&128))return false;
+  const a=this.entity(actor);if(!this.darkness||!(a.properties&128))return false;
   if(this.barrier(actor)===null&&((this.rooms[this.roomOf(actor)].flags&128)||this.timeClass()!==1))return false;
   return !this.entities.some(e=>e.rooms.length===1&&((e.attributes^183)&92)===0&&(e.properties&128)&&this.perceived(e.id,viewer,viewer===actor?perceptionRoom:this.roomOf(viewer)));
  }

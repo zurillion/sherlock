@@ -14,10 +14,11 @@ const bundle=await fetch('./data/game.json').then(response=>{if(!response.ok)thr
 // original program in its own emulator, from outside src/). The two engines
 // never share or convert a game; this bundle itself holds no CPU or binary.
 const EXTERNAL=globalThis.sherlockEngine??null,ORIGINAL=Boolean(EXTERNAL),originalStatus=EXTERNAL?.status??null;
-const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1,random_model:'substitute'});
 // A page may also hand over a stage: something that shows the place in its own
-// way beside the text. It only reads the state; the game is the same.
+// way beside the text. It only reads the state; the game is the same,
+// but for the `rules` that it may ask to change.
 const STAGE=globalThis.sherlockStage??null,stageText=text=>STAGE?STAGE.text(text):text;
+const SPECTRUM_ASSETS=bundle.spectrum,session=ORIGINAL?EXTERNAL.create(bundle):new ClientSession(bundle,{npc_profile:'world-v5',seed:1,random_model:'substitute',...STAGE?.rules});
 const ENGINE_NAME=ORIGINAL?'originale Z80':'JavaScript';
 const gameHistory=()=>ORIGINAL?session.history:session.game.history;
 if(ORIGINAL){
@@ -108,7 +109,7 @@ function updateGameStatus(s){
  const text=gameStatus(s);
  $('game-status').textContent=text;$('game-status').hidden=!text;
 }
-function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):STAGE?engineStatus(s).replace('Partite separate.','Stessa partita del JavaScript autonomo, con le immagini.'):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
+function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):STAGE?engineStatus(s).replace('Partite separate.','Stessa partita del JavaScript autonomo, con le immagini. Di notte ci si vede sempre, anche senza lampada.'):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
  for(const [id,node] of nodes){node.classList.toggle('current',id===s.room);node.classList.toggle('visited',s.visited.includes(id));node.setAttribute('aria-pressed',String(id===s.room));}
  for(const [edge,node] of edgeEls)node.classList.toggle('near',edge.source===s.room||edge.reverse?.source===s.room);
  updateCharacters(s);updateTrains(s);
@@ -350,7 +351,7 @@ $('search').addEventListener('input',()=>{const q=$('search').value.trim().toLow
  const epoch=++operationEpoch;setBusy(true);
  try{
   data=await engineRequest('data');spectrum.configure(SPECTRUM_ASSETS,data.pictures,SPECTRUM_ASSETS.pixels);buildGraph();
-  let restored=null;try{restored=ORIGINAL?session.recall(sessionStorage,validatePresentation):recallTab(sessionStorage,bundle,validatePresentation);}catch(error){notice('Sessione della scheda non ripristinata: '+error.message);}
+  let restored=null;try{restored=ORIGINAL?session.recall(sessionStorage,validatePresentation):recallTab(sessionStorage,bundle,validatePresentation,session.rules);}catch(error){notice('Sessione della scheda non ripristinata: '+error.message);}
   if(restored&&!ORIGINAL)session.game=restored.game;
   const initialState=await engineRequest('state');if(epoch!==operationEpoch)return;
   $('native-graphics').checked=Boolean(initialState.native_graphics);

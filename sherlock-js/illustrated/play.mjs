@@ -7,7 +7,7 @@ import { commandWords, completeField } from '../src/completion.mjs';
 import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
 import { lensIn } from './lens.mjs';
 import { createPicture, loadScenes, read } from './picture.mjs';
-import { tidy } from './stage.mjs';
+import { RULES, tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
@@ -17,7 +17,7 @@ import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
-const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' };
+const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute', ...RULES };
 const voice = speaker(); // For the models, in a window of their own.
 const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups), part => draw.act(part));
 let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [], theCase = null;
@@ -134,7 +134,7 @@ text.addEventListener('click', () => { if (!getSelection().toString()) focus(); 
 try {
   const [data, { scenes }] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point }); words = commandWords(data.dictionary); theCase = caseOf(data);
   session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game); } catch { saved = null; sessionStorage.removeItem(KEY); }
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game, RULES); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');
   if (saved) { for (const { kind, text } of saved.rows) { print(kind, text); draw.hear(text); } history = saved.history; at = history.length; ask(saved.question); }
   const start = saved ? [] : [{ kind: 'narrative', text: now.opening || now.initial }]; show(start);

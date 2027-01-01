@@ -21,10 +21,10 @@ export function rememberTab(storage,game,presentation){
  storage.setItem(TAB_SESSION_KEY,JSON.stringify({engine:'javascript-autonomous',game:game.dump(),presentation}));
 }
 
-export function recallTab(storage,data,validatePresentation){
+export function recallTab(storage,data,validatePresentation,rules){
  const text=storage.getItem(TAB_SESSION_KEY);if(!text)return null;
  const saved=JSON.parse(text);
  if(saved.engine!=='javascript-autonomous')throw Error('Sessione di un altro motore.');
  validatePresentation(saved.presentation);
- return {game:Game.load(data,saved.game),presentation:saved.presentation};
+ return {game:Game.load(data,saved.game,rules),presentation:saved.presentation};
 }

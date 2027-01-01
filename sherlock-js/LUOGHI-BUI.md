@@ -154,22 +154,43 @@ può solo aspettare le sei.
 
 1 hansom cab, 2 steam train, 3 steam train, 4 steam train, 6 entrance hallway, 7 hall, 8 Your Room, 9 small closet, 11 Scotland Yard, 13 disgusting opium den, 15 Aldergate Station, 16 Platform One, 17 Platform Two, 19 Kings Cross Station, 20 Platform One, 21 Platform Two, 22 Platform Three, 23 Platform Four, 25 Paddington Station, 26 Platform One, 27 Platform Two, 29 Victoria Station, 30 Platform One, 31 Platform Two, 41 main passage, 43 passage, 53 leatherhead station, 54 Platform One, 55 Platform Two, 56 entrance hall, 64 entrance hall, 65 large kitchen, 69 long passage, 70 long passage, 96 Jones Entrance Hall, 100 small passage, 105 police cab.
 
-## Che cosa si può fare
+## Le due notti
 
-**L’idea di chi gioca**, del 1º gennaio 2027, da decidere nei particolari: due versioni a scelta.
+Idea di chi gioca, del 1º gennaio 2027: due versioni della notte, a scelta.
 
-- **Moderna**: il controllo del buio non c’è, e la lampada non serve più. La notte resta nelle immagini, illuminata com’è adesso.
-- **Fedele**: la regola dell’originale, ma che si veda. Nelle strade una nebbia fitta che lascia appena intuire lampioni e finestre, e la scena scura. Se Holmes ha
-  la lampada la tiene in mano, e attorno a lui un cerchio di luce rende normale una parte della scena. Lo stesso cerchio lo farebbero le lanterne
-  di un cab: così si vedrebbe anche perché, col cab accanto, la porta si apre.
+### La moderna: fatta, e per ora sempre attiva nella versione illustrata
 
-Prima di questa idea le strade pensate erano tre. La regola dell’originale resta comunque disponibile, perché è quella che il motore ricostruisce.
+Il controllo del buio non c’è: si vede dappertutto, e la lampada non serve più. La notte resta nelle immagini, illuminata com’è adesso. È un nostro
+allontanamento dall’originale, e vale soltanto nella versione illustrata, nelle sue due pagine. Il motore JavaScript autonomo tiene la regola
+dell’originale, e i due motori che eseguono il programma vero non cambiano.
+
+- Nel motore è un’opzione, `darkness`, accesa se nessuno dice altro; la versione illustrata la spegne (`RULES` in `illustrated/stage.mjs`).
+- È una regola della pagina, non della partita: nessun salvataggio la impone. La stessa partita, aperta nel JavaScript autonomo, torna ad avere il buio.
+- La cronologia dei comandi lo dichiara nelle righe iniziali, perché gli stessi comandi possono dare risultati diversi nell’originale.
+- Tutto il resto è uguale: una partita di prova giocata nelle due notti, dove c’è luce, dà gli stessi testi e lo stesso stato. Le prove sono in
+  `test/darkness.test.mjs`.
+
+### La fedele: da fare, quando chi gioca lo chiederà
+
+La regola dell’originale, ma che si veda. Servirà anche il selettore fra le due.
+
+- **Nelle strade** una nebbia fitta che lascia appena intuire lampioni e finestre, e la scena scura. Se Holmes ha la lampada la tiene in mano, e attorno a
+  lui un cerchio di luce rende normale una parte della scena. Lo stesso cerchio lo farebbero le lanterne di un cab: così si vedrebbe anche perché, col
+  cab accanto, la porta si apre.
+- **Negli interni la nebbia non funziona**, come ha osservato chi gioca. Le luci delle case devono essere tutte spente, e a illuminare la stanza dev’essere
+  soltanto la lampada, in mano a Holmes oppure a Watson. Come può venire non lo sappiamo ancora: va provato su una stanza prima di decidere.
+
+Che cosa c’è già, per gli interni: 30 delle 31 stanze buie hanno nel disegno della notte anche la versione a luci spente (`data-dark="yes"`, vedi
+[le regole delle immagini](illustrated/README.md)). Manca solo al posto di polizia di Leatherhead (104). In quelle 30 però resta acceso il fuoco nel camino
+o nella cucina, e attorno alle candele e ai lumi c’è ancora un alone azzurro: per questa modalità andrebbero spenti anche loro. La versione con le luci accese
+è la stessa stanza già disegnata, quindi il cerchio della lampada potrebbe lasciarla vedere attraverso quella spenta. La luce però verrebbe dai
+lumi della stanza e non dalla mano di Holmes: è il punto da guardare nella prova.
+
+### Le tre strade pensate prima
 
 1. **Solo un suggerimento.** La regola non cambia; al buio, in una strada di Londra, la pagina ricorda che le lanterne di un cab fanno luce. Il vicolo
    cieco ha un’uscita visibile, ma le strade illuminate dei disegni continuano a essere «troppo buie».
 2. **Luce dove c’è** (proposta). Nei 43 luoghi dove l’immagine ha un lampione, un lume, una candela o un camino acceso si vede. Negli altri 25, che sono
    il giardino dei Brown, i viottoli e i cortili di Leatherhead, la lampada serve ancora per guardare, esaminare e prendere; camminare però si può, alla luce
    della luna. Così la lampada conserva un senso e non si resta mai bloccati.
-3. **Sempre luce.** Il buio non esiste più, e la lampada non serve a niente.
-
-La 2 e la 3 sono un allontanamento dall’originale: andrebbero in un’opzione, tra quelle che lo migliorano, spenta nelle modalità fedeli.
+3. **Sempre luce.** Il buio non esiste più, e la lampada non serve a niente. È quella scelta, come notte moderna.

@@ -78,15 +78,16 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 - **Luogo**: la scena con lo stesso numero di stanza in `images/scenes.json`. Se
   non c’è, un cartello col nome del luogo: il gioco continua lo stesso.
 - **Luce**: cinque, con gli orari delle fasce che il gioco usa già nei suoi testi (`World.timeClass`): alba dalle 6,
-  mattina dalle 7, pomeriggio dalle 13, sera dalle 19, notte dalle 20 alle 6. Solo di notte, per le regole, è buio.
+  mattina dalle 7, pomeriggio dalle 13, sera dalle 19, notte dalle 20 alle 6. Solo di notte, per le regole dell’originale, è buio.
   Nella pagina generale il menu «Debug, luce», sotto le opzioni in alto, mostra tutti i luoghi nella luce che si sceglie:
   cambia solo l’immagine, non l’ora né le regole, e la scelta resta finché la scheda è aperta. Vedi [Le ore](#le-ore).
 - **Oggetti**: visibili finché nessuno li porta o li indossa.
 - **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco. La porta
   d’ingresso di Baker Street può aprirsi e chiudersi da sola: nel gioco è la
   stessa di altre due case, vedi [Porte condivise](../PORTE-E-NOTIFICHE.md).
-- **Strada buia**: di notte e senza lampada il testo dice «It is too dark to see
-  much else». L’immagine notturna resta, senza gli oggetti.
+- **Notte moderna**: nell’originale di notte, senza lampada, 68 luoghi su 105 sono bui. Qui per ora si vede sempre: è una nostra differenza,
+  spiegata in [I luoghi bui di notte](../LUOGHI-BUI.md#le-due-notti). I disegni sanno già mostrare anche il buio, senza gli oggetti e con le luci
+  spente nelle case: servirà alla notte fedele.
 
 - **Personaggi**: tutti quelli del gioco. Holmes, con l’identità del momento, Watson, Lestrade, Straker, Daphne Strachan,
   Tricia Fender, Basil Phipps, il maggiore Ffoulkes, i tre domestici dei Brown e l’agente tedesco: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
@@ -201,7 +202,7 @@ quel testo: il menu non aggiunge regole. È un’aggiunta nostra, in `menu.mjs`,
   gioco non capisce di chi si parla (`WHICH CABBIE ?`, `DON'T BE SILLY.`): resta così.
 - **Oggetti**: `TAKE`, `EXAMINE`, `EXAMINE CLOSELY`, e secondo l’oggetto `SIT IN`, `OPEN` o `CLOSE`, `WEAR`, `COUNT`, `DROP`. Le voci vengono dalle
   regole che il gioco ha per quell’oggetto; `TAKE` non c’è per ciò che pesa più di quanto Holmes possa portare. Ciò che è in
-  mano a un’altra persona si chiede: `SAY TO WATSON "GIVE ME THE DAILY CHRONICLE."`. Al buio non si esamina niente.
+  mano a un’altra persona si chiede: `SAY TO WATSON "GIVE ME THE DAILY CHRONICLE."`. Al buio, nella notte fedele, non si esamina niente.
 - **Holmes**: `INVENTORY`, `WAIT`, `WAIT UNTIL …` con i prossimi quattro quarti d’ora e poi le ore, fino a mezza giornata, come alzarsi o scendere, il travestimento da togliere, e le cose che ha con sé, che nessuna
   immagine mostra: ognuna apre un altro menu.
 - **Uscite, cab e treni**: ciò che fa il pulsante sinistro, e in più `LOOK THROUGH`, `CLOSE` ed `EXAMINE` quando servono.

@@ -4,7 +4,7 @@
 import { lensIn } from './lens.mjs';
 import { createPicture, loadScenes, read } from './picture.mjs';
 import { waitButtons, waitCommand } from './waiting.mjs';
-import { tidy } from './stage.mjs';
+import { RULES, tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
@@ -118,7 +118,7 @@ try {
   const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture, show.keep, show.act); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   let clock = null; const canWait = waitButtons(picture.parentElement.querySelector('.location-heading .clock'), minutes => { if (clock && point.ready()) point.exit(waitCommand(minutes, clock)); }), able = () => canWait(point.ready()); new MutationObserver(able).observe($('command'), { attributes: true, attributeFilter: ['disabled'] }); able();
-  globalThis.sherlockStage = { show: (state, entities) => { clock = state.clock; voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); show.left(messages); }, begin: show.begin, text: text => { show.hear(text); return tidy(text); } };
+  globalThis.sherlockStage = { rules: RULES, show: (state, entities) => { clock = state.clock; voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: talk.before, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); show.left(messages); }, begin: show.begin, text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;
