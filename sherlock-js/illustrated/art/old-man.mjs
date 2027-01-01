@@ -1,9 +1,10 @@
 // The old man, that is Holmes with whiskers, a stoop and the patched ulster of the closet: head,
 // collar and coat in one place, because every pose has to put them together in the same way.
 // Centimetres, y upwards. The head and the collar have their origin at the point of the chin.
+import { reach, VIEW, BUILD, knob } from './hands.mjs';
 import { INK } from './kit.mjs';
 import { face, nose } from './heads.mjs';
-import { SKIN, ULSTER, grip, resting, shoe, tube } from './parts.mjs';
+import { SKIN, ULSTER, shoe, tube } from './parts.mjs';
 import { edges } from './figure.mjs';
 
 const HOAR = '#ece4d2', ASH = '#d6cbb4', FELT = '#4a3a2a', FACING = '#83744f', TROUSERS = '#4a4038', BOOT = '#3a2a20', RUST = '#8a5a3a', MOSS = '#4e5a48', WOOD = '#7a5a34', KERCHIEF = '#7d3b34', SHADE = '#1a0f1c';
@@ -25,23 +26,27 @@ export function patch(f, x, y, w, h, turn, fill) {
     c.forEach((a, i) => { const b = c[(i + 1) % 4], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(l / 1.9), u = [(b[1] - a[1]) / l, (a[0] - b[0]) / l]; for (let k = 0; k < n; k++) { const m = mix(a, b, (k + .5) / n); f.line([[m[0] - u[0] * .55, m[1] - u[1] * .55], [m[0] + u[0] * .8, m[1] + u[1] * .8]], { sw: .34, stroke: '#d9cba6' }); } });
   });
 }
+/** The knob of his stick: the root it grew from. `u`: across the wood. */
+const BURL = 3.1, burl = (f, a, u) => knob(f, a, BURL, WOOD, { rod: [-u[1], u[0]].map(v => v * (u[0] < 0 ? 1 : -1)), collar: null, shine: '#b98a5a' });
 /** A stick cut from a hedge, from its knob to its foot. */
 export function stick(f, a, b) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[1] - a[1]) / l, (a[0] - b[0]) / l], at = (k, w = 0) => { const m = mix(a, b, k), o = Math.sin(k * 11) * .7 + w; return [m[0] + u[0] * o, m[1] + u[1] * o]; }, R = [0, .16, .34, .5, .68, .84, 1], w = k => 1.75 - k * .55;
   const s = f.shape([...R.map(k => at(k, w(k))), ...[...R].reverse().map(k => at(k, -w(k)))], WOOD, { sw: .55 }); f.shade(s, [...R.map(k => at(k, .2)), ...[...R].reverse().map(k => at(k, 3))], { op: 0, tone: .3, sw: .55 });
   for (const [k, side] of [[.2, 1], [.42, -1], [.66, 1], [.86, -1]]) { const p = at(k, side * w(k) * .8); f.shape([[p[0] - .5, p[1] + 1.7], [p[0] + side * -1.1, p[1] + .2], [p[0] - .4, p[1] - 1.6], [p[0] + side * -.2, p[1]]], '#5c4124', { sw: .36 }); }
-  f.shape([at(.975, 1.5), at(.975, -1.5), at(1.004, -1.3), at(1.004, 1.3)], '#2c2622', { sw: .4 });
+  burl(f, a, u); f.shape([at(.975, 1.5), at(.975, -1.5), at(1.004, -1.3), at(1.004, 1.3)], '#2c2622', { sw: .4 });
 }
 /** The stick with both hands on it: the near one over the knob, the far one round the wood below. The near
  *  sleeve comes after, so that the wrist goes into it. */
-export function leaning(f, knob, foot, { below = 17, size = 1 } = {}) {
-  const k = below / Math.hypot(foot[0] - knob[0], foot[1] - knob[1]), [x, y] = mix(knob, foot, k);
-  stick(f, knob, foot); grip(f, x - .4, y, { wx: 4.2, wy: 8.6, size: .94 * size, thumb: false }); resting(f, knob[0] - 2.4, knob[1] - 1, { turn: 3, size });
+export function leaning(f, top, foot, { below = 17, size = 1, far, near, seated } = {}) {
+  const k = below / Math.hypot(foot[0] - top[0], foot[1] - top[1]), [x, y] = mix(top, foot, k);
+  const arm = (line, spec, w, sewn = true) => reach(f, { build: BUILD.holmes, ...spec, elbow: [line.at(-1)[0], line.at(-1)[1], spec.z] }, (end, z) => sleeve(f, [...line, ...end], { bow: spec.side === 'left' ? 1.4 : -1.4, end: z, ...(sewn || { sleeve: 'forearm' }) }), { w });
+  if (far) { stick(f, top, foot); arm(far, { side: 'left', on: [[x, y], [0, 7.4, -2.6]], point: [-.56, -.4, .72], back: [.72, -.1, .68], pose: 'rod', z: -6, size: .9 * size }, 5.4, !seated); }
+  if (near) arm(near, { ...VIEW.knobNear, round: { c: top, r: BURL, rod: [foot[0] - top[0], foot[1] - top[1]], wood: 1.7 }, hold: [{ draw: () => burl(f, top, [1, 0]) }], z: -8, size: .95 * size }, 5.8);
 }
 /** A sleeve along its middle line, with the checks that turn round it. */
-export function sleeve(f, line, { across = 4, bow = -1.4, sleeve = true } = {}) {
+export function sleeve(f, line, { across = 4, bow = -1.4, sleeve = true, end = 0 } = {}) {
   let long = 0; line.forEach((p, i) => { if (i) long += Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]); });
-  const [a, b] = edges(line); return tube(f, line, ULSTER, { sleeve, op: .35, pattern: s => plaid(f, s, a, b, { across, along: Math.round(long / 5), bow }) });
+  const [a, b] = edges(line); return tube(f, line, ULSTER, { sleeve, end, op: .35, pattern: s => plaid(f, s, a, b, { across, along: Math.round(long / 5), bow }) });
 }
 /** The coat from the collar to the lap of somebody who sits: the same stoop as on his feet. Origin at the
  *  point of the chin, which comes before the chest; `lean` moves the hips back. */
@@ -105,8 +110,7 @@ export function oldStanding(f) {
   shoe(f, 11.6, 9.4, { fill: BOOT }); shoe(f, -9.4, 8.4, { fill: BOOT }); tube(f, [[9.4, 40, 8.2], [11.8, 25, 7.8], [11.2, 7.4, 7.2]], TROUSERS); tube(f, [[-9.4, 40, 8.8], [-8, 25, 8.4], [-9, 6.4, 7.8]], TROUSERS);
   f.lines([[[6, 13], [11, 11], [17, 12.6]], [[8, 18], [13, 16.4]], [[-15, 12.4], [-9, 10], [-3, 11.4]], [[-12, 17.6], [-6, 16]]], { sw: .42, op: .8 });
   // The far arm, behind the chest and the stick.
-  const farL = [[14, 136], [17, 116], [22, 96]], farR = [[23, 133.6], [31.4, 115], [33.4, 96.6]];
-  const far = f.shape([[12, 137], [22, 134.6], [28.6, 125], [33, 110], [34.2, 95.2, 1], [28, 93.4], [21.6, 94, 1], [18, 104], [12, 116]], ULSTER, { sw: .62 }); plaid(f, far, farL, farR, { across: 4, along: 8, bow: 1.6 }); f.shade(far, [[8, 138], [19, 134], [22.6, 122], [25, 108], [25, 92], [8, 92]], { op: .35, tone: .3 }); f.lines([[[31, 116], [27, 113.4], [23.6, 113.6]], [[32, 111], [28.4, 109.6]]], { sw: .42 });
+  const knob = [25.8, 103], foot = [30.6, .6]; leaning(f, knob, foot, { far: [[18, 133, 6.6], [29.4, 121, 7.4], [34.4, 108, 6.8]] });
   f.put({ x: 13, y: 139 }, () => collar.behind(f));
   const coat = f.shape([[2, 142.6], [-5, 142], [-13, 137], [-18.8, 128], [-20.6, 115], [-18.8, 101], [-18.6, 84], [-20.4, 60], [-23, 38], [-24, 27, 1], [-15, 23.8], [-5, 22], [4, 21.6], [9.4, 21.8, 1], [15, 22.4], [22.4, 25, 1], [22, 42], [19.8, 62], [17, 84], [16.6, 98], [19, 112], [21.6, 124], [21, 131.6], [16, 137], [9, 141]], ULSTER);
   plaid(f, coat, [[-16, 142], [-21, 116], [-19, 86], [-22, 54], [-25, 22]], [[20, 140], [21.6, 116], [17, 86], [21, 54], [23, 21]], { across: 8, along: 22, bow: 1.6 });
@@ -117,12 +121,9 @@ export function oldStanding(f) {
   for (const y of [82, 66, 50]) { f.dot(12.2, y, 1.5, '#2c1c12', .4); f.dot(11.8, y + .4, .4, '#8b7355'); }
   patch(f, -6.4, 47, 4.6, 5.6, 6, RUST); patch(f, 15.4, 38.6, 3.4, 4.4, -5, MOSS);
   f.put({ x: 13, y: 139 }, () => collar.front(f));
-  leaning(f, [25.8, 103], [30.6, .6]);
   // The near arm: down to the elbow, then forward to the knob.
-  const near = f.shape([[-6, 139.6], [-9, 139.4], [-17, 131.6], [-21.8, 118], [-22.8, 104], [-19, 94], [-10, 90], [3, 90.8], [15.6, 93.6, 1], [16.8, 99.4], [16.6, 105.2, 1], [6, 105.6], [-3, 108.2], [-4.6, 113], [-3, 123], [-3.8, 132]], ULSTER, { sw: 0 }); plaid(f, near, [[-7, 141], [-18, 131], [-23, 114], [-22.6, 100], [-14, 90], [0, 90], [17, 93]], [[-4, 138], [-3, 128], [-3.6, 118], [-4.4, 111], [-3, 107], [4, 105.6], [17, 105.4]], { across: 4, along: 15, bow: -1.4 });
-  f.shade(near, [[-24, 140], [-13, 137], [-16.4, 120], [-16, 104], [-9, 96.4], [16, 97.4], [18, 88], [-26, 86]], { op: .35, sw: 0 });
-  f.line([[-9, 139.4], [-17, 131.6], [-21.8, 118], [-22.8, 104], [-19, 94], [-10, 90], [3, 90.8], [15.6, 93.6]], { sw: .62 }).line([[15.6, 93.6], [16.8, 99.4], [16.6, 105.2]], { sw: .62 }).line([[16.6, 105.2], [6, 105.6], [-3, 108.2], [-4.6, 113], [-3.4, 119]], { sw: .62 });
-  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-3.6, 109], [-7, 104.6]], [[-21, 108], [-17.4, 106.6]]], { sw: .42, op: .85 }); patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
+  leaning(f, knob, foot, { near: [[-11, 133, 7], [-17.4, 116, 7.6], [-13, 98, 7.6]] });
+  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-21, 108], [-17.4, 106.6]]], { sw: .42, op: .85 }); patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
   f.put({ x: 13, y: 139, turn: -4 }, () => oldHead(f));
 }
 
@@ -131,15 +132,13 @@ export function oldStanding(f) {
 const flank = (f, points) => { f.shade(f.shape(points, ULSTER, { sw: 0 }), points.map(([x, y]) => [x * 1.2 - 4, y * 1.2 - 16]), { op: .35, tone: .42, sw: 0 }); };
 export function oldSeated(f, { knob, foot, lap }) {
   const chin = [9, 101], [x, y] = knob; flank(f, [[12, 96], [18, 95], [Math.max(29, x + 11) - 3, 82], [Math.max(29, x + 12) - 3, 66], [22, 52], [8, 52]]); f.put({ x: chin[0], y: chin[1] }, () => trunk(f, { lean: 1, low: -48 })); lap();
-  sleeve(f, [[16.4, 93, 5], [Math.max(29, x + 11), 80, 6.6], [Math.max(29, x + 12), 66, 6.6], [x + 6, y - 6, 5.6]], { bow: 1.4 }); leaning(f, knob, foot, { below: 16, size: .96 });
-  sleeve(f, [[-12.8, 94.6, 5.4], [-19.4, 81, 7.6], [-16.4, 68.6, 7.2], [-6, y - .6, 6.6], [x - 9.4, y + .6, 5.6]]); patch(f, -20.4, 72, 3.6, 4.2, 24, MOSS); f.put({ x: chin[0], y: chin[1] }, () => seam(f)); f.put({ x: chin[0], y: chin[1], turn: -3 }, () => oldHead(f));
+  leaning(f, knob, foot, { below: 16, size: .96, seated: true, far: [[16.4, 93, 5], [Math.max(29, x + 11), 80, 6.6], [Math.max(29, x + 12), 68, 6.6]], near: [[-12.8, 94.6, 5.4], [-19.4, 81, 7.6], [-16, 68.6, 7.2]] }); patch(f, -20.4, 72, 3.6, 4.2, 24, MOSS); f.put({ x: chin[0], y: chin[1] }, () => seam(f)); f.put({ x: chin[0], y: chin[1], turn: -3 }, () => oldHead(f));
 }
 /** On a bench, from the side. */
 export function oldPassenger(f, { lap }) {
   flank(f, [[14, 97], [22, 96], [30, 84], [35, 73], [34, 62], [26, 54], [10, 54]]);
   f.put({ x: 13, y: 102 }, () => trunk(f, { lean: 4, low: -56 })); lap(); const knob = [35, 75];
-  sleeve(f, [[20, 94, 5], [32, 82, 6.4], [38, 73, 6.2], [40.4, 65, 5.4]], { bow: 1.4 }); leaning(f, knob, [41, -3], { below: 15.6, size: .96 });
-  sleeve(f, [[-8.8, 95.6, 5.4], [-14.4, 82, 7.8], [-9, 69, 7.4], [6, 69, 6.8], [24.6, 74.6, 5.8]]); patch(f, -12.4, 71.6, 3.6, 4.2, 30, MOSS); f.put({ x: 13, y: 102 }, () => seam(f)); f.put({ x: 13, y: 102, turn: -3 }, () => oldHead(f));
+  leaning(f, knob, [41, -3], { below: 15.6, size: .96, seated: true, far: [[20, 94, 5], [33, 84, 6.4], [44, 72, 6.2]], near: [[-8.8, 95.6, 5.4], [-14.4, 82, 7.8], [-8, 68.6, 7.4]] }); patch(f, -12.4, 71.6, 3.6, 4.2, 30, MOSS); f.put({ x: 13, y: 102 }, () => seam(f)); f.put({ x: 13, y: 102, turn: -3 }, () => oldHead(f));
 }
 /** In a cab, from the waist up. */
 export function oldRiding(f) {

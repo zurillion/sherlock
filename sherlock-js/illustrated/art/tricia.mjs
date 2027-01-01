@@ -2,7 +2,7 @@
 // waves, a red mouth. The real Tricia is only the body on the sofa of the library: the same hair, the
 // same build. Centimetres, feet at the origin; the head has its origin at the chin, like the others.
 import { INK } from './kit.mjs';
-import { atop, hand } from './parts.mjs';
+import { VIEW, band, hand, ring, BUILD, knob } from './hands.mjs';
 
 const FAIR = '#f3cfb0', BLUSH = '#dd7f6e', LIPS = '#b52f33', GOLDEN = '#e6bb4e', LIGHT = '#f8e59c', HONEY = '#b98330', ROOT = '#6d4312', DARK = '#1a0f1c', PEARL = '#f6efe2', PALE = '#e6ccb8', MAUVE = '#7c7390';
 
@@ -114,33 +114,22 @@ function sleeve(f, o, fill, { tone = .15, sat } = {}) {
     f.lines([[[12, 134.8], [15.4, 131], [16.4, 124.6]], [[13.8, 136], [17.6, 131.4], [18.6, 125]], [[16.4, 136], [19.6, 131], [20.2, 126]], [[14.6, 123.4], [18, 122.6], [22, 124.2]]].map(l => l.map(([x, y]) => [x * k, y])), { sw: .32, op: .75 });
   }); return s;
 }
-const finger = (f, a, b, c, w = .86, skin = FAIR) => { const q = (p, u, k) => { const l = Math.hypot(u[0] - p[0], u[1] - p[1]) || 1; return [-(u[1] - p[1]) / l * w * k, (u[0] - p[0]) / l * w * k]; }, m = q(a, b, 1), n = q(b, c, .84), o = [[a[0] + m[0], a[1] + m[1], 1], [b[0] + (m[0] + n[0]) / 2, b[1] + (m[1] + n[1]) / 2], [c[0] + n[0] * .8, c[1] + n[1] * .8], [c[0] + (c[0] - b[0]) * .14, c[1] + (c[1] - b[1]) * .14], [c[0] - n[0] * .8, c[1] - n[1] * .8], [b[0] - (m[0] + n[0]) / 2, b[1] - (m[1] + n[1]) / 2], [a[0] - m[0], a[1] - m[1], 1]]; f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .4 }); };
-/** Her right hand on the hip, the fingers forward. */
-function onHip(f) {
-  const s = f.shape([[-17, 103.8, 1], [-13, 104.4], [-9.4, 103.4], [-7.2, 101.2], [-7.6, 97.6], [-10.6, 96.4], [-13.6, 97.6], [-17, 99, 1]], FAIR, { sw: .45 }); f.shade(s, [[-18, 100.6], [-12, 99.6], [-7, 98], [-8, 94], [-18, 95]], { tone: .13, op: 0, sw: .45 });
-  for (const [a, b, c] of [[[-10, 97.6], [-7.4, 95.2], [-6.2, 92.8]], [[-8.6, 98.9], [-5.4, 96.8], [-3.6, 94.2]], [[-8, 100.5], [-4.4, 99], [-2, 96.6]], [[-8.6, 102.2], [-5, 101.4], [-2.4, 99.6]]]) finger(f, a, b, c);
-  f.lines([[[-8.8, 103], [-8, 102.6], [-7.8, 101.8]], [[-8, 101.2], [-7.4, 100.8], [-7.3, 100]], [[-8.4, 99.6], [-7.9, 99], [-8, 98.4]]], { sw: .24, op: .6 });
-}
+const LADY = { build: BUILD.tricia, skin: FAIR, size: .84, sw: .45 }, CUFF = { from: .9, to: 4.4, r: 3, s: 3.3, fill: '#fffaf0' };
+/** Her right hand on the hip, the fingers forward; and the sleeve it comes out of. */
+function onHip(f) { const h = hand(f, { side: 'right', ...LADY, at: [-14.4, 101.6], point: [.56, -.52, .65], back: [-.6, .34, .72], pose: 'hip', elbow: [-27, 103.6, -3] }); sleeve(f, NEAR.hip, CREAM); band(f, h, CUFF); }
 /** Her left hand turning the beads between two fingers. On the ring finger there is a wedding ring:
  *  Tricia Fender never married. */
-function onBeads(f) {
-  finger(f, [7.6, 118.4], [4.4, 120.8], [1.8, 120.2], .95);
-  const s = f.shape([[13.2, 116.4, 1], [10, 118.6], [6.4, 119.4], [3.8, 118.2], [3.6, 115.4], [6, 112.8], [10.6, 112, 1]], FAIR, { sw: .45 }); f.shade(s, [[14, 113.6], [8, 114], [4, 114.4], [5, 110], [14, 110]], { tone: .13, op: 0, sw: .45 });
-  finger(f, [5.8, 113.8], [3.4, 111.8], [2.4, 109.4], .78); finger(f, [4.9, 115.4], [1.8, 113.6], [-.2, 111.4]); finger(f, [4.5, 117], [1, 116], [-1.4, 114.2]); finger(f, [5, 118.4], [2.6, 119.4], [1, 118.9]);
-  f.line([[3, 115.35], [3.75, 113.75]], { sw: 1.15 }).line([[3, 115.35], [3.75, 113.75]], { sw: .7, stroke: '#f0c84e' }); f.lines([[[5.4, 117.8], [4.9, 117.3], [5, 116.6]], [[5.6, 116], [5.2, 115.5], [5.5, 114.9]]], { sw: .24, op: .6 });
-}
+function onBeads(f) { const h = hand(f, { side: 'left', ...LADY, on: [[1.5, 120.4], [2.2, 12, -4]], point: [-.78, .52, .35], back: [.45, .35, .82], pose: 'pen', elbow: [22, 107, -3] }); ring(f, h, 2); sleeve(f, FAR.beads, CREAM); band(f, h, CUFF); }
 const string = (f, points, gap = 1.75) => { let left = 0; for (let i = 0; i < points.length - 1; i++) { const [a, b, c, d] = [points[Math.max(0, i - 1)], points[i], points[i + 1], points[Math.min(points.length - 1, i + 2)]], at = t => [0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)); let p = at(0); for (let t = .02; t <= 1; t += .02) { const q = at(t); left -= Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; if (left <= 0) { f.dot(q[0], q[1], .82, PEARL, .3).dot(q[0] - .22, q[1] + .24, .2, '#ffffff'); left = gap; } } } };
-const cuff = (f, o, fill = '#fffaf0') => f.shape(o, fill, { sw: .5 });
 const HEAD = { x: .3, y: 145.2, turn: -2, size: 1.02 };
 /** In her rooms in Portman Street: one hand on the hip, the other playing with a long string of beads. */
 export function triciaHome(f, { loose = false } = {}) {
   f.put(HEAD, () => (loose ? triciaWaves : triciaKnot)(f)); skirt(f); blouse(f);
   string(f, [[-5.2, 134.4], [-8.2, 124], [-7.6, 112], [-3.6, 100], [.4, 93.4], [3.2, 97], [3.4, 108], [1.4, 119.6]]); string(f, [[1.6, 121], [6.4, 126.6], [6.3, 134.6]]);
-  sleeve(f, FAR.beads, CREAM); onBeads(f); cuff(f, [[14.6, 116.4, 1], [12.9, 117.6, 1], [9.7, 112.4, 1], [11.6, 110.4, 1]]);
-  onHip(f); sleeve(f, NEAR.hip, CREAM); cuff(f, [[-17.4, 105.2, 1], [-14.6, 104.4, 1], [-15.2, 98.2, 1], [-18.4, 98.8, 1]]);
+  onBeads(f); onHip(f);
   f.put(HEAD, () => triciaHead(f, { loose }));
 }
-const GLOVE = '#cbb79a', SABLE = '#2c2029';
+const KID = { ...LADY, skin: '#cbb79a', glove: true }, SABLE = '#2c2029';
 /** The hat: a flat velvet crown on a brim that dips over the eyes, two ostrich plumes, a spotted veil down to the nose. */
 export function triciaHat(f) {
   const veil = f.shape([[-9.6, 20], [-9, 13.6], [-5.6, 10], [1.4, 8.45], [7.4, 9], [11, 12], [11.9, 18.4], [2, 21]], SABLE, { sw: 0, op: .13 }); f.inside(veil, () => { f.hatch(veil, { angle: 45, gap: 1.5, sw: .13, op: .5 }); f.hatch(veil, { angle: -45, gap: 1.5, sw: .13, op: .5 }); for (const [x, y] of [[-6, 15], [-2.8, 9.9], [1.4, 13.9], [3, 9.6], [8.6, 13.3], [-4.6, 18.2], [3.4, 18], [9.8, 17], [8, 9.8]]) f.dot(x, y, .34); }, { sw: 0 }); f.line([[-9.5, 18.6], [-9, 13.6], [-5.6, 10], [1.4, 8.45], [7.4, 9], [11, 12], [11.8, 17.6]], { sw: .3 });
@@ -170,12 +159,12 @@ function jacket(f) {
 export function triciaStreet(f) {
   f.put(HEAD, () => triciaKnot(f)); skirt(f); neckline(f); jacket(f);
   // A small bag in the far hand.
-  f.line([[3.4, 106], [3, 101.4], [5.2, 98]], { sw: 1.1 }).line([[8, 105.6], [9.4, 101.6], [8.4, 98]], { sw: 1.1 }); const bag = f.shape([[1.4, 98.4, 1], [11.8, 98.4, 1], [13.4, 91], [11.4, 85.8], [6.6, 84.6], [1.8, 85.8], [-.2, 91]], SABLE); f.inside(bag, () => f.lines([[[4, 97], [2.6, 91], [3.6, 86]], [[6.6, 97], [6.6, 86]], [[9.2, 97], [10.6, 91], [9.6, 86]]], { sw: .35, stroke: '#7a6a78' })); f.line([[1.2, 98.4], [12, 98.4]], { sw: 1.7, stroke: GILT }).dot(6.6, 99.6, .9, GILT, .3);
-  const h = f.shape([[12.8, 109.4, 1], [8.4, 109.8], [4.6, 109], [2, 106.8], [2.4, 104.2], [6, 103.4], [12, 104.6, 1]], GLOVE, { sw: .45 }); void h; f.lines([[[5.4, 108.6], [3.4, 106.6], [3.4, 104.2]], [[7.4, 108.6], [5.8, 106.4], [5.8, 103.8]], [[9.2, 108.2], [8, 106], [8, 104]]], { sw: .34 }); sleeve(f, FAR.bag, CLARET, { tone: .26 }); cuff(f, [[13, 110.6, 1], [11, 110.4, 1], [10.2, 103.8, 1], [12.2, 103, 1]], RIBBON);
+  const handles = () => f.line([[4.8, 106.6], [3, 101.8], [5.2, 98]], { sw: 1.1 }).line([[6.6, 106.6], [9.2, 101.8], [8.4, 98]], { sw: 1.1 }), bag = f.shape([[1.4, 98.4, 1], [11.8, 98.4, 1], [13.4, 91], [11.4, 85.8], [6.6, 84.6], [1.8, 85.8], [-.2, 91]], SABLE); f.inside(bag, () => f.lines([[[4, 97], [2.6, 91], [3.6, 86]], [[6.6, 97], [6.6, 86]], [[9.2, 97], [10.6, 91], [9.6, 86]]], { sw: .35, stroke: '#7a6a78' })); f.line([[1.2, 98.4], [12, 98.4]], { sw: 1.7, stroke: GILT }).dot(6.6, 99.6, .9, GILT, .3);
+  const h = hand(f, { side: 'left', ...KID, on: [[5.7, 105.4], [0, 7.6, -2.4]], point: [-.86, -.16, .48], back: [.25, .72, .64], pose: 'rod', elbow: [22, 106, -4], hold: [{ at: [0, 7.6, -2.4], draw: handles }] }); sleeve(f, FAR.bag, CLARET, { tone: .26 }); band(f, h, { ...CUFF, fill: RIBBON });
   // The parasol: its cover rolled round the stick, the ruffle at the top.
-  const px = -33, py = 87; f.line([[px, py], [px - 1.6, 1]], { sw: 1.9 }).line([[px, py], [px - 1.6, 2.4]], { sw: 1.05, stroke: '#a5783c' });
+  const px = -33, py = 90; f.line([[px, py], [px - 1.6, 1]], { sw: 1.9 }).line([[px, py], [px - 1.6, 2.4]], { sw: 1.05, stroke: '#a5783c' });
   const roll = f.shape([[px - 1.6, 73.6], [px - 4.2, 66], [px - 3.9, 44], [px - 2.6, 20], [px - 1.9, 9, 1], [px - .7, 9, 1], [px + 1, 22], [px + 2.8, 46], [px + 3.4, 66], [px + 1.4, 73.6]], CREAM); f.inside(roll, () => { f.shape([[px - 6, 76], [px - 1.8, 72], [px - 2, 40], [px - 1.8, 8], [px - 6, 8]], DARK, { sw: 0, op: .17 }); f.lines([[[px - 1, 73], [px - 2.4, 50], [px - 1.7, 14]], [[px + .6, 73], [px + .8, 48], [px - 1, 12]], [[px + 1.6, 66], [px + 2, 46], [px - .4, 20]]], { sw: .34, op: .8 }); }); f.shape([[px - 4, 67.4], [px - 3.2, 63.6], [px + 3, 63.8], [px + 3.5, 67.2]], CLARET, { sw: .45 }).d; f.line([[px - 1.5, 5], [px - 1.6, .8]], { sw: 1.5, stroke: GILT });
-  f.shape([[px - 2.2, py + 1], [px, py + 3], [px + 2.2, py + 1], [px + 1.4, py - 2.4], [px - 1.4, py - 2.4]], CREAM, { sw: .5 }).d; atop(f, px, py + 1.8, { skin: GLOVE, size: .84, lean: 3 }); sleeve(f, NEAR.cane, CLARET, { tone: .28 }); cuff(f, [[-33.6, 101, 1], [-26.8, 99.4, 1], [-27.4, 96.6, 1], [-34, 98, 1]], RIBBON);
+  { const c = [px, py + .8], r = 2.7; const h = hand(f, { side: 'right', ...KID, round: { c, r, wood: 1, palm: [.3, 7] }, hold: [{ draw: () => knob(f, c, r, CREAM, { shine: '#ffffff' }) }], point: [-.6, -.36, .7], back: [-.05, .92, .4], elbow: [-26.4, 114, -6] }); sleeve(f, NEAR.cane, CLARET, { tone: .28 }); band(f, h, { ...CUFF, from: 1.6, to: 5.4, fill: RIBBON }); }
   f.put(HEAD, () => { triciaHead(f); triciaHat(f); });
 }
 
@@ -201,22 +190,21 @@ function lapSkirt(f) {
 /** The dark side and the folds of a sleeve bent on the lap: the near one, and the far one. */
 const BENT = { near: { dim: [[-30, 92], [-21, 90], [-20, 84], [-12, 80.4], [0, 79], [15, 80], [16, 70], [-30, 70]], folds: [[[-15.4, 101.4], [-19, 98.6], [-20.4, 92.6]], [[-17.4, 102.4], [-21.4, 98.6], [-22.8, 93]], [[-19.8, 102.6], [-23.8, 98], [-25, 93.4]], [[-17.6, 91.4], [-21.6, 90], [-26.4, 91.4]], [[-17.6, 86], [-20.4, 83.4], [-21.6, 80.4]], [[-14.6, 84], [-16.4, 81.4]]] }, far: { dim: [[9, 96], [12.6, 94], [13.6, 88], [17, 84], [28, 80], [26, 76], [9, 76]], folds: [[[10.4, 101.6], [13.4, 98.6], [14, 93]], [[12.4, 102.4], [15.8, 98.4], [16.6, 93.4]], [[12.4, 92.4], [15.4, 91.6], [19.6, 92.8]]] } };
 const TRAIN = { x: -3.4, y: 112 - HEAD.y };
-/** A gloved hand flat on something, the fingers to the right. */
-const laid = (f, x, y, skin) => f.put({ x, y }, () => { const s = f.shape([[-4.6, 3, 1], [-.6, 3.6], [3.4, 3], [6.4, 1], [6.8, -1], [4.6, -2], [1, -2.2], [-4.6, -2.4, 1]], skin, { sw: .45 }); f.shade(s, [[-6, .4], [1, 0], [8, -1], [8, -4], [-6, -4]], { tone: .14, op: 0, sw: .45 }); f.lines([[[2.2, 2.2], [4.6, 1.6], [6.6, .2]], [[1.6, .8], [4.2, .2], [6.6, -.7]], [[1.6, -.7], [3.6, -1.2], [5.4, -1.7]]], { sw: .3 }); });
 export function triciaPassenger(f) {
   f.put(TRAIN, () => f.put(HEAD, () => triciaKnot(f))); lapSkirt(f); f.put(TRAIN, () => { neckline(f); jacket(f); });
   // The bag stands on her knees, under both her hands.
-  sleeve(f, [[7.6, 100.8, 1], [10.2, 103.6], [14.4, 102.8], [17.6, 98.4], [18.6, 92.6], [22.6, 87.4], [27, 83.6], [27.4, 79.6], [21.4, 78, 1], [15.4, 82.6], [12.4, 88], [11.2, 94.8, 1]], CLARET, { tone: .26, sat: BENT.far });
   const bag = f.shape([[15.4, 79, 1], [27.6, 77, 1], [30.6, 70], [28.8, 62.6], [21.6, 62.4], [15, 65], [12.8, 72]], SABLE); f.inside(bag, () => f.lines([[[18, 78], [16.6, 70], [18, 63]], [[21.6, 78], [21.6, 62]], [[25.4, 77], [26.6, 70], [25.2, 62]]], { sw: .35, stroke: '#7a6a78' })); f.line([[15, 79], [28, 76.8]], { sw: 1.7, stroke: GILT }).dot(21.6, 79.2, .9, GILT, .3);
-  laid(f, 25.4, 80.4, GLOVE); laid(f, 18.6, 81.4, GLOVE);
-  sleeve(f, [[-14, 100.6, 1], [-16.8, 103.4], [-21.4, 103], [-25.2, 98.6], [-26, 92.8], [-26.4, 85], [-23, 77.6], [-14, 75.4], [-2, 76], [12.4, 78, 1], [12, 84.6, 1], [0, 83.2], [-10.6, 83.4], [-16.6, 86.4], [-18.6, 90], [-17, 93.8, 1]], CLARET, { tone: .28, sat: BENT.near }); cuff(f, [[11.4, 85.4, 1], [14.6, 85.2, 1], [15, 78, 1], [12, 77.4, 1]], RIBBON);
+  { const h = hand(f, { side: 'left', ...KID, at: [24.2, 82.4], point: [.06, -.76, .65], back: [.2, .62, .76], pose: 'drape', elbow: [22.6, 96, -5] });
+  sleeve(f, [[7.6, 100.8, 1], [10.2, 103.6], [14.4, 102.8], [18, 99.4], [21.6, 96], [26.4, 91.4], [27.4, 86.6, 1], [21, 85.6, 1], [16.4, 88.6], [12.6, 91], [11.2, 94.8, 1]], CLARET, { tone: .26, sat: BENT.far }); band(f, h, { ...CUFF, fill: RIBBON }); }
+  const h = hand(f, { side: 'right', ...KID, at: [14, 81.6], point: [.92, -.24, .31], back: [.04, .84, .54], pose: 'drape', elbow: [-8, 79.4, -3] });
+  sleeve(f, [[-14, 100.6, 1], [-16.8, 103.4], [-21.4, 103], [-25.2, 98.6], [-26, 92.8], [-26.4, 85], [-23, 77.6], [-14, 75.4], [-2, 76], [12.4, 78, 1], [12, 84.6, 1], [0, 83.2], [-10.6, 83.4], [-16.6, 86.4], [-18.6, 90], [-17, 93.8, 1]], CLARET, { tone: .28, sat: BENT.near }); band(f, h, { ...CUFF, fill: RIBBON });
   f.put(TRAIN, () => f.put(HEAD, () => { triciaHead(f); triciaHat(f); }));
 }
 export function jonesPassenger(f) {
   f.put(TRAIN, () => f.put(HEAD, () => triciaWaves(f))); lapSkirt(f); f.put(TRAIN, () => { blouse(f); string(f, [[-5.2, 134.4], [-7.4, 126], [-3, 121.6], [2.4, 123.4]]); string(f, [[4.6, 126.4], [6.6, 130], [6.3, 134.6]]); });
-  handkerchief(f, 17, 75); laid(f, 14, 78, FAIR);
-  sleeve(f, [[-14, 100.6, 1], [-16.8, 103.4], [-21.4, 103], [-25.2, 98.6], [-26, 92.8], [-26.4, 85], [-23, 77.6], [-14, 74.4], [-3, 74], [7.6, 75.4, 1], [7.4, 81.4, 1], [-1, 80.6], [-10.6, 82], [-16.6, 86], [-18.6, 90], [-17, 93.8, 1]], CREAM, { sat: BENT.near }); cuff(f, [[7, 82.2, 1], [10.2, 82, 1], [10.4, 75, 1], [7.4, 74.6, 1]]);
   f.put(TRAIN, () => { onBreast(f); f.put(HEAD, () => triciaHead(f, UNDONE)); });
+  const h = hand(f, { side: 'right', ...LADY, at: [9.4, 78.2], point: [.9, -.28, .33], back: [-.02, .8, .6], pose: 'drape', elbow: [-8, 78, -3], hold: [{ at: [0, 13, -12], draw: () => handkerchief(f, 21, 72) }] });
+  sleeve(f, [[-14, 100.6, 1], [-16.8, 103.4], [-21.4, 103], [-25.2, 98.6], [-26, 92.8], [-26.4, 85], [-23, 77.6], [-14, 74.4], [-3, 74], [7.6, 75.4, 1], [7.4, 81.4, 1], [-1, 80.6], [-10.6, 82], [-16.6, 86], [-18.6, 90], [-17, 93.8, 1]], CREAM, { sat: BENT.near }); band(f, h, CUFF);
 }
 const handkerchief = (f, x, y) => { const s = f.shape([[x - 4, y + 3], [x + 2, y + 4], [x + 5, y + 1], [x + 7.4, y - 4.6, 1], [x + 3.4, y - 3], [x + 1.4, y - 8, 1], [x - 1.6, y - 3.4], [x - 5, y - 5.4, 1]], '#fffaf0', { sw: .45 }); f.inside(s, () => f.lines([[[x, y + 3], [x + 1.6, y - 6]], [[x + 2.6, y + 2], [x + 5.6, y - 3]], [[x - 2, y + 2], [x - 3.4, y - 4]]], { sw: .26, op: .6 }), { sw: .45 }); };
 
@@ -224,17 +212,15 @@ const handkerchief = (f, x, y) => { const s = f.shape([[x - 4, y + 3], [x + 2, y
 const UNDONE = { loose: true, undone: true };
 /** Her left hand, with the ring, pressed on her breast; the arm that goes with it. */
 function onBreast(f) {
+  const h = hand(f, { side: 'left', ...LADY, at: [11, 120.4], point: [-.84, .4, .36], back: [.34, .3, .89], pose: 'lie', elbow: [22, 110, -3] }); ring(f, h, 2);
   sleeve(f, [[10.8, 134, 1], [13.4, 136.8], [17.6, 136], [20.8, 131.6], [21.6, 125.8], [23.6, 118.4], [25.2, 111.6], [23.6, 107.4], [19.4, 107.6], [14.8, 112], [10.6, 117.2, 1], [14.2, 121.4, 1], [17.6, 117.4], [18.4, 118.4], [17, 122.4], [15.6, 125.4], [14.4, 128, 1]], CREAM);
-  finger(f, [6.6, 125.4], [5, 128.2], [3.4, 129.4], .95); const s = f.shape([[13, 120.4, 1], [11, 123.4], [8, 126], [4.6, 126.6], [2.4, 124.6], [3.4, 121], [6.6, 118.4], [10.4, 117, 1]], FAIR, { sw: .45 }); f.shade(s, [[14, 119], [8, 121], [4, 122.4], [3, 118], [12, 115]], { tone: .13, op: 0, sw: .45 });
-  finger(f, [5.4, 120.2], [2.2, 119], [-.4, 118.8], .8); finger(f, [4.2, 121.8], [.6, 121.2], [-2, 121.4]); finger(f, [3.6, 123.6], [0, 123.5], [-2.7, 124]); finger(f, [3.8, 125.4], [.4, 126], [-2, 126.9]);
-  f.line([[2.2, 122.5], [2.4, 120.6]], { sw: 1.15 }).line([[2.2, 122.5], [2.4, 120.6]], { sw: .7, stroke: '#f0c84e' }); f.lines([[[4.8, 125.4], [4.3, 124.8], [4.4, 124]], [[4.8, 123.4], [4.4, 122.8], [4.6, 122.1]]], { sw: .24, op: .6 });
-  cuff(f, [[14.8, 121.6, 1], [12.7, 123.6, 1], [9.2, 117.6, 1], [11, 115.8, 1]]);
+  band(f, h, CUFF);
 }
 /** Her hair down, as she was in her rooms, without hat or gloves: one hand on her breast, a handkerchief in the other. */
 export function jonesStanding(f) {
   f.put(HEAD, () => triciaWaves(f)); skirt(f); blouse(f); string(f, [[-5.2, 134.4], [-8, 125], [-5.6, 117.6], [-.6, 114.6], [4, 117]]); string(f, [[5.4, 126.6], [6.8, 130], [6.3, 134.6]]);
-  handkerchief(f, 1.4, 100.4); laid(f, -1.6, 103.6, FAIR);
-  sleeve(f, [[-10.6, 133.8, 1], [-13.4, 136.6], [-18, 136.2], [-21.8, 131.8], [-22.8, 126], [-24.6, 118], [-26, 109.4], [-23.4, 103.4], [-17, 101], [-8, 101, 1], [-8, 107.2, 1], [-15, 108.2], [-17.8, 111], [-17, 116], [-15.4, 121.6], [-13.6, 127, 1]], CREAM); cuff(f, [[-8.6, 108.2, 1], [-5.4, 107.8, 1], [-5.4, 100.4, 1], [-8.6, 100.2, 1]]);
+  const h = hand(f, { side: 'right', ...LADY, at: [-6.4, 104], point: [.9, -.28, .33], back: [-.14, .56, .82], pose: 'drape', elbow: [-22, 104.4, -3], hold: [{ at: [0, 13, -12], draw: () => handkerchief(f, 4.6, 97.6) }] });
+  sleeve(f, [[-10.6, 133.8, 1], [-13.4, 136.6], [-18, 136.2], [-21.8, 131.8], [-22.8, 126], [-24.6, 118], [-26, 109.4], [-23.4, 103.4], [-17, 101], [-8, 101, 1], [-8, 107.2, 1], [-15, 108.2], [-17.8, 111], [-17, 116], [-15.4, 121.6], [-13.6, 127, 1]], CREAM); band(f, h, CUFF);
   onBreast(f); f.put(HEAD, () => triciaHead(f, UNDONE));
 }
 
@@ -252,7 +238,7 @@ export function triciaFallen(f) {
 }
 /** Her arm, that hangs to the floor in the mauve sleeve of a widow; the hand has no wedding ring. Origin at the wrist; `m` is the middle of the sleeve, from under the sheet down. */
 export function triciaArm(f, m) {
-  hand(f, 0, .6, { skin: PALE, curl: .5, size: .8 });
+  hand(f, { ...VIEW.hangNear, ...LADY, skin: PALE, sw: .7, at: [0, .6], elbow: [...m[1].slice(0, 2), -1] });
   const l = [], r = []; m.forEach(([x, y, w], i) => { const a = m[Math.max(0, i - 1)], b = m[Math.min(m.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, end = i && i < m.length - 1 ? [] : [1]; l.push([x - dy / d * w, y + dx / d * w, ...end]); r.push([x + dy / d * w, y - dx / d * w, ...end]); });
   const s = f.shape([...l, ...r.reverse()], MAUVE, { sw: .8 }), [x0, y0] = m[0]; f.shade(s, [[x0 - 8, y0 + 4], [x0 - 2, y0 + 3], [-1.6, 9], [-1.2, 0], [-9, -1]], { tone: .24, op: .4, sw: .8 });
   f.shape([[-3.5, 3.4, 1], [3.5, 3.4, 1], [3.3, .2, 1], [-3.3, .2, 1]], '#eee6d6', { sw: .7 });

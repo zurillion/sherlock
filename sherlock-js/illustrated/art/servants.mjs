@@ -3,7 +3,8 @@
 // first years of the Nineties: see ACCURATEZZA-STORICA.md. Centimetres, y upwards, feet at the origin;
 // the heads have their origin at the chin, like the others.
 import { bowler, ear } from './heads.mjs';
-import { atop, fist, grip, hand, limb, neck, shoe, tube } from './parts.mjs';
+import { VIEW, hand, reach, BUILD } from './hands.mjs';
+import { limb, neck, shoe, tube } from './parts.mjs';
 
 const DARK = '#1a0f1c', WHITE = '#f6f0e2', EYE = '#fff9ee', LEATHER = '#4a3020', BRASS = '#c79a3f';
 
@@ -97,13 +98,15 @@ function gardenerBody(f, sleeves) {
 }
 const stripes = f => points => { for (let i = -10; i <= 10; i += 2.6) f.line(points.map(([x, y]) => [x + i, y + (points[0][0] < 0 ? -i : i) * .3]), { sw: .5, stroke: '#7f8fa3', op: .75 }); };
 const SLEEVES = { hat: [[[-13, 141.6, 5.8], [-20.6, 127, 6.4], [-22.6, 115, 6]], [[12.6, 141.6, 5.5], [20, 127, 6], [21.8, 115, 5.7]]], spade: [[[-13, 141.6, 5.8], [-22.4, 131, 6.4], [-28.6, 121, 6]], [[12.6, 141.6, 5.5], [20.6, 128.6, 6], [23.6, 116.6, 5.7]]] };
-/** The forearm, as brown as the face, and the sleeve rolled up over the elbow. */
-function bare(f, sleeve, points) { limb(f, points, TAN, { tone: .18, op: .3 }); turned(f, sleeve, '#efe8d6', { deep: 7 }); }
+/** A hand and its forearm, as brown as the face, and the sleeve rolled up over the elbow. */
+function bare(f, sleeve, spec) { const h = hand(f, { build: BUILD.gardener, skin: TAN, bare: [[12, 3.6], [22, 4.2]], ...spec }); turned(f, sleeve, '#efe8d6', { deep: 7 }); return h; }
 /** Indoors: his hat in both hands. This is his wife's floor, and the lady of the house is dead. */
 export function gardenerStanding(f) {
-  gardenerBody(f, SLEEVES.hat); f.put({ x: .8, y: 69.6, turn: 2 }, () => oldBowler(f, { size: 1 }));
-  bare(f, SLEEVES.hat[1], [[21.8, 113, 4.3], [21.4, 102, 4.1], [17, 90.6, 3.2]]); fist(f, 14.2, 87.6, { flip: true, turn: -24, skin: TAN });
-  bare(f, SLEEVES.hat[0], [[-22.6, 113, 4.6], [-21.6, 102, 4.4], [-16.2, 90.2, 3.4]]); fist(f, -12.6, 86.8, { turn: -24, skin: TAN });
+  gardenerBody(f, SLEEVES.hat); const hat = () => f.put({ x: .8, y: 69.6, turn: 2 }, () => oldBowler(f, { size: 1 }));
+  // Each hand has the brim between the thumb, on our side, and the fingers.
+  const way = { left: { at: [20.4, 92], point: [-.5, -.78, .38], back: [.78, -.36, .5], elbow: [22, 114, -3] }, right: { at: [-19.8, 91.6], point: [.5, -.78, .38], back: [-.78, -.36, .5], elbow: [-22.6, 114, -3] } };
+  const side = (k, only) => ({ build: BUILD.gardener, side: k, ...way[k], pose: 'loose', hold: [{ at: h => [0, 0, h.thumb.joints[2][2] - .6], join: true }], only });
+  for (const k of ['left', 'right']) hand(f, { skin: TAN, bare: [[12, 3.6], [22, 4.2]], ...side(k, 'before') }); hat(); for (const k of ['left', 'right']) hand(f, { skin: TAN, ...side(k, 'after') }); for (const s of SLEEVES.hat) turned(f, s, '#efe8d6', { deep: 7 });
   f.put({ x: 2.6, y: 150.2, turn: -6 }, () => gardenerHead(f));
 }
 /** In the garden: the hat on, and the spade under his hand. */
@@ -113,8 +116,8 @@ export function gardenerDigging(f) {
     f.shape([[-2.6, 24, 1], [-1.9, 44, 1], [1.9, 44, 1], [2.6, 24, 1], [0, 17, 1]], '#7a8286', { sw: .5 }); f.dot(0, 38, .5).dot(0, 30, .5); tube(f, [[0, 94, 1.7], [0, 43, 1.8]], '#a87a45', { op: 0 }); f.shape([[-7.4, 98, 1], [7.4, 98, 1], [7.6, 94.6], [2, 92.6], [-2, 92.6], [-7.6, 94.6]], '#a87a45', { sw: .55 });
   });
   gardenerBody(f, SLEEVES.spade);
-  bare(f, SLEEVES.spade[1], [[23.6, 114.6, 4.3], [22.6, 105, 4], [16.8, 97.6, 3.1]]); hand(f, 16.2, 97, { flip: true, turn: -24, curl: .6, skin: TAN });
-  bare(f, SLEEVES.spade[0], [[-28.8, 119.4, 4.6], [-31, 113, 4], [-31.2, 106.8, 3.2]]); atop(f, -31, 97.6, { skin: TAN, size: 1.02 });
+  bare(f, SLEEVES.spade[1], { ...VIEW.hangFar, at: [20, 99], point: [-.2, -.97, .1], back: [.7, 0, .7], elbow: [23.6, 116, 3], bare: [[10, 3.6], [17, 4.2]] });
+  bare(f, SLEEVES.spade[0], { side: 'right', on: [[-31, 95.6], [.2, 7.6, -2.6]], point: [-.1, -.42, .9], back: [-.1, .86, .5], pose: 'rod', elbow: [-29, 120, -7], bare: [[10, 3.5], [18, 4.3]] });
   f.put({ x: 2.6, y: 150.2, turn: -2 }, () => gardenerHead(f, { hat: true }));
 }
 
@@ -148,6 +151,7 @@ export function cookHead(f) {
   ear(f, '#e8a185', -5.8, 10.2); mob(f, { size: 1, y: 1.9, x: .2 });
 }
 /** A plump hand is the hand of the others, a size larger. */
+const PLUMP = { build: BUILD.cook, skin: ROSY, size: .96 };
 export function cookStanding(f) {
   shoe(f, 12.4, 7.6, { fill: '#241d20', size: 1 }); shoe(f, -11.4, 7.2, { fill: '#241d20', flip: true, size: 1 });
   const skirt = f.shape([[-21, 98], [-29, 74], [-33, 44], [-36, 8, 1], [-20, 5.4], [0, 4.6], [20, 5.6], [36, 8.6, 1], [33.4, 44], [29.6, 74], [21.4, 98]], BLUE);
@@ -169,11 +173,11 @@ export function cookStanding(f) {
   // The near arm: the sleeve pushed up over the elbow, the fist on the hip.
   const near = [[-22, 126, 6.4], [-27.6, 118, 8.6], [-31.6, 109.6, 8.6]], far = [[21, 126.4, 6], [26, 118.6, 8], [29, 110, 8]];
   limb(f, [[-31, 111, 6.6], [-34, 104.6, 6.4], [-33, 102, 6]], ROSY, { tone: .16, op: .3 }); limb(f, near, BLUE, { set: [[-14, 136, 1], [-20.6, 134], [-28.4, 127.4]], pattern: print([-46, 94, -4, 140]) }); f.lines([[[-14, 135.8], [-16.4, 126], [-20.2, 113.6]], [[-18.4, 132.6], [-19.8, 129]], [[-23, 130.4], [-24.4, 126.8]], [[-38, 114.4], [-32, 114.6], [-26, 112]], [[-35.4, 119.6], [-30, 119], [-25, 116]]], { sw: .42, op: .85 }); turned(f, near, BLUE, { deep: 6.4, pattern: print([-14, -8, 14, 8]) });
-  limb(f, [[-35, 103.4, 6], [-29.6, 98.4, 5.4], [-23.4, 95.4, 4.2]], ROSY, { tone: .16, op: .3 }); fist(f, -20, 94.6, { turn: -22, skin: ROSY });
+  hand(f, { side: 'right', ...PLUMP, at: [-24, 98.4], point: [.5, -.5, .7], back: [-.62, .3, .72], pose: 'hip', elbow: [-35, 103.6, -4], bare: [[5, 4.2], [11.6, 5.8]] });
   // The far one, with the spoon: it has the right to speak too.
   limb(f, [[28.6, 111.6, 6.2], [31.6, 105.4, 6], [31, 102.6, 5.6]], ROSY, { tone: .14, op: .3 }); limb(f, far, BLUE, { set: [[14, 136.2, 1], [20, 134], [27, 127.6]], pattern: print([4, 94, 42, 140]) }); f.lines([[[14, 136], [16, 126], [19.4, 114.6]], [[18.2, 132.4], [19.4, 129]], [[22.4, 130.4], [23.6, 127]], [[33, 115.4], [28, 115.4], [23.6, 113]]], { sw: .42, op: .85 }); turned(f, far, BLUE, { deep: 6.4, pattern: print([-14, -8, 14, 8]) });
-  f.put({ x: 21.6, y: 121, turn: -10 }, () => { tube(f, [[0, -13, 1.05], [0, 16, 1.15]], '#c08d52', { op: 0 }); const b = f.shape([[-1.4, 14], [-3.8, 19], [-3.6, 25], [0, 28], [3.6, 25], [3.8, 19], [1.4, 14]], '#c08d52', { sw: .55 }); f.shade(b, [[-6, 30], [-1.4, 28], [-1.8, 13], [-6, 13]], { op: 0, tone: .16, sw: .55 }); f.line([[-1.6, 17.6], [-2, 22], [0, 25.4], [2, 22.4]], { sw: .34, op: .7 }); });
-  limb(f, [[32.4, 103.6, 5.8], [29.4, 108.6, 5.2], [25.4, 114, 4]], ROSY, { tone: .14, op: .3 }); grip(f, 21.8, 119, { wx: 3.6, wy: -5.4, skin: ROSY, size: 1.02 });
+  const spoon = () => f.put({ x: 21.6, y: 121, turn: -10 }, () => { tube(f, [[0, -13, 1.05], [0, 16, 1.15]], '#c08d52', { op: 0 }); const b = f.shape([[-1.4, 14], [-3.8, 19], [-3.6, 25], [0, 28], [3.6, 25], [3.8, 19], [1.4, 14]], '#c08d52', { sw: .55 }); f.shade(b, [[-6, 30], [-1.4, 28], [-1.8, 13], [-6, 13]], { op: 0, tone: .16, sw: .55 }); f.line([[-1.6, 17.6], [-2, 22], [0, 25.4], [2, 22.4]], { sw: .34, op: .7 }); });
+  hand(f, { side: 'left', ...PLUMP, on: [[21.4, 119], [0, 7.6, -2.6]], point: [-.74, .24, .62], back: [.58, .05, .8], pose: 'rod', elbow: [32.4, 103.6, -6], bare: [[7, 4.2], [19, 5.8]], hold: [{ at: [0, 7.6, -2.6], draw: spoon }] });
   f.put({ x: 1.6, y: 139.6, turn: 2 }, () => cookHead(f));
 }
 
@@ -215,13 +219,13 @@ export function maidStanding(f) {
   const a = f.shape([[-7.6, 122.6, 1], [0, 121.4], [8, 122.8, 1], [9, 110], [10.6, 100], [14.6, 78], [17, 52], [17.4, 31, 1], [8, 29], [-2, 30], [-10, 28.6], [-17.6, 30.6, 1], [-17, 52], [-14.6, 78], [-10.4, 100], [-8.8, 110]], SACK); f.shade(a, [[-24, 126], [-4.6, 124], [-5.4, 104], [-9.4, 70], [-11, 24], [-24, 24]], { tone: .18, op: .36 });
   f.lines([[[-6.6, 120.6], [0, 119.4], [7, 120.8]], [[-3, 94], [-5.6, 76], [-6.2, 46]], [[2.6, 94], [3.6, 72], [3.4, 44]], [[7.4, 94], [10.6, 74], [12, 50]], [[-7.4, 95], [-11, 74]], [[8.6, 44], [8.4, 32]]], { sw: .4, op: .8 }); for (const s of [[[-7.6, 122.6, 1], [-6.4, 129.4, 1], [-4.2, 129.8, 1], [-5, 122.2, 1]], [[8, 122.8, 1], [7.2, 129.8, 1], [5, 130, 1], [5.4, 122.4, 1]]]) f.shape(s, SACK, { sw: .42 });
   for (const [x, y, k] of [[6, 66, 1], [9, 58, .7], [-3, 60, .6]]) f.shape([[-3, 0], [-1, 1.8], [2.6, 1.2], [3, -1], [0, -2]].map(([p, q]) => [x + p * k, y + q * k]), '#4a434a', { sw: 0, op: .34 }); f.shape([[-11, 100.6], [0, 98.4], [11.2, 100.8], [11, 97], [0, 94.6], [-10.9, 96.8]], '#bda97f', { sw: .5 });
-  const near = [[-14.2, 124, 4.6], [-17.6, 113.4, 5.4], [-15.4, 104, 5.2], [-4, 102.4, 4.6], [8.6, 107.4, 4.1]], far = [[14.2, 124.2, 4.4], [19.4, 116.6, 5], [21.8, 108.6, 4.8], [19.6, 102, 4]], cloth = points => { for (let i = -8; i <= 8; i += 2.4) f.line(points.map(([x, y], k) => { const [u, v] = points[Math.max(0, k - 1)], [p, q] = points[Math.min(points.length - 1, k + 1)], l = Math.hypot(p - u, q - v); return [x - (q - v) / l * i, y + (p - u) / l * i]; }), { sw: .6, stroke: STRIPE, op: .8 }); };
+  const near = [[-14.2, 124, 4.6], [-17.6, 113.4, 5.4], [-15.4, 104, 5.2]], far = [[14.2, 124.2, 4.4], [20.4, 117, 5], [24.6, 109.6, 4.8]], cloth = points => { for (let i = -8; i <= 8; i += 2.4) f.line(points.map(([x, y], k) => { const [u, v] = points[Math.max(0, k - 1)], [p, q] = points[Math.min(points.length - 1, k + 1)], l = Math.hypot(p - u, q - v); return [x - (q - v) / l * i, y + (p - u) / l * i]; }), { sw: .6, stroke: STRIPE, op: .8 }); };
   // Each sleeve is gathered into the seam at the shoulder, outside the bib and its strap.
-  limb(f, far, LILAC, { set: [[9.2, 130.2, 1], [13.6, 128.8], [18.6, 124.6]], pattern: cloth }); f.lines([[[9.2, 130], [10.2, 124], [12.6, 117.4]], [[12, 128], [13.2, 125.4]], [[15, 126.6], [16, 123.8]], [[26, 111.6], [22, 110.6], [18, 111.6]]], { sw: .4, op: .8 }); turned(f, far, WHITE, { deep: 5 });
+  const own = { build: BUILD.maid, skin: FRESH, size: .8 }, lower = { side: 'left', ...own, on: [[17.8, 96.6], [0, 7.6, -2.6]], point: [-.62, -.4, .68], back: [.72, -.05, .68], pose: 'rod', elbow: [26, 110, -6], hold: [{ at: [0, 7.6, -2.6] }] };
+  const farArm = () => { const h = hand(f, { ...lower, only: 'after' }), l = [...far, h.sleeve(6, 4.5), h.sleeve(2.4, 4)]; limb(f, l, LILAC, { set: [[9.2, 130.2, 1], [13.6, 128.8], [18.6, 124.6]], pattern: cloth }); f.lines([[[9.2, 130], [10.2, 124], [12.6, 117.4]], [[12, 128], [13.2, 125.4]], [[15, 126.6], [16, 123.8]], [[26, 111.6], [22, 110.6], [18, 111.6]]], { sw: .4, op: .8 }); turned(f, l, WHITE, { deep: 5 }); }; hand(f, { ...lower, only: 'before' });
   // The broom is as tall as she is, and both her hands are on it.
-  f.put({ x: 22, y: 0, turn: 2.5 }, () => { tube(f, [[0, 143, 1.15], [0, 20, 1.2]], '#b98a4e', { op: 0 }); const b = f.shape([[-2.4, 25, 1], [2.4, 25, 1], [3.6, 20], [7, 12], [9.4, 1, 1], [5, 0], [1, 1.2], [-3, -.2], [-8.6, 1, 1], [-6.4, 12], [-3.4, 20]], '#c9a75c'); f.inside(b, () => f.lines([[[-1.4, 22], [-3.6, 11], [-5.4, 0]], [[-.4, 22], [-1.2, 11], [-1.8, 0]], [[.6, 22], [1.4, 11], [1.8, 0]], [[1.6, 22], [4, 11], [5.6, 0]]], { sw: .4, stroke: '#6f5426' })); f.lines([[[-3, 21], [0, 20], [3, 21]], [[-4, 17.6], [0, 16.4], [4.2, 17.6]]], { sw: .7, stroke: '#7d2f2a' }); });
-  grip(f, 17.7, 96, { wx: 1.8, wy: 7, skin: FRESH, size: .82, thumb: false });
-  limb(f, near, LILAC, { set: [[-9, 130, 1], [-13.4, 128.6], [-18.4, 124]], pattern: cloth }); f.lines([[[-9, 129.8], [-9.8, 123.6], [-12.3, 113.9]], [[-11.8, 127.8], [-12.8, 125.2]], [[-14.8, 126.4], [-15.8, 123.6]], [[-20.6, 109], [-15.6, 109.4], [-11, 112]], [[-16, 99], [-12.6, 103.4], [-9, 106.4]]], { sw: .4, op: .85 }); turned(f, near, WHITE, { deep: 5 });
-  grip(f, 17.1, 111.4, { wx: 7.4, wy: -4.6, flip: true, skin: FRESH, size: .82 });
+  const broom = () => f.put({ x: 22, y: 0, turn: 2.5 }, () => { tube(f, [[0, 143, 1.15], [0, 20, 1.2]], '#b98a4e', { op: 0 }); const b = f.shape([[-2.4, 25, 1], [2.4, 25, 1], [3.6, 20], [7, 12], [9.4, 1, 1], [5, 0], [1, 1.2], [-3, -.2], [-8.6, 1, 1], [-6.4, 12], [-3.4, 20]], '#c9a75c'); f.inside(b, () => f.lines([[[-1.4, 22], [-3.6, 11], [-5.4, 0]], [[-.4, 22], [-1.2, 11], [-1.8, 0]], [[.6, 22], [1.4, 11], [1.8, 0]], [[1.6, 22], [4, 11], [5.6, 0]]], { sw: .4, stroke: '#6f5426' })); f.lines([[[-3, 21], [0, 20], [3, 21]], [[-4, 17.6], [0, 16.4], [4.2, 17.6]]], { sw: .7, stroke: '#7d2f2a' }); }); broom();
+  farArm();
+  reach(f, { ...VIEW.rodNear, ...own, on: [[17.2, 112], [0, 7.6, -2.6]], elbow: [-15, 103.4, -6], hold: [{ at: [0, 7.6, -2.6], draw: () => f.inside(f.shape([[0, 150, 1], [40, 150, 1], [40, 106.4, 1], [0, 106.4, 1]], 'none', { sw: 0 }), broom, { sw: 0 }) }] }, end => { near.push([-4, 102.6, 4.8], ...end.slice(1)); }, { gap: 2.4, w: 4 }); limb(f, near, LILAC, { set: [[-9, 130, 1], [-13.4, 128.6], [-18.4, 124]], pattern: cloth }); f.lines([[[-9, 129.8], [-9.8, 123.6], [-12.3, 113.9]], [[-11.8, 127.8], [-12.8, 125.2]], [[-14.8, 126.4], [-15.8, 123.6]], [[-20.6, 109], [-15.6, 109.4], [-11, 112]], [[-16, 99], [-12.6, 103.4], [-9, 106.4]]], { sw: .4, op: .85 }); turned(f, near, WHITE, { deep: 5 });
   f.put({ x: .4, y: 129.8, turn: 3, size: 1.06 }, () => maidHead(f));
 }

@@ -301,6 +301,14 @@ Aquilino, scelto da chi gioca il 31 dicembre 2026 fra quattro proposte. È lo st
 - *Nostro*: quanto sporge. Leggera, perché Doyle lo vuole anche sottile.
 - *Attaccatura*: di tre quarti il dorso è il contorno del naso dalla parte lontana, e quindi comincia dal sopracciglio più lontano da noi, il sinistro di Holmes. Fino al 31 dicembre partiva dall’altro: l’errore l’ha visto chi gioca, corretto il 1º gennaio 2027.
 
+### Le mani
+
+Rifatte tutte il 1º gennaio 2027, dopo la revisione chiesta da chi gioca: prima erano uguali per tutti.
+
+- *Doyle*: le dita di Holmes sono «long, white, nervous» nel primo capitolo di [*The Sign of the Four*](https://www.gutenberg.org/files/2097/2097-h/2097-h.htm): da qui le mani lunghe e sottili. In [*A Study in Scarlet*](https://www.gutenberg.org/files/244/244-h/244-h.htm) sono macchiate d’inchiostro e di acidi: le macchie non le disegniamo.
+- *Misure*: la mano tipo è lunga 19,2 centimetri e larga 8,7, con le falangi in proporzione, come la media di [uno studio del 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3609902/). È un campione piccolo, cinque giovani uomini di oggi: serve per le proporzioni, non dice nulla sull’epoca.
+- *Nostro*: le mani di tutti gli altri. Seguono il corpo e il mestiere: larghe per i cabbie e per Straker, nodose per il giardiniere, sottili per Basil, Daphne e Tricia.
+
 ### Il viso di Watson
 
 Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambiato.
@@ -537,6 +545,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 1º gennaio 2027 | Le mani, rifatte tutte e diverse per ogni personaggio. Aggiunti il passo di Doyle sulle dita di Holmes e la fonte delle misure |
 | 1º gennaio 2027 | Le maniche sono cucite alla spalla e non coprono più baveri, risvolti, colli di pelliccia e pettorine: correzione del disegno, gli abiti restano gli stessi. Nessuna fonte nuova |
 | 1º gennaio 2027 | Holmes di tre quarti: il dorso del naso nasce dal sopracciglio più lontano da noi. Il bastone sta sempre nella mano sinistra, anche quando guarda a destra. Nessuna fonte nuova: la mano è una scelta di chi gioca |
 | 31 dicembre 2026 | Il naso di Holmes, aquilino, e il viso di tre quarti rifatto su quello di profilo: Doyle, i due ritratti di Paget, l’anatomia. Raccolte le fonti sul viso di Watson, che resta com’è; la bombetta passa da nostra a documentata in Paget |

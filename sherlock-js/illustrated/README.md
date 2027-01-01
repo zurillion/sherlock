@@ -328,7 +328,7 @@ Le figure seguono la stessa strada: descrizione in `characters.md`, teste in
 `art/heads.mjs`, corpi e abiti in `art/bodies.mjs`, il vecchio tutto in `art/old-man.mjs`, Basil e il maggiore in
 `art/suspects.mjs`, Daphne in `art/daphne.mjs`, Tricia Fender in `art/tricia.mjs`, i due agenti in `art/constables.mjs`,
 i domestici in `art/servants.mjs`, l’agente tedesco in `art/german.mjs`;
-mani, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
+le mani in `art/hands.mjs`, scarpe, maniche e colori comuni in `art/parts.mjs`. Sono misurate in centimetri, con gli
 strumenti di `art/figure.mjs`. Holmes che guarda con la lente è in `art/lens.mjs`, con le teste di profilo di `art/profiles.mjs`, e i posti dove va in `art/spots.mjs`. `art/cast.mjs` le mette in una scena nel punto che la
 scena sceglie, con la grandezza che dà la prospettiva. `art/portraits.mjs` prende le stesse figure per il
 catalogo, una per posa: `node illustrated/build.mjs characters` le scrive in `images/characters/`.

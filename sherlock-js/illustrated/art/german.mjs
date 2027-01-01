@@ -2,7 +2,8 @@
 // one was asked for by whoever plays, "after Martin Mystère"; the clothes are those of any Englishman of
 // the first years of the Nineties, because he must not be noticed. See ACCURATEZZA-STORICA.md.
 // Centimetres, y upwards, feet at the origin; the head has its origin at the chin.
-import { GOLD, limb, shoe, sideLegs } from './parts.mjs';
+import { SHIRT, hand, pocketWatch, BUILD } from './hands.mjs';
+import { limb, shoe, sideLegs } from './parts.mjs';
 
 const DARK = '#1a0f1c', FAIR = '#eec39c', BLOND = '#dfb457', AMBER = '#8f6420', LIGHT = '#f6dd94', LINEN = '#f4eddc', TWEED = '#7c7263', FLECK = '#a89d88', DEEP = '#4c453b', TIE = '#2f4a5e', FELT = '#5b4d43', BAND = '#2b2421', BOOT = '#2c2220';
 
@@ -79,9 +80,6 @@ const pepper = (f, [x0, y0, x1, y1]) => () => {
   let k = 7; const flecks = { [FLECK]: '', [DEEP]: '' }; for (let y = y0; y < y1; y += 1.9) for (let x = x0; x < x1; x += 2.3) { k = (k * 73 + 41) % 997; flecks[k % 3 ? FLECK : DEEP] += `M${+(x + k % 13 / 9).toFixed(1)} ${+(-y - k % 7 / 6).toFixed(1)}l.6-.5`; }
   for (const [colour, d] of Object.entries(flecks)) f.raw(`<path d="${d}" fill="none" stroke="${colour}" stroke-width=".34" stroke-linecap="round" opacity=".85"/>`);
 };
-/** The end of a sleeve: the linen, half an inch of it, and the wrist. */
-const cuff = (f, x, y, w, turn) => f.put({ x, y, turn }, () => f.shape([[-w, 2, 1], [w, 2, 1], [w * .96, -1.8, 1], [0, -2.4], [-w * .96, -1.8, 1]], LINEN, { sw: .5 }));
-
 /** The jacket over the waistcoat, the shirt and the tie, from the neck to the hips, without the arms. */
 function trunk(f) {
   // The waistcoat of the same cloth, and the shirt.
@@ -107,35 +105,20 @@ export function germanStanding(f, { hat = true } = {}) {
   f.lines([[[-15, 49], [-11, 51], [-6, 49.6]], [[4.6, 49.6], [9, 51], [14, 48.8]], [[-14, 14], [-9.4, 15.4], [-5, 14]], [[5, 14.8], [9.4, 16], [14, 14.6]]], { sw: .4, op: .75 });
   trunk(f);
   // The watch: its chain comes out of the waistcoat, and the far arm brings it up where he can read it.
-  const links = [[2.6, 112], [4, 107.6], [8, 107.6], [10.6, 114]], cloth = box => pepper(f, box);
+  const cloth = box => pepper(f, box);
   limb(f, [[16, 143, 6.6], [23.4, 129, 7.2], [26.6, 114, 6.4], [27, 109, 5.4]], TWEED, { set: [[11.6, 150.2, 1], [17.4, 148.6], [24, 143.6]], pattern: cloth([4, 96, 40, 156]) }); f.line([[11.8, 150], [11.4, 143], [12.4, 136]], { sw: .36, op: .7 });
-  f.line(links, { sw: 1.1 }).line(links, { sw: .56, stroke: GOLD });
-  cuff(f, 15, 116.4, 4.3, 62); limb(f, [[27.4, 109.8, 6.8], [22.6, 112.2, 6.2], [16.6, 115.6, 5.2]], TWEED, { tone: .18, round: .9, pattern: cloth([6, 98, 40, 130]) }); f.lines([[[29.6, 118.6], [26.6, 117], [23.4, 117.6]], [[22.6, 107.4], [23.4, 110.4]], [[26.4, 104.8], [26, 107.6]]], { sw: .4, op: .85 });
-  f.put({ x: 9.6, y: 118.6 }, () => watch(f));
+  const h = hand(f, { side: 'left', build: BUILD.german, skin: FAIR, size: .94, cuff: SHIRT, at: [10.6, 118.6], point: [-.9, .22, .38], back: [-.1, -.95, -.3], pose: 'lie', elbow: [27.6, 109.4, -5], inside: [{ from: 2.9, r: 5, fill: 'cloth' }], hold: [{ at: [0, 9, -2.6], draw: (f, h) => pocketWatch(f, h.put([.2, 8.8, -3.1]), { n: [-.08, .42, .9], up: [-.12, 1, 0], r: 3.3, time: [2, 57], chain: [[1, 127.4], [-4, 124], [-4.4, 117], [-1, 112.4], [2.6, 112]] }) }] });
+  limb(f, [[27.6, 109.4, 6.8], [20.6, 112.8, 6.2], h.sleeve(2.9, 5)], TWEED, { tone: .18, round: .9, pattern: cloth([6, 98, 40, 130]) }); f.lines([[[29.6, 118.6], [26.6, 117], [23.4, 117.6]], [[22.6, 107.4], [23.4, 110.4]], [[26.4, 104.8], [26, 107.6]]], { sw: .4, op: .85 });
   // The near hand is in the pocket of the jacket, as if it had nothing to do.
+  f.inside(f.shape([[-44, 124, 1], [0, 124, 1], [-7.4, 93.6, 1], [-19.3, 91.4, 1], [-44, 90, 1]], 'none', { sw: 0 }), () => hand(f, { side: 'right', build: BUILD.german, skin: FAIR, size: .94, cuff: SHIRT, at: [-15.3, 93.9], point: [-.01, -.8, -.6], back: [-.5, -.5, .7], pose: 'fist', elbow: [-27, 106, -3], inside: [{ from: 2.9, r: 5, fill: 'cloth' }] }), { sw: 0 });
   limb(f, [[-16.4, 143, 7], [-25.4, 128, 7.6], [-28.4, 114, 7], [-24.6, 103, 6], [-18.6, 96, 5]], TWEED, { set: [[-11.4, 150.4, 1], [-17.6, 148.8], [-24.6, 143.8]], pattern: cloth([-42, 84, -4, 156]) }); f.line([[-11.6, 150.2], [-11.2, 143], [-12, 136]], { sw: .36, op: .7 }); f.shape([[-9.8, 132.6, 1], [-9, 135.3, 1], [-7.6, 133.9], [-6.4, 135.8, 1], [-5.6, 133.4, 1]], LINEN, { sw: .38 }); f.line([[-10.6, 132.4], [-4.8, 133.6]], { sw: .55 }); f.lines([[[-35, 119.6], [-30, 118], [-24.6, 119]], [[-35, 114.6], [-30.4, 113]], [[-31, 107], [-26.6, 108.6], [-22.4, 107.6]]], { sw: .42, op: .85 });
-  cuff(f, -17.4, 94.8, 4.4, 42); f.shape([[-19.8, 93.4], [-13.4, 98], [-9.6, 95.4], [-7.6, 92], [-9.4, 90.8], [-12, 91], [-17, 89.4]], FAIR, { sw: .5 });
+
   const flap = f.shape([[-19.3, 91.4, 1], [-13, 92.4], [-7.4, 93.6, 1], [-8.8, 87.4], [-10.6, 82], [-13.4, 79.4], [-17.6, 80], [-19.6, 85]], TWEED, { sw: 0 }); f.inside(flap, cloth([-22, 76, -4, 96]), { sw: 0 }); f.shade(flap, [[-28, 154], [-13.4, 150], [-11.4, 126], [-10.6, 106], [-13, 70], [-28, 70]], { tone: .24, op: .42, sw: 0 });
   f.line([[-19.4, 91.5], [-13, 92.4], [-7.4, 93.6]], { sw: .62 }).line([[-19.4, 92], [-19.7, 85], [-20, 78.6]], { sw: .62 }).line([[-19.2, 89.6], [-13, 90.4], [-7.2, 91.6]], { sw: .3, op: .8 });
   f.put({ x: .4, y: 156, turn: 3, size: 1.02 }, () => germanHead(f, { hat }));
 }
-/** A hand that holds a watch by its edge, the dial towards him and a little towards us. Origin in the middle of the dial. */
-function watch(f) {
-  // The palm and the four fingers, bent under the case; then the watch; then the thumb over its rim.
-  for (const [x, y, t] of [[-3.8, -.6, 34], [-3.7, -2.4, 18], [-3, -4.1, 4], [-1.6, -5.5, -8]]) f.put({ x, y, turn: t }, () => f.shape([[4.2, 1.1, 1], [0, 1.15], [-1.7, .3], [-1.5, -.8], [0, -1.1], [4.2, -1.1, 1]], FAIR, { sw: .44 }));
-  const s = f.shape([[7.6, -.6, 1], [5, 1.4], [1.6, 1], [-.4, -2], [.4, -5.2], [2.4, -6.6], [5.6, -5.6, 1]], FAIR, { sw: .5 }); f.shade(s, [[1, -2], [4, -2.8], [8, -2], [8, -8], [0, -8]], { op: 0, tone: .13, sw: .5 });
-  f.put({ x: 0, y: 1, turn: 12 }, () => { f.shape([[-.8, 3.6, 1], [.8, 3.6, 1], [.8, 5, 1], [-.8, 5, 1]], GOLD, { sw: .4 }); f.dot(0, 5.7, 1.1, GOLD, .4); f.dot(0, 5.7, .5, TWEED, .25); f.dot(0, 0, 3.9, GOLD, .55); f.dot(0, 0, 3.05, '#fbf6e6', .32); for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6; f.line([[Math.cos(t) * 2.3, Math.sin(t) * 2.3], [Math.cos(t) * 2.7, Math.sin(t) * 2.7]], { sw: .26 }); } f.line([[0, 0], [1.6, .07]], { sw: .46 }).line([[0, 0], [-1.15, 2]], { sw: .32 }); });
-  f.shape([[7, -3], [5.8, -.2], [4, 1.2], [2.2, 1.3], [1.6, .2], [2.8, -.6], [3.8, -2.4], [5, -4.6]], FAIR, { sw: .46 }); f.line([[2.2, .9], [2.8, .4]], { sw: .26 });
-}
 /** The sleeve of a jacket: `set` is the line of the shoulder it is sewn into. */
 const arm = (f, points, set, box, o = {}) => limb(f, points, TWEED, { set, pattern: pepper(f, box), ...o });
-/** A hand laid on something, the back of it to us, the fingers to the right. */
-function over(f, x, y, turn = 0) {
-  f.put({ x, y, turn }, () => {
-    const s = f.shape([[-6, 3.2, 1], [-1.4, 4], [3, 3.6], [7, 1.6], [8.4, -1], [7.4, -2.6], [2.4, -2.8], [-1, -3], [-6, -2.8, 1]], FAIR, { sw: .5 }); f.shade(s, [[-8, -.4], [2, -1], [10, -1.6], [10, -5], [-8, -5]], { tone: .14, op: 0, sw: .5 });
-    f.lines([[[2.6, 2.8], [5.4, 1.8], [7.8, 0]], [[2, 1], [5, .2], [8.2, -1]], [[1.8, -.8], [4.6, -1.5], [7.4, -2.1]]], { sw: .32 }); f.lines([[[.4, 2.6], [1, 1.8]], [[.2, .8], [.8, .1]]], { sw: .26, op: .7 });
-  });
-}
 /** On the bench of a train, all of him from the side: a gentleman on his way back to town, his hat on his knees and
  *  his hand on the hat. Origin on the floor, under the hips. */
 export function germanPassenger(f) {
@@ -153,7 +136,7 @@ export function germanPassenger(f) {
   f.lines([[[-24.6, 62], [-19, 60.4], [-13, 61.4]], [[-25.2, 58], [-20, 57.4]], [[4.2, 69], [0, 66.6], [-4, 66.8]], [[5.8, 61.6], [1, 60.4]]], { sw: .42, op: .85 });
   // The hat, and the arm that goes to it: down to the elbow, then along the thigh.
   f.put({ x: 19.4, y: 46.8, turn: -4, size: .96 }, () => homburg(f));
-  over(f, 16.4, 76.6, -4); cuff(f, 10.6, 75.6, 4, 84);
+  hand(f, { side: 'right', build: BUILD.german, skin: FAIR, size: .94, cuff: SHIRT, at: [12.6, 75.8], point: [.91, -.24, .33], back: [.02, .85, .52], pose: 'drape', elbow: [-12, 69.4, -3] });
   // One sleeve from the shoulder to the wrist: only the elbow makes it turn.
   const sleeve = [[-13.6, 104.4], [-8, 101], [-6, 93], [-7.4, 84], [-8.4, 77.6, 1], [-1.6, 77.8], [8.8, 80.2, 1], [10.4, 70.8, 1], [0, 66.4], [-10, 62.6], [-17.6, 62.6], [-22.6, 66.4], [-24.2, 74], [-23.8, 86], [-22, 96], [-18.6, 102.4]], q = f.shape(sleeve, TWEED, { sw: 0 }); f.inside(q, cloth([-28, 58, 14, 108]), { sw: 0 });
   f.shade(q, [[-30, 108], [-17.4, 104], [-18.6, 90], [-18, 76], [-13, 69.4], [0, 70.6], [14, 74.6], [14, 56], [-30, 56]], { tone: .22, op: .4, sw: 0 }); f.line([[-8.8, 101.6], [-6.4, 95], [-7.4, 84], [-8.4, 77.6, 1], [-1.6, 77.8], [8.8, 80.2, 1], [10.4, 70.8, 1], [0, 66.4], [-10, 62.6], [-17.6, 62.6], [-22.6, 66.4], [-24.2, 74], [-23.8, 86], [-22, 95], [-19.6, 100.6]], { sw: .62 });

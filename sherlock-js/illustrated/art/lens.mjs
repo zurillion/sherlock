@@ -5,7 +5,8 @@
 // Sidney Paget: nine inches long, the glass four wide. He always holds it in his right hand, the near one when he
 // is turned to the right: so there is another drawing, with the lens in the far hand, for the page to mirror.
 // Centimetres, y upwards, the origin between the feet, as for who stands.
-import { BLACK, CAPE, CLOTH, GOWN, GOLD, LINEN, QUILT, SILK, SKIN, ULSTER, fist, limb, sideShoe, tube } from './parts.mjs';
+import { BLACK, CAPE, CLOTH, GOWN, GOLD, LINEN, QUILT, SILK, SKIN, ULSTER, limb, sideShoe, tube } from './parts.mjs';
+import { SHIRT, band, bones as grip, hand as draw, knob, BUILD } from './hands.mjs';
 import { GLOVES, MEDAL, gold } from './bodies.mjs';
 import { Figure, edges } from './figure.mjs';
 import { INK } from './kit.mjs';
@@ -13,9 +14,9 @@ import { plaid, stick } from './old-man.mjs';
 import { chineseSide, holmesSide, oldSide } from './profiles.mjs';
 
 const RAD = Math.PI / 180, DARK = '#1a0f1c', COAT = '#2b2831';
-/** `hip`: where the trunk turns; `lean`: how far it goes down; `head`, and `gaze`: how far the face and the look do; `far`: from the eye to the glass. */
+/** `turn`: how the fist points, when the wrist is straighter than the look of the glass would have it; `hip`: where the trunk turns; `lean`: how far it goes down; `head`, and `gaze`: how far the face and the look do; `far`: from the eye to the glass. */
 const POSES = {
-  high: { hip: [-10, 92], lean: 24, head: 9, gaze: 12, far: 25 },
+  high: { hip: [-10, 92], lean: 24, head: 9, gaze: 12, far: 33, turn: 30 },
   mid: { hip: [-16, 89], lean: 52, head: 42, gaze: 54, far: 27 },
   low: { hip: [-9, 51], lean: 46, head: 46, gaze: 62, far: 32, knee: true },
   paper: { hip: [-8, 93], lean: 12, head: 32, gaze: 47, far: 21, held: true },
@@ -63,7 +64,7 @@ function edgesOf(b, low) {
   const { at, hip: [x, y], knee } = b, back = [at(-5, 59), at(-11, 52), at(-14.6, 38), at(-13.4, 22), at(-12.6, 8), at(-13.4, -3)], front = [at(5.6, 58), at(9.6, 51), at(12, 38), at(10.6, 22), at(10.6, 10), at(11, 1)];
   if (!knee) { const h = y - 14 - low; back.push([x - 13.6, y - 22], [x - 14, y - 14 - h * .55], [x - 16, low + 2, 1]); front.push([x + 24, y - 20], [x + 33, y - 14 - h * .5], [x + 36, low + 3, 1]); return { back, front, hem: [[x - 6, low - 1.4], [x + 8, low - 2.4], [x + 23, low - .4]] }; }
   // On one knee: it falls over the calf behind, and before from the other knee, that stands up.
-  front.splice(4, 2, at(11.4, 17), [x + 15, y + 12]);
+  front.splice(4, 2, [x + 19.8, y + 12], [x + 22, y + 11.4]);
   const short = low > 45, l = short ? 22 : low > 35 ? 14 : 6; back.push([x - 17, y - 16], [x - 26, y - 29], [x - (short ? 27 : 38), short ? y - 36 : 5, 1]); front.push([x + 24, y + 11], [x + 46, y + 7], [x + 52, y - 8], [x + 51, l + 15, 1]);
   return { back, front, hem: short ? [[x - 14, y - 44], [x + 4, y - 40], [x + 20, y - 27], [x + 36, y - 25]] : [[x - 18, 0], [x + 2, -1.6], [x + 19, 1], [x + 27, l + 5], [x + 39, l + 9]] };
 }
@@ -80,12 +81,14 @@ function legs(f, b, D) {
   f.put({ x: x - 40, y: 19, turn: -64 }, () => foot(f, D)); const s = f.shape([[x - 11, y - 8], [x + 9, y - 8], [x + 13, y - 24], [x + 14.6, 12], [x + 11, 1.4], [x + 2, -1], [x - 18, 3.4], [x - 37, 11.4, 1], [x - 42, 22.4, 1], [x - 20, 18.4], [x - 9, 19], [x - 9.6, y - 24]], D.legs);
   f.shade(s, [[x - 16, y], [x - 3, y - 4], [x - 1, 22], [x + 2, 8], [x + 12, 5], [x + 12, -4], [x - 44, 4], [x - 40, 14], [x - 20, 12], [x - 14, 22]], { op: .4 });
 }
-/** An arm to a hand. `hand` draws it, at the end of the sleeve, and the wrist joins it if `at` says where it is; the cuff goes over that. */
-function arm(f, D, from, wrist, hand, { mid = elbow(from, wrist), w = 1, at } = {}) {
-  if (hand) { hand(); if (at) { const [x, y] = [at[0] - wrist[0], at[1] - wrist[1]], l = Math.hypot(x, y), n = [-y / l * 3, x / l * 3]; f.shape([[wrist[0] + n[0], wrist[1] + n[1], 1], [at[0] - x / l * 3 + n[0], at[1] - y / l * 3 + n[1], 1], [at[0] - x / l * 3 - n[0], at[1] - y / l * 3 - n[1], 1], [wrist[0] - n[0], wrist[1] - n[1], 1]], D.skin, { sw: .45 }); } } D.sleeve(f, [[...from, 6.8 * w], [...mid, 6.4 * w], [...wrist, 5 * w]]); const a = Math.atan2(wrist[1] - mid[1], wrist[0] - mid[0]) / RAD;
-  if (D.cuff) f.put({ x: wrist[0], y: wrist[1], turn: a }, () => D.cuff === LINEN ? f.shape([[-.6, 4.6, 1], [2.4, 4.4, 1], [2.4, -4.4, 1], [-.6, -4.6, 1]], LINEN, { sw: .5 }) : f.shape([[-8, 6, 1], [1, 5.6, 1], [1, -5.6, 1], [-8, -6, 1]], QUILT, { sw: .55 }));
-  if (D.wide) f.put({ x: wrist[0], y: wrist[1], turn: a }, () => gold(f, [[-1, 7.2], [.6, 0], [-1, -7.2]], 2.2));
+/** An arm and its hand: first the hand, then the sleeve that ends round the wrist, and its cuff. `spec` is the hand, as in hands.mjs. */
+function arm(f, D, from, spec, { mid, w = 1 } = {}) {
+  const s = { build: BUILD.holmes, skin: D.skin, glove: D.skin === GLOVES, size: .94, cuff: D.cuff === LINEN ? SHIRT : undefined, ...spec }; const [x, y] = grip(s).at; mid ??= elbow(from, [x, y]);
+  const h = draw(f, { ...s, elbow: [...mid, -2] }), end = h.sleeve(D.cuff === QUILT ? 4 : 2.9, 5); D.sleeve(f, [[...from, 6.8 * w], [...mid, 6.4 * w], end]);
+  if (D.cuff === QUILT) band(f, h, { from: 2.4, to: 11, r: 5.5, s: 5.9, fill: QUILT, sw: .55 }); if (D.wide) f.put({ x: end[0], y: end[1], turn: Math.atan2(end[1] - mid[1], end[0] - mid[0]) / RAD }, () => gold(f, [[-1, 7.2], [.6, 0], [-1, -7.2]], 2.2));
 }
+/** How a hand closes on the handle of the lens: the near one shows its back, the far one the fingers. `t`: which way it points. */
+const onHandle = (near, t) => ({ side: near ? 'right' : 'left', point: [Math.cos(t), Math.sin(t), .08], back: near ? [0, .14, .98] : [.05, .16, -.97], pose: 'rod' });
 
 /** One drawing. `hand` is where the lens is: in the near one or in the far one. */
 export function looking(f, dress, level, hand = 'near') {
@@ -95,18 +98,21 @@ function bent(f, dress, level, hand) {
   const D = DRESS[dress], b = bones(POSES[level]), { at, hip, knee } = b, { back, front, hem } = edgesOf(b, D.low);
   const aim = Math.atan2(b.hold[1] - b.shoulder[1], b.hold[0] - b.shoulder[0]) / RAD, S = b.shoulder, F = at(3, 48);
   // The arm with the lens. The near fist shows its back, of the far one one sees the fingers that close on the wood.
-  const lensArm = from => { const turn = -b.gaze * .5 + 6, r = turn * RAD, W = [b.hold[0] - 7.4 * Math.cos(r), b.hold[1] - 7.4 * Math.sin(r)]; arm(f, D, from, [W[0] - 1.2 * Math.cos(r), W[1] - 1.2 * Math.sin(r)], () => { lens(f, b); fist(f, ...b.hold, { turn, skin: D.skin }); f.put({ x: b.hold[0], y: b.hold[1], turn }, () => f.shape([[-8.6, 3, 1], [-4, 3.2, 1], [-4, -2.6, 1], [-8.6, -3, 1]], D.skin, { sw: .45 })); }); };
+  const lensArm = from => arm(f, D, from, { ...onHandle(hand === 'near', (POSES[level].turn ?? 6 - b.gaze * .6) * RAD), on: [b.hold, [.2, 7.6, -2.6]], hold: [{ at: [.2, 7.6, -2.6], draw: () => lens(f, b) }] });
   const top = knee ? [hip[0] + 41, hip[1] + 9] : level === 'mid' ? [hip[0] + 47, 86] : [hip[0] + 41, 89], foot = [top[0] + 5, 1];
   const otherArm = near => {
-    const from = near ? S : F;
+    const from = near ? S : F, side = near ? 'right' : 'left';
     if (POSES[level].held) {
       const g = b.gaze * RAD, [x, y] = [b.glass[0] + Math.cos(g) * 11, b.glass[1] - Math.sin(g) * 11 - (level === 'paper' ? 8 : 0)]; if (D.cane) cane(f, dress, [hip[0] + 40, 118], [hip[0] - 50, 134]);
-      arm(f, D, from, [x - 8.4, y - 5.4], () => { if (level === 'paper') f.put({ x, y: y + 9, turn: -b.gaze + 16 }, () => { f.shape([[-4.4, -10.4, 1], [3.4, -9.4, 1], [4.6, 10, 1], [-3.4, 9, 1]], LINEN, { sw: .5 }); f.lines([6.4, 3.9, 1.4, -1.1, -3.6].map(v => [[-2.4, v], [3, v + .7]]), { sw: .4, op: .7 }); }); fist(f, x, y, { turn: 24, skin: D.skin }); }, { at: [x, y] }); return;
+      // The palm is towards his face: the thumb is on the side that he reads.
+      if (level === 'hand') { arm(f, D, from, { side, on: [[x, y], [1.6, 12.6, -4.2]], point: [.5, .8, .2], back: near ? [.72, -.52, .2] : [.5, -.45, .74], pose: 'pen' }); return; }
+      const sheet = () => f.put({ x, y: y + 9, turn: -b.gaze + 16 }, () => { f.shape([[-4.4, -10.4, 1], [3.4, -9.4, 1], [4.6, 10, 1], [-3.4, 9, 1]], LINEN, { sw: .5 }); f.lines([6.4, 3.9, 1.4, -1.1, -3.6].map(v => [[-2.4, v], [3, v + .7]]), { sw: .4, op: .7 }); });
+      arm(f, D, from, { side, on: [[x, y + 1], [1, 9, -2]], point: [.42, .88, .1], back: near ? [.86, -.4, .3] : [.62, -.3, .72], pose: 'page', hold: [{ at: [1, 9, -2], draw: sheet }] }); return;
     }
-    if (knee) { const k = [hip[0] + 36, hip[1] + 8.6]; arm(f, D, from, [k[0] - 8, k[1] + 3], () => fist(f, k[0], k[1] + 1, { turn: -14, skin: D.skin }), { at: k }); return; }
-    if (D.cane) { arm(f, D, from, [top[0] - 6.4, top[1] + 5.6], () => { cane(f, dress, top, foot); fist(f, top[0] - .4, top[1] + 1.6, { turn: -24, skin: D.skin }); }, { at: top }); return; }
-    // Behind his back: of the far arm nothing shows.
-    if (near) arm(f, D, from, at(-13, 12), null, { mid: at(-19, 25), w: .96 });
+    if (knee) { arm(f, D, from, { side, on: [[hip[0] + 38, hip[1] + 9], [0, 9, -2.2]], point: [.84, -.5, .2], back: [.42, .78, .46], pose: 'drape' }); return; }
+    if (D.cane) { arm(f, D, from, { side, point: [.8, -.46, .38], back: [.4, .8, .44], pose: 'drape', round: { c: top, r: dress === 'old-man' ? 2.9 : 3.4, rod: [.06, -1] }, hold: [{ draw: () => cane(f, dress, top, foot) }] }); return; }
+    // On his hip, the elbow behind him: of the far arm nothing shows.
+    if (near) { const w = at(-8, 13), p = at(3, 1.4); arm(f, D, from, { side, at: w, point: [p[0] - w[0], p[1] - w[1], 2.4], back: [0, .1, 1], pose: 'hip' }, { mid: at(-25, 29), w: .96 }); }
   };
   if (hand === 'near') otherArm(false); else lensArm(F);
   legs(f, b, D);
@@ -121,7 +127,7 @@ function bent(f, dress, level, hand) {
 const elbowOf = (b, hand, top) => elbow(b.shoulder, hand === 'near' ? [b.hold[0] - 8, b.hold[1]] : b.knee ? [b.hip[0] + 28, b.hip[1] + 11] : [top[0] - 6, top[1] + 5]);
 function cane(f, dress, a, b) {
   if (dress === 'old-man') { stick(f, a, b); return; } const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
-  f.line([a, b], { sw: 2.5 }).line([a, [b[0] - u[0], b[1] - u[1]]], { sw: 1.4, stroke: '#6d4122' }); f.line([[b[0] - 3 * u[0], b[1] - 3 * u[1]], b], { sw: 2, stroke: GOLD }); f.dot(...a, 3, GOLD, .5);
+  f.line([a, b], { sw: 2.5 }).line([a, [b[0] - u[0], b[1] - u[1]]], { sw: 1.4, stroke: '#6d4122' }); f.line([[b[0] - 3 * u[0], b[1] - 3 * u[1]], b], { sw: 2, stroke: GOLD }); knob(f, a, 3.4, GOLD, { rod: u });
 }
 function gown(f, b, coat, back, front) {
   const { at } = b, l = [front[1], front[2], front[3], front[4], front[5], ...front.slice(6)], inner = l.map(([x, y], i) => b.knee && i === 3 ? at(6.4, 20) : i < 5 && !(b.knee && i > 3) ? at([4.6, 5.4, 4.6, 5, 5.4][i], [51, 38, 22, 10, 1][i]) : [x - 5.4, y - (b.knee ? 5 : 0)]);

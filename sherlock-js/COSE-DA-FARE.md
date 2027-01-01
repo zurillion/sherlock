@@ -97,6 +97,9 @@ testuale, e forse nemmeno la tastiera.
   - [x] **Le maniche coprivano i baveri**, difetto trovato da chi gioca il 1º gennaio 2027 guardando Holmes in vestaglia. La
     manica cominciava con un’estremità tonda disegnata sopra il petto. Ora è cucita alla spalla. Corretti anche Watson,
     Lestrade, Straker, Basil, il maggiore, i due agenti, il cinese, il vecchio, i cabbie, la cameriera e la cuoca.
+  - [x] **Mani e polsini**, revisione chiesta da chi gioca il 1º gennaio 2027: dita di numero sbagliato, pose aperte che nessuno
+    terrebbe, polsini vuoti, la sigaretta di Basil al contrario. Rifatte tutte, nelle 75 pose del catalogo e in quelle con la
+    lente, con uno scheletro in tre dimensioni (`illustrated/art/hands.mjs`) e una misura diversa per ogni personaggio.
   - [ ] **Che cos’altro cambia mano**: tutte le figure in piedi e sedute si girano riflettendole (`flip` in
     `illustrated/art/cast.mjs`; il disegno lo sa da `back`). Da guardare il bastone di Basil e del maggiore, ciò che gli altri
     tengono in mano, le abbottonature e la fede di Mrs Jones.

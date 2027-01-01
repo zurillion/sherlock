@@ -1,5 +1,4 @@
 // What the bodies share: colours, limbs, hands, shoes, neck and cloth.
-import { INK } from './kit.mjs';
 import { edges } from './figure.mjs';
 
 export const SKIN = '#e9bd94', RUDDY = '#e6b08a', LINEN = '#f3ead6', GOLD = '#d8b04c', BLACK = '#1b181f';
@@ -7,23 +6,32 @@ export const GOWN = '#6f7f96', QUILT = '#27305a', CLOTH = '#3a3440', CAPE = '#a5
 
 /** A sleeve, a trouser leg: the left side of it in shade. A sleeve grows out of the
  *  shoulder: it begins at the armhole, a thin seam, and its inner edge is drawn only from the armpit down. */
-export function tube(f, points, fill, { tone = .24, gap = 1.6, op = .45, k = .1, sleeve = false, pattern } = {}) {
-  const [a, b] = edges(points), down = points.at(-1)[1] < points[0][1], left = down ? b : a; let [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b];
+export function tube(f, points, fill, { tone = .24, gap = 1.6, op = .45, k = .1, sleeve = false, pattern, end = 0 } = {}) {
+  const [a, b] = edges(points), hem = rim(points, end), down = points.at(-1)[1] < points[0][1], left = down ? b : a; let [outer, armpit] = points[0][0] < 0 ? [b, a] : [a, b];
   // A sleeve is sewn to the coat: it begins at the armhole, from the top of the shoulder to the armpit, and never covers the lapel.
   // `whole`: one whose beginning is hidden by something else keeps its whole length.
   const top = sleeve && sleeve !== 'whole' && f.shoulder(fill, points[0], outer, [...outer, ...[...armpit].reverse()]); if (top) { outer = [...top, ...outer.slice(1)]; armpit = [[armpit[1][0], armpit[1][1], 1], ...armpit.slice(2)]; }
-  const s = f.shape(top ? [...outer, ...[...armpit].reverse()] : [...a, ...[...b].reverse()], fill, { sw: sleeve ? 0 : .62 });
+  const s = f.shape(top ? [...outer, ...(outer.at(-1)[0] === a.at(-1)[0] && outer.at(-1)[1] === a.at(-1)[1] ? hem : [...hem].reverse()), ...[...armpit].reverse()] : [...a, ...hem, ...[...b].reverse()], fill, { sw: sleeve ? 0 : .62 });
   if (pattern) pattern(s);
   const mid = points.map(([x, y, w], i) => [x + (left[i][0] - x) * k, y + (left[i][1] - y) * k]), out = points.map(([x, y], i) => [x + (left[i][0] - x) * 1.7, y + (left[i][1] - y) * 1.7]);
   f.shade(s, [...out, ...mid.reverse()], { tone, gap, op, sw: sleeve ? 0 : .62 });
-  if (sleeve) { if (top && !pattern) { const p = outer[0], q = armpit[0]; f.line([p, [(p[0] + q[0]) * .47, (p[1] + q[1]) / 2], q], { sw: .4, op: .75 }); } f.line(outer, { sw: .62 }).line(top ? armpit : armpit.slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 }); }
+  if (sleeve) { if (top && !pattern) { const p = outer[0], q = armpit[0]; f.line([p, [(p[0] + q[0]) * .47, (p[1] + q[1]) / 2], q], { sw: .4, op: .75 }); } f.line(outer, { sw: .62 }).line(top || sleeve === 'forearm' ? armpit : armpit.slice(1), { sw: .62 }).line([a.at(-1), ...hem, b.at(-1)], { sw: .62 }); }
   return s;
 }
+/** The round opening of a sleeve, seen a little aslant: `end` is how much the forearm goes away from us (more than nothing) or
+ *  comes from behind (less), the third part of its direction. */
+function rim(points, end) {
+  if (!end) return []; const [x, y, w] = points.at(-1), [u, v] = points.at(-2), l = Math.hypot(x - u, y - v) || 1, dx = (x - u) / l, dy = (y - v) / l, k = Math.max(-.62, Math.min(.62, end)) * w * .96;
+  return [-.62, 0, .62].map(t => [x + dy * t * w * 1 + dx * k * Math.sqrt(1 - t * t), y - dx * t * w + dy * k * Math.sqrt(1 - t * t)]);
+}
 /** An arm that bends: the sleeve down to the elbow, then the forearm over it. The two share the elbow, a circle. */
-export function bent(f, upper, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6 } = {}) {
-  tube(f, [...upper, [ex, ey, r]], cloth, { sleeve: true, tone, gap });
+export function bent(f, upper, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6, end = 0 } = {}) {
+  tube(f, [...upper, [ex, ey, r]], cloth, { sleeve: true, tone, gap }); return forearm(f, [ex, ey, r], fore, cloth, { tone, gap, end });
+}
+/** The forearm alone, round at the elbow. */
+export function forearm(f, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6, end = 0 } = {}) {
   const points = [[ex, ey, r], ...fore], [a, b] = edges(points), l = Math.hypot(fore[0][0] - ex, fore[0][1] - ey), dx = (fore[0][0] - ex) / l * r, dy = (fore[0][1] - ey) / l * r, k = Math.SQRT1_2, round = p => p.slice(0, 2);
-  const s = f.shape([round(a[0]), ...a.slice(1), ...[...b].reverse().slice(0, -1), round(b[0]), [ex + (dy - dx) * k, ey - (dx + dy) * k], [ex - dx, ey - dy], [ex - (dx + dy) * k, ey + (dx - dy) * k]], cloth);
+  const s = f.shape([round(a[0]), ...a.slice(1), ...rim(points, end), ...[...b].reverse().slice(0, -1), round(b[0]), [ex + (dy - dx) * k, ey - (dx + dy) * k], [ex - dx, ey - dy], [ex - (dx + dy) * k, ey + (dx - dy) * k]], cloth);
   const side = (a[1][0] + a[1][1] * .4 < b[1][0] + b[1][1] * .4 ? a : b).map(round), mid = points.map(([x, y], i) => [x + (side[i][0] - x) * .1, y + (side[i][1] - y) * .1]), out = points.map(([x, y], i) => [x + (side[i][0] - x) * 1.7, y + (side[i][1] - y) * 1.7]);
   const e = [ex - dx * 1.6, ey - dy * 1.6]; f.shade(s, [...out, ...mid.reverse(), e], { tone, gap, op: .45 }); return s;
 }
@@ -38,71 +46,6 @@ export function limb(f, points, fill, { tone = .22, gap = 1.5, op = .42, pattern
   f.shade(s, [...out, ...mid.reverse()], { tone, gap, op, sw });
   if (set) f.line([...set, ...plain(outer).slice(1)], { sw: .62 }).line(plain(armpit).slice(1), { sw: .62 }).line([a.at(-1), b.at(-1)], { sw: .62 });
   return s;
-}
-/** A closed hand seen from the back; origin in its middle, knuckles to the right. */
-export function fist(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
-  f.put({ x, y, turn, flip }, () => {
-    f.shape([[-5, 3], [-1, 4.4], [3, 4], [4.8, 2], [5, -1.4], [3.6, -4], [0, -4.2], [-3.4, -3.4], [-5, -2.4]], skin, { sw: .5 });
-    f.lines([[[1.2, 1.9], [3.4, 1.7], [4.9, 1.6]], [[1, -.3], [3.4, -.5], [5, -.5]], [[1, -2.3], [3, -2.5], [4.4, -2.7]]], { sw: .36 }).line([[-2.4, 3.6], [.6, 2.6], [2.6, 3]], { sw: .36 });
-  });
-}
-/** A hand that hangs, or lies over the end of an armrest: the back of it, the fingers down and
- *  the thumb to the right. Origin at the wrist; about 17 long, less with the fingers curled. */
-export function hand(f, x, y, { turn = 0, flip = false, skin = SKIN, curl = 0, size = 1 } = {}) {
-  f.put({ x, y, turn, flip, size }, () => {
-    const L = 1 - curl * .3, back = [[-3.1, 1.6, 1], [3, 1.6, 1], [3.9, -3], [4.5, -8.6], [2, -9.8], [-2.6, -9.6], [-4.5, -8], [-3.9, -3]];
-    const s = f.shape(back, skin, { sw: .5 }); f.shade(s, [[-6, 2], [-1.8, 2], [-2.6, -10], [-6, -10]], { op: 0, tone: .14, sw: .5 });
-    for (const [a, w, l, k] of [[-3.3, 1.12, 5.4, -.5], [3.3, 1.22, 6.6, .3], [-1.2, 1.2, 7, -.2], [1.1, 1.25, 7.6, 0]]) {
-      const e = -8.2 - l * L, m = -8.2 - l * L * .5, o = [[a - w, -7.6, 1], [a - w * 1.04 + k * .4, m], [a - w * .8 + k, e + .6], [a + k, e], [a + w * .8 + k, e + .6], [a + w * 1.04 + k * .4, m], [a + w, -7.6, 1]];
-      f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .44 }); f.line([[a - w * .6 + k * .4, m + .3], [a + w * .6 + k * .4, m + .3]], { sw: .26, op: .7 });
-    }
-    f.shape([[2.2, -.6], [4.8, -2.6], [6.5, -6], [6.7, -9.4], [5.4, -10.4], [4.2, -8.6], [3.4, -5.6]], skin, { sw: .46 }); f.shape([[1.9, 0], [3.4, -1.6], [3.5, -5], [1.4, -4]], skin, { sw: 0 });
-    f.lines([[[-3, -7.4], [-2.4, -6.7], [-1.8, -7.4]], [[-.6, -7.5], [0, -6.8], [.6, -7.5]], [[1.7, -7.4], [2.3, -6.8], [2.9, -7.4]]], { sw: .28, op: .75 });
-  });
-}
-/** A hand closed round something upright, a pipe or a stick: the forefinger on top, the back of
- *  the hand to the right, the wrist at (wx, wy). Origin on the thing itself, between the fingers. */
-export function grip(f, x, y, { wx = 4, wy = -13, turn = 0, flip = false, skin = SKIN, size = 1, thumb = true } = {}) {
-  f.put({ x, y, turn, flip, size }, () => {
-    const up = wy > 0; if (thumb) f.shape([[1, 2.4], [-1.4, 5.4], [-2.6, 8], [-1.4, 9.2], [.6, 8], [3.6, 5]], skin, { sw: .46 });
-    const s = f.shape(up ? [[wx - 3, wy, 1], [wx + 3, wy, 1], [7.4, 4], [7.2, -2], [5.4, -5], [1.4, -5], [1, 3]] : [[1.4, 4.8], [4.8, 5.2], [7.2, 2.4], [7.6, -3], [wx + 3, wy, 1], [wx - 3, wy, 1], [1, -5.4]], skin, { sw: .5 });
-    f.shade(s, up ? [[5.4, wy], [4.8, 4], [5, -6], [10, -6], [10, wy]] : [[5, 6], [5.4, 0], [wx + 1, wy - 1], [12, wy], [12, 6]], { op: 0, tone: .14, sw: .5 });
-    for (const [i, l] of [6.2, 6.9, 6.5, 5.3].entries()) { const b = 3.7 - i * 2.45, r = 4.9 - i * .15; const o = [[r, b + 1.2, 1], [r - l * .5, b + 1.35], [r - l - 1.4, b + .95], [r - l - 2.1, b - .1], [r - l - 1.3, b - 1.1], [r - l * .5, b - 1.2], [r, b - 1.15, 1]]; f.shape(o, skin, { sw: 0 }); f.line(o, { sw: .44 }); f.line([[r - l * .62, b + .8], [r - l * .58, b - .7]], { sw: .26, op: .7 }); }
-  });
-}
-/** The hand that lies over the knob: the wrist to the left, the knuckles in a row that goes away from us,
- *  the four fingers bent down over the wood, the little one nearest. Origin on the knob. */
-export function resting(f, x, y, { turn = 0, size = 1, skin = SKIN } = {}) {
-  f.put({ x, y, turn, size }, () => {
-    const s = f.shape([[-11, 3.5, 1], [-6, 4.6], [-1, 6], [4, 6.9], [8, 6.2], [9.6, 4], [8.6, 1], [4, -1.4], [-.4, -2.4], [-4, -3.4], [-11, -3.4, 1]], skin, { sw: .5 });
-    f.shade(s, [[-12, -.8], [-5, -1], [-1, .4], [1, -4], [-12, -7]], { op: 0, tone: .16, sw: .5 });
-    for (const [a, b, l, w] of [[8.3, 4.2, 6.6, 1.25], [5.9, 4.1, 8, 1.4], [3.2, 3.1, 7.8, 1.42], [.5, 1.7, 6.4, 1.3]]) {
-      const o = [[a - w, b, 1], [a - w * .72, b - l * .45], [a - w * .5, b - l + .9], [a + w * .3, b - l], [a + w * 1.15, b - l + .9], [a + w * 1.3, b - l * .45], [a + w, b, 1]];
-      const q = f.shape(o, skin, { sw: 0 }); f.inside(q, () => f.shape([[a - w * 2, b + 1], [a - w * .3, b + 1], [a + w * .1, b - l * .5], [a + w * .2, b - l - 1], [a - w * 2, b - l - 1]], '#1a0f1c', { sw: 0, op: .13 }), { sw: 0 }); f.line(o, { sw: .44 });
-      f.line([[a - w * .4, b - l * .5], [a + w * .7, b - l * .46]], { sw: .26, op: .7 }).line([[a - w * .8, b + .2], [a, b + 1], [a + w * .8, b + .3]], { sw: .3, op: .8 });
-    }
-    f.lines([[[-7, 2.9], [-3, 3.6], [-.4, 3]], [[-6, 1], [-3, 1.2], [-1.2, .9]], [[-3.6, 4.7], [.4, 5.2], [2.6, 4.8]]], { sw: .28, op: .7 });
-  });
-}
-/** The same hand seen from in front, at the end of an arm that hangs: the palm on the knob, the four fingers
- *  down over it towards us, the thumb on the side of the body. Origin on the top of the knob; the wrist is 10 above. */
-export function atop(f, x, y, { turn = 0, flip = false, size = 1, skin = SKIN, lean = 0 } = {}) {
-  f.put({ x, y, turn, flip, size }, () => {
-    f.shape([[3, 4.6], [5.4, 2.6], [6.6, -.6], [6.2, -4], [4.8, -5.6], [3.5, -4.6], [3.6, -1.6], [2.4, .6]], skin, { sw: .5 });
-    const s = f.shape([[lean - 3, 10.4, 1], [lean + 3, 10.4, 1], [lean * .4 + 3.9, 6.6], [5, 3], [4.8, .4], [0, -.6], [-4.8, .2], [-5.2, 2.6], [lean * .4 - 4, 6.4]], skin, { sw: .5 }); f.shade(s, [[lean - 6, 11], [lean - 1.2, 11], [-2.2, 5], [-2.4, -2], [-8, -2]], { op: 0, tone: .15, sw: .5 });
-    for (const [a, l, w, k] of [[-3.75, 5.4, 1.12, .7], [3.55, 6.7, 1.25, -.8], [-1.35, 6.9, 1.25, .35], [1.15, 7.5, 1.28, -.2]]) {
-      const b = 2.5 - Math.abs(a) * .12, o = [[a - w, b, 1], [a - w * 1.06, b - l * .45], [a - w * .86 + k, b - l + .9], [a + k, b - l], [a + w * .86 + k, b - l + .9], [a + w * 1.06, b - l * .45], [a + w, b, 1]], q = f.shape(o, skin, { sw: 0 });
-      f.inside(q, () => f.shape([[a - 3, b + 1], [a - w * .3, b + 1], [a - w * .1, b - l * .5], [a + k - w * .1, b - l - 1], [a - 3, b - l - 1]], '#1a0f1c', { sw: 0, op: .13 }), { sw: 0 }); f.line(o, { sw: .44 });
-      f.line([[a - w * .7 + k * .3, b - l * .5], [a + k * .3, b - l * .55], [a + w * .7 + k * .3, b - l * .5]], { sw: .26, op: .7 }).line([[a - w * .7, b + .2], [a, b + 1.1], [a + w * .7, b + .2]], { sw: .3, op: .8 });
-    }
-  });
-}
-/** An open hand lying on something, fingers to the right. */
-export function palm(f, x, y, { turn = 0, flip = false, skin = SKIN } = {}) {
-  f.put({ x, y, turn, flip }, () => {
-    f.shape([[-5, 3], [-1, 4], [4, 3.6], [9, 2.6], [11.6, 1], [11.8, -1], [10.4, -3], [6, -3.6], [2, -4.6], [-2, -3.6], [-5, -2.6]], skin, { sw: .5 });
-    f.lines([[[3.6, 1.6], [7, 1.4], [11.4, .4]], [[3.6, -.6], [7, -.8], [11.4, -1]], [[-1.6, -2.6], [2, -2.4], [5.4, -2.2]]], { sw: .34 });
-  });
 }
 /** A shoe seen from the front and turned a little to the right; origin at the ankle, sole 8 below. */
 export function shoe(f, x, y, { fill = BLACK, flip = false, turn = 0, size = 1 } = {}) {

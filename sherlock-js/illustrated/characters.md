@@ -48,8 +48,8 @@ Blaze*.
   più lontano da noi, e l’occhio da quella parte spunta da dietro; il sopracciglio vicino resta staccato.
 - **In casa**: veste da camera grigio-azzurra, risvolti e polsini trapuntati blu
   notte, cordone d’oro; colletto bianco, cravatta cremisi; pantaloni scuri,
-  pantofole. In piedi, una mano stringe il fornello della pipa; l’altra è infilata nella
-  tasca, con il pollice fuori.
+  pantofole. In piedi, quattro dita avvolgono il fornello della pipa; l’altra mano è infilata nella
+  tasca.
 - **Sul pianerottolo**: finanziera nera, panciotto grigio con la catena, pantaloni grigi,
   la stessa cravatta cremisi; una mano sul risvolto. Si cambia in camera, prima di uscire.
 - **In strada**: mantello inverness di tweed bruno chiaro con mantellina, e
@@ -401,8 +401,16 @@ e per entrambe le poltrone.
   poltrona, in metri, e li mette sulla pagina la stessa prospettiva che disegna lei. Le cosce
   vengono in avanti sul cuscino, gli stinchi scendono dal bordo.
 - **Collo** più stretto della mandibola, con la nuca incavata sotto i capelli.
-- **Mani** con quattro dita e il pollice dalla parte giusta: verso il corpo se il braccio
-  pende, in alto se la mano stringe qualcosa.
+- **Mani**: un solo scheletro in tre dimensioni (`art/hands.mjs`), con le ossa e le giunture in centimetri, girato come serve
+  e portato sul foglio. Così le dita sono sempre cinque, il pollice sta dalla parte giusta e lo scorcio è quello del braccio.
+  - **Ognuno ha le sue** (`BUILD`): lunghe e sottili Holmes, Basil, Daphne e Tricia; larghe e tozze Straker, il maggiore,
+    i cabbie, l’agente 12 e la cuoca; grandi e nodose il giardiniere e l’agente 11.
+  - **Una cosa impugnata sta fra le dita e il palmo**: si disegna dopo ciò che ha dietro e prima di ciò che ha davanti.
+    Nessun dito la attraversa. Dove entra fino alla radice del pollice, pollice e mano restano un pezzo solo, senza una linea in mezzo.
+  - **Sul pomo** del bastone le dita si chiudono finché lo toccano, quindi la presa segue la misura del pomo.
+  - **Il polsino** è un anello intorno al polso, e dentro si vede la fodera, mai il vuoto. Se l’avambraccio viene verso di
+    noi, la manica sta tutta dietro la mano.
+  - **In tasca** la mano sparisce sotto il bordo, pollice compreso.
 - **In piedi il giornale è piegato sotto il braccio**: il braccio lo tiene contro il fianco,
   l’avambraccio viene avanti e la mano ne regge il bordo, con la testata in vista.
 - **Il giornale** ha due pagine che si piegano dalla costola. La prima pagina, vista da fuori,

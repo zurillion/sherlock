@@ -6,6 +6,7 @@ import { SCENES, LIGHTS } from '../illustrated/art/scenes.mjs';
 import { PORTRAITS, catalogue } from '../illustrated/art/portraits.mjs';
 import { Scene } from '../illustrated/art/kit.mjs';
 import { Figure, within } from '../illustrated/art/figure.mjs';
+import { BUILD, POSES, VIEW, bones } from '../illustrated/art/hands.mjs';
 import { PASSENGER, RIDING, STANDING } from '../illustrated/art/bodies.mjs';
 import { audit } from '../illustrated/check.mjs';
 import { Stock } from '../illustrated/art/stock.mjs';
@@ -116,8 +117,8 @@ test('Holmes keeps his cane in the left hand, whichever way he looks', async () 
 });
 
 test('No sleeve covers the collar, the lapels or the apron of the one who wears it', () => {
-  // For each cloth, what is sewn or pinned over it, and for how many centimetres from its top no arm may hide it.
-  const OVER = { '#6f7f96': { '#27305a': 26 }, '#2b2831': { '#1c1a22': 26 }, '#8a5e3a': { '#9a6b43': 26 }, '#2b3654': { '#1d2438': 26 }, '#c3ad87': { '#d2be9a': 26, '#b59d75': 26 }, '#1f4e58': { '#163942': 26 }, '#23263a': { '#6a4428': 26 }, '#a4532b': { '#8a4222': 26 }, '#b79cba': { '#cbb88f': 10 }, '#6f86a6': { '#f6f0e2': 16 } };
+  // For each cloth, what is sewn or pinned over it, and for how many centimetres from its top no arm may hide it. Lower down, a forearm raised before the chest may.
+  const OVER = { '#6f7f96': { '#27305a': 26 }, '#2b2831': { '#1c1a22': 26 }, '#8a5e3a': { '#9a6b43': 26 }, '#2b3654': { '#1d2438': 26 }, '#c3ad87': { '#d2be9a': 26, '#b59d75': 26 }, '#1f4e58': { '#163942': 26 }, '#23263a': { '#6a4428': 25 }, '#a4532b': { '#8a4222': 26 }, '#b79cba': { '#cbb88f': 10 }, '#6f86a6': { '#f6f0e2': 16 } };
 // On the armchairs the figures take their measures from the scene: they are left out.
   const poses = Object.entries({ STANDING, RIDING, PASSENGER }).flatMap(([set, group]) => Object.entries(group).flatMap(([who, all]) => typeof all === 'function' ? [[`${set} ${who}`, all]] : Object.entries(all).map(([pose, draw]) => [`${set} ${who} ${pose}`, draw])));
   const seen = new Set(), wrong = [];
@@ -132,6 +133,21 @@ test('No sleeve covers the collar, the lapels or the apron of the one who wears 
   assert.deepEqual(wrong, []); assert.deepEqual([...seen].sort(), ['basil', 'cook', 'holmes', 'lestrade', 'maid', 'major', 'watson']);
 });
 
+test('Every hand has four fingers and a thumb on its own side, and its bones keep their length however it closes', () => {
+  const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), long = h => [...h.fingers, h.thumb].map(({ joints }) => joints.slice(1).map((p, i) => far(p, joints[i])));
+  for (const [who, build] of Object.entries(BUILD)) {
+    const own = long(bones({ build, point: [0, 1, 0], back: [0, 0, 1] }));
+    for (const [view, spec] of Object.entries(VIEW)) for (const pose of Object.keys(POSES)) {
+      const h = bones({ build, ...spec, pose }), name = `${who} ${view} ${pose}`; assert.equal(h.fingers.length, 4, name);
+      long(h).forEach((l, i) => l.forEach((v, k) => assert.ok(Math.abs(v - own[i][k]) < 1e-6, name)));
+      // With the back towards us and the fingers up, the thumb of a right hand is on our left.
+      const [x] = bones({ build, side: spec.side, pose, point: [0, 1, 0], back: [0, 0, 1] }).thumb.joints[1]; assert.equal(Math.sign(x), spec.side === 'right' ? -1 : 1, name);
+    }
+    // Over a knob of any size no finger goes into it.
+    for (const r of [1.6, 2.4, 3.2]) { const c = [0, 0], h = bones({ build, side: 'left', round: { c, r }, point: [.72, -.34, .6], back: [.2, .9, .4] }); for (const { joints } of h.fingers) assert.ok(joints.slice(1).every(p => far(p, h.C) > r * .96), `${who} ${r}`); }
+  }
+  assert.ok(new Set(Object.values(BUILD).map(b => JSON.stringify(b))).size === Object.keys(BUILD).length, 'two people have the same hands');
+});
 test('Every way of holding a cane belongs to somebody the page can ask for', async () => {
   for (const scene of SCENES) { const open = []; for (const [tag] of (await image(scene)).matchAll(/<g\b[^>]*>|<\/g>/g)) { if (tag === '</g>') { open.pop(); continue; } if (!tag.endsWith('/>')) open.push(tag); if (tag.includes('data-grip=')) assert(open.some(t => t.includes('data-who=')), `${scene.key}: a cane of nobody`); } }
 });

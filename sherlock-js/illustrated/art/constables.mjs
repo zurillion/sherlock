@@ -3,7 +3,8 @@
 // the helmet is the one the game knows them by. Centimetres, y upwards, feet at the origin.
 // The uniform is that of two photographs of 1891: see ACCURATEZZA-STORICA.md.
 import { ear } from './heads.mjs';
-import { BLACK, NAVY, fist, hand, neck, shoe, tube } from './parts.mjs';
+import { POSES, VIEW, folded, hand, reach, BUILD } from './hands.mjs';
+import { BLACK, NAVY, neck, shoe, tube } from './parts.mjs';
 
 const TROUSER = '#20263c', METAL = '#d9d7cf', LEATHER = '#17151a', SHEEN = '#7483b4', WHITE = '#f6f0e2', GLOVE = '#efe9da', BRASS = '#c79a3f', CAPE = '#1e2439', DARK = '#1a0f1c';
 
@@ -90,8 +91,8 @@ const chain = (f, points) => { f.line(points, { sw: 1.15 }); f.line(points, { sw
 function band(f, x, y, half, turn = 0) { f.put({ x, y, turn }, () => { const b = f.shape([[-half, 6.4, 1], [0, 5.8], [half, 6.4, 1], [half, 0, 1], [0, -.7], [-half, 0, 1]], WHITE, { sw: .5 }); f.inside(b, () => { for (let i = -half + 1.3; i < half; i += 2.6) f.line([[i, -2], [i, 8]], { sw: 1.25, stroke: '#33508f' }); f.shape([[-half - 1, 8], [-half * .5, 8], [-half * .5, -2], [-half - 1, -2]], DARK, { sw: 0, op: .14 }); }, { sw: .5 }); }); }
 /** The clasp: two rings and a snake between them. */
 const clasp = (f, x, y) => { for (const d of [-2.7, 2.7]) { f.dot(x + d, y, 2, METAL, .45); f.dot(x + d, y, .8, '#a9a69c', .25); } f.line([[x - 1.5, y + .9], [x, y - .9], [x + 1.5, y + .9]], { sw: 1.4 }).line([[x - 1.5, y + .9], [x, y - .9], [x + 1.5, y + .9]], { sw: .8, stroke: METAL }); };
-/** A glove whose cuff does not meet the sleeve: in between, the wrist. */
-function glove(f, x, y, o = {}) { f.shape([[x - 2.3, y + 5, 1], [x + 2.3, y + 5, 1], [x + 2.4, y - 1, 1], [x - 2.4, y - 1, 1]], '#efc7a6', { sw: .45 }); hand(f, x, y, { skin: GLOVE, ...o }); f.line([[x - 3, y + .7], [x + 3, y + .7]], { sw: .4 }); }
+/** Gloves whose cuffs do not meet the sleeves: in between, the wrist. Without them, the hands of a boy. */
+const PALE = '#efc7a6', PAIR = { build: BUILD.eleven, skin: GLOVE, glove: true, size: .92, cuff: [{ from: 3.2, to: 8, r: 2.3, fill: PALE }, { from: .8, to: 3.4, r: 2.6, fill: GLOVE }] }, SHORT = { gap: 5.4, w: 4.9 };
 
 /** The long legs and the tunic of Eleven, that he has not filled yet. */
 function elevenLegs(f) {
@@ -108,28 +109,30 @@ function elevenTunic(f) {
   neck(f, .2, 165, '#efc7a6', 4.8); f.line([[2, 163.8], [3.3, 162.2], [2.6, 160.6]], { sw: .4, op: .85 });
   const c = f.shape([[-7.4, 162.4], [-6.8, 156.6], [0, 153.8], [4.2, 154.4], [6.8, 157], [7.2, 161.6], [4, 158.6], [-1, 158.2]], NAVY); f.shade(c, [[-11, 165], [-5.4, 161], [-5, 152], [-11, 152]], { tone: .32, op: 0 }); digits(f, -4.9, 156, '11', 2.6, { sw: .5, slant: -.5 });
 }
-const nearArm = f => { tube(f, [[-12.2, 151, 5.6], [-18.6, 138, 6], [-20.4, 119, 5.7], [-20, 101, 5.2]], NAVY, { tone: .32, sleeve: true }); f.lines([[[-23, 126], [-19.4, 123], [-16, 124]], [[-24.4, 120], [-20, 118.4]]], { sw: .42, stroke: SHEEN, op: .9 }); f.line([[-25, 104.6], [-15, 104.4]], { sw: .5, stroke: SHEEN }); glove(f, -20, 96.6, { turn: -2, curl: .15 }); };
+const nearArm = f => { reach(f, { ...VIEW.hangNear, ...PAIR, at: [-20.2, 95.2], elbow: [-20.4, 119, -3], pose: 'loose' }, (end, z) => tube(f, [[-12.2, 151, 5.6], [-18.6, 138, 6], [-20.4, 119, 5.7], ...end], NAVY, { tone: .32, sleeve: true, end: z }), SHORT); f.lines([[[-23, 126], [-19.4, 123], [-16, 124]], [[-24.4, 120], [-20, 118.4]]], { sw: .42, stroke: SHEEN, op: .9 }); f.line([[-25, 104.6], [-15, 104.4]], { sw: .5, stroke: SHEEN }); };
 /** On duty: heels together, chest out, chin up. Nobody has told him he may breathe. */
 export function elevenStanding(f) {
   elevenLegs(f);
-  tube(f, [[11.4, 151.4, 5.2], [17, 138, 5.6], [18.4, 120, 5.4], [18, 103, 4.9]], NAVY, { tone: .3, sleeve: true }); band(f, 18, 103.6, 5.4); glove(f, 18.2, 98.6, { flip: true, turn: 2, curl: .15 });
+  reach(f, { ...VIEW.hangFar, ...PAIR, at: [18.2, 97], elbow: [18.4, 120, 2], pose: 'loose' }, (end, z) => tube(f, [[11.4, 151.4, 5.2], [17, 138, 5.6], [18.4, 120, 5.4], ...end], NAVY, { tone: .3, sleeve: true, end: z }), SHORT); band(f, 18.2, 103.8, 5.3);
   elevenTunic(f); nearArm(f);
   f.put({ x: .4, y: 164.4, turn: 3 }, () => elevenHead(f));
 }
 /** On the box of the police cab, the reins in his hands: the apron of the carriage hides him from the lap down. */
 export function elevenDriving(f) {
-  tube(f, [[12, 151, 5.2], [20, 134, 5.8], [19.4, 119, 5.6], [9.4, 113, 5]], NAVY, { tone: .3, sleeve: true }); elevenTunic(f);
-  for (const l of [[[7, 116], [3, 104], [1, 92]], [[-4, 118], [-1, 106], [-1, 92]]]) f.line(l, { sw: 1.5 }).line(l, { sw: .9, stroke: '#4a2f22' });
-  tube(f, [[-12.4, 151, 5.8], [-21.6, 134, 6.2], [-19.6, 120, 5.8], [-8.4, 116.4, 5.2]], NAVY, { tone: .32, sleeve: true }); band(f, 12.6, 111.4, 4.6, 74); fist(f, 6.4, 114.4, { turn: 176, skin: GLOVE }); fist(f, -4.4, 117.4, { turn: 4, flip: true, skin: GLOVE });
+  elevenTunic(f); const rein = l => ({ at: [0, 8.6, -2.4], draw: () => f.line(l, { sw: 1.5 }).line(l, { sw: .9, stroke: '#4a2f22' }) });
+  const h = folded(f, [[12, 151, 5.2], [20, 135, 5.8]], 5.7, { side: 'left', ...PAIR, on: [[6.6, 113.4], [0, 7.8, -2.4]], point: [-.62, -.1, .78], back: [.74, .1, .66], pose: 'fist', elbow: [20.4, 119.4, -14], hold: [rein([[7, 117.6], [5, 104], [1, 92]])] }, NAVY, { tone: .3, gap: 4.6, w: 4.7 }), d = h.sleeve(5.4);
+  band(f, d[0], d[1], 5, Math.atan2(-h.fore[0], h.fore[1]) * 180 / Math.PI);
+  reach(f, { side: 'right', ...PAIR, on: [[-5, 116.6], [0, 7.8, -2.4]], point: [.62, -.1, .78], back: [-.74, .1, .66], pose: 'fist', elbow: [-20, 121.6, -14], hold: [rein([[-5.4, 120.6], [-4, 106], [-1, 92]])] }, (end, z) => tube(f, [[-12.4, 151, 5.8], [-21.2, 136, 6.2], [-20.6, 123.4, 5.9], ...end], NAVY, { tone: .32, sleeve: true, end: z }), { gap: 4.6, w: 4.9 });
   f.put({ x: .4, y: 164.4, turn: 2 }, () => elevenHead(f));
 }
 /** From three in the afternoon: on his feet again, with a bandage, a hand on the bump, and what is left of the helmet. */
 export function elevenHurt(f) {
   elevenLegs(f);
-  tube(f, [[11.4, 151.4, 5.2], [19.4, 138, 5.8], [23.4, 122, 5.6], [20.4, 108, 5.2]], NAVY, { tone: .3, sleeve: true });
-  tube(f, [[-11.4, 150, 6], [-23, 144.6, 6.4], [-31, 151, 5.8], [-24, 166, 5.2], [-18, 173, 4.8]], NAVY, { tone: .3, sleeve: 'whole' }); f.line([[-31.4, 145.4], [-22, 138.6], [-14, 139.4]], { sw: .62 }); hand(f, -16.2, 171.4, { turn: 142, skin: '#efc7a6', curl: .35 });
-  elevenTunic(f); f.put({ x: 12.6, y: 80.6, turn: -10 }, () => helmet(f, '11', { dent: true })); fist(f, 23, 93.6, { turn: 100, skin: '#efc7a6' });
-  f.put({ x: .8, y: 163.6, turn: -7 }, () => elevenHead(f, { helmeted: false, bandage: true, dazed: true }));
+  const bare = { build: BUILD.eleven, skin: PALE, size: .92 }, cap = () => f.put({ x: 4.3, y: 77.6, turn: 9 }, () => helmet(f, '11', { dent: true }));
+  const sore = { side: 'right', ...bare, at: [-15, 164.6], point: [.5, .82, .26], back: [-.72, .2, .66], pose: 'drape', elbow: [-28.6, 149, -3] };
+  reach(f, sore, (end, z) => { tube(f, [[-11.4, 150, 6], [-22, 145, 6.4], [-29.6, 148.4, 6], ...end], NAVY, { tone: .3, sleeve: 'whole', end: z }); f.line([[-30.4, 143.4], [-22, 138.6], [-14, 139.4]], { sw: .62 }); }, { gap: 3.4, w: 4.5 });
+  elevenTunic(f); reach(f, { side: 'left', ...bare, at: [22.6, 98.4], elbow: [25.6, 121, -3], point: [-.6, -.7, .2], back: [.72, -.5, .45], pose: { ...POSES.loose, bend: [[28, 40, 20], [32, 42, 20], [35, 44, 22], [38, 46, 22]] }, hold: [{ at: h => [0, 0, h.thumb.joints[2][2] - .6], draw: cap, join: true }] }, (end, z) => tube(f, [[11.4, 151.4, 5.2], [20.4, 137, 5.8], [25.6, 121, 5.6], ...end], NAVY, { tone: .3, sleeve: true, end: z }), { gap: 3.4, w: 4.7 });
+  f.put({ x: .8, y: 163.6, turn: -7 }, () => elevenHead(f, { helmeted: false, bandage: true, dazed: true })); hand(f, { ...sore, stem: 2.4 });
 }
 /** From the blow of the Major to three o'clock: on his back in the grass. Origin on the ground, in the middle of him. */
 export function elevenOut(f) {
@@ -145,8 +148,7 @@ export function elevenOut(f) {
   buttons(f, [[-53, 21], [-46.6, 21.6], [-40.2, 21.9], [-33.8, 22], [-27.4, 21.6], [-21.8, 20.8], [-6, 20.2]]);
   const c = f.shape([[-63.6, 21], [-59.6, 21.6], [-56.6, 13], [-58.6, 3.4], [-62.8, 4], [-61, 12.6]], NAVY); f.shade(c, [[-66, 8], [-54, 8], [-54, 0], [-66, 0]], { tone: .32, op: 0 });
   // The near arm on the ground, the palm up; the whistle out of its pocket, too late.
-  tube(f, [[-52, 14, 7], [-46, 2, 6.4], [-32, -7, 5.8], [-15, -11, 5.2]], NAVY, { tone: .3, sleeve: true }); f.lines([[[-44, 6], [-40, 0], [-41, -5]], [[-37, 0], [-35, -5]]], { sw: .42, stroke: SHEEN, op: .9 });
-  f.put({ x: -12.4, y: -11.6, turn: 80 }, () => { hand(f, 0, 0, { flip: true, skin: GLOVE, curl: .7 }); });
+  reach(f, { side: 'right', ...PAIR, at: [-9.6, -11.8], point: [.95, -.08, .3], back: [.05, -.72, -.7], pose: 'rest', elbow: [-32, -7.4, -2] }, (end, z) => tube(f, [[-52, 14, 7], [-46, 2, 6.4], [-32, -7, 5.8], ...end], NAVY, { tone: .3, sleeve: true, end: z }), SHORT); f.lines([[[-44, 6], [-40, 0], [-41, -5]], [[-37, 0], [-35, -5]]], { sw: .42, stroke: SHEEN, op: .9 });
   const cord = [[-46.6, 21.6], [-45, 14], [-39, 9], [-30, 8.6], [-24, 3.4], [-22, -3]]; chain(f, cord); f.put({ x: -21.6, y: -4, turn: 20 }, () => { f.shape([[-1.5, 1, 1], [1.5, 1, 1], [1.5, -7, 1], [-1.5, -7, 1]], METAL, { sw: .45 }); f.line([[-.4, -.4], [-.4, -6]], { sw: .3, stroke: '#fbfaf4' }).line([[.1, -5.4], [1.4, -5.4]], { sw: .6 }); });
   // The helmet rolled away, with the mark of a stick full of lead.
   f.put({ x: -93, y: -4.6, turn: 66 }, () => helmet(f, '11', { dent: true }));
@@ -158,12 +160,11 @@ export function twelveStanding(f) {
   const back = f.shape([[-9, 147], [-26, 141], [-36, 126], [-41, 104], [-42, 84, 1], [-20, 82], [20, 82], [39.6, 85, 1], [38.6, 106], [34, 127], [24, 141], [9, 147]], '#151a2c'); f.lines([[[-34, 112], [-36, 86]], [[33, 112], [34.4, 87]]], { sw: .4, stroke: SHEEN, op: .6 }); void back;
   shoe(f, 13.8, 9.4, { size: 1.08 }); shoe(f, -13.8, 8.8, { flip: true, size: 1.08 }); f.shape([[-22, 92], [22, 92], [22, 78], [7, 62], [-6, 62], [-22.4, 78]], TROUSER, { sw: 0 });
   tube(f, [[11, 78, 11.4], [12.8, 44, 9.6], [13.6, 8, 8.8]], TROUSER); tube(f, [[-11.4, 78, 12], [-13.2, 44, 10.2], [-13.8, 7.4, 9.4]], TROUSER); f.lines([[[17, 70], [17.4, 44], [17.6, 14]], [[-6, 70], [-8, 42], [-8.6, 14]]], { sw: .42, stroke: SHEEN, op: .7 }); f.lines([[[-20, 40], [-15, 42], [-9, 40.6]], [[7, 41], [12, 42.6], [18, 40.4]]], { sw: .42, op: .8 });
-  tube(f, [[17.6, 138.6, 6.6], [28.4, 122, 8], [33.4, 108, 7.6], [28.4, 98, 6.6], [22.6, 94, 6]], NAVY, { tone: .3, sleeve: true });
   const s = f.shape([[-7, 150], [-17, 146.4], [-24.6, 138], [-27, 122], [-29.6, 108], [-28.6, 97], [-26.4, 90], [-28, 71.6, 1], [-10, 68.6], [6, 68.2], [27, 71.8, 1], [25.8, 90], [29.4, 99], [30.4, 110], [27.6, 123], [23.8, 138], [16, 146.4], [7, 150]], NAVY);
   f.shade(s, [[-40, 154], [-17, 148], [-15.6, 126], [-19, 108], [-15, 92], [-17, 64], [-40, 64]], { tone: .32 }); f.line([[4.6, 146], [7.8, 132], [10.2, 114], [9.8, 100], [8.4, 88], [9.6, 68.4]], { sw: .55 });
   // The cloth pulls at the buttons over so much belly.
   f.lines([[[8.4, 122.6], [2, 124], [-6, 122.4]], [[9.8, 122.4], [16, 123.6], [22, 121.6]], [[9.8, 114.6], [1, 115], [-9, 112]], [[11, 114.4], [18, 115], [25, 112.2]], [[9.8, 106.4], [0, 105.4], [-10, 101.6]], [[11, 106.4], [18, 105.6], [25, 102.6]], [[-19, 86], [-21, 73]], [[19, 86], [20.6, 73.4]], [[-3, 84], [-4.6, 70]]], { sw: .44, stroke: SHEEN, op: .85 });
-  const b = f.shape([[-28.4, 97.6], [-12, 91.6], [6, 90], [28.4, 97], [27, 90.8], [6, 83.8], [-12, 85.4], [-26.6, 91]], LEATHER, { sw: .55 }); f.inside(b, () => f.line([[-28, 96], [-12, 90.2], [6, 88.6], [28, 95.4]], { sw: .4, stroke: '#7a7d8e' })); clasp(f, 9, 87.4);
+  const belt = () => { const b = f.shape([[-28.4, 97.6], [-12, 91.6], [6, 90], [28.4, 97], [27, 90.8], [6, 83.8], [-12, 85.4], [-26.6, 91]], LEATHER, { sw: .55 }); f.inside(b, () => f.line([[-28, 96], [-12, 90.2], [6, 88.6], [28, 95.4]], { sw: .4, stroke: '#7a7d8e' })); }; belt(); clasp(f, 9, 87.4);
   buttons(f, [[5.4, 142], [7, 135.4], [8.4, 128.8], [9.5, 122.2], [10.2, 114.6], [10.2, 106.6], [9.6, 98.6], [8.8, 77]]); chain(f, [[7, 135.4], [11.4, 130.4], [13, 124.6], [10.4, 118.6]]);
   neck(f, 0, 150, '#d59a76', 6.6); const c = f.shape([[-9, 151], [-8.2, 144], [0, 140.8], [5, 141.6], [8.6, 144.6], [9, 150.4], [4.8, 146.6], [-1, 146.2]], NAVY); f.shade(c, [[-13, 154], [-6.4, 149.6], [-6, 139], [-13, 139]], { tone: .32, op: 0 }); digits(f, -4.4, 143, '12', 2.6, { sw: .5, slant: -.3 });
   // The lantern, on its hook in front: black tin, a lens like an eye, a chimney like the crust of a pie.
@@ -172,8 +173,10 @@ export function twelveStanding(f) {
     const t = f.shape([[-5, 11.6, 1], [5, 11.6, 1], [5.2, -1, 1], [0, -2], [-5.2, -1, 1]], '#23232a'); f.shade(t, [[-7, 13], [-2.8, 13], [-3, -4], [-7, -4]], { tone: .36, op: 0 }); f.line([[4, 10.6], [4.1, 1]], { sw: .4, stroke: '#8b8f9c' }); f.dot(.8, 5.2, 4.2, BRASS, .5); f.dot(.8, 5.2, 3.1, '#e8dfae', .4); f.dot(.8, 5.2, 2, '#fff4c8'); f.line([[-1, 6.4], [0, 7.4], [1.4, 7.6]], { sw: .55, stroke: '#fffdf2' }); f.line([[-5.6, -.4], [0, -1.6], [5.6, -.4]], { sw: .9 });
   });
   // The near arm, and both hands that hang by their thumbs.
-  tube(f, [[-18.4, 139, 7], [-30, 122, 8.6], [-35.4, 107, 8.2], [-30, 97.6, 7], [-24, 94, 6.4]], NAVY, { tone: .32, sleeve: true }); f.lines([[[-41, 112], [-36, 110], [-31, 112]], [[-41, 106], [-36, 105]], [[-28, 104.6], [-31, 99], [-31.6, 92.6]]], { sw: .45, stroke: SHEEN, op: .9 });
-  band(f, 25.6, 95.8, 6.4, -55); hand(f, 23, 95.4, { flip: true, turn: -14, curl: .55, skin: '#cf9270', size: 1.06 }); hand(f, -24, 95.4, { turn: 14, curl: .55, skin: '#d59a76', size: 1.1 });
+  const tucked = k => ({ at: h => [0, 0, h.thumb.joints[2][2] + 1.2], draw: () => { f.inside(f.shape([[k > 0 ? 4 : -12.6, 110, 1], [k * 40, 110, 1], [k * 40, 76, 1], [k > 0 ? 4 : -12.6, 76, 1]], 'none', { sw: 0 }), belt, { sw: 0 }); if (k > 0) clasp(f, 9, 87.4); } }), big = { build: BUILD.twelve, pose: 'belt' };
+  const h = reach(f, { side: 'left', ...big, skin: '#cf9270', at: [26, 94.4], point: [-.34, -.9, .25], back: [.25, .15, .95], elbow: [34.6, 109, -6], hold: [tucked(1)] }, (end, z) => tube(f, [[17.6, 138.6, 6.6], [28.4, 122, 8], [34.4, 110, 7.6], ...end], NAVY, { tone: .3, sleeve: true, end: z }), { w: 5.9 }), d = h.sleeve(3.6);
+  band(f, d[0], d[1], 6.3, Math.atan2(-h.fore[0], h.fore[1]) * 180 / Math.PI);
+  reach(f, { side: 'right', ...big, skin: '#d59a76', at: [-27, 94.6], point: [.34, -.9, .25], back: [-.25, .15, .95], elbow: [-36, 109, -6], hold: [tucked(-1)] }, (end, z) => tube(f, [[-18.4, 139, 7], [-30, 122, 8.6], [-36, 110, 8.2], ...end], NAVY, { tone: .32, sleeve: true, end: z }), { w: 6.2 }); f.lines([[[-41, 114], [-36, 112], [-31, 114]], [[-41, 108], [-36, 107]]], { sw: .45, stroke: SHEEN, op: .9 });
   // The two sides of the cape over the shoulders and the elbows, and the lions' heads with their chain.
   const near = f.shape([[-6.8, 148.4], [-18, 147.6], [-31, 140], [-41, 124], [-46.4, 105], [-47.4, 82.4, 1], [-41, 80], [-34.6, 81.4, 1], [-35.4, 97], [-32, 111], [-25, 125], [-15, 136], [-7.6, 141]], CAPE); f.shade(near, [[-52, 150], [-28, 146], [-34, 128], [-39, 106], [-40, 76], [-52, 76]], { tone: .32, op: .34 }); f.lines([[[-12, 143.4], [-23, 134], [-32, 118], [-36.6, 98]], [[-17, 144.4], [-29, 133], [-38, 114], [-41, 88]]], { sw: .42, stroke: SHEEN, op: .85 });
   const far = f.shape([[7.4, 148.4], [17, 147.4], [29.4, 140], [38.4, 124], [43, 105], [44, 83.4, 1], [38, 81.4], [33.4, 82.6, 1], [34, 98], [30.6, 112], [24, 125], [15.4, 136], [8.4, 141]], CAPE); f.shade(far, [[33.4, 104], [36, 122], [28, 142], [48, 142], [48, 78], [36, 78]], { tone: .24, op: 0 }); f.lines([[[12, 143.4], [22.6, 134], [31, 118], [35.4, 99]], [[17, 144], [28, 133], [35.6, 116], [39, 92]]], { sw: .42, stroke: SHEEN, op: .85 });
