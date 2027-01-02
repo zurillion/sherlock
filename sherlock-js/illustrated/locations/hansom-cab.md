@@ -67,7 +67,8 @@ imbottitura; accanto, una maniglia di passamaneria.
 il cabbie di quella carrozza.
 
 **Passeggeri.** Holmes, con l’identità del momento, a sinistra; Watson a destra. In
-abiti da strada. Watson tiene il giornale se ce l’ha.
+abiti da strada. Watson tiene il giornale se ce l’ha. Chi altro sale si stringe fra i
+due; se Watson non c’è, siede al suo posto e guarda Holmes.
 
 **Fuori.** Facciate generiche nella foschia, perché il cab si ferma in dieci
 strade diverse: *fermo*, nitide; *in viaggio*, allungate dalla velocità.

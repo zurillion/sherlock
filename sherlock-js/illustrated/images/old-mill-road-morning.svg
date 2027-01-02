@@ -2586,8 +2586,10 @@
 <path d="M1149.8 460.2L1120.5 460.1L1120.5 427L1149.8 426.9Z" fill="#6d7a80" stroke-linejoin="round" stroke="#4a2b22" stroke-width="1.7970958868283824"/>
 <path d="M1115.3 491.8L1115.3 420.9L1092.4 423.3L1092.2 430L1092.2 437.1L1092.2 444.4L1092.3 452L1092.6 459.6L1092.9 467.2L1093.3 475L1094.1 482L1095.1 488.3L1096.5 493.6L1098.1 497.8L1100 500.9L1101 506.9L1108.9 510.1L1110 504.6L1111 503.6L1112 502.1L1112.9 500.2L1113.7 497.9L1114.5 495.1L1115.3 491.8Z" fill="url(#g42)" stroke-linejoin="round" stroke="#17100d" stroke-width="1.3"/>
 <path d="M1101 505.3L1108.4 508.2L1108.4 424.6L1101 425.2Z" fill="none" stroke-linejoin="round" stroke="#17100d" stroke-width="1.1"/>
+<g data-seat="window">
 <path d="M1101.8 460.3L1107.4 461L1107.4 427.6L1101.8 428Z" fill="#6d7a80" stroke-linejoin="round" stroke="#4a2b22" stroke-width="1.7970958868283824"/>
 <path d="M1102.5 460.4L1104.2 460.6L1106.2 427.7L1104.5 427.8Z" fill="#f0ead4" stroke-linejoin="round" opacity="0.32"/>
+</g>
 <path d="M1109.6 461.2L1113.9 461.7L1113.9 427.1L1109.6 427.4Z" fill="#6d7a80" stroke-linejoin="round" stroke="#4a2b22" stroke-width="1.7970958868283824"/>
 <path d="M1110.1 461.3L1111.3 461.5L1112.9 427.2L1111.6 427.3Z" fill="#f0ead4" stroke-linejoin="round" opacity="0.32"/>
 <path d="M1093.1 459.2L1099.5 460L1099.5 428.1L1093.1 428.6Z" fill="#1b181d" stroke-linejoin="round" stroke="#3a3540" stroke-width="0.8"/>

@@ -410,9 +410,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "lestrade": "yes"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "lestrade": "yes"
      }
     },
@@ -627,9 +639,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "basil": "yes"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "basil": "yes"
      }
     },
@@ -715,9 +739,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "major": "yes"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "major": "yes"
      }
     }
@@ -1012,9 +1048,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "tricia": "yes"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "tricia": "yes"
      }
     },
@@ -1065,9 +1113,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "tricia": "jones"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "tricia": "jones"
      }
     },
@@ -1118,9 +1178,21 @@
     },
     {
      "key": "cab",
-     "name": "Dentro un cab",
+     "name": "In cab, fra Holmes e Watson",
      "see": {
       "scene": "hansom-cab",
+      "holmes": 0,
+      "watson": "standing",
+      "paper": "no",
+      "german": "yes"
+     }
+    },
+    {
+     "key": "beside",
+     "name": "In cab, accanto a Holmes",
+     "see": {
+      "scene": "hansom-cab",
+      "holmes": 0,
       "german": "yes"
      }
     },

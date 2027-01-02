@@ -68,12 +68,13 @@ function body(s, at, w, panel, night) {
   // Inside: the far wall, the buttoned back, the seat. The front above the doors is open.
   const mouth = [at(-HALF, .44, rail - .12), at(HALF, .44, rail - .12), at(HALF, .55, ROOF), at(-HALF, .55, ROOF)];
   s.poly([at(-HALF, -.52, .9), at(-HALF, .5, .9), at(-HALF, .5, ROOF - .05), at(-HALF, -.6, ROOF - .05)], { fill: '#4a1c1e', stroke: INK, sw: .8 });
-  s.clip2(mouth.map(p => s.project(p)), () => {
+  // The balloon of who sits inside comes out of here (../balloons.mjs).
+  s.group({ 'data-seat': 'front' }, () => s.clip2(mouth.map(p => s.project(p)), () => {
     s.poly([at(-HALF, -.5, .8), at(HALF, -.5, .8), at(HALF, -.58, ROOF), at(-HALF, -.58, ROOF)], { fill: '#6a2526', stroke: INK, sw: 1 });
     const quilt = []; for (let i = -5; i < 6; i++) for (const m of [-1, 1]) quilt.push([[i * .14 - .5 * m, .8], [i * .14 + .9 * m, 2.3]]); for (const [a, b] of quilt) s.line([at(a[0], -.49, a[1]), at(b[0], -.56, b[1])], { sw: .6, op: .6 });
     s.poly([at(-HALF, -.6, ROOF - .06), at(HALF, -.6, ROOF - .06), at(HALF, .6, ROOF - .06), at(-HALF, .6, ROOF - .06)], { fill: '#2a1416' });
     s.poly([at(-HALF, .5, ROOF), at(HALF, .5, ROOF), at(HALF, .5, 1.98), at(-HALF, .5, 2.08)], { fill: '#0b080c', op: .45 });
-  });
+  }));
   // The two half doors, leaning back from the footboard, and the dashboard in front.
   s.poly([at(-HALF, .82, .52), at(HALF, .82, .52), at(HALF, 1.12, .54), at(-HALF, 1.12, .54)], { fill: LEATHER, stroke: INK });
   for (const [a, b] of [[-HALF, 0], [0, HALF]]) {

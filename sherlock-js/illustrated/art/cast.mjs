@@ -7,7 +7,7 @@
 //              when the game has found out that she is Mrs Jones, and 104 the German agent
 //   data-at    "standing", the entity of the armchair, of the sofa or of the bed, "bed" where the game
 //              has none, "ground", "gate" for the blow at the gate of Mrs Jones, "cab" or "train"
-//   data-pose  "alone", "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
+//   data-pose  "alone", "beside" (in a cab, in the place of Watson), "under" (somebody on the knees), "lap" (on somebody's knees), "asleep",
 //              for Daphne "sobbing" and, in the evening, "night"; for the policeman 11 "out", on
 //              the ground, and "hurt", when he is on his feet again; for both of them "carrying", with one of
 //              the dead in their arms. Two people are in one drawing, under the name of who does it, while the Major,
@@ -76,9 +76,11 @@ export function sitters(s, chair, [x, y], flip, part, frame) {
 }
 
 /** Side by side in a cab: where each neck is, in the scene. Watson looks at Holmes; a third
- *  person squeezes in between them, a little behind. */
+ *  person squeezes in between them, a little behind, or sits "beside" Holmes, in the place of Watson, when he is not there. */
 export function riders(s, spots) {
+  const [x, y] = spots.watson;
   const spot = spotOf(spots); for (const who of [...MIDDLE, ...HOLMES, WATSON]) if (spot(who)) papers(who, paper => place(s, `r${who}${paper ? 'p' : ''}`, spot(who), who === WATSON, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'alone', ...sheet(paper) }, f => RIDING[WHO[who]](f, paper)));
+  for (const who of MIDDLE) if (spot(who)) place(s, `b${who}`, [x, y, spot(who)[2]], true, { 'data-who': who, 'data-at': 'cab', 'data-pose': 'beside' }, f => RIDING[WHO[who]](f));
 }
 
 /** On the benches of a train, or of the cab of the police, the farthest first: [x, y, turned to the left]. */

@@ -30,7 +30,7 @@ export function closet(light) {
   const boots = shelves(s, r), candles = dressing(s, r, night); beside(s, 14, [.3, 2], -1, [.55, 1.75]); beside(s, 101, [-.3, 2], 1, [.4, 1.8]); trunk(s); sticks(s, r);
 
   threshold(s);
-  standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true], tricia: [.05, 1.75] });
+  standing(s, 'home', { holmes: [-.66, 1.18], watson: [.74, 1.2, true], lestrade: [.06, 1.72, true], tricia: [.05, 1.75] });
   if (night) {
     const dusk = NOW.key === 'evening'; s.light(dusk ? '#665672' : '#2c3260', () => { if (dusk) s.pool([800, 460], 900, 620, '#b98478', .6); for (const c of candles) s.pool(c, 760, 560, '#ffcf86', .8); s.pool([800, 700], 800, 330, '#c98a4c', .5); });
     for (const c of candles) s.pool(c, 80, 80, '#ffdc90', .85);

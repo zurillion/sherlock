@@ -54,9 +54,9 @@ export function placeOf({ width, height }, { w, h }, tip, people = [], taken = [
 const ARROW = 26, SHORT = 16, WIDE = 24, EDGE = 4;
 
 /** The rectangles of who is in the picture, in its own points. */
-function peopleIn(box) {
+export function peopleIn(box, which = '[data-who], [data-driver]') {
   const scene = [...box.querySelectorAll('.scene')].at(-1), r = box.getBoundingClientRect(), x = r.left + box.clientLeft, y = r.top + box.clientTop; if (!scene) return [];
-  return [...scene.querySelectorAll('[data-who], [data-driver]')].map(g => around(bodyOf(g).map(e => e.getBoundingClientRect()), { left: x, top: y, right: x + box.clientWidth, bottom: y + box.clientHeight })).filter(Boolean).map(b => ({ left: b.left - x, right: b.right - x, top: b.top - y, bottom: b.bottom - y }));
+  return [...scene.querySelectorAll(which)].map(g => around(bodyOf(g).map(e => e.getBoundingClientRect()), { left: x, top: y, right: x + box.clientWidth, bottom: y + box.clientHeight })).filter(Boolean).map(b => ({ left: b.left - x, right: b.right - x, top: b.top - y, bottom: b.bottom - y }));
 }
 /** Puts the signs over a picture. `tip` turns one into the end of its arrow, or into null. Who takes the same way shares one. */
 export function signsOver(box) {

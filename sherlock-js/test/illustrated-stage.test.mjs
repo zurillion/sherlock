@@ -131,7 +131,7 @@ test('Each train shows its own compartment, and only the people in it', () => {
   const trains = entities.filter(e => e.name === 'steam train').map(e => e.id); assert.deepEqual(trains, [36, 37, 38, 39, 40, 41, 42, 43]);
   for (const id of trains) assert.equal(view(2, { 0: inside(id, 2) }).key, entities[id].rooms[0] === 3 || id >= 42 ? 'country-train' : 'underground-train');
   assert.deepEqual(view(2, { 0: inside(37, 2), 2: inside(38, 2), 3: inside(37, 2) }).cast, [holmes('train'), watson('train')]);
-  assert.deepEqual(view(1, { 0: inside(30, 1), 2: inside(30, 1) }).cast, [holmes('cab'), { who: 2, at: 'cab', pose: 'alone' }]);
+  assert.deepEqual(view(1, { 0: inside(30, 1), 2: inside(30, 1) }).cast, [holmes('cab'), { who: 2, at: 'cab', pose: 'beside' }]);
 });
 
 test('A train that comes and goes within one WAIT stays in the picture long enough to be seen', () => {
@@ -209,7 +209,7 @@ test('When the text says that Daphne breaks down, the picture shows it for a few
 test('In a cab there is one place between Holmes and Watson, and the Major never needs a train', () => {
   const { session } = game(), entities = session.game.world.entities, view = (room, change) => stageOf({ ...session.request('state'), room }, entities.map(e => ({ ...e, ...change[e.id] })), scenes).cast, inside = (parent, room) => ({ parent, rooms: [room] }), alone = (who, at) => ({ who, at, pose: 'alone' });
   for (const who of [2, 6, 7, 13, 95]) assert.deepEqual(view(1, { 0: inside(30, 1), 3: inside(30, 1), [who]: inside(30, 1) }), [holmes('cab'), watson('cab'), alone(who, 'cab')]);
-  assert.deepEqual(view(1, { 0: inside(30, 1), 6: inside(30, 1), 7: inside(30, 1) }), [holmes('cab'), alone(6, 'cab')]); assert.deepEqual(view(3, { 0: inside(42, 3), 6: inside(42, 3) }), [holmes('train'), alone(6, 'train')]);
+  assert.deepEqual(view(1, { 0: inside(30, 1), 6: inside(30, 1), 7: inside(30, 1) }), [holmes('cab'), { who: 6, at: 'cab', pose: 'beside' }]); assert.deepEqual(view(3, { 0: inside(42, 3), 6: inside(42, 3) }), [holmes('train'), alone(6, 'train')]);
   assert.deepEqual(view(3, { 0: inside(42, 3), 7: inside(42, 3) }), [holmes('train')], 'he stays in the text'); for (const who of [13, 95]) assert.deepEqual(view(2, { 0: inside(39, 2), [who]: inside(39, 2) }).length, 2);
 });
 
@@ -242,12 +242,12 @@ test('The two bodies are things: the policemen take them away after three on Mon
 
 test('The German agent stands in the street, sits in the train with Basil and has a place in a cab', () => {
   const { session } = game(), entities = session.game.world.entities, view = (room, parent = null) => { const state = session.request('state'), here = { rooms: [room], parent }; return stageOf({ ...state, room, dark: false }, entities.map(e => ({ ...e, ...([0, 104].includes(e.id) ? here : {}) })), scenes); };
-  const german = at => [{ who: 104, at, pose: 'alone' }], him = s => s.cast.filter(c => c.who === 104); for (const room of [50, 53, 54, 55, 23, 22, 21, 20, 19, 18]) assert.deepEqual(him(view(room)), german('standing'), `room ${room}`);
-  assert.deepEqual(him(view(55, 43)), german('train')); assert.equal(view(55, 43).key, 'country-train'); assert.deepEqual(him(view(18, 33)), german('cab')); assert.equal(view(18, 33).key, 'hansom-cab');
+  const german = (at, pose = 'alone') => [{ who: 104, at, pose }], him = s => s.cast.filter(c => c.who === 104); for (const room of [50, 53, 54, 55, 23, 22, 21, 20, 19, 18]) assert.deepEqual(him(view(room)), german('standing'), `room ${room}`);
+  assert.deepEqual(him(view(55, 43)), german('train')); assert.equal(view(55, 43).key, 'country-train'); assert.deepEqual(him(view(18, 33)), german('cab', 'beside')); assert.equal(view(18, 33).key, 'hansom-cab');
 });
 
 test('Tricia Fender follows Holmes from her house into a cab; when she confesses, the picture puts Mrs Jones in her place, with a face of her own', () => {
-  const { session, stage, play } = game(1), { world } = session.game, rooms = who => world.entities[who].rooms, she = () => stage().cast.filter(c => c.who === 13 || c.who === 95), her = (who, at) => [{ who, at, pose: 'alone' }], come = name => play(`SAY TO ${name} "FOLLOW ME"`);
+  const { session, stage, play } = game(1), { world } = session.game, rooms = who => world.entities[who].rooms, she = () => stage().cast.filter(c => c.who === 13 || c.who === 95), her = (who, at) => [{ who, at, pose: at === 'cab' ? 'beside' : 'alone' }], come = name => play(`SAY TO ${name} "FOLLOW ME"`);
   // The clock is moved on: her program only looks at the hour, first at one and then at eight.
   const later = (hour, minute) => { world.minutes = (24 + hour) * 60 + minute; for (let i = 0; i < 4; i++) play('WAIT'); }; play('WAIT'); later(0, 58); later(7, 56); session.game.teleport(47); for (let i = 0; i < 12 && !rooms(13).includes(47); i++) play('WAIT'); assert.deepEqual(rooms(13), [47], 'it is Tuesday morning'); session.game.teleport(95); play('GET BLOODY CLOTHES'); assert.equal(world.entities[67].parent, 0);
   // Without a word about it she is still Tricia: at home, in the street, in a cab.

@@ -118,7 +118,7 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   Cross Road il primo
   che arriva sta davanti, il secondo dietro; se uno riparte l’altro resta dov’è.
   Appena Holmes sale si vede l’interno, in qualunque strada: fermo, o in viaggio
-  nella stanza 1. Vedi [L’hansom cab](locations/hansom-cab.md).
+  nella stanza 1. Chi sale con Holmes gli sta accanto, e se c’è anche Watson si stringe fra i due. Vedi [L’hansom cab](locations/hansom-cab.md).
 - **Cab della polizia**: il mercoledì aspetta in Main Street e porta a Old Mill Road. Dentro ci sono quattro posti, faccia a faccia; dal finestrino
   si vedono il paese, la campagna o il mulino. Se Holmes lo ordina all’agente, arriva anche a King’s Cross Road. Vedi [Old Mill Road](locations/old-mill-road.md).
 
@@ -306,7 +306,8 @@ l’attesa riprende. Il codice è in `balloons.mjs`.
   camminare), gli avvenimenti senza parole e gli errori di scrittura del comando. Un biglietto letto ad alta voce da un altro
   resta dentro il discorso di chi lo legge.
 - **Dove sta**: sopra la testa se c’è posto, altrimenti di fianco e largo quanto lo spazio che c’è, spostato per non coprire le altre facce. Se chi parla non è
-  nell’immagine (è buio) il fumetto sta in basso, senza punta, con il nome. Chi parla e poi se ne va nello
+  nell’immagine (è buio) il fumetto sta in basso, senza punta, con il nome. Chi parla da dentro una carrozza che si vede da fuori ha il fumetto che esce dalla carrozza, col suo nome perché lui non si vede:
+  ogni disegno di carrozza dice dov’è il suo posto (`data-seat`). Se la carrozza parte in quel turno resta finché lui parla, e nessuno torna in piedi sulla strada. Dai treni si sente solo la voce. Chi parla e poi se ne va nello
   stesso turno parla nell’immagine di prima. Se invece Holmes arriva proprio mentre l’altro se ne va, come Straker al ponte alla fine del
   giro di Lestrade, l’immagine lo mostra finché parla (`stillHere` in `stage.mjs`), poi lo toglie. Dei due agenti e dei due cocchieri con lo stesso nome conta quello che si vede.
 - **Con TURBO non ci sono**: serve a far passare in fretta ciò che non interessa seguire.
@@ -322,6 +323,22 @@ Due fatti del lunedì, al cancello di Mrs Jones, il gioco li racconta in una rig
 - **Le parole** in alto a sinistra sono quelle del gioco, divise fra le parti; ciò che dice l’agente, con i fumetti accesi, è nel suo fumetto.
   Le scene ci sono anche con i fumetti spenti. Con TURBO no.
 - **Nel gioco non cambia nulla**: `acts.mjs` le riconosce nel testo già scritto, e durante la scena l’orologio è fermo. Le figure sono in `art/relief.mjs`.
+
+## La fine della partita
+
+Il gioco scrive le ultime parole e si ferma. Nella pagina spariva anche chi le aveva dette, e niente diceva che era finita. Ora, dopo l’ultimo
+fumetto, compare un cartello. Idea di chi gioca, del 2 gennaio 2027.
+
+- **Sconfitta**: «GAME OVER», «Hai fallito», e due pulsanti, «Riprova» e «Carica una partita». **Vittoria**: «Congratulazioni!», «Hai risolto il
+  caso», «Gioca ancora» e «Carica una partita». I pulsanti fanno ciò che fanno quelli che la pagina aveva già. Con `QUIT` la scritta è «Hai abbandonato il caso».
+- **Quale delle due**: una sola conclusione dell’originale è una vittoria (`$6AF3`). Tutte le altre finiscono con «Perhaps you should try again»,
+  anche quella in cui il caso è risolto ma i piani sono già venduti.
+- **Chi entra**: due testi dicono che qualcuno arriva dove si trova Holmes, in qualunque luogo sia, anche in un cab in corsa: Lestrade nella notte fra
+  lunedì e martedì, verso l’una (`$6A26`), e Basil nelle sue due case (`$759C`). Il programma lo scrive e non sposta nessuno. Qui entra davvero nell’immagine, e ci resta.
+  Per questo Lestrade ha un posto anche nelle cinque stanze di Baker Street, e Basil nella sua biblioteca.
+- **Chi cade**: nel testo in cui Lestrade spara al maggiore (`$69BF`), lui non resta in piedi. Il corpo non è disegnato.
+- **Dove sta il cartello**: dove copre meno le facce. Ricaricando la pagina c’è ancora, e c’è anche con i fumetti spenti e dopo TURBO.
+- **Nel gioco non cambia nulla**: `ending.mjs` guarda solo con quale testo il motore ha chiuso la partita.
 
 ## Chi se ne va
 

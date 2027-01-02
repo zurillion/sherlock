@@ -12,6 +12,7 @@ import { keepLine, putName } from './pointing.mjs';
 import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
 import { timetableButton } from './timetable.mjs';
+import { endingOver } from './ending.mjs';
 import { waitButtons, waitCommand } from './waiting.mjs';
 import { speaker } from './area/live.mjs';
 
@@ -20,6 +21,7 @@ const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`
 const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute', ...RULES };
 const voice = speaker(); // For the models, in a window of their own.
 const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups), part => draw.act(part));
+const ending = endingOver($('picture'), { again: () => $('restart').click(), load: () => $('load').click(), drawn: () => drawn });
 let session, draw, drawn, state, rows = [], history = [], at = 0, busy = true, question = null, waiting = false, interrupt = false, words = [], theCase = null;
 
 // --- Text ----------------------------------------------------------------
@@ -49,7 +51,7 @@ function update(next) {
   state = next; $('place').textContent = state.name; $('clock').textContent = state.clock.label; drawn = draw(state, session.game.world.entities); voice.tell(state, session.game.world.entities);
 }
 function setBusy(value) {
-  busy = value; const ended = Boolean(state?.game_over);
+  busy = value; const ended = Boolean(state?.game_over); ending(value || !ended ? null : state.game_over);
   // While a WAIT runs the field stays alive: Enter interrupts it.
   $('command').disabled = !state || ended; $('command').readOnly = value; $('form').hidden = ended || value;
   $('save').disabled = $('load').disabled = value || !state; $('restart').disabled = value; canWait(Boolean(state) && !value && !ended);
@@ -69,7 +71,7 @@ async function run(command, turn = { idle: true }) {
     let r = await session.request('start-command', idle ? turn : { command });
     for (;;) {
       // In a hurry nobody talks: TURBO is for what one does not want to follow.
-      if (r.state && !r.turbo) await talk.before(r.messages, r.state, session.game.world.entities);
+      if (r.state && !r.turbo) { await drawn; await talk.before(r.messages, r.state, session.game.world.entities); }
       if (r.state) update(r.state); else if (r.clock) { state = { ...state, clock: r.clock }; update(state); }
       show(r.messages); first ??= last ? last.nextElementSibling : $('log').firstElementChild; if (first) reveal(first); if (!r.running) remember(); if (!r.turbo) { await tell(r.messages); draw.left(r.messages); } if (!r.running) break;
       waiting = Boolean(r.can_interrupt); await new Promise(done => setTimeout(done, r.turbo ? 0 : 100));

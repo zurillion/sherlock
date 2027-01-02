@@ -26,7 +26,7 @@ export function hallway(light) {
   if (NOW.key === 'morning' || NOW.key === 'afternoon') fan(s);
   staircase(s, r);
   beside(s, 20, [.32, 2.5], -1, [0, 2]);
-  standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true], tricia: [-.95, 2.02] });
+  standing(s, 'street', { holmes: [.1, 2.5], watson: [.74, 3.0, true], lestrade: [-.84, 2.06], tricia: [-.95, 2.02] });
 
   if (night) {
     const dusk = NOW.key === 'evening'; s.light(dusk ? '#72607c' : '#363d6c', () => { s.pool(lamp, 700, 560, '#ffd58a', 1); s.pool([lamp[0] - 100, lamp[1] + 160], 1200, 760, '#c98f5a', .55); s.pool([800, 780], 900, dusk ? 340 : 240, dusk ? '#e8a07c' : '#5a6cb4', dusk ? .7 : .5); });

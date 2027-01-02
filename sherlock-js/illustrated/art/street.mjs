@@ -11,7 +11,7 @@ const HOUSE = 6.1, EAST = .1, KERB = -3.75, AREA = -1.35, TOP = 12.6, GROUND = 3
 const STUCCO = '#e4d8ba', BRICK = '#a98352', IRON = '#1c1a1b', GREEN = '#29473a';
 
 /** Where people stand on the pavement, in the frame of the plan (../area/baker.mjs), which is that of this picture. */
-export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], tricia: [-4.69, -2.23] } };
+export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], lestrade: [-2.55, -2.02, true], tricia: [-4.69, -2.23] } };
 
 export function street(light) {
   const s = watch(new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 })), night = light === 'night', r = s.random;

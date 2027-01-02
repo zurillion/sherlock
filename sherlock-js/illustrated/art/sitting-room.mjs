@@ -61,7 +61,7 @@ export function sittingRoom(light) {
 
   // Where he goes to look at each thing: he stands before them all, on the carpet.
   beside(s, 21, [2.3, 3.1], 1, [0, 2.12]); beside(s, 22, [-.6, 3.62], 1, [.69, 1.2]); beside(s, 22, [.62, 3.3], -1, [.69, 1.2], .5); beside(s, 23, [-.52, 3.4], -1, [0, 1.1]); beside(s, 24, [.32, 3.05], 1, [0, 1.1]); beside(s, 24, [1.98, 3.1], -1, [0, 1.1], .3);
-  standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true], tricia: [1.95, 2.9, true] });
+  standing(s, 'home', { holmes: [-.62, 3.2], watson: [.42, 3.15, true], lestrade: [1.44, 2.95, true], tricia: [1.95, 2.9, true] });
 
   // Light.
   if (NOW.key === 'evening') {

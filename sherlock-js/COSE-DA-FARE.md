@@ -55,6 +55,12 @@ testuale, e forse nemmeno la tastiera.
   ([Chi se ne va](illustrated/README.md#chi-se-ne-va)).
 - [x] **Fumetti di chi non si vede**, difetto trovato da chi gioca il 1º gennaio 2027: al ponte, alla fine del giro di Lestrade,
   Straker parla nel minuto in cui se ne va. L’immagine era già quella senza di lui. Ora ci resta finché parla.
+- [x] **Il fumetto di chi è nel cab**, difetto trovato da chi gioca il 2 gennaio 2027: il maggiore saliva, e per dire al cocchiere dove andare tornava in piedi
+  sulla strada. Ora il fumetto esce dalla carrozza, che parte quando ha finito. Vale per chiunque parli da una carrozza
+  ([I fumetti](illustrated/README.md#i-fumetti)).
+- [x] **Chi è nel cab con Holmes**, difetto trovato da chi gioca il 2 gennaio 2027: senza Watson, Lestrade stava in mezzo e più indietro. Ora gli siede accanto.
+- [x] **La fine della partita**, idea di chi gioca, del 2 gennaio 2027: chi dice le ultime parole resta nell’immagine, ovunque sia Holmes, e poi compare
+  «GAME OVER» o «Congratulazioni!» con i pulsanti per riprovare o caricare una partita ([La fine della partita](illustrated/README.md#la-fine-della-partita)).
 - [x] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entrava a
   prenderla. Ora la versione illustrata ha sempre la notte moderna, in cui si vede dappertutto
   ([I luoghi bui di notte](LUOGHI-BUI.md#le-due-notti)).

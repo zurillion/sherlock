@@ -134,7 +134,7 @@ export function createPicture(box, scenes, { chance = Math.random, point = null 
   // The text may come before the state that goes with it, or before any picture when a game is taken up again: whose bill it is, the menu looks when it opens.
   draw.hear = text => { if (isBill(text)) bills.push(text); if (now && breaksDown(text)) { tears = minutesOf(now.state.clock); dress(); } };
   // Who has already gone away stays as long as his balloons: `groups` are the entities that share each name.
-  draw.keep = groups => { passing = groups; if (now) dress(); };
+  draw.keep = groups => { passing = groups; if (!now) return; const { cab, cabs } = stageNow(); if (cab === null) parked = parkCabs(cabs, parked); dress(); };
   // One part of what happens at a gate, until the next, or none with null; it says if this picture has its figures.
   draw.act = part => {
     const root = [...box.querySelectorAll('.scene')].at(-1); if (!now || part && !(root && !now.state.dark && part.cast.every(c => root.querySelector(`[data-who="${c.who}"][data-at="${c.at}"][data-pose="${c.pose}"]`)))) return false;

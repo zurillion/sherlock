@@ -113,12 +113,21 @@ function seen(e) {
   return { left: Math.max(b.left, Math.min(...xs)), right: Math.min(b.right, Math.max(...xs)), top: Math.max(b.top, Math.min(...ys)), bottom: Math.min(b.bottom, Math.max(...ys)) };
 }
 const boxes = g => bodyOf(g).map(seen).filter(b => b.right > b.left && b.bottom > b.top);
-/** The head of who speaks, in points of the picture, and those of the others. Of two that have the same name it is the one that one sees. */
-function headsIn(box, who) {
+/** How long a tail may be that goes over the roof of a cab, and no less than it must. */
+const LONG = 120;
+/** The head of who speaks, in points of the picture, and those of the others. Of two that have the same name it is the one that one sees. Who sits in a cab that one sees from outside, in
+ * these `entities`, has no figure there: then it is the opening over its doors, or the window, `inside`, and `over` says how far its tail has to come down. */
+function headsIn(box, who, entities = []) {
   const scene = [...box.querySelectorAll('.scene')].at(-1), r = box.getBoundingClientRect(), left = r.left + box.clientLeft, top = r.top + box.clientTop, all = new Map(); if (!scene) return { head: null, others: [] };
   for (const g of scene.querySelectorAll('[data-who], [data-driver]')) { const l = boxes(g), id = +(g.dataset.who ?? g.dataset.driver); if (l.length) all.set(id, [...all.get(id) ?? [], ...l]); }
   const found = [...all].map(([id, l]) => { const h = headOf(l), a = Math.min(...l.map(b => b.left)), b = Math.max(...l.map(b => b.right)), high = Math.max(...l.map(b => b.bottom)) - h.y; return { id, x: h.x - left, y: h.y - top, half: Math.min((b - a) / 2, Math.max(high * .08, (b - a) * .35)) }; }).filter(h => h.x > 0 && h.x < box.clientWidth && h.y < box.clientHeight);
-  const head = found.find(h => who.includes(h.id)) ?? null; return { head, others: found.filter(h => h !== head).map(h => ({ left: h.x - h.half, right: h.x + h.half, top: h.y, bottom: h.y + h.half * 2.6 })) };
+  const head = found.find(h => who.includes(h.id)) ?? who.map(id => seatIn(scene, entities[id]?.parent, { left, top })).find(Boolean) ?? null; return { head, others: found.filter(h => h !== head).map(h => ({ left: h.x - h.half, right: h.x + h.half, top: h.y, bottom: h.y + h.half * 2.6 })) };
+}
+/** Where one sits in a cab that stands in the picture, or null: what one sees of its seat from outside. */
+function seatIn(scene, cab, { left, top }) {
+  const g = cab && [...scene.querySelectorAll(`[data-cab="${cab}"]`)].find(g => g.getAttribute('display') !== 'none' && g.querySelector('[data-seat]')), e = g?.querySelector('[data-seat] path'), b = e && seen(e); if (!b || b.right <= b.left || b.bottom <= b.top) return null;
+  const driver = g.querySelector('[data-driver]'), h = b.bottom - b.top, y = b.top + h * .4, roof = driver ? Math.min(...boxes(driver).map(b => b.top)) : b.top;
+  return { id: null, inside: true, x: (b.left + b.right) / 2 - left, y: y - top, half: Math.min((b.right - b.left) / 2, h / 3), over: Math.min(LONG, y - roof + 6) };
 }
 /** Makes the people in a picture talk, if `on` says so: one balloon after the other, until the last one has been read. `after` is for when the picture shows the new state of the
  * game. `before` comes first, while it still shows the old one: who speaks and then goes away has a balloon there, with whatever is said before that. `look` is what Holmes does with the thing
@@ -126,7 +135,7 @@ function headsIn(box, who) {
  * `keep` is for who was found here, has spoken and is already gone, all in one turn, and is in neither picture: with the entities of each name it shows them in the new one, and with an empty list no longer (picture.mjs).
  * `act` shows a part of what happens in more than one, or nothing of it any more, and says if the picture has it: that comes also without the balloons, with the words of the game in a corner. */
 export function balloonsIn(box, on = () => true, look = null, keep = () => {}, act = () => false) {
-  const heads = who => headsIn(box, who), room = () => ({ width: box.clientWidth, height: box.clientHeight });
+  let people = []; const heads = who => headsIn(box, who, people), room = () => ({ width: box.clientWidth, height: box.clientHeight });
   async function say(speech, entities) {
     // Without its drawing, he stands and thinks.
     const lens = speech.seen && look ? await look(speech.seen, entities).catch(() => null) : null; try { return await balloon(speech, lens?.thing); } finally { lens?.back(); }
@@ -136,7 +145,7 @@ export function balloonsIn(box, on = () => true, look = null, keep = () => {}, a
   async function balloon({ who, name, text, thought = false }, thing) {
     const line = document.createElementNS(SVG, 'svg'), path = document.createElementNS(SVG, 'path'), paper = make('div', thought ? 'balloon thought' : 'balloon'), words = make('p', 'said'), by = make('strong', 'by', name), size = () => ({ w: paper.offsetWidth, h: paper.offsetHeight });
     line.setAttribute('class', 'balloon-line'); line.append(path); paper.append(by, words, make('span', 'on', 'continue ▸')); for (const e of [line, paper]) e.setAttribute('aria-hidden', 'true'); box.append(line, paper); // The text of the game already says it.
-    let at; const find = () => { at = heads(who); at.others.push(...seenIn(thing)); by.hidden = thought || !!at.head; }, tail = thought ? BUBBLES : TAIL, put = () => { const s = size(), place = placeOf(room(), s, at.head, at.others, tail); paper.style.left = `${place.x}px`; paper.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s, thought)); };
+    let at; const find = () => { at = heads(who); at.others.push(...seenIn(thing)); by.hidden = thought || !!at.head && !at.head.inside; }, tail = thought ? BUBBLES : TAIL, put = () => { const s = size(), place = placeOf(room(), s, at.head, at.others, tail); paper.style.left = `${place.x}px`; paper.style.top = `${place.y}px`; path.setAttribute('d', outline(place, s, thought)); };
     // As high as there is over the head, if at least three lines fit there; otherwise it goes beside it, as wide as there is on the larger side, unless that is
     // too narrow, as on a telephone: then over the head again, even one line at a time.
     find(); words.textContent = 'M'; const one = size().h, least = one + 2 * parseFloat(getComputedStyle(words).lineHeight), over = at.head ? at.head.y - TAIL - EDGE : 0, beside = at.head ? Math.max(at.head.x, room().width - at.head.x) - at.head.half - 3 - tail - EDGE : Infinity, above = over >= least || beside < NARROW && over >= one, high = above ? Math.min(Math.max(least, room().height * .42), over) : room().height * .6; if (!above && at.head) paper.style.maxWidth = `min(${Math.max(beside, NARROW / 2)}px, 31em, 78cqw)`;
@@ -155,11 +164,11 @@ export function balloonsIn(box, on = () => true, look = null, keep = () => {}, a
   let left = null; const all = async (list, entities) => { for (const speech of list) if (speech.act ? !await play(speech.act) : on() && !await say(speech, entities)) return false; return true; }, quiet = list => !on() && !list.some(s => s.act);
   return {
     async before(messages, state, entities) {
-      left = null; if (!state || state.dark) return; const list = told(messages, entities); if (quiet(list)) return; const here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who?.length && !who.some(id => here.has(id)) && heads(who).head);
+      left = null; people = entities; if (!state || state.dark) return; const list = told(messages, entities); if (quiet(list)) return; const here = new Set(state.visible.map(e => e.id)), gone = list.findLastIndex(({ who, thought }) => !thought && who?.length && !who.some(id => here.has(id)) && heads(who).head);
       left = { messages, list: [] }; if (await all(list.slice(0, gone + 1), entities)) left.list = list.slice(gone + 1);
     },
     async after(messages, entities) {
-      const list = left?.messages === messages ? left.list : told(messages, entities); left = null; if (quiet(list)) return;
+      const list = left?.messages === messages ? left.list : told(messages, entities); left = null; people = entities; if (quiet(list)) return;
       const gone = on() ? list.filter(({ who, thought }) => !thought && who?.length && !heads(who).head).map(({ who }) => who) : []; if (gone.length) keep(gone);
       try { await all(list, entities); } finally { if (gone.length) keep([]); if (list.some(s => s.act)) act(null); }
     },

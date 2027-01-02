@@ -52,7 +52,7 @@ export function landing(light) {
   if (NOW.key === 'morning' || NOW.key === 'afternoon') coloured(s, wx, ww, wz, wh, glass);
   stairwell(s, r);
   beside(s, 21, [2.15, 2.3], 1, [0, 2.15]); beside(s, 20, [.8, 2.6], -1, [0, 1.05]);
-  standing(s, 'indoors', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true], tricia: [.48, 3] });
+  standing(s, 'indoors', { holmes: [1.05, 2.45], watson: [1.95, 2.75, true], lestrade: [.46, 2.95], tricia: [.48, 3] });
 
   if (night) {
     const dusk = NOW.key === 'evening', w = north.screen(wx + ww / 2, wz + .8); s.light(dusk ? '#75627e' : '#39406e', () => { if (dusk) { s.pool(w, 620, 520, '#ffae7c', .9); s.pool(w, 270, 360, '#ffe2cc', 1, { hold: .28 }); } s.pool(lamp, 720, 560, '#ffd58a', 1); s.pool([lamp[0], lamp[1] + 120], 1300, 760, '#c98f5a', .55); if (!dusk) s.pool(w, 330, 330, '#7f97e0', .5); });

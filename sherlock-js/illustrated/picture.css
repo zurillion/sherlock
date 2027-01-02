@@ -37,6 +37,8 @@
 @keyframes goes { 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .picture > .gone, .gone::after { animation: none !important; } }
 @container (max-width: 640px) { .picture > .gone { padding: .1em .6em .15em; font-size: 11px; } .gone b { font-size: 12px; } }
+/* While somebody speaks, who went away before is out of the way. */
+.picture:has(> .balloon:not(.speech)) > .gone { visibility: hidden; }
 /* The roadway of a street, where one asks for a cab: it never lights up. */
 .ways .road { fill: #fff; opacity: 0; pointer-events: all; }
 /* A finger that stays asks for the menu: it does not select, nor call the one of the phone. */
@@ -64,6 +66,14 @@
 .picture > .caption { inset: clamp(8px, 1.6cqw, 22px) auto auto clamp(8px, 1.6cqw, 22px); z-index: 4; box-sizing: border-box; width: max-content; max-width: min(60cqw, 34em); padding: .5em .9em .45em; display: flex; flex-direction: column; color: #17100d; background: #f6e3ae; border: 3px solid #17100d; font: clamp(14px, 1.65cqw, 22px)/1.35 Georgia, 'Times New Roman', serif; }
 .caption .said { margin: 0; text-wrap: pretty; } .caption .said[hidden] { display: none; }
 .caption .on { align-self: flex-end; color: #8a2a1c; font-size: .78em; font-style: italic; } .caption .said:not([hidden]) + .on { margin-top: .15em; }
+/* How the game has ended, and what one can do then (ending.mjs). */
+.picture > .ending { inset: auto; z-index: 4; box-sizing: border-box; width: max-content; max-width: 94cqw; padding: clamp(6px, 1.5cqw, 20px) clamp(10px, 2.4cqw, 34px) clamp(8px, 1.6cqw, 22px); display: flex; flex-direction: column; align-items: center; gap: clamp(3px, .6cqw, 8px); color: #17100d; background: #efe3c0; border: 3px solid #17100d; outline: clamp(3px, .5cqw, 7px) solid #efe3c0; box-shadow: 0 0 0 clamp(5px, .7cqw, 10px) #17100d, 0 10px 40px #000a; font-family: Georgia, 'Times New Roman', serif; text-align: center; animation: appear .6s ease-out; }
+.ending strong { color: #8a2a1c; font-size: clamp(20px, 4.4cqw, 58px); line-height: 1.05; letter-spacing: .08em; text-transform: uppercase; } .ending.won strong { color: #2f5a3a; letter-spacing: .02em; text-transform: none; }
+.ending p { margin: 0; font-size: clamp(14px, 1.9cqw, 26px); font-style: italic; }
+.ending .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin-top: clamp(2px, .7cqw, 10px); font-size: clamp(13px, 1.5cqw, 19px); }
+.ending button { all: unset; padding: .4em .95em .45em; color: #efe3c0; background: #17100d; border: 2px solid #17100d; cursor: pointer; } .ending button:hover { background: #8a2a1c; } .ending button:focus-visible { outline: 3px solid #8a2a1c; outline-offset: 2px; } .ending button + button { color: #17100d; background: none; } .ending button + button:hover { color: #efe3c0; background: #8a2a1c; }
+@container (max-width: 640px) { .picture > .ending { flex-flow: row wrap; justify-content: center; align-items: baseline; padding: 2px 8px 6px; gap: 2px 8px; max-width: 230px; border-width: 2px; } .ending strong { font-size: 16px; } .ending p { font-size: 12px; } .ending .choices { flex-basis: 100%; margin-top: 0; font-size: 12px; } .ending button { padding: .3em .7em; } }
+@media (prefers-reduced-motion: reduce) { .picture > .ending { animation: none; } }
 /* The one of Holmes, to write in. */
 .picture > .balloon.speech { display: grid; grid-template-columns: 1fr auto; gap: .1em .6em; align-items: baseline; margin: 0; cursor: default; }
 .speech .by { color: inherit; } .speech .words { grid-column: 1 / -1; display: flex; align-items: baseline; }
