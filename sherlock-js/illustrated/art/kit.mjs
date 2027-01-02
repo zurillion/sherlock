@@ -11,6 +11,19 @@ export const mix = (a, b, t) => {
 export const dark = (c, t) => mix(c, '#0c0808', t);
 export const pale = (c, t) => mix(c, '#fff4dc', t);
 
+// Fog: what is drawn at a distance fades into it, each surface by how far every point of it is. light.mjs says when there is any.
+let AIR = null; const CLEAR = new Map(), plain = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+/** Draws in the fog, or out of it with null. `into` is its colour, `of(d)` how much of it there is up to so many metres. */
+export function inFog(air, draw) { const old = AIR; AIR = air; try { return draw(); } finally { AIR = old; } }
+// A night that lights the picture in its own way: gloom.mjs.
+let NIGHT = null;
+/** Every picture begins here (light.mjs), with nothing remembered of the one before: it must not matter which one that was. */
+export function byNight(night, draw) { const old = NIGHT; NIGHT = night; CLEAR.clear(); try { return draw(); } finally { NIGHT = old; } }
+/** A colour so many metres away. What is already in the fog is not put in it twice: its own colour is remembered. */
+export function veiled(c, d) { if (!AIR || !plain(c)) return c; const own = CLEAR.get(c) ?? c, q = mix(own, AIR.into, AIR.of(d)); CLEAR.set(q, own); return q; }
+/** The distances where the colours of a long surface are told one by one. */
+const MARKS = [0, 2, 3, 4.2, 5.6, 7.4, 9.6, 12.5, 16.5, 22, 30, 45, 90];
+
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -121,22 +134,46 @@ export class Scene {
     if (points.length < 2) return '';
     return 'M' + points.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L') + (closed ? 'Z' : '');
   }
+  /** A style as the fog leaves it: of one tone when all the points are about as far, or else shaded from the near end to the far one. `n` is where their surface faces. */
+  faded(points, style, n) {
+    if (!AIR || !style) return style; const v = points.map(p => this.view(p)), ds = v.map(p => p[1]).filter(d => d > .12); if (!ds.length) return style;
+    const lo = Math.min(...ds), hi = Math.max(...ds), long = AIR.of(hi) - AIR.of(lo) > .05 && this.slope(v, n), all = c => long ? this.shaded(c, long) : this.dimmed(c, (lo + hi) / 2);
+    return { ...style, ...(style.fill && { fill: all(style.fill) }), ...(style.stroke && { stroke: all(style.stroke) }) };
+  }
+  /** One tone for a colour, or for the colours of a gradient, at a distance. */
+  dimmed(c, d) { const g = this.made?.get(c); return g ? this.once(`${c} ${AIR.of(d).toFixed(2)}`, g.kind, g.stops.map(([o, q, a]) => [o, veiled(q, d), a]), g.attrs) : veiled(c, d); }
+  /** How one over the distance changes along the picture, on the surface of these points: it goes straight, whatever the surface. */
+  slope(v, n) {
+    if (n) n = [n[0] * this.cos - n[1] * this.sin, n[0] * this.sin + n[1] * this.cos, n[2]]; else { n = [0, 0, 0]; v.forEach((a, i) => { const b = v[(i + 1) % v.length]; n = add(n, [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]); }); }
+    const l = Math.hypot(...n), { f, cx, hy } = this.camera; if (l < 1e-9) return null; n = n.map(q => q / l); const k = dot(n, v[0]); if (Math.abs(k) < .02 || v.some(p => Math.abs(dot(n, p) - k) > .1)) return null;
+    const gx = n[0] / k / f, gy = -n[2] / k / f, g = Math.hypot(gx, gy); return g < 1e-7 ? null : { x: gx / g, y: gy / g, at: d => (1 / d - (n[1] - n[0] * cx / f + n[2] * hy / f) / k) / g };
+  }
+  shaded(c, { x, y, at }) {
+    if (!plain(c)) return this.dimmed(c, 8); const own = CLEAR.get(c) ?? c, a = at(MARKS[1]), b = at(MARKS.at(-1)), ends = [x * a, y * a, x * b, y * b].map(n1);
+    return this.once(`${own} ${ends}`, 'linear', MARKS.slice(1).map(d => [+((at(d) - a) / (b - a)).toFixed(4), veiled(own, d)]), { gradientUnits: 'userSpaceOnUse', x1: ends[0], y1: ends[1], x2: ends[2], y2: ends[3] });
+  }
+  /** A gradient of the fog, written once: its name does not move the names of the others, or the hours would have nothing in common. */
+  once(key, kind, stops, attrs) { this.fogs ??= new Map(); if (!this.fogs.has(key)) this.fogs.set(key, this.gradient(kind, stops, attrs, `f${this.fogs.size + 1}`)); return this.fogs.get(key); }
   path(d, style) { if (d) this.out.push(`<path d="${d}"${Scene.attrs({ fill: 'none', ...style })}/>`); return this; }
-  poly2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points, true), style); }
-  line2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points), { stroke: INK, sw: 1, cap: 'round', join: 'round', ...style }); }
-  poly(points, style) { const l = this.cut(points, true); return !this.shows(l) ? this : this.path(Scene.d(l, true), { join: 'round', ...style }); }
-  line(points, style) { return this.line2(this.cut(points, false), style); }
+  poly2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points, true), this.there(style)); }
+  line2(points, style) { return !this.shows(points) ? this : this.path(Scene.d(points), this.there({ stroke: INK, sw: 1, cap: 'round', join: 'round', ...style })); }
+  poly(points, style, n) { const l = this.cut(points, true); return !this.shows(l) ? this : this.path(Scene.d(l, true), { join: 'round', ...this.faded(points, style, n) }); }
+  line(points, style) { const l = this.cut(points, false); return !this.shows(l) ? this : this.path(Scene.d(l), this.faded(points, { stroke: INK, sw: 1, cap: 'round', join: 'round', ...style })); }
+  /** The style of what is drawn flat on the screen: as far as the thing it belongs to, if that is known. */
+  there(style) { const d = this.far; return !AIR || d === undefined || !style ? style : { ...style, ...(style.fill && { fill: this.dimmed(style.fill, d) }), ...(style.stroke && { stroke: this.dimmed(style.stroke, d) }) }; }
+  /** Draws what is as far as a point. */
+  away(at, draw) { const old = this.far; this.far = this.view(at)[1]; try { return draw(); } finally { this.far = old; } }
   group(attrs, draw) { this.raw(`<g${Scene.attrs(attrs)}>`); draw(); return this.raw('</g>'); }
   /** What is drawn flat on the screen, but stands at a place: `check.mjs` then knows how far it is. */
-  stand(at, draw) { draw(); return this; }
+  stand(at, draw) { this.away(at, draw); return this; }
   /** Draws inside an outline. `check.mjs` takes it for an opening on what is beyond, unless a third argument says that it only trims what is drawn. */
   clip2(points, draw) {
     const id = this.id('c'); this.defs.push(`<clipPath id="${id}"><path d="${Scene.d(points, true)}"/></clipPath>`);
     const old = this.pane; if (old) { const x = points.map(p => p[0]), y = points.map(p => p[1]); this.pane = [Math.max(old[0], Math.min(...x) - 2), Math.max(old[1], Math.min(...y) - 2), Math.min(old[2], Math.max(...x) + 2), Math.min(old[3], Math.max(...y) + 2)]; }
     try { return this.group({ 'clip-path': `url(#${id})` }, draw); } finally { this.pane = old; }
   }
-  gradient(kind, stops, attrs = {}) {
-    const id = this.id('g');
+  gradient(kind, stops, attrs = {}, id = this.id('g')) {
+    (this.made ??= new Map()).set(`url(#${id})`, { kind, stops, attrs });
     this.defs.push(`<${kind}Gradient id="${id}"${Scene.attrs(attrs)}>${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</${kind}Gradient>`);
     return `url(#${id})`;
   }
@@ -179,7 +216,7 @@ export class Scene {
       if (k < .5) {
         const len = Math.hypot(...sub(s.pts[1], s.pts[0])), count = Math.max(1, Math.round(len / gap * (1 - k)));
         let d = ''; for (let i = 0; i < count; i++) { const t = (i + .5) / count; d += Scene.d(this.cut([0, 1].map(e => add(s.pts[e ? 3 : 0], sub(s.pts[e ? 2 : 1], s.pts[e ? 3 : 0]), t)), false)); }
-        this.path(d, { stroke: INK, sw: .7, op: .4 });
+        this.path(d, { stroke: veiled(INK, this.view(s.mid)[1]), sw: .7, op: .4 });
       }
     }
     for (const w of [0, width]) {
@@ -193,7 +230,7 @@ export class Scene {
       if (a.on !== b.on || (a.on && dot(a.n, b.n) < .55)) edge += Scene.d(this.cut([at(p, 0), at(p, width)], false));
       if (b.on) for (const w of [0, width]) edge += Scene.d(this.cut([at(p, w), at(q, w)], false));
     });
-    this.path(edge, { stroke: INK, sw: line, cap: 'round' });
+    this.path(edge, { stroke: veiled(INK, this.view([x, y, z])[1]), sw: line, cap: 'round' });
     return this;
   }
   /** A solid through a row of closed outlines with the same number of points (world
@@ -227,15 +264,16 @@ export class Scene {
       if (k < .5) {
         const [a, b, e, g] = f.pts, count = Math.round(Math.hypot(...sub(b, a)) / gap * (1 - k)); let d = '';
         for (let q = 0; q < count; q++) { const t = (q + .5) / count; d += Scene.d(this.cut([add(a, sub(b, a), t), add(g, sub(e, g), t)], false)); }
-        this.path(d, { stroke: INK, sw: .7, op: .35 });
+        this.path(d, { stroke: veiled(INK, f.far), sw: .7, op: .35 });
       }
-      this.path(f.edges.map(e => Scene.d(this.cut(e, false))).join(''), { stroke: INK, sw: line, cap: 'round' });
+      this.path(f.edges.map(e => Scene.d(this.cut(e, false))).join(''), { stroke: veiled(INK, f.far), sw: line, cap: 'round' });
     }
     ends.forEach((e, i) => { if (!e.on) return; this.poly(e.pts, { fill: dark(tone(e.n)[1], capShade), stroke: INK, sw: line }); caps[i]?.(); });
     return this;
   }
   /** Turned work: a silhouette facing the eye. profile in (radius, height), bottom up. */
-  turned(profile, at, color, { line = 1, shine = .25, hatch = true, tilt = 0, fill, cap } = {}) {
+  turned(profile, at, color, more) { this.away(at, () => this.lathe(profile, at, color, more)); return this; }
+  lathe(profile, at, color, { line = 1, shine = .25, hatch = true, tilt = 0, fill, cap } = {}) {
     const k = this.scale(at), [cx, cy] = this.project(at), t = tilt * Math.PI / 180, v = this.view(at), far = Math.hypot(v[0], v[1]), [e, g] = [v[1] / far, v[0] / far];
     // A point of the solid: x across the line of sight, d along it. Its outline is where the sight only grazes it.
     const spot = (x, d, h) => { const p = this.flat([v[0] + x * e + d * g, v[1] - x * g + d * e, v[2] + h]), a = p[0] - cx, b = p[1] - cy; return [cx + a * Math.cos(t) - b * Math.sin(t), cy + a * Math.sin(t) + b * Math.cos(t)]; };
@@ -248,7 +286,7 @@ export class Scene {
     this.poly2(pts, { fill: fill ?? this.across([0, dark(color, .5)], [.3, pale(color, shine)], [.62, color], [1, dark(color, .55)]), stroke: INK, sw: line, join: 'round' });
     if (hatch && k > 40) {
       let d = ''; for (const s of [.55, .7, .84]) d += Scene.d(profile.map(([r, h]) => put(r * s, h)));
-      this.path(d, { stroke: INK, sw: .6, op: .45 });
+      this.path(d, this.there({ stroke: INK, sw: .6, op: .45 }));
     }
     const disc = (end, color) => this.poly2([...half(end, true), ...half(end, false).reverse().slice(1, -1)], { fill: color, stroke: INK, sw: line * .9 });
     if (over && round(hi[0])) disc(hi, cap ?? fill ?? pale(color, .14)); if (under && round(lo[0])) disc(lo, dark(color, .5));
@@ -257,11 +295,13 @@ export class Scene {
 
   /** The light map: a dark room with pools of light, multiplied over the drawing. */
   light(ambient, draw, { box: b } = {}) {
+    if (NIGHT) return NIGHT.light(this, draw);
     const [x, y, w, h] = b ?? [0, 0, this.width, this.height];
     this.raw(`<g style="mix-blend-mode:multiply"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${ambient}"/>`);
     draw?.(); return this.raw('</g>');
   }
-  pool([x, y], rx, ry, color, strength = 1, { hold = .15, mode = 'screen' } = {}) {
+  pool(...pool) {
+    if (NIGHT) pool = NIGHT.pool(this, pool); if (!pool) return this; const [[x, y], rx, ry, color, strength = 1, { hold = .15, mode = 'screen' } = {}] = pool;
     const f = this.gradient('radial', [[0, color, strength], [hold, color, strength * .92], [.55, color, strength * .38], [1, color, 0]]);
     return this.raw(`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${f}" style="mix-blend-mode:${mode}"/>`);
   }
@@ -279,12 +319,13 @@ export class Plane {
   screen(a, b) { return this.scene.project(this.at(a, b)); }
   /** The same surface moved along itself, or towards the eye by `out`. */
   shift(a, b, out = 0) { return new Plane(this.scene, this.at(a, b, out), this.u, this.v); }
-  poly(points, style) { this.scene.poly(points.map(p => this.at(...p)), style); return this; }
+  poly(points, style) { this.scene.poly(points.map(p => this.at(...p)), style, AIR && cross(this.u, this.v)); return this; }
   line(points, style) { this.scene.line(points.map(p => this.at(...p)), style); return this; }
   rect(a, b, w, h, style) { return this.poly(box2(a, b, w, h), style); }
   /** Many strokes as one path. */
-  lines(list, style) { this.scene.path(this.seen(list, false), { stroke: INK, sw: .8, cap: 'round', ...style }); return this; }
-  polys(list, style) { this.scene.path(this.seen(list, true), style); return this; }
+  lines(list, style) { this.scene.path(this.seen(list, false), this.faded(list, { stroke: INK, sw: .8, cap: 'round', ...style })); return this; }
+  polys(list, style) { this.scene.path(this.seen(list, true), this.faded(list, style)); return this; }
+  faded(list, style) { return AIR && list.length ? this.scene.faded(list.flatMap(l => l.map(p => this.at(...p))), style, cross(this.u, this.v)) : style; }
   seen(list, closed) { const s = this.scene; return list.map(l => { const q = s.cut(l.map(p => this.at(...p)), closed); return s.shows(q) ? Scene.d(q, closed) : ''; }).join(''); }
   hatch(poly, { angle = 45, gap = .04, jitter = .15, ...style } = {}) {
     const r = this.scene.random, list = hatching(poly, angle, gap).map(([p, q]) => {
@@ -295,14 +336,14 @@ export class Plane {
   text(string, a, b, size, style) {
     // An affine fit of the surface around the text: enough for short lettering.
     const o = this.screen(a, b), x = this.screen(a + size, b), y = this.screen(a, b - size), m = [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]].map(v => Math.round(v * 1000) / 1000);
-    this.scene.raw(`<text transform="matrix(${m.join(' ')})" font-size="1" font-family="Georgia,'Times New Roman',serif"${Scene.attrs({ fill: INK, ...style })}>${string}</text>`); return this;
+    this.scene.raw(`<text transform="matrix(${m.join(' ')})" font-size="1" font-family="Georgia,'Times New Roman',serif"${Scene.attrs(this.faded([[[a, b]]], { fill: INK, ...style }))}>${string}</text>`); return this;
   }
 
   /** Clock hands, laid on the dial so that a page can turn them: rotate(degrees) on data-hand. */
   hands(a, b, r, hour, minute) {
     const o = this.screen(a, b), x = this.screen(a + r, b), y = this.screen(a, b - r), m = [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], ...o].map(v => Math.round(v * 100) / 100);
-    const hand = (name, turn, len, w) => `<g data-hand="${name}" transform="rotate(${turn})"><path d="M0 .16L0 ${-len}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/></g>`;
-    this.scene.raw(`<g data-clock="" transform="matrix(${m.join(' ')})">${hand('hour', (hour % 12) * 30 + minute / 2, .5, .13)}${hand('minute', minute * 6, .78, .09)}<circle r=".09" fill="${INK}"/></g>`); return this;
+    const ink = veiled(INK, this.scene.view(this.at(a, b))[1]), hand = (name, turn, len, w) => `<g data-hand="${name}" transform="rotate(${turn})"><path d="M0 .16L0 ${-len}" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/></g>`;
+    this.scene.raw(`<g data-clock="" transform="matrix(${m.join(' ')})">${hand('hour', (hour % 12) * 30 + minute / 2, .5, .13)}${hand('minute', minute * 6, .78, .09)}<circle r=".09" fill="${ink}"/></g>`); return this;
   }
   /** Raised panel: light above and left, hatched shadow below and right. */
   panel(a, b, w, h, color, { bevel = .035, sunk = false, line = .9 } = {}) {

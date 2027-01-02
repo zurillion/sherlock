@@ -41,6 +41,14 @@ export function besides(who, thing, glass, width = 1600) {
   return [1, -1].map(side => { const at = x - side * Math.max(far * who.k, 46 * who.k + side * (x - who.x)), back = at - side * BEHIND[pose] * who.k; return { x: at, y: who.y, k: who.k, side, pose, cost: Math.max(0, -back, back - width) / (10 * who.k) }; });
 }
 
+/** In the faithful night, if Holmes has the lamp he puts it down beside him, behind his back, and its light goes with it: both are drawn where he was
+ *  standing (art/cast.mjs), and are moved as he has moved. If it is already on the ground it stays there. Gives back what puts it in his hand again. */
+function lampBeside(svg, me, from, to) {
+  if (me.dataset.pose !== 'lamp') return null; const all = [...svg.querySelectorAll('[data-light]')], was = all.map(g => g.getAttribute('display')), low = all.filter(g => g.dataset.light === 'floor'), r = to.k / from.k, m = to.side < 0 ? -1 : 1;
+  for (const g of all) g.setAttribute('display', low.includes(g) ? 'inline' : 'none'); for (const g of low) g.setAttribute('transform', `translate(${to.x.toFixed(1)} ${to.y.toFixed(1)}) scale(${(m * r).toFixed(4)} ${r.toFixed(4)}) translate(${(-from.x).toFixed(1)} ${(-from.y).toFixed(1)})`);
+  return () => { for (const g of low) g.removeAttribute('transform'); all.forEach((g, i) => g.setAttribute('display', was[i] ?? 'none')); };
+}
+
 /** The lens in a picture: `read(name, kind)` gives a file of images/, its "text" or its "json". The result looks at a thing, by its name, and gives back
  * what puts Holmes as he was and `thing`, the rectangle round it on the screen; null when he does not stand there, or there is nothing to look at. */
 export function lensIn(box, read) {
@@ -66,7 +74,8 @@ export function lensIn(box, read) {
     const { x, y, k, side, pose, before } = found?.place ?? { ...at, pose: PAPER.test(name) ? 'paper' : 'hand', before: me.nextSibling };
     const file = new DOMParser().parseFromString(await read(`lens/${dress}-${pose}.svg`, 'text'), 'image/svg+xml'), drawing = file.querySelector(`[data-lens="${side > 0 ? 'near' : 'far'}"]`); if (!me.isConnected || !shows(me) || !drawing) return null;
     const g = document.createElementNS(SVG, 'g'), figure = document.importNode(drawing, true); Object.assign(g.dataset, { who: me.dataset.who, at: 'standing', pose: 'lens' }); figure.removeAttribute('display'); figure.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(side * k).toFixed(4)} ${k.toFixed(4)})`); g.append(figure);
+    const dark = lampBeside(svg, me, at, { x, y, k, side });
     (before?.parentNode ?? me.parentNode).insertBefore(g, before ?? null); me.setAttribute('display', 'none');
-    const { thing } = found ?? {}, [p, q] = thing ? [[thing.left, thing.top], [thing.right, thing.bottom]].map(([u, v]) => new DOMPoint(u, v).matrixTransform(svg.getScreenCTM())) : []; return { thing: thing && { left: p.x, top: p.y, right: q.x, bottom: q.y }, back() { g.remove(); if (me.isConnected) me.setAttribute('display', 'inline'); } };
+    const { thing } = found ?? {}, [p, q] = thing ? [[thing.left, thing.top], [thing.right, thing.bottom]].map(([u, v]) => new DOMPoint(u, v).matrixTransform(svg.getScreenCTM())) : []; return { thing: thing && { left: p.x, top: p.y, right: q.x, bottom: q.y }, back() { g.remove(); dark?.(); if (me.isConnected) me.setAttribute('display', 'inline'); } };
   };
 }

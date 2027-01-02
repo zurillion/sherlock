@@ -5,7 +5,7 @@ import { person, shots, spotOf } from './cast.mjs';
 import { uncovered } from './country.mjs';
 import { LAMPLIGHT, clear, gateway, inside, rows, span, strips } from './facades.mjs';
 import { cabLights, hansom } from './hansom.mjs';
-import { INK, Scene, arc, box2, dark, dice, mix, pale, ring, trace } from './kit.mjs';
+import { INK, Scene, arc, box2, dark, dice, mix, pale, ring, trace, veiled } from './kit.mjs';
 import { tree } from './leatherhead.mjs';
 import { NOW, SUN, at as hours, heavens, hue, turned } from './light.mjs';
 import { Masonry, block, chimney, cutBy } from './masonry.mjs';
@@ -85,7 +85,7 @@ export class Town {
   /** `eye`: the camera in the frame of the plan, which is turned by `turn` from the compass; `sun`: another one, in the same frame; `gates`: the doors of this picture; `keep`: draws into a scene that is already there, seen through a window. */
   constructor(s, { night = false, turn = 0, sun = turned(turn), gates = [], haze = 105, clean = 10, most = .8, air = '#e3d8bb', dusk = '#5d74bd', seed = 1 } = {}) {
     Object.assign(this, { s, night, sun, gates, Masonry, air: hue(air, dusk), lamps: [], waiting: [], floors: [], r: dice(seed), pile: new Pile(s, 'town') }); s.glows = []; this.first = s.out.length;
-    this.veil = (c, d = 0) => { const t = most * (1 - Math.exp(-Math.max(0, d - clean) * NOW.haze / haze)), q = NOW.key === 'night' ? mix(c, '#33457f', .16) : c; return t > .004 ? mix(q, this.air, t) : q; };
+    this.veil = NOW.gloom ? veiled : (c, d = 0) => { const t = most * (1 - Math.exp(-Math.max(0, d - clean) * NOW.haze / haze)), q = NOW.key === 'night' ? mix(c, '#33457f', .16) : c; return t > .004 ? mix(q, this.air, t) : q; };
   }
   deep(at) { return this.s.view(at)[1]; }
   tint(at) { const d = this.deep(at); return c => this.veil(c, d); }

@@ -205,6 +205,11 @@ export function speechIn(box, { say = () => {}, ready = () => true, complete = (
   };
 }
 /** A box to tick, off at first, whose choice is remembered. */
+/** The same for a menu: `after` is given the choice, and not for the one that is remembered. */
+export function rememberedMenu(menu, key, after = () => {}) {
+  try { const kept = localStorage.getItem(key); if ([...menu.options].some(o => o.value === kept)) menu.value = kept; } catch { /* No storage. */ }
+  menu.addEventListener('change', () => { try { localStorage.setItem(key, menu.value); } catch { /* It just will not be remembered. */ } after(menu.value); });
+}
 export function rememberedBox(box, key, after = () => {}) {
   try { box.checked = localStorage.getItem(key) === 'true'; } catch { /* No storage. */ }
   box.addEventListener('change', () => { try { localStorage.setItem(key, String(box.checked)); } catch { /* It just will not be remembered. */ } after(); });

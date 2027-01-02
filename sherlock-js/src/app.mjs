@@ -109,7 +109,7 @@ function updateGameStatus(s){
  const text=gameStatus(s);
  $('game-status').textContent=text;$('game-status').hidden=!text;
 }
-function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):STAGE?engineStatus(s).replace('Partite separate.','Stessa partita del JavaScript autonomo, con le immagini. Di notte ci si vede sempre, anche senza lampada.'):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
+function update(s){const previousRoom=state?.room;state=s;if($('engine-hint'))$('engine-hint').textContent=ORIGINAL?originalStatus(s):STAGE?engineStatus(s).replace('Partite separate.','Stessa partita del JavaScript autonomo, con le immagini. '+(session.rules.darkness?'Di notte serve una luce, come nell’originale.':'Di notte ci si vede sempre, anche senza lampada.')):engineStatus(s);$('seed').value=s.seed??1;$('start-mode').value=s.start_mode||'free';if($('random-model')&&s.random_model)$('random-model').value=s.random_model;spectrum.setRoom(s.room);spectrum.setEnded(s.game_over);setClock(s.clock);updateGameStatus(s);$('room-id').textContent=String(s.room).padStart(3,'0');$('room-name').textContent=s.name;
  for(const [id,node] of nodes){node.classList.toggle('current',id===s.room);node.classList.toggle('visited',s.visited.includes(id));node.setAttribute('aria-pressed',String(id===s.room));}
  for(const [edge,node] of edgeEls)node.classList.toggle('near',edge.source===s.room||edge.reverse?.source===s.room);
  updateCharacters(s);updateTrains(s);
@@ -313,7 +313,7 @@ $('command').addEventListener('input',e=>{
 });
 // Tab finishes a word, if the option is on. TURBO is a word of this page, and
 // only the JavaScript engine takes it.
-const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};if(STAGE)Object.assign(STAGE,{words:WORDS,data:bundle});
+const WORDS=commandWords(bundle.dictionary),tabWords={first:ORIGINAL?[]:['turbo']};if(STAGE)Object.assign(STAGE,{words:WORDS,data:bundle,change:rules=>update(session.request('rules',rules).state)});
 $('tab-completion').checked=preference('sherlock-tab-completion','true')==='true';
 $('tab-completion').onchange=()=>{savePreference('sherlock-tab-completion',$('tab-completion').checked);focusCommand();};
 $('command').addEventListener('keydown',e=>{if($('tab-completion').checked)completeField(e,WORDS,tabWords);});

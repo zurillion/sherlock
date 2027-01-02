@@ -42,9 +42,9 @@ const SEATED = [23, 24].flatMap(chair => [...[0, 1, 100].flatMap(who => [`${who}
 
 
 /** Holmes under each identity, Watson and the others wherever the game takes them, hidden until it needs them. */
-function people(scene, svg) {
+function people(scene, svg, more = []) {
   const at = { 1: 'cab', 2: 'train', 3: 'train', 105: 'train' }[scene.room] ?? 'standing', guests = [[6, BASIL], [7, MAJOR], [8, GARDENER], [9, COOK], [10, MAID], [11, ELEVEN], [12, TWELVE], [13, TRICIA], [95, TRICIA], [104, GERMAN]].filter(([, rooms]) => rooms.includes(scene.room)).map(([who]) => `${who}/${at}/alone`);
-  assert.deepEqual(figures(svg), [...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt', '11/standing/carrying'] : []), ...(TWELVE.includes(scene.room) ? ['12/standing/carrying'] : []), ...(scene.room === 92 ? ['11/ground/out', '4/ground/reviving', '7/gate/raised', '7/gate/struck'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 12 ? ['7/ground/shot', '2/standing/armed'] : []), ...(SHOTS.includes(scene.room) ? ['6/standing/armed', '3/ground/kneeling', ...[0, 1, 100].map(who => `${who}/ground/shot`)] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? [...aboard('cab'), ...[2, 6, 7, 13, 95, 104].map(who => `${who}/cab/beside`)] : scene.room < 4 ? aboard('train') : scene.room === 105 ? [...aboard('train'), '4/train/alone'] : [...STANDING, ...(scene.room === 8 ? SEATED : []), LESTRADE, ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
+  assert.deepEqual(figures(svg), [...more, ...guests, ...(ELEVEN.includes(scene.room) ? ['11/standing/hurt', '11/standing/carrying'] : []), ...(TWELVE.includes(scene.room) ? ['12/standing/carrying'] : []), ...(scene.room === 92 ? ['11/ground/out', '4/ground/reviving', '7/gate/raised', '7/gate/struck'] : []), ...(scene.room === 61 ? ['6/76/asleep'] : []), ...(scene.room === 12 ? ['7/ground/shot', '2/standing/armed'] : []), ...(SHOTS.includes(scene.room) ? ['6/standing/armed', '3/ground/kneeling', ...[0, 1, 100].map(who => `${who}/ground/shot`)] : []), ...(scene.room === 67 ? ['5/standing/alone', '5/standing/sobbing', '5/standing/night', '5/60/alone', '5/60/night'] : []), ...(scene.room === 74 ? ['5/bed/asleep'] : []), ...(scene.room === 1 ? [...aboard('cab'), ...[2, 6, 7, 13, 95, 104].map(who => `${who}/cab/beside`)] : scene.room < 4 ? aboard('train') : scene.room === 105 ? [...aboard('train'), '4/train/alone'] : [...STANDING, ...(scene.room === 8 ? SEATED : []), LESTRADE, ...(LEATHERHEAD.includes(scene.room) ? [STRAKER] : [])])].sort(), scene.key);
   const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, 'no two layers share a clip');
 }
 
@@ -63,18 +63,25 @@ function trains(scene, svg) {
 }
 
 const EXITS = JSON.parse(await readFile(new URL('../../illustrated/images/exits.json', import.meta.url), 'utf8')), ROOM_EXITS = Object.fromEntries(JSON.parse(await readFile(new URL('../../data/game.json', import.meta.url), 'utf8')).rooms.map(r => [r.id, r.exits]));
+const LAMP = 22, LAMPS = ['0', '1', '100'].map(who => `${who}/standing/lamp`).concat('3/standing/lamp/no', '3/standing/lamp/yes');
+/** In the faithful night there is the light of whoever can have the lamp, and of the lamp on the ground, with the lamp itself: each twice, and hidden until the game says where it is. */
+function lights(scene, svg, light) {
+  const found = [...svg.matchAll(/<g ([^>]*data-light=[^>]*)>/g)].map(([, tag]) => { assert.match(tag, /display="none"/); return tag.match(/data-light="(\w+)"/)[1]; }), count = who => found.filter(w => w === who).length;
+  if (light !== 'gloom') return assert.deepEqual(found, []); for (const who of ['0', '1', '100', '3']) assert.equal(count(who), 2, `${scene.key} ${who}`); assert.equal(count('floor'), 3); assert.equal(marks(svg, 'object').includes(LAMP), true);
+}
+
 /** The tests of a part of the places, one place in every `of`. The structure and the comparison come from the same drawing. */
 export function check(part, of) {
   for (const scene of SCENES.filter((_, i) => i % of === part)) test(`${scene.name}: the published pictures are the ones the drawing makes, and possible: nothing covers what stands nearer, no hidden edge shows`, async () => {
     const map = {};
-    for (const { key: light } of LIGHTS) {
+    for (const light of [...LIGHTS.map(l => l.key), ...scene.gloom ? ['gloom'] : []]) {
       let svg; KNOTS.length = 0; const faults = audit(light => { svg = scene.draw(light); }, light, false, light === WHOLE ? map : {}); assert.deepEqual(KNOTS, [], 'nothing hides another in a circle');
-      assert.deepEqual(faults.filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key} (${light})`); assert(svg === await image(scene, light), `run node illustrated/build.mjs ${scene.key} ${light}`);
+      assert.deepEqual(faults.filter(f => f.cells > 20), [], `run node illustrated/check.mjs ${scene.key} (${light})`); svg = svg.replace(/<!--.*?-->/g, ''); assert(svg === await image(scene, light), `run node illustrated/build.mjs ${scene.key} ${light}`);
       assert(!/NaN|undefined|Infinity/.test(svg), 'every coordinate is a number');
       assert(!/<script|<image|<foreignObject|(?:href|src)="(?!#)/.test(svg), 'the picture stands alone');
-      for (const kind of ['object', 'gate']) assert.deepEqual(marks(svg, kind), LAYERS[scene.room][kind]);
+      for (const kind of ['object', 'gate']) assert.deepEqual(marks(svg, kind).filter(id => light !== 'gloom' || id !== LAMP || kind !== 'object'), LAYERS[scene.room][kind]);
       for (const id of LAYERS[scene.room].gate) for (const state of ['closed', 'open']) assert(svg.includes(`data-gate="${id}" data-state="${state}"`));
-      people(scene, svg); cabs(scene, svg); trains(scene, svg);
+      people(scene, svg, light === 'gloom' ? LAMPS : []); cabs(scene, svg); trains(scene, svg); lights(scene, svg, light);
     }
     // The same measure says which exits show, and where one clicks them.
     assert.deepEqual(EXITS[scene.room] ?? [], waysOut(scene.room, ROOM_EXITS[scene.room] ?? [], map.depth), 'run node illustrated/build.mjs exits');

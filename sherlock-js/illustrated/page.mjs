@@ -4,9 +4,9 @@
 import { lensIn } from './lens.mjs';
 import { createPicture, loadScenes, read } from './picture.mjs';
 import { waitButtons, waitCommand } from './waiting.mjs';
-import { RULES, tidy } from './stage.mjs';
+import { NIGHTS, NIGHT_HINT, NIGHT_KEY, tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
-import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
+import { BALLOONS_KEY, balloonsIn, rememberedBox, rememberedMenu } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
 import { timetableButton } from './timetable.mjs';
 import { endingOver } from './ending.mjs';
@@ -27,14 +27,14 @@ function arrange() {
   document.title = 'Sherlock illustrato'; document.body.classList.add('illustrated');
   // The note goes below, so that picture and text fit the window together.
   const note = document.querySelector('.engine-contract'); document.querySelector('main').after(note);
-  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, ciascuno in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Il tasto destro (o un dito tenuto premuto) apre un menu con quello che si può fare con una persona, un oggetto, una porta, e sulla strada per chiamare un cab. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa.';
+  note.innerHTML = '<strong>Versione illustrata, in costruzione.</strong> È il motore JavaScript autonomo, con la stessa partita: passando dall’uno all’altra nel menu si continua da dove si era. Sono disegnati tutti i luoghi del gioco, ciascuno in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su porte, scale, strade e sentieri per prenderli (se una porta è chiusa, il primo clic la apre), sui cab e sui treni per salirci, da dentro sulla porta del treno o sui finestrini del cab per scendere, e sulle persone e sugli oggetti per scriverne il nome nel comando; in basso al centro una freccia porta alle uscite che non si vedono. Il tasto destro (o un dito tenuto premuto) apre un menu con quello che si può fare con una persona, un oggetto, una porta, e sulla strada per chiamare un cab. Con «Fumetti» quello che i personaggi dicono compare sopra la loro testa. Con «Notte: fedele» le notti sono quelle del gioco originale: case al buio, strade piene di nebbia, e la lampada a olio per vederci.';
   return picture;
 }
 
 /** For whoever checks the pictures: every place in the light that one chooses, whatever the hour. It has a row of
  *  its own under the options. The clock and the rules stay as they are. The choice lasts as long as the tab. */
 function lightMenu(show, lights) {
-  const KEY = 'sherlock-debug-light', label = make('label', { title: 'Mostra le immagini nella luce scelta, a qualunque ora. Ora e regole del gioco non cambiano.' }), menu = make('select', { id: 'debug-light' });
+  const KEY = 'sherlock-debug-light', label = make('label', { title: 'Mostra le immagini nella luce scelta, a qualunque ora. Ora e regole del gioco non cambiano. La notte è quella scelta in «Notte».' }), menu = make('select', { id: 'debug-light' });
   menu.append(new Option('quella dell’ora', ''), ...lights.map(l => new Option(l.name, l.key))); label.append('Debug, luce: ', menu);
   const set = key => { menu.dataset.on = Boolean(key); try { sessionStorage.setItem(KEY, key); } catch { /* It just will not survive a reload. */ } return show.light(key || null); };
   let kept = ''; try { kept = sessionStorage.getItem(KEY) ?? ''; } catch { /* No storage. */ } menu.value = lights.some(l => l.key === kept) ? kept : '';
@@ -46,6 +46,13 @@ function lightMenu(show, lights) {
 function balloonsSwitch(picture, keep, act) {
   const label = make('label', { title: 'Esperimento: quello che i personaggi dicono compare anche in un fumetto sopra la loro testa, e quello che Holmes scopre in un fumetto di pensiero. Per andare avanti fai clic dove vuoi o premi Invio; Esc salta quelli che restano' }), box = make('input', { id: 'balloons', type: 'checkbox' });
   label.append(box, ' Fumetti'); $('idle-time').closest('label').after(label); rememberedBox(box, BALLOONS_KEY, () => $('command').focus({ preventScroll: true })); return balloonsIn(picture, () => box.checked, lensIn(picture, read), keep, act);
+}
+
+/** Which of the two nights it is: the picture and the rule of the lamp go together. One chooses between a command and the next. */
+function nightSwitch() {
+  const label = make('label', { title: NIGHT_HINT }), menu = make('select', { id: 'night' }), command = $('command'); menu.append(...Object.entries(NIGHTS).map(([key, { name }]) => new Option(name, key))); label.append('Notte: ', menu); $('idle-time').closest('label').after(label);
+  rememberedMenu(menu, NIGHT_KEY, () => { globalThis.sherlockStage.change?.(NIGHTS[menu.value].rules); command.focus({ preventScroll: true }); });
+  const map = $('map'), able = () => { menu.disabled = map.getAttribute('aria-busy') !== 'false'; }; new MutationObserver(able).observe(map, { attributes: true, attributeFilter: ['aria-busy'] }); able(); return () => menu.value;
 }
 
 /** What to ask and to state, in the menu of the right button: off at first too. The answer is what inquiry.mjs needs, or nothing. */
@@ -116,10 +123,10 @@ try {
   const [{ scenes, lights }] = await Promise.all([loadScenes(), sheet('./picture.css'), sheet('./page.css')]);
   // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
   const point = { ready: () => !$('command').disabled, exit: command => keepLine($('command'), () => { $('command').value = command; $('command-form').requestSubmit(); }), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab-completion').checked) completeField(event, globalThis.sherlockStage.words ?? []); } };
-  const picture = arrange(), show = createPicture(picture, scenes, { point }), talk = balloonsSwitch(picture, show.keep, show.act); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
+  const picture = arrange(), night = nightSwitch(), show = createPicture(picture, scenes, { point, night }), talk = balloonsSwitch(picture, show.keep, show.act); point.hints = hintsSwitch(); let drawn; lightMenu(show, lights); timetable(); follow();
   const voice = speaker({ go }), load = modelSwitch(voice.id), idle = globalThis.requestIdleCallback ?? (act => setTimeout(act, 400)); let first = true;
   let clock = null; const canWait = waitButtons(picture.parentElement.querySelector('.location-heading .clock'), minutes => { if (clock && point.ready()) point.exit(waitCommand(minutes, clock)); }), able = () => canWait(point.ready()); new MutationObserver(able).observe($('command'), { attributes: true, attributeFilter: ['disabled'] }); able();
-  globalThis.sherlockStage = { rules: RULES, show: (state, entities) => { clock = state.clock; voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: async (...turn) => { await drawn; await talk.before(...turn); }, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); show.left(messages); }, begin: show.begin, over: endingOver(picture, { again: () => $('reset').click(), load: () => $('load-game').click(), drawn: () => drawn }), text: text => { show.hear(text); return tidy(text); } };
+  globalThis.sherlockStage = { rules: NIGHTS[night()].rules, show: (state, entities) => { clock = state.clock; voice.tell(state, entities); drawn = show(state, entities); if (first) { first = false; Promise.resolve(drawn).finally(() => idle(load)); } return drawn; }, before: async (...turn) => { await drawn; await talk.before(...turn); }, say: async (messages, entities) => { await drawn; await talk.after(messages, entities); show.left(messages); }, begin: show.begin, over: endingOver(picture, { again: () => $('reset').click(), load: () => $('load-game').click(), drawn: () => drawn }), text: text => { show.hear(text); return tidy(text); } };
   await import('../src/app.mjs');
 } catch (error) {
   $('engine-hint').textContent = 'Impossibile avviare la versione illustrata: ' + error.message; throw error;

@@ -67,11 +67,13 @@ testuale, e forse nemmeno la tastiera.
   - [x] Nell’ingresso e nella biblioteca di Camden Street il corpo non si vedeva: il pavimento è troppo corto. Ora Holmes è caduto a sedere, contro lo
     stipite o contro la poltrona. Disegno approvato da chi gioca il 2 gennaio 2027.
 - [x] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entrava a
-  prenderla. Ora la versione illustrata ha sempre la notte moderna, in cui si vede dappertutto
+  prenderla. Ora la versione illustrata comincia con la notte moderna, in cui si vede dappertutto
   ([I luoghi bui di notte](LUOGHI-BUI.md#le-due-notti)).
-- [ ] **La notte fedele, e il selettore fra le due**, idea di chi gioca: la regola dell’originale, ma che si veda. Nelle strade nebbia, scene scure e il
-  cerchio di luce della lampada. Negli interni la nebbia non funziona: luci delle case tutte spente, e solo la lampada di Holmes o di Watson a
-  illuminare. Come può venire è da provare su una stanza ([che cosa c’è già](LUOGHI-BUI.md#la-fedele-da-fare-quando-chi-gioca-lo-chiederà)). Da cominciare quando chi gioca lo chiede.
+- [x] **La notte fedele, e il selettore fra le due**, idea di chi gioca, fatta il 2 gennaio 2027: la regola dell’originale, ma che si veda. Case al buio,
+  strade piene di nebbia, e il cerchio di luce della lampada, in mano a Holmes o a Watson, o delle lanterne di un cab. Si sceglie con «Notte», e il menu
+  «Debug, luce» la mostra ([la notte fedele](LUOGHI-BUI.md#la-fedele)). Nebbia, pose e colori sono nostri: da giudicare.
+  - [ ] Nei modelli 3D la notte è una sola, la moderna.
+  - [ ] Se la lampada ce l’ha un personaggio che non è Holmes né Watson, si vede la luce ma non la lampada.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.

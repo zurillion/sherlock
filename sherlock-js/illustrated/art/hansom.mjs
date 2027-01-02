@@ -2,6 +2,7 @@
 // built in metres on the axis of the carriage: `at(u, v, z)` is u to its right,
 // v forwards from the axle, z up from the road.
 import { INK, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { lanterns } from './gloom.mjs';
 import { NOW, hue } from './light.mjs';
 import { Figure } from './figure.mjs';
 import { DRIVER } from './bodies.mjs';
@@ -161,6 +162,7 @@ export function cabs(s, slots, night, after) {
 }
 /** Inside the light map, and again over it: what the lamps of each cab light up. */
 export function cabLights(s, seen, over) {
+  if (NOW.gloom) { if (!over) for (const cab of seen) lanterns(s, cab); return; }
   for (const { id, slot, lamp: p, foot, k } of seen) s.group({ 'data-cab': id, 'data-slot': slot, display: 'none' }, () => {
     if (over) { s.pool(p, k * .9, k * .9, '#ffdf9a', .7); s.pool(p, k * .24, k * .24, '#fffbe2', .95); } else { s.pool(p, k * 2.4, k * 2, '#ffd28a', .95); s.pool(foot, k * 2.6, k * .8, '#ffcf8a', .8); }
   });

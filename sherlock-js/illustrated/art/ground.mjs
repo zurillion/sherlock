@@ -2,8 +2,8 @@
 // the sky with its sun or moon, the Downs, the fields, grass, water, paths, beds and shadows.
 import { AROUND, HEDGE, HOUSES, PATHS, PAVEMENTS, POOL, ROADS, SPOTS, WALLS, WATER, distance, ground, place, trail } from '../area/leatherhead.mjs';
 import { BEDS, plants } from '../area/garden.mjs';
-import { INK, box2, dark, dice, mix, pale, ring } from './kit.mjs';
-import { NOW, SUN, at, hue, stretch } from './light.mjs';
+import { INK, box2, dark, dice, mix, pale, ring, veiled } from './kit.mjs';
+import { FOG, NOW, SUN, at, hue, stretch } from './light.mjs';
 import { sky } from './leatherhead.mjs';
 import { Growth } from './plants.mjs';
 import { Sight } from './sight.mjs';
@@ -13,7 +13,7 @@ const AIR = '#dcdcbc', DUSK = '#5468a8';
 /** The deep stream, as the game numbers it: the pool under the willow is part of it. */
 const STREAM = 59;
 /** What the air and the hour do to a colour. */
-export const veilOf = () => { const air = hue(AIR, DUSK), soak = at({ dawn: ['#7f86a8', .1], evening: ['#5a4468', .12], night: ['#33457f', .16] }), { haze } = NOW; return (c, d = 0) => { const t = 1 - Math.exp(-Math.max(0, d - 14) * haze / 270); return mix(soak ? mix(c, ...soak) : c, air, Math.min(.6 + .1 * (haze - 1), t)); }; };
+export const veilOf = () => { if (NOW.gloom) return veiled; const air = hue(AIR, DUSK), soak = at({ dawn: ['#7f86a8', .1], evening: ['#5a4468', .12], night: ['#33457f', .16] }), { haze } = NOW; return (c, d = 0) => { const t = 1 - Math.exp(-Math.max(0, d - 14) * haze / 270); return mix(soak ? mix(c, ...soak) : c, air, Math.min(.6 + .1 * (haze - 1), t)); }; };
 const boxed = (line, m) => { const x = line.map(p => p[0]), y = line.map(p => p[1]); return [Math.min(...x) - m, Math.min(...y) - m, Math.max(...x) + m, Math.max(...y) + m]; }, out = ([a, b, c, d], x, y) => x < a || x > c || y < b || y > d;
 export const TRAILS = PATHS.filter(p => !p.bridge && !p.hedge).map(p => { const line = trail(p), w = p.w ?? 1.7; return { line, w, box: boxed(line, w) }; });
 for (const [id, dx, dy] of [[88, -2.2, 0], [89, 2.4, 0], [90, 0, 2.5], [91, 0, -2]]) { const [x, y] = SPOTS[id], line = [[x, y], [x + dx, y + dy]], w = id < 90 ? 2.6 : 1.7; TRAILS.push({ line, w, box: boxed(line, w) }); }
@@ -45,15 +45,17 @@ export const inShade = (x, y) => { let b = -1; for (const q of shadows()) if (!o
 // ------------------------------------------------------------------ far away
 /** The Downs to the south, lower hills on the other sides, and the hedges of the farms. */
 export function hills(s, night, r) {
+  const before = s.out.length;
   const { cx, f, hy, yaw } = s.camera, [x0, , x1] = s.pane ?? [0, 0, s.width, 0], veil = (c, t) => mix(c, hue('#e9e4c4', '#7f8fc6'), t), south = b => Math.max(0, -Math.cos(b)), at = x => { const d = Math.atan((x - cx) / f); return [yaw / 57.2958 + d, Math.cos(d)]; }, ridge = (h, far, c, line) => { const l = []; for (let x = Math.floor(x0 / 16) * 16 - 16; x <= x1 + 16; x += 16) { const [b, k] = at(x); l.push([x, hy - f * h(b) / far / k]); } s.poly2([...l, [x1 + 16, hy + 8], [x0 - 16, hy + 8]], { fill: c }); if (line) s.line2(l, { stroke: line, sw: .9 }); return l; };
   ridge(b => 46 + 150 * south(b) ** .7 + 18 * Math.sin(b * 5 + 1) + 9 * Math.sin(b * 13), 3000, veil('#7f94a0', .4), veil('#4a5a66', .45)); ridge(b => 14 + 48 * south(b + .5) + 7 * Math.sin(b * 9 + 2) + 3 * Math.sin(b * 23), 1100, veil('#8a9a72', .3), veil('#4c5a40', .3));
   // Fields on the nearer hills: stubble, pasture, and the lines of hedge between them.
   for (let i = 0; i < 26; i++) { const x = x0 + r() * (x1 - x0), [b, k] = at(x), h = (14 + 48 * south(b + .5)) * (.2 + r() * .55), y = hy - f * h / 1100 / k, w = 50 + r() * 130, e = 2 + r() * 7; if (hy - y > 3) s.poly2([[x, y], [x + w, y - e * .3], [x + w * 1.1, y - e], [x + w * .12, y - e * .8]], { fill: veil(r() < .5 ? '#c9b26a' : '#a3aa68', .3) }); }
   const veg = (far, tall, c, n) => { let d = ''; const step = tall * f / far * .62; for (let x = Math.floor(x0 / step) * step; x <= x1 + step; x += step * (.6 + r() * .5)) { const [b, k] = at(x), q = Math.sin(b * n) + Math.sin(b * n * 2.3 + 1); if (q < -.5) continue; const h = tall * (.35 + .32 * Math.max(0, q) + r() * .3) * f / far / k, w = h * (.55 + r() * .3); d += `M${(x - w).toFixed(1)} ${(hy + 5).toFixed(1)}q${(-w * .3).toFixed(1)} ${(-h * .7).toFixed(1)} ${(w * .5).toFixed(1)} ${(-h * .85).toFixed(1)}q${(w * .5).toFixed(1)} ${(-h * .4).toFixed(1)} ${w.toFixed(1)} 0q${(w * .8).toFixed(1)} ${(h * .1).toFixed(1)} ${(w * .5).toFixed(1)} ${(h * .85).toFixed(1)}Z`; } s.path(d, { fill: c, stroke: mix(c, '#22281c', .5), sw: .6 }); };
   veg(620, 13, veil('#73825a', .34), 17); veg(330, 12, veil('#6b7a4c', .22), 11);
+  if (NOW.gloom) s.out.length = before; // The fog hides them: they are drawn all the same, for the dice that place everything else.
 }
 /** Where the sun of the morning stands, or the moon; nothing when it is out of the picture. */
-export function lightInSky(s) { const v = [SUN[0] * s.cos - SUN[1] * s.sin, SUN[0] * s.sin + SUN[1] * s.cos, SUN[2]]; return v[1] < .2 ? null : s.flat(v); }
+export function lightInSky(s) { if (NOW.gloom) return null; const v = [SUN[0] * s.cos - SUN[1] * s.sin, SUN[0] * s.sin + SUN[1] * s.cos, SUN[2]]; return v[1] < .2 ? null : s.flat(v); }
 
 // ------------------------------------------------------------------ the land
 export function land(s, { night }) {
@@ -62,13 +64,13 @@ export function land(s, { night }) {
   S.lay(() => 1, { fill: stops('#98a052', '#b5b26c') }); S.lay((x, y) => lawn(x, y), { fill: stops('#87994d', '#98a35c') }); S.lay((x, y) => waves(x, y) - .9, { fill: '#6f8240', op: .22 }, null, { far: 90 }); S.lay((x, y) => -waves(x + 4, y) - 1.1, { fill: '#c9c274', op: .3 }, null, { far: 90 });
   // The banks: earth at the edge of the water, grass that is darker where the ground falls.
   S.lay((x, y, z) => WATER + .5 - z, { fill: c('#7a6a48', 10) }, null, { far: 110 }); s.group({ 'data-thing': STREAM }, () => {
-  S.lay((x, y) => WATER - ground(x, y), { fill: s.gradient('linear', at({ dawn: [[0, '#e9c4bb'], [.35, '#9fa9b8'], [1, '#4f6478']], evening: [[0, '#f6b07c'], [.35, '#b98a86'], [1, '#4a4a70']], morning: [[0, '#b9c9bb'], [.35, '#7fa09c'], [1, '#476a6c']], night: [[0, '#6b80c8'], [.4, '#33478f'], [1, '#1b2858']] }), { gradientUnits: 'userSpaceOnUse', x1: 0, y1: hy, x2: 0, y2: 720 }) }, { sw: 1.2, stroke: INK });
+  S.lay((x, y) => WATER - ground(x, y), { fill: s.gradient('linear', at({ dawn: [[0, '#e9c4bb'], [.35, '#9fa9b8'], [1, '#4f6478']], evening: [[0, '#f6b07c'], [.35, '#b98a86'], [1, '#4a4a70']], morning: [[0, '#b9c9bb'], [.35, '#7fa09c'], [1, '#476a6c']], night: NOW.gloom ? [[0, FOG], [.35, '#6f7887'], [1, '#48586a']] : [[0, '#6b80c8'], [.4, '#33478f'], [1, '#1b2858']] }), { gradientUnits: 'userSpaceOnUse', x1: 0, y1: hy, x2: 0, y2: 720 }) }, { sw: 1.2, stroke: INK });
   const wet = (x, y) => WATER - ground(x, y) - .25, glint = [[], []]; for (const p of S.pick(520, r, wet, { far: 90 })) { const w = p.k * (.12 + r() * .4), i = r() < .6 ? 0 : 1; glint[i].push(`M${(p.x - w).toFixed(1)} ${p.y.toFixed(1)}q${(w * .5).toFixed(1)} ${(-w * .05).toFixed(1)} ${w.toFixed(1)} 0t${w.toFixed(1)} 0`); } s.path(glint[0].join(''), { stroke: at({ dawn: '#f7dccf', evening: '#ffc08a', morning: '#dfe8d2', night: '#a9bcf2' }), sw: 1.3, op: .55, cap: 'round' }).path(glint[1].join(''), { stroke: hue('#2f4f54', '#101a44'), sw: 1.4, op: .5, cap: 'round' });
   lilies(s, S, r, c); });
   // Roads of beaten earth, with ruts; brick pavements; the paths of gravel.
   const dry = (x, y) => (ground(x, y) - WATER - .1) * 9; S.lay(onRoad, { fill: stops('#bca57a', '#cdbb92') }, { sw: .9, op: .6 }); S.lay(rects(PAVEMENTS), { fill: stops('#b0805c', '#c39c78') }, { sw: 1.1 }); S.lay((x, y) => Math.min(onPath(x, y), dry(x, y)), { fill: stops('#cba768', '#d6bd86') }, { sw: 1, op: .75 }); S.lay(rects([YARD]), { fill: stops('#a87a5c', '#b98f70') });
   const rut = (x, y) => { let b = -1; for (const q of LANES) { const [[a, e], [g, h]] = q.line, L = Math.hypot(g - a, h - e), t = ((x - a) * (g - a) + (y - e) * (h - e)) / L; if (out(q.box, x, y) || t < 0 || t > L) continue; const d = distance([x, y], q.line), n = Math.sin(x * .5 + y * .37) * .08; b = Math.max(b, .1 - Math.abs(d - .72 + n)); } return b; }; S.lay((x, y) => Math.min(rut(x, y), onRoad(x, y)), { fill: '#8d754c', op: .5 }, null, { far: 60 }); bricks(s, S, r, c);
-  S.lay(inBed, { fill: c('#6b4f36', 6) }, { sw: 1 }); S.lay((x, y, z) => z <= WATER + .001 ? -1 : inShade(x, y), { fill: at({ dawn: '#33405a', evening: '#2b2348', morning: '#33401f', night: '#0c1638' }), op: at({ dawn: .3, evening: .36, morning: .36, night: .34 }) }, null, { far: 170 });
+  S.lay(inBed, { fill: c('#6b4f36', 6) }, { sw: 1 }); S.lay((x, y, z) => NOW.gloom || z <= WATER + .001 ? -1 : inShade(x, y), { fill: at({ dawn: '#33405a', evening: '#2b2348', morning: '#33401f', night: '#0c1638' }), op: at({ dawn: .3, evening: .36, morning: .36, night: .34 }) }, null, { far: 170 });
   // Stones, tufts, daisies: more of them where one could count them.
   const a = ['', ''], free = (x, y, z) => z <= WATER + .02 || inBed(x, y) > 0 ? -1 : 1, paved = (x, y) => Math.max(onPath(x, y), onRoad(x, y)); for (const p of S.pick(620, r, (x, y, z) => Math.min(free(x, y, z), paved(x, y) - .05), { far: 40 })) { const w = Math.min(7, p.k * (.02 + r() * .035)); if (w < .7) continue; a[r() < .5 ? 0 : 1] += `M${(p.x - w).toFixed(1)} ${p.y.toFixed(1)}l${(w * .8).toFixed(1)} ${(-w * .5).toFixed(1)}l${w.toFixed(1)} ${(w * .3).toFixed(1)}l${(-w * .6).toFixed(1)} ${(w * .45).toFixed(1)}Z`; } s.path(a[0], { fill: c('#8f7446', 4), op: .75 }).path(a[1], { fill: c('#eadcb0', 4), op: .85 });
   const green = (x, y, z) => Math.min(free(x, y, z), .3 - paved(x, y), -rects([YARD, ...PAVEMENTS])(x, y)), tuft = ['', '', '']; for (const p of S.pick(900, r, green, { far: 70 })) { const h = Math.min(34, p.k * (.07 + r() * (lawn(...p.at) > 0 ? .07 : .2))); if (h < 1.6) continue; const i = r() < .55 ? 0 : 1; for (const q of [-.5, -.15, .3]) tuft[i] += `M${(p.x + q * h * .5).toFixed(1)} ${p.y.toFixed(1)}q${(q * h * .2).toFixed(1)} ${(-h * .6).toFixed(1)} ${(q * h * .8).toFixed(1)} ${(-h * (.8 + r() * .3)).toFixed(1)}`; if (r() < .07 && p.k > 40) tuft[2] += `M${p.x.toFixed(1)} ${(p.y - h).toFixed(1)}h.01`; } s.path(tuft[0], { stroke: c('#4f6030', 8), sw: 1.1, op: .75, cap: 'round' }).path(tuft[1], { stroke: c('#c6c077', 8), sw: 1.1, op: .8, cap: 'round' }).path(tuft[2], { stroke: c('#f6f0dc'), sw: 5, cap: 'round' });

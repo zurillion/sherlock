@@ -80,14 +80,14 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
 - **Luce**: cinque, con gli orari delle fasce che il gioco usa già nei suoi testi (`World.timeClass`): alba dalle 6,
   mattina dalle 7, pomeriggio dalle 13, sera dalle 19, notte dalle 20 alle 6. Solo di notte, per le regole dell’originale, è buio.
   Nella pagina generale il menu «Debug, luce», sotto le opzioni in alto, mostra tutti i luoghi nella luce che si sceglie:
-  cambia solo l’immagine, non l’ora né le regole, e la scelta resta finché la scheda è aperta. Vedi [Le ore](#le-ore).
+  cambia solo l’immagine, non l’ora né le regole, e la scelta resta finché la scheda è aperta. «Notte» è quella scelta fra le due. Vedi [Le ore](#le-ore).
 - **Oggetti**: visibili finché nessuno li porta o li indossa.
 - **Porte e orologi**: seguono lo stato delle porte e l’ora del gioco. La porta
   d’ingresso di Baker Street può aprirsi e chiudersi da sola: nel gioco è la
   stessa di altre due case, vedi [Porte condivise](../PORTE-E-NOTIFICHE.md).
-- **Notte moderna**: nell’originale di notte, senza lampada, 68 luoghi su 105 sono bui. Qui per ora si vede sempre: è una nostra differenza,
-  spiegata in [I luoghi bui di notte](../LUOGHI-BUI.md#le-due-notti). I disegni sanno già mostrare anche il buio, senza gli oggetti e con le luci
-  spente nelle case: servirà alla notte fedele.
+- **Le due notti**: nell’originale di notte, senza lampada, 68 luoghi su 105 sono bui. Con «Notte: moderna» si vede sempre, ed è una nostra
+  differenza; con «Notte: fedele» la regola è quella dell’originale, con case al buio, strade nella nebbia e il cerchio di luce della lampada o dei cab. La
+  scelta vale per l’immagine e per il gioco insieme. Tutto è spiegato in [I luoghi bui di notte](../LUOGHI-BUI.md#le-due-notti).
 
 - **Personaggi**: tutti quelli del gioco. Holmes, con l’identità del momento, Watson, Lestrade, Straker, Daphne Strachan,
   Tricia Fender, Basil Phipps, il maggiore Ffoulkes, i tre domestici dei Brown e l’agente tedesco: in piedi, seduti in un cab o in un treno; Holmes e Watson anche in una poltrona,
@@ -407,6 +407,7 @@ Il disegno di un luogo è uno solo; `art/light.mjs` dice che cosa cambia con l�
 | Pomeriggio | 13–18 | Alto, a sudovest; luce dorata | Spente |
 | Sera | 19 | Basso, a ovest; cielo arancio e viola | Accese |
 | Notte | 20–5 | La luna | Accese |
+| Notte fedele | 20–5 | Niente luna: nebbia fitta all’aperto | Spente nelle case, un chiarore in strada |
 
 - **Le fasce sono del gioco**, i colori sono nostri. Il gioco non dice in che mese siamo, e le sue ore di luce sono le
   stesse tutto l’anno.
@@ -448,7 +449,9 @@ a tratto nero sopra colori piatti e pieni.
   camino, fondo del cassetto, torrente, giornale.
 - **La stanza vista da una porta** è un gruppo `data-in`, con il suo numero: i suoi oggetti ci sono se
   sono in quella stanza. Nelle case la notte ha due luci, `data-dark`: `no` con le lampade accese, `yes`
-  come quando il gioco dice che è buio.
+  come quando il gioco dice che è buio. Serviva prima della notte fedele, che ha immagini sue (`-gloom.json`).
+- **La luce della notte fedele** è in gruppi `data-light`, nascosti: il numero di chi ha la lampada, oppure `floor` se è a terra, dove c’è anche
+  la lampada. `showLamp` in `picture.mjs` accende quello giusto. Chi la tiene in mano ha la posa `lamp`, e la sua figura sta in `images/lamp.json`.
 - **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
   `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
   finestrini, qui e nei treni, è `data-ride`: `still`, `moving` o, per il treno di campagna,

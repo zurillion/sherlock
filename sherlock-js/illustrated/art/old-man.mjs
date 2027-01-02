@@ -2,6 +2,7 @@
 // collar and coat in one place, because every pose has to put them together in the same way.
 // Centimetres, y upwards. The head and the collar have their origin at the point of the chin.
 import { reach, VIEW, BUILD, knob } from './hands.mjs';
+import { lighting } from './lamp.mjs';
 import { INK } from './kit.mjs';
 import { face, nose } from './heads.mjs';
 import { SKIN, ULSTER, shoe, tube } from './parts.mjs';
@@ -112,11 +113,12 @@ export const collar = {
   },
 };
 
-export function oldStanding(f) {
+export function oldStanding(f, _, lit = false) {
+  const lamp = () => lighting(f, { build: BUILD.holmes, elbow: [-24, 108, -26], size: .9 }, (end, z) => sleeve(f, [[-11, 133, 7], [-20, 121, 7.6], [-24.6, 108, 7.4], ...end], { end: z }), { w: 5.8 });
   shoe(f, 11.6, 9.4, { fill: BOOT }); shoe(f, -9.4, 8.4, { fill: BOOT }); tube(f, [[9.4, 40, 8.2], [11.8, 25, 7.8], [11.2, 7.4, 7.2]], TROUSERS); tube(f, [[-9.4, 40, 8.8], [-8, 25, 8.4], [-9, 6.4, 7.8]], TROUSERS);
   f.lines([[[6, 13], [11, 11], [17, 12.6]], [[8, 18], [13, 16.4]], [[-15, 12.4], [-9, 10], [-3, 11.4]], [[-12, 17.6], [-6, 16]]], { sw: .42, op: .8 });
   // The far arm, behind the chest and the stick.
-  const knob = [25.8, 103], foot = [30.6, .6]; leaning(f, knob, foot, { far: [[18, 133, 6.6], [29.4, 121, 7.4], [34.4, 108, 6.8]] }); if (f.back) patch(f, 33, 109.4, 3.8, 4.6, -14, MOSS);
+  const knob = [25.8, 103], foot = [30.6, .6]; if (lit && f.back) { lamp(); stick(f, knob, foot); } else leaning(f, knob, foot, { far: [[18, 133, 6.6], [29.4, 121, 7.4], [34.4, 108, 6.8]] }); if (f.back && !lit) patch(f, 33, 109.4, 3.8, 4.6, -14, MOSS);
   f.put({ x: 13, y: 139 }, () => collar.behind(f));
   const coat = f.shape([[2, 142.6], [-5, 142], [-13, 137], [-18.8, 128], [-20.6, 115], [-18.8, 101], [-18.6, 84], [-20.4, 60], [-23, 38], [-24, 27, 1], [-15, 23.8], [-5, 22], [4, 21.6], [9.4, 21.8, 1], [15, 22.4], [22.4, 25, 1], [22, 42], [19.8, 62], [17, 84], [16.6, 98], [19, 112], [21.6, 124], [21, 131.6], [16, 137], [9, 141]], ULSTER);
   plaid(f, coat, [[-16, 142], [-21, 116], [-19, 86], [-22, 54], [-25, 22]], [[20, 140], [21.6, 116], [17, 86], [21, 54], [23, 21]], { across: 8, along: 22, bow: 1.6 });
@@ -128,8 +130,8 @@ export function oldStanding(f) {
   f.own(-1, () => patch(f, -6.4, 47, 4.6, 5.6, 6, RUST)); f.own(-1, () => patch(f, 15.4, 38.6, 3.4, 4.4, -5, MOSS));
   f.put({ x: 13, y: 139 }, () => collar.front(f));
   // The near arm: down to the elbow, then forward to the knob.
-  leaning(f, knob, foot, { near: [[-11, 133, 7], [-17.4, 116, 7.6], [-13, 98, 7.6]] });
-  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-21, 108], [-17.4, 106.6]]], { sw: .42, op: .85 }); if (!f.back) patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
+  if (lit && !f.back) lamp(); else leaning(f, knob, foot, { near: [[-11, 133, 7], [-17.4, 116, 7.6], [-13, 98, 7.6]] });
+  f.lines([[[-9, 139.4], [-4.2, 133], [-3, 124]], [[-4.6, 111.6], [-9, 108], [-12.4, 107.4]], [[-21, 108], [-17.4, 106.6]]].slice(0, lit && !f.back ? 1 : 3), { sw: .42, op: .85 }); if (!f.back && !lit) patch(f, -14.6, 98.6, 4.4, 4.9, 38, MOSS);
   f.put({ x: 13, y: 139, turn: -4 }, () => oldHead(f));
 }
 

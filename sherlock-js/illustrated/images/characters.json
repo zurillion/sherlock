@@ -144,6 +144,16 @@
      }
     },
     {
+     "key": "lamp",
+     "name": "Con la lampada, nella notte fedele",
+     "see": {
+      "scene": "camden-library",
+      "light": "gloom",
+      "holmes": 0,
+      "lamp": "holmes"
+     }
+    },
+    {
      "key": "shot",
      "name": "In uno dei finali",
      "see": {
@@ -237,6 +247,16 @@
       "holmes": 1,
       "scene": "camden-library",
       "lens": 82
+     }
+    },
+    {
+     "key": "lamp",
+     "name": "Con la lampada, nella notte fedele",
+     "see": {
+      "scene": "camden-library",
+      "light": "gloom",
+      "holmes": 1,
+      "lamp": "holmes"
      }
     },
     {
@@ -336,6 +356,16 @@
      }
     },
     {
+     "key": "lamp",
+     "name": "Con la lampada, nella notte fedele",
+     "see": {
+      "scene": "camden-library",
+      "light": "gloom",
+      "holmes": 100,
+      "lamp": "holmes"
+     }
+    },
+    {
      "key": "shot",
      "name": "In uno dei finali",
      "see": {
@@ -405,6 +435,16 @@
      "see": {
       "scene": "baker-street-room",
       "watson": 24
+     }
+    },
+    {
+     "key": "lamp",
+     "name": "Con la lampada, nella notte fedele",
+     "see": {
+      "scene": "camden-library",
+      "light": "gloom",
+      "watson": "standing",
+      "lamp": "watson"
      }
     },
     {

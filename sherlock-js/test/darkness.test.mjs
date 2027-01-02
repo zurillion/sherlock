@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Game } from '../src/game.mjs';
 import { ClientSession } from '../src/session.mjs';
+import { seal } from '../src/save.mjs';
 import { recallTab, rememberTab } from '../src/tab-session.mjs';
-import { RULES, stageOf } from '../illustrated/stage.mjs';
+import { NIGHTS, RULES, stageOf } from '../illustrated/stage.mjs';
 
 const read = async path => readFile(new URL(path, import.meta.url), 'utf8');
 const data = JSON.parse(await read('../data/game.json')), { scenes } = JSON.parse(await read('../illustrated/images/scenes.json'));
@@ -25,7 +26,7 @@ test('The night of the original, which the engine keeps unless it is asked other
   const cab = world.entities.find(e => e.name === 'hansom cab' && unlit.includes(e.rooms[0])).rooms[0]; assert.equal(unlit.length, 68); assert.deepEqual(unlit.filter(id => !dark.includes(id)), [cab]);
 });
 
-test('The modern night, for now always on in the illustrated version: one sees in every place, also without the lamp', () => {
+test('The modern night, that the illustrated version has unless the other is chosen: one sees in every place, also without the lamp', () => {
   assert.deepEqual(RULES, { darkness: false }); const session = night(RULES, BAKER), { world } = session.game;
   for (const { id } of data.rooms) if (id) { world.move(world.player, id); assert.equal(world.dark(), false, `${id}`); const state = session.request('state'); assert.equal(state.dark, false); assert.equal(stageOf(state, world.entities, scenes)?.dark ?? false, false, `${id}`); }
   // Who comes home in the evening without the lamp finds the door, and the lamp is where it was.
@@ -45,4 +46,35 @@ test('By day, and where there is a light, the two nights are the same game', () 
   const both = [start(), start(RULES)]; for (const line of ['LOOK', 'SAY TO WATSON "HELLO."', 'TAKE LAMP', 'GO DOWN', 'OPEN DOOR', 'GO SOUTH', 9, 'LOOK', 'OPEN DOOR', 'GO NORTH']) { if (line === 9) { for (const s of both) s.game.world.minutes = NIGHT; continue; } const [a, b] = both.map(s => play(s, line)); assert.equal(a, b, line); }
   const [a, b] = both.map(s => s.game.dump()); delete a.command_history.meta; delete b.command_history.meta; assert.deepEqual(a, b);
   assert.equal(new Game(data).world.darkness, true);
+});
+
+test('One changes the night between a command and the next, and the history of the commands says so', async () => {
+  const s = start(NIGHTS.modern.rules), { world } = s.game; play(s, 'LOOK'); world.minutes = NIGHT; world.move(world.player, BAKER); assert.equal(s.request('state').dark, false); const before = s.game.dump();
+  const { state, messages } = s.request('rules', NIGHTS.faithful.rules); assert.equal(state.dark, true); assert.deepEqual(messages, []); assert.match(play(s, 'GO NORTH'), TOO_DARK); assert.match(s.game.history.format(), /serve una luce, come nell’originale/);
+  s.request('rules', NIGHTS.faithful.rules); assert.equal(s.game.history.format().match(/# Notte:/g).length, 2, 'choosing the same again is no change');
+  s.request('rules', NIGHTS.modern.rules); assert.equal(s.request('state').dark, false); assert.doesNotMatch(play(s, 'OPEN DOOR'), TOO_DARK); assert.equal(s.game.history.format().match(/# Notte:/g).length, 3);
+  // Nothing else of the game has moved, and the choice outlives a new game and a saved one.
+  const same = start(NIGHTS.modern.rules); await same.request('load', { save: (await seal(before)) }); same.request('rules', NIGHTS.faithful.rules); const after = same.game.dump(); delete before.command_history; delete after.command_history; assert.deepEqual(after, before);
+  same.request('reset', { seed: 3 }); assert.equal(same.game.world.darkness, true);
+  const waiting = start(NIGHTS.modern.rules), { job } = waiting.request('start-command', { command: 'WAIT UNTIL 9:00' }); assert(job); assert.throws(() => waiting.request('rules', NIGHTS.faithful.rules), /Completa il comando/);
+});
+
+test('In the faithful night the picture is another one, by the clock or by the light that is asked for: dark, or lit by the lamp where the lamp is', () => {
+  const s = night({}, BAKER), { world } = s.game, clear = () => { for (const e of world.entities) if (e && e.id !== LAMP && !e.person && e.properties & 128 && ((e.attributes ^ 183) & 92) === 0) e.rooms = []; };
+  const at = (room, light, kind = 'faithful') => { world.move(world.player, room); clear(); return stageOf(s.request('state'), world.entities, scenes, light, kind); }, lampTo = (who, room) => { world.move(LAMP, room); world.entities[LAMP].parent = who; };
+  const pose = (stage, who) => stage.cast.find(c => c.who === who)?.pose;
+  for (const { key, room, gloom } of scenes) { const stage = at(room); assert.equal(stage.light, gloom ? 'gloom' : 'night', key); assert.equal(stage.dark, gloom === 'dark', key); assert.equal(stage.hours, 'night', key); assert.equal(stage.lamp, null, key); assert.equal(at(room, undefined, 'modern').light, 'night', key); }
+  // The lamp on the ground, in the hand of Holmes and in the hand of Watson.
+  lampTo(null, BAKER); let stage = at(BAKER); assert.equal(stage.dark, false); assert.equal(stage.lamp, 'floor'); assert.equal(pose(stage, 0), 'alone');
+  lampTo(0, BAKER); stage = at(BAKER); assert.equal(stage.dark, false); assert.equal(stage.lamp, '0'); assert.equal(pose(stage, 0), 'lamp'); assert.equal(pose(at(BAKER, undefined, 'modern'), 0), 'alone', 'the modern night has no such picture');
+  world.move(3, BAKER); lampTo(3, BAKER); stage = at(BAKER); assert.equal(stage.lamp, '3'); assert.equal(pose(stage, 3), 'lamp'); assert.equal(pose(stage, 0), 'alone');
+  // By day the light of the debug menu shows it all the same, and the other lights are as ever. What the game itself allows does not change.
+  world.minutes = 10 * 60; stage = at(BAKER, 'night'); assert.equal(stage.light, 'gloom'); assert.equal(stage.lamp, '3'); assert.equal(s.request('state').dark, false); lampTo(null, 8); assert.equal(at(BAKER, 'night').dark, true); assert.equal(at(BAKER, 'night', 'modern').light, 'night');
+  for (const light of [undefined, 'dawn', 'morning', 'afternoon', 'evening']) { const stage = at(BAKER, light); assert.equal(stage.light, light ?? 'morning'); assert.equal(stage.dark, false); assert.equal(stage.lamp, null); assert.equal(pose(stage, 0), 'alone'); }
+  world.minutes = NIGHT; assert.equal(at(BAKER, 'morning').dark, false, 'and by night one can ask for the day');
+});
+
+test('Both pages offer the two nights, the modern one first, and keep the choice', async () => {
+  assert.deepEqual(Object.keys(NIGHTS), ['modern', 'faithful']); const [play, general, page, app] = await Promise.all(['../illustrated/play.mjs', '../illustrated/page.mjs', '../illustrated/index.html', '../src/app.mjs'].map(read));
+  for (const text of [play, general]) { assert.match(text, /rememberedMenu\([^;]*NIGHT_KEY/); assert.match(text, /NIGHTS\[[^\]]+\]\.rules/); } assert.match(page, /<select id="night"/); assert.match(app, /change:rules=>update\(session\.request\('rules',rules\)\.state\)/);
 });

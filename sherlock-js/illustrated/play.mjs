@@ -7,9 +7,9 @@ import { commandWords, completeField } from '../src/completion.mjs';
 import { IdleClock, IDLE_KEY, IDLE_TURN } from '../src/idle-clock.mjs';
 import { lensIn } from './lens.mjs';
 import { createPicture, loadScenes, read } from './picture.mjs';
-import { RULES, tidy } from './stage.mjs';
+import { NIGHTS, NIGHT_HINT, NIGHT_KEY, tidy } from './stage.mjs';
 import { keepLine, putName } from './pointing.mjs';
-import { BALLOONS_KEY, balloonsIn, rememberedBox } from './balloons.mjs';
+import { BALLOONS_KEY, balloonsIn, rememberedBox, rememberedMenu } from './balloons.mjs';
 import { HINTS_KEY, caseOf } from './inquiry.mjs';
 import { timetableButton } from './timetable.mjs';
 import { endingOver } from './ending.mjs';
@@ -18,7 +18,7 @@ import { speaker } from './area/live.mjs';
 
 const $ = id => document.getElementById(id), KEY = 'sherlock-illustrated-tab-v1', PROMPT = 'What now?';
 const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`${url}: ${r.status}`); return r.json(); };
-const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute', ...RULES };
+const seed = () => Math.floor(Math.random() * 256), options = { npc_profile: 'world-v5', random_model: 'substitute' }, rules = () => NIGHTS[$('night').value].rules;
 const voice = speaker(); // For the models, in a window of their own.
 const talk = balloonsIn($('picture'), () => $('balloons').checked, lensIn($('picture'), read), groups => draw.keep(groups), part => draw.act(part));
 const ending = endingOver($('picture'), { again: () => $('restart').click(), load: () => $('load').click(), drawn: () => drawn });
@@ -54,7 +54,7 @@ function setBusy(value) {
   busy = value; const ended = Boolean(state?.game_over); ending(value || !ended ? null : state.game_over);
   // While a WAIT runs the field stays alive: Enter interrupts it.
   $('command').disabled = !state || ended; $('command').readOnly = value; $('form').hidden = ended || value;
-  $('save').disabled = $('load').disabled = value || !state; $('restart').disabled = value; canWait(Boolean(state) && !value && !ended);
+  $('save').disabled = $('load').disabled = value || !state; $('restart').disabled = value; $('night').disabled = value || !state; canWait(Boolean(state) && !value && !ended);
 }
 function remember() {
   try { sessionStorage.setItem(KEY, JSON.stringify({ game: session.game.dump(), rows, history, question })); }
@@ -128,15 +128,18 @@ $('tab').onchange = () => { try { localStorage.setItem(TAB, String($('tab').chec
 const clock = new IdleClock({ elapsed: () => run(null, IDLE_TURN), ready: () => $('idle').checked && Boolean(state) && !busy && !state.game_over && $('more').hidden && document.hasFocus() && !document.querySelector('dialog[open]') }).start();
 try { $('idle').checked = localStorage.getItem(IDLE_KEY) === 'true'; } catch { /* No storage. */ }
 rememberedBox($('balloons'), BALLOONS_KEY, focus); rememberedBox($('hints'), HINTS_KEY, focus);
+// Which of the two nights it is: the picture and the rule of the lamp go together.
+$('night').append(...Object.entries(NIGHTS).map(([key, { name }]) => new Option(name, key))); $('night').closest('label').title = NIGHT_HINT;
+rememberedMenu($('night'), NIGHT_KEY, () => { update(session.request('rules', rules()).state); remember(); focus(); });
 $('idle').onchange = () => { try { localStorage.setItem(IDLE_KEY, String($('idle').checked)); } catch { /* It just will not be remembered. */ } clock.touch(); focus(); };
 // A click on a way out, a cab or a train is worth a command, and one on a person or on a thing writes the name; the right button opens a menu.
 const point = { ready: () => Boolean(state) && !busy && !state.game_over, exit: command => keepLine($('command'), () => run(command)), person: (name, field) => putName(field ?? $('command'), name), complete: event => { if ($('tab').checked) completeField(event, words); }, hints: () => ($('hints').checked ? theCase : null) };
 text.addEventListener('click', () => { if (!getSelection().toString()) focus(); });
 
 try {
-  const [data, { scenes }] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point }); words = commandWords(data.dictionary); theCase = caseOf(data);
-  session = new ClientSession(data, { ...options, seed: seed() }); let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game, RULES); } catch { saved = null; sessionStorage.removeItem(KEY); }
+  const [data, { scenes }] = await Promise.all([json('../data/game.json'), loadScenes()]); draw = createPicture($('picture'), scenes, { point, night: () => $('night').value }); words = commandWords(data.dictionary); theCase = caseOf(data);
+  session = new ClientSession(data, { ...options, ...rules(), seed: seed() }); let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved) session.game = Game.load(data, saved.game, rules()); } catch { saved = null; sessionStorage.removeItem(KEY); }
   const now = await session.request('state');
   if (saved) { for (const { kind, text } of saved.rows) { print(kind, text); draw.hear(text); } history = saved.history; at = history.length; ask(saved.question); }
   const start = saved ? [] : [{ kind: 'narrative', text: now.opening || now.initial }]; show(start);

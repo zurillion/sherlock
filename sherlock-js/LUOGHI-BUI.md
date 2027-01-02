@@ -156,35 +156,46 @@ può solo aspettare le sei.
 
 ## Le due notti
 
-Idea di chi gioca, del 1º gennaio 2027: due versioni della notte, a scelta.
+Idea di chi gioca, del 1º gennaio 2027: due versioni della notte, a scelta. Dal 2 gennaio 2027 ci sono tutt’e due. Nella versione illustrata, in tutte e due
+le pagine, si sceglie fra le opzioni: **Notte: moderna** oppure **fedele**. All’inizio è la moderna; la scelta resta nel browser, e si può cambiare anche a
+partita in corso, fra un comando e l’altro. Regola e immagini cambiano insieme. Il motore JavaScript autonomo tiene sempre la regola dell’originale, e i due
+motori che eseguono il programma vero non cambiano.
 
-### La moderna: fatta, e per ora sempre attiva nella versione illustrata
+Nel menu «Debug, luce» la voce «Notte» mostra la notte che è scelta lì, anche di giorno. Cambia solo l’immagine: se fuori è giorno, il gioco lascia fare tutto.
 
-Il controllo del buio non c’è: si vede dappertutto, e la lampada non serve più. La notte resta nelle immagini, illuminata com’è adesso. È un nostro
-allontanamento dall’originale, e vale soltanto nella versione illustrata, nelle sue due pagine. Il motore JavaScript autonomo tiene la regola
-dell’originale, e i due motori che eseguono il programma vero non cambiano.
+### La moderna
 
-- Nel motore è un’opzione, `darkness`, accesa se nessuno dice altro; la versione illustrata la spegne (`RULES` in `illustrated/stage.mjs`).
+Il controllo del buio non c’è: si vede dappertutto, e la lampada non serve. Case e strade sono illuminate. È un nostro allontanamento dall’originale, e vale
+soltanto nella versione illustrata.
+
+- Nel motore è un’opzione, `darkness`, accesa se nessuno dice altro; le due notti sono in `NIGHTS`, in `illustrated/stage.mjs`. Per cambiarla a partita in
+  corso la pagina chiede `rules` alla sessione (`src/session.mjs`).
 - È una regola della pagina, non della partita: nessun salvataggio la impone. La stessa partita, aperta nel JavaScript autonomo, torna ad avere il buio.
-- La cronologia dei comandi lo dichiara nelle righe iniziali, perché gli stessi comandi possono dare risultati diversi nell’originale.
+- La cronologia dei comandi dice in una riga quale notte c’è, dall’inizio e a ogni cambio, perché gli stessi comandi possono dare risultati diversi.
 - Tutto il resto è uguale: una partita di prova giocata nelle due notti, dove c’è luce, dà gli stessi testi e lo stesso stato. Le prove sono in
   `test/darkness.test.mjs`.
 
-### La fedele: da fare, quando chi gioca lo chiederà
+### La fedele
 
-La regola dell’originale, ma che si veda. Servirà anche il selettore fra le due.
+La regola dell’originale, ma che si veda. Le immagini sono altre, una per ciascuno dei 68 luoghi bui.
 
-- **Nelle strade** una nebbia fitta che lascia appena intuire lampioni e finestre, e la scena scura. Se Holmes ha la lampada la tiene in mano, e attorno a
-  lui un cerchio di luce rende normale una parte della scena. Lo stesso cerchio lo farebbero le lanterne di un cab: così si vedrebbe anche perché, col
-  cab accanto, la porta si apre.
-- **Negli interni la nebbia non funziona**, come ha osservato chi gioca. Le luci delle case devono essere tutte spente, e a illuminare la stanza dev’essere
-  soltanto la lampada, in mano a Holmes oppure a Watson. Come può venire non lo sappiamo ancora: va provato su una stanza prima di decidere.
+- **Nelle strade e nei giardini** c’è una nebbia fitta: più una cosa è lontana, meno si vede. Di lampioni e finestre resta un chiarore.
+- **Nelle case** ogni luce è spenta, anche il fuoco nei camini e nelle stufe. Di nebbia non ce n’è; dalle finestre entra appena il chiarore di fuori.
+- **La lampada a olio** fa un cerchio di luce, e lì dentro la scena torna com’è. Holmes la tiene in mano, anche travestito, e così Watson se gliela si dà. Se
+  è a terra, la luce viene da terra. La regola è quella dell’originale, provata sul motore: conta che la lampada ci sia, non chi ce l’ha. Se ce l’ha un altro
+  personaggio, la luce è attorno a lui, ma la lampada in mano non gli si vede.
+- **Le lanterne dei cab** fanno un cerchio di luce anche loro: così si vede perché, col cab accanto, la porta si apre.
+- **Al buio** si intravede Holmes; le altre persone e gli oggetti no, e le uscite non si possono cliccare. Si può chiamare un cab, come nell’originale.
+- **I 37 luoghi sempre illuminati** restano com’erano. Quattro però sono all’aperto: il cortile di Scotland Yard (11), la stazione di Leatherhead (53) e i suoi
+  binari (54 e 55). Lì c’è la nebbia come fuori, ma i lampioni bastano.
 
-Che cosa c’è già, per gli interni: 30 delle 31 stanze buie hanno nel disegno della notte anche la versione a luci spente (`data-dark="yes"`, vedi
-[le regole delle immagini](illustrated/README.md)). Manca solo al posto di polizia di Leatherhead (104). In quelle 30 però resta acceso il fuoco nel camino
-o nella cucina, e attorno alle candele e ai lumi c’è ancora un alone azzurro: per questa modalità andrebbero spenti anche loro. La versione con le luci accese
-è la stessa stanza già disegnata, quindi il cerchio della lampada potrebbe lasciarla vedere attraverso quella spenta. La luce però verrebbe dai
-lumi della stanza e non dalla mano di Holmes: è il punto da guardare nella prova.
+Sono **scelte nostre**, che il gioco non dice: la nebbia, quanto è fitta e il suo colore; come si tiene la lampada, e il giornale che Watson si mette sotto il
+braccio; la lampada che Holmes posa accanto a sé quando prende la lente. La lampada non si può accendere né spegnere: nell’originale è sempre accesa.
+
+I modelli 3D hanno per ora una notte sola, quella moderna.
+
+Come è fatta: `illustrated/art/gloom.mjs` è la luce (la scena moltiplicata per una mappa di quanta luce arriva in ogni punto), la nebbia è in `art/light.mjs` e
+`art/kit.mjs`, la lampada in `art/lamp.mjs`. Chi ha la lampada in mano è disegnato uguale dappertutto, perciò sta una volta sola in `images/lamp.json`.
 
 ### Le tre strade pensate prima
 
@@ -193,4 +204,4 @@ lumi della stanza e non dalla mano di Holmes: è il punto da guardare nella prov
 2. **Luce dove c’è** (proposta). Nei 43 luoghi dove l’immagine ha un lampione, un lume, una candela o un camino acceso si vede. Negli altri 25, che sono
    il giardino dei Brown, i viottoli e i cortili di Leatherhead, la lampada serve ancora per guardare, esaminare e prendere; camminare però si può, alla luce
    della luna. Così la lampada conserva un senso e non si resta mai bloccati.
-3. **Sempre luce.** Il buio non esiste più, e la lampada non serve a niente. È quella scelta, come notte moderna.
+3. **Sempre luce.** Il buio non esiste più, e la lampada non serve a niente. È la notte moderna.

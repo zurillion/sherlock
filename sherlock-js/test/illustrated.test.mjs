@@ -168,18 +168,21 @@ test('From the morning and a list of changes comes the other hour, letter by let
 test('The preview knows every scene and light', async () => {
   const list = JSON.parse(await readFile(new URL('../illustrated/images/scenes.json', import.meta.url), 'utf8'));
   assert.deepEqual(list.scenes.map(s => s.key), SCENES.map(s => s.key)); assert.deepEqual(list.lights, LIGHTS);
+  // The faithful night has pictures of its own where the rules of the game make it dark, and in the four places out of doors that are always lit, which have the fog.
+  const { rooms } = JSON.parse(await readFile(new URL('../data/game.json', import.meta.url), 'utf8')), lit = id => Boolean(rooms.find(r => r?.id === id).flags & 128);
+  for (const { key, room, gloom } of list.scenes) assert.equal(gloom, lit(room) ? [11, 53, 54, 55].includes(room) ? 'fog' : undefined : 'dark', key); assert.equal(list.scenes.filter(s => s.gloom === 'dark').length, 68);
 });
 
 test('The catalogue shows every character of the pictures in each of its poses, and sends to a place that has it', async () => {
   const file = name => readFile(new URL(`../illustrated/images/${name}`, import.meta.url), 'utf8'), listed = new Set(), drawn = new Set();
   for (const [name, body] of catalogue()) { assert(body === await file(name), `run node illustrated/build.mjs characters (${name})`); if (name.endsWith('.svg')) { assert(!/NaN|undefined|Infinity|display="none"/.test(body), name); const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, name); } }
   for (const { key, who, poses } of PORTRAITS) for (const { key: name, see } of poses) {
-    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', beside: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60', out: 'ground', reviving: 'ground', raised: 'gate', struck: 'gate', shot: 'ground', shotseated: 'ground', kneeling: 'ground', kneelingseated: 'ground' }[pose] ?? 'standing', how = { lap: 'lap', beside: 'beside', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night', out: 'out', hurt: 'hurt', carrying: 'carrying', reviving: 'reviving', raised: 'raised', struck: 'struck', shot: 'shot', shotseated: 'shot', kneeling: 'kneeling', kneelingseated: 'kneeling', armed: 'armed', armedstreet: 'armed' }[pose] ?? 'alone';
+    const [pose, grip] = name.split('-'), svg = await image({ key: see.scene }, see.light === 'gloom' ? 'gloom' : undefined); assert.equal(grip, see.cane); if (grip) assert(svg.includes(`data-grip="${grip}"`), `${key} has no cane in ${see.scene}`); const at = { cab: 'cab', beside: 'cab', train: 'train', chair: see.at ?? see.watson, lap: see.at, asleep: who === 5 ? 'bed' : '76', sofa: '60', sofanight: '60', out: 'ground', reviving: 'ground', raised: 'gate', struck: 'gate', shot: 'ground', shotseated: 'ground', kneeling: 'ground', kneelingseated: 'ground' }[pose] ?? 'standing', how = { lap: 'lap', beside: 'beside', asleep: 'asleep', sobbing: 'sobbing', night: 'night', sofanight: 'night', out: 'out', hurt: 'hurt', carrying: 'carrying', reviving: 'reviving', raised: 'raised', struck: 'struck', shot: 'shot', shotseated: 'shot', kneeling: 'kneeling', kneelingseated: 'kneeling', armed: 'armed', armedstreet: 'armed', lamp: 'lamp' }[pose] ?? 'alone';
     if (typeof see.lens === 'number') assert(new RegExp(`data-(?:object|gate|thing)="${see.lens}"`).test(svg), `${key} ${pose}: nothing to look at in ${see.scene}`); assert.equal(Boolean(see.lens), pose.startsWith('lens'));
     if (pose === 'box') { assert(svg.includes(`data-driver="${who}"`), key); continue; }
     assert(figures(svg).some(f => f.startsWith(`${who}/${at}/${how}`)), `${key} ${pose} is not in ${see.scene}`); listed.add(`${who}/${typeof at === 'number' ? 'chair' : at}/${how}`);
   }
-  for (const scene of SCENES) for (const f of figures(await image(scene))) { const [who, at, how] = f.split('/'); if (how !== 'under') drawn.add(`${who}/${at === '23' || at === '24' ? 'chair' : at}/${how}`); }
+  for (const scene of SCENES) for (const f of [...figures(await image(scene)), ...scene.gloom ? figures(await image(scene, 'gloom')) : []]) { const [who, at, how] = f.split('/'); if (how !== 'under') drawn.add(`${who}/${at === '23' || at === '24' ? 'chair' : at}/${how}`); }
   assert.deepEqual([...listed].sort(), [...drawn].sort());
 });
 

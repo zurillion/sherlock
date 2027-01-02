@@ -4,7 +4,8 @@
 // The drawing is the same at every hour: what changes is where the sun stands, the sky, the air and
 // what shines. The morning and the night were drawn first, and every colour is written for them, as a
 // pair; at the other hours `hue` makes it from the two.
-import { mix } from './kit.mjs';
+import { GLOOM } from './gloom.mjs';
+import { byNight, inFog, mix } from './kit.mjs';
 
 /** `sun`: towards it, x to the east and y to the north; by night it is the moon. `toward`: how far a colour goes from the day to the night,
  * then the tint it takes, and how much. `lamps`: they are lit, and so are the windows. `sky`: from above to the horizon. `clouds`: three
@@ -16,6 +17,12 @@ const HOURS = {
   evening: { sun: [-.985, .02, .13], toward: .34, tint: ['#e59a6c', .3], lamps: true, sky: ['#6d74a2', '#dba08c', '#ffd08a'], clouds: ['#ffbf92', '#8d6f8e', '#ffd49a'], disc: ['#ffe09a', '#ffa262'], haze: 1.25, beam: ['#ff9450', .26] },
   night: { sun: [.676, -.568, .469], lamps: true, haze: 1 },
 };
+/** The fog of the other night, and the sky that is full of it. */
+export const FOG = '#8d8f9c';
+// The night as the rules of the original have it: the same colours, but thick fog outside and, in the houses, every light out (gloom.mjs).
+HOURS.gloom = { ...HOURS.night, as: 'night', gloom: true, sky: ['#5d6078', '#7c7f90', FOG], clouds: ['#8a8c9a', '#6d7084', '#7f8292'] };
+// The same fog, in the few places out of doors that for the rules are never dark: a station, the yard of the police. There the lamps are strong, or near enough.
+HOURS.fog = { ...HOURS.gloom, lit: true };
 export const LIGHTS = [['dawn', 'Alba'], ['morning', 'Mattina'], ['afternoon', 'Pomeriggio'], ['evening', 'Sera'], ['night', 'Notte']].map(([key, name]) => ({ key, name }));
 
 /** An hour as it is written above: the models take their sun from here (../area/lights.mjs). */
@@ -24,11 +31,15 @@ export const hourOf = key => HOURS[key];
 /** The hour of the picture that is being drawn, and its sun: whoever imports them reads them as they are now. */
 export let NOW = { key: 'morning', ...HOURS.morning }, SUN = NOW.sun;
 /** Draws at an hour. `draw` is given the one of the two first pictures it starts from: with the lamps lit, or not. */
-export function within(key, draw) { const old = NOW; NOW = { key, ...HOURS[key] }; SUN = NOW.sun; try { return draw(NOW.lamps ? 'night' : 'morning'); } finally { NOW = old; SUN = old.sun; } }
+export function within(key, draw) { const old = NOW; NOW = { ...HOURS[key], key: HOURS[key].as ?? key }; SUN = NOW.sun; try { return byNight(NOW.gloom ? GLOOM : null, () => outdoors(() => draw(NOW.lamps ? 'night' : 'morning'))); } finally { NOW = old; SUN = old.sun; } }
 /** The colour, now, of what is `day` in the morning and `night` by night: for whatever is lit by the sky. */
-export function hue(day, night) { const { key, toward, tint } = NOW; return key === 'morning' ? day : key === 'night' ? night : mix(mix(day, night, toward), ...tint); }
+export function hue(day, night) { const { key, toward, tint } = NOW; return NOW.gloom ? mix(mix(day, night, .5), FOG, .45) : key === 'morning' ? day : key === 'night' ? night : mix(mix(day, night, toward), ...tint); }
 /** The same colour on something the sun reaches: `facing` is how squarely, from nothing to 1. */
 export const sunlit = (c, facing) => NOW.beam && facing > 0 ? mix(c, NOW.beam[0], NOW.beam[1] * facing) : c;
+/** How much of what is so many metres away is lost in the fog of the night without lamps: nothing in every other light. */
+const fogged = d => .97 * (1 - Math.exp(-Math.max(0, d - 2) / 9)), MIST = { into: FOG, of: fogged };
+/** Draws what is out of doors, or in a house: there the fog does not come. */
+export const outdoors = draw => inFog(NOW.gloom ? MIST : null, draw), indoors = draw => inFog(null, draw);
 /** One of five, for what no rule can make. */
 export const at = hours => hours[NOW.key] ?? (NOW.lamps ? hours.night : hours.morning);
 /** The sky from above to the horizon: where the three colours stand, and what they are in the morning and by night. */

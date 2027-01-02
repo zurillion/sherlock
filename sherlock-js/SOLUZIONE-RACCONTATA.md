@@ -543,8 +543,9 @@ per tutti i 567 comandi, e la stessa vittoria. Lo stesso vale per altre due dell
 otto, di 568 e 572 comandi.
 
 Nell’originale le stanze buie sono buie davvero: senza la lampada la stanzetta
-dietro la libreria non mostra nulla. La versione illustrata per ora lascia
-vedere anche così. Il percorso vince in tutti e due i modi.
+dietro la libreria non mostra nulla. Nella versione illustrata è così con
+«Notte: fedele»; con «Notte: moderna» si vede anche senza. Il percorso vince in
+tutti e due i modi.
 
 L’elenco completo dei comandi è in
 [narrated-solution.txt](test/fixtures/narrated-solution.txt); la prova

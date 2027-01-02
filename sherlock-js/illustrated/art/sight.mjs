@@ -3,6 +3,7 @@
 // stream or a shadow with its true edge, by asking of each point only how far inside it is.
 import { WATER, ground } from '../area/leatherhead.mjs';
 import { INK, Scene } from './kit.mjs';
+import { NOW } from './light.mjs';
 
 export const surface = (x, y) => Math.max(ground(x, y), WATER), STEP = 8, FAR = 260;
 /** Finer near the eye, where a bank is large in the picture. */
@@ -43,8 +44,10 @@ export class Sight {
       const k = a + lo, d = this.depth[lo]; if (d < near || d > far || y[k] > top[k] + .01 || !(f(this.X[k], this.Y[k], this.Z[k]) > 0)) continue; out.push({ x: this.x0 + (i + r() - .5) * STEP, y: top[k], at: [this.X[k], this.Y[k], this.Z[k]], d, k: this.s.camera.f / d });
     } return out;
   }
+  /** A colour on the ground, as the fog of the other night leaves it from here to the horizon. */
+  fog(c) { const { f, hy, at: [x, y, z] } = this.s.camera; return NOW.gloom && c?.startsWith('#') ? this.s.shaded(c, { x: 0, y: 1, at: d => hy + f * (z - surface(x, y)) / d }) : c; }
   /** Fills it, and draws its edge. */
-  lay(f, style, edge, range) { const { d, lines } = this.cover(f, range); if (d) this.s.path(d, style.stroke ? style : { stroke: style.fill, sw: .5, ...style }); if (edge && lines.length) this.s.path(lines.map(l => Scene.d(l)).join(''), { stroke: INK, sw: 1, cap: 'round', join: 'round', ...edge }); return this; }
+  lay(f, { fill, ...style }, edge, range) { const { d, lines } = this.cover(f, range); style = { fill: this.fog(fill), ...style }; if (edge) edge = { ...edge, stroke: this.fog(edge.stroke ?? INK) }; if (d) this.s.path(d, style.stroke ? style : { stroke: style.fill, sw: .5, ...style }); if (edge && lines.length) this.s.path(lines.map(l => Scene.d(l)).join(''), { stroke: INK, sw: 1, cap: 'round', join: 'round', ...edge }); return this; }
   /** Where the ground turns away and hides what is behind: the brows of the banks. */
   brows({ step = .35 } = {}) {
     const { rows, cols, top, y } = this, list = []; let open = [];

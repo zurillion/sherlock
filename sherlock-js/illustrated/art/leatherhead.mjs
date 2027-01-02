@@ -2,7 +2,7 @@
 // pictures of it share, and room 53, the front seen from the forecourt. The wall of the
 // booking hall lies on y = 0; x runs from the stationmaster's house to the right.
 import { standing } from './cast.mjs';
-import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
+import { INK, Scene, arc, box2, dark, mix, pale, ring, trace, veiled } from './kit.mjs';
 import { NOW, SUN, at as hours, heavens, hue, skyGlass } from './light.mjs';
 import { trunk } from './platforms.mjs';
 import { lamp } from './street.mjs';
@@ -112,7 +112,7 @@ export function gabled(s, { at: [x, y], u, n, w, depth, eaves, top, base = 0, ov
 /** A tree in leaf: three masses, each darker below, on a trunk. */
 export function tree(s, [x, y], h, night, r, { color = '#7f8a52', wide = .34, fog = 0, veil = hue('#e9dfb8', '#5468a8') } = {}) {
   s.stand([x, y, 0], () => {
-  const k = s.scale([x, y, 0]), [px, py] = s.project([x, y, 0]), H = h * k, c = q => NOW.key === 'night' ? mix(mix(q, '#33457f', .45), '#5468a8', fog) : mix(q, veil, fog); s.poly2([[px - H * .03, py], [px + H * .03, py], [px + H * .016, py - H * .55], [px - H * .016, py - H * .55]], { fill: c('#5b4634'), stroke: c(INK), sw: .8 });
+  const k = s.scale([x, y, 0]), [px, py] = s.project([x, y, 0]), H = h * k, c = q => NOW.gloom ? veiled(q, s.camera.f / k) : NOW.key === 'night' ? mix(mix(q, '#33457f', .45), '#5468a8', fog) : mix(q, veil, fog); s.poly2([[px - H * .03, py], [px + H * .03, py], [px + H * .016, py - H * .55], [px - H * .016, py - H * .55]], { fill: c('#5b4634'), stroke: c(INK), sw: .8 });
   const mass = (cx, cy, rx, ry, tone) => { const n = 22, pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, q = i % 2 ? 1.05 + r() * .07 : .9 + r() * .06; pts.push([cx + Math.cos(a) * rx * q, cy + Math.sin(a) * ry * q]); } const f = pts.flatMap((p, i) => { const b = pts[(i + 1) % n], m = [(p[0] + b[0]) / 2 + (p[0] - cx) * .06, (p[1] + b[1]) / 2 + (p[1] - cy) * .06]; return [p, m]; }); s.poly2(f, { fill: c(tone), stroke: c('#2c2a18'), sw: Math.min(1.1, .5 + H / 500), join: 'round' }); if (H > 60) { let d = ''; for (let i = 0; i < H / 7; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * .85, X = cx + Math.cos(a) * rx * q, Y = cy + Math.sin(a) * ry * q, t = 2 + H * .012; d += `M${X.toFixed(1)} ${Y.toFixed(1)}q${(t / 2).toFixed(1)} ${(-t * .7).toFixed(1)} ${t.toFixed(1)} 0`; } s.path(d, { stroke: c('#2c2a18'), sw: .8, op: .55, cap: 'round' }); } };
   mass(px - H * wide * .5, py - H * .5, H * wide * .72, H * .2, dark(color, .28)); mass(px + H * wide * .5, py - H * .54, H * wide * .7, H * .21, dark(color, .18)); mass(px, py - H * .74, H * wide * .8, H * .25, color);
   });
@@ -122,7 +122,7 @@ export const grove = (s, list, night, r, look = () => ({})) => { for (const [x, 
 /** The air of the country: clearer than in London, with a few clouds; stars at night. */
 export function sky(s, night, r, horizon) {
   s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, horizon * .6, horizon], ['#8fb0c0', '#dcdcc6', '#f8ebc6'], ['#0e1a52', '#2a4196', '#7f92cf']))}"/>`); if (night && !NOW.clouds) { for (let i = 0; i < 110; i++) s.path(`M${Math.round(r.range(0, 1600))} ${Math.round(r.range(0, horizon * 560))}h.01`, { stroke: '#e6ecff', sw: r.range(1, 2.5).toFixed(1), cap: 'round', op: r.range(.3, .9).toFixed(2) }); return; }
-  for (let i = 0; i < 7; i++) { const x = r.range(-60, 1500), y = r.range(30, horizon * 480), w = r.range(130, 320); let d = `M${x.toFixed(0)} ${y.toFixed(0)}`; const n = 5; for (let j = 0; j < n; j++) d += `q${(w / n / 2).toFixed(0)} ${(-r.range(10, 30)).toFixed(0)} ${(w / n).toFixed(0)} ${r.range(-3, 3).toFixed(0)}`; s.path(d + `q-${(w / 2).toFixed(0)} 14 -${w.toFixed(0)} 0Z`, { fill: NOW.clouds?.[0] ?? '#fbf2d8', op: .75 }); s.path(`M${(x + w * .1).toFixed(0)} ${(y + 6).toFixed(0)}h${(w * .6).toFixed(0)}M${(x + w * .3).toFixed(0)} ${(y + 11).toFixed(0)}h${(w * .5).toFixed(0)}`, { stroke: NOW.clouds?.[1] ?? '#7d8d88', sw: 1, op: .5 }); }
+  if (!NOW.gloom) for (let i = 0; i < 7; i++) { const x = r.range(-60, 1500), y = r.range(30, horizon * 480), w = r.range(130, 320); let d = `M${x.toFixed(0)} ${y.toFixed(0)}`; const n = 5; for (let j = 0; j < n; j++) d += `q${(w / n / 2).toFixed(0)} ${(-r.range(10, 30)).toFixed(0)} ${(w / n).toFixed(0)} ${r.range(-3, 3).toFixed(0)}`; s.path(d + `q-${(w / 2).toFixed(0)} 14 -${w.toFixed(0)} 0Z`, { fill: NOW.clouds?.[0] ?? '#fbf2d8', op: .75 }); s.path(`M${(x + w * .1).toFixed(0)} ${(y + 6).toFixed(0)}h${(w * .6).toFixed(0)}M${(x + w * .3).toFixed(0)} ${(y + 11).toFixed(0)}h${(w * .5).toFixed(0)}`, { stroke: NOW.clouds?.[1] ?? '#7d8d88', sw: 1, op: .5 }); }
 }
 export const halo = (s, { at, k }) => { s.pool(at, k * 1.3, k * 1.3, '#ffdf9a', .6); s.pool(at, k * .34, k * .34, '#fffbe2', .95); };
 /** A gas globe that hangs from a roof by a rod. */

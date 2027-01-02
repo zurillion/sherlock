@@ -5,7 +5,7 @@ import { cabs, cabLights } from './hansom.mjs';
 import { INK, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
 import { around, cabRoom, watch } from './spots.mjs';
 import { BRASS, PALMETTE, ROOM } from './house-221b.mjs';
-import { NOW, SUN, at as hours, heavens, hue } from './light.mjs';
+import { FOG, NOW, SUN, at as hours, heavens, hue } from './light.mjs';
 
 const HOUSE = 6.1, EAST = .1, KERB = -3.75, AREA = -1.35, TOP = 12.6, GROUND = 3.75;
 const STUCCO = '#e4d8ba', BRICK = '#a98352', IRON = '#1c1a1b', GREEN = '#29473a';
@@ -15,7 +15,7 @@ export const STAND = { 5: { holmes: [-3.42, -2.5, true], watson: [-5.1, -2.95], 
 
 export function street(light) {
   const s = watch(new Scene({ camera: { at: [0, -6.6, 1.62], yaw: -49, f: 720, hy: 486, cx: 800 }, seed: 5 })), night = light === 'night', r = s.random;
-  const fog = hue('#ead9ab', '#5d74bd'), glows = [];
+  const fog = NOW.gloom ? FOG : hue('#ead9ab', '#5d74bd'), glows = [];
   s.raw(`<rect width="1600" height="720" fill="${s.down(...heavens([0, .35, .68], ['#a9b0aa', '#dccfa2', '#f8e6b4'], ['#101c58', '#263f9c', '#8196d6']))}"/>`);
   sunDisc(s); if (!night || NOW.clouds) clouds(s, r); else for (let i = 0; i < 60; i++) s.path(`M${Math.round(r.range(0, 900))} ${Math.round(r.range(0, 260))}h.01`, { stroke: '#dfe6ff', sw: r.range(1, 2.4).toFixed(1), cap: 'round', op: r.range(.25, .8).toFixed(2) });
   skyline(s, night, fog); ground(s, night, r);
@@ -23,7 +23,7 @@ export function street(light) {
   // The terrace, from the far end to our door; each house a little more in the fog.
   const count = 11; for (let i = count; i >= 0; i--) {
     const x = EAST - HOUSE * (i + 1), far = -x; house(s, x, i, night, r, glows);
-    const veil = Math.min(.93, Math.max(0, (far - 7) * NOW.haze / 62) ** .72); if (veil) { // Exactly the house and what juts out of it, as one shape: no seams between one veil and the next.
+    const veil = NOW.gloom ? 0 : Math.min(.93, Math.max(0, (far - 7) * NOW.haze / 62) ** .72); if (veil) { // Exactly the house and what juts out of it, as one shape: no seams between one veil and the next.
       const X = x + HOUSE, g = GROUND, b = g + 1.05, D = -.85, parts = [[[x, 0, 0], [X, 0, 0], [X, 0, TOP + .02], [x, 0, TOP + .02]], [[x, D, g], [X, D, g], [X, D, b], [x, D, b]], [[x, 0, g], [X, 0, g], [X, D, g], [x, D, g]], [[x, AREA, 0], [X, AREA, 0], [X, AREA, i < 3 ? 1.4 : 1.27], [x, AREA, i < 3 ? 1.4 : 1.27]], [[x, 0, 0], [X, 0, 0], [X, AREA, 0], [x, AREA, 0]]];
       if (i < 3) for (const u of [.5, .66]) parts.push([[x + u, 0, g], [x + u, D + .12, g], [x + u, D + .12, g - .1], [x + u, 0, g - .44]]);
       const turn = q => q.reduce((a, [u, v], n) => { const [m, o] = q[(n + 1) % q.length]; return a + u * o - m * v; }, 0) < 0 ? q.reverse() : q;
@@ -76,6 +76,7 @@ export function sunDisc(s, R = 24, SUN = NOW.sun) {
 export function clouds(s, r) { const f = s.soft(14); for (let i = 0; i < 9; i++) s.raw(`<ellipse cx="${Math.round(r.range(0, 900))}" cy="${Math.round(r.range(20, 300))}" rx="${Math.round(r.range(120, 300))}" ry="${Math.round(r.range(8, 26))}" fill="${r.pick(NOW.clouds ?? ['#fff0c8', '#8f979a', '#f3dda4'])}" opacity=".45" filter="${f}"/>`); }
 
 function skyline(s, night, fog) {
+  if (NOW.gloom) return; // Nobody sees as far as that.
   const c = hue('#d3c08f', '#4e64b2'), c2 = hue('#bda877', '#3b509e');
   // A steeple and chimneys at the end of the road, then the far side of the street.
   s.poly2([[232, 494], [232, 372], [238, 366], [247, 296], [256, 366], [262, 372], [262, 494]], { fill: c, stroke: c2, sw: 1 }); s.line2([[247, 296], [247, 284]], { stroke: c2, sw: 1.5 }).line2([[242, 289], [252, 289]], { stroke: c2, sw: 1.5 }); s.poly2(ring(247, 388, 5, 5), { stroke: c2, sw: 1 });
@@ -185,7 +186,7 @@ export function lamp(s, [x, y], night, veil, fog, glows) {
     s.poly2([q(-.3, .42), q(.3, .42), q(.11, .66), q(-.11, .66)], { fill: GREEN, stroke: INK, sw: 1.2 }).poly2([q(-.1, .66), q(.1, .66), q(.07, .78), q(-.07, .78)], { fill: GREEN, stroke: INK }).poly2(ring(...q(0, .83), .045 * k, .055 * k, 10), { fill: GREEN, stroke: INK }).poly2([q(-.17, -.17), q(.17, -.17), q(.14, -.1), q(-.14, -.1)], { fill: GREEN, stroke: INK });
     if (night) glows.push({ at: q(0, .13), foot: s.project([x, y - .3, .1]), k });
   };
-  if (!veil) return draw(); draw(); const a = s.project([x, y, 0]); s.poly2([[a[0] - .5 * k, a[1]], [a[0] + .5 * k, a[1]], [a[0] + .5 * k, a[1] - 4.5 * k], [a[0] - .5 * k, a[1] - 4.5 * k]], { fill: fog, op: (veil * .75).toFixed(2), filter: s.soft(3) });
+  if (NOW.gloom) { s.away(at, draw); return; } if (!veil) return draw(); draw(); const a = s.project([x, y, 0]); s.poly2([[a[0] - .5 * k, a[1]], [a[0] + .5 * k, a[1]], [a[0] + .5 * k, a[1] - 4.5 * k], [a[0] - .5 * k, a[1] - 4.5 * k]], { fill: fog, op: (veil * .75).toFixed(2), filter: s.soft(3) });
 }
 
 /** What can be seen of the sitting room through its window: the wallpaper, and the drapes the room has inside. */
@@ -203,9 +204,10 @@ function landingBlind(p, a, night) {
 }
 
 export function reflections(s, glows, r, more = 1) {
+  if (NOW.gloom) return; // Through the fog they do not reach the stones.
   s.group({ style: 'mix-blend-mode:screen' }, () => { for (const g of glows) { if (g.k < 12) continue; const [x, y] = g.foot, n = Math.min(16, 5 + g.k / 8); for (let i = 0; i < n; i++) { const w = g.k * r.range(.1, .5), yy = y + 8 + i * (680 - y) / n * .9; if (yy > 715) continue; s.path(`M${Math.round(x - w + r.range(-4, 4))} ${Math.round(yy)}h${Math.round(2 * w)}`, { stroke: '#ffcf80', sw: r.range(1.5, 4).toFixed(1), cap: 'round', op: Math.min(1, more * (.5 * (1 - i / n) + .06)).toFixed(2) }); } } });
 }
 
 function mist(s, night, fog, far) {
-  const f = s.soft(26); s.group({ filter: f, op: night ? .55 : .5 }, () => { for (const [x, y, rx, ry, o] of far ? [[180, 486, 420, 60, .9], [60, 420, 260, 120, .6]] : [[520, 520, 460, 34, .5], [980, 610, 520, 22, .35]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
+  const f = s.soft(26); if (!NOW.gloom || far) s.group({ filter: f, op: night ? .55 : .5 }, () => { for (const [x, y, rx, ry, o] of far ? [[180, 486, 420, 60, .9], [60, 420, 260, 120, .6]] : [[520, 520, 460, 34, .5], [980, 610, 520, 22, .35]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
 }

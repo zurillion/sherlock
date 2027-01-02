@@ -45,7 +45,8 @@
   {
    "key": "baker-street",
    "room": 5,
-   "name": "Baker Street"
+   "name": "Baker Street",
+   "gloom": "dark"
   },
   {
    "key": "hansom-cab",
@@ -55,32 +56,38 @@
   {
    "key": "portman-street",
    "room": 45,
-   "name": "Portman Street"
+   "name": "Portman Street",
+   "gloom": "dark"
   },
   {
    "key": "tricia-hall",
    "room": 46,
-   "name": "Tricia’s entrance hall"
+   "name": "Tricia’s entrance hall",
+   "gloom": "dark"
   },
   {
    "key": "tricia-lounge",
    "room": 47,
-   "name": "Tricia’s lounge"
+   "name": "Tricia’s lounge",
+   "gloom": "dark"
   },
   {
    "key": "tricia-kitchen",
    "room": 48,
-   "name": "Tricia’s kitchen"
+   "name": "Tricia’s kitchen",
+   "gloom": "dark"
   },
   {
    "key": "tricia-bedroom",
    "room": 49,
-   "name": "Tricia’s bedroom"
+   "name": "Tricia’s bedroom",
+   "gloom": "dark"
   },
   {
    "key": "kings-cross-road",
    "room": 18,
-   "name": "King’s Cross Road"
+   "name": "King’s Cross Road",
+   "gloom": "dark"
   },
   {
    "key": "kings-cross-station",
@@ -120,27 +127,32 @@
   {
    "key": "leatherhead-platform-one",
    "room": 54,
-   "name": "Leatherhead, platform one"
+   "name": "Leatherhead, platform one",
+   "gloom": "fog"
   },
   {
    "key": "leatherhead-platform-two",
    "room": 55,
-   "name": "Leatherhead, platform two"
+   "name": "Leatherhead, platform two",
+   "gloom": "fog"
   },
   {
    "key": "leatherhead-station",
    "room": 53,
-   "name": "Leatherhead Station"
+   "name": "Leatherhead Station",
+   "gloom": "fog"
   },
   {
    "key": "leatherhead-main-street",
    "room": 50,
-   "name": "Main Street"
+   "name": "Main Street",
+   "gloom": "dark"
   },
   {
    "key": "leatherhead-police-station",
    "room": 104,
-   "name": "Leatherhead Police Station"
+   "name": "Leatherhead Police Station",
+   "gloom": "dark"
   },
   {
    "key": "basil-hall",
@@ -150,22 +162,26 @@
   {
    "key": "basil-lounge",
    "room": 57,
-   "name": "Basil’s lounge room"
+   "name": "Basil’s lounge room",
+   "gloom": "dark"
   },
   {
    "key": "basil-library",
    "room": 58,
-   "name": "Basil’s library"
+   "name": "Basil’s library",
+   "gloom": "dark"
   },
   {
    "key": "basil-kitchen",
    "room": 59,
-   "name": "Basil’s kitchen"
+   "name": "Basil’s kitchen",
+   "gloom": "dark"
   },
   {
    "key": "basil-bedroom",
    "room": 61,
-   "name": "Basil’s bedroom"
+   "name": "Basil’s bedroom",
+   "gloom": "dark"
   },
   {
    "key": "brown-hall",
@@ -180,17 +196,20 @@
   {
    "key": "brown-pantry",
    "room": 66,
-   "name": "The Browns’ pantry"
+   "name": "The Browns’ pantry",
+   "gloom": "dark"
   },
   {
    "key": "brown-sitting-room",
    "room": 67,
-   "name": "The Browns’ sitting room"
+   "name": "The Browns’ sitting room",
+   "gloom": "dark"
   },
   {
    "key": "brown-dining-room",
    "room": 68,
-   "name": "The Browns’ dining room"
+   "name": "The Browns’ dining room",
+   "gloom": "dark"
   },
   {
    "key": "brown-passage-west",
@@ -205,37 +224,44 @@
   {
    "key": "brown-library",
    "room": 71,
-   "name": "The Browns’ library"
+   "name": "The Browns’ library",
+   "gloom": "dark"
   },
   {
    "key": "brown-study",
    "room": 72,
-   "name": "Major Brown’s study"
+   "name": "Major Brown’s study",
+   "gloom": "dark"
   },
   {
    "key": "brown-master-bedroom",
    "room": 73,
-   "name": "Master bed room"
+   "name": "Master bed room",
+   "gloom": "dark"
   },
   {
    "key": "brown-daphnes-room",
    "room": 74,
-   "name": "Daphne’s room"
+   "name": "Daphne’s room",
+   "gloom": "dark"
   },
   {
    "key": "brown-guest-room",
    "room": 75,
-   "name": "Guest room"
+   "name": "Guest room",
+   "gloom": "dark"
   },
   {
    "key": "jones-library",
    "room": 94,
-   "name": "Mrs Jones’ library"
+   "name": "Mrs Jones’ library",
+   "gloom": "dark"
   },
   {
    "key": "jones-secret-room",
    "room": 95,
-   "name": "Small secret room"
+   "name": "Small secret room",
+   "gloom": "dark"
   },
   {
    "key": "jones-hall",
@@ -245,17 +271,20 @@
   {
    "key": "jones-sitting-room",
    "room": 97,
-   "name": "Mrs Jones’ sitting room"
+   "name": "Mrs Jones’ sitting room",
+   "gloom": "dark"
   },
   {
    "key": "jones-kitchen",
    "room": 98,
-   "name": "Mrs Jones’ kitchen"
+   "name": "Mrs Jones’ kitchen",
+   "gloom": "dark"
   },
   {
    "key": "jones-dining-room",
    "room": 99,
-   "name": "Mrs Jones’ dining room"
+   "name": "Mrs Jones’ dining room",
+   "gloom": "dark"
   },
   {
    "key": "jones-passage",
@@ -265,137 +294,164 @@
   {
    "key": "jones-bedroom",
    "room": 101,
-   "name": "Mrs Jones’ room"
+   "name": "Mrs Jones’ room",
+   "gloom": "dark"
   },
   {
    "key": "cobden-lane",
    "room": 51,
-   "name": "Cobden Lane"
+   "name": "Cobden Lane",
+   "gloom": "dark"
   },
   {
    "key": "small-lane",
    "room": 52,
-   "name": "Small Lane"
+   "name": "Small Lane",
+   "gloom": "dark"
   },
   {
    "key": "basil-yard",
    "room": 60,
-   "name": "Basil’s small yard"
+   "name": "Basil’s small yard",
+   "gloom": "dark"
   },
   {
    "key": "brown-gate",
    "room": 62,
-   "name": "The Browns’ front gate"
+   "name": "The Browns’ front gate",
+   "gloom": "dark"
   },
   {
    "key": "brown-door",
    "room": 63,
-   "name": "The Browns’ front door"
+   "name": "The Browns’ front door",
+   "gloom": "dark"
   },
   {
    "key": "garden-path",
    "room": 76,
-   "name": "Garden path"
+   "name": "Garden path",
+   "gloom": "dark"
   },
   {
    "key": "garden-west-side",
    "room": 77,
-   "name": "Winding garden path, west side"
+   "name": "Winding garden path, west side",
+   "gloom": "dark"
   },
   {
    "key": "garden-fork",
    "room": 78,
-   "name": "Winding garden path, the hut"
+   "name": "Winding garden path, the hut",
+   "gloom": "dark"
   },
   {
    "key": "garden-pool",
    "room": 79,
-   "name": "Winding garden path, the pool"
+   "name": "Winding garden path, the pool",
+   "gloom": "dark"
   },
   {
    "key": "garden-beech",
    "room": 80,
-   "name": "Winding garden path, the beech"
+   "name": "Winding garden path, the beech",
+   "gloom": "dark"
   },
   {
    "key": "garden-hedge",
    "room": 81,
-   "name": "Winding garden path, the hedge"
+   "name": "Winding garden path, the hedge",
+   "gloom": "dark"
   },
   {
    "key": "garden-sundial",
    "room": 82,
-   "name": "Winding garden path, the sundial"
+   "name": "Winding garden path, the sundial",
+   "gloom": "dark"
   },
   {
    "key": "garden-seat",
    "room": 83,
-   "name": "Winding garden path, the seat"
+   "name": "Winding garden path, the seat",
+   "gloom": "dark"
   },
   {
    "key": "garden-arch",
    "room": 84,
-   "name": "Winding garden path, the arch"
+   "name": "Winding garden path, the arch",
+   "gloom": "dark"
   },
   {
    "key": "garden-roses",
    "room": 85,
-   "name": "Winding garden path, the roses"
+   "name": "Winding garden path, the roses",
+   "gloom": "dark"
   },
   {
    "key": "garden-east-drive",
    "room": 86,
-   "name": "Winding garden path, the drive"
+   "name": "Winding garden path, the drive",
+   "gloom": "dark"
   },
   {
    "key": "garden-island",
    "room": 87,
-   "name": "Winding garden path, the stream"
+   "name": "Winding garden path, the stream",
+   "gloom": "dark"
   },
   {
    "key": "bridge-east",
    "room": 88,
-   "name": "East side of the bridge"
+   "name": "East side of the bridge",
+   "gloom": "dark"
   },
   {
    "key": "bridge-west",
    "room": 89,
-   "name": "West side of the bridge"
+   "name": "West side of the bridge",
+   "gloom": "dark"
   },
   {
    "key": "footbridge-south",
    "room": 90,
-   "name": "South side of the footbridge"
+   "name": "South side of the footbridge",
+   "gloom": "dark"
   },
   {
    "key": "footbridge-north",
    "room": 91,
-   "name": "North side of the footbridge"
+   "name": "North side of the footbridge",
+   "gloom": "dark"
   },
   {
    "key": "jones-gate",
    "room": 92,
-   "name": "Mrs Jones’ front gate"
+   "name": "Mrs Jones’ front gate",
+   "gloom": "dark"
   },
   {
    "key": "jones-door",
    "room": 93,
-   "name": "Mrs Jones’ front door"
+   "name": "Mrs Jones’ front door",
+   "gloom": "dark"
   },
   {
    "key": "parliament-street",
    "room": 10,
-   "name": "Parliament Street"
+   "name": "Parliament Street",
+   "gloom": "dark"
   },
   {
    "key": "scotland-yard",
    "room": 11,
-   "name": "Scotland Yard"
+   "name": "Scotland Yard",
+   "gloom": "fog"
   },
   {
    "key": "slater-street",
    "room": 12,
-   "name": "Slater Street"
+   "name": "Slater Street",
+   "gloom": "dark"
   },
   {
    "key": "opium-den",
@@ -405,7 +461,8 @@
   {
    "key": "aldersgate-street",
    "room": 14,
-   "name": "Aldersgate Street"
+   "name": "Aldersgate Street",
+   "gloom": "dark"
   },
   {
    "key": "aldersgate-station",
@@ -425,7 +482,8 @@
   {
    "key": "bishops-road",
    "room": 24,
-   "name": "Bishop’s Road"
+   "name": "Bishop’s Road",
+   "gloom": "dark"
   },
   {
    "key": "paddington-station",
@@ -445,7 +503,8 @@
   {
    "key": "buckingham-palace-road",
    "room": 28,
-   "name": "Buckingham Palace Road"
+   "name": "Buckingham Palace Road",
+   "gloom": "dark"
   },
   {
    "key": "victoria-station",
@@ -470,57 +529,68 @@
   {
    "key": "old-mill-road",
    "room": 103,
-   "name": "Old Mill Road"
+   "name": "Old Mill Road",
+   "gloom": "dark"
   },
   {
    "key": "camden-street",
    "room": 32,
-   "name": "Camden Street"
+   "name": "Camden Street",
+   "gloom": "dark"
   },
   {
    "key": "camden-front-yard",
    "room": 102,
-   "name": "Basil’s front yard"
+   "name": "Basil’s front yard",
+   "gloom": "dark"
   },
   {
    "key": "camden-back-yard",
    "room": 39,
-   "name": "Basil’s back yard"
+   "name": "Basil’s back yard",
+   "gloom": "dark"
   },
   {
    "key": "camden-hall",
    "room": 33,
-   "name": "Basil’s entrance hall"
+   "name": "Basil’s entrance hall",
+   "gloom": "dark"
   },
   {
    "key": "camden-passage",
    "room": 34,
-   "name": "Basil’s passage"
+   "name": "Basil’s passage",
+   "gloom": "dark"
   },
   {
    "key": "camden-bedroom",
    "room": 35,
-   "name": "Basil’s bedroom"
+   "name": "Basil’s bedroom",
+   "gloom": "dark"
   },
   {
    "key": "camden-kitchen",
    "room": 36,
-   "name": "Basil’s kitchen"
+   "name": "Basil’s kitchen",
+   "gloom": "dark"
   },
   {
    "key": "camden-dining-room",
    "room": 37,
-   "name": "Basil’s dining room"
+   "name": "Basil’s dining room",
+   "gloom": "dark"
   },
   {
    "key": "camden-library",
    "room": 38,
-   "name": "Basil’s library"
+   "name": "Basil’s library",
+   "gloom": "dark"
   },
   {
    "key": "sidmouth-street",
    "room": 40,
-   "name": "Sidmouth Street"
+   "name": "Sidmouth Street",
+   "gloom": "dark"
   },
   {
    "key": "sidmouth-hall",
@@ -530,7 +600,8 @@
   {
    "key": "sidmouth-lounge",
    "room": 42,
-   "name": "The reading lounge"
+   "name": "The reading lounge",
+   "gloom": "dark"
   },
   {
    "key": "sidmouth-landing",
@@ -540,7 +611,8 @@
   {
    "key": "major-room",
    "room": 44,
-   "name": "Major Ffoulkes’ room"
+   "name": "Major Ffoulkes’ room",
+   "gloom": "dark"
   }
  ]
 }

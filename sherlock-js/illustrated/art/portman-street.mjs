@@ -40,7 +40,7 @@ export function portmanStreet(light) {
     s.light('#4a5cae', () => { for (const g of glows) { s.pool(g.at, g.k * 4.2, g.k * 3.6, '#ffd28a', Math.min(1, .5 + g.k / 160)); s.pool(g.foot, g.k * 3, g.k * .8, '#ffcf8a', .7); } for (const [p, k] of lit) s.pool(p, k * 1.7, k * 1.6, '#ffcf80', .9); s.pool([420, 560], 620, 260, '#c3a57e', .5); cabLights(s, waiting, false); });
     for (const g of glows) { s.pool(g.at, g.k * 1.5, g.k * 1.5, '#ffdf9a', .62); s.pool(g.at, g.k * .4, g.k * .4, '#fffbe2', .95); } cabLights(s, waiting, true);
   } else s.light('#bdbac6', () => { s.pool([1500, 380], 900, 520, '#fff2cc', 1); s.pool([800, 700], 1300, 260, '#f3e7cb', .75); s.pool([380, 200], 700, 420, '#efe9dc', .55); });
-  const f = s.soft(26); s.group({ filter: f, op: night ? .5 : .55 }, () => { for (const [x, y, rx, ry, o] of [[1450, 470, 300, 40, .85], [1330, 520, 300, 18, .3]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
+  const f = s.soft(26); if (!NOW.gloom) s.group({ filter: f, op: night ? .5 : .55 }, () => { for (const [x, y, rx, ry, o] of [[1450, 470, 300, 40, .85], [1330, 520, 300, 18, .3]]) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fog}" opacity="${o}"/>`); });
   return s.svg('Portman Street, before the house of Tricia Fender');
 }
 

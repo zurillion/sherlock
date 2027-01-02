@@ -168,7 +168,7 @@ test('A private address is known once somebody says it or Holmes has been there,
 
 test('Both pages have the option, off at first, and hand the menu what it needs', async () => {
   const [play, general, page, app, build] = await Promise.all(['../illustrated/play.mjs', '../illustrated/page.mjs', '../illustrated/index.html', '../src/app.mjs', '../tools/build-pages.mjs'].map(p => readFile(new URL(p, import.meta.url), 'utf8')));
-  assert.match(page, /<input type="checkbox" id="hints"> Suggerimenti</); for (const text of [play, general]) { assert.match(text, /rememberedBox\([^;]*HINTS_KEY/); assert.match(text, /caseOf\(data\)/); } assert.match(app, /Object\.assign\(STAGE,\{words:WORDS,data:bundle\}\)/); assert(!/illustrated\/inquiry/.test(app)); assert.match(build, /'illustrated\/inquiry\.mjs'/);
+  assert.match(page, /<input type="checkbox" id="hints"> Suggerimenti</); for (const text of [play, general]) { assert.match(text, /rememberedBox\([^;]*HINTS_KEY/); assert.match(text, /caseOf\(data\)/); } assert.match(app, /Object\.assign\(STAGE,\{words:WORDS,data:bundle,/); assert(!/illustrated\/inquiry/.test(app)); assert.match(build, /'illustrated\/inquiry\.mjs'/);
 });
 
 test('On the page a menu gives one choice, opens what is behind a line, and goes away by itself', async () => {

@@ -24,6 +24,7 @@ export class CommandHistory {
    if(e.kind==='command')lines.push(e.text);
    else if(e.kind==='idle')lines.push(e.text==='time'?TIME_LINE:IDLE_LINE);
    else if(e.kind==='teleport')lines.push(`# Teletrasporto: ${e.text}`);
+   else if(e.kind==='night')lines.push(e.text==='original'?'# Notte: da qui in poi serve una luce, come nell’originale':'# Notte: da qui in poi ci si vede sempre, anche senza lampada');
    else if(e.kind==='interrupt')lines.push(`# Interruzione attesa: ${e.after?.clock??e.text}`);
    if(!['ok','recovered'].includes(e.outcome))lines.push(`# Esito: ${e.outcome}${e.after?' · '+e.after.clock:''}`);
    for(const error of e.errors)for(const line of error.split(/\r?\n/))lines.push('# '+line);
@@ -34,7 +35,7 @@ export class CommandHistory {
  static load(saved,meta){
   if(!saved)return new CommandHistory(meta,{complete:false,origin:'legacy-save'});
   const point=p=>p===null||p&&typeof p.clock==='string'&&Number.isInteger(p.room)&&p.room>=0&&p.room<106;
-  if(saved.version!==1||!saved.meta||typeof saved.complete!=='boolean'||typeof saved.origin!=='string'||!Array.isArray(saved.entries)||saved.entries.some((e,i)=>e.number!==i+1||!['command','teleport','interrupt','idle'].includes(e.kind)||typeof e.text!=='string'||!point(e.before)||!point(e.after)||typeof e.outcome!=='string'||!Array.isArray(e.errors)||!e.errors.every(x=>typeof x==='string'))||saved.heard!==undefined&&!(Array.isArray(saved.heard)&&saved.heard.every(id=>Number.isInteger(id)&&id>0&&id<106)))throw Error('Cronologia nel salvataggio non valida.');
+  if(saved.version!==1||!saved.meta||typeof saved.complete!=='boolean'||typeof saved.origin!=='string'||!Array.isArray(saved.entries)||saved.entries.some((e,i)=>e.number!==i+1||!['command','teleport','interrupt','idle','night'].includes(e.kind)||typeof e.text!=='string'||!point(e.before)||!point(e.after)||typeof e.outcome!=='string'||!Array.isArray(e.errors)||!e.errors.every(x=>typeof x==='string'))||saved.heard!==undefined&&!(Array.isArray(saved.heard)&&saved.heard.every(id=>Number.isInteger(id)&&id>0&&id<106)))throw Error('Cronologia nel salvataggio non valida.');
   const h=new CommandHistory(meta,{complete:saved.complete,origin:saved.origin});h.entries=structuredClone(saved.entries);h.hear(saved.heard??[]);return h;
  }
 }

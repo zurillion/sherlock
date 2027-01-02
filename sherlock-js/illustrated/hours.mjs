@@ -39,8 +39,14 @@ export function changed(from, list) {
   for (; i < a.length; i++) b.push(a[i]); return b.join('"');
 }
 
+/** Who has the lamp is drawn the same in every place: these figures are in a file of their own, and a picture only says where they go.
+ *  `shared` marks one in a drawing; `apart` takes them out, into `figures`; `together` puts them back. */
+export const FIGURES = 'lamp.json', shared = (name, svg) => `<!--figure ${name}-->${svg}<!--end-->`;
+export const apart = (svg, figures) => svg.replace(/<!--figure (\w+)-->([^]*?)<!--end-->/g, (_, name, body) => { if ((figures[name] ??= body) !== body) throw Error(`Two drawings of ${name}`); return `<!--figure ${name}-->`; });
+const together = (svg, figures) => svg.replace(/<!--figure (\w+)-->/g, (_, name) => figures[name] ?? '');
+
 /** The picture of a place at an hour. `read(name, kind)` gives a file of images/, its "text" or its "json". */
 export async function pictureOf(scene, light, read) {
   const whole = read(fileOf(scene, WHOLE), 'text'); if (light === WHOLE) return whole;
-  const [from, list] = await Promise.all([whole, read(fileOf(scene, light), 'json')]); return changed(from, list);
+  const [from, list, figures] = await Promise.all([whole, read(fileOf(scene, light), 'json'), light === 'gloom' ? read(FIGURES, 'json') : null]), svg = changed(from, list); return figures ? together(svg, figures) : svg;
 }

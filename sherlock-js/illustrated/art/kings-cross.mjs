@@ -29,7 +29,7 @@ export function road(light) {
   pancras(s, night); neighbours(s, night); setts(s, night, r); houses(s, night); facade(s, night, r);
   for (const [x, y, veil] of [[-24, 33, 0], [16, 33, 0], [-19, 19, 0]]) lamp(s, [x, y], night, veil, fog, glows);
   const behind = g => g.k < 40; if (night) reflections(s, glows.filter(behind), r, 1.4);
-  for (const [x, y, rx, ry, o] of [[150, 500, 460, 60, .8], [1480, 500, 420, 60, .8], [820, 518, 800, 26, .55]]) s.pool([x, y], rx, ry, fog, o);
+  if (!NOW.gloom) for (const [x, y, rx, ry, o] of [[150, 500, 460, 60, .8], [1480, 500, 420, 60, .8], [820, 518, 800, 26, .55]]) s.pool([x, y], rx, ry, fog, o);
   // The island in the middle of the road, where one may stand among the wheels.
   const kerb = [[1.0, 2.6], [.75, 3.4], [.85, 6.4], [1.5, 7.3], [2.4, 7.6], [30, 7.6], [30, 2.6]], at = z => kerb.map(p => [...p, z]); for (let i = 0; i < 5; i++) s.poly([[...kerb[i], 0], [...kerb[i + 1], 0], [...kerb[i + 1], .14], [...kerb[i], .14]], { fill: '#8f8571', stroke: INK }); s.poly(at(.14), { fill: '#b3a78e', stroke: INK, sw: 1.3 });
   const f = s.floor(.14), l = []; for (const y of [3.3, 4.2, 5.1, 6, 6.9]) l.push([[1.05, y], [30, y]]); for (let k = 0; k < 4; k++) for (let x = 1.9 + k * .37; x < 16; x += 1.15) l.push([[x, 3.3 + k * .9], [x, 4.2 + k * .9]]); f.lines(l, { sw: 1, op: .6 }).line([[1.25, 2.6], [1.0, 3.45], [1.1, 6.3], [1.65, 7.05], [2.5, 7.32], [30, 7.32]], { sw: 1.1, op: .8 }); const st = []; for (let i = 0; i < 18; i++) st.push(box2(r.range(1.4, 9), r.range(2.8, 6.6), r.range(.3, .8), r.range(.2, .5))); f.polys(st, { fill: '#7f755f', op: .2 });

@@ -255,7 +255,7 @@ Vedi [old-mill-road.md](locations/old-mill-road.md).
 | Oggetto | Su che cosa si basa | Grado |
 | --- | --- | --- |
 | Poltrone e sofà di Baker Street | Come sono costruite davvero: telaio, braccioli a rotolo, orecchie, trapunta a rombi | Ricostruito; colori inventati |
-| Lampada a olio (22) | Uso dell’epoca: tubo di vetro, aria dal basso | Ricostruito |
+| Lampada a olio (22) | Uso dell’epoca: tubo di vetro, aria dal basso. Il bruciatore a due stoppini piatti, che faceva più luce, è di Hinks, del 1865 ([Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co42788/two-paraffin-lamps-c-1860-1910-lamp)). Il paralume verde e l’ottone sono nostri | Ricostruito |
 | Camino a cesto, parafuoco d’ottone | Uso dell’epoca | Ricostruito |
 | Bracci e globi a gas | Fiamma rivolta **in su**: fino al 1897 è quasi sempre così | Documentato ([Building Conservation](https://buildingconservation.com/articles/lighting/lighting.htm)) |
 | Attaccapanni con specchio e vaschette per ombrelli | Mobile tipico degli ingressi | Ricostruito |
@@ -267,6 +267,19 @@ Vedi [old-mill-road.md](locations/old-mill-road.md).
 
 Ogni mobile è fatto dei suoi pezzi, non della sua sagoma: è una regola di disegno, ma aiuta anche
 la storia, perché obbliga a sapere come stava insieme.
+
+### La nebbia della notte fedele
+
+Il gioco di notte dice soltanto che è troppo buio. La nebbia è una nostra idea per farlo vedere, ma a Londra era vera:
+
+- i racconti dell’Ottocento raccolti da [Victorian London](https://www.victorianlondon.org/weather/fog.htm) la mettono soprattutto in novembre e dicembre; in uno
+  un lampione a gas sparisce già a cinque iarde, cioè quattro metri e mezzo. La nostra è meno fitta, altrimenti non ci sarebbe niente da guardare;
+- il colore di quei racconti è giallo sporco, arancio, perfino nero. La nostra è grigia e azzurra: di notte, lontano dai lampioni, il giallo non si
+  leggerebbe, e vicino alla fiamma diventa calda da sé;
+- contro la nebbia si usavano torce e lanterne: i ragazzi con la torcia che accompagnavano la gente, i cocchieri che guidavano il cavallo per la briglia. Anche
+  [un articolo del febbraio 1882](https://www.jack-the-ripper-tour.com/generalnews/the-effects-of-a-london-fog/) ne parla, scherzando.
+
+A Leatherhead, in campagna, la stessa nebbia è una licenza: non abbiamo cercato fonti.
 
 ## 5. I personaggi
 
@@ -555,6 +568,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 | C’è una fumeria d’oppio in Slater Street | Quelle che abbiamo trovato raccontate stavano più a est, verso i moli |
 | Tricia ha una cassaforte nel muro | Il primo documento che abbiamo trovato è del 1910 |
 | Un agente tedesco compra piani militari in Inghilterra | Il [servizio segreto dell’esercito tedesco](https://en.wikipedia.org/wiki/Abteilung_III_b), nato nel 1889, guardava a Francia e Russia; dell’Inghilterra si occupò la marina, dal 1901 |
+| Di notte Holmes gira per strada con la lampada da tavolo in mano | Per strada si portavano torce e lanterne |
 | Un grammofono suona notturni di Chopin | Il repertorio di quegli anni non lo conferma |
 | La casa di Basil a Camden Street ha una finestra da cui si entra a piedi | Le case della via hanno tre piani e un seminterrato |
 | I Brown, i Jones e Basil vivono in case con cancello, ponte e ruscello | Case, giardino e ruscello non sono mai esistiti |
@@ -584,6 +598,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 2 gennaio 2027 | La notte fedele: la nebbia, con le fonti di Londra, e la lampada a olio in mano. Che cosa è nostro è detto lì |
 | 2 gennaio 2027 | Holmes caduto a sedere, nell’ingresso e nella biblioteca di Camden Street. Abiti e oggetti sono quelli già raccolti; la posa è nostra |
 | 2 gennaio 2027 | Chi spara e chi cade nei finali: le tre armi, con le fonti sui modelli. Il gioco non li nomina: la scelta è nostra, ed è detto lì |
 | 1º gennaio 2027 | Il colpo del maggiore e il soccorso di Straker al cancello dei Jones, con la fonte del brandy; gli agenti con i corpi in braccio. Che cosa è nostro è detto lì |

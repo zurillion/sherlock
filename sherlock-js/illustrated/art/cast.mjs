@@ -19,6 +19,10 @@
 //              the page needs it to put in his place who looks through the lens (lens.mjs)
 import { elevenOut } from './constables.mjs';
 import { Figure } from './figure.mjs';
+import { holder } from './gloom.mjs';
+import { IN_HAND, LAMP, LOW, ON_GROUND, standingLamp } from './lamp.mjs';
+import { NOW } from './light.mjs';
+import { shared } from '../hours.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 import { APART, revived, struck } from './relief.mjs';
@@ -32,7 +36,7 @@ const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt', 'carrying'], 12: ['carryin
 /** `along`: where a metre to his right goes in the picture, for who lies a little askew. */
 function place(s, id, at, flip, attributes, draw, under = () => {}, frame, along) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
-  s.group({ ...attributes, display: 'none' }, () => { under(); s.raw(`<g transform="${along ? `matrix(${(along[0] / 100).toFixed(4)} ${(along[1] / 100).toFixed(4)} 0 ${k.toFixed(4)} ${x.toFixed(1)} ${y.toFixed(1)})` : `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})`}">${f.svg()}</g>`); });
+  s.group({ ...attributes, display: 'none' }, () => { under(); s.raw(`<g transform="${along ? `matrix(${(along[0] / 100).toFixed(4)} ${(along[1] / 100).toFixed(4)} 0 ${k.toFixed(4)} ${x.toFixed(1)} ${y.toFixed(1)})` : `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})`}">${attributes['data-pose'] === 'lamp' ? shared(`${id}${flip ? 'l' : 'r'}`, f.svg()) : f.svg()}</g>`); });
 }
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
@@ -48,7 +52,13 @@ export function standing(s, dress, { z = 0, ...spots }) {
 }
 /** One of them, on their feet at a point: [x, y, turned to the left]. */
 export function person(s, dress, who, [x, y, flip = false], z = 0) {
-  for (const pose of ['alone', ...MOODS[who] ?? []]) papers(who, paper => {
+  if (NOW.gloom) holder(s, who, [x, y, z], IN_HAND);
+  // Where he has put it down, or has found it: lens.mjs takes it along, with its light, when he goes to look at something.
+  if (NOW.gloom && who === 0) {
+    holder(s, 'floor', [x, y, z], LOW); const q = [x + ON_GROUND[0] * s.cos, y - ON_GROUND[0] * s.sin, z], [a, b] = s.project(q), k = s.scale(q) / 100;
+    s.group({ 'data-light': 'floor', 'data-stand': '', display: 'none' }, () => s.group({ 'data-object': LAMP }, () => { s.poly(ring(q[0], q[1], .13, .1, 20).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }); s.raw(`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) scale(${k.toFixed(4)})">${standingLamp()}</g>`); }));
+  }
+  for (const pose of ['alone', ...MOODS[who] ?? [], ...NOW.gloom && STANDING[WHO[who]].lamp ? ['lamp'] : []]) papers(who, paper => {
     const set = STANDING[WHO[who]]; place(s, `w${who}${pose === 'alone' ? '' : pose[0]}${paper ? 'p' : ''}`, [x, y, z], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': pose, ...sheet(paper), ...(who === 0 && dress !== 'street' && { 'data-dress': dress }) }, f => (set[pose] ?? set[dress] ?? set.home)(f, paper),
       () => s.poly(ring(x, y, .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }));
   });

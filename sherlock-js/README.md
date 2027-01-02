@@ -44,7 +44,8 @@ l’immagine della locazione con il testo sotto, a destra la stessa mappa. È la
 stessa partita del motore JavaScript autonomo, e passando dall’una all’altro si
 continua da dove si era. A schermo intero, senza mappa e con una partita sua:
 <http://127.0.0.1:8768/illustrated/>. Sono disegnati tutti i luoghi
-del gioco, in cinque luci: alba, mattina, pomeriggio, sera e notte. Nelle immagini si può cliccare su molte uscite, per prenderle, sui cab
+del gioco, in cinque luci: alba, mattina, pomeriggio, sera e notte. La notte si sceglie fra due: **moderna**, illuminata, in cui si vede sempre, e
+**fedele**, come nell’originale, con le case al buio e le strade nella nebbia, dove serve la lampada a olio ([le due notti](LUOGHI-BUI.md#le-due-notti)). Nelle immagini si può cliccare su molte uscite, per prenderle, sui cab
 e sui treni, per salirci e scenderne, e sulle persone, per scriverne il nome nel comando. Il pulsante destro apre un menu con i comandi adatti a ciò che si indica. L’opzione «Suggerimenti nel menu», spenta all’inizio, vi aggiunge le domande e le affermazioni dell’indagine: con quella si può vincere col solo mouse. Come funziona e come si disegnano le immagini: [illustrated/README.md](illustrated/README.md).
 
 La barra verticale fra gioco e mappa si trascina per dare più spazio all’uno o

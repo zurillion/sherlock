@@ -24,7 +24,7 @@
 .illustrated .location-heading > .wait { padding: 0; border: 0; }
 .illustrated .wait { display: inline-flex; flex: none; align-items: center; gap: 4px; white-space: nowrap; } .illustrated .wait svg { width: 13px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; } .illustrated .wait .sand { fill: #d9a441; stroke: none; }
 .illustrated .wait button { min-height: 28px; padding: 1px 6px; font: 15px Georgia, 'Times New Roman', serif; color: inherit; background: none; border: 1px solid #8d7355; border-radius: 3px; cursor: pointer; } .illustrated .wait button:hover:enabled { color: #d9a441; } .illustrated .wait button:disabled { opacity: .45; cursor: default; }
-.illustrated #debug-light { font: inherit; } .illustrated #debug-light[data-on=true] { color: #17100d; background: #d9a441; border-color: #a87a24; }
+.illustrated #debug-light, .illustrated #night { font: inherit; } .illustrated #debug-light[data-on=true] { color: #17100d; background: #d9a441; border-color: #a87a24; }
 .illustrated .atlas .map-choice { display: flex; margin: 0 auto 0 16px; }
 .illustrated .map-choice button { font: inherit; letter-spacing: .5px; min-height: 30px; padding: 4px 14px; color: inherit; background: none; border: 1px solid #b7a77c; cursor: pointer; }
 .illustrated .map-choice button + button { border-left: 0; }

@@ -6,7 +6,7 @@ import { HOUSES, eye } from '../area/plans.mjs';
 import { person, shots } from './cast.mjs';
 import { flight } from './furniture.mjs';
 import { INK, PALMETTE, Scene, arc, box2, dark, mix, pale, ring, trace } from './kit.mjs';
-import { NOW, SUN, at as hours, hue, turned } from './light.mjs';
+import { NOW, SUN, at as hours, hue, indoors, outdoors, turned } from './light.mjs';
 import { OVER, Pile, build } from './pile.mjs';
 import { away, spots, watch } from './spots.mjs';
 
@@ -91,7 +91,7 @@ export class Interior {
     this.pile.add(f.map(out), zs.map(v => v + z), () => { own(() => build(this.s, [x, y, z], turn, name, p => make(p, this))); this.halos(); }, name); return this;
   }
   /** A light: remembered where it falls on the screen, in the measures of the moment. */
-  glow(kind, p, reach) { const [x, y] = this.s.camera.at, deep = kind === 'fire' || kind === 'embers'; this.glows.push({ kind, at: this.s.project(p), k: this.s.scale(p), reach, fresh: !deep || p[1] - y > .45 * Math.abs(p[0] - x) }); return this; } // A fire shines at who can look into its grate.
+  glow(kind, p, reach) { if (NOW.gloom) return this; const [x, y] = this.s.camera.at, deep = kind === 'fire' || kind === 'embers'; this.glows.push({ kind, at: this.s.project(p), k: this.s.scale(p), reach, fresh: !deep || p[1] - y > .45 * Math.abs(p[0] - x) }); return this; } // A fire shines at who can look into its grate.
   /** What shines around a flame: painted with the thing itself, so that who stands in front hides it. */
   halos() { const { s, night } = this; for (const g of this.glows) if (g.fresh) { g.fresh = false; const hot = g.kind === 'fire' || g.kind === 'embers'; if (g.kind === 'moon' || !night && g.kind !== 'fire' && g.kind !== 'oil') continue; const q = g.k * (night ? { lamp: .34, hanging: .4, candle: .16, oil: .24, fire: .42, embers: .25 }[g.kind] : g.kind === 'oil' ? .24 : .4); s.pool(g.at, q, q * .85, hot ? '#ff7a2a' : '#ffe7a8', night ? g.kind === 'candle' ? .8 : .6 : .5); } }
 
@@ -144,7 +144,7 @@ export class Interior {
   opening(p, a, b, w, h) { const l = this.s.cut(box2(a, b, w, h).map(q => p.at(...q)), true); return l.length > 2 && this.s.shows(l) ? l : null; }
   outside() {
     const { s } = this, c = s.camera; s.poly2([[-60, -60], [s.width + 60, -60], [s.width + 60, s.height + 60], [-60, s.height + 60]], { fill: hue('#dcdcc6', '#1b2a66') });
-    const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { draw(s, { night: this.night, house: this.house }); } finally { s.look(c); } }
+    const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { outdoors(() => draw(s, { night: this.night || Boolean(NOW.gloom), house: this.house })); } finally { s.look(c); } }
   }
   door(p, w, d) {
     const { s, look } = this, a = d.c - d.w / 2, own = look.doors?.[d.gate] ?? {}, wood = own.wood ?? look.wood ?? '#6b3f28', frame = own.frame ?? look.frame ?? .11, opt = { frame, knob: own.knob ?? 'right', ...(own.panels ? { panels: own.panels, split: own.split ?? false } : {}) };
@@ -176,7 +176,7 @@ export class Interior {
   sunny(w) { const [x, y] = this.sun(); return -(x * w.n[0] + y * w.n[1]) > .12; }
   /** The panes that the sun draws on the floor, cut at the walls. */
   sunlight() {
-    if (this.night || this.look.dim || SUN[2] < .3 && OUTSIDE.of[this.house]) return; const { s } = this, S = this.sun(), list = [], fall = q => [q[0] - S[0] * q[2] / S[2], q[1] - S[1] * q[2] / S[2]];
+    if (this.night || NOW.gloom || this.look.dim || SUN[2] < .3 && OUTSIDE.of[this.house]) return; const { s } = this, S = this.sun(), list = [], fall = q => [q[0] - S[0] * q[2] / S[2], q[1] - S[1] * q[2] / S[2]];
     for (const w of this.walls) if (this.sunny(w)) for (const o of w.windows) { const a = o.c - o.w / 2, m = Math.max(1, Math.round(o.w / .75)), n = 2, in_ = this.curtained(o) ? .18 : .05; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const x0 = a + o.w * i / m + (i ? .06 : in_), x1 = a + o.w * (i + 1) / m - (i === m - 1 ? in_ : .06), z0 = o.sill + o.h * j / n + .06, z1 = o.sill + o.h * (j + 1) / n - .05; let q = box2(x0, z0, x1 - x0, z1 - z0).map(p => fall(w.plane.at(p[0], p[1], -.24))); for (const t of this.room.rects) { const k = clip(q, t); if (k.length > 2) list.push(k); } } }
     const d = list.map(l => Scene.d(s.cut(l.map(p => [...p, .003]), true), true)).join(''); if (d) s.path(d, { fill: '#ffdf9a', op: .55, style: 'mix-blend-mode:screen', filter: s.soft(1.3) }).path(d, { fill: '#fff3cf', op: .5, style: 'mix-blend-mode:overlay', filter: s.soft(1.3) });
   }
@@ -219,7 +219,8 @@ export class Interior {
   light() {
     const { s, night, look } = this, W = s.width; if (look.smoke) s.group({ filter: s.soft(24), op: night ? .3 : .42 }, () => { for (const [x, y, rx, ry, o] of look.smoke) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${look.haze ?? '#cfc3a4'}" opacity="${o}"/>`); });
     const dusk = NOW.key === 'evening';
-    if (night) {
+    if (NOW.gloom) s.light(null, () => { for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), '#39415f', look.curtain ? .35 : .6); });
+    else if (night) {
       const REACH = { oil: 2.6, lamp: 3.4, hanging: 4, candle: 2.2, fire: 2.8, moon: 1.5, embers: 1.6 }, TINT = { oil: '#ffc070', lamp: '#ffd890', hanging: '#ffdc9a', candle: '#ffcf8a', fire: '#ff9a4a', moon: '#7f9cf0', embers: '#ff7a3a' };
       // Two lights in one picture: with the lamps lit, and as the game has it when it says that it is dark.
       s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light(dusk ? '#48395c' : '#1d2346', () => { if (dusk) this.sunset(.8); else for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), look.curtain ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
@@ -275,5 +276,6 @@ export function drapes(v, w, o) {
 export const cameraOf = id => { const w = whereIs(id); return localCamera(w.house, w.H.z + w.f.z, eye(id)); };
 /** The whole picture of a room. */
 export function roomScene(id, title) {
-  return light => { const night = light === 'night', s = new Scene({ camera: cameraOf(id), seed: id, cull: true }); watch(s); s.raw('<rect width="1600" height="720" fill="#120d0c"/>'); new Interior(s, id, { night }).paint().light(); return s.svg(title); };
+  // In the other night no lamp of the house is lit: it is drawn with the lamps of the day.
+  return light => indoors(() => { const night = light === 'night' && !NOW.gloom, s = new Scene({ camera: cameraOf(id), seed: id, cull: true }); s.house = true; watch(s); s.raw('<rect width="1600" height="720" fill="#120d0c"/>'); new Interior(s, id, { night }).paint().light(); return s.svg(title); });
 }

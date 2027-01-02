@@ -1,5 +1,6 @@
 // Draws the scenes: node illustrated/build.mjs [scene] [light]
-// (the morning whole, and of every other hour only what changes from it: hours.mjs)
+// (the morning whole, and of every other hour only what changes from it: hours.mjs;
+// "gloom" is the faithful night, of the places that it makes dark or fills with fog)
 // the catalogue of the characters: node illustrated/build.mjs characters
 // Holmes with his lens: node illustrated/build.mjs lens
 // and the outlines of the exits that one can click: node illustrated/build.mjs exits
@@ -9,14 +10,16 @@ import { DRESSES, LEVELS, drawings, reach } from './art/lens.mjs';
 import { catalogue } from './art/portraits.mjs';
 import { SCENES, LIGHTS } from './art/scenes.mjs';
 import { audit } from './check.mjs';
-import { WHOLE, changes, fileOf } from './hours.mjs';
+import { FIGURES, WHOLE, apart, changes, fileOf } from './hours.mjs';
 const out = new URL('./images/', import.meta.url), [only, one] = process.argv.slice(2); for (const name of ['characters/', 'lens/']) mkdirSync(new URL(name, out), { recursive: true });
+const figures = {}; // Who has the lamp in the faithful night.
 for (const scene of SCENES) {
   if (only && only !== scene.key) continue; const whole = scene.draw(WHOLE);
   // Another morning changes what the other hours are told from: then all of them are written again.
-  for (const { key } of LIGHTS) { if (one && one !== WHOLE && one !== key) continue;
-    const name = fileOf(scene.key, key), body = key === WHOLE ? whole : JSON.stringify(changes(whole, scene.draw(key))) + '\n'; writeFileSync(new URL(name, out), body); console.log(name, Math.round(body.length / 1024) + ' KB'); }
+  for (const key of [...LIGHTS.map(l => l.key), ...scene.gloom ? ['gloom'] : []]) { if (one && one !== WHOLE && one !== key) continue;
+    const name = fileOf(scene.key, key), body = key === WHOLE ? whole : JSON.stringify(changes(whole, apart(scene.draw(key), figures))) + '\n'; writeFileSync(new URL(name, out), body); console.log(name, Math.round(body.length / 1024) + ' KB'); }
 }
+if (!only) writeFileSync(new URL(FIGURES, out), JSON.stringify(figures) + '\n');
 if (!only || only === 'characters') for (const [name, body] of catalogue()) { writeFileSync(new URL(name, out), body); console.log(name, Math.round(body.length / 1024) + ' KB'); }
 if (!only || only === 'lens') {
   for (const dress of DRESSES) for (const level of LEVELS) { const name = `lens/${dress}-${level}.svg`, body = drawings(dress, level); writeFileSync(new URL(name, out), body); console.log(name, Math.round(body.length / 1024) + ' KB'); }
