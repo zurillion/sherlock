@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { Game } from '../src/game.mjs';
 import { createMenu, creditor, hoursFrom, menuOf, owed } from '../illustrated/menu.mjs';
-import { REMARKS, THEORIES, caseOf, rides } from '../illustrated/inquiry.mjs';
+import { REMARKS, THEORIES, TOPICS, caseOf, rides } from '../illustrated/inquiry.mjs';
 import { waitUntilCost } from '../src/wait-until.mjs';
 import { roadNow, thingsNow, waysNow } from '../illustrated/pointing.mjs';
 import { spoken } from '../illustrated/balloons.mjs';
@@ -119,20 +119,49 @@ const visit = (g, who) => { const e = g.entities()[who]; e.parent = null; e.room
 
 test('The option adds what there is to ask and to state, and without it the menu keeps quiet', () => {
   const g = game(); visit(g, 5); const plain = g.menu({ who: 5 }).entries, more = hinted(g, { who: 5 }); assert(!plain.some(e => e.entries)); assert.deepEqual(more.filter(e => !e.entries), plain);
-  assert.deepEqual(behind(more, 'TELL ME ABOUT'), [['WHAT HAPPENED'], ['YOUR ALIBI'], ['TRICIA FENDER'], ['MAJOR PERCIVAL FFOULKES']].map(([about]) => ({ label: about, command: `SAY TO DAPHNE STRACHAN "TELL ME ABOUT ${about}."` })));
+  // At first one can ask only what one asks of anybody.
+  assert.deepEqual(behind(more, 'TELL ME ABOUT'), ['WHAT HAPPENED', 'YOUR ALIBI', 'YOUR ADDRESS'].map(about => ({ label: about, command: `SAY TO DAPHNE STRACHAN "TELL ME ABOUT ${about}."` })));
   // Nobody has seen anything yet: there is nothing to say to Watson, nor to ask him.
-  assert.deepEqual(hinted(g, { who: 3 }), g.menu({ who: 3 }).entries); for (const id of [0, 11]) assert.deepEqual(shown(hinted(g, { who: id })), g.lines({ who: id }));
+  assert.deepEqual(hinted(g, { who: 3 }), g.menu({ who: 3 }).entries); assert.deepEqual(shown(hinted(g, { who: 0 })), g.lines({ who: 0 }));
 });
 
-test('Every question of the menu has an answer, and none is left out', () => {
-  let asked = 0; for (const who of Object.keys(data.conversationTopics).map(Number).filter(who => who < 254)) {
-    const g = game(), lady = [13, 95].includes(who); if (lady) { visit(g, 13); assert.deepEqual(behind(hinted(g, { who: 13 }), 'TELL ME ABOUT'), [], 'without the clothes there is nothing to show'); g.go(95); g.play('TAKE BLOODSTAINED CLOTHES'); g.go(8); } visit(g, lady ? 13 : who);
+const asks = (g, who) => behind(hinted(g, { who }), 'TELL ME ABOUT'), about = (g, who) => shown(asks(g, who)), MAJOR = 'MAJOR PERCIVAL FFOULKES', TRICIA = 'TRICIA FENDER', BASIL = 'BASIL PHIPPS', CLOTHES = 'BLOODSTAINED CLOTHES';
+
+test('Once all is found out one can ask it of everybody who could know: they all reply, only some know, and no answer of the game is left out', () => {
+  const sorry = [], known = [];
+  for (const who of [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 95, 104]) {
+    const g = game(), lady = who === 95; g.go(95); g.play('TAKE BLOODSTAINED CLOTHES'); g.go(8); g.session.game.history.learn([6, 7, 13]); visit(g, lady ? 13 : who);
     // Mrs Jones is there only once Tricia has owned up.
-    if (who === 95) g.play(commands(behind(hinted(g, { who: 13 }), 'TELL ME ABOUT'))[0]);
-    const start = g.dump(), lines = commands(behind(hinted(again(start), { who }), 'TELL ME ABOUT')); assert.equal(lines.length, Object.keys(data.conversationTopics[who]).length, `${who}`);
-    for (const line of lines) { const said = again(start).play(line).replace(/^You talk to .*?\. /, ''); asked++; assert.match(said, /["”“]/, line); assert(!/\[error\]|cannot help you with that|Don't be silly/.test(said), `${line} → ${said}`); }
+    if (lady) g.play(asks(g, 13).find(l => l.label === CLOTHES).command);
+    const start = g.dump(), topics = TOPICS.filter(t => t.whom.includes(who) && t.about !== who), lines = commands(asks(again(start), who)); assert.equal(lines.length, topics.length, `${who}`);
+    for (const [i, line] of lines.entries()) {
+      const said = again(start).play(line).replace(/^You talk to .*?\. /, ''), key = `${who} ${topics[i].about}`; assert.match(said, /["”“]/, line); assert(!/\[(?:error|system)\]|Don't be silly/.test(said), `${line} → ${said}`);
+      const no = /cannot help you with that/.test(said); (no ? sorry : known).push(key); assert.equal(no, !data.conversationTopics[who]?.[topics[i].about], `${line} → ${said}`);
+    }
   }
-  assert.equal(asked, 23);
+  const all = Object.entries(data.conversationTopics).filter(([who]) => who < 254).flatMap(([who, topics]) => Object.keys(topics).map(id => `${who} ${id}`)); assert.deepEqual(known.sort(), all.sort()); assert.equal(known.length, 23); assert.equal(sorry.length, 47);
+  // Who has an answer has company: no question tells by itself whom to ask.
+  for (const { about: id, whom } of TOPICS) assert(whom.some(who => !data.conversationTopics[who]?.[id]) || id < 18, `${id}`);
+});
+
+test('A question is there once Holmes knows of what it is about: Basil, the Major and Tricia by their name, the clothes when he can show them', () => {
+  const g = game(), people = [5, 8]; for (const who of [...people, 4]) visit(g, who); const here = (g, id) => Object.assign(g.entities()[id], { parent: null, rooms: [8], attributes: g.entities()[id].attributes | 128 }), named = () => people.map(who => about(g, who).filter(l => [BASIL, MAJOR, TRICIA, CLOTHES].includes(l)));
+  assert.deepEqual(named(), [[], []]); const start = g.dump();
+  // Straker tells who is at the Browns'; who P. F. is nobody has said.
+  assert.match(g.play(commands(asks(g, 4)).find(c => c.includes('CASE'))), /fiancee? Basil Phipps/); assert.deepEqual(named(), [[BASIL], [BASIL]]); here(g, 47); assert.match(g.play('EXAMINE CRUMPLED NOTE'), /P\. ?F\./); assert.deepEqual(named(), [[BASIL], [BASIL]]);
+  // The Major comes in: his name is enough, without a look around.
+  const h = again(start); h.entities()[7].status = 0; h.session.messages([{ kind: 'narrative', text: 'Major Percival Ffoulkes enters.' }]); assert.deepEqual(about(h, 5).slice(3), [MAJOR]); assert(about(h, 8).includes(MAJOR));
+  const met = again(start); met.entities()[7].status |= 128; assert(about(met, 5).includes(MAJOR), 'whom he has met he knows');
+  // Of Tricia one reads in three places. To type the question, or to hear who cannot help, tells nothing.
+  for (const [id, line] of [[67, 'EXAMINE BLOODSTAINED CLOTHES'], [65, 'EXAMINE NOTE'], [90, 'EXAMINE LETTERS']]) { const t = again(start); here(t, id); assert(!about(t, 5).includes(TRICIA)); assert.match(t.play(line), /Tricia/); assert(about(t, 5).includes(TRICIA) && about(t, 8).includes(TRICIA), line); assert.equal(about(t, 5).includes(CLOTHES), id === 67); }
+  const typed = again(start); typed.play('SAY TO GARDENER "TELL ME ABOUT TRICIA FENDER."'); assert(!about(typed, 5).includes(TRICIA));
+  // Nobody is asked about themselves, and Watson knows what Holmes knows.
+  g.session.game.history.learn([6, 7, 13]); visit(g, 6); visit(g, 7); assert(!about(g, 6).includes(BASIL)); assert(!about(g, 7).includes(MAJOR)); assert.deepEqual(about(g, 3), []);
+});
+
+test('The names that Holmes has read stay with the game, and a game saved before this knows them from what he has met and examined', async () => {
+  const g = game(); visit(g, 5); g.session.game.history.learn([7]); const { save } = await g.session.request('save'), other = open(2); await other.request('load', { save: JSON.parse(JSON.stringify(save)) }); assert(about(game(2, other), 5).includes(MAJOR)); other.request('reset', { seed: 3 }); assert.deepEqual(other.request('state').named_people, []);
+  const old = g.dump(); delete old.command_history.named; const before = again(old); assert(!about(before, 5).includes(MAJOR)); before.entities()[6].status |= 128; before.entities()[65].status |= 64; assert.deepEqual(about(before, 5).slice(3), [BASIL, TRICIA]); old.command_history.named = ['x']; assert.throws(() => again(old), /Cronologia/);
 });
 
 test('The theories are those that Lestrade can judge, the right ones with the wrong ones, each after what it is about', () => {
@@ -141,7 +170,7 @@ test('The theories are those that Lestrade can judge, the right ones with the wr
   sees(46, 128); assert.deepEqual(said(2), [], 'to have seen the corpse is not to have examined it'); sees(46); assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF']); sees(72); assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF']); sees(67);
   assert.deepEqual(said(2), ['MRS BROWN KILLED HERSELF', 'TRICIA KILLED MRS BROWN', 'TRICIA KILLED MRS JONES', 'MRS JONES KILLED TRICIA']); assert.deepEqual(said(3).slice(4), ['BOOKCASE HID CLOTHES', 'TRICIA OWNS CLOTHES']);
   // Of the den one knows after having been there, and that is in time: Lestrade has to hear of it before the night, when he goes and arrests the Major there.
-  const DEN = 'MAJOR FFOULKES VISIT OPIUM DEN'; sees(7, 128); assert(said(2).includes('MAJOR FFOULKES IS INNOCENT')); assert(!said(2).includes(DEN) && !said(3).includes(DEN), 'nobody has spoken of it yet'); const { room } = g.at().state; g.go(13); g.go(room); assert(said(2).includes(DEN)); assert(!said(2).includes('SALE LOCATION IS OLD MILL ROAD')); for (const id of [47, 65, 78, 85, 88, 90]) sees(id);
+  const DEN = 'MAJOR FFOULKES VISIT OPIUM DEN'; sees(47); assert(!said(2).some(l => l.startsWith('MAJOR')) && !said(3).some(l => l.startsWith('MAJOR')), 'the note says P. F. and nothing more'); sees(7, 128); assert(said(2).includes('MAJOR FFOULKES IS INNOCENT')); assert(said(3).includes('MAJOR FFOULKES KILLED MRS BROWN')); assert(!said(2).includes(DEN) && !said(3).includes(DEN), 'nobody has spoken of it yet'); const { room } = g.at().state; g.go(13); g.go(room); assert(said(2).includes(DEN)); assert(!said(2).includes('SALE LOCATION IS OLD MILL ROAD')); for (const id of [47, 65, 78, 85, 88, 90]) sees(id);
   assert.deepEqual(said(2), THEORIES.map(t => t.words)); assert.deepEqual(said(3), [...THEORIES, ...REMARKS].map(t => t.words)); visit(g, 6); sees(6, 128); assert.deepEqual(behind(hinted(g, { who: 6 }), 'WHAT YOU THINK'), [], 'only to the two who work on the case');
   const start = g.dump(); for (const line of commands(behind(hinted(g, { who: 2 }), 'WHAT YOU THINK'))) assert.match(again(start).play(line), /evidence|What proof/, line);
   // Watson has something to say of everything, sooner or later.
@@ -158,7 +187,7 @@ test('The cabbie has the streets behind one line, and three of them only once Ho
 test('A private address is known once somebody says it or Holmes has been there, and a save keeps it', async () => {
   const streets = g => rides('CABBIE', 30, 'GO TO', { ...g.at(), hints }).map(l => l.label).filter(l => /PORTMAN|CAMDEN|SIDMOUTH/.test(l)); assert.deepEqual(streets(game()), []);
   for (const [who, about, street] of [[5, 'TRICIA FENDER', 'PORTMAN STREET'], [6, 'YOUR ADDRESS', 'CAMDEN STREET'], [7, 'YOUR ADDRESS', 'SIDMOUTH STREET']]) {
-    const g = game(); visit(g, who); const { command } = behind(hinted(g, { who }), 'TELL ME ABOUT').find(l => l.label === about); let told = g.play(command); if (!told.toUpperCase().includes(street)) told = g.play('INVENTORY'); assert.match(told.toUpperCase(), new RegExp(street)); assert.deepEqual(streets(g), [street]);
+    const g = game(); visit(g, who); g.session.game.history.learn([13]); const { command } = behind(hinted(g, { who }), 'TELL ME ABOUT').find(l => l.label === about); let told = g.play(command); if (!told.toUpperCase().includes(street)) told = g.play('INVENTORY'); assert.match(told.toUpperCase(), new RegExp(street)); assert.deepEqual(streets(g), [street]);
     // In the file of a game, and in the tab.
     const { save } = await g.session.request('save'), other = open(2); await other.request('load', { save: JSON.parse(JSON.stringify(save)) }); assert.deepEqual(streets(game(2, other)), [street]); other.request('reset', { seed: 3 }); assert.deepEqual(streets(game(3, other)), []);
   }

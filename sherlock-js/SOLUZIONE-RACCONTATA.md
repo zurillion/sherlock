@@ -112,15 +112,18 @@ letto. A Londra abita in Camden Street. Glieli chiedo tutti e due, l’alibi
 (`SAY TO BASIL PHIPPS "TELL ME ABOUT YOUR ADDRESS."`): il primo si verifica
 soltanto conoscendo il secondo.
 
-P. F. potrebbe essere molte persone, ma Daphne ne conosce una: il maggiore
-Percival Ffoulkes, buon amico di Mrs Jones, ex ufficiale dell’esercito d’India.
+P. F. potrebbe essere molte persone, e qui nessuno ha quelle iniziali. Le tengo
+da parte finché non trovano un nome. Di Basil invece il nome ce l’ho, e chiedo
+di lui a chiunque potrebbe conoscerlo
+(`SAY TO DAPHNE STRACHAN "TELL ME ABOUT BASIL PHIPPS."`). La fidanzata è
+spiacente, non può aiutarmi.
 
 In cucina la servitù parla più volentieri. Il giardiniere è stato svegliato da
-uno sparo, uno solo. La settimana scorsa, da Mrs Jones, ha sentito lei e il
-maggiore litigare in modo molto brutto. La cuoca ha sentito un’altra lite, fra
-Basil e Daphne, per il testamento: Mrs Brown aveva diseredato la nipote perché
-quel fidanzato non le piaceva. La cameriera non ha prove, ha un’antipatia:
-«Scommetto che Basil c’entra». La cuoca la zittisce. Io no.
+uno sparo, uno solo; di Basil non sa niente nemmeno lui. Sua moglie sì: ha
+sentito una lite fra Basil e Daphne, per il testamento. Mrs Brown aveva
+diseredato la nipote perché quel fidanzato non le piaceva. La cameriera non ha
+prove, ha un’antipatia: «Scommetto che Basil c’entra». La cuoca la zittisce. Io
+no.
 
 Resta lo studio del povero Mr Brown, al piano di sopra. La scrivania è pulita,
 troppo. Apro il cassetto e lo esamino da vicino (`EXAMINE CLOSELY DRAWER`): ha
@@ -184,13 +187,25 @@ diventa bianco come un morto, poi si riprende e chiede a Lestrade se si sa chi �
 stato. Non è la faccia di un assassino che rivede l’opera propria. È quella di
 un uomo che non se l’aspettava.
 
-Lestrade però ragiona per iniziali. P. F. ha un litigio sulle spalle e un alibi
-che si rifiuta di dare. Lo fa piantonare in casa. Aspetto al cancello e assisto
-alla conclusione peggiore: poco dopo le due il maggiore esce, stordisce l’agente
-alle spalle e sparisce. Un innocente spaventato può fare esattamente ciò che
-farebbe un colpevole.
+Lestrade però ragiona per iniziali. Percival Ffoulkes, P. F.: ha la firma del
+biglietto e un alibi che si rifiuta di dare. Lo fa piantonare in casa. Aspetto
+al cancello e assisto alla conclusione peggiore: poco dopo le due il maggiore
+esce, stordisce l’agente alle spalle e sparisce. Un innocente spaventato può
+fare esattamente ciò che farebbe un colpevole.
 
-Con Lestrade che se ne convince, non mi resta che arrivare prima di lui.
+### Di nuovo in casa Brown, le due e mezza
+
+Al treno per Londra manca più di un’ora. La spendo dai Brown: adesso le iniziali
+hanno un nome, e c’è una domanda che stamattina non potevo fare
+(`SAY TO DAPHNE STRACHAN "TELL ME ABOUT MAJOR PERCIVAL FFOULKES."`).
+
+Daphne lo conosce: buon amico della povera Mrs Jones, ex ufficiale dell’esercito
+d’India. Il giardiniere l’aveva sempre creduto una brava persona, ma la settimana
+scorsa lavorava da Mrs Jones e ha sentito lei e il maggiore litigare in modo
+molto brutto. Non sa per che cosa.
+
+Una lite, le iniziali, una fuga. Per Lestrade sarà più che abbastanza, e non mi
+resta che arrivare prima di lui.
 
 ### Scotland Yard, le cinque
 
@@ -535,12 +550,17 @@ del destinatario, va letto da destra a sinistra.
 ## Come è stata verificata
 
 Gennaio 2027. Il percorso è stato giocato per intero sulla ricostruzione con
-otto sequenze casuali diverse: otto vittorie su otto, tutte mercoledì alle
-20:12. La partita del racconto è stata poi rigiocata comando per comando sul
-programma originale del 1984, nell’emulatore, accanto alla ricostruzione
-(`tools/lockstep.mjs`): stessi testi, stesse estrazioni, stesso stato del mondo
-per tutti i 567 comandi, e la stessa vittoria. Lo stesso vale per altre due delle
-otto, di 568 e 572 comandi.
+dieci sequenze casuali diverse: dieci vittorie su dieci, tutte mercoledì alle
+20:12. In tre di queste il maggiore rincasa un po’ più tardi, e bisogna aspettare
+di vederlo ripartire prima di inseguirlo. La partita del racconto è stata poi
+rigiocata comando per comando sul programma originale del 1984, nell’emulatore,
+accanto alla ricostruzione (`tools/lockstep.mjs`): stessi testi, stesse
+estrazioni, stesso stato del mondo per tutti i 590 comandi, e la stessa vittoria.
+Lo stesso vale per altre due delle dieci, di 591 e 592 comandi.
+
+Holmes non chiede mai di qualcuno di cui non ha ancora letto il nome: ogni
+domanda del racconto è anche nel menu dei «Suggerimenti» nel momento in cui la
+fa, e la prova lo controlla.
 
 Nell’originale le stanze buie sono buie davvero: senza la lampada la stanzetta
 dietro la libreria non mostra nulla. Nella versione illustrata è così con

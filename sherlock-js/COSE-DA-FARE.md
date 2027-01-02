@@ -50,6 +50,10 @@ testuale, e forse nemmeno la tastiera.
   cartelli di chi se ne va alle nostre spalle puntano dalla parte giusta.
 - [x] **Il suggerimento sulla fumeria**, segnalato da chi gioca il 1º gennaio 2027: «MAJOR FFOULKES VISIT OPIUM DEN» compare solo dopo che
   Holmes è stato nella fumeria.
+- [x] **Le domande suggerite troppo presto**, segnalate da chi gioca il 2 gennaio 2027: il menu offriva a Daphne il maggiore e Tricia dall’inizio, e a
+  ciascuno solo ciò che sa. Ora una domanda compare quando si scopre il nome, e si può fare a chiunque potrebbe sapere
+  ([I suggerimenti dell’indagine](illustrated/README.md#i-suggerimenti-dellindagine)). Anche nella soluzione raccontata Holmes chiede del
+  maggiore solo dopo averlo incontrato.
 - [x] **La lente davanti a Watson**, segnalata da chi gioca il 1º gennaio 2027 nella camera di Basil: chi è più lontano ora è disegnato prima, e lì Watson si è
   spostato dal pianoforte.
 - [x] **Chi se ne va, e dove**, idea di chi gioca, del 1º gennaio 2027: un cartello con nome e direzione sull’uscita presa

@@ -221,14 +221,33 @@ quel testo: il menu non aggiunge regole. È un’aggiunta nostra, in `menu.mjs`,
 Idea di chi gioca: un’opzione delle due pagine («Suggerimenti»), spenta all’inizio e ricordata dal browser, perché arrivare da soli
 alle domande giuste è parte del gioco. Il codice è in `inquiry.mjs`. Aggiunge al menu:
 
-- **Domande**, `SAY TO … "TELL ME ABOUT …"`: per ogni persona gli argomenti a cui sa rispondere, presi dalla tabella del gioco
-  (`data.conversationTopics`). Quella sui vestiti compare solo quando i vestiti ci sono.
+- **Domande**, `SAY TO … "TELL ME ABOUT …"`: compaiono quando Holmes scopre di che cosa chiedere, e si possono fare a chiunque
+  potrebbe saperlo. Chi sa davvero lo si trova chiedendo.
 - **Affermazioni**, `SAY TO … WHAT YOU THINK …`: le dodici tesi che Lestrade sa giudicare. A Watson si possono dire anche altre otto
   osservazioni, scelte da noi con parole che il gioco conosce: non contano per risolvere il caso.
 - **Strade**, `SAY TO CABBIE "GO TO …"` e `"FURIOUSLY GO TO …"`: le strade dove il cab può andare, senza scriverne il nome. Sette ci
   sono sempre. Portman Street, Camden Street e Sidmouth Street compaiono quando si scoprono.
 
-Tre scelte nostre:
+Quattro scelte nostre:
+
+- **Una domanda si scopre, e non dice a chi farla.** Regola chiesta da chi gioca il 2 gennaio 2027. Prima il menu offriva a ciascuno
+  soltanto ciò a cui sa rispondere, e subito: bastava aprirlo per sapere che Daphne conosce il maggiore e Tricia. Ora:
+
+  | Domanda | Quando compare | A chi si può fare | Chi sa rispondere |
+  | --- | --- | --- | --- |
+  | `WHAT HAPPENED`, `YOUR ALIBI` | subito | Daphne, Basil, giardiniere, cuoca, cameriera, il maggiore, Tricia, Mrs Jones | tutti, tranne Tricia; il maggiore solo sull’alibi |
+  | `YOUR ADDRESS` | subito | Daphne, Basil, il maggiore, Tricia | Basil e il maggiore |
+  | `CASE` | subito | Straker, Lestrade, i due agenti | Straker |
+  | `BASIL PHIPPS` | letto il suo nome, o incontrato | tutti i precedenti, e l’agente tedesco | la cuoca |
+  | `MAJOR PERCIVAL FFOULKES` | letto il suo nome, o incontrato | tutti i precedenti | Daphne e il giardiniere |
+  | `TRICIA FENDER` | letto il suo nome, o incontrata | tutti i precedenti | Daphne e Mrs Jones |
+  | `BLOODSTAINED CLOTHES` | quando i vestiti sono lì da mostrare | tutti i precedenti | Tricia, cioè Mrs Jones |
+
+  Chi non sa risponde `I am sorry I cannot help you with that.`, che è la frase del gioco. Nessuno si interroga su sé stesso. Il nome di Tricia
+  è scritto in tre posti: l’etichetta dei vestiti, il biglietto nel doppio fondo del cassetto di Mr Brown e le lettere di ricatto. Quello del
+  maggiore compare quando lui arriva; il biglietto dice solo `P. F.`. Gli argomenti sono gli otto per cui la tabella del gioco
+  (`data.conversationTopics`) ha una risposta: su ogni altra cosa direbbero tutti di non sapere. Watson non c’è, perché sa quello che sa Holmes. Le
+  persone nominate restano con la partita, come le strade. Chi gioca può sempre scrivere qualunque domanda.
 
 - **Un indirizzo privato si scopre.** Vale dopo che il testo ha nominato la strada, o dopo esserci stati. Nel gioco lo dicono solo
   tre risposte: Daphne su Tricia (Portman Street), Basil sul suo indirizzo (Camden Street) e il maggiore sul suo (Sidmouth
@@ -237,8 +256,9 @@ Tre scelte nostre:
   Le strade nominate restano con la partita, nella sua cronologia (`src/command-history.mjs`): passano per i salvataggi, per la
   scheda ricaricata e da una pagina all’altra. Una partita salvata prima di questa modifica conosce solo quelle visitate.
 
-- **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha visto le persone ed esaminato le cose di cui parla. Che il
-  maggiore frequenti la fumeria si può dire solo dopo esserci stati: è un’ipotesi, che lui conferma di notte. Aspettare la sua
+- **Le tesi compaiono con gli indizi.** Ognuna c’è solo dopo che Holmes ha saputo delle persone ed esaminato le cose di cui parla. Le iniziali
+  `P. F.` del biglietto non bastano per accusare il maggiore: prima bisogna sapere chi è. Che
+  frequenti la fumeria si può dire solo dopo esserci stati: è un’ipotesi, che lui conferma di notte. Aspettare la sua
   confessione di solito sarebbe tardi, perché Lestrade sta già arrivando.
 - **Giuste e sbagliate stanno insieme.** Il menu non dice quali sono vere: lo dice Lestrade.
 
