@@ -142,9 +142,10 @@ export class Interior {
   }
   /** An opening of a wall on the screen, or nothing when it is behind the eye or out of the picture. */
   opening(p, a, b, w, h) { const l = this.s.cut(box2(a, b, w, h).map(q => p.at(...q)), true); return l.length > 2 && this.s.shows(l) ? l : null; }
+  /** What is out of the house, as far as the picture goes. A street gives back its lit windows. */
   outside() {
     const { s } = this, c = s.camera; s.poly2([[-60, -60], [s.width + 60, -60], [s.width + 60, s.height + 60], [-60, s.height + 60]], { fill: hue('#dcdcc6', '#1b2a66') });
-    const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { outdoors(() => draw(s, { night: this.night || Boolean(NOW.gloom), house: this.house })); } finally { s.look(c); } }
+    const draw = OUTSIDE.of[this.house] ?? OUTSIDE.draw; if (draw) { s.look(worldCamera(this.house, this.base, c)); try { return outdoors(() => draw(s, { night: this.night || Boolean(NOW.gloom), house: this.house })); } finally { s.look(c); } }
   }
   door(p, w, d) {
     const { s, look } = this, a = d.c - d.w / 2, own = look.doors?.[d.gate] ?? {}, wood = own.wood ?? look.wood ?? '#6b3f28', frame = own.frame ?? look.frame ?? .11, opt = { frame, knob: own.knob ?? 'right', ...(own.panels ? { panels: own.panels, split: own.split ?? false } : {}) };
@@ -156,7 +157,9 @@ export class Interior {
   window(p, w, o) {
     const { s, look, night } = this, a = o.c - o.w / 2, b = o.sill, T = .24, c = NOW.key === 'night' ? dark(look.sash ?? '#efe6cb', .1) : look.sash ?? '#efe6cb', trim = look.trim ?? look.wood ?? '#6b4a30', f = .1; if (s.camera.at && !this.faces(w)) return;
     p.rect(a - f, b - .02, o.w + 2 * f, o.h + f + .02, { fill: trim, stroke: INK, sw: 1.1 }).lines([[[a - f * .5, b], [a - f * .5, b + o.h + f * .5], [a + o.w + f * .5, b + o.h + f * .5], [a + o.w + f * .5, b]]], { op: .5 });
-    const hole = this.opening(p, a, b, o.w, o.h); if (!hole) return; s.clip2(hole, () => { this.outside();
+    const hole = this.opening(p, a, b, o.w, o.h); if (!hole) return; s.clip2(hole, () => { const shining = this.outside();
+      // The lamps of the room do not light what is out there: behind open curtains it is as dark as the night, but for the windows across the street.
+      if (named(o) && NOW.key === 'night' && !NOW.gloom) { s.poly2(hole, { fill: '#5566a6', style: 'mix-blend-mode:multiply' }); for (const g of shining ?? []) s.pool(g.at, g.k * g.w * 1.5, g.k * g.h * 1.25, '#ffc870', 1, { hold: .1 }); }
       const g = p.shift(0, 0, -T), m = Math.max(1, Math.round(o.w / .75)), bars = look.lattice ? [] : null, q = (u, z, k) => p.at(u, z, -k); const sheen = (z0, z1) => { if (NOW.key !== 'night') g.polys(Array.from({ length: m }, (_, i) => { const x = a + o.w * i / m, k = o.w / m, z = u => b + o.h * (z0 + (z1 - z0) * u); return [[x + k * .15, z(.2)], [x + k * .45, z(.2)], [x + k * .85, z(.85)], [x + k * .55, z(.85)]]; }), { fill: '#fffdf0', op: .22 }); }; if (o.gate === undefined) sheen(0, 1);
       if (bars) { const l = [], u = .16; for (let k = -Math.ceil(o.h / u); k < Math.ceil(o.w / u); k++) for (const g2 of [1, -1]) { const pts = [[0, 0], [o.h * .62, o.h]].map(([x, z]) => [g2 > 0 ? a + k * u + x : a + o.w - k * u - x, b + z]); l.push(pts); } g.lines(l, { sw: 1.3, stroke: '#3a3630' }); }
       const wide = .055, stile = (x0, x1, z0, z1) => g.poly(box2(x0, z0, x1 - x0, z1 - z0), { fill: c, stroke: INK, sw: .9 }); for (let i = 1; i < m; i++) stile(a + o.w * i / m - wide, a + o.w * i / m + wide, b, b + o.h);
@@ -168,7 +171,7 @@ export class Interior {
     });
     // The mouse finds the whole of a window that has a name, with its frame, and not only the sashes: this is not seen.
     if (o.gate !== undefined) { const l = s.cut([[a - f, b - .02], [a + o.w + f, b - .02], [a + o.w + f, b + o.h + f], [a - f, b + o.h + f]].map(q => p.at(...q)), true); if (l.length > 2) s.group({ 'data-thing': o.gate }, () => s.raw(`<path d="M${l.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="#000" fill-opacity="0"/>`)); }
-    const e = [w.plane.at(a + o.w / 2, b + o.h / 2), w, o]; this.panes.push({ at: p.screen(a + o.w / 2, b + o.h / 2), k: s.scale(e[0]), w: o.w, h: o.h, sunny: this.sunny(w) });
+    const e = [w.plane.at(a + o.w / 2, b + o.h / 2), w, o]; this.panes.push({ at: p.screen(a + o.w / 2, b + o.h / 2), k: s.scale(e[0]), w: o.w, h: o.h, sunny: this.sunny(w), covered: Boolean(this.look.curtain) && !named(o) });
   }
   faces(w) { const [x, y] = this.s.camera.at; return (x - w.a[0]) * w.n[0] + (y - w.a[1]) * w.n[1] > 0; }
   /** The sun in the plan of this house, and whether it comes in through a wall. */
@@ -219,12 +222,12 @@ export class Interior {
   light() {
     const { s, night, look } = this, W = s.width; if (look.smoke) s.group({ filter: s.soft(24), op: night ? .3 : .42 }, () => { for (const [x, y, rx, ry, o] of look.smoke) s.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${look.haze ?? '#cfc3a4'}" opacity="${o}"/>`); });
     const dusk = NOW.key === 'evening';
-    if (NOW.gloom) s.light(null, () => { for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), '#39415f', look.curtain ? .35 : .6); });
+    if (NOW.gloom) s.light(null, () => { for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), '#39415f', q.covered ? .35 : .6); });
     else if (night) {
       const REACH = { oil: 2.6, lamp: 3.4, hanging: 4, candle: 2.2, fire: 2.8, moon: 1.5, embers: 1.6 }, TINT = { oil: '#ffc070', lamp: '#ffd890', hanging: '#ffdc9a', candle: '#ffcf8a', fire: '#ff9a4a', moon: '#7f9cf0', embers: '#ff7a3a' };
       // Two lights in one picture: with the lamps lit, and as the game has it when it says that it is dark.
-      s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light(dusk ? '#48395c' : '#1d2346', () => { if (dusk) this.sunset(.8); else for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), look.curtain ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
-      s.group({ 'data-dark': 'no' }, () => s.light(dusk ? mix(look.dusk ?? '#36406f', '#a5838f', .6) : look.dusk ?? '#36406f', () => { if (dusk) this.sunset(1); for (const g of this.glows) { const q = (g.reach ?? REACH[g.kind]) * g.k * (g.far ? .7 : 1); s.pool(g.at, Math.min(1500, q), Math.min(1000, q * .72), TINT[g.kind], g.kind === 'moon' ? .5 : 1); if (g.kind !== 'moon') s.pool([g.at[0], g.at[1] + q * .1], Math.min(1900, q * 1.9), Math.min(1100, q * 1.1), '#b97f55', .5); } if (!dusk) for (const q of this.panes) if (!this.look.curtain) s.pool(q.at, q.k * q.w * 1.3, q.k * q.h, '#6f8ce6', .55); }));
+      s.group({ 'data-dark': 'yes', display: 'none' }, () => s.light(dusk ? '#48395c' : '#1d2346', () => { if (dusk) this.sunset(.8); else for (const q of this.panes) s.pool(q.at, q.k * (q.w * .8 + .6), q.k * (q.h * .8 + .5), q.covered ? '#4a5a96' : '#6f86cc', .5); for (const g of this.glows) if (g.kind === 'fire' && !g.far) s.pool(g.at, g.k * .9, g.k * .6, '#a5502a', .7); }));
+      s.group({ 'data-dark': 'no' }, () => s.light(dusk ? mix(look.dusk ?? '#36406f', '#a5838f', .6) : look.dusk ?? '#36406f', () => { if (dusk) this.sunset(1); for (const g of this.glows) { const q = (g.reach ?? REACH[g.kind]) * g.k * (g.far ? .7 : 1); s.pool(g.at, Math.min(1500, q), Math.min(1000, q * .72), TINT[g.kind], g.kind === 'moon' ? .5 : 1); if (g.kind !== 'moon') s.pool([g.at[0], g.at[1] + q * .1], Math.min(1900, q * 1.9), Math.min(1100, q * 1.1), '#b97f55', .5); } if (!dusk) for (const q of this.panes) if (!q.covered) s.pool(q.at, q.k * q.w * 1.3, q.k * q.h, '#6f8ce6', .55); }));
     } else { const day = look.day ?? '#b4a4a4', { all, sun, sky, floor, high } = hours({ dawn: { all: mix(day, '#7c84b0', .5), sun: '#ffdccb', sky: '#dcd6e2', floor: '#d6c4ca', high: '#cbc0d0' }, morning: { all: day, sun: '#fff0cc', sky: '#f2e8d2', floor: '#ffe6c0', high: '#f6e2be' }, afternoon: { all: mix(day, '#d89a64', .2), sun: '#ffe6ac', sky: '#f2dfba', floor: '#ffdca8', high: '#f6dba8' } });
       s.light(all, () => { for (const l of this.rays) s.poly2(l, { fill: '#ffe2d2', op: .8, filter: s.soft(5) }); for (const q of this.panes) s.pool(q.at, Math.min(1300, q.k * (q.w + 2.6)), Math.min(900, q.k * (q.h + 1.4)), q.sunny ? sun : sky, q.sunny ? 1 : .8); s.pool([W / 2, 640], 1100, 420, floor, .62); s.pool([W / 2, 250], 1000, 420, high, .5); for (const g of this.glows) if (['fire', 'embers', 'oil'].includes(g.kind)) s.pool(g.at, g.k * (g.kind === 'oil' ? g.reach ?? 1.5 : 1.3), g.k * (g.kind === 'oil' ? (g.reach ?? 1.5) * .7 : .9), '#ffb35a', .7); }); }
     return this;
@@ -256,12 +259,14 @@ export function clip(q, [x0, y0, x1, y1]) { for (const [i, v, m] of [[0, x0, 1],
 
 /** How much of the wall a window has to itself: up to the corners, or to a chimney breast. */
 function free(v, w, o) { let a = 0, b = w.len; for (const [x0, y0, x1, y1] of v.breasts) { if (w.flat ? w.at < y0 - .3 || w.at > y1 + .3 : w.at < x0 - .3 || w.at > x1 + .3) continue; const [p, q] = (w.flat ? [x0, x1] : [y0, y1]).map(w.t).sort((m, n) => m - n), out = (w.flat ? x0 : y0) > w.hi || (w.flat ? x1 : y1) < w.lo; if (out) continue; if (q <= o.c) a = Math.max(a, q); if (p >= o.c) b = Math.min(b, p); } return [a, b]; }
-/** Curtains on a pole, tied back by day and until the evening, and drawn at night; or short ones on a wire. Those of a doorway stay `tied`. */
+/** A window that the game knows by name: one examines it, or goes through it, at every hour. So its curtains are never drawn. */
+const named = o => o.gate !== undefined;
+/** Curtains on a pole, tied back by day and until the evening, and drawn at night; or short ones on a wire. Those of a doorway stay `tied`, and those of a window that has a name. */
 export function drapes(v, w, o) {
   const { s } = v, night = NOW.key === 'night', { color, trim = '#d9a441', kind = 'long', pole = '#d9a441', valance = true, drop = .06 } = v.look.curtain, D = .2, over = kind === 'long' ? .26 : .1, [a0, a1] = free(v, w, o), x0 = Math.max(a0 + .08, o.c - o.w / 2 - over), x1 = Math.min(a1 - .08, o.c + o.w / 2 + over), top = Math.min(o.sill + o.h + .2, w.H - (v.look.cornice ?? .2) - .03 - (v.look.over ? .22 : 0)), foot = kind === 'long' ? .04 : o.sill - drop, at = (t, k) => { const p = w.plane.at(t, 0, k); return [p[0], p[1]]; };
   v.pile.add([at(x0 - .06, .02), at(x1 + .06, .02), at(x1 + .06, D), at(x0 - .06, D)], [foot, top + .08], () => {
     const q = w.plane.shift(0, 0, .13), wide = x1 - x0, cloth = (shape, folds, tone = 0) => { const c = dark(color, tone + v.tone(w)); q.poly(shape, { fill: c, stroke: INK, sw: 1.3 }); q.lines(folds, { sw: 1, op: .75 }).lines(folds.map(l => l.map(([a, b]) => [a + .014, b])), { sw: 2, stroke: pale(c, .3), op: .3 }); };
-    if (night && !o.tied || kind === 'shut') { const n = Math.round(wide / .13), hem = Array.from({ length: n + 1 }, (_, i) => [x0 + wide * i / n, foot + (i % 2) * .025]), folds = Array.from({ length: n - 1 }, (_, i) => { const a = x0 + wide * (i + 1) / n, k = Math.sin(i * 2.4) * .02; return [[a, top], [a + k, (top + foot) / 2], [a + k * .4, foot + .02]]; }); cloth([[x0, top], ...hem, [x1, top]], folds); q.line([[(x0 + x1) / 2, top], [(x0 + x1) / 2 + .01, foot]], { sw: 1.8 }); }
+    if (night && !o.tied && !named(o) || kind === 'shut') { const n = Math.round(wide / .13), hem = Array.from({ length: n + 1 }, (_, i) => [x0 + wide * i / n, foot + (i % 2) * .025]), folds = Array.from({ length: n - 1 }, (_, i) => { const a = x0 + wide * (i + 1) / n, k = Math.sin(i * 2.4) * .02; return [[a, top], [a + k, (top + foot) / 2], [a + k * .4, foot + .02]]; }); cloth([[x0, top], ...hem, [x1, top]], folds); q.line([[(x0 + x1) / 2, top], [(x0 + x1) / 2 + .01, foot]], { sw: 1.8 }); }
     else for (const m of [0, 1]) {
       const X = t => m ? x1 - t : x0 + t, k = Math.min(.42, wide * .27), tie = foot + (top - foot) * .4, edge = kind === 'long' ? trace(`M${k} ${top} C${k * 1.05} ${tie + .9} ${k * .85} ${tie + .3} ${k * .26} ${tie} L${k * .3} ${tie - .06} C${k * .72} ${tie - .35} ${k * .8} .6 ${k * .78} ${foot}`, 7) : [[k * .75, top], [k * .7, foot]], shape = [[0, top], ...edge, [0, foot]].map(([a, b]) => [X(a), b]);
       cloth(shape, [1, 2, 3, 4].map(i => edge.map(([a, b]) => [X(a * i / 5), b]))); if (kind === 'long') q.poly([[-.03, tie + .05], [k * .3, tie + .03], [k * .3, tie - .05], [-.03, tie - .02]].map(([a, b]) => [X(a), b]), { fill: trim, stroke: INK, sw: .9 }).poly(ring(X(-.02), tie + .02, .028, .028, 10), { fill: trim, stroke: INK, sw: .8 });

@@ -241,7 +241,9 @@ $('load-file').onchange=async()=>{
   if(epoch===operationEpoch)notice(ORIGINAL?`Nastro caricato dal gioco. Come sullo Spectrum, il generatore casuale riparte da un nuovo seed (${result.seed}).`:'Partita JavaScript ripristinata.');
  }catch(error){notice(error.message);}finally{persisting=false;setBusy(false);focusCommand();}
 };
-async function teleport(id){if(busy||state?.game_over)return;$('search-results').hidden=true;$('search').value='';setQuestion(null);spectrum.withdraw();await perform('teleport',{room:id},false);}
+async function teleport(id){if(busy||state?.game_over)return;$('search-results').hidden=true;$('search').value='';setQuestion(null);spectrum.withdraw();await perform('teleport',{room:id,watson:$('teleport-watson').checked},false);}
+$('teleport-watson').checked=preference('sherlock-teleport-watson','false')==='true';
+$('teleport-watson').addEventListener('change',()=>savePreference('sherlock-teleport-watson',$('teleport-watson').checked));
 function applyView(){$('map').setAttribute('viewBox',view.join(' '));}
 function zoom(factor,cx=view[0]+view[2]/2,cy=view[1]+view[3]/2){const width=Math.min(7000,Math.max(250,view[2]*factor)),ratio=width/view[2];view=[cx+(view[0]-cx)*ratio,cy+(view[1]-cy)*ratio,width,view[3]*ratio];applyView();}
 function point(e){const p=$('map').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('map').getScreenCTM().inverse());}

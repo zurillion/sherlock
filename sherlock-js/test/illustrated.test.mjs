@@ -14,7 +14,7 @@ import { carriages } from '../illustrated/art/carriages.mjs';
 import { metropolitan } from '../illustrated/art/metropolitan.mjs';
 import { single } from '../illustrated/art/single.mjs';
 import { DRESS, Interior, PEOPLE, TOWARDS, cameraOf, whereIs } from '../illustrated/art/interior.mjs';
-import { whereabouts } from '../illustrated/art/country.mjs';
+import { uncovered, whereabouts } from '../illustrated/art/country.mjs';
 import { POSTS, slots } from '../illustrated/area/cast.mjs';
 import { THINGS, flowers, plants } from '../illustrated/area/garden.mjs';
 import { SPOTS, WALLS, eye } from '../illustrated/area/leatherhead.mjs';
@@ -71,6 +71,18 @@ test('Neither Holmes nor Watson stands before a thing that one has to look at cl
       const [, x, k] = svg.slice(svg.indexOf(`<g data-who="${who}" data-at="standing"`)).match(/translate\((-?[\d.]+) [^)]*\) scale\(-?([\d.]+)/), half = 25 * k, hidden = Math.min(right, +x + half) - Math.max(left, x - half); // Half a metre of a figure, as its scale has it.
       assert(hidden < (right - left) / 3, `${key}: ${who} hides ${Math.round(hidden)} of ${Math.round(right - left)}`);
     }
+  }
+});
+
+test('The windows that have a name can be looked at, and clicked, at every hour: nothing is drawn across them', () => {
+  // Basil’s two bedrooms. By night the curtains of the other windows are drawn; these stay tied back.
+  for (const [key, id] of [['basil-bedroom', 102], ['camden-bedroom', 79]]) {
+    const scene = SCENES.find(s => s.key === key), left = light => {
+      const out = scene.draw(light).split('\n'), at = out.findIndex(l => l.startsWith(`<g data-thing="${id}"`)), [, d] = out.slice(at).join('\n').match(/ d="M([^"]+)Z"/); assert(at > 0, key);
+      const l = d.split('L').map(p => p.split(' ').map(Number)), [x0, x1, y0, y1] = [0, 1].flatMap(i => [Math.min(...l.map(p => p[i])), Math.max(...l.map(p => p[i]))]), points = Array.from({ length: 49 }, (_, i) => [x0 + (x1 - x0) * (i % 7 + .5) / 7, y0 + (y1 - y0) * (Math.floor(i / 7) + .5) / 7]);
+      const window = { from: at + 3, points }; uncovered({ out, width: 1600, height: 720 }, [window]); return window.seen;
+    };
+    const morning = left('morning'); assert(morning > .5, `${key}: ${morning}`); for (const light of ['evening', 'night', 'gloom']) assert(left(light) > morning * .8, `${key} ${light}: ${left(light)} of ${morning}`);
   }
 });
 

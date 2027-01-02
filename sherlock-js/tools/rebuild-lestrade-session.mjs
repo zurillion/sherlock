@@ -10,7 +10,7 @@ function deliver(events){for(const e of events||[]){if(e.op==='counter')screen.c
 deliver(s.state().opening_screen);let count=0;
 for(const line of(await readFile(new URL('results/lestrade/user-history.txt',root),'utf8')).split('\n')){
  if(!line||line.startsWith('#')&&!line.startsWith('# Teletrasporto'))continue;
- let out;if(line.startsWith('#'))out=s.request('teleport',{room:Number(line.match(/\d+/)[0])});
+ let out;if(line.startsWith('#'))out=s.request('teleport',{room:Number(line.match(/\d+/)[0]),watson:/ · con Watson$/.test(line)});
  else{commands.push(line);transcript.push({kind:'command',text:line});lowerHistory.push(...spectrumWrap(line.toUpperCase(),34));out=s.request('command',{command:line});}
  assert.notEqual(out.state.analysis?.outcome,'not_translated',line+' '+out.state.prototype_notice);
  for(const m of out.messages){transcript.push(m);deliver(m.screen_events);if(m.kind==='error')lowerHistory.push(...spectrumWrap(m.text.toUpperCase(),34));}

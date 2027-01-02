@@ -77,7 +77,7 @@ export class ClientSession {
   // The rules that whoever makes the page may change, also while one plays: the game goes on from where it is.
   if(operation==='rules'){if(this.job)throw Error('Completa il comando prima di cambiare le regole.');this.rules={...this.rules,darkness:body.darkness??true};this.game.setDarkness(this.rules.darkness);return {state:this.state(),messages:[]};}
   if(operation==='reset'){this.game=new Game(this.data,{start_mode:body.start_mode,npc_profile:'world-v5',seed:body.seed??1,native_graphics:body.native_graphics??false,random_model:body.random_model??this.randomModel,...this.rules});this.job=null;return {state:this.state(),messages:[{kind:'narrative',text:this.game.opening,screen_events:packets(this.game.opening,{leading:true})}]};}
-  if(operation==='teleport'){const out=this.game.teleport(body.room);return {state:this.state(),messages:this.messages(out.messages)};}
+  if(operation==='teleport'){const out=this.game.teleport(body.room,{watson:body.watson===true});return {state:this.state(),messages:this.messages(out.messages)};}
   if(operation==='save'){if(this.job)throw Error('Completa il comando prima di salvare.');return seal(this.game.dump(),body.presentation??null).then(save=>({save}));}
   if(operation==='load'){if(this.job)throw Error('Completa il comando prima di caricare.');return verify(body.save).then(document=>{const loaded=Game.load(this.data,document,this.rules);this.game=loaded;return {state:this.state(),presentation:document.presentation??null,messages:[]};});}
   if(operation==='command'||operation==='start-command'){

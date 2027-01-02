@@ -279,11 +279,12 @@ export class OriginalGame {
   scene(full = true) { return this.discarded(() => { this.m[0xA011] = 0; this.prepare(); return this.call(full ? 0xD102 : 0xD1B2, { a: this.room }); }); }
   dark() { return this.discarded(() => this.call(0xD078).carry); }
   // Map travel: an explorer extension, as in the oracle. It detaches the
-  // player from a chair or vehicle and consumes no game time.
-  teleport(room) {
+  // player from a chair or vehicle and consumes no game time. `watson` brings
+  // him along in the same way, with what he holds.
+  teleport(room, { watson = false } = {}) {
     const m = this.m;
     if (m[0xA01B]) { this.call(0xD87D); this.call(0xD88A); m[0xA01B] = 0; m[0xD7E0] = 0; m[0xD6B8] = 0; }
-    this.prepare(); m.set([128, this.playerId, room], 0xA033); this.call(0xC4D1); this.prepare();
+    this.prepare(); for (const id of watson ? [3, this.playerId] : [this.playerId]) { m.set([128, id, room], 0xA033); this.call(0xC4D1); } this.prepare();
     const first = !this.explored.has(room), out = this.call(0xCA9E); this.explored.add(room); this.listed = out.listed;
     return { ...out, first };
   }

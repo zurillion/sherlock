@@ -31,7 +31,9 @@ Nel terminale, con lo stesso motore: `node tools/play.mjs`. Lì `:save`, `:load`
 - **Compatibilità ZX Spectrum**: il testo su uno schermo a 36 colonne con la
   [finestra dei comandi](FINESTRA-COMANDI.md) dell’originale. Senza, il testo
   scorre in un taccuino moderno.
-- **Atlante**: il grafo delle locazioni, da esplorare senza consumare tempo.
+- **Atlante**: il grafo delle locazioni, da esplorare senza consumare tempo: con
+  un clic su un luogo ci si arriva subito. Con **Porta anche Watson** arriva lì
+  anche lui, con ciò che ha in mano. La scelta resta nel browser.
 - **Salva, Carica, Cronologia, Trascrizione**: file della partita, comandi dati
   ed eventi, testo scaricabile.
 - **Orari dei treni**, nella versione illustrata: il foglio del manuale con gli

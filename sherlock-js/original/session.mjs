@@ -94,8 +94,8 @@ export class OriginalSession {
     if (operation === 'teleport') {
       const room = body.room; if (g.ended) return { state: this.state(), messages: [] };
       if (!Number.isInteger(room) || room < 1 || !this.rooms.has(room)) throw Error('Locazione non esplorabile');
-      const entry = this.history.begin('teleport', String(room).padStart(3, '0') + ' · ' + this.rooms.get(room).name, this.view);
-      this.openingPending = false; const scene = g.teleport(room), events = scene.screen_events;
+      const entry = this.history.begin('teleport', String(room).padStart(3, '0') + ' · ' + this.rooms.get(room).name + (body.watson === true ? ' · con Watson' : ''), this.view);
+      this.openingPending = false; const scene = g.teleport(room, { watson: body.watson === true }), events = scene.screen_events;
       if (scene.first && !events.some(e => e.op === 'picture')) events.splice(events[0]?.op === 'word' && !events[0].text && events[0].delimiter === '\r' ? 1 : 0, 0, { op: 'picture', room });
       this.history.finish(entry, this.view);
       return { state: this.state(), messages: [{ kind: 'narrative', text: scene.text, screen_events: events, image_room: scene.first ? room : null }] };

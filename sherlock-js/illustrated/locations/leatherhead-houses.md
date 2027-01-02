@@ -15,7 +15,8 @@ Regole comuni:
 - niente gas in casa: lampade a olio, candele, fuochi;
 - di giorno il sole arriva da sud-est, basso, e disegna le finestre sul pavimento solo dove può entrare;
 - di notte le tende sono chiuse (a casa Brown per forza: da fuori si vede accesa solo la finestra della
-  soffitta) e la luce viene solo da ciò che si vede acceso, più i camini;
+  soffitta) e la luce viene solo da ciò che si vede acceso, più i camini. Fa eccezione la finestra della
+  camera di Basil (102), che nel gioco ha un nome e si esamina: lì le tende restano legate anche di notte;
 - le porte del gioco sono strati a sé, chiuse e aperte; da una porta aperta si vede la stanza accanto,
   disegnata dallo stesso occhio;
 - le scale salgono davvero da un piano all’altro: il buco nel soffitto è quello del plastico;

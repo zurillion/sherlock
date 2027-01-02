@@ -74,6 +74,8 @@ testuale, e forse nemmeno la tastiera.
   «Debug, luce» la mostra ([la notte fedele](LUOGHI-BUI.md#la-fedele)). Nebbia, pose e colori sono nostri: da giudicare.
   - [ ] Nei modelli 3D la notte è una sola, la moderna.
   - [ ] Se la lampada ce l’ha un personaggio che non è Holmes né Watson, si vede la luce ma non la lampada.
+- [x] **Watson nel teletrasporto**, chiesto da chi gioca e fatto il 2 gennaio 2027: nell’atlante, «Porta anche Watson» sposta anche lui, con ciò che
+  ha in mano, nel luogo su cui si clicca. All’inizio è spenta. Vale per la riscrittura, per la versione illustrata e per l’originale con il ponte.
 - [x] **Uscite cliccabili, quelle sicure**: 150 su 199, con le persone che scrivono il loro nome dov’è il cursore
   ([Cliccare nelle immagini](illustrated/README.md#cliccare-nelle-immagini)).
 - [x] **Freccia in basso per l’uscita alle spalle**, idea di chi gioca: altre 40 uscite, dove fuori dal quadro ce n’è una sola.
@@ -113,6 +115,9 @@ testuale, e forse nemmeno la tastiera.
 - [x] **Tende di Portman Street e di Baker Street**: ora stanno dietro i listelli dei vetri, come si vedono da fuori.
 - [x] **Il corpo nella biblioteca dei Jones**, difetto trovato da chi gioca: Holmes lo copriva e guardava dall’altra parte. Ora
   nessuno gli sta davanti e tutti guardano il divano.
+- [x] **Tende davanti a un indizio**, difetto trovato da chi gioca il 2 gennaio 2027: di notte le tende chiuse coprivano la finestra della camera di
+  Basil a Leatherhead, che non si poteva più indicare né cliccare. Lo stesso succedeva in Camden Street, alla finestra da cui si entra. Ora le tende di
+  queste due finestre restano legate. Controllati oggetti, porte e finestre di tutti i 104 luoghi in ogni luce: nessun altro resta coperto.
 - [x] **Persone davanti agli indizi**, difetto trovato da chi gioca nella camera di Basil: Holmes copriva la finestra, e si poteva
   cliccare solo sui listelli. Ora è libera e si clicca tutta, vetri compresi. Controllati Holmes, Watson e Lestrade in tutte le
   stanze con oggetti: spostati anche per i vestiti insanguinati, il cassetto di Mr Brown, la libreria dei Jones e il passaggio

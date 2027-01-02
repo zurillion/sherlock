@@ -3,6 +3,7 @@
 // garden between two of the terraces is ours, because the game gives it one floor and two yards.
 // Everything stands where area/camden.mjs puts it; the frame has x along the street, y towards the house.
 import { BLOCKS, CHURCH, GROUNDS, HOUSES, LAMPS, PLOT, RAILS, SCREENS, STREET, TREES, TURN, WALLS, YARD, view } from '../area/camden.mjs';
+import { uncovered } from './country.mjs';
 import { OUTSIDE } from './interior.mjs';
 import './masonry.mjs';
 import { arc, CREAM, INK, IRON, PAVE, WOODS, ashlar, box2, bricks, dark, dice, doorway, leaf, paint, pale, pane, ring, slates, terrace, tiers, Town, townScene } from './town.mjs';
@@ -95,7 +96,7 @@ function all(T, { bare = false, id } = {}) {
   for (const r of RAILS) T.rails(r.a, r.b, r.h, { z: PAVE }); for (const [x, y] of LAMPS) T.lamp([x, y]); for (const [x, y, h] of TREES) T.tree([x, y], h); T.pillarBox([-5.6, -5.5]);
   garden(T); yard(T, { main: id === 39 }); if (!bare) home(T, { gates: { 32: [91], 102: [79], 39: [74] }[id] });
 }
-OUTSIDE.of.camden = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, turn: TURN, seed: 5 }); all(T, { bare: true }); T.paint(); }); s.glows = keep; };
+OUTSIDE.of.camden = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, turn: TURN, seed: 5 }); all(T, { bare: true }); T.paint(); }); const lit = s.glows; uncovered(s, lit); s.glows = keep; return lit.filter(g => g.seen); };
 
 /** Where they stand: on the pavement before the railings, on the grass before the wall, on the bricks of the yard. */
 export const STAND = {

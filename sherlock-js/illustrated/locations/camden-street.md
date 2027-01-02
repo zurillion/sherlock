@@ -12,6 +12,7 @@ corridoio (34), camera (35), cucina (36), sala da pranzo (37) e biblioteca (38).
 - **Le stanze**: dall’ingresso si va al corridoio a nord-est, senza porta, e alla camera a sud-est, oltre il portone di quercia (45).
   Dal corridoio si va in cucina (50), in sala da pranzo (49) e in biblioteca (55). La cucina dà sul cortile di dietro (74).
 - **La finestra della camera (79)** dà sul cortile davanti, e ci si passa: è il modo di entrare quando la porta è chiusa.
+  Per questo le sue tende restano legate anche di notte.
 - **Tre biglietti in codice**, uno per posto: strappato (81) nel mucchio di rifiuti (80) del cortile di dietro; a pezzi (83) nel
   cestino (82) della biblioteca; in fiamme (85) nel camino (84) della camera, e lì il gioco lo consuma se non lo si prende.
 - Il gioco non descrive nient’altro: né la facciata, né i mobili.

@@ -598,6 +598,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 2 gennaio 2027 | Nelle due camere di Basil le tende della finestra restano legate anche di notte, e dietro i vetri è buio. Nessuna fonte nuova: del tendaggio il gioco non parla, e la scelta serve a lasciare libero un indizio |
 | 2 gennaio 2027 | La notte fedele: la nebbia, con le fonti di Londra, e la lampada a olio in mano. Che cosa è nostro è detto lì |
 | 2 gennaio 2027 | Holmes caduto a sedere, nell’ingresso e nella biblioteca di Camden Street. Abiti e oggetti sono quelli già raccolti; la posa è nostra |
 | 2 gennaio 2027 | Chi spara e chi cade nei finali: le tre armi, con le fonti sui modelli. Il gioco non li nomina: la scelta è nostra, ed è detto lì |
