@@ -1,6 +1,6 @@
 # Cose da fare
 
-Aggiornato il 1º gennaio 2027. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
+Aggiornato il 2 gennaio 2027. È l’unico elenco delle cose da fare: gli altri documenti rimandano qui.
 Dove siamo arrivati è in [Stato](STATO-E-PROSSIMI-PASSI.md). Quando una voce è finita si spunta; quando un
 lavoro ne fa nascere una nuova, si aggiunge.
 
@@ -12,6 +12,7 @@ lavoro ne fa nascere una nuova, si aggiunge.
 - [x] **Il tempo che passa da solo**, come opzione spenta all’inizio, in alto con le altre: dopo un minuto senza
   toccare niente passano cinque minuti di gioco, come nell’originale
   ([La finestra dei comandi](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)).
+- [x] **La soluzione raccontata** ([dal taccuino di Holmes](SOLUZIONE-RACCONTATA.md)), verificata sui due motori.
 
 ## 2. L’interfaccia
 
@@ -211,6 +212,6 @@ Idee di chi gioca, del 27 dicembre 2026. Oggi la versione illustrata è muta.
   alle 13:00, i frame degli annunci di altri veicoli e finestre, altre interazioni e seed nel profilo «Esatto».
 - **Gli altri cinque casi limite**: lì l’originale si guasta, si blocca o risponde per un accidente di memoria. Restano
   dichiarati, non imitati.
-- **I sei testi mai comparsi**: presenti in entrambi i motori, nessuna strada trovata per farli uscire.
+- **I cinque testi mai comparsi** (il sesto è uscito il 2 gennaio 2027): presenti in entrambi i motori, nessuna strada trovata per farli uscire.
 - **Copia del mondo a ogni minuto** (`driver.clock` in `game.mjs`): circa metà del tempo di un’attesa; serve a mostrarla
   e interromperla.

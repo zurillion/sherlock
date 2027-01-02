@@ -1,5 +1,8 @@
 # Percorso verso il finale di Victoria
 
+La soluzione da leggere, passo per passo e dal punto di vista di Holmes, è in
+[SOLUZIONE-RACCONTATA.md](SOLUZIONE-RACCONTATA.md). Qui ci sono le regole.
+
 Il finale di vittoria `$6AF3` passa dal programma di Basil. La regola DOMAIN
 `$EF83` verifica se Basil è con Holmes, identità 0. Il successo raggiunge
 `$EF89` e il selettore `$9E48`. Quest’ultimo confronta la stanza di Holmes

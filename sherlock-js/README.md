@@ -87,8 +87,10 @@ la parola che si sta scrivendo con il dizionario del gioco: vedi
 [La finestra dei comandi](FINESTRA-COMANDI.md).
 
 `OPEN DOOR` chiede quale porta: si risponde con `YOUR` oppure `ALL`. Un percorso
-completo fino alla vittoria è in [PERCORSO-VITTORIA.md](PERCORSO-VITTORIA.md):
-**rivela la soluzione**.
+completo fino alla vittoria è raccontato da Holmes, giorno per giorno, in
+[SOLUZIONE-RACCONTATA.md](SOLUZIONE-RACCONTATA.md); le regole che ci sono dietro
+sono in [PERCORSO-VITTORIA.md](PERCORSO-VITTORIA.md). Tutti e due **rivelano la
+soluzione**.
 
 ## Com’è fatto
 
@@ -125,6 +127,7 @@ si fa invece con `tools/lockstep.mjs` e gli strumenti descritti in
 
 | Argomento | Documento |
 | --- | --- |
+| La soluzione, raccontata da Holmes (rivela tutto) | [SOLUZIONE-RACCONTATA.md](SOLUZIONE-RACCONTATA.md) |
 | Fedeltà: metodo, esito, limiti | [COPERTURA-PER-SITUAZIONE.md](COPERTURA-PER-SITUAZIONE.md) |
 | Bug dell’originale e scelte della ricostruzione | [DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md) |
 | Il caso | [STATISTICHE-GENERATORE.md](STATISTICHE-GENERATORE.md), [GENERATORE-SOSTITUTIVO.md](GENERATORE-SOSTITUTIVO.md) |

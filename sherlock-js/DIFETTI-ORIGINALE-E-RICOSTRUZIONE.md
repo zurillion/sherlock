@@ -62,6 +62,13 @@ dentro una frase già iniziata (caso 4 qui sotto).
 - **Porta nascosta.** Non è tra le uscite della stanza 13. Da dentro la ricerca
   finisce oltre l’elenco, nel record della stanza seguente: guardarci
   attraverso mostra un’altra stanza.
+- **Frase a chi non c’è.** `SAY TO` rivolto a un assente è rifiutato, ma la
+  citazione resta in coda. La frase successiva consuma quella, non la propria:
+  a seconda di dove cade nella riga, l’interlocutore tace o riceve l’ordine
+  sbagliato. Ripetere la stessa frase di solito la fa arrivare. Il meccanismo è
+  in [Linguaggio complesso](LINGUAGGIO-COMPLESSO.md#citazioni-e-pronomi);
+  l’effetto sull’indagine, provato sui due motori il 2 gennaio 2027, è che
+  Lestrade può non sentire la prova decisiva.
 - **Parole rilette.** Quando si chiude l’ultimo contesto di un personaggio, il
   programma ricarica le parole di lavoro dal record precedente anche se non è
   suo, o dalle teste delle liste se non ce n’è nessuno.
@@ -125,17 +132,20 @@ e si continua a giocare.
   ([La finestra dei comandi](FINESTRA-COMANDI.md#il-tempo-passa-da-solo)). Lo Spectrum
   fedele, che esegue il programma originale, si comporta come l’originale.
 
-## 4. I sei testi mai comparsi
+## 4. I cinque testi mai comparsi
 
 Sono presenti in entrambi, ma non è stato trovato un modo di farli uscire.
+
+Erano sei. Il 2 gennaio 2027 è uscito, sui due motori, «Thats fine Holmes but
+what does it prove» (`$727E`): Lestrade lo dice davanti alla fumeria se gli si
+racconta dov’era il maggiore senza avergli mai detto prima che è innocente.
 
 | Testo | Indirizzo | Perché |
 |---|---|---|
 | «…you do not have enough» | `$683F` | un controllo precedente rifiuta già l’azione |
 | «… what ?», riferito al secondo oggetto | `$687C` | come sopra |
 | «… is not carrying …» | `$68B7` | come sopra |
-| «That’s fine Holmes but what does it prove» | `$727E` | la teoria risulta sempre completa |
-| «That is well and good, but I do not see how it proves that…» | `$72BD` | come sopra |
+| «That is well and good, but I do not see how it proves that…» | `$72BD` | la teoria risulta sempre completa |
 | «Strangely there are no signs of rings or jewellery on either hand.» | `$7C77` | nessun riferimento trovato nel programma |
 
 ## 5. Le statistiche del generatore

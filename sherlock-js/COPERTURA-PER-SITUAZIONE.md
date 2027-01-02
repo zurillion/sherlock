@@ -104,10 +104,11 @@ Dei 235 indirizzi della tabella dei testi ne sono comparsi 214. Gli altri 21:
 
 - 15 non sono testi, ma segnaposto usati per comporre `WHAT`;
 - `$683F`, `$687C` e `$68B7`: un controllo precedente rifiuta sempre prima;
-- `$727E` e `$72BD`: le teorie di Lestrade risultano sempre complete;
+- `$727E` e `$72BD`: in queste partite le teorie di Lestrade risultano sempre
+  complete (il primo è poi uscito: vedi [Difetti](DIFETTI-ORIGINALE-E-RICOSTRUZIONE.md#4-i-cinque-testi-mai-comparsi));
 - `$7C77`: nessun riferimento trovato nel programma.
 
-Per questi ultimi sei non è stata trovata nessuna strada che li stampi.
+Per gli altri cinque non è stata trovata nessuna strada che li stampi.
 
 ## Le regole che mancavano
 
