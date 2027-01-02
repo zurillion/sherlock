@@ -20,7 +20,7 @@ hanno una figura.
 | In un cab si sta seduti fianco a fianco, dietro le mezze porte | Una terza posa, dalla vita in su: Holmes a sinistra, Watson a destra |
 | Watson ha in mano il *Daily Chronicle* (25) finché non lo cede | Seduto lo legge aperto, in piedi lo tiene ripiegato in mano |
 | Holmes può raccogliere oggetti, per esempio la lampada (22) | Non si vede: l’oggetto lascia la stanza, ma resta solo nel testo |
-| **Basil che dorme non è più una persona**: di notte diventa un oggetto, *sleeping basil phipps* | Nel suo letto c’è una figura a parte, sotto la trapunta. Al buio non si vede |
+| **Basil che dorme non è più una persona**: di notte diventa un oggetto, *sleeping basil phipps* | Nel suo letto c’è una figura a parte, sotto la trapunta. Al buio se ne vede la sagoma |
 | **Anche Daphne, verso le nove di sera, diventa un oggetto**: *sleeping daphne strachan* | Nel suo letto, che per il gioco non esiste, la testa sul cuscino e la trapunta tirata su |
 | Se le si chiede che cosa è successo, il testo dice che Daphne crolla e piange | Per cinque minuti di gioco nasconde la bocca nel fazzoletto. Lo stato del gioco non lo ricorda: l’immagine lo legge dal testo |
 | **L’agente stordito dal maggiore diventa un oggetto**: *unconscious police man*, il lunedì dalle due e venti circa alle tre | È steso davanti al cancello dei Jones, con l’elmetto ammaccato accanto. Quando torna una persona ha la testa fasciata: lo stato del gioco non ricorda il colpo, l’immagine lo ricava dall’ora |

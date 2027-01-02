@@ -28,8 +28,11 @@ export function read(name, kind) {
 export const drawing = (key, light) => pictureOf(key, light, read);
 /** Asks for the files of a place where one may soon be. */
 const prepare = (key, light) => { for (const hour of new Set([WHOLE, light])) read(fileOf(key, hour), hour === WHOLE ? 'text' : 'json').catch(() => {}); if (light === 'gloom') read(FIGURES, 'json').catch(() => {}); };
+/** Of who is in the dark one sees only the shape: every colour of the figure is one, its shadow on the ground is gone, and a thin light all around keeps it apart from what is as dark behind it.
+ * The night of the picture goes over it, as over everything else. It is a filter of the drawing, and not one of the style sheet, for the browsers that put those only on a whole page element. */
+const SHAPE = '<filter data-shape="" id="shape" x="-.2" y="-.1" width="1.4" height="1.2" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="0 0 0 0 .1 0 0 0 0 .11 0 0 0 0 .17 0 0 0 4 -1.9" result="body"/><feMorphology in="body" operator="dilate" radius="1" result="wide"/><feGaussianBlur in="wide" stdDeviation="1.6" result="soft"/><feColorMatrix in="soft" values="0 0 0 0 .8 0 0 0 0 .86 0 0 0 0 1 0 0 0 .95 0" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="body"/></feMerge></filter>';
 async function picture(key, light) {
-  const svg = await drawing(key, light), name = `${key}-${light}`;
+  const all = await drawing(key, light), svg = light === 'gloom' ? all.replace(/^<svg[^>]*>/, head => head + SHAPE) : all, name = `${key}-${light}`;
   // Two pictures share the page while one fades into the other: keep their gradients apart.
   return svg.replace(/\bid="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`);
 }
@@ -39,12 +42,16 @@ function plate({ name, light }, note) {
   box.lastChild.append(name[0].toUpperCase() + name.slice(1)); const small = document.createElement('small'); small.textContent = note; box.lastChild.append(small); return box;
 }
 
-/** Shows, of all the figures drawn in a scene, the ones of this cast. */
+/** Shows, of all the figures drawn in a scene, the ones of this cast; of those that are `dim` only the shape, which does not answer to the mouse; where the picture has no such night, nothing. */
 export function showCast(root, cast) {
   const all = [...root.querySelectorAll('[data-who]')], bent = all.find(g => g.dataset.pose === 'lens'); // He who looks through his lens stays so until he has finished (lens.mjs).
+  const shape = cast.some(c => c.dim) ? root.querySelector('filter[data-shape]')?.id : null;
   for (const g of all) {
-    const { who, at, pose, paper } = g.dataset, on = bent?.dataset.who === who ? g === bent : cast.some(c => String(c.who) === who && String(c.at) === at && c.pose === pose && (!paper || (paper === 'yes') === Boolean(c.paper)));
-    g.setAttribute('display', on ? 'inline' : 'none');
+    const { who, at, pose, paper } = g.dataset, one = cast.find(c => String(c.who) === who && String(c.at) === at && c.pose === pose && (!paper || (paper === 'yes') === Boolean(c.paper))), dim = Boolean(one?.dim && shape), on = bent?.dataset.who === who ? g === bent : Boolean(one) && (dim || !one.dim);
+    g.setAttribute('display', on ? 'inline' : 'none'); if (dim === 'dim' in g.dataset) continue;
+    // Of who is in bed the covers stay as they are.
+    const body = [...g.querySelectorAll('[data-body]')]; if (dim) g.dataset.dim = ''; else delete g.dataset.dim;
+    for (const e of body.length ? body : [g]) if (dim) e.setAttribute('filter', `url(#${shape})`); else e.removeAttribute('filter');
   }
 }
 

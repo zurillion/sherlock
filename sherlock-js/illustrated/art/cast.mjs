@@ -130,10 +130,11 @@ export function passengers(s, spots) {
 /** Somebody sitting sideways on a sofa that we see from behind, with the arms on the top of its back, at a point. */
 export function lounging(s, who, sofa, at) { for (const [pose, draw] of Object.entries(LOUNGING[WHO[who]])) place(s, `s${who}${pose[0]}`, at, false, { 'data-who': who, 'data-at': sofa, 'data-pose': pose }, draw); }
 
-/** Somebody in bed, the head on the pillow at a point: `covers` draws what is pulled over them, `under` what they lie on. */
+/** Somebody in bed, the head on the pillow at a point: `covers` draws what is pulled over them, `under` what they lie on.
+ *  "data-body" is what is theirs of all this: in the dark only that is a shape (picture.mjs). */
 export function asleep(s, who, bed, at, turn, covers, under = () => {}) {
   s.group({ 'data-who': who, 'data-at': bed, 'data-pose': 'asleep', display: 'none' }, () => {
-    const [x, y] = s.project(at), k = s.scale(at) / 100, part = (name, options) => { const f = new Figure(`b${who}${name}`); ASLEEP[WHO[who]](f, options); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
+    const [x, y] = s.project(at), k = s.scale(at) / 100, part = (name, options) => { const f = new Figure(`b${who}${name}`); ASLEEP[WHO[who]](f, options); s.raw(`<g data-body="" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn}) scale(${k.toFixed(4)})">${f.svg()}</g>`); };
     under(); part('u', { over: false }); covers(); part('o', { over: true });
   });
 }

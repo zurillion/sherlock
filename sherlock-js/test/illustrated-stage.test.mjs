@@ -54,10 +54,12 @@ test('A disguise changes the figure, and the newspaper leaves Watson with the ru
   assert.deepEqual(play('SOUTH', 'CLIMB INTO YOUR ARMCHAIR').cast[0], holmes(23, 'alone', 100)); assert.equal(stage().key, 'baker-street-room');
 });
 
-test('In the dark only Holmes is seen, with whoever sits on him', () => {
+test('In the dark only Holmes is seen: of the others there is the shape', () => {
+  const shape = c => ({ ...c, dim: true });
   const { session, play } = game(), entities = session.game.world.entities, view = (state, change = {}) => stageOf({ ...session.request('state'), ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes);
-  play('CLIMB INTO YOUR ARMCHAIR'); const alone = view({ dark: true }); assert.deepEqual(alone.cast, [holmes(23)]); assert.equal(alone.present(23), true); assert.equal(alone.present(24), false);
-  assert.deepEqual(view({ dark: true }, { 3: { parent: 23 } }).cast, [holmes(23, 'under'), watson(23, 'lap')]);
+  play('CLIMB INTO YOUR ARMCHAIR'); const alone = view({ dark: true }); assert.deepEqual(alone.cast, [holmes(23), shape(watson(24))]); for (const chair of [23, 24]) assert.equal(alone.present(chair), true, 'somebody sits in it'); assert.equal(alone.present(22), false);
+  assert.deepEqual(view({ dark: true }, { 3: { parent: 23 } }).cast, [holmes(23, 'under'), shape(watson(23, 'lap'))]);
+  const empty = view({ dark: true }, { 3: { parent: null, rooms: [40] } }); assert.deepEqual(empty.cast, [holmes(23)]); assert.equal(empty.present(24), false);
   assert.deepEqual(view({}, { 3: { parent: null, rooms: [40] } }).cast, [holmes(23)]);
 });
 
@@ -177,7 +179,7 @@ test('Basil is where the game takes him, and at night he sleeps in his own bed: 
   session.game.teleport(67); assert.equal(stage().key, 'brown-sitting-room'); assert.deepEqual(stage().cast, [holmes('standing'), { who: 5, at: 'standing', pose: 'alone' }, basil()]);
   // His own program turns him into "sleeping basil phipps", and back: seen with a light, or when the day begins.
   const view = (change, state = {}) => stageOf({ ...session.request('state'), room: 61, dark: false, ...state }, entities.map(e => ({ ...e, ...change[e.id] })), scenes), here = { rooms: [61], parent: null };
-  assert.deepEqual(view({ 0: here, 6: here }).cast, [holmes('standing'), basil()]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }).cast, [holmes('standing'), basil(76, 'asleep')]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }, { dark: true }).cast, [holmes('standing')]);
+  assert.deepEqual(view({ 0: here, 6: here }).cast, [holmes('standing'), basil()]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }).cast, [holmes('standing'), basil(76, 'asleep')]); assert.deepEqual(view({ 0: here, 6: { ...here, person: false } }, { dark: true }).cast, [holmes('standing'), { ...basil(76, 'asleep'), dim: true }]);
 });
 
 test('Daphne stands or sits on the sofa of the sitting room, in the evening in her wrapper, and at night she sleeps in her bed', () => {

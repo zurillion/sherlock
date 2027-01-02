@@ -74,6 +74,12 @@ test('Neither Holmes nor Watson stands before a thing that one has to look at cl
   }
 });
 
+test('Of who sleeps the drawing says what is theirs and what are the covers: in the dark only they become a shape', async () => {
+  for (const [key, who] of [['basil-bedroom', 6], ['brown-daphnes-room', 5]]) for (const light of ['morning', 'gloom']) {
+    const svg = await image({ key }, light), from = svg.indexOf(`data-who="${who}"`, svg.indexOf('data-pose="asleep"') - 80), body = svg.slice(from).split('data-body=""').length - 1; assert.equal(body, 2, `${key} ${light}: the head and the shoulders, and then the arm over the covers`);
+  }
+});
+
 test('The windows that have a name can be looked at, and clicked, at every hour: nothing is drawn across them', () => {
   // Basil’s two bedrooms. By night the curtains of the other windows are drawn; these stay tied back.
   for (const [key, id] of [['basil-bedroom', 102], ['camden-bedroom', 79]]) {

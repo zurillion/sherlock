@@ -185,12 +185,18 @@ La regola dell’originale, ma che si veda. Le immagini sono altre, una per cias
   è a terra, la luce viene da terra. La regola è quella dell’originale, provata sul motore: conta che la lampada ci sia, non chi ce l’ha. Se ce l’ha un altro
   personaggio, la luce è attorno a lui, ma la lampada in mano non gli si vede.
 - **Le lanterne dei cab** fanno un cerchio di luce anche loro: così si vede perché, col cab accanto, la porta si apre.
-- **Al buio** si intravede Holmes; le altre persone e gli oggetti no, e le uscite non si possono cliccare. Si può chiamare un cab, come nell’originale.
+- **Al buio** si intravede Holmes; delle altre persone si vede solo la **sagoma**, scura, e gli oggetti no. La sagoma non ha un nome e non si può cliccare, e
+  nemmeno le uscite. Con chi c’è si può parlare, e allora il fumetto dice chi è. Si può chiamare un cab, come nell’originale.
 - **I 37 luoghi sempre illuminati** restano com’erano. Quattro però sono all’aperto: il cortile di Scotland Yard (11), la stazione di Leatherhead (53) e i suoi
   binari (54 e 55). Lì c’è la nebbia come fuori, ma i lampioni bastano.
 
-Sono **scelte nostre**, che il gioco non dice: la nebbia, quanto è fitta e il suo colore; come si tiene la lampada, e il giornale che Watson si mette sotto il
-braccio; la lampada che Holmes posa accanto a sé quando prende la lente. La lampada non si può accendere né spegnere: nell’originale è sempre accesa.
+Le **sagome** sono un’idea di chi gioca. Nell’originale chi è al buio con Holmes non viene nominato, e guardarlo non si può (`I SEE NO WATSON THAT YOU CAN
+EXAMINE`), ma a `SAY TO WATSON "HELLO"` Watson risponde: provato il 2 gennaio 2027 sul programma originale e sulla riscrittura, con le stesse risposte. La
+sagoma dice quindi una cosa che il testo tace, cioè che lì c’è qualcuno, e a volte dalla forma si capisce chi. Chi dorme si vede nel suo letto: le coperte
+restano coperte, e scura è solo la persona.
+
+Sono **scelte nostre**, che il gioco non dice: le sagome, e che Holmes si intraveda; la nebbia, quanto è fitta e il suo colore; come si tiene la
+lampada, e il giornale che Watson si mette sotto il braccio; la lampada che Holmes posa accanto a sé quando prende la lente. La lampada non si può accendere né spegnere: nell’originale è sempre accesa.
 
 I modelli 3D hanno per ora una notte sola, quella moderna.
 

@@ -68,6 +68,9 @@ test('In the faithful night the picture is another one, by the clock or by the l
   lampTo(null, BAKER); let stage = at(BAKER); assert.equal(stage.dark, false); assert.equal(stage.lamp, 'floor'); assert.equal(pose(stage, 0), 'alone');
   lampTo(0, BAKER); stage = at(BAKER); assert.equal(stage.dark, false); assert.equal(stage.lamp, '0'); assert.equal(pose(stage, 0), 'lamp'); assert.equal(pose(at(BAKER, undefined, 'modern'), 0), 'alone', 'the modern night has no such picture');
   world.move(3, BAKER); lampTo(3, BAKER); stage = at(BAKER); assert.equal(stage.lamp, '3'); assert.equal(pose(stage, 3), 'lamp'); assert.equal(pose(stage, 0), 'alone');
+  // Without it, who else is there is a shape, also who ends the game with a shot; Holmes one can still make out.
+  const dims = stage => stage.cast.map(c => [c.who, Boolean(c.dim)]); assert.deepEqual(dims(stage), [[0, false], [3, false]]); lampTo(null, 8); assert.deepEqual(dims(at(BAKER)), [[0, false], [3, true]]);
+  const shot = stageOf({ ...s.request('state'), game_over: { text_pointer: '759C' } }, world.entities, scenes, undefined, 'faithful').cast; assert.deepEqual(shot.map(c => [c.who, c.pose, Boolean(c.dim)]), [[0, 'shot', false], [3, 'kneeling', true], [6, 'armed', true]]); lampTo(3, BAKER);
   // By day the light of the debug menu shows it all the same, and the other lights are as ever. What the game itself allows does not change.
   world.minutes = 10 * 60; stage = at(BAKER, 'night'); assert.equal(stage.light, 'gloom'); assert.equal(stage.lamp, '3'); assert.equal(s.request('state').dark, false); lampTo(null, 8); assert.equal(at(BAKER, 'night').dark, true); assert.equal(at(BAKER, 'night', 'modern').light, 'night');
   for (const light of [undefined, 'dawn', 'morning', 'afternoon', 'evening']) { const stage = at(BAKER, light); assert.equal(stage.light, light ?? 'morning'); assert.equal(stage.dark, false); assert.equal(stage.lamp, null); assert.equal(pose(stage, 0), 'alone'); }

@@ -39,8 +39,7 @@ export function lightOf({ hour, period }) {
 
 /** Who is in the picture, and how: Holmes under the identity of the moment, Watson, and the others
  * who have a drawing. An armchair of the game holds two people, and forgets who sat down first: then
- * Watson is always the one on the other's knees. In the dark Holmes still knows where
- * he is himself, and who is sitting on him. In a cab or a train there are only the people who sit
+ * Watson is always the one on the other's knees. In a cab or a train there are only the people who sit
  * in that one: two can be in the same room; a cab has one place more, beside Holmes if Watson is not there, or else between them, the
  * cab of the police four, face to face on benches as in a train. Whoever
  * is inside something that has no drawing, or in a cab or a train while Holmes is outside, stays in
@@ -49,14 +48,13 @@ export function lightOf({ hour, period }) {
  * They make a thing also of the policeman of Mrs Jones' gate, when the Major knocks him out: he lies on the
  * ground until Straker brings him round, and from then on he has a bandage, which is ours.
  * When Tricia Fender confesses that she is Mrs Jones, the rules put another entity in her place: so does the picture. */
-function castOf(state, entities, vehicle, at, light, dark) {
+function castOf(state, entities, vehicle, at, light) {
   const player = entities[state.player_id], watson = entities[WATSON];
   // Who sits in the same cab or train is there, also in the minute in which the rules have moved only some of them to the place where it arrives.
   const place = e => vehicle !== null ? e.parent === vehicle ? at : null : e.parent === null ? 'standing' : ARMCHAIRS.includes(e.parent) ? e.parent : null;
   const here = place(player), there = vehicle !== null || watson.rooms.includes(state.room) ? place(watson) : null, together = ARMCHAIRS.includes(here) && here === there, cast = [];
   if (here !== null) cast.push({ who: state.player_id, at: here, pose: together ? 'under' : 'alone' });
-  if (there !== null && (together || !dark)) cast.push({ who: WATSON, at: there, pose: together ? 'lap' : 'alone', paper: entities[CHRONICLE].parent === WATSON });
-  if (dark) return cast;
+  if (there !== null) cast.push({ who: WATSON, at: there, pose: together ? 'lap' : 'alone', paper: entities[CHRONICLE].parent === WATSON });
   for (const who of OTHERS) {
     const e = entities[who], there = vehicle === null && !e.rooms.includes(state.room) ? null : vehicle === null && e.parent !== null && e.parent === SOFA[who] ? e.parent : place(e); if (there === null) continue;
     const pose = who === DAPHNE && light === 'night' ? 'night' : entities[BODIES[who]]?.parent === who ? 'carrying' : 'alone';
@@ -123,6 +121,9 @@ function afterTheShot(cast, { game_over: over, player_id: holmes }) {
   return cast.map(c => c.who === shot.dies ? { who: c.who, at: 'ground', pose: 'shot' } : c.who === shot.by ? { who: c.who, at: 'standing', pose: 'armed' } : c.who === WATSON && shot.dies === holmes ? { who: WATSON, at: 'ground', pose: 'kneeling' } : c);
 }
 
+/** In the dark the rules name nobody, though one can talk with who is there: of the others the picture shows the shape, and nothing else. This is ours, and so is that one still makes Holmes out. */
+const inTheDark = (cast, { player_id: holmes }) => cast.map(c => c.who === holmes ? c : { ...c, dim: true });
+
 /** The lights that the rules count in a place at night, for who is there: the oil lamp, wherever it is if one sees it, and the lanterns of the cabs. Of the lamp
  * it says who has it in their hands, or "floor". It is their own question (World.dark), asked also for a night that there is only in the picture. */
 function lightsOf(state, entities) {
@@ -131,8 +132,8 @@ function lightsOf(state, entities) {
 }
 
 /** `scenes` is the list in images/scenes.json. For the rules a street at night is
- * dark without a lamp: the place is still described, only the things in it are
- * not. So the night picture stays, without them. `light` is another one when the page is asked for it, and
+ * dark without a lamp: the place is still described, only the things and the people in it are
+ * not. So the night picture stays, without the things, and with the shapes of the people. `light` is another one when the page is asked for it, and
  * `night` which of the two nights it is: of the faithful one there is a picture of its own, "gloom", where the rules can find it dark. */
 export function stageOf(state, entities, scenes, light = lightOf(state.clock), night = 'modern') {
   entities = atTheEnd(state, entities);
@@ -141,7 +142,7 @@ export function stageOf(state, entities, scenes, light = lightOf(state.clock), n
   const scene = scenes.find(s => s.room === (police ? CHASE : cab !== null ? TRAVELLING : line ?? state.room)) ?? null;
   // In the picture it can be night while for the rules it is day, or the other way round: then it is dark, or not, as it would be.
   const gloom = night === 'faithful' && light === 'night' && Boolean(scene?.gloom), lights = gloom ? lightsOf(state, entities) : null, dark = gloom ? scene.gloom === 'dark' && !lights.lit : Boolean(state.dark) && light === lightOf(state.clock);
-  const cast = afterTheShot(withLamp(castOf(state, entities, cab ?? (line && parent), cab === null || police ? 'train' : 'cab', light, dark), lights), state);
+  const all = afterTheShot(withLamp(castOf(state, entities, cab ?? (line && parent), cab === null || police ? 'train' : 'cab', light), lights), state), cast = dark ? inTheDark(all, state) : all;
   return {
     key: scene?.key ?? null, name: state.name, light: gloom ? 'gloom' : light, hours: light, // The picture, and the part of the day.
     hour: state.clock.hour, minute: state.clock.minute,

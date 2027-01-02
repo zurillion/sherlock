@@ -72,6 +72,7 @@ testuale, e forse nemmeno la tastiera.
 - [x] **La notte fedele, e il selettore fra le due**, idea di chi gioca, fatta il 2 gennaio 2027: la regola dell’originale, ma che si veda. Case al buio,
   strade piene di nebbia, e il cerchio di luce della lampada, in mano a Holmes o a Watson, o delle lanterne di un cab. Si sceglie con «Notte», e il menu
   «Debug, luce» la mostra ([la notte fedele](LUOGHI-BUI.md#la-fedele)). Nebbia, pose e colori sono nostri: da giudicare.
+  - [x] Al buio le altre persone sono sagome scure, di cui si vede solo la forma: idea di chi gioca, fatta il 2 gennaio 2027. Prima non si vedevano.
   - [ ] Nei modelli 3D la notte è una sola, la moderna.
   - [ ] Se la lampada ce l’ha un personaggio che non è Holmes né Watson, si vede la luce ma non la lampada.
 - [x] **Watson nel teletrasporto**, chiesto da chi gioca e fatto il 2 gennaio 2027: nell’atlante, «Porta anche Watson» sposta anche lui, con ciò che

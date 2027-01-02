@@ -82,6 +82,14 @@ test('While he looks the picture keeps him bent, and the others as they are', ()
   showCast(root, cast); assert.deepEqual(all.map(g => g.display), ['none', 'inline', 'inline', 'none']); all.splice(1, 1); showCast(root, cast); assert.deepEqual(all.map(g => g.display), ['inline', 'inline', 'none']);
 });
 
+test('Who is in the dark becomes a shape, and has his own colours again as soon as there is a light; of who is in bed the covers stay as they are', () => {
+  const part = () => ({ filter: null, setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { this[k] = null; } }), figure = (who, pose, at = 'standing', body = []) => ({ ...part(), dataset: { who, at, pose }, querySelectorAll: () => body }), head = part(), holmes = figure('0', 'alone'), watson = figure('3', 'alone'), basil = figure('6', 'asleep', '76', [head]);
+  const root = { querySelectorAll: () => [holmes, watson, basil], querySelector: () => ({ id: 'place-gloom-shape' }) }, cast = [{ who: 0, at: 'standing', pose: 'alone' }, { who: 3, at: 'standing', pose: 'alone' }, { who: 6, at: 76, pose: 'asleep' }], SHAPE = 'url(#place-gloom-shape)';
+  for (let twice = 0; twice < 2; twice++) { showCast(root, cast.map(c => c.who ? { ...c, dim: true } : c)); assert.deepEqual([holmes, watson, basil, head].map(e => e.filter), [null, SHAPE, null, SHAPE]); assert.deepEqual([holmes, watson, basil].map(g => 'dim' in g.dataset), [false, true, true]); }
+  showCast(root, cast); assert.deepEqual([holmes, watson, basil, head].map(e => e.filter), [null, null, null, null]); assert.deepEqual([holmes, watson, basil].map(g => 'dim' in g.dataset), [false, false, false]);
+  root.querySelector = () => null; showCast(root, cast.map(c => c.who ? { ...c, dim: true } : c)); assert.deepEqual([holmes, watson, basil].map(g => g.display), ['inline', 'none', 'none'], 'a picture that is never dark has no shapes');
+});
+
 test('He takes out the lens with the balloon and puts it away with it, also when one skips it or there is no drawing', async () => {
   const names = ['document', 'addEventListener', 'removeEventListener', 'getComputedStyle'], before = names.map(k => globalThis[k]), events = new Map();
   const element = () => ({ children: [], style: {}, classList: { add() {}, remove() {} }, append(...l) { this.children.push(...l); for (const c of l) c.parent = this; }, setAttribute() {}, remove() { this.parent.children = this.parent.children.filter(c => c !== this); }, offsetWidth: 200, offsetHeight: 50 });

@@ -96,8 +96,8 @@ Baker Street e King’s Cross sono state disegnate prima dei modellini: lì è l
   quando il testo lo dice (`hear` in `picture.mjs`). I due agenti di Leatherhead, 11 e 12, stanno nei cancelli che
   sorvegliano; l’11 si vede a terra dopo il colpo del maggiore, e poi con la testa fasciata. Tricia si vede dove Holmes la porta; quando confessa, il gioco mette al suo posto
   Mrs Jones, e l’immagine cambia con lui. Il giardiniere in casa tiene il cappello in mano. I due corpi
-  sono oggetti: spariscono quando gli agenti li portano via. Al buio si vedono solo
-  Holmes e chi gli siede sopra. Vedi [I personaggi](characters.md).
+  sono oggetti: spariscono quando gli agenti li portano via. Al buio si intravede solo
+  Holmes, e degli altri c’è la sagoma. Vedi [I personaggi](characters.md).
 
 - **Case di Leatherhead**: le 25 stanze di casa Brown, della casa di Basil e di casa Jones. Una porta aperta
   mostra la stanza accanto; ciò che sta in un cassetto, in una cassaforte o sotto un lenzuolo si vede quando
@@ -452,6 +452,9 @@ a tratto nero sopra colori piatti e pieni.
   come quando il gioco dice che è buio. Serviva prima della notte fedele, che ha immagini sue (`-gloom.json`).
 - **La luce della notte fedele** è in gruppi `data-light`, nascosti: il numero di chi ha la lampada, oppure `floor` se è a terra, dove c’è anche
   la lampada. `showLamp` in `picture.mjs` accende quello giusto. Chi la tiene in mano ha la posa `lamp`, e la sua figura sta in `images/lamp.json`.
+- **Chi è al buio è una sagoma**: in `stage.mjs` ha `dim`, e `showCast` gli mette un filtro (`SHAPE` in `picture.mjs`) che fa di ogni colore uno solo, toglie
+  l’ombra a terra e lascia un filo di chiarore sul contorno. Non servono altri disegni. Di chi dorme il filtro prende solo ciò che ha `data-body`, perché le
+  coperte restano com’erano.
 - **I cab sono livelli** (`data-cab`, il numero dell’entità; `data-slot`: `front`,
   `back`, `inside`), con la luce dei loro fanali. Quello che scorre fuori dai
   finestrini, qui e nei treni, è `data-ride`: `still`, `moving` o, per il treno di campagna,
