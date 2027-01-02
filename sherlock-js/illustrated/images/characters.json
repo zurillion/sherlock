@@ -152,6 +152,16 @@
       "at": "ground",
       "basil": "armed"
      }
+    },
+    {
+     "key": "shotseated",
+     "name": "In Camden Street, caduto a sedere",
+     "see": {
+      "holmes": 0,
+      "scene": "camden-library",
+      "at": "ground",
+      "basil": "armed"
+     }
     }
    ],
    "facts": [
@@ -235,6 +245,16 @@
      "see": {
       "holmes": 1,
       "scene": "camden-back-yard",
+      "at": "ground",
+      "basil": "armed"
+     }
+    },
+    {
+     "key": "shotseated",
+     "name": "In Camden Street, caduto a sedere",
+     "see": {
+      "holmes": 1,
+      "scene": "camden-hall",
       "at": "ground",
       "basil": "armed"
      }
@@ -324,6 +344,16 @@
       "at": "ground",
       "basil": "armed"
      }
+    },
+    {
+     "key": "shotseated",
+     "name": "In Camden Street, caduto a sedere",
+     "see": {
+      "holmes": 100,
+      "scene": "camden-library",
+      "at": "ground",
+      "basil": "armed"
+     }
     }
    ],
    "facts": [
@@ -409,6 +439,17 @@
      "name": "In uno dei finali, accanto a Holmes",
      "see": {
       "scene": "victoria-platform-one",
+      "holmes": 0,
+      "at": "ground",
+      "watson": "ground",
+      "basil": "armed"
+     }
+    },
+    {
+     "key": "kneelingseated",
+     "name": "In Camden Street, accanto a Holmes",
+     "see": {
+      "scene": "camden-hall",
       "holmes": 0,
       "at": "ground",
       "watson": "ground",

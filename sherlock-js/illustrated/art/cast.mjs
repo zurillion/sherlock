@@ -23,6 +23,7 @@ import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies
 import { ring } from './kit.mjs';
 import { APART, revived, struck } from './relief.mjs';
 import { BESIDE, basilArmed, basilArmedStreet, chineseFallen, holmesFallen, kneeling, lestradeArmed, majorFallen, oldFallen } from './shot.mjs';
+import { beside, chineseSlumped, holmesSlumped, oldSlumped } from './slumped.mjs';
 
 const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 8: 'gardener', 9: 'cook', 10: 'maid', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones', 104: 'german' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95, 104];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
@@ -72,19 +73,23 @@ export function blow(s, [x, y], z = 0) {
 
 /** Who falls and who has fired, when a game ends with a shot: parts for a pile, each [foot, [how low, how high], draw], in the places where it can happen.
  *  `holmes`, whoever he is today, or `major`: the middle of who lies there, and by how many degrees he is askew, his head nearer to us; Watson is on his knees beyond him.
- *  Who has the gun: [x, y, turned to the left]. Both may say how high the ground is there. Where the floor that one sees is too little for a body, he is below the picture, and there is only `watson`, [x, y], who looks down at him. */
-export function shots(s, { holmes, major, watson, basil, lestrade, dress = 'home' }, z = 0) {
+ *  Who has the gun: [x, y, turned to the left]. Both may say how high the ground is there. Where the floor that one sees is too little for a body, he is `seated`, [x, y] under his hips, with his back against what is on the right of it. */
+export function shots(s, { holmes, seated, major, basil, lestrade, dress = 'home' }, z = 0) {
   const parts = [], shade = (x, y, h, a, b, turn = 0) => { const c = Math.cos(turn), d = Math.sin(turn); s.poly(ring(0, 0, a, b, 36).map(([u, v]) => point([x, y], u * c - v * d, u * d + v * c)).map(p => [...p, h + .003]), { fill: '#100a0c', op: .42 }); };
   /** A point so far to the right of another, as we see it, and so far beyond. */
   const point = ([x, y], u, v = 0) => [x + u * s.cos + v * s.sin, y - u * s.sin + v * s.cos];
-  const kneels = (part, [x, y], h, under) => place(s, `w3k${part[0]}`, [x, y, h], false, { 'data-who': WATSON, 'data-at': 'ground', 'data-pose': 'kneeling' }, f => kneeling(f, part, 0), under);
+  const kneels = (part, [x, y], h, under, draw = f => kneeling(f, part, 0)) => place(s, `w3k${part[0]}`, [x, y, h], false, { 'data-who': WATSON, 'data-at': 'ground', 'data-pose': 'kneeling' }, draw, under);
   const down = ([x, y, askew = 0, h = z], bodies, by) => {
     const turn = askew * Math.PI / 180, at = (u, v = 0) => point([x, y], u * Math.cos(turn) - v * Math.sin(turn), u * Math.sin(turn) + v * Math.cos(turn)), [a, b] = [-.5, .5].map(u => s.project([...at(u), h])), along = [b[0] - a[0], b[1] - a[1]];
     const knees = part => kneels(part, at(BESIDE / 100), h, () => part === 'base' && shade(...at(-.06, .2), h, .56, .26, turn));
     parts.push([[[-1, 0], [1, 0], [by ? -.1 : 0, by ? .6 : .3]].map(q => at(...q)), [h, h + (by ? 1 : .46)], () => { if (by) knees('base'); for (const [who, draw] of bodies) place(s, `w${who}f`, [x, y, h], false, { 'data-who': who, 'data-at': 'ground', 'data-pose': 'shot' }, draw, () => shade(x, y, h, 1.02, .3, turn), undefined, askew ? along : undefined); if (by) knees('front'); }]);
   };
   const armed = (who, [x, y, flip = false, h = z], draw) => parts.push([ring(x, y, .24, .24, 8), [h, h + 1.9], () => place(s, `w${who}g`, [x, y, h], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'armed' }, draw, () => shade(x, y, h, .34, .2))]);
-  if (holmes) down(holmes, [[0, holmesFallen], [1, chineseFallen], [100, oldFallen]], true); if (watson) parts.push([ring(...watson, .4, .3, 8), [z, z + 1], () => ['base', 'front'].forEach(part => kneels(part, watson, z))]); if (major) down(major, [[7, majorFallen]], false);
+  if (holmes) down(holmes, [[0, holmesFallen], [1, chineseFallen], [100, oldFallen]], true); if (major) down(major, [[7, majorFallen]], false);
+  if (seated) parts.push([[[-1.2, .1], [.3, .1], [0, -.3]].map(q => point(seated, ...q)), [z, z + 1], () => {
+    const at = [...seated, z], knees = part => kneels(part, seated, z, () => part === 'base' && shade(...point(seated, -.8, .24), z, .5, .2), f => beside(f, part)); knees('base');
+    for (const [who, draw] of [[0, holmesSlumped], [1, chineseSlumped], [100, oldSlumped]]) place(s, `w${who}f`, at, false, { 'data-who': who, 'data-at': 'ground', 'data-pose': 'shot' }, draw, () => shade(...point(seated, -.24, -.1), z, .8, .34)); knees('front');
+  }]);
   if (basil) armed(6, basil, dress === 'home' ? basilArmed : basilArmedStreet); if (lestrade) armed(2, lestrade, lestradeArmed); return parts;
 }
 

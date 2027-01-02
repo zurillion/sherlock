@@ -44,7 +44,7 @@ export function basilArmedStreet(f) {
 
 // ---------------------------------------------------------------- on the ground, the head to the left, seen from their right side
 /** What lies flat on the ground is seen from above as little as the ground is: `draw` makes it as it is from above. */
-const flat = (f, [x, y], turn, draw, squash = .46) => { f.raw(`<g transform="translate(${x} ${-y}) scale(1 ${squash}) rotate(${-turn})">`); draw(f); f.raw('</g>'); };
+export const flat = (f, [x, y], turn, draw, squash = .46) => { f.raw(`<g transform="translate(${x} ${-y}) scale(1 ${squash}) rotate(${-turn})">`); draw(f); f.raw('</g>'); };
 /** Both legs from under the coat to the ankles, which are where the boots are; `from`: where they come out of it, `w` how wide they are there. */
 function legs(f, cloth, boot, { from, low = 11.4, w, far = [82, 17, 76], near = [80, 6, 56], pattern }) {
   toesUp(f, ...far, boot); tube(f, [[from, low, w], [(from + far[0]) / 2, (low + far[1]) / 2 + .6, w * .9], [far[0] - 8, far[1] - .4, w * .74]], cloth, { tone: .32, ...(pattern && { op: 0, pattern }) });
@@ -90,9 +90,12 @@ const bentArm = ([x, y, r], cloth, threads, { w, ...look }) => ({
   upper(f, from) { const l = [...from, [x, y, r]]; threads(f, tube(f, l, cloth, { sleeve: 'whole' }), l); },
   fore(f) { const h = hand(f, { side: 'right', build: BUILD.holmes, size: .96, pose: 'lie', point: [.9, .22, .34], back: [-.28, .86, .42], elbow: [x, y, -4], ...look }), l = [h.sleeve(8, w + .8), h.sleeve(2.9, w)], s = forearm(f, [x, y, r], l, cloth, { end: h.fore[2], low: true }); threads(f, s, [[x, y, r], ...l]); },
 });
-const sleeved = (along, op = .7) => (f, s, l) => { const [a, b] = edges(l); plaid(f, s, a, b, { across: 3, along, bow: -1, op }); };
+export const sleeved = (along, op = .7) => (f, s, l) => { const [a, b] = edges(l); plaid(f, s, a, b, { across: 3, along, bow: -1, op }); };
 /** A cane or a stick that has rolled before him: `draw` has it from left to right. */
-const rolled = (f, at, turn, draw) => flat(f, at, turn, draw, .8);
+export const rolled = (f, at, turn, draw) => flat(f, at, turn, draw, .8);
+
+/** The cane of Holmes, from its knob. */
+export const cane = f => { const l = [[0, 0], [45, 0], [90, 0]]; f.line(l, { sw: 2.9 }).line(l, { sw: 1.7, stroke: '#6d4122' }); f.line([[87, 0], [90.4, 0]], { sw: 2.2, stroke: GOLD }); f.dot(-2.6, 0, 3.6, GOLD, .6); f.line([[-3.6, 1.6], [-2, 2]], { sw: .6, stroke: '#f8e6a8' }); f.shape([[.4, -1.8, 1], [3, -1.5, 1], [3, 1.5, 1], [.4, 1.8, 1]], GOLD, { sw: .45 }); };
 
 /** In his own clothes: the cap has stayed on, the cane has rolled away. */
 export function holmesFallen(f) {
@@ -106,7 +109,7 @@ export function holmesFallen(f) {
   plaid(f, cape, [[-62, 14], [-54, 27], [-38, 30], [-15, 27]], [[-60, -3], [-46, -9.4], [-32, -11.4], [-19, -8.6]], { across: 7, along: 10, bow: 2.2, sw: .3, op: .7 }); f.shade(cape, [[-66, 3], [-48, 3.6], [-30, -1], [-8, -2], [-8, -16], [-66, -16]], { op: .4 });
   f.lines([[[-58, 20], [-38, 24.8], [-14, 22.8]], [[-54, 14], [-42, 13.4], [-30, 9.4], [-22, 9]], [[-30, -4.6], [-24, -3.4], [-17.6, -5]], [[-45, -1], [-38, -3.6], [-34, -7.4]]], { sw: .5, op: .85 }); f.dot(-52, 20, 1.2, '#3b2414', .4);
   f.shape([[-58.4, 23.6], [-63.6, 21], [-66.8, 12.6], [-64, 3.6], [-58.6, .8], [-55.6, 7], [-55.6, 17]], '#8c2434'); f.shape([[-57, 26.6], [-62.6, 24.4], [-61, 17], [-53.4, 15, 1], [-53, 22]], '#b3986a'); f.shape([[-62, 9], [-64.6, 2.6], [-60, -3.4], [-52.6, -1], [-53.4, 8], [-54.4, 14.6, 1], [-58.4, 13]], '#b3986a');
-  rolled(f, [-2, -19], -6, () => { const l = [[0, 0], [45, 0], [90, 0]]; f.line(l, { sw: 2.9 }).line(l, { sw: 1.7, stroke: '#6d4122' }); f.line([[87, 0], [90.4, 0]], { sw: 2.2, stroke: GOLD }); f.dot(-2.6, 0, 3.6, GOLD, .6); f.line([[-3.6, 1.6], [-2, 2]], { sw: .6, stroke: '#f8e6a8' }); f.shape([[.4, -1.8, 1], [3, -1.5, 1], [3, 1.5, 1], [.4, 1.8, 1]], GOLD, { sw: .45 }); });
+  rolled(f, [-2, -19], -6, cane);
 }
 /** As a Chinese: the plait on the ground, and the hand that comes out of its wide sleeve. */
 export function chineseFallen(f) {

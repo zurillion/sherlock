@@ -397,7 +397,10 @@ Niente sangue e niente ferite: gli occhi sono chiusi.
 - **Il maggiore**: supino, la pancia in alto, il soprabito aperto. Ha perso la bombetta, il bastone e la pistola che aveva tirato fuori.
 - **Holmes**: supino, la mantellina distesa sulle spalle e sulle braccia, una mano guantata sul cappotto, il bastone per terra. Da cinese ha la
   treccia sul pavimento; da vecchio ha perso il cappello.
-- **Watson**: in ginocchio dietro di lui, a capo chino, una mano sulla spalla e una sul petto. La bombetta è per terra.
+- **Holmes caduto a sedere**, nell’ingresso e nella biblioteca di Camden Street, dove non c’è spazio per distendersi: la schiena contro un sostegno, il mento
+  sul petto, una mano in grembo e una a terra. Da cinese ha la treccia in avanti sulla spalla; da vecchio ha perso il cappello.
+- **Watson**: in ginocchio dietro di lui, a capo chino, una mano sulla spalla e una sul petto. Se Holmes è seduto gli sta di fianco, e l’altra mano è su
+  quella che Holmes ha in grembo. La bombetta è per terra.
 - **Lestrade**: in piedi, la rivoltella puntata, niente taccuino.
 - **Basil**: in casa con la giacca di velluto, la pistola in una mano e la sigaretta nell’altra, come se niente fosse; a Victoria e nel cortile
   davanti a casa è vestito da strada, con il bastone.

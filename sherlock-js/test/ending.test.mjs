@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { ClientSession } from '../src/session.mjs';
 import { cardPlace, entersAt, shotAt, verdict } from '../illustrated/ending.mjs';
 import { stageOf, stillHere } from '../illustrated/stage.mjs';
-import { BELOW, SHOTS } from './helpers/pictures.mjs';
+import { SHOTS } from './helpers/pictures.mjs';
 
 const text = path => readFile(new URL(path, import.meta.url), 'utf8'), read = async path => JSON.parse(await text(path));
 const data = await read('../data/game.json'), { scenes } = await read('../illustrated/images/scenes.json'), { cases } = await read('fixtures/endings-reference.json');
@@ -48,7 +48,7 @@ test('Who comes in for the last words is in the picture, wherever Holmes is', as
 test('After a shot who is dead is on the ground, and who has fired still has the gun: every place where it can happen has their drawings', async () => {
   const session = start(), base = session.request('state'), { entities } = session.game.world, here = room => ({ rooms: [room], parent: null, person: true });
   const cast = (room, pointer, who, player_id = 0) => stageOf({ ...base, room, player_id, dark: false, game_over: pointer && END(pointer) }, entities.map(e => ({ ...e, ...([...who, player_id].includes(e.id) ? here(room) : { rooms: [], parent: null }) })), scenes).cast.map(c => `${c.who}/${c.at}/${c.pose}`).sort();
-  const drawn = async (room, list) => { const svg = await text(`../illustrated/images/${scenes.find(s => s.room === room).key}-morning.svg`); for (const figure of list) { const [who, at, pose] = figure.split('/'); assert.equal(svg.includes(`data-who="${who}" data-at="${at}" data-pose="${pose}"`), !(pose === 'shot' && BELOW.includes(room)), `${figure} in ${room}`); } };
+  const drawn = async (room, list) => { const svg = await text(`../illustrated/images/${scenes.find(s => s.room === room).key}-morning.svg`); for (const figure of list) { const [who, at, pose] = figure.split('/'); assert(svg.includes(`data-who="${who}" data-at="${at}" data-pose="${pose}"`), `${figure} in ${room}`); } };
   const major = cast(12, '69BF', [LESTRADE, MAJOR, WATSON]); assert.deepEqual(major, ['0/standing/alone', `${LESTRADE}/standing/armed`, `${WATSON}/standing/alone`, `${MAJOR}/ground/shot`]); await drawn(12, major);
   for (const room of SHOTS) for (const pointer of room === 30 ? ['6B79'] : ['75D2', '759C']) for (const holmes of [0, 1, OLD_MAN]) {
     const list = cast(room, pointer, pointer === '759C' ? [WATSON] : [WATSON, BASIL], holmes); assert.deepEqual(list, [`${holmes}/ground/shot`, `${WATSON}/ground/kneeling`, `${BASIL}/standing/armed`]); await drawn(room, list);
