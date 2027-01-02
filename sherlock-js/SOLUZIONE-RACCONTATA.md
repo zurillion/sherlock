@@ -539,7 +539,8 @@ otto sequenze casuali diverse: otto vittorie su otto, tutte mercoledì alle
 20:12. La partita del racconto è stata poi rigiocata comando per comando sul
 programma originale del 1984, nell’emulatore, accanto alla ricostruzione
 (`tools/lockstep.mjs`): stessi testi, stesse estrazioni, stesso stato del mondo
-per tutti i 567 comandi, e la stessa vittoria.
+per tutti i 567 comandi, e la stessa vittoria. Lo stesso vale per altre due delle
+otto, di 568 e 572 comandi.
 
 Nell’originale le stanze buie sono buie davvero: senza la lampada la stanzetta
 dietro la libreria non mostra nulla. La versione illustrata per ora lascia
