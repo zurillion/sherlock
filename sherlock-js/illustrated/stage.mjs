@@ -1,6 +1,6 @@
 // What the picture must show for a state of the game. Presentation only: it
 // reads the state and the entities, and never changes them.
-import { entersAt, fallsAt } from './ending.mjs';
+import { entersAt, shotAt } from './ending.mjs';
 
 /** The rules of the original that the illustrated version changes. `darkness: false` is its modern night: one sees everywhere, also without the lamp. */
 export const RULES = { darkness: false };
@@ -104,11 +104,15 @@ export function stillHere(state, entities, groups) {
   }
   return all;
 }
-/** The people of the game with who comes in for its last words, where Holmes is, and without who is shot there: the text says so, and the rules move nobody (ending.mjs). */
+/** The people of the game with who comes in for its last words, where Holmes is: the text says so, and the rules move nobody (ending.mjs). */
 function atTheEnd(state, entities) {
-  const who = entersAt(state.game_over), dead = fallsAt(state.game_over); if (who === null && dead === null) return entities; const all = [...entities];
-  if (who !== null) all[who] = { ...entities[who], person: true, rooms: [state.room], parent: rideOf(entities[state.player_id]) };
-  if (dead !== null) all[dead] = { ...entities[dead], rooms: [], parent: null }; return all;
+  const who = entersAt(state.game_over); if (who === null) return entities;
+  const all = [...entities]; all[who] = { ...entities[who], person: true, rooms: [state.room], parent: rideOf(entities[state.player_id]) }; return all;
+}
+/** Four of the endings are a shot: who is dead is on the ground, who has fired still has the gun in his hand, and Watson is on his knees beside Holmes. */
+function afterTheShot(cast, { game_over: over, player_id: holmes }) {
+  const shot = shotAt(over, holmes); if (!shot) return cast;
+  return cast.map(c => c.who === shot.dies ? { who: c.who, at: 'ground', pose: 'shot' } : c.who === shot.by ? { who: c.who, at: 'standing', pose: 'armed' } : c.who === WATSON && shot.dies === holmes ? { who: WATSON, at: 'ground', pose: 'kneeling' } : c);
 }
 
 /** `scenes` is the list in images/scenes.json. For the rules a street at night is
@@ -118,7 +122,7 @@ export function stageOf(state, entities, scenes, light = lightOf(state.clock)) {
   entities = atTheEnd(state, entities);
   // Whoever has got into a cab or a train sees its inside, also while it stands still.
   const { parent } = entities[state.player_id], police = parent === POLICE, cab = police || CABS.includes(parent) ? parent : null, line = lineOf(parent), moving = [TRAVELLING, UNDERGROUND, COUNTRY, SHUNTED, CHASE].includes(state.room);
-  const scene = scenes.find(s => s.room === (police ? CHASE : cab !== null ? TRAVELLING : line ?? state.room)) ?? null, cast = castOf(state, entities, cab ?? (line && parent), cab === null || police ? 'train' : 'cab', light);
+  const scene = scenes.find(s => s.room === (police ? CHASE : cab !== null ? TRAVELLING : line ?? state.room)) ?? null, cast = afterTheShot(castOf(state, entities, cab ?? (line && parent), cab === null || police ? 'train' : 'cab', light), state);
   return {
     key: scene?.key ?? null, name: state.name, light,
     hour: state.clock.hour, minute: state.clock.minute,

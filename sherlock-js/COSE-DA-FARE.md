@@ -62,6 +62,10 @@ testuale, e forse nemmeno la tastiera.
 - [x] **Chi è nel cab con Holmes**, difetto trovato da chi gioca il 2 gennaio 2027: senza Watson, Lestrade stava in mezzo e più indietro. Ora gli siede accanto.
 - [x] **La fine della partita**, idea di chi gioca, del 2 gennaio 2027: chi dice le ultime parole resta nell’immagine, ovunque sia Holmes, e poi compare
   «GAME OVER» o «Congratulazioni!» con i pulsanti per riprovare o caricare una partita ([La fine della partita](illustrated/README.md#la-fine-della-partita)).
+  - [x] **Chi spara e chi cade**, chiesto da chi gioca il 2 gennaio 2027: il maggiore ucciso da Lestrade, Holmes ucciso da Basil nei suoi tre aspetti,
+    e Watson in ginocchio accanto a lui ([le figure](illustrated/characters.md#chi-spara-e-chi-cade-nei-finali)).
+  - [ ] Nell’ingresso e nella biblioteca di Camden Street il corpo non si vede: il pavimento è troppo corto. Ci starebbe un Holmes caduto a sedere
+    contro il muro, che è un disegno nuovo. Da decidere con chi gioca.
 - [x] **Il buio senza lampada**, difetto trovato da chi gioca il 1º gennaio 2027: di sera Baker Street è buia, e senza lampada non si entrava a
   prenderla. Ora la versione illustrata ha sempre la notte moderna, in cui si vede dappertutto
   ([I luoghi bui di notte](LUOGHI-BUI.md#le-due-notti)).

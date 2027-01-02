@@ -336,6 +336,18 @@ Il gioco racconta in una riga che il maggiore stordisce l’agente da dietro, e 
 | **Il bastone pesante** | È quello che il maggiore ha sempre: un bastone appesantito col piombo c’è in *Silver Blaze* |
 | **Nostro** | La fiaschetta di Straker, di vetro in un fodero di cuoio; lui in ginocchio dietro l’agente; il salto del maggiore; il lampo, le stelline, la scia del bastone e la polvere del colpo, presi dai fumetti; il modo in cui gli agenti portano i corpi, in braccio e a piedi. Non abbiamo cercato fonti su come si portava via un corpo in campagna |
 
+### Le armi dei finali
+
+Raccolto il 2 gennaio 2027. Il gioco dice solo che il maggiore e Basil tirano fuori *a gun*, e Lestrade *his revolver*: i modelli li abbiamo scelti noi.
+
+| Chi | Arma | Che cosa è documentato | Che cosa è nostro |
+| --- | --- | --- | --- |
+| Lestrade | Webley «Metropolitan Police», calibro .450 | Canna di due pollici e mezzo, sei colpi, impugnatura di noce zigrinata con l’anello, acciaio brunito. Nel 1884 il ministero ne ordinò circa mille, per i poliziotti che la volevano ([American Rifleman](https://www.americanrifleman.org/content/i-have-this-old-gun-webley-metropolitan-police-revolver)). Erano per chi faceva la ronda di notte nei quartieri esterni ([un giornale del 1884](https://dynamic-rsnz.natlib.govt.nz/newspapers/THS18841215.2.18), [Historic UK](https://historic-uk.com/HistoryUK/HistoryofBritain/Firearms-in-the-British-Police-Force)) | Che ne avesse una un ispettore in borghese: sugli investigatori non abbiamo trovato nulla. La rivoltella però gliela dà il gioco |
+| Basil | Webley «British Bull Dog», nichelata, con l’impugnatura chiara | Dal 1872; canna di due pollici e mezzo, cinque colpi; brunita o nichelata, impugnatura di noce, avorio o madreperla ([American Rifleman](https://www.americanrifleman.org/content/p-webley-son-british-bull-dog)). Fatta per la tasca del cappotto ([Wikipedia](https://en.wikipedia.org/wiki/British_Bull_Dog_revolver)) | La scelta: piccola e vistosa, da dandy |
+| Il maggiore | Pistola Lancaster a quattro canne | La compravano di tasca propria gli ufficiali inglesi in India e in Africa ([Wikipedia](https://en.wikipedia.org/wiki/Lancaster_pistol)). Canne di sei pollici e un quarto, acciaio brunito, noce zigrinata ([un esemplare all’asta](https://www.rockislandauction.com/detail/85/303/charles-lancaster-four-barrel-thorn-patent-pistol-in-476-cf)) | La scelta: il maggiore ha già addosso un artiglio di tigre, e l’India torna. La lunghezza intera, 27 centimetri, è una nostra stima |
+
+*Nostri* anche: come cadono e dove, la mano di Watson sulla spalla e quella sul cuore, la sigaretta di Basil. Non abbiamo cercato fonti su come cade chi è colpito.
+
 ### Il viso di Watson
 
 Raccolto il 31 dicembre 2026 su richiesta di chi gioca. Il disegno non è cambiato.
@@ -572,6 +584,7 @@ Anche dove il gas c’è, i ricchi lo trovano crudo e preferiscono olio e candel
 
 | Data | Aggiunta |
 | --- | --- |
+| 2 gennaio 2027 | Chi spara e chi cade nei finali: le tre armi, con le fonti sui modelli. Il gioco non li nomina: la scelta è nostra, ed è detto lì |
 | 1º gennaio 2027 | Il colpo del maggiore e il soccorso di Straker al cancello dei Jones, con la fonte del brandy; gli agenti con i corpi in braccio. Che cosa è nostro è detto lì |
 | 1º gennaio 2027 | Che cosa sta a destra e che cosa a sinistra, con le fonti su fede, fascia di servizio, abbottonature, fiore e veste cinese. Cravatte corrette. La donna sul divano ora è bocconi. Nel cortile di Basil sono spostati pompa, gabinetto, bucato, tinozza e botte |
 | 1º gennaio 2027 | Le mani, rifatte tutte e diverse per ogni personaggio. Aggiunti il passo di Doyle sulle dita di Holmes e la fonte delle misure |

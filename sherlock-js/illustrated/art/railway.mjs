@@ -176,10 +176,10 @@ export function shed(T, R, { skip, things, without } = {}) {
   const e = T.s.camera, far = Math.abs(e.yaw) > 90 ? 'S' : 'N'; T.floor = R.z; end(T, R, far); vault(T, R); ground(T, R); walls(T, R, skip, without); for (const S of R.stairs ?? []) stair(T, R, S); for (const B of R.bridges ?? []) bridge(T, R, B); things?.(T);
 }
 const halo = (s, { at, k }) => { s.pool(at, k * 1.1, k * 1.1, '#ffdf9a', .6); s.pool(at, k * .3, k * .3, '#fffbe2', .9); };
-export function platformScene(id, title, plan, { bed, people, things, sun = [.12, -.1, .98], air = '#e0cc9a', haze = 95, skip }) {
+export function platformScene(id, title, plan, { bed, people, over, things, sun = [.12, -.1, .98], air = '#e0cc9a', haze = 95, skip }) {
   const R = plan.RAILWAY; return light => {
     const night = light === 'night', s = new Scene({ camera: plan.view(id), seed: id, cull: true }), T = new Town(s, { night, sun, seed: id, haze, air, dusk: '#4a5a9e', most: .7 }), m = s.camera.cx; s.raw(`<rect width="1600" height="720" fill="${hue('#cdbb8c', '#26305e')}"/>`);
-    shed(T, R, { skip, things }); const seen = trains(T, R, bed); T.people(people, { z: R.z }); T.paint(); byTrain(T, R, bed); const lamps = T.lamps; if (night) { uncovered(s, lamps); uncovered(s, s.glows); }
+    shed(T, R, { skip, things }); const seen = trains(T, R, bed); T.people(people, { z: R.z, over }); T.paint(); byTrain(T, R, bed); const lamps = T.lamps; if (night) { uncovered(s, lamps); uncovered(s, s.glows); }
     const on = lamps.filter(l => (l.seen ?? 1) > .3), train = (key, draw) => s.group({ 'data-train': key, display: 'none' }, draw);
     if (!night) {
       // From the glass of the roof: pale at dawn, and with the sun on the other side after noon.

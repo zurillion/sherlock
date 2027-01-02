@@ -389,6 +389,20 @@ Non fanno parte dello sfondo: per il gioco sono **oggetti**, e nell’immagine h
   sotto le ginocchia, e l’elmetto in testa. La testa di lei è sulla spalla dell’agente, girata verso di lui: il viso non si vede. La donna del
   divano è avvolta nel lenzuolo, Mrs Brown nel suo scialle. Che li portino così è nostro: il gioco dice solo che li prendono.
 
+## Chi spara e chi cade, nei finali
+
+In quattro finali qualcuno spara ([quali, e dove](README.md#la-fine-della-partita)). Le figure sono del 2 gennaio 2027, chieste e approvate da chi gioca.
+Niente sangue e niente ferite: gli occhi sono chiusi.
+
+- **Il maggiore**: supino, la pancia in alto, il soprabito aperto. Ha perso la bombetta, il bastone e la pistola che aveva tirato fuori.
+- **Holmes**: supino, la mantellina distesa sulle spalle e sulle braccia, una mano guantata sul cappotto, il bastone per terra. Da cinese ha la
+  treccia sul pavimento; da vecchio ha perso il cappello.
+- **Watson**: in ginocchio dietro di lui, a capo chino, una mano sulla spalla e una sul petto. La bombetta è per terra.
+- **Lestrade**: in piedi, la rivoltella puntata, niente taccuino.
+- **Basil**: in casa con la giacca di velluto, la pistola in una mano e la sigaretta nell’altra, come se niente fosse; a Victoria e nel cortile
+  davanti a casa è vestito da strada, con il bastone.
+- **Le tre armi** sono diverse: [da dove vengono](ACCURATEZZA-STORICA.md#le-armi-dei-finali). Il gioco non dice mai quali siano.
+
 ## Uno in braccio all’altro
 
 La gag funziona se nessuno dei due la trova strana. Watson siede di traverso

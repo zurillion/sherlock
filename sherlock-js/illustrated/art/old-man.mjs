@@ -62,7 +62,7 @@ export function trunk(f, { lean = 0, low = -66 } = {}) {
 const seam = f => f.line([[-23, .6], [-17.8, -5.4], [-16.4, -13]], { sw: .42, op: .85 });
 
 /** Whiskers, spectacles and hat over the face of Holmes. The moods are the ones of the face. */
-export function oldHead(f, mood = {}) {
+export function oldHead(f, { bare = false, ...mood } = {}) {
   const up = (mood.brow ?? 0) * .7;
   // Long hair behind the ear, down to the collar.
   const hair = f.shape([[-3.4, 19], [-9.2, 19], [-11, 14], [-11.4, 8], [-12, 3], [-13.6, -.6, 1], [-11.2, -.2], [-10.8, -3.4, 1], [-8.8, -1.4], [-7.6, -4, 1], [-5.6, -.6], [-3.6, 3], [-3, 9]], ASH, { sw: .52 });
@@ -83,14 +83,20 @@ export function oldHead(f, mood = {}) {
   f.raw(`<ellipse cx="7.3" cy="-12.7" rx="1.35" ry="2.15" fill="rgba(214,230,226,.3)" stroke="${INK}" stroke-width=".46"/>`);
   nose(f);
   f.raw(`<ellipse cx="2.45" cy="-12.8" rx="2.4" ry="2.5" fill="rgba(214,230,226,.3)" stroke="${INK}" stroke-width=".5"/>`); f.line([[4.75, 13.4], [5.6, 13.9], [6.3, 13.2]], { sw: .5 }).line([[.1, 13.2], [-1.8, 13.1], [-4.2, 12.8]], { sw: .5 }).line([[1.1, 13.9], [2.2, 14.6]], { sw: .4, stroke: '#ffffff', op: .8 });
-  // The hat, down on the forehead: its shadow, crown, band and the limp brim.
-  f.put({ x: -.3, y: 1.5, turn: 1 }, () => {
+  if (bare) return crownHair(f); f.put({ x: -.3, y: 1.5, turn: 1 }, () => felt(f));
+}
+/** The hat, down on the forehead: its shadow, crown, band and the limp brim. */
+export function felt(f) {
   f.shape([[-3, 18.4], [-1.2, 15.9], [3, 16], [7.4, 15.8], [7.9, 18.4]], SHADE, { sw: 0, op: .2 });
   const hat = f.shape([[-9.6, 17.4], [-10.2, 21.6], [-9, 26.4], [-5.8, 28.6], [-2.6, 27.6], [.2, 26.5], [3.2, 28], [6.4, 26.8], [8.2, 22.6], [8.6, 17.8], [0, 17]], FELT, { sw: .6 }); f.shade(hat, [[-12, 30], [-6, 29], [-5.6, 23], [-6, 15], [-12, 15]], { op: .45, sw: .6 });
   f.lines([[[-4.2, 28], [-2, 25.6], [.4, 24.4], [2.6, 25.4], [3.6, 27.6]], [[-1.6, 25], [-1.8, 22.8]], [[6, 24.6], [6.8, 22.4]]], { sw: .42, op: .85 }); f.shape([[-9.8, 21.4], [-4, 20.6], [2, 20.5], [8.4, 21.3], [8.6, 17.6], [0, 16.8], [-9.7, 17.6]], '#241812', { sw: .45 });
   const brim = f.shape([[-17, 13.4], [-15.4, 16.2], [-11.6, 18.6], [-6, 18.5], [0, 17.9], [6, 18.6], [10.6, 18.6], [14.6, 15.8], [16.2, 12.2], [13, 13.2], [8.6, 15.4], [3, 16.3], [-3, 16], [-8.4, 14.8], [-13, 13]], FELT, { sw: .6 });
   f.shade(brim, [[-18, 12], [-13, 14.4], [-8, 16], [-2, 17], [4, 17.2], [10, 16.2], [17, 13], [14, 10], [-14, 9]], { op: 0, tone: .26, sw: .6 }); f.line([[-14.8, 15.6], [-11, 17.6], [-6, 17.4]], { sw: .34, stroke: '#8b7355', op: .8 });
-  });
+}
+/** What is under it: the wig, thin on the top. */
+function crownHair(f) {
+  const h = f.shape([[-1.5, 18.6, 1], [.6, 20.4], [3.8, 20.8], [6.4, 19.6], [7.5, 18.2, 1], [7.4, 21], [4.4, 24], [0, 25.2], [-5, 24.2], [-9, 20.6], [-10.6, 15.4], [-8, 16.6], [-4.6, 17.8]], HOAR, { sw: .56 }); f.shade(h, [[-13, 26], [-7, 25], [-6, 20], [-7, 14], [-13, 14]], { op: .3, tone: .13, sw: .56 });
+  f.lines([[[5.8, 21], [1, 23], [-4.6, 21.6], [-8.6, 17.6]], [[3.4, 22.8], [-1.6, 24], [-6.4, 22.2]], [[1, 21], [-3.4, 20.4], [-7, 18]]], { sw: .34, op: .7 });
 }
 
 /** The collar that goes round the neck and runs on into the lapels, crossed on the chest. `behind` first,

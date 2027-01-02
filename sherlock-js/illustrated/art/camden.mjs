@@ -5,7 +5,7 @@
 import { fan, feathers, lantern } from './basil.mjs';
 import { heavy } from './brown.mjs';
 import { BLUE, BRASS, BUST, CHINA, COPPER, IRON, LINEN, PICTURES, PINE, bed, bookcase, books, bottle, bucket, candle, chair, desk, dresser, flowers, frame, hearth, ink, lamp, mirror, pad, pedestal, pegs, plant, plates, pot, range, rug, sheets, sideboard, sink, stool, table, tea, toilet, wardrobe, wing } from './furniture.mjs';
-import { DRESS, LOOKS, breast, stand } from './interior.mjs';
+import { DRESS, ENDS, LOOKS, breast, stand } from './interior.mjs';
 import { INK, arc, dark, dice, pale, ring, trace } from './kit.mjs';
 
 const BLACK = '#2a222b', GOLD = '#d9a441', STRAW = '#d9c48c', PLUM = '#7c3a6a', hang = (v, side, c, z, w, h, what, o) => v.hang(side, c, (p, t) => frame(p, t(c) - w / 2, z, w, h, PICTURES[what], { color: BLACK, cord: .12, ...o }));
@@ -95,3 +95,5 @@ const BASIL = (...at) => ({ who: 6, at, dress: 'home' }), TRICIA = (...at) => ({
 stand(33, [1.3, 1.75], [.52, 2.62], [1.9, 1.9], null, BASIL(1.12, 2.86), TRICIA(.95, 2.3)); stand(34, [.78, 5.25], [1.62, 5.85], [1, 7.55], null, BASIL(1.15, 6.9), TRICIA(1.3, 5.3));
 stand(35, [4.35, 2.4], [5.75, 2.15], [3.9, 2.9], null, BASIL(4, .95), TRICIA(4.35, 3.5)); stand(36, [-.2, 8.85], [1.25, 8.75], [1.15, 11.15], null, BASIL(1.62, 10.75), TRICIA(-.3, 10.98));
 stand(37, [-3.35, 2.1], [-1.4, 3.6], [-1.2, 4.4], null, BASIL(-1.5, 1.6), TRICIA(-2.4, .8)); stand(38, [4.5, 6.15], [3.2, 7.25], [5.75, 6.2], null, BASIL(3.4, 6.65), TRICIA(6.2, 5.7));
+// Where Basil shoots Holmes, whoever comes in by the window or is still here when he is back. In the hall and in the library the floor that is free is all below the picture, and so is he who lies there.
+Object.assign(ENDS, { 33: { watson: [.7, 2.75], basil: [1.5, 2.8, true] }, 34: { holmes: [1.27, 7], basil: [1.62, 7.7, true] }, 35: { holmes: [3.55, 1.3, 25], basil: [3.55, 2.75, true] }, 36: { holmes: [1.25, 10.8, -35], basil: [1.6, 8.8, true] }, 37: { holmes: [-3.6, 1], basil: [-.95, 3.1] }, 38: { watson: [4.75, 6.2], basil: [3.4, 6.65, true] } });

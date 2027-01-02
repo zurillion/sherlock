@@ -2,7 +2,7 @@
 // his own things upstairs, where the original shows magenta walls, a grand piano and a gramophone.
 import { BLUE, BRASS, BUST, CHINA, COPPER, IRON, LINEN, OAK, PICTURES, PINE, bed, bookcase, books, bottle, candle, chair, chest, couch, frame, gramophone, grandPiano, hearth, jar, jug, lamp, mantelClock, mirror, pad, pedestal, pegs, plant, plates, range, rod, rug, sheets, stool, table, tea, trunk_, wing } from './furniture.mjs';
 import { asleep } from './cast.mjs';
-import { DRESS, LOOKS, breast, stand } from './interior.mjs';
+import { DRESS, ENDS, LOOKS, breast, stand } from './interior.mjs';
 import { INK, arc, dark, dice, pale, ring, trace } from './kit.mjs';
 import { safe } from './safe.mjs';
 
@@ -87,3 +87,5 @@ function unmade(p, h, l, { quilt, sheet }) {
   asleep(s, 6, 76, neck, +(Math.atan2(a[1] - b[1], a[0] - b[0]) * 57.29578).toFixed(1), () => { cloth(-h - .03, h + .05, -l + .06, EDGE, .26, (x, y, u) => over(x, y) - (u < .04 || u > .96 ? .05 : 0), quilt, 9, 18, .7); fold(); });
 }
 export { fan, feathers, lantern, screen };
+// Who opens the safe on Monday: Basil comes in from the lounge, and shoots.
+ENDS[58] = { holmes: [8.75, -8.15], basil: [6.4, -10, true] };

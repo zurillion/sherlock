@@ -7,7 +7,7 @@
 // (lens.mjs) puts him there. What is less good costs more; there is more than one place, for when somebody is in the way.
 import { BEHIND as BACK, inTheWay, poseFor as bend } from '../lens.mjs';
 import { LEVELS, reach } from './lens.mjs';
-import { rests } from './pile.mjs';
+import { OVER, rests } from './pile.mjs';
 
 const RADIUS = .24, GLASS = Object.fromEntries(LEVELS.map(l => [l, reach('street', l).map(v => v / 100)])), TALL = { high: 1.8, mid: 1.62, low: 1.15 }, FEET = { high: [-.16, .16], mid: [-.18, .2], low: [-.6, .6] }, BEHIND = Object.fromEntries(Object.entries(BACK).map(([pose, d]) => [pose, d / 100])), poseFor = (low, high) => bend(low * 100, high * 100);
 /** What one does not climb over, in the open air. */
@@ -49,7 +49,7 @@ export function mark(s, id, at, side, pose, { slot, cost = 0, i = s.out.length }
  *  `open`: outside, where a wall is not to be passed; `more`: things that have no name in the drawing, { id, part } or { id, near(x, y), low, high } or { id, points, parts };
  *  `avoid`: where something else may stand, [[foot], z]. */
 export function spots(s, pile, { floor, start, people = [], open = false, more = [], rooms = null, avoid = [] }) {
-  const eye = s.camera.at, list = pile.painted, plan = (x, d) => [eye[0] + x * s.cos + d * s.sin, eye[1] - x * s.sin + d * s.cos], seen = ([x, y], z) => s.view([x, y, z]);
+  const eye = s.camera.at, list = pile.painted.filter(p => p.name !== OVER), plan = (x, d) => [eye[0] + x * s.cos + d * s.sin, eye[1] - x * s.sin + d * s.cos], seen = ([x, y], z) => s.view([x, y, z]);
   const parts = list.filter(p => !/^person/.test(p.name)), folk = list.filter(p => /^person/.test(p.name)), solids = [...parts.flatMap(p => (p.all ?? [p]).map(q => ({ ...q, of: p }))), ...avoid.map(([foot, z]) => ({ foot, z, of: { name: 'avoid' } }))], bars = open ? solids.filter(q => BARRIER.test(q.of.name)) : [];
   const here = seen(start, floor(...start) ?? 0), covers = drawn(s);
   const things = new Map(); for (const { id, slot, i, end, points } of s.named) { const key = `${id} ${slot ?? ''}`, part = list.findLast(p => p.from <= i && i < p.to), pts = points.filter(v => v[1] > .3); if (!part || !pts.length) continue; const t = things.get(key) ?? { id, slot, points: [], parts: new Set() }; t.points.push(...pts); t.parts.add(part); t.drawn ||= covers.shown(points, end); things.set(key, t); }

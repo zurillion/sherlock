@@ -160,10 +160,12 @@ export function elevenCarrying(f) {
   const under = (s, from) => reach(f, s, (end, z) => tube(f, [from, ...end], NAVY, { tone: .3, sleeve: 'whole', end: z }), SHORT);
   carried(f, 'tricia', () => under(far, [14, 106, 5.8])); under(near, [-29, 116, 5.8]); hand(f, far);
 }
+/** The boot of who lies on his back, from the side; origin at the ankle. */
+export const toesUp = (f, x, y, turn, fill = BLACK) => f.put({ x, y, turn }, () => { const b = f.shape([[-4.6, 9, 1], [4.4, 9, 1], [4.8, 3], [10, -1], [17, -3], [19.6, -6], [18.8, -8.6, 1], [-5.4, -8.6, 1], [-6, -3]], fill); f.shade(b, [[-8, 10], [-1.4, 10], [-2, -4], [20, -6], [20, -10], [-8, -10]], { op: 0, tone: .3 }); f.line([[-5.2, -7], [6, -7.2], [18.8, -7]], { sw: .45, stroke: '#8b8f9c' }).lines([[[2.4, 1.4], [5.6, .4]], [[4, -.8], [7.6, -1.4]]], { sw: .45, stroke: '#8b8f9c' }); });
 /** On the ground: his legs, and his trunk. */
 function fallenLegs(f) {
   // The far leg and the near one: the boots fall outwards.
-  const boot = (x, y, turn) => f.put({ x, y, turn }, () => { const b = f.shape([[-4.6, 9, 1], [4.4, 9, 1], [4.8, 3], [10, -1], [17, -3], [19.6, -6], [18.8, -8.6, 1], [-5.4, -8.6, 1], [-6, -3]], BLACK); f.shade(b, [[-8, 10], [-1.4, 10], [-2, -4], [20, -6], [20, -10], [-8, -10]], { op: 0, tone: .3 }); f.line([[-5.2, -7], [6, -7.2], [18.8, -7]], { sw: .45, stroke: '#8b8f9c' }).lines([[[2.4, 1.4], [5.6, .4]], [[4, -.8], [7.6, -1.4]]], { sw: .45, stroke: '#8b8f9c' }); });
+  const boot = (x, y, turn) => toesUp(f, x, y, turn);
   boot(82, 17, 78); tube(f, [[6, 18, 7], [40, 18, 6.4], [74, 17, 5.6]], TROUSER, { tone: .3 });
   boot(80, 6, 58); tube(f, [[4, 9.4, 8], [40, 9, 7], [73, 5.6, 6]], TROUSER); f.lines([[[12, 13], [40, 12.4], [70, 8.6]], [[34, 5], [38, 9], [37, 14]], [[41, 4], [44, 8.4]]], { sw: .42, stroke: SHEEN, op: .7 });
 }

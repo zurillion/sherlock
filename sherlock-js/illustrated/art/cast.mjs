@@ -12,6 +12,8 @@
 //              the ground, and "hurt", when he is on his feet again; for both of them "carrying", with one of
 //              the dead in their arms. Two people are in one drawing, under the name of who does it, while the Major,
 //              "raised" and then "struck", hits the policeman, and Straker, "reviving", brings him round (acts.mjs)
+//              When a game ends with a shot: "shot", who is dead, "armed", who has fired, and "kneeling", Watson, in two
+//              pieces, one before and one after the body (ending.mjs says when)
 //   data-paper Watson with the Daily Chronicle in his hands, or without
 //   data-dress what Holmes wears on his feet, "home" or "indoors", where it is not the coat of the street:
 //              the page needs it to put in his place who looks through the lens (lens.mjs)
@@ -20,14 +22,16 @@ import { Figure } from './figure.mjs';
 import { ASLEEP, LOUNGING, PASSENGER, RIDING, STANDING, SITTING } from './bodies.mjs';
 import { ring } from './kit.mjs';
 import { APART, revived, struck } from './relief.mjs';
+import { BESIDE, basilArmed, basilArmedStreet, chineseFallen, holmesFallen, kneeling, lestradeArmed, majorFallen, oldFallen } from './shot.mjs';
 
 const WHO = { 0: 'holmes', 1: 'china-man', 100: 'old-man', 3: 'watson', 2: 'lestrade', 4: 'straker', 5: 'daphne', 6: 'basil', 7: 'major', 8: 'gardener', 9: 'cook', 10: 'maid', 11: 'eleven', 12: 'twelve', 13: 'tricia', 95: 'jones', 104: 'german' }, HOLMES = [0, 1, 100], WATSON = 3, MIDDLE = [2, 6, 7, 13, 95, 104];
 /** Who has more than one pose on their feet, besides "alone": each is a figure of its own. */
 const MOODS = { 5: ['sobbing', 'night'], 11: ['hurt', 'carrying'], 12: ['carrying'] };
 
-function place(s, id, at, flip, attributes, draw, under = () => {}, frame) {
+/** `along`: where a metre to his right goes in the picture, for who lies a little askew. */
+function place(s, id, at, flip, attributes, draw, under = () => {}, frame, along) {
   const [x, y] = s.project(at), k = s.scale(at) / 100, f = new Figure(id); f.back = flip; if (frame) f.at = (...p) => { const q = s.project(frame(...p)); return [(q[0] - x) / (flip ? -k : k), (y - q[1]) / k]; }; draw(f); if (!f.out.length) return;
-  s.group({ ...attributes, display: 'none' }, () => { under(); s.raw(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})">${f.svg()}</g>`); });
+  s.group({ ...attributes, display: 'none' }, () => { under(); s.raw(`<g transform="${along ? `matrix(${(along[0] / 100).toFixed(4)} ${(along[1] / 100).toFixed(4)} 0 ${k.toFixed(4)} ${x.toFixed(1)} ${y.toFixed(1)})` : `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(4)} ${k.toFixed(4)})`}">${f.svg()}</g>`); });
 }
 const papers = (who, draw) => who === WATSON ? [true, false].forEach(draw) : draw(undefined);
 const sheet = paper => paper === undefined ? {} : { 'data-paper': paper ? 'yes' : 'no' };
@@ -64,6 +68,24 @@ export const BLOW = APART / 100;
 export function blow(s, [x, y], z = 0) {
   const at = u => [x + u * s.cos, y - u * s.sin]; for (const pose of ['raised', 'struck']) place(s, `w7${pose[0]}`, [...at(-.5), z], false, { 'data-who': 7, 'data-at': 'gate', 'data-pose': pose }, f => struck(f, pose === 'struck'),
     () => { for (const u of [-BLOW, 0]) s.poly(ring(...at(u), pose === 'struck' && u ? .28 : .34, .2, 28).map(p => [...p, z + .003]), { fill: '#100a0c', op: .42 }); });
+}
+
+/** Who falls and who has fired, when a game ends with a shot: parts for a pile, each [foot, [how low, how high], draw], in the places where it can happen.
+ *  `holmes`, whoever he is today, or `major`: the middle of who lies there, and by how many degrees he is askew, his head nearer to us; Watson is on his knees beyond him.
+ *  Who has the gun: [x, y, turned to the left]. Both may say how high the ground is there. Where the floor that one sees is too little for a body, he is below the picture, and there is only `watson`, [x, y], who looks down at him. */
+export function shots(s, { holmes, major, watson, basil, lestrade, dress = 'home' }, z = 0) {
+  const parts = [], shade = (x, y, h, a, b, turn = 0) => { const c = Math.cos(turn), d = Math.sin(turn); s.poly(ring(0, 0, a, b, 36).map(([u, v]) => point([x, y], u * c - v * d, u * d + v * c)).map(p => [...p, h + .003]), { fill: '#100a0c', op: .42 }); };
+  /** A point so far to the right of another, as we see it, and so far beyond. */
+  const point = ([x, y], u, v = 0) => [x + u * s.cos + v * s.sin, y - u * s.sin + v * s.cos];
+  const kneels = (part, [x, y], h, under) => place(s, `w3k${part[0]}`, [x, y, h], false, { 'data-who': WATSON, 'data-at': 'ground', 'data-pose': 'kneeling' }, f => kneeling(f, part, 0), under);
+  const down = ([x, y, askew = 0, h = z], bodies, by) => {
+    const turn = askew * Math.PI / 180, at = (u, v = 0) => point([x, y], u * Math.cos(turn) - v * Math.sin(turn), u * Math.sin(turn) + v * Math.cos(turn)), [a, b] = [-.5, .5].map(u => s.project([...at(u), h])), along = [b[0] - a[0], b[1] - a[1]];
+    const knees = part => kneels(part, at(BESIDE / 100), h, () => part === 'base' && shade(...at(-.06, .2), h, .56, .26, turn));
+    parts.push([[[-1, 0], [1, 0], [by ? -.1 : 0, by ? .6 : .3]].map(q => at(...q)), [h, h + (by ? 1 : .46)], () => { if (by) knees('base'); for (const [who, draw] of bodies) place(s, `w${who}f`, [x, y, h], false, { 'data-who': who, 'data-at': 'ground', 'data-pose': 'shot' }, draw, () => shade(x, y, h, 1.02, .3, turn), undefined, askew ? along : undefined); if (by) knees('front'); }]);
+  };
+  const armed = (who, [x, y, flip = false, h = z], draw) => parts.push([ring(x, y, .24, .24, 8), [h, h + 1.9], () => place(s, `w${who}g`, [x, y, h], flip, { 'data-who': who, 'data-at': 'standing', 'data-pose': 'armed' }, draw, () => shade(x, y, h, .34, .2))]);
+  if (holmes) down(holmes, [[0, holmesFallen], [1, chineseFallen], [100, oldFallen]], true); if (watson) parts.push([ring(...watson, .4, .3, 8), [z, z + 1], () => ['base', 'front'].forEach(part => kneels(part, watson, z))]); if (major) down(major, [[7, majorFallen]], false);
+  if (basil) armed(6, basil, dress === 'home' ? basilArmed : basilArmedStreet); if (lestrade) armed(2, lestrade, lestradeArmed); return parts;
 }
 
 /** Everybody who can sit in an armchair. `frame` turns a point of the chair, (towards its near

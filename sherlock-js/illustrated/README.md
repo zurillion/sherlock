@@ -336,7 +336,19 @@ fumetto, compare un cartello. Idea di chi gioca, del 2 gennaio 2027.
 - **Chi entra**: due testi dicono che qualcuno arriva dove si trova Holmes, in qualunque luogo sia, anche in un cab in corsa: Lestrade nella notte fra
   lunedì e martedì, verso l’una (`$6A26`), e Basil nelle sue due case (`$759C`). Il programma lo scrive e non sposta nessuno. Qui entra davvero nell’immagine, e ci resta.
   Per questo Lestrade ha un posto anche nelle cinque stanze di Baker Street, e Basil nella sua biblioteca.
-- **Chi cade**: nel testo in cui Lestrade spara al maggiore (`$69BF`), lui non resta in piedi. Il corpo non è disegnato.
+- **Chi cade**: in quattro testi qualcuno spara, e da quel momento l’immagine lo mostra. Chi è stato colpito è a terra, chi ha sparato ha ancora
+  l’arma in mano. Chiesto da chi gioca il 2 gennaio 2027.
+
+| Testo | Che cosa succede | Dove |
+| --- | --- | --- |
+| `$69BF` | Lestrade spara al maggiore | Slater Street (12) |
+| `$75D2`, `$759C` | Basil spara a Holmes | La casa di Camden Street (33–39) e la biblioteca di Leatherhead (58) |
+| `$6B79` | Basil spara a Holmes | Victoria, il primo binario (30) |
+
+Holmes cade vestito com’è: da sé, da cinese o da vecchio. Se Watson è lì, gli si inginocchia accanto. Il gioco non lo dice: è nostro.
+Nell’ingresso (33) e nella biblioteca (38) di Camden Street il pavimento in vista è troppo corto per un uomo disteso: il corpo è sotto il bordo
+dell’immagine, e si vedono Basil con l’arma e Watson chino. I posti sono in `ENDS` e `FALLEN`, nei file dei luoghi; le figure in `art/shot.mjs` e `art/guns.mjs`.
+
 - **Dove sta il cartello**: dove copre meno le facce. Ricaricando la pagina c’è ancora, e c’è anche con i fumetti spenti e dopo TURBO.
 - **Nel gioco non cambia nulla**: `ending.mjs` guarda solo con quale testo il motore ha chiuso la partita.
 
@@ -427,7 +439,7 @@ a tratto nero sopra colori piatti e pieni.
 
 - **Nessun personaggio nello sfondo.** I personaggi sono livelli separati, nascosti
   finché il gioco non dice che sono lì: `data-who` (l’entità), `data-at`
-  (`standing`, la poltrona, il letto, `cab` o `train`), `data-pose` (`alone`, `under`, `lap`, `asleep`), `data-paper`.
+  (`standing`, la poltrona, il letto, `cab` o `train`), `data-pose` (`alone`, `under`, `lap`, `asleep`, e per i finali `shot`, `armed`, `kneeling`), `data-paper`.
 - **Gli oggetti del gioco sono livelli separati** (`data-object`, con il numero
   dell’entità): lampada, travestimenti, poltrone. Le porte che si aprono hanno
   un livello per stato (`data-gate`, `data-state`).

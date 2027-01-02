@@ -103,5 +103,7 @@ export const STAND = {
   102: { holmes: [5.3, -1.55], watson: [2.9, -2.6, false], lestrade: [3.05, -1.5], tricia: [5.6, -2.3, false], basil: [2.3, -2.2] },
   39: { holmes: [3.6, 15], watson: [2.5, 16.6, true], lestrade: [.4, 17, true], tricia: [4, 16.4], basil: [.9, 13.4] },
 };
-const scene = (id, title, light) => townScene(id, title, view(id), { turn: TURN, gates: { 32: [91], 102: [79], 39: [74] }[id] }, T => { all(T, { id }); if (id === 32) T.cabs({ front: { at: [-3, -7.3], heading: 0 }, back: { at: [-10.4, -7.3], heading: 0 } }); T.people(STAND[id], { z: id === 32 ? PAVE : PLOT.z }); }, light);
+/** Holmes on the bricks of the yard, and Basil, who comes out of the kitchen. */
+const FALLEN = { 39: { holmes: [4.3, 15.3], basil: [2.4, 15.6, true], dress: 'street' } };
+const scene = (id, title, light) => townScene(id, title, view(id), { turn: TURN, gates: { 32: [91], 102: [79], 39: [74] }[id] }, T => { all(T, { id }); if (id === 32) T.cabs({ front: { at: [-3, -7.3], heading: 0 }, back: { at: [-10.4, -7.3], heading: 0 } }); T.people(STAND[id], { z: id === 32 ? PAVE : PLOT.z, over: FALLEN[id] }); }, light);
 export const camdenStreet = scene(32, 'Camden Street', { warm: [520, 380] }), frontYard = scene(102, 'Basil’s front yard', { warm: [420, 380], wet: .6, mist: [] }), backYard = scene(39, 'Basil’s back yard', { warm: [760, 420], wet: 0, mist: [] });

@@ -1,7 +1,7 @@
 // The town: streets, yards and fronts built from the plans of area/*.mjs. Everything stands at its
 // true place, measured in the frame of the house that the place belongs to; the eye decides what is
 // painted first. Each street has a file of its own that says what is there; here is how it is made.
-import { person, spotOf } from './cast.mjs';
+import { person, shots, spotOf } from './cast.mjs';
 import { uncovered } from './country.mjs';
 import { LAMPLIGHT, clear, gateway, inside, rows, span, strips } from './facades.mjs';
 import { cabLights, hansom } from './hansom.mjs';
@@ -9,7 +9,7 @@ import { INK, Scene, arc, box2, dark, dice, mix, pale, ring, trace } from './kit
 import { tree } from './leatherhead.mjs';
 import { NOW, SUN, at as hours, heavens, hue, turned } from './light.mjs';
 import { Masonry, block, chimney, cutBy } from './masonry.mjs';
-import { Pile } from './pile.mjs';
+import { OVER, Pile } from './pile.mjs';
 import { spots, watch } from './spots.mjs';
 import { lamp, reflections, sunDisc } from './street.mjs';
 
@@ -159,8 +159,8 @@ export class Town {
   pillarBox([x, y]) { return this.add(ring(x, y, .3, .3, 10), [PAVE, 1.8], s => { const c = this.tint([x, y, 0]); s.poly(ring(x + .1, y - .06, .42, .3, 24).map(p => [...p, PAVE + .003]), { fill: '#100a0c', op: .3 }).turned([[.29, 0], [.29, .2], [.25, .22]], [x, y, PAVE], c('#1d1b1f'), { shine: .3 }).turned([[.25, .22], [.25, 1.3], [.29, 1.32], [.31, 1.38], [.31, 1.44], [.24, 1.53], [.02, 1.6]], [x, y, PAVE], c('#b3262c'), { shine: .5 }); const e = s.camera.at, d = Math.atan2(e[1] - y, e[0] - x) + .22, n = [Math.cos(d), Math.sin(d)], q = s.plane([x + n[0] * .252, y + n[1] * .252, PAVE], [-n[1], n[0], 0]); q.rect(-.13, 1.14, .26, .05, { fill: '#17131a', stroke: INK, sw: .8 }).rect(-.1, .78, .2, .24, { fill: '#f4ecd6', stroke: INK, sw: .9 }).lines([.96, .92, .88, .84].map(z => [[-.07, z], [.07, z]]), { sw: .8 }).rect(-.15, .34, .3, .72, { stroke: INK, sw: 1 }).text('V R', 0, .52, .13, { 'text-anchor': 'middle', fill: '#e9c56a', 'font-weight': 700 }); }, 'pillar box'); }
   /** The two places where cabs stop: each drawn for either cab. */
   cabs(slots) { for (const slot of ['back', 'front']) { const { at: [x, y], heading } = slots[slot], a = heading * Math.PI / 180, F = [Math.cos(a), Math.sin(a)], U = [F[1], -F[0]], q = [[-.85, -1], [.85, -1], [.85, 4], [-.85, 4]].map(([u, v]) => [x + U[0] * u + F[0] * v, y + U[1] * u + F[1] * v]); this.add(q, [0, 2.7], s => { for (const id of [30, 33]) s.group({ 'data-cab': id, 'data-slot': slot, display: 'none' }, () => this.waiting.push({ id, slot, ...hansom(s, [x, y], heading, id, this.night) })); }, `cab ${slot}`); } return this; }
-  /** Who the game may put here: `spots` by name, [x, y, turned to the left, height of the ground]. */
-  people(where, { z = PAVE, dress = 'street' } = {}) { this.spots = where; const spot = spotOf(where); for (const who of [0, 1, 100, 3, 2, 4, 5, 6, 7, 11, 12, 13, 95, 104].filter(spot)) { const [x, y, f, h = z] = spot(who); this.add([x - .3, y - .3, x + .3, y + .3], [h, h + 1.95], s => person(s, dress, who, [x, y, f ?? s.project([x, y, 0])[0] > 800], h), `person ${who}`); } return this; }
+  /** Who the game may put here: `spots` by name, [x, y, turned to the left, height of the ground]; `over`: who is there when it ends with a shot (cast.mjs). */
+  people(where, { z = PAVE, dress = 'street', over } = {}) { this.spots = where; for (const [foot, high, draw] of over ? shots(this.s, over, z) : []) this.add(foot, high, draw, OVER); const spot = spotOf(where); for (const who of [0, 1, 100, 3, 2, 4, 5, 6, 7, 11, 12, 13, 95, 104].filter(spot)) { const [x, y, f, h = z] = spot(who); this.add([x - .3, y - .3, x + .3, y + .3], [h, h + 1.95], s => person(s, dress, who, [x, y, f ?? s.project([x, y, 0])[0] > 800], h), `person ${who}`); } return this; }
 
   // ---------------------------------------------------------------- the end of it
   paint() { this.pile.paint(); return this; }

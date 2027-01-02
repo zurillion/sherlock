@@ -86,4 +86,6 @@ OUTSIDE.of.den = (s, { night }) => { const keep = s.glows; const T = new Town(s,
 
 /** Before the mouth of the court, and along the shop. */
 export const STAND = { 12: { holmes: [1.75, -1.2], watson: [.85, -1.35, false], lestrade: [3.95, -.95, true], tricia: [-.4, -1], major: [4.85, -1.15, true] } };
-export const slaterStreet = townScene(12, 'Slater Street', view(12), { turn: TURN, gates: [29], haze: 95 }, T => { all(T, { id: 12 }); T.cabs({ front: { at: [-8.2, -3.2], heading: 0 }, back: { at: [-14.8, -3.2], heading: 0 } }); T.people(STAND[12], { z: PAVE }); }, { warm: [420, 360], wet: 1, mist: [[980, 470, 120, 40, .4], [300, 470, 420, 26, .5]] });
+/** The Major where Lestrade shoots him, on the road, and Lestrade, who has not moved. */
+const FALLEN = { major: [1.59, -2.59, 0, 0], lestrade: [3.51, -1.01, true] };
+export const slaterStreet = townScene(12, 'Slater Street', view(12), { turn: TURN, gates: [29], haze: 95 }, T => { all(T, { id: 12 }); T.cabs({ front: { at: [-8.2, -3.2], heading: 0 }, back: { at: [-14.8, -3.2], heading: 0 } }); T.people(STAND[12], { z: PAVE, over: FALLEN }); }, { warm: [420, 360], wet: 1, mist: [[980, 470, 120, 40, .4], [300, 470, 420, 26, .5]] });

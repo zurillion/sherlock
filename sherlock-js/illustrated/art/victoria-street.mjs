@@ -21,7 +21,9 @@ function things(T) {
   bench(T, a + .02, [11.7, 13.5], -1); bench(T, a + .02, [-9, -7], -1); machine(T, [a + .02, 10.4], -1, { text: 'SWEETS' }); bookstall(T, a + .02, [-19, -15.8], -1); bench(T, b - .02, [6, 8], 1); machine(T, [b - .02, -10.4], 1, { text: 'CHOCOLATE' }); bench(T, b - .02, [15, 17], 1); bench(T, b - .02, [-13.5, -11.7], 1); barrow(T, [27, 11.5]); barrow(T, [14.6, -11]);
   clock(T, [14.4, 9.4, up + 3.4], [a, 0]); clock(T, [27.2, -9.4, up + 3.4], [b, 0]); for (const [x, y] of [[15.45, 1.1], [26.15, -1.1]]) hangingSign(T, [x, y], up + 2.9, 'WAITING ROOM', up + 3.94, .4);
 }
-const scene = (id, title) => platformScene(id, title, plan, { bed: R.beds[0], people: STAND[id], things });
+/** Holmes where Basil shoots him, when he is not helped by both his friends: along the platform. */
+const FALLEN = { 30: { holmes: [15.94, 15.17], basil: [13.98, 12.81, true], dress: 'street' } };
+const scene = (id, title) => platformScene(id, title, plan, { bed: R.beds[0], people: STAND[id], over: FALLEN[id], things });
 export const victoria1 = scene(30, 'Victoria station, platform one'), victoria2 = scene(31, 'Victoria station, platform two');
 /** What one sees from the door of the hall: the bridge, and the wall over the rails. */
 OUTSIDE.of.victoria = (s, { night }) => { const keep = s.glows; s.frame([0, 0, 0], TURN, () => { const T = new Town(s, { night, sun: [.12, -.1, .98], seed: 9, air: '#e0cc9a', haze: 95 }); if (Math.sin(s.camera.yaw / 57.3) > 0) shed(T, R, { without: 'E', things }); T.paint(); }); s.glows = keep; };

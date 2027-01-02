@@ -2,6 +2,8 @@
 // eye decides which is painted first. Nothing has to be put in order by hand.
 import { box2 } from './kit.mjs';
 
+/** The name of who is there only when the game is over: nobody goes to look at a thing among them (spots.mjs). */
+export const OVER = 'person, when it is over';
 const EPS = 2e-3, PERSON = /^person/;
 /** The pieces that hid each other in a circle, for the test: there must be none. */
 export const KNOTS = [];

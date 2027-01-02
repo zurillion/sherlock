@@ -14,8 +14,10 @@ export function nose(f) {
   f.shape([[5.2, 8.3], [6.6, 8.3], [7.95, 7.8], ...NOSE.slice(-3), WING[3], WING[2]], DARK, { sw: 0, op: .22 });
   f.line(NOSE, { sw: .56 }).line(WING, { sw: .42 });
 }
+/** An eye that is closed, and will not open. */
+export const lid = (f, x, y, w) => f.line([[x - w - .1, y + .1], [x - w * .1, y - .55], [x + w + .1, y]], { sw: .46 }).line([[x - w * .8, y + .8], [x, y + 1], [x + w * .9, y + .7]], { sw: .24, op: .7 });
 /** Holmes: narrow face, high forehead, hawk nose, hollow cheeks, square chin. Every disguise keeps it. */
-export function face(f, { brow = 0, gaze = 0 } = {}) {
+export function face(f, { brow = 0, gaze = 0, shut = false } = {}) {
   const skin = f.shape([[-7, 8], [-7.4, 15], [-5, 21], [1, 23.6], [6, 22], [7.7, 18.5], [7.8, 15.8], [7.2, 14.2], [7.3, 12.5], [7, 10.4], [6, 8], [5.95, 6.6], [6.4, 5.3], [6.1, 4.2], [5.8, 2.8], [6.3, 1.2], [6, -.6], [4.6, -1.5], [2, -1.4], [-1.6, .2], [-4.6, 2.9], [-6.2, 5.6]], SKIN);
   f.shade(skin, [[-9, 24], [-3.4, 21], [-3.4, 12], [-1.4, 7.6], [-.8, 4], [1, 1], [3.6, -.6], [4.6, -2.4], [0, -4], [-10, -2]], { tone: .2, angle: 62, gap: 1.1, op: .45 });
   // The hollow of the cheek, under the bone, and the socket of the eye.
@@ -23,7 +25,8 @@ export function face(f, { brow = 0, gaze = 0 } = {}) {
   f.shape([[-.1, 14.7], [2, 15.3], [4.4, 14.6], [4.2, 12.7], [1.6, 12.1]], DARK, { sw: 0, op: .14 });
   // Eyes: grey, narrow.
   for (const [x, w, r] of [[2.1, 1.55, .58], [6.35, .7, .44]]) {
-    const y = 13.4; f.shape([[x - w, y - .05, 1], [x - w * .2, y + .68], [x + w, y + .05, 1], [x, y - .6]], WHITE, { sw: .16 });
+    const y = 13.4; if (shut) { lid(f, x, y, w); continue; }
+    f.shape([[x - w, y - .05, 1], [x - w * .2, y + .68], [x + w, y + .05, 1], [x, y - .6]], WHITE, { sw: .16 });
     f.dot(x + .3 + gaze, y + .05, r, '#59666b').dot(x + .3 + gaze, y + .05, r / 2); f.line([[x - w - .15, y - .05], [x - w * .1, y + .8], [x + w + .1, y + .1]], { sw: .42 });
   }
   f.line([[.9, 12], [2, 11.7], [3.1, 12]], { sw: .26, op: .65 }).lines([[[-.2, 13.5], [-1.4, 14.1]], [[-.2, 12.9], [-1.5, 12.8]]], { sw: .24, op: .65 });
@@ -58,9 +61,10 @@ export function holmesHead(f, { hat = false, ...mood } = {}) {
 }
 
 /** The skullcap, the plait and the thin moustache come off with the robe. */
+/** `loose`: without the plait, which has fallen somewhere else. */
 export function chineseHead(f, mood = {}) {
-  f.shape([[-8, 14], [-10.4, 10], [-11, 2], [-9.6, -4], [-8, 2], [-6, 8]], HAIR);
-  f.lines([[[-10.4, 8], [-8, 6.6]], [[-10.9, 4.6], [-8.2, 3.4]], [[-10.9, 1.2], [-8.4, .4]], [[-10.4, -1.6], [-8.8, -2]]], { sw: .45, stroke: '#7c8597' });
+  if (!mood.loose) f.shape([[-8, 14], [-10.4, 10], [-11, 2], [-9.6, -4], [-8, 2], [-6, 8]], HAIR);
+  if (!mood.loose) f.lines([[[-10.4, 8], [-8, 6.6]], [[-10.9, 4.6], [-8.2, 3.4]], [[-10.9, 1.2], [-8.4, .4]], [[-10.4, -1.6], [-8.8, -2]]], { sw: .45, stroke: '#7c8597' });
   face(f, mood);
   f.shape([[-2.4, 19], [-2.7, 15], [-3.3, 12.2, 1], [-4.2, 14.4], [-6, 13.4], [-6.4, 9.6], [-7.6, 7.6, 1], [-9.2, 12], [-9.2, 18], [-6, 20]], HAIR);
   // False moustache: two threads glued beside the nose.

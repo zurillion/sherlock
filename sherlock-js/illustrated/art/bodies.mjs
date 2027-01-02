@@ -189,7 +189,7 @@ function watsonHome(f, paper) {
   f.put({ x: 0, y: 148.5 }, () => watsonHead(f));
 }
 /** Double-breasted, down to the knee, without its sleeves. */
-function overcoat(f) {
+export function overcoat(f) {
   const coat = f.shape([[-7, 149], [-17, 145.4], [-26, 138], [-26.4, 118], [-24, 98], [-26, 70], [-28, 44, 1], [-14, 40.6], [2, 40.6], [12, 41], [24, 44, 1], [22.4, 70], [20.6, 98], [23, 118], [23, 138], [15, 145.4], [7, 149]], NAVY);
   f.shade(coat, [[-34, 152], [-17, 147], [-16, 118], [-14, 96], [-16, 34], [-36, 34]], { tone: .34 }); f.lines([[[-10, 92], [-13, 66], [-14, 44]], [[17, 78], [18, 62], [18, 46]]], { sw: .55 }); f.lines([[[-6, 92], [-8, 66]], [[14, 77], [15, 60]]], { sw: .5, stroke: '#6b7ba6', op: .8 });
   // The left side closes over the right.
@@ -219,16 +219,16 @@ function dustcoat(f, hem = 50) {
   f.lines([[[-14, 96], [-15.6, 72], [-15, hem + 3]], [[15, 96], [16, 72], [16, hem + 4]]], { sw: .4, op: .8 }); for (const y of [118, 104, 90]) f.dot(f.back ? 12.4 : -12.8, y, 1.1, '#6b5233', .35);
   f.shape([[5.6, 149.4], [9.8, 146.6], [13.6, 137], [11, 133.6], [12, 129.6], [8.4, 118, 1], [6, 132], [4.8, 142]], '#d2be9a', { sw: .52 }); f.shape([[-6, 149.4], [-11, 146.6], [-14.6, 137], [-11.6, 133.4], [-12.8, 129.4], [-8.6, 117, 1], [-6, 132], [-5, 142]], '#b59d75', { sw: .52 });
 }
-/** Lestrade on his feet, small and straight: the notebook on one hand, the pencil in the other. */
-function lestradeStanding(f) {
+/** Lestrade on his feet, small and straight: the notebook on one hand, the pencil in the other. `arms`: both of them, when they do something else. */
+export function lestradeStanding(f, arms) {
   f.put({ size: .945 }, () => {
     // Dark trousers into leather leggings, as for a day in the country; the left foot turns in.
     shoe(f, 9.6, 9.4, { fill: '#2b1d17', size: .95 }); shoe(f, -9.4, 8.4, { fill: '#2b1d17', size: .95, turn: 7 });
     for (const [x, w, k] of [[9.4, 7.6, 1], [-9.6, 8, 0]]) { tube(f, [[x - .6, 84, w + 1], [x, 58, w], [x, 34, w - .6]], SERGE); const g = tube(f, [[x, 38, w - .6], [x + .2, 24, w - .2], [x + (k ? .6 : 0), 6.4, w - 1.4]], '#7b5232'); f.inside(g, () => f.lines([[[x + 3.4, 40], [x + 3.8, 22], [x + 3.4, 6]]], { sw: .5 })); for (const y of [32, 26, 20, 14]) f.dot(x + 4.8, y, .6, GOLD, .25); }
-    f.shape([[-17, 96], [16, 96], [16.4, 82], [1, 72], [-17.6, 82]], SERGE, { sw: 0 });
+    const hip = arms ? 13 : 16; f.shape([[-hip - 1, 96], [hip, 96], [hip + .4, 82], [1, 72], [-hip - 1.6, 82]], SERGE, { sw: 0 });
     dustcoat(f);
     // The left arm holds the notebook up, where he can read it; the pencil is in the right hand.
-    f.own(-.6, () => { const note = () => f.put({ x: 6.6, y: 120, turn: 12 }, () => {
+    if (arms) arms(f); else f.own(-.6, () => { const note = () => f.put({ x: 6.6, y: 120, turn: 12 }, () => {
       f.shape([[-5.4, -7.4, 1], [6.8, -7.4, 1], [6.8, 8.4, 1], [-5.4, 8.4, 1]], '#ece3cb', { sw: .5 }); f.lines([[[6.2, -7], [6.2, 8]]], { sw: .25, op: .7 });
       f.shape([[-6.2, -8, 1], [5.8, -8, 1], [5.8, 8, 1], [-6.2, 8, 1]], '#1c1a20', { sw: .6 }); f.line([[3.6, -7.8], [3.6, 7.8]], { sw: .7, stroke: '#8c2434' }); f.line([[-6, 8.4], [6.4, 8.6]], { sw: 1.5, stroke: '#8c2434' }); f.line([[-5.2, 6.4], [-5.2, -6.4]], { sw: .4, stroke: '#6a6672', op: .8 });
     });

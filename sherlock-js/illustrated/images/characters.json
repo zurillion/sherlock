@@ -142,6 +142,16 @@
       "scene": "baker-street-landing",
       "lens": 21
      }
+    },
+    {
+     "key": "shot",
+     "name": "In uno dei finali",
+     "see": {
+      "holmes": 0,
+      "scene": "victoria-platform-one",
+      "at": "ground",
+      "basil": "armed"
+     }
     }
    ],
    "facts": [
@@ -218,6 +228,16 @@
       "scene": "camden-library",
       "lens": 82
      }
+    },
+    {
+     "key": "shot",
+     "name": "In uno dei finali",
+     "see": {
+      "holmes": 1,
+      "scene": "camden-back-yard",
+      "at": "ground",
+      "basil": "armed"
+     }
     }
    ],
    "facts": [
@@ -293,6 +313,16 @@
       "holmes": 100,
       "scene": "camden-back-yard",
       "lens": 80
+     }
+    },
+    {
+     "key": "shot",
+     "name": "In uno dei finali",
+     "see": {
+      "holmes": 100,
+      "scene": "basil-library",
+      "at": "ground",
+      "basil": "armed"
      }
     }
    ],
@@ -373,6 +403,17 @@
       "scene": "underground-train",
       "watson": "standing"
      }
+    },
+    {
+     "key": "kneeling",
+     "name": "In uno dei finali, accanto a Holmes",
+     "see": {
+      "scene": "victoria-platform-one",
+      "holmes": 0,
+      "at": "ground",
+      "watson": "ground",
+      "basil": "armed"
+     }
     }
    ],
    "facts": [
@@ -435,6 +476,16 @@
       "scene": "country-train",
       "lestrade": "yes"
      }
+    },
+    {
+     "key": "armed",
+     "name": "In uno dei finali, in Slater Street",
+     "see": {
+      "scene": "slater-street",
+      "lestrade": "armed",
+      "major": "shot"
+     },
+     "feet": true
     }
    ],
    "facts": [
@@ -673,6 +724,24 @@
       "basil": "yes",
       "cane": "shaft"
      }
+    },
+    {
+     "key": "armed",
+     "name": "In uno dei finali, in casa sua",
+     "see": {
+      "scene": "camden-kitchen",
+      "basil": "armed"
+     },
+     "feet": true
+    },
+    {
+     "key": "armedstreet",
+     "name": "In uno dei finali, a Victoria",
+     "see": {
+      "scene": "victoria-platform-one",
+      "basil": "armed"
+     },
+     "feet": true
     }
    ],
    "facts": [
@@ -755,6 +824,15 @@
       "scene": "hansom-cab",
       "holmes": 0,
       "major": "yes"
+     }
+    },
+    {
+     "key": "shot",
+     "name": "In uno dei finali, in Slater Street",
+     "see": {
+      "scene": "slater-street",
+      "major": "shot",
+      "lestrade": "armed"
      }
     }
    ],

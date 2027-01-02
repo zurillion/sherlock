@@ -29,10 +29,10 @@ export function bent(f, upper, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6
   tube(f, [...upper, [ex, ey, r]], cloth, { sleeve: true, tone, gap }); return forearm(f, [ex, ey, r], fore, cloth, { tone, gap, end });
 }
 /** The forearm alone, round at the elbow. */
-export function forearm(f, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6, end = 0 } = {}) {
+export function forearm(f, [ex, ey, r], fore, cloth, { tone = .24, gap = 1.6, end = 0, low = false } = {}) {
   const points = [[ex, ey, r], ...fore], [a, b] = edges(points), l = Math.hypot(fore[0][0] - ex, fore[0][1] - ey), dx = (fore[0][0] - ex) / l * r, dy = (fore[0][1] - ey) / l * r, k = Math.SQRT1_2, round = p => p.slice(0, 2);
   const s = f.shape([round(a[0]), ...a.slice(1), ...rim(points, end), ...[...b].reverse().slice(0, -1), round(b[0]), [ex + (dy - dx) * k, ey - (dx + dy) * k], [ex - dx, ey - dy], [ex - (dx + dy) * k, ey + (dx - dy) * k]], cloth);
-  const side = (a[1][0] + a[1][1] * .4 < b[1][0] + b[1][1] * .4 ? a : b).map(round), mid = points.map(([x, y], i) => [x + (side[i][0] - x) * .1, y + (side[i][1] - y) * .1]), out = points.map(([x, y], i) => [x + (side[i][0] - x) * 1.7, y + (side[i][1] - y) * 1.7]);
+  const side = ((low ? a[1][1] < b[1][1] : a[1][0] + a[1][1] * .4 < b[1][0] + b[1][1] * .4) ? a : b).map(round), mid = points.map(([x, y], i) => [x + (side[i][0] - x) * .1, y + (side[i][1] - y) * .1]), out = points.map(([x, y], i) => [x + (side[i][0] - x) * 1.7, y + (side[i][1] - y) * 1.7]);
   const e = [ex - dx * 1.6, ey - dy * 1.6]; f.shade(s, [...out, ...mid.reverse(), e], { tone, gap, op: .45 }); return s;
 }
 /** A limb with a round end where it starts, the shoulder or the elbow, and a square one where it stops; the left
